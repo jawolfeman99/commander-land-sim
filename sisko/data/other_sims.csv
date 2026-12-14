@@ -1,0 +1,12 @@
+folder,question,answer,value
+landsim,How often is your mana at least the turn number?,T2: 100%  T3: 99%  T4: 93%  T5: 80%  T6: 64%; every land drop through T4: 82%,0.926
+two-land-hand,Two lands and a rock: keep or mulligan?,"keep: mana spent T1-8 25.9, stuck on 2 lands T4 11%; mulligan: 24.7, 3%",1.1192499999999974
+ramp,Is 11 ramp right for a 2-mana commander?,"11 ramp: 5 mana on T4 63%, mana spent T1-8 27.3, T1-10 33.4. Half the ramp: 30%, 27.8, 35.7",-0.5665000000000013
+card-draw,What are your 6 draw cards worth?,empty hand by T8: 52% (with no draw: 62%); mana spent T1-10 33.7 vs 30.9,0.5169
+curve,Your curve (average 2.68): one land more or less?,"35 lands: spent T1-8 22.8, missed drops T1-6 0.98, empty hand T10 88%;  36 lands: spent T1-8 22.6, missed drops T1-6 0.91, empty hand T10 89%;  37 lands: spent T1-8 22.0, missed drops T1-6 0.84, empty hand T10 92%;",22.5604
+slow-hand,Three lands and nothing to cast before turn 4: keep?,keep: spent T1-8 28.1; mulligan: 22.6,5.467700000000001
+solring,One land and Sol Ring: keep?,"keep: spent T1-8 26.5, stuck T4 23%; mulligan: 22.6, 3%",3.920449999999999
+tapped,What do your 7 tapped lands cost?,mana spent T1-6 16.0 vs 16.4 all untapped; commander turn 1.96 vs 1.93,-0.3933
+five-lands,Five lands and two spells: keep?,keep: spent T1-8 19.8; mulligan: 22.0,-2.2514499999999984
+bonus-01,When can you pay 7 mana with all five colors (Sisko's ability)?,by T4: 8%  by T5: 25%  by T6: 48%; average turn 7.02,0.25015
+bonus-04,Do your 3 basic-fetching lands thin the deck enough to matter?,spells drawn T1-8 6.39 vs 6.36 without them,0.029049999999999798

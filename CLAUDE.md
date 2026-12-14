@@ -1,0 +1,77 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Monte Carlo "goldfish" simulators for Magic: The Gathering Commander decks (99-card library, no opponents), one per
+YouTube video. Each video gets its own folder with the sim, the experiment runner, the CSV data and the chart PNGs
+used in the edit. The root folder is the original land-count video. "bonus-NN-*" folders are the "You asked, we
+answered" videos.
+
+Simulators use only the Python standard library. Charts need `matplotlib` (headless, `Agg` backend). There is no test
+suite, linter config or build step; verify changes by running the CLI with a small `--games`.
+
+## Commands
+
+Run everything from inside the folder in question (scripts import their siblings by plain module name). On this
+Windows machine use `python` where the docs say `python3`.
+
+```
+python landsim.py --lands 36 --rocks 6 --draw 3          # root sim (flags, no subcommand)
+cd curve && python curve.py deck --avg 3.6 --lands 37     # later sims: `deck` or `hand` subcommand
+python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine-readable output
+python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
+python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
+```
+
+The root `run_experiments.py` writes both `data/` and `charts/`; episode folders split this into
+`run_experiments.py` (data) and `make_charts.py` (charts). Full experiment runs take minutes and use every core
+(`multiprocessing.Pool`), so run them in the background.
+
+## Architecture
+
+**Two generations of engines.** The early episodes are self-contained, each with its own copy of the deck/mulligan/play
+rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw/draw.py`. From the mana curve video on,
+`curve/curve.py` is the shared engine (`build_deck`, `keep_rule`, `mulligan`, `bottom_cards`, `play`, `Tally`,
+`deck_test`, `ramp_mix`/`draw_mix`/`curve_for`). Later folders (`slow-hand`, `solring`, `tapped`, `five-lands`,
+`bonus-01-*`, `bonus-04-*`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports from
+`slow-hand/slowhand.py`. These folders must stay side by side.
+
+**Changing `curve.py` affects every later episode's published numbers.** New behavior is added as opt-in parameters
+whose defaults reproduce the old results exactly (e.g. `tapped=`/`fetches=` in `build_deck`; `colors`, `tap_policy`,
+`ramp_thins`, `search_rng` in `play`). Keep that pattern: a new episode extends `curve.py` with a defaulted option, or
+subclasses `Tally` (e.g. `FloodTally`, `SlowTally`) for new stats, rather than changing existing behavior.
+
+**Determinism and "same shuffles".** Every run seeds `random.Random(seed)` (default `seed=1`). Comparisons (keep vs
+mulligan, with vs without fetches/tapped lands) replay the same seed on both sides so the gap comes from the change
+alone. Land search uses a separate RNG (`seed + 7919`, or `seed + 1_000_003` in `ramp/`) so enabling it does not
+perturb the main shuffles. `ramp/` keeps the old "take the next land" search by default so its `data/` stays
+byte-identical to the video; `--random-search` writes the corrected run to `data_random_search/`
+(see `ramp/random_search_check.md`). `five-lands` and `bonus-04-deck-thinning` pass a `search_rng`; older `curve.py`-based folders don't, to keep their
+published data unchanged.
+
+**Episode folder pattern.** `<sim>.py` (argparse CLI with `deck`/`hand` subcommands, `--games`, `--seed`, `--json`;
+module docstring holds usage and model notes), `run_experiments.py` (a dict of `data/*.csv` filename -> list of
+kwargs dicts, flattened and run through `Pool.map`), `make_charts.py` (shared dark palette and `setup_plt()` copied
+between folders; some charts are saved as `name_a.png`, `name_b.png`, ... build states so the edit can reveal them
+step by step), and a `README.md` with usage, model assumptions and findings.
+
+**`sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading
+mana costs from `cards.json` (Scryfall data, refreshed with `fetch_cards.py`) and each card's behavior from tables and
+name checks in `sisko.py` (`CREATURE`, `PRIORITY`, `DAMAGE`, `FODDER`, `DEAD`, ...). A card with no rule there is cast
+and then does nothing, so adding a card means writing its rule. It borrows only the mulligan (`keep_rule`,
+`bottom_cards`) from `curve.py`, through card-to-kind proxies. `swap()` replaces a card in the same slot so
+`--compare` runs replay the same shuffles; `Blank` is a do-nothing card for measuring what one card is worth.
+`other_sims.py` converts the list into lands/ramp/draw counts and runs every other folder's sim on it.
+
+**Shared table rules** (all episodes): commander in the command zone, 99-card library, London mulligan with the first
+mulligan free, everyone draws on turn 1. Departures from these are opt-in flags.
+
+## Conventions
+
+- `data/` and `charts/` are committed and are what the video used. After a model change, rerun the folder's
+  experiments and charts at the default game count and commit the regenerated files with the code.
+- Adding a video: new folder following the pattern above, plus a "New: ..." (or "Bonus: ...") section with one
+  example command in the root `README.md`.
+- READMEs and docstrings are written for viewers: plain language, Magic card examples, no jargon.
