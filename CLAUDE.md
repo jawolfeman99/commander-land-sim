@@ -22,6 +22,7 @@ python landsim.py --lands 36 --rocks 6 --draw 3          # root sim (flags, no s
 cd curve && python curve.py deck --avg 3.6 --lands 37     # later sims: `deck` or `hand` subcommand
 python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine-readable output
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
+python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
 ```
 
@@ -57,13 +58,20 @@ kwargs dicts, flattened and run through `Pool.map`), `make_charts.py` (shared da
 between folders; some charts are saved as `name_a.png`, `name_b.png`, ... build states so the edit can reveal them
 step by step), and a `README.md` with usage, model assumptions and findings.
 
+**`analyze.py` and `tools/` run any decklist through the earlier sims.** `tools/deckfile.py` parses list formats,
+`tools/scryfall.py` fetches card data into a gitignored cache (`tools/card_cache.json`), `tools/classify.py` sorts
+cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
+`tools/run_sims.py` holds one runner per folder, each loaded from its own file by path. A new episode folder should
+get a block in `run_sims.py` (and an entry in `SIMS`). The classifier's rules are heuristics: check a change against a
+few real lists with `--classify-only`.
+
 **`sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading
 mana costs from `cards.json` (Scryfall data, refreshed with `fetch_cards.py`) and each card's behavior from tables and
-name checks in `sisko.py` (`CREATURE`, `PRIORITY`, `DAMAGE`, `FODDER`, `DEAD`, ...). A card with no rule there is cast
+name checks in `sisko.py` (`CREATURE_INFO`, `PRIORITY`, `DAMAGE_CARDS`, `DILEMMA_INSTANTS`, `HELD_CARDS`, ...). A card with no rule there is cast
 and then does nothing, so adding a card means writing its rule. It borrows only the mulligan (`keep_rule`,
 `bottom_cards`) from `curve.py`, through card-to-kind proxies. `swap()` replaces a card in the same slot so
 `--compare` runs replay the same shuffles; `Blank` is a do-nothing card for measuring what one card is worth.
-`other_sims.py` converts the list into lands/ramp/draw counts and runs every other folder's sim on it.
+`other_sims.py` feeds a hand-checked count of the list to `tools/run_sims.py`.
 
 **Shared table rules** (all episodes): commander in the command zone, 99-card library, London mulligan with the first
 mulligan free, everyone draws on turn 1. Departures from these are opt-in flags.

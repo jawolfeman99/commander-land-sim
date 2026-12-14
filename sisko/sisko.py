@@ -46,79 +46,81 @@ from curve import (DORK, GROWTH, LAND, ROCK, SOL, SPELL, TAPLAND,  # noqa: E402
                    bottom_cards, keep_rule)
 
 TURNS = 10
-OPPS, OPP_LIFE = 3, 40
-OPP_HAND = 3          # cards in an opponent's hand for Jeska's Will (an assumption)
+OPPONENTS, OPPONENT_LIFE = 3, 40
+OPPONENT_HAND_SIZE = 3    # cards in an opponent's hand for Jeska's Will (an assumption)
 HAND_LIMIT = 7
-ANY = "WUBRG"
+ANY_COLOR = "WUBRG"
 COMMANDER = "Captain Benjamin Sisko"
 
-with open(os.path.join(HERE, "cards.json"), encoding="utf-8") as f:
-    CARDS = json.load(f)
+with open(os.path.join(HERE, "cards.json"), encoding="utf-8") as card_file:
+    CARDS = json.load(card_file)
 
 
-def parse_cost(s):
-    generic, pips, x = 0, {}, False
-    for sym in re.findall(r"\{([^}]+)\}", s or ""):
-        if sym.isdigit():
-            generic += int(sym)
-        elif sym == "X":
-            x = True
-        elif sym in ANY:
-            pips[sym] = pips.get(sym, 0) + 1
-        elif sym == "C":
+def parse_cost(mana_cost):
+    """'{2}{W}{U}' -> (2, {"W": 1, "U": 1}, has_x=False)."""
+    generic, colored_pips, has_x = 0, {}, False
+    for symbol in re.findall(r"\{([^}]+)\}", mana_cost or ""):
+        if symbol.isdigit():
+            generic += int(symbol)
+        elif symbol == "X":
+            has_x = True
+        elif symbol in ANY_COLOR:
+            colored_pips[symbol] = colored_pips.get(symbol, 0) + 1
+        elif symbol == "C":
             generic += 1
-    return generic, pips, x
+    return generic, colored_pips, has_x
 
 
 BLANK = "Blank"       # a card that does nothing: swap a card for it to see what it's worth
 CARDS[BLANK] = {"mana_cost": "", "cmc": 0, "type_line": "", "oracle_text": ""}
-COST = {n: parse_cost(c["mana_cost"]) for n, c in CARDS.items()}
-MV = {n: int(c["cmc"]) for n, c in CARDS.items()}
+COST = {name: parse_cost(card["mana_cost"]) for name, card in CARDS.items()}
+MANA_VALUE = {name: int(card["cmc"]) for name, card in CARDS.items()}
 
 # ------------------------------------------------------------------ lands
 # name: (colors it makes, enters tapped, basic land types)
-PAIN = {"Adarkar Wastes": "WU", "Battlefield Forge": "RW", "Brushland": "GW",
-        "Caves of Koilos": "WB", "Karplusan Forest": "RG", "Llanowar Wastes": "BG",
-        "Shivan Reef": "UR", "Sulfurous Springs": "BR", "Yavimaya Coast": "GU"}
-SHOCK = {"Blood Crypt": ("BR", ("Swamp", "Mountain")),
-         "Breeding Pool": ("GU", ("Forest", "Island")),
-         "Godless Shrine": ("WB", ("Plains", "Swamp")),
-         "Hallowed Fountain": ("WU", ("Plains", "Island")),
-         "Overgrown Tomb": ("BG", ("Swamp", "Forest")),
-         "Sacred Foundry": ("RW", ("Mountain", "Plains")),
-         "Stomping Ground": ("RG", ("Mountain", "Forest")),
-         "Temple Garden": ("GW", ("Forest", "Plains")),
-         "Watery Grave": ("UB", ("Island", "Swamp"))}
-BASIC = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
-LAND_INFO = {n: (c, False, ()) for n, c in PAIN.items()}
-LAND_INFO.update({n: (c, False, t) for n, (c, t) in SHOCK.items()})  # always pay 2 life
-LAND_INFO.update({n: (c, False, (n,)) for n, c in BASIC.items()})
+PAIN_LANDS = {"Adarkar Wastes": "WU", "Battlefield Forge": "RW", "Brushland": "GW",
+              "Caves of Koilos": "WB", "Karplusan Forest": "RG", "Llanowar Wastes": "BG",
+              "Shivan Reef": "UR", "Sulfurous Springs": "BR", "Yavimaya Coast": "GU"}
+SHOCK_LANDS = {"Blood Crypt": ("BR", ("Swamp", "Mountain")),
+               "Breeding Pool": ("GU", ("Forest", "Island")),
+               "Godless Shrine": ("WB", ("Plains", "Swamp")),
+               "Hallowed Fountain": ("WU", ("Plains", "Island")),
+               "Overgrown Tomb": ("BG", ("Swamp", "Forest")),
+               "Sacred Foundry": ("RW", ("Mountain", "Plains")),
+               "Stomping Ground": ("RG", ("Mountain", "Forest")),
+               "Temple Garden": ("GW", ("Forest", "Plains")),
+               "Watery Grave": ("UB", ("Island", "Swamp"))}
+BASIC_LANDS = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
+LAND_INFO = {name: (colors, False, ()) for name, colors in PAIN_LANDS.items()}
+LAND_INFO.update({name: (colors, False, types)              # always pay 2 life
+                  for name, (colors, types) in SHOCK_LANDS.items()})
+LAND_INFO.update({name: (color, False, (name,)) for name, color in BASIC_LANDS.items()})
 LAND_INFO.update({
     "Jetmir's Garden": ("RGW", True, ("Mountain", "Forest", "Plains")),
     "Spara's Headquarters": ("GWU", True, ("Forest", "Plains", "Island")),
-    "City of Brass": (ANY, False, ()),
-    "Command Tower": (ANY, False, ()),
-    "Exotic Orchard": (ANY, False, ()),     # goldfish opponents have every color
-    "Grand Coliseum": (ANY, True, ()),
-    "Path of Ancestry": (ANY, True, ()),
-    "Secluded Courtyard": (ANY, False, ()),  # colored mana for Officers only (below)
-    "New Planet": (ANY, True, ()),           # Stable Wormhole's token
+    "City of Brass": (ANY_COLOR, False, ()),
+    "Command Tower": (ANY_COLOR, False, ()),
+    "Exotic Orchard": (ANY_COLOR, False, ()),     # goldfish opponents have every color
+    "Grand Coliseum": (ANY_COLOR, True, ()),
+    "Path of Ancestry": (ANY_COLOR, True, ()),
+    "Secluded Courtyard": (ANY_COLOR, False, ()),  # colored mana for Officers only (below)
+    "New Planet": (ANY_COLOR, True, ()),           # Stable Wormhole's token
 })
 # Streets of New Capenna lands: sacrifice, fetch a basic of these types, tapped.
-SAC_LAND = {"Brokers Hideout": ("Forest", "Plains", "Island"),
-            "Cabaretti Courtyard": ("Mountain", "Forest", "Plains"),
-            "Obscura Storefront": ("Plains", "Island", "Swamp")}
-for _n in SAC_LAND:
-    LAND_INFO[_n] = ("", True, ())
+SACRIFICE_LANDS = {"Brokers Hideout": ("Forest", "Plains", "Island"),
+                   "Cabaretti Courtyard": ("Mountain", "Forest", "Plains"),
+                   "Obscura Storefront": ("Plains", "Island", "Swamp")}
+for _land_name in SACRIFICE_LANDS:
+    LAND_INFO[_land_name] = ("", True, ())
 
 
-def is_land(n):
-    return n in LAND_INFO
+def is_land(card_name):
+    return card_name in LAND_INFO
 
 
 # ------------------------------------------------------------------ creatures
 # name: (power, creature types)
-CREATURE = {
+CREATURE_INFO = {
     COMMANDER: (2, {"Human", "Officer"}),
     "Academy Instructor": (0, {"Bolian", "Officer"}),
     "Arabella, Abandoned Doll": (1, {"Toy"}),
@@ -147,19 +149,22 @@ CREATURE = {
     "Mentor of the Meek": (2, {"Human", "Soldier"}),
     "Slash, Reptile Rampager": (7, {"Mutant", "Berserker", "Turtle"}),
 }
-DORKS = {"Birds of Paradise", "Xenobotanist", "Ornithopter of Paradise"}
-ROCKS = {"Sol Ring": "CC", "Arcane Signet": ANY, "S.H.I.E.L.D. Spy Satellite": ANY,
-         "Commander's Sphere": ANY, "Chromatic Lantern": ANY}
+MANA_CREATURES = {"Birds of Paradise", "Xenobotanist", "Ornithopter of Paradise"}
+MANA_ROCKS = {"Sol Ring": "CC", "Arcane Signet": ANY_COLOR,
+              "S.H.I.E.L.D. Spy Satellite": ANY_COLOR, "Commander's Sphere": ANY_COLOR,
+              "Chromatic Lantern": ANY_COLOR}
+LAND_RAMP_SPELLS = ("Farseek", "Nature's Lore", "Three Visits")
 SPACECRAFT = {"U.S.S. Enterprise-A, Free Spirit": 5, "Shuttlecraft Galileo": 3}
-OFFICER_SPELLS = {n for n, (_, t) in CREATURE.items() if "Officer" in t}
+OFFICER_SPELLS = {name for name, (_, types) in CREATURE_INFO.items() if "Officer" in types}
 
 # Cards that do nothing in a goldfish game. The sim holds them.
-DEAD = {"Counterspell", "Swords to Plowshares", "Heroic Intervention", "Farewell", BLANK}
-# Modal instants you can cast with no opposing targets, just to face a dilemma
-# (Untimely Malfunction and Collective Resistance target your own creature).
-FODDER = {"Collective Resistance": True, "Untimely Malfunction": True,
-          "Reverse the Polarity": False, "Final Showdown": True,
-          "Witherbloom Charm": False}           # value: needs a creature of yours
+HELD_CARDS = {"Counterspell", "Swords to Plowshares", "Heroic Intervention", "Farewell", BLANK}
+# Modal instants you can cast with no opposing targets, just to face a dilemma.
+# Value: True when it needs one of your creatures as a target (Untimely
+# Malfunction and Collective Resistance target your own creature).
+DILEMMA_INSTANTS = {"Collective Resistance": True, "Untimely Malfunction": True,
+                    "Reverse the Polarity": False, "Final Showdown": True,
+                    "Witherbloom Charm": False}
 # Do-nothing-in-goldfish permanents. Still worth casting: a noncreature spell
 # makes an Officer (Academy Instructor) or a Soldier (Iconoclast), a creature
 # spell makes an Officer (Picard), and a creature entering sets off the damage cards.
@@ -188,789 +193,853 @@ PRIORITY = {
     "Dreamshackle Geist": 56, "Pip-Boy 3000": 56, "Warp Speed": 52,
     "Curse of Opulence": 50, "Jeska's Will": 46,
 }
-for _n in FILLER:
-    PRIORITY[_n] = 30
-LANDFALL = {"Retreat to Emeria", "Retreat to Hagra", "Retreat to Kazandu",
-            "M'Ress, Crew Coordinator", "Shuttlecraft Galileo"}
+for _filler_name in FILLER:
+    PRIORITY[_filler_name] = 30
+LANDFALL_CARDS = {"Retreat to Emeria", "Retreat to Hagra", "Retreat to Kazandu",
+                  "M'Ress, Crew Coordinator", "Shuttlecraft Galileo"}
 # Cards that turn tokens into damage on their own: the chat's goldfish games
 # won when one of these showed up by turn 6.
-DAMAGE = {"Purphoros, God of the Forge", "Impact Tremors", "Molten Gatekeeper",
-          "Arabella, Abandoned Doll", "Shared Animosity", "Elim Garak, Simple Tailor",
-          "Warleader's Call", "Slash, Reptile Rampager"}
+DAMAGE_CARDS = {"Purphoros, God of the Forge", "Impact Tremors", "Molten Gatekeeper",
+                "Arabella, Abandoned Doll", "Shared Animosity", "Elim Garak, Simple Tailor",
+                "Warleader's Call", "Slash, Reptile Rampager"}
 
 
-class Cr:
-    __slots__ = ("name", "base", "types", "change", "token", "sick", "tapped", "counters")
+class Creature:
+    __slots__ = ("name", "base_power", "types", "changeling", "is_token", "summoning_sick",
+                 "tapped", "counters")
 
-    def __init__(self, name, base, types, token=False, change=False):
-        self.name, self.base, self.types = name, base, frozenset(types)
-        self.token, self.change = token, change
-        self.sick, self.tapped, self.counters = True, False, 0
+    def __init__(self, name, base_power, types, is_token=False, changeling=False):
+        self.name, self.base_power, self.types = name, base_power, frozenset(types)
+        self.is_token, self.changeling = is_token, changeling
+        self.summoning_sick, self.tapped, self.counters = True, False, 0
 
-    def officer(self):
-        return self.change or "Officer" in self.types
+    def is_officer(self):
+        return self.changeling or "Officer" in self.types
 
 
-class Src:
-    """One mana. kind: land, rock, dork, cre (Cryptolith / Springleaf), treasure,
-    gold, temp (Jeska's Will). Spent ones are marked used."""
-    __slots__ = ("colors", "rank", "kind", "ref", "used", "officer_only")
+class ManaSource:
+    """One mana this turn. kind: land, rock, dork, creature_mana (Cryptolith
+    Rite / Springleaf Parade), treasure, gold, temporary (Jeska's Will).
+    spend_order: lower is spent first. owner: the creature that taps for it, or
+    the land's name. Spent ones are marked spent."""
+    __slots__ = ("colors", "spend_order", "kind", "owner", "spent", "officer_only")
 
-    def __init__(self, colors, rank, kind, ref=None, officer_only=False):
-        self.colors, self.rank, self.kind, self.ref = colors, rank, kind, ref
-        self.used, self.officer_only = False, officer_only
+    def __init__(self, colors, spend_order, kind, owner=None, officer_only=False):
+        self.colors, self.spend_order, self.kind, self.owner = colors, spend_order, kind, owner
+        self.spent, self.officer_only = False, officer_only
 
 
 class Game:
-    def __init__(self, hand, lib, opts, rng):
+    def __init__(self, hand, library, options, rng):
         self.hand = list(hand)
-        self.lib = list(reversed(lib))       # top of library = end of list
-        self.o = opts
+        self.library = list(reversed(library))  # top of library = end of list
+        self.options = options
         self.rng = rng
-        self.opp = [OPP_LIFE] * OPPS
+        self.opponent_life = [OPPONENT_LIFE] * OPPONENTS
         self.life = 40
-        self.lands = []                      # [name, colors, tapped]
-        self.perms = {}                      # noncreature permanents: name -> count
-        self.crs = []
-        self.treasure = 0
-        self.gold = 0
-        self.kaya = None
-        self.sisko = None                    # turn Sisko came down
-        self.first_dmg = None                # turn a DAMAGE card first hit the table
-        self.pip = None                      # creature Pip-Boy is on
+        self.lands = []                       # [name, colors, tapped]
+        self.permanents = {}                  # noncreature permanents: name -> count
+        self.creatures = []
+        self.treasures = 0
+        self.gold_tokens = 0
+        self.kaya_loyalty = None
+        self.sisko_turn = None                # turn Sisko came down
+        self.first_damage_card_turn = None    # turn a DAMAGE_CARDS card first hit the table
+        self.pip_boy_holder = None            # creature Pip-Boy is on
         self.turn = 0
         self.log = []
-        self.stats = {"dil": [], "tokens": 0, "drawn": 0, "lands_t4": 0, "dmg": []}
+        self.stats = {"dilemmas": [], "tokens": 0, "drawn": 0, "lands_t4": 0, "damage": []}
 
     # ------------------------------------------------------------ helpers
-    def has(self, n):
-        return self.perms.get(n, 0)
+    def count_permanent(self, card_name):
+        return self.permanents.get(card_name, 0)
 
-    def say(self, s):
-        if self.o.get("verbose"):
-            self.log.append(f"T{self.turn}: {s}")
+    def count_creature(self, card_name):
+        return sum(1 for creature in self.creatures if creature.name == card_name)
 
-    def draw(self, n=1):
-        for _ in range(n):
-            if self.lib:
-                self.hand.append(self.lib.pop())
+    def note(self, message):
+        if self.options.get("verbose"):
+            self.log.append(f"T{self.turn}: {message}")
+
+    def draw(self, count=1):
+        for _ in range(count):
+            if self.library:
+                self.hand.append(self.library.pop())
                 self.stats["drawn"] += 1
 
-    def alive(self):
-        return [i for i in range(OPPS) if self.opp[i] > 0]
+    def living_opponents(self):
+        return [index for index in range(OPPONENTS) if self.opponent_life[index] > 0]
 
-    def drain(self, n):
-        if n <= 0:
+    def drain(self, amount):
+        if amount <= 0:
             return
-        for i in self.alive():
-            self.opp[i] -= n
+        for index in self.living_opponents():
+            self.opponent_life[index] -= amount
 
-    def combat_damage(self, d):
+    def combat_damage(self, damage):
         """Pour combat damage into the highest life total: killing all three
         is the goal, and drains hit everyone alive, so even them out."""
-        while d > 0 and self.alive():
-            al = self.alive()
-            hi = max(al, key=lambda i: self.opp[i])
-            others = [self.opp[i] for i in al if i != hi]
-            step = max(1, self.opp[hi] - (max(others) if others else 0))
-            step = min(step, d)
-            self.opp[hi] -= step
-            d -= step
+        while damage > 0 and self.living_opponents():
+            living = self.living_opponents()
+            highest = max(living, key=lambda index: self.opponent_life[index])
+            others = [self.opponent_life[index] for index in living if index != highest]
+            step = max(1, self.opponent_life[highest] - (max(others) if others else 0))
+            step = min(step, damage)
+            self.opponent_life[highest] -= step
+            damage -= step
 
-    def officers(self):
-        return sum(1 for c in self.crs if c.officer())
+    def officer_count(self):
+        return sum(1 for creature in self.creatures if creature.is_officer())
+
+    def sisko_in_play(self):
+        return any(creature.name == COMMANDER for creature in self.creatures)
 
     # ------------------------------------------------------------ mana
-    def lantern(self):
-        return self.has("Chromatic Lantern") > 0
+    def has_lantern(self):
+        return self.count_permanent("Chromatic Lantern") > 0
 
-    def add_land_src(self, name, colors):
-        officer_only = name == "Secluded Courtyard"
-        self.pool.append(Src(ANY if self.lantern() else colors, 0, "land", name, officer_only))
+    def add_land_mana(self, land_name, colors):
+        officer_only = land_name == "Secluded Courtyard"
+        self.mana_pool.append(ManaSource(ANY_COLOR if self.has_lantern() else colors, 0, "land",
+                                         land_name, officer_only))
 
-    def build_pool(self):
-        self.pool = []
-        for ln in self.lands:
-            if not ln[2]:
-                self.add_land_src(ln[0], ln[1])
-        for n, k in self.perms.items():
-            if n in ROCKS:
-                for _ in range(k):
-                    if n == "Sol Ring":
-                        self.pool += [Src("", 0, "rock"), Src("", 0, "rock")]
+    def build_mana_pool(self):
+        self.mana_pool = []
+        for land_name, colors, tapped in self.lands:
+            if not tapped:
+                self.add_land_mana(land_name, colors)
+        for card_name, copies in self.permanents.items():
+            if card_name in MANA_ROCKS:
+                for _ in range(copies):
+                    if card_name == "Sol Ring":
+                        self.mana_pool += [ManaSource("", 0, "rock"), ManaSource("", 0, "rock")]
                     else:
-                        self.pool.append(Src(ANY, 0, "rock"))
-        cre = self.has("Cryptolith Rite")
-        parade = self.has("Springleaf Parade")
-        for c in self.crs:
-            if c.sick or c.tapped:
+                        self.mana_pool.append(ManaSource(ANY_COLOR, 0, "rock"))
+        all_creatures_tap = self.count_permanent("Cryptolith Rite")
+        tokens_tap = self.count_permanent("Springleaf Parade")
+        for creature in self.creatures:
+            if creature.summoning_sick or creature.tapped:
                 continue
-            if c.name in DORKS:
-                self.pool.append(Src(ANY, 0, "dork", c))
-            elif cre or (parade and c.token):
-                self.pool.append(Src(ANY, 1, "cre", c))
-        for _ in range(self.treasure):
-            self.pool.append(Src(ANY, 2, "treasure"))
-        for _ in range(self.gold):
-            self.pool.append(Src(ANY, 2, "gold"))
+            if creature.name in MANA_CREATURES:
+                self.mana_pool.append(ManaSource(ANY_COLOR, 0, "dork", creature))
+            elif all_creatures_tap or (tokens_tap and creature.is_token):
+                self.mana_pool.append(ManaSource(ANY_COLOR, 1, "creature_mana", creature))
+        for _ in range(self.treasures):
+            self.mana_pool.append(ManaSource(ANY_COLOR, 2, "treasure"))
+        for _ in range(self.gold_tokens):
+            self.mana_pool.append(ManaSource(ANY_COLOR, 2, "gold"))
 
-    def free(self):
-        return [s for s in self.pool if not s.used and not (s.kind == "cre" and s.ref.tapped)]
+    def unspent_mana(self):
+        return [source for source in self.mana_pool if not source.spent
+                and not (source.kind == "creature_mana" and source.owner.tapped)]
 
-    def mana(self):
-        return len(self.free())
+    def mana_available(self):
+        return len(self.unspent_mana())
 
-    def plan(self, generic, pips, officer=False):
-        srcs = self.free()
+    def plan_payment(self, generic, colored_pips, for_officer=False):
+        """The mana sources that would pay this cost, or None if it can't be paid.
+        Each colored pip takes the source that can make the fewest colors,
+        cheapest spend_order first; generic mana takes what's left."""
+        sources = self.unspent_mana()
 
-        def cols(s):
-            if s.officer_only and not officer:
+        def usable_colors(source):
+            if source.officer_only and not for_officer:
                 return ""
-            return s.colors
+            return source.colors
 
-        need = [c for c, k in pips.items() for _ in range(k)]
-        need.sort(key=lambda c: sum(1 for s in srcs if c in cols(s)))
-        used = set()
-        for c in need:
+        pips_needed = [color for color, count in colored_pips.items() for _ in range(count)]
+        pips_needed.sort(key=lambda color: sum(1 for source in sources
+                                               if color in usable_colors(source)))
+        chosen = set()
+        for color in pips_needed:
             best = None
-            for i, s in enumerate(srcs):
-                if i in used or c not in cols(s):
+            for index, source in enumerate(sources):
+                if index in chosen or color not in usable_colors(source):
                     continue
-                key = (s.rank, len(cols(s)))
-                if best is None or key < best[0]:
-                    best = (key, i)
+                preference = (source.spend_order, len(usable_colors(source)))
+                if best is None or preference < best[0]:
+                    best = (preference, index)
             if best is None:
                 return None
-            used.add(best[1])
-        rest = sorted((i for i in range(len(srcs)) if i not in used),
-                      key=lambda i: (srcs[i].rank, len(cols(srcs[i]))))
-        if len(rest) < generic:
+            chosen.add(best[1])
+        leftover = sorted((index for index in range(len(sources)) if index not in chosen),
+                          key=lambda index: (sources[index].spend_order,
+                                             len(usable_colors(sources[index]))))
+        if len(leftover) < generic:
             return None
-        used.update(rest[:generic])
-        return [srcs[i] for i in used]
+        chosen.update(leftover[:generic])
+        return [sources[index] for index in chosen]
 
-    def pay(self, generic, pips, officer=False):
-        p = self.plan(generic, pips, officer)
-        if p is None:
+    def pay(self, generic, colored_pips, for_officer=False):
+        payment = self.plan_payment(generic, colored_pips, for_officer)
+        if payment is None:
             return False
-        for s in p:
-            s.used = True
-            if s.kind == "cre":
-                s.ref.tapped = True
-            elif s.kind == "treasure":
-                self.treasure -= 1
-            elif s.kind == "gold":
-                self.gold -= 1
+        for source in payment:
+            source.spent = True
+            if source.kind == "creature_mana":
+                source.owner.tapped = True
+            elif source.kind == "treasure":
+                self.treasures -= 1
+            elif source.kind == "gold":
+                self.gold_tokens -= 1
         return True
 
-    def can(self, name, extra=0):
-        g, p, x = COST[name]
-        return self.plan(g + extra, p, name in OFFICER_SPELLS) is not None
+    def can_pay_for(self, card_name, extra_generic=0):
+        generic, colored_pips, _ = COST[card_name]
+        return self.plan_payment(generic + extra_generic, colored_pips,
+                                 card_name in OFFICER_SPELLS) is not None
 
     # ------------------------------------------------------------ events
-    def dilemma(self, n=1):
-        for _ in range(n):
-            self.dil += 1
-            if self.has_cr("Elim Garak, Simple Tailor"):
-                self.drain(2 * self.has_cr("Elim Garak, Simple Tailor"))
-            if self.has_cr("Seven of Nine"):
-                self.draw(self.has_cr("Seven of Nine"))
+    def face_dilemma(self, count=1):
+        for _ in range(count):
+            self.dilemmas += 1
+            if self.count_creature("Elim Garak, Simple Tailor"):
+                self.drain(2 * self.count_creature("Elim Garak, Simple Tailor"))
+            if self.count_creature("Seven of Nine"):
+                self.draw(self.count_creature("Seven of Nine"))
 
-    def has_cr(self, n):
-        return sum(1 for c in self.crs if c.name == n)
-
-    def token(self, kind, n=1, sick=True):
-        mult = 2 if self.kaya_double else 1
+    def make_tokens(self, kind, count=1):
+        copies = 2 if self.kaya_doubling else 1
         made = []
-        for _ in range(n * mult):
+        for _ in range(count * copies):
             if kind == "officer":
-                c = Cr("Officer", 1, {"Officer"}, token=True)
+                token = Creature("Officer", 1, {"Officer"}, is_token=True)
             elif kind == "soldier":
-                c = Cr("Soldier", 1, {"Soldier"}, token=True)
+                token = Creature("Soldier", 1, {"Soldier"}, is_token=True)
             elif kind == "kor":
-                c = Cr("Kor Ally", 1, {"Kor", "Ally"}, token=True)
+                token = Creature("Kor Ally", 1, {"Kor", "Ally"}, is_token=True)
             elif kind == "rabbit":
-                c = Cr("Rabbit", 1, {"Rabbit"}, token=True)
+                token = Creature("Rabbit", 1, {"Rabbit"}, is_token=True)
             elif kind == "mutant":
-                c = Cr("Mutant", 2, {"Mutant"}, token=True)
+                token = Creature("Mutant", 2, {"Mutant"}, is_token=True)
             elif kind == "elemental":
-                c = Cr("Elemental", 1, {"Elemental"}, token=True)
-            elif kind == "merc":
-                c = Cr("Shapeshifter", 3, set(), token=True, change=True)
-            elif kind == "shifter":
-                c = Cr("Shapeshifter", 1, set(), token=True, change=True)
+                token = Creature("Elemental", 1, {"Elemental"}, is_token=True)
+            elif kind == "mercenary":
+                token = Creature("Shapeshifter", 3, set(), is_token=True, changeling=True)
+            elif kind == "shapeshifter":
+                token = Creature("Shapeshifter", 1, set(), is_token=True, changeling=True)
             else:
                 raise ValueError(kind)
             self.stats["tokens"] += 1
-            made.append(c)
-            self.enter(c)
+            made.append(token)
+            self.creature_enters(token)
         return made
 
-    def enter(self, cr):
+    def creature_enters(self, new_creature):
         """A creature enters: every 'whenever a creature enters' card."""
-        self.crs.append(cr)
-        others = [c for c in self.crs if c is not cr]
-        dmg = 2 * self.has("Purphoros, God of the Forge") + self.has("Impact Tremors")
-        dmg += self.has("Warleader's Call")
-        dmg += sum(1 for c in others if c.name == "Molten Gatekeeper")
-        dmg += sum(2 for c in others if c.name == "Slash, Reptile Rampager")
-        self.drain(dmg)
-        for c in others:
-            if c.name in ("Gala Greeters", "Lita, Little Orphan Amphibian"):
-                used = self.alliance.setdefault(id(c), 0)
-                if used < 3:
+        self.creatures.append(new_creature)
+        others = [creature for creature in self.creatures if creature is not new_creature]
+        damage = (2 * self.count_permanent("Purphoros, God of the Forge")
+                  + self.count_permanent("Impact Tremors"))
+        damage += self.count_permanent("Warleader's Call")
+        damage += sum(1 for creature in others if creature.name == "Molten Gatekeeper")
+        damage += sum(2 for creature in others if creature.name == "Slash, Reptile Rampager")
+        self.drain(damage)
+        for creature in others:
+            if creature.name in ("Gala Greeters", "Lita, Little Orphan Amphibian"):
+                modes_used = self.alliance_modes_used.setdefault(id(creature), 0)
+                if modes_used < 3:
                     # Gala: Treasure (tapped), counter, life. Lita: counter, Food, scry.
-                    self.alliance[id(c)] = used + 1
-                    if c.name == "Gala Greeters" and used == 0:
-                        self.new_treasure_tapped += 1
-                    elif (c.name == "Gala Greeters") == (used == 1):
-                        c.counters += 1
-                    self.dilemma()
-        if self.has_cr("Captain Kathryn Janeway"):
-            for _ in range(self.has_cr("Captain Kathryn Janeway")):
-                if self.lib and is_land(self.lib[-1]):
-                    self.hand.append(self.lib.pop())
-                else:
-                    cr.counters += 1
-        power = cr.base + cr.counters
-        if power <= 2 and not self.vampire_used and any(
-                c.name == "Welcoming Vampire" for c in others):
-            self.vampire_used = True
+                    self.alliance_modes_used[id(creature)] = modes_used + 1
+                    is_gala = creature.name == "Gala Greeters"
+                    if is_gala and modes_used == 0:
+                        self.tapped_treasures_next_turn += 1
+                    elif is_gala == (modes_used == 1):
+                        creature.counters += 1
+                    self.face_dilemma()
+        for _ in range(self.count_creature("Captain Kathryn Janeway")):
+            # Explore: a land on top goes to your hand, else a +1/+1 counter.
+            if self.library and is_land(self.library[-1]):
+                self.hand.append(self.library.pop())
+            else:
+                new_creature.counters += 1
+        power = new_creature.base_power + new_creature.counters
+        if power <= 2 and not self.vampire_drew_this_turn and any(
+                creature.name == "Welcoming Vampire" for creature in others):
+            self.vampire_drew_this_turn = True
             self.draw()
-        if self.has("Kindred Discovery") and cr.officer():
-            self.draw(self.has("Kindred Discovery"))
+        if self.count_permanent("Kindred Discovery") and new_creature.is_officer():
+            self.draw(self.count_permanent("Kindred Discovery"))
         if self.phase != "main1" and power <= 2:
-            for c in others:
-                if c.name == "Mentor of the Meek" and len(self.hand) < 6 and self.pay(1, {}):
+            for creature in others:
+                if creature.name == "Mentor of the Meek" and len(self.hand) < 6 \
+                        and self.pay(1, {}):
                     self.draw()
 
     def landfall(self):
-        for _ in range(self.has("Retreat to Emeria")):
-            self.dilemma()
-            self.token("kor")
-        for _ in range(self.has("Retreat to Hagra")):
-            self.dilemma()
+        for _ in range(self.count_permanent("Retreat to Emeria")):
+            self.face_dilemma()
+            self.make_tokens("kor")
+        for _ in range(self.count_permanent("Retreat to Hagra")):
+            self.face_dilemma()
             self.drain(1)
-        for _ in range(self.has("Retreat to Kazandu")):
-            self.dilemma()
-            tgt = [c for c in self.crs if c.name == "Marath, Will of the Wild"] or self.crs
-            if tgt:
-                tgt[0].counters += 1
-        for c in list(self.crs):
-            if c.name == "M'Ress, Crew Coordinator":
-                self.token("officer", 2)
-        for _ in range(self.has("Shuttlecraft Galileo")):
-            self.token("officer")
+        for _ in range(self.count_permanent("Retreat to Kazandu")):
+            self.face_dilemma()
+            targets = ([creature for creature in self.creatures
+                        if creature.name == "Marath, Will of the Wild"] or self.creatures)
+            if targets:
+                targets[0].counters += 1
+        for creature in list(self.creatures):
+            if creature.name == "M'Ress, Crew Coordinator":
+                self.make_tokens("officer", 2)
+        for _ in range(self.count_permanent("Shuttlecraft Galileo")):
+            self.make_tokens("officer")
 
-    def put_land(self, name, tapped=None):
-        colors, t, _ = LAND_INFO[name]
+    def put_land_into_play(self, land_name, tapped=None):
+        colors, enters_tapped, _ = LAND_INFO[land_name]
         if tapped is None:
-            tapped = t
-        if self.has("Warp Speed"):
+            tapped = enters_tapped
+        if self.count_permanent("Warp Speed"):
             tapped = False
-        if name in SHOCK:
+        if land_name in SHOCK_LANDS:
             self.life -= 2
-        if name in SAC_LAND:
+        if land_name in SACRIFICE_LANDS:
             self.landfall()                  # the land itself enters first
-            want = [b for b in SAC_LAND[name] if b in self.lib]
-            if want:
-                b = self.pick_basic(want)
-                self.lib.remove(b)
-                self.put_land(b, tapped=True)
+            findable = [basic for basic in SACRIFICE_LANDS[land_name] if basic in self.library]
+            if findable:
+                basic = self.pick_basic(findable)
+                self.library.remove(basic)
+                self.put_land_into_play(basic, tapped=True)
                 self.life += 1
             return
-        self.lands.append([name, colors, tapped])
+        self.lands.append([land_name, colors, tapped])
         if not tapped:
-            self.add_land_src(name, colors)
+            self.add_land_mana(land_name, colors)
         self.landfall()
 
-    def pick_basic(self, names):
-        have = "".join(ln[1] for ln in self.lands)
-        return min(names, key=lambda b: (have.count(BASIC[b]) if b in BASIC else 9, b))
+    def colors_in_play(self):
+        return "".join(colors for _, colors, _ in self.lands)
 
-    def search(self, types, tapped):
+    def pick_basic(self, basic_names):
+        """The basic whose color you have least of."""
+        colors = self.colors_in_play()
+        return min(basic_names, key=lambda basic: (
+            colors.count(BASIC_LANDS[basic]) if basic in BASIC_LANDS else 9, basic))
+
+    def search_for_land(self, land_types, tapped):
         """Ramp spell: put the best land with one of these basic types into play."""
-        have = "".join(ln[1] for ln in self.lands) + ("W" * 9 if self.lantern() else "")
-        cands = [n for n in set(self.lib)
-                 if is_land(n) and any(t in LAND_INFO[n][2] for t in types)]
-        if not cands:
+        colors = self.colors_in_play() + ("W" * 9 if self.has_lantern() else "")
+        candidates = [name for name in set(self.library) if is_land(name)
+                      and any(land_type in LAND_INFO[name][2] for land_type in land_types)]
+        if not candidates:
             return
         # Most new colors first, then lands that don't enter tapped on their own.
-        best = max(cands, key=lambda n: (sum(1 for c in LAND_INFO[n][0] if c not in have),
-                                        len(LAND_INFO[n][0]), not LAND_INFO[n][1], n))
-        self.lib.remove(best)
-        self.rng.shuffle(self.lib)
-        self.put_land(best, tapped=tapped or LAND_INFO[best][1])
+        best = max(candidates, key=lambda name: (
+            sum(1 for color in LAND_INFO[name][0] if color not in colors),
+            len(LAND_INFO[name][0]), not LAND_INFO[name][1], name))
+        self.library.remove(best)
+        self.rng.shuffle(self.library)
+        self.put_land_into_play(best, tapped=tapped or LAND_INFO[best][1])
 
     # ------------------------------------------------------------ casting
-    def castable(self, name):
-        if name in DEAD or name not in COST or is_land(name):
+    def castable(self, card_name):
+        if card_name in HELD_CARDS or card_name not in COST or is_land(card_name):
             return False
-        if name in FODDER:
+        if card_name in DILEMMA_INSTANTS:
             return False
-        if name == "Akroma's Will" or name == "Exsanguinate":
+        if card_name in ("Akroma's Will", "Exsanguinate"):
             return False
-        if name == "Springleaf Parade":
-            return self.can(name, extra=2)
-        if name == "Jeska's Will":
-            return self.sisko_on() and self.can(name) and len(self.hand) >= 3
-        if name in ("Farseek", "Nature's Lore", "Three Visits"):
-            types = ("Forest",) if name != "Farseek" else ("Plains", "Island", "Swamp", "Mountain")
-            if not any(is_land(n) and any(t in LAND_INFO[n][2] for t in types) for n in self.lib):
-                return False
-        return self.can(name)
-
-    def prio(self, n):
-        if n == COMMANDER and self.o.get("sisko_first"):
-            return 99
-        return PRIORITY.get(n, 0)
-
-    def sisko_on(self):
-        return any(c.name == COMMANDER for c in self.crs)
-
-    def cast_loop(self, only=None, min_prio=0):
-        while True:
-            opts = [n for n in set(self.hand + self.impulse) if
-                    (only is None or n in only) and self.prio(n) >= min_prio
-                    and self.castable(n)]
-            if not self.sisko_on() and self.sisko is None and (only is None or COMMANDER in only) \
-                    and self.can(COMMANDER):
-                opts.append(COMMANDER)
-            if not opts:
-                return
-            n = max(opts, key=lambda n: (self.prio(n), MV.get(n, 0), n))
-            g, p, x = COST[n]
-            extra = 0
-            if n == "Springleaf Parade":
-                extra = self.mana() - g - sum(p.values())
-            if not self.pay(g + extra, p, n in OFFICER_SPELLS):
-                return
-            if n != COMMANDER:
-                (self.impulse if n in self.impulse else self.hand).remove(n)
-            self.cast(n, x=extra)
-
-    def cast(self, n, x=0, free=False):
-        """Cast triggers, then the card itself."""
-        creature = n in CREATURE
-        if creature or n in SPACECRAFT:
-            for c in list(self.crs):
-                if c.name == "Captain Jean-Luc Picard":
-                    self.token("officer")
-        if not creature:
-            for c in list(self.crs):
-                if c.name == "Academy Instructor":
-                    self.token("officer")
-                elif c.name == "Third Path Iconoclast":
-                    self.token("soldier")
-        self.say(f"cast {n}" + (" (free)" if free else ""))
-        self.resolve(n, x)
-
-    def resolve(self, n, x=0):
-        if n in CREATURE:
-            base, types = CREATURE[n]
-            cr = Cr(n, base, types)
-            if n == "Marath, Will of the Wild":
-                cr.counters = 3
-            if n == COMMANDER:
-                self.sisko = self.sisko or self.turn
-            self.enter(cr)
-            if n == "Captain James T. Kirk":
-                self.kirk(cr)
-            if n == "Warren Warleader" and self.pay(2, {}):
-                self.token_copy_warren()
-            if n in DAMAGE:
-                self.first_dmg = self.first_dmg or self.turn
-            return
-        if n in ROCKS or n == "Sol Ring":
-            self.perms[n] = self.has(n) + 1
-            if n == "Sol Ring":
-                self.pool += [Src("", 0, "rock"), Src("", 0, "rock")]
+        if card_name == "Springleaf Parade":
+            return self.can_pay_for(card_name, extra_generic=2)
+        if card_name == "Jeska's Will":
+            return self.sisko_in_play() and self.can_pay_for(card_name) and len(self.hand) >= 3
+        if card_name in LAND_RAMP_SPELLS:
+            if card_name == "Farseek":
+                land_types = ("Plains", "Island", "Swamp", "Mountain")
             else:
-                self.pool.append(Src(ANY, 0, "rock"))
-            if n == "Chromatic Lantern":
-                for s in self.pool:
-                    if s.kind == "land":
-                        s.colors = ANY
+                land_types = ("Forest",)
+            if not any(is_land(name) and any(land_type in LAND_INFO[name][2]
+                                              for land_type in land_types)
+                       for name in self.library):
+                return False
+        return self.can_pay_for(card_name)
+
+    def priority(self, card_name):
+        if card_name == COMMANDER and self.options.get("sisko_first"):
+            return 99
+        return PRIORITY.get(card_name, 0)
+
+    def cast_loop(self, only=None, min_priority=0):
+        """Cast the highest-priority card you can afford, until there's none."""
+        while True:
+            choices = [name for name in set(self.hand + self.impulse_cards)
+                       if (only is None or name in only)
+                       and self.priority(name) >= min_priority and self.castable(name)]
+            if not self.sisko_in_play() and self.sisko_turn is None \
+                    and (only is None or COMMANDER in only) and self.can_pay_for(COMMANDER):
+                choices.append(COMMANDER)
+            if not choices:
+                return
+            card_name = max(choices, key=lambda name: (self.priority(name),
+                                                       MANA_VALUE.get(name, 0), name))
+            generic, colored_pips, _ = COST[card_name]
+            x_value = 0
+            if card_name == "Springleaf Parade":
+                x_value = self.mana_available() - generic - sum(colored_pips.values())
+            if not self.pay(generic + x_value, colored_pips, card_name in OFFICER_SPELLS):
+                return
+            if card_name != COMMANDER:
+                zone = self.impulse_cards if card_name in self.impulse_cards else self.hand
+                zone.remove(card_name)
+            self.cast(card_name, x_value=x_value)
+
+    def cast(self, card_name, x_value=0, free=False):
+        """Cast triggers, then the card itself."""
+        is_creature = card_name in CREATURE_INFO
+        if is_creature or card_name in SPACECRAFT:
+            for creature in list(self.creatures):
+                if creature.name == "Captain Jean-Luc Picard":
+                    self.make_tokens("officer")
+        if not is_creature:
+            for creature in list(self.creatures):
+                if creature.name == "Academy Instructor":
+                    self.make_tokens("officer")
+                elif creature.name == "Third Path Iconoclast":
+                    self.make_tokens("soldier")
+        self.note(f"cast {card_name}" + (" (free)" if free else ""))
+        self.resolve(card_name, x_value)
+
+    def add_permanent(self, card_name):
+        self.permanents[card_name] = self.count_permanent(card_name) + 1
+
+    def resolve(self, card_name, x_value=0):
+        if card_name in CREATURE_INFO:
+            base_power, types = CREATURE_INFO[card_name]
+            creature = Creature(card_name, base_power, types)
+            if card_name == "Marath, Will of the Wild":
+                creature.counters = 3
+            if card_name == COMMANDER:
+                self.sisko_turn = self.sisko_turn or self.turn
+            self.creature_enters(creature)
+            if card_name == "Captain James T. Kirk":
+                self.kirk_trigger()
+            if card_name == "Warren Warleader" and self.pay(2, {}):
+                self.make_warren_offspring()
+            if card_name in DAMAGE_CARDS:
+                self.first_damage_card_turn = self.first_damage_card_turn or self.turn
             return
-        if n == "Farseek":
-            self.search(("Plains", "Island", "Swamp", "Mountain"), tapped=True)
+        if card_name in MANA_ROCKS:
+            self.add_permanent(card_name)
+            if card_name == "Sol Ring":
+                self.mana_pool += [ManaSource("", 0, "rock"), ManaSource("", 0, "rock")]
+            else:
+                self.mana_pool.append(ManaSource(ANY_COLOR, 0, "rock"))
+            if card_name == "Chromatic Lantern":
+                for source in self.mana_pool:
+                    if source.kind == "land":
+                        source.colors = ANY_COLOR
             return
-        if n in ("Nature's Lore", "Three Visits"):
-            self.search(("Forest",), tapped=False)
+        if card_name == "Farseek":
+            self.search_for_land(("Plains", "Island", "Swamp", "Mountain"), tapped=True)
             return
-        if n == "Jeska's Will":
-            self.dilemma()
-            for _ in range(OPP_HAND):
-                self.pool.append(Src("R", 0, "temp"))
+        if card_name in ("Nature's Lore", "Three Visits"):
+            self.search_for_land(("Forest",), tapped=False)
+            return
+        if card_name == "Jeska's Will":
+            self.face_dilemma()
+            for _ in range(OPPONENT_HAND_SIZE):
+                self.mana_pool.append(ManaSource("R", 0, "temporary"))
             for _ in range(3):
-                if self.lib:
-                    self.impulse.append(self.lib.pop())
+                if self.library:
+                    self.impulse_cards.append(self.library.pop())
             return
-        if n == "Springleaf Parade":
-            self.perms[n] = self.has(n) + 1
-            self.token("shifter", x)
+        if card_name == "Springleaf Parade":
+            self.add_permanent(card_name)
+            self.make_tokens("shapeshifter", x_value)
             return
-        if n in SPACECRAFT:
-            self.perms[n] = self.has(n) + 1
-            if n == "U.S.S. Enterprise-A, Free Spirit":
-                self.token("officer", 3)
+        if card_name in SPACECRAFT:
+            self.add_permanent(card_name)
+            if card_name == "U.S.S. Enterprise-A, Free Spirit":
+                self.make_tokens("officer", 3)
             return
-        if n == "Kaya, Geist Hunter":
-            self.kaya = 3
+        if card_name == "Kaya, Geist Hunter":
+            self.kaya_loyalty = 3
             return
-        if n in FODDER:
-            self.dilemma()
-            if n == "Witherbloom Charm":
-                tok = [c for c in self.crs if c.token and c.tapped] or [c for c in self.crs if c.token]
-                if tok:
-                    self.crs.remove(tok[0])
+        if card_name in DILEMMA_INSTANTS:
+            self.face_dilemma()
+            if card_name == "Witherbloom Charm":
+                tokens = ([creature for creature in self.creatures
+                           if creature.is_token and creature.tapped]
+                          or [creature for creature in self.creatures if creature.is_token])
+                if tokens:
+                    self.creatures.remove(tokens[0])
                     self.draw(2)
             return
-        if n == "Akroma's Will":
-            self.dilemma()
+        if card_name == "Akroma's Will":
+            self.face_dilemma()
             return
-        if n == "Warp Speed":
-            self.perms[n] = self.has(n) + 1
-            basics = [b for b in BASIC if b in self.lib]
+        if card_name == "Warp Speed":
+            self.add_permanent(card_name)
+            basics = [basic for basic in BASIC_LANDS if basic in self.library]
             if basics:
-                b = self.pick_basic(basics)
-                self.lib.remove(b)
-                self.hand.append(b)
-            return
-        if n == "Skullclamp":
-            self.perms[n] = self.has(n) + 1
+                basic = self.pick_basic(basics)
+                self.library.remove(basic)
+                self.hand.append(basic)
             return
         # Every other noncreature permanent just sits there and is read by name.
-        self.perms[n] = self.has(n) + 1
-        if n in DAMAGE:
-            self.first_dmg = self.first_dmg or self.turn
+        self.add_permanent(card_name)
+        if card_name in DAMAGE_CARDS:
+            self.first_damage_card_turn = self.first_damage_card_turn or self.turn
 
-    def token_copy_warren(self):
-        c = Cr("Warren Warleader", 1, {"Rabbit", "Knight"}, token=True)
+    def make_warren_offspring(self):
+        offspring = Creature("Warren Warleader", 1, {"Rabbit", "Knight"}, is_token=True)
         self.stats["tokens"] += 1
-        self.enter(c)
+        self.creature_enters(offspring)
 
-    def kirk(self, cr):
+    def kirk_trigger(self):
         """Kirk enters or attacks: choose a mode (all three with an empty hand)."""
-        self.dilemma()
-        self.token("officer")
+        self.face_dilemma()
+        self.make_tokens("officer")
         if not self.hand:
             self.draw()
             self.kirk_pump += 1
 
     # ------------------------------------------------------------ lands
-    def land_drop(self):
-        lands = [n for n in self.hand if is_land(n)]
-        if not lands:
+    def play_land_from_hand(self):
+        lands_in_hand = [name for name in self.hand if is_land(name)]
+        if not lands_in_hand:
             return False
-        untapped = [n for n in lands if not LAND_INFO[n][1] or self.has("Warp Speed")]
-        tapped = [n for n in lands if n not in untapped]
-        have = "".join(ln[1] for ln in self.lands)
+        untapped = [name for name in lands_in_hand
+                    if not LAND_INFO[name][1] or self.count_permanent("Warp Speed")]
+        tapped = [name for name in lands_in_hand if name not in untapped]
+        colors = self.colors_in_play()
 
-        def new_colors(n):
-            return sum(1 for c in LAND_INFO[n][0] if c not in have)
+        def new_colors(land_name):
+            return sum(1 for color in LAND_INFO[land_name][0] if color not in colors)
+
+        def something_to_cast():
+            return (any(self.castable(name) for name in set(self.hand)
+                        if PRIORITY.get(name, 0) >= 50)
+                    or (self.sisko_turn is None and self.can_pay_for(COMMANDER)))
 
         pick = None
         if untapped and tapped:
             # Play untapped only if one more mana now lets you cast something.
-            self.pool.append(Src(ANY, 0, "probe"))
-            now_more = any(self.castable(n) for n in set(self.hand) if PRIORITY.get(n, 0) >= 50) \
-                or (self.sisko is None and self.can(COMMANDER))
-            self.pool.pop()
-            before = any(self.castable(n) for n in set(self.hand) if PRIORITY.get(n, 0) >= 50) \
-                or (self.sisko is None and self.can(COMMANDER))
-            if now_more and not before:
-                pick = max(untapped, key=lambda n: (new_colors(n), len(LAND_INFO[n][0]), n))
+            self.mana_pool.append(ManaSource(ANY_COLOR, 0, "probe"))
+            castable_with_one_more = something_to_cast()
+            self.mana_pool.pop()
+            castable_now = something_to_cast()
+            if castable_with_one_more and not castable_now:
+                pick = max(untapped, key=lambda name: (new_colors(name),
+                                                       len(LAND_INFO[name][0]), name))
         if pick is None:
-            pool = tapped or untapped
-            pick = max(pool, key=lambda n: (n in SAC_LAND and self.landfall_count() > 0,
-                                            new_colors(n), len(LAND_INFO[n][0]), n))
+            options = tapped or untapped
+            pick = max(options, key=lambda name: (
+                name in SACRIFICE_LANDS and self.landfall_card_count() > 0,
+                new_colors(name), len(LAND_INFO[name][0]), name))
         self.hand.remove(pick)
-        self.say(f"land {pick}")
-        self.put_land(pick)
+        self.note(f"land {pick}")
+        self.put_land_into_play(pick)
         return True
 
-    def landfall_count(self):
-        return sum(self.has(n) for n in LANDFALL) + self.has_cr("M'Ress, Crew Coordinator")
+    def landfall_card_count(self):
+        return (sum(self.count_permanent(name) for name in LANDFALL_CARDS)
+                + self.count_creature("M'Ress, Crew Coordinator"))
 
     # ------------------------------------------------------------ the turn
     def run(self, turns):
-        res = {"win": None}
-        for t in range(1, turns + 1):
-            self.turn = t
+        result = {"win": None}
+        for turn in range(1, turns + 1):
+            self.turn = turn
             self.play_turn()
-            self.say(f"end: opponents {self.opp}, {len(self.crs)} creatures "
-                     f"({self.officers()} Officers), {len(self.lands)} lands, hand {len(self.hand)}")
-            dealt = sum(OPP_LIFE - max(0, v) for v in self.opp)
-            self.stats["dmg"].append(dealt)
-            self.stats["dil"].append(self.dil)
-            if t == 4:
+            self.note(f"end: opponents {self.opponent_life}, {len(self.creatures)} creatures "
+                      f"({self.officer_count()} Officers), {len(self.lands)} lands, "
+                      f"hand {len(self.hand)}")
+            damage_dealt = sum(OPPONENT_LIFE - max(0, life) for life in self.opponent_life)
+            self.stats["damage"].append(damage_dealt)
+            self.stats["dilemmas"].append(self.dilemmas)
+            if turn == 4:
                 self.stats["lands_t4"] = len(self.lands)
-            if not self.alive() and res["win"] is None:
-                res["win"] = t
+            if not self.living_opponents() and result["win"] is None:
+                result["win"] = turn
                 break
-        res.update(self.stats)
-        res["sisko"] = self.sisko or 99
-        res["first_dmg"] = self.first_dmg or 99
-        res["log"] = self.log
-        return res
+        result.update(self.stats)
+        result["sisko"] = self.sisko_turn or 99
+        result["first_damage_card"] = self.first_damage_card_turn or 99
+        result["log"] = self.log
+        return result
 
     def play_turn(self):
-        self.dil = 0
-        self.alliance = {}
-        self.vampire_used = False
-        self.kaya_double = False
+        self.dilemmas = 0
+        self.alliance_modes_used = {}
+        self.vampire_drew_this_turn = False
+        self.kaya_doubling = False
         self.kirk_pump = 0
-        self.impulse = []
-        self.new_treasure_tapped = 0
+        self.impulse_cards = []
+        self.tapped_treasures_next_turn = 0
         self.phase = "main1"
-        for c in self.crs:
-            c.sick = False
-            c.tapped = False
-        for ln in self.lands:
-            ln[2] = False
+        for creature in self.creatures:
+            creature.summoning_sick = False
+            creature.tapped = False
+        for land in self.lands:
+            land[2] = False
         self.draw()
-        self.build_pool()
+        self.build_mana_pool()
         # Upkeep: Etherwrought Page drains 1.
-        for _ in range(self.has("Etherwrought Page")):
-            self.dilemma()
+        for _ in range(self.count_permanent("Etherwrought Page")):
+            self.face_dilemma()
             self.drain(1)
         # First main phase: Black Market Connections.
-        for _ in range(self.has("Black Market Connections")):
-            self.dilemma()
-            self.treasure += 1
-            self.pool.append(Src(ANY, 2, "treasure"))
+        for _ in range(self.count_permanent("Black Market Connections")):
+            self.face_dilemma()
+            self.treasures += 1
+            self.mana_pool.append(ManaSource(ANY_COLOR, 2, "treasure"))
             if self.life > 12:
                 self.life -= 3
                 self.draw()
             if self.life > 12:
                 self.life -= 3
-                self.token("merc")
-        drops = 1 + self.has_cr("Captain Kathryn Janeway")
+                self.make_tokens("mercenary")
+        land_drops = 1 + self.count_creature("Captain Kathryn Janeway")
         # Landfall cards first if they're castable before the land drop.
-        self.cast_loop(only=LANDFALL | {"Captain Kathryn Janeway"})
-        for _ in range(drops):
-            if self.land_drop():
-                drops -= 1
+        self.cast_loop(only=LANDFALL_CARDS | {"Captain Kathryn Janeway"})
+        for _ in range(land_drops):
+            if self.play_land_from_hand():
+                land_drops -= 1
             self.cast_loop()
-        for n in list(self.impulse):
-            if is_land(n) and drops > 0:
-                self.impulse.remove(n)
-                self.put_land(n)
-                drops -= 1
+        for card_name in list(self.impulse_cards):
+            if is_land(card_name) and land_drops > 0:
+                self.impulse_cards.remove(card_name)
+                self.put_land_into_play(card_name)
+                land_drops -= 1
         self.cast_loop()
         self.combat()
         self.phase = "main2"
-        self.main2()
+        self.second_main_phase()
         self.phase = "end"
         self.end_step()
 
     def combat(self):
         # Dreamshackle Geist: "doesn't untap" on one of your untapped creatures.
-        self.dilemma(self.has_cr("Dreamshackle Geist"))
+        self.face_dilemma(self.count_creature("Dreamshackle Geist"))
         # Pip-Boy: equip a creature that can attack.
-        if self.has("Pip-Boy 3000") and (self.pip is None or self.pip not in self.crs):
-            ready = [c for c in self.crs if not c.sick and not c.tapped and c.name != COMMANDER
-                     and c.name not in DORKS]
+        if self.count_permanent("Pip-Boy 3000") and (
+                self.pip_boy_holder is None or self.pip_boy_holder not in self.creatures):
+            ready = [creature for creature in self.creatures
+                     if not creature.summoning_sick and not creature.tapped
+                     and creature.name != COMMANDER and creature.name not in MANA_CREATURES]
             if ready and self.pay(2, {}):
-                self.pip = max(ready, key=lambda c: c.base + c.counters)
-        att = [c for c in self.crs if not c.sick and not c.tapped and c.name != COMMANDER
-               and c.name not in DORKS and self.power(c) > 0]
-        if not att:
+                self.pip_boy_holder = max(ready, key=lambda creature: creature.base_power
+                                          + creature.counters)
+        attackers = [creature for creature in self.creatures
+                     if not creature.summoning_sick and not creature.tapped
+                     and creature.name != COMMANDER and creature.name not in MANA_CREATURES
+                     and self.power(creature) > 0]
+        if not attackers:
             return
-        for c in att:
-            c.tapped = True                  # attacking taps them: no mana from them now
+        for creature in attackers:
+            creature.tapped = True           # attacking taps them: no mana from them now
         # "Whenever you attack" and attack triggers.
         pump = 0
-        for c in [c for c in self.crs if c.name == "Warren Warleader"]:
-            self.dilemma()
-            if len(att) >= 4:
+        for creature in [creature for creature in self.creatures
+                         if creature.name == "Warren Warleader"]:
+            self.face_dilemma()
+            if len(attackers) >= 4:
                 pump += 1
             else:
-                r = self.token("rabbit")
-                for t in r:
-                    t.tapped = True
-                att += r
-        for _ in range(self.has("Stable Wormhole")):
-            self.put_land("New Planet")
-        if self.has("Curse of Opulence"):
-            self.gold += 1
-            self.pool.append(Src(ANY, 2, "gold"))
-        for c in [c for c in att if c.name == "Captain James T. Kirk"]:
-            self.kirk(c)
-        for c in [c for c in att if c.name == "Slash, Reptile Rampager"]:
-            self.token("mutant")
-        for c in [c for c in att if c.name == "Arabella, Abandoned Doll"]:
-            self.drain(sum(1 for x in self.crs if self.power(x) <= 2))
-        if self.pip in att:
-            self.dilemma()
-            spent = [s for s in self.pool if s.kind == "land" and s.used]
-            for s in spent[:2]:                  # Check Map: untap two lands
-                s.used = False
-        if self.has("Kindred Discovery"):
-            self.draw(self.has("Kindred Discovery") * sum(1 for c in att if c.officer()))
+                rabbits = self.make_tokens("rabbit")
+                for rabbit in rabbits:
+                    rabbit.tapped = True
+                attackers += rabbits
+        for _ in range(self.count_permanent("Stable Wormhole")):
+            self.put_land_into_play("New Planet")
+        if self.count_permanent("Curse of Opulence"):
+            self.gold_tokens += 1
+            self.mana_pool.append(ManaSource(ANY_COLOR, 2, "gold"))
+        for creature in attackers:
+            if creature.name == "Captain James T. Kirk":
+                self.kirk_trigger()
+        for creature in attackers:
+            if creature.name == "Slash, Reptile Rampager":
+                self.make_tokens("mutant")
+        for creature in attackers:
+            if creature.name == "Arabella, Abandoned Doll":
+                self.drain(sum(1 for other in self.creatures if self.power(other) <= 2))
+        if self.pip_boy_holder in attackers:
+            self.face_dilemma()
+            spent_lands = [source for source in self.mana_pool
+                           if source.kind == "land" and source.spent]
+            for source in spent_lands[:2]:   # Check Map: untap two lands
+                source.spent = False
+        if self.count_permanent("Kindred Discovery"):
+            self.draw(self.count_permanent("Kindred Discovery")
+                      * sum(1 for creature in attackers if creature.is_officer()))
         # Purphoros: spare mana into +1/+0.
-        if self.has("Purphoros, God of the Forge") and len(att) >= 4:
+        if self.count_permanent("Purphoros, God of the Forge") and len(attackers) >= 4:
             while self.pay(2, {"R": 1}):
                 pump += 1
         pump += self.kirk_pump
-        dmg = self.attack_damage(att, pump)
-        self.say(f"attack with {len(att)} for {dmg}")
-        if "Akroma's Will" in self.hand and self.can("Akroma's Will"):
-            need = sum(max(0, v) for v in self.opp)
-            lethal_now = dmg >= need
-            if (not lethal_now and 2 * dmg >= need) or (self.turn >= 7 and dmg >= 12):
+        damage = self.attack_damage(attackers, pump)
+        self.note(f"attack with {len(attackers)} for {damage}")
+        if "Akroma's Will" in self.hand and self.can_pay_for("Akroma's Will"):
+            life_left = sum(max(0, life) for life in self.opponent_life)
+            lethal_already = damage >= life_left
+            if (not lethal_already and 2 * damage >= life_left) or (
+                    self.turn >= 7 and damage >= 12):
                 self.hand.remove("Akroma's Will")
-                g, p, _ = COST["Akroma's Will"]
-                self.pay(g, p)
+                generic, colored_pips, _ = COST["Akroma's Will"]
+                self.pay(generic, colored_pips)
                 self.cast("Akroma's Will")
-                dmg *= 2
-        self.combat_damage(dmg)
-        if any(c.name == "Captain Janeway, Endgame" for c in self.crs):
-            hits = min(len(self.alive()) or 1, sum(1 for c in att if c.officer()))
-            for _ in range(hits * self.has_cr("Captain Janeway, Endgame")):
+                damage *= 2
+        self.combat_damage(damage)
+        if any(creature.name == "Captain Janeway, Endgame" for creature in self.creatures):
+            players_hit = min(len(self.living_opponents()) or 1,
+                              sum(1 for creature in attackers if creature.is_officer()))
+            for _ in range(players_hit * self.count_creature("Captain Janeway, Endgame")):
                 self.draw()
-                self.token("officer")
+                self.make_tokens("officer")
 
-    def power(self, c):
-        p = c.base + c.counters
-        if c.name == "Academy Instructor":
-            p += sum(1 for x in self.crs if x.token and x.officer())
-        p += sum(1 for x in self.crs if x.name == "Captain Jean-Luc Picard" and x is not c)
-        p += self.has("Warleader's Call")
-        return p
+    def power(self, creature):
+        power = creature.base_power + creature.counters
+        if creature.name == "Academy Instructor":
+            power += sum(1 for other in self.creatures if other.is_token and other.is_officer())
+        power += sum(1 for other in self.creatures
+                     if other.name == "Captain Jean-Luc Picard" and other is not creature)
+        power += self.count_permanent("Warleader's Call")
+        return power
 
-    def attack_damage(self, att, pump):
-        total = sum(self.power(c) + pump for c in att)
-        if self.has("Shared Animosity"):
-            sig = {}
-            for c in att:
-                key = "*" if c.change else c.types
-                sig[key] = sig.get(key, 0) + 1
-            chg = sig.get("*", 0)
-            for c in att:
-                if c.change:
-                    share = len(att) - 1
-                elif not c.types:
-                    share = chg
+    def attack_damage(self, attackers, pump):
+        total = sum(self.power(creature) + pump for creature in attackers)
+        if self.count_permanent("Shared Animosity"):
+            # Count attackers by type set; changelings share a type with everyone.
+            attackers_by_types = {}
+            for creature in attackers:
+                key = "changeling" if creature.changeling else creature.types
+                attackers_by_types[key] = attackers_by_types.get(key, 0) + 1
+            changelings = attackers_by_types.get("changeling", 0)
+            for creature in attackers:
+                if creature.changeling:
+                    sharing = len(attackers) - 1
+                elif not creature.types:
+                    sharing = changelings
                 else:
-                    share = sum(k for t, k in sig.items() if t != "*" and t & c.types) - 1 + chg
-                total += share * self.has("Shared Animosity")
+                    sharing = sum(count for types, count in attackers_by_types.items()
+                                  if types != "changeling" and types & creature.types)
+                    sharing += changelings - 1
+                total += sharing * self.count_permanent("Shared Animosity")
         return total
 
-    def main2(self):
+    def second_main_phase(self):
         # Picard: tap seven Officers that didn't attack, fetch a Spacecraft.
-        if self.has_cr("Captain Jean-Luc Picard"):
-            free_off = [c for c in self.crs if c.officer() and not c.tapped]
-            ship = next((s for s in SPACECRAFT if s in self.lib), None)
-            if ship and len(free_off) >= 7:
-                for c in free_off[:7]:
-                    c.tapped = True
-                self.lib.remove(ship)
-                self.say(f"Picard fetches {ship}")
+        if self.count_creature("Captain Jean-Luc Picard"):
+            untapped_officers = [creature for creature in self.creatures
+                                 if creature.is_officer() and not creature.tapped]
+            ship = next((name for name in SPACECRAFT if name in self.library), None)
+            if ship and len(untapped_officers) >= 7:
+                for creature in untapped_officers[:7]:
+                    creature.tapped = True
+                self.library.remove(ship)
+                self.note(f"Picard fetches {ship}")
                 if ship == "U.S.S. Enterprise-A, Free Spirit":
-                    self.crs.append(Cr(ship, 5, set()))
-                    self.token("officer", 3)
+                    self.creatures.append(Creature(ship, 5, set()))
+                    self.make_tokens("officer", 3)
                 else:
-                    self.crs.append(Cr(ship, 3, set()))
-                    self.perms[ship] = self.has(ship) + 1
+                    self.creatures.append(Creature(ship, 3, set()))
+                    self.add_permanent(ship)
         # Kaya: double the end-step tokens, or a counter on a token.
-        if self.kaya is not None:
-            if self.kaya >= 2 and self.dil >= 3 and self.sisko_on():
-                self.kaya -= 2
-                self.kaya_double = True
+        if self.kaya_loyalty is not None:
+            if self.kaya_loyalty >= 2 and self.dilemmas >= 3 and self.sisko_in_play():
+                self.kaya_loyalty -= 2
+                self.kaya_doubling = True
             else:
-                self.kaya += 1
+                self.kaya_loyalty += 1
         # Sisko's ability.
-        s = next((c for c in self.crs if c.name == COMMANDER and not c.sick and not c.tapped), None)
-        if s:
-            s.tapped = True                  # {T} is part of the cost: no mana from Sisko himself
-            if not (self.officers() >= 2
+        sisko = next((creature for creature in self.creatures if creature.name == COMMANDER
+                      and not creature.summoning_sick and not creature.tapped), None)
+        if sisko:
+            sisko.tapped = True              # {T} is part of the cost: no mana from Sisko himself
+            if not (self.officer_count() >= 2
                     and self.pay(2, {"W": 1, "U": 1, "B": 1, "R": 1, "G": 1}, True)):
-                s.tapped = False
-                s = None
-        if s:
-            top = [self.lib.pop() for _ in range(min(5, len(self.lib)))]
-            k = self.officers()
-            hits = [n for n in top if not is_land(n) and n not in DEAD and MV.get(n, 99) <= k
-                    and not COST[n][2] and n not in ("Akroma's Will",)]
-            self.say(f"Sisko flips {top}, casts {hits}")
-            for n in sorted(hits, key=lambda n: -PRIORITY.get(n, 0)):
-                self.cast(n, free=True)
+                sisko.tapped = False
+                sisko = None
+        if sisko:
+            top_five = [self.library.pop() for _ in range(min(5, len(self.library)))]
+            officers = self.officer_count()
+            free_casts = [name for name in top_five
+                          if not is_land(name) and name not in HELD_CARDS
+                          and MANA_VALUE.get(name, 99) <= officers
+                          and not COST[name][2] and name != "Akroma's Will"]
+            self.note(f"Sisko flips {top_five}, casts {free_casts}")
+            for name in sorted(free_casts, key=lambda name: -PRIORITY.get(name, 0)):
+                self.cast(name, free=True)
         # Marath: X=1 at a time, each one a dilemma and a 1/1.
-        for c in [c for c in self.crs if c.name == "Marath, Will of the Wild"]:
-            while c.counters > 1 and self.pay(1, {}):
-                c.counters -= 1
-                self.dilemma()
-                self.token("elemental")
+        for marath in [creature for creature in self.creatures
+                       if creature.name == "Marath, Will of the Wild"]:
+            while marath.counters > 1 and self.pay(1, {}):
+                marath.counters -= 1
+                self.face_dilemma()
+                self.make_tokens("elemental")
         self.cast_loop()
-        self.cast_loop(min_prio=0)
+        self.cast_loop(min_priority=0)
         # Exsanguinate: when it kills everyone left, or for 8 or more.
         if "Exsanguinate" in self.hand:
-            x = self.mana() - 2
-            need = max([self.opp[i] for i in self.alive()] or [0])
-            if x >= 1 and (x >= need or x >= 8) and self.pay(x, {"B": 2}):
+            x_value = self.mana_available() - 2
+            highest_life = max([self.opponent_life[index] for index in self.living_opponents()]
+                               or [0])
+            if x_value >= 1 and (x_value >= highest_life or x_value >= 8) \
+                    and self.pay(x_value, {"B": 2}):
                 self.hand.remove("Exsanguinate")
                 self.cast("Exsanguinate")
-                self.drain(x)
+                self.drain(x_value)
         # Modal instants for one more dilemma, if something pays off dilemmas.
-        if not self.o.get("hold_interaction") and (
-                self.sisko_on() or self.has_cr("Elim Garak, Simple Tailor")
-                or self.has_cr("Seven of Nine") or self.has_cr("The Caretaker")):
-            for n in sorted((n for n in self.hand if n in FODDER), key=lambda n: MV[n]):
-                if FODDER[n] and not self.crs:
+        if not self.options.get("hold_interaction") and (
+                self.sisko_in_play() or self.count_creature("Elim Garak, Simple Tailor")
+                or self.count_creature("Seven of Nine") or self.count_creature("The Caretaker")):
+            instants = sorted((name for name in self.hand if name in DILEMMA_INSTANTS),
+                              key=lambda name: MANA_VALUE[name])
+            for name in instants:
+                if DILEMMA_INSTANTS[name] and not self.creatures:
                     continue
-                g, p, _ = COST[n]
-                extra = 1 if n == "Final Showdown" else 0
-                if self.pay(g + extra, p):
-                    self.hand.remove(n)
-                    self.cast(n)
+                generic, colored_pips, _ = COST[name]
+                spree_cost = 1 if name == "Final Showdown" else 0
+                if self.pay(generic + spree_cost, colored_pips):
+                    self.hand.remove(name)
+                    self.cast(name)
         # Skullclamp: a spare token and {1} for two cards.
-        if self.has("Skullclamp"):
+        if self.count_permanent("Skullclamp"):
             while len(self.hand) < 5:
-                tok = [c for c in self.crs if c.token and c.base + c.counters <= 1]
-                if not tok or not self.pay(1, {}):
+                small_tokens = [creature for creature in self.creatures if creature.is_token
+                                and creature.base_power + creature.counters <= 1]
+                if not small_tokens or not self.pay(1, {}):
                     break
-                self.crs.remove(tok[0])
+                self.creatures.remove(small_tokens[0])
                 self.draw(2)
 
     def end_step(self):
-        if self.has_cr("The Caretaker") and self.dil > 0:
-            # Free nonland card off an opponent's library: half creatures.
-            if self.rng.random() < 0.45:
-                self.cast_generic(creature=True)
-            else:
-                self.cast_generic(creature=False)
-        n = self.dil if self.sisko_on() else 0
-        if n:
-            self.say(f"Sisko end step: {self.dil} dilemmas" + (" x2 (Kaya)" if self.kaya_double else ""))
-            self.token("officer", n)
-        self.treasure += self.new_treasure_tapped
+        if self.count_creature("The Caretaker") and self.dilemmas > 0:
+            # Free nonland card off an opponent's library: about half are creatures.
+            self.cast_stolen_card(is_creature=self.rng.random() < 0.45)
+        officers_to_make = self.dilemmas if self.sisko_in_play() else 0
+        if officers_to_make:
+            self.note(f"Sisko end step: {self.dilemmas} dilemmas"
+                      + (" x2 (Kaya)" if self.kaya_doubling else ""))
+            self.make_tokens("officer", officers_to_make)
+        self.treasures += self.tapped_treasures_next_turn
         # Cleanup: discard down to seven, dead cards and extra lands first.
         while len(self.hand) > HAND_LIMIT:
-            nl = sum(1 for n in self.hand if is_land(n))
+            lands_in_hand = sum(1 for name in self.hand if is_land(name))
 
-            def worst(n):
-                if n in DEAD:
+            def keep_value(card_name):
+                if card_name in HELD_CARDS:
                     return 0
-                if is_land(n) and nl > 2:
+                if is_land(card_name) and lands_in_hand > 2:
                     return 1
-                if n in FILLER:
+                if card_name in FILLER:
                     return 2
-                return 3 + PRIORITY.get(n, 0) / 100
+                return 3 + PRIORITY.get(card_name, 0) / 100
 
-            self.hand.remove(min(self.hand, key=worst))
+            self.hand.remove(min(self.hand, key=keep_value))
 
-    def cast_generic(self, creature):
-        for c in list(self.crs):
-            if creature and c.name == "Captain Jean-Luc Picard":
-                self.token("officer")
-            if not creature and c.name == "Academy Instructor":
-                self.token("officer")
-            if not creature and c.name == "Third Path Iconoclast":
-                self.token("soldier")
-        if creature:
-            self.enter(Cr("Stolen creature", 3, {"Stolen"}))
+    def cast_stolen_card(self, is_creature):
+        for creature in list(self.creatures):
+            if is_creature and creature.name == "Captain Jean-Luc Picard":
+                self.make_tokens("officer")
+            if not is_creature and creature.name == "Academy Instructor":
+                self.make_tokens("officer")
+            if not is_creature and creature.name == "Third Path Iconoclast":
+                self.make_tokens("soldier")
+        if is_creature:
+            self.creature_enters(Creature("Stolen creature", 3, {"Stolen"}))
 
 
 # ------------------------------------------------------------------ deck and mulligans
@@ -981,52 +1050,52 @@ def read_list(path):
         line = line.strip()
         if not line:
             continue
-        k, name = line.split(" ", 1)
-        name = re.sub(r"\s*\(.*$", "", name).strip()    # drop Moxfield set codes
-        if name == COMMANDER:
+        quantity, card_name = line.split(" ", 1)
+        card_name = re.sub(r"\s*\(.*$", "", card_name).strip()    # drop Moxfield set codes
+        if card_name == COMMANDER:
             continue
-        deck += [name] * int(k)
+        deck += [card_name] * int(quantity)
     return deck
 
 
-def proxy(n):
+def proxy(card_name):
     """What the curve video's keep rule sees: lands, ramp, or a spell."""
-    if is_land(n):
-        return (TAPLAND if LAND_INFO[n][1] else LAND, 0)
-    if n == "Sol Ring":
+    if is_land(card_name):
+        return (TAPLAND if LAND_INFO[card_name][1] else LAND, 0)
+    if card_name == "Sol Ring":
         return (SOL, 1)
-    if n in ("Arcane Signet", "S.H.I.E.L.D. Spy Satellite", "Ornithopter of Paradise"):
+    if card_name in ("Arcane Signet", "S.H.I.E.L.D. Spy Satellite", "Ornithopter of Paradise"):
         return (ROCK, 2)
-    if n in ("Birds of Paradise", "Xenobotanist"):
+    if card_name in ("Birds of Paradise", "Xenobotanist"):
         return (DORK, 1)
-    if n in ("Farseek", "Nature's Lore", "Three Visits"):
+    if card_name in LAND_RAMP_SPELLS:
         return (GROWTH, 2)
-    return (SPELL, MV.get(n, 3))
+    return (SPELL, MANA_VALUE.get(card_name, 3))
 
 
 def mulligan(deck, rng):
     """curve.py's mulligan, with real cards behind its proxies."""
-    mulls = 0
+    mulligans = 0
     while True:
-        lib = deck[:]
-        rng.shuffle(lib)
-        hand, lib = lib[:7], lib[7:]
-        to_bottom = max(0, mulls - 1)
-        ph = [proxy(n) for n in hand]
-        if to_bottom >= 4 or keep_rule(ph, mulls, to_bottom):
-            kept_p = bottom_cards(ph, to_bottom)
-            left = list(hand)
+        library = deck[:]
+        rng.shuffle(library)
+        hand, library = library[:7], library[7:]
+        to_bottom = max(0, mulligans - 1)
+        proxy_hand = [proxy(name) for name in hand]
+        if to_bottom >= 4 or keep_rule(proxy_hand, mulligans, to_bottom):
+            kept_proxies = bottom_cards(proxy_hand, to_bottom)
+            not_kept = list(hand)
             kept = []
-            for p in kept_p:
-                n = next(n for n in left if proxy(n) == p)
-                left.remove(n)
-                kept.append(n)
-            return kept, lib + left, mulls
-        mulls += 1
+            for kept_proxy in kept_proxies:
+                card_name = next(name for name in not_kept if proxy(name) == kept_proxy)
+                not_kept.remove(card_name)
+                kept.append(card_name)
+            return kept, library + not_kept, mulligans
+        mulligans += 1
 
 
 def check(deck):
-    unknown = sorted({n for n in deck if n not in CARDS})
+    unknown = sorted({name for name in deck if name not in CARDS})
     if unknown:
         raise SystemExit(f"Not in cards.json: {unknown}. Add them with fetch_cards.py.")
     if len(deck) != 99:
@@ -1034,13 +1103,14 @@ def check(deck):
 
 
 def swap(deck, swaps):
+    """Apply "Card out=Card in" swaps. An empty "Card in" means a blank card."""
     deck = list(deck)
-    for s in swaps or []:
-        out, _, inn = s.partition("=")
-        out, inn = out.strip(), inn.strip()
-        if out not in deck:
-            raise SystemExit(f"{out!r} isn't in the deck")
-        deck[deck.index(out)] = inn or BLANK   # same slot, so the same shuffles
+    for swap_text in swaps or []:
+        card_out, _, card_in = swap_text.partition("=")
+        card_out, card_in = card_out.strip(), card_in.strip()
+        if card_out not in deck:
+            raise SystemExit(f"{card_out!r} isn't in the deck")
+        deck[deck.index(card_out)] = card_in or BLANK   # same slot, so the same shuffles
     return deck
 
 
@@ -1048,53 +1118,58 @@ def deck_test(deck, games=20000, seed=1, turns=TURNS, hold_interaction=False,
               sisko_first=False, verbose=False):
     """Whole games of one 99. sisko_first: cast Sisko before 2-mana ramp."""
     check(deck)
-    rng = random.Random(seed)
+    shuffle_rng = random.Random(seed)
     play_rng = random.Random(seed + 7919)       # searches and the Caretaker's flips
-    opts = {"hold_interaction": hold_interaction, "sisko_first": sisko_first,
-            "verbose": verbose}
-    s = {}
-    wins = []
+    options = {"hold_interaction": hold_interaction, "sisko_first": sisko_first,
+               "verbose": verbose}
+    totals = {}
+    win_turns = []
     logs = []
 
-    def add(k, v):
-        s[k] = s.get(k, 0) + v
+    def add(key, value):
+        totals[key] = totals.get(key, 0) + value
 
-    for g in range(games):
-        h, lib, m = mulligan(deck, rng)
-        r = Game(h, lib, opts, play_rng).run(turns)
-        add("mulls", m)
-        w = r["win"]
-        if w:
-            wins.append(w)
-        for t in range(5, turns + 1):
-            add(f"win_t{t}", 1 if w and w <= t else 0)
-        dmg = r["dmg"] + [OPP_LIFE * OPPS] * (turns - len(r["dmg"]))
-        for t in (4, 6, 7, 8, 10):
-            if t <= turns:
-                add(f"dmg_t{t}", dmg[t - 1])
-        dil = r["dil"] + [0] * (turns - len(r["dil"]))
-        add("dil_t1_t6", sum(dil[:6]))
-        add("sisko_turn", min(r["sisko"], turns + 1))
-        add("sisko_by_t3", r["sisko"] <= 3)
-        add("dmg_card_by_t6", r["first_dmg"] <= 6)
-        add("win_t8_if_dmg_card_t6", (w is not None and w <= 8) if r["first_dmg"] <= 6 else 0)
-        add("win_t8_no_dmg_card_t6", (w is not None and w <= 8) if r["first_dmg"] > 6 else 0)
-        add("lands_t4", r["lands_t4"])
-        add("tokens", r["tokens"])
-        add("drawn", r["drawn"])
-        if verbose and g < 3:
-            logs.append(r["log"])
-    n = float(games)
-    out = {k: v / n for k, v in s.items()}
-    a = s["dmg_card_by_t6"]
-    out["win_t8_if_dmg_card_t6"] = s["win_t8_if_dmg_card_t6"] / a if a else 0
-    out["win_t8_no_dmg_card_t6"] = s["win_t8_no_dmg_card_t6"] / (games - a) if games - a else 0
-    out["avg_win_turn"] = sum(wins) / len(wins) if wins else None
-    out["games"] = games
-    out["turns"] = turns
+    for game_number in range(games):
+        hand, library, mulligans = mulligan(deck, shuffle_rng)
+        game = Game(hand, library, options, play_rng).run(turns)
+        add("mulls", mulligans)
+        win_turn = game["win"]
+        if win_turn:
+            win_turns.append(win_turn)
+        for turn in range(5, turns + 1):
+            add(f"win_t{turn}", 1 if win_turn and win_turn <= turn else 0)
+        # A won game stops early: count every later turn as all 120 damage dealt.
+        damage = game["damage"] + [OPPONENT_LIFE * OPPONENTS] * (turns - len(game["damage"]))
+        for turn in (4, 6, 7, 8, 10):
+            if turn <= turns:
+                add(f"dmg_t{turn}", damage[turn - 1])
+        dilemmas = game["dilemmas"] + [0] * (turns - len(game["dilemmas"]))
+        add("dil_t1_t6", sum(dilemmas[:6]))
+        add("sisko_turn", min(game["sisko"], turns + 1))
+        add("sisko_by_t3", game["sisko"] <= 3)
+        damage_card_early = game["first_damage_card"] <= 6
+        won_by_t8 = win_turn is not None and win_turn <= 8
+        add("dmg_card_by_t6", damage_card_early)
+        add("win_t8_if_dmg_card_t6", won_by_t8 if damage_card_early else 0)
+        add("win_t8_no_dmg_card_t6", won_by_t8 if not damage_card_early else 0)
+        add("lands_t4", game["lands_t4"])
+        add("tokens", game["tokens"])
+        add("drawn", game["drawn"])
+        if verbose and game_number < 3:
+            logs.append(game["log"])
+    result = {key: value / float(games) for key, value in totals.items()}
+    games_with_damage_card = totals["dmg_card_by_t6"]
+    games_without = games - games_with_damage_card
+    result["win_t8_if_dmg_card_t6"] = (totals["win_t8_if_dmg_card_t6"] / games_with_damage_card
+                                       if games_with_damage_card else 0)
+    result["win_t8_no_dmg_card_t6"] = (totals["win_t8_no_dmg_card_t6"] / games_without
+                                       if games_without else 0)
+    result["avg_win_turn"] = sum(win_turns) / len(win_turns) if win_turns else None
+    result["games"] = games
+    result["turns"] = turns
     if verbose:
-        out["logs"] = logs
-    return out
+        result["logs"] = logs
+    return result
 
 
 ROWS = [("Win (all 3 dead) by turn 6", "win_t6", "{:.1%}"),
@@ -1115,101 +1190,110 @@ ROWS = [("Win (all 3 dead) by turn 6", "win_t6", "{:.1%}"),
         ("Average mulligans", "mulls", "{:.2f}")]
 
 
-def fmt(f, v):
-    return "-" if v is None else f.format(v)
+def format_value(format_spec, value):
+    return "-" if value is None else format_spec.format(value)
 
 
-def show(r, label=""):
-    print(f"{label}{r['games']:,} games to turn {r['turns']}, 3 goldfish opponents at 40.\n")
-    for lab, k, f in ROWS:
-        if k in r:
-            print(f"{lab:34}{fmt(f, r[k]):>9}")
+def show(result, label=""):
+    print(f"{label}{result['games']:,} games to turn {result['turns']}, "
+          f"3 goldfish opponents at 40.\n")
+    for row_label, key, format_spec in ROWS:
+        if key in result:
+            print(f"{row_label:34}{format_value(format_spec, result[key]):>9}")
 
 
-def show_compare(a, b, la, lb):
-    print(f"{a['games']:,} games each, same shuffles, to turn {a['turns']}.\n")
-    print(f"{'':34}{la[:12]:>12}{lb[:12]:>12}{'Change':>9}")
-    for lab, k, f in ROWS:
-        if k not in a:
+def show_compare(before, after, before_label, after_label):
+    print(f"{before['games']:,} games each, same shuffles, to turn {before['turns']}.\n")
+    print(f"{'':34}{before_label[:12]:>12}{after_label[:12]:>12}{'Change':>9}")
+    for row_label, key, format_spec in ROWS:
+        if key not in before:
             continue
-        va, vb = a[k], b[k]
-        if va is None or vb is None:
-            d = "-"
-        elif "%" in f:
-            d = f"{(vb - va) * 100:+.1f}"
+        value_before, value_after = before[key], after[key]
+        if value_before is None or value_after is None:
+            change = "-"
+        elif "%" in format_spec:
+            change = f"{(value_after - value_before) * 100:+.1f}"
         else:
-            d = f"{vb - va:+.2f}"
-        print(f"{lab:34}{fmt(f, va):>12}{fmt(f, vb):>12}{d:>9}")
+            change = f"{value_after - value_before:+.2f}"
+        print(f"{row_label:34}{format_value(format_spec, value_before):>12}"
+              f"{format_value(format_spec, value_after):>12}{change:>9}")
 
 
 def card_roles():
     """One line per card: how the sim plays it."""
     deck = read_list(os.path.join(HERE, "decklist.txt"))
     seen = []
-    for n in [COMMANDER] + deck:
-        if n in seen:
+    for card_name in [COMMANDER] + deck:
+        if card_name in seen:
             continue
-        seen.append(n)
-        if is_land(n):
-            c, t, ty = LAND_INFO[n]
-            role = "land, " + (c or "fetches a basic") + (", enters tapped" if t else "")
-        elif n in DEAD:
+        seen.append(card_name)
+        if is_land(card_name):
+            colors, enters_tapped, _ = LAND_INFO[card_name]
+            role = ("land, " + (colors or "fetches a basic")
+                    + (", enters tapped" if enters_tapped else ""))
+        elif card_name in HELD_CARDS:
             role = "held: nothing to do in a goldfish game"
-        elif n in FODDER:
+        elif card_name in DILEMMA_INSTANTS:
             role = "cast in main 2 for a dilemma when something pays off dilemmas"
-        elif n in FILLER:
+        elif card_name in FILLER:
             role = "cast with spare mana for the cast and enter triggers"
-        elif n in ROCKS or n in DORKS or n in ("Farseek", "Nature's Lore", "Three Visits"):
+        elif card_name in MANA_ROCKS or card_name in MANA_CREATURES \
+                or card_name in LAND_RAMP_SPELLS:
             role = "ramp"
-        elif n in DAMAGE:
+        elif card_name in DAMAGE_CARDS:
             role = "damage engine"
-        elif n == "Akroma's Will":
+        elif card_name == "Akroma's Will":
             role = "finisher: doubles combat damage when that kills, or for 12+ from turn 7"
-        elif n == "Exsanguinate":
+        elif card_name == "Exsanguinate":
             role = "finisher: when X kills everyone left, or X is 8+"
         else:
-            role = f"engine, priority {PRIORITY.get(n, 0)}"
-        print(f"{n:38}{role}")
+            role = f"engine, priority {PRIORITY.get(card_name, 0)}"
+        print(f"{card_name:38}{role}")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = ap.add_subparsers(dest="mode", required=True)
-    d = sub.add_parser("deck", help="play the list")
-    d.add_argument("--list", default=os.path.join(HERE, "decklist.txt"))
-    d.add_argument("--swap", action="append", help='"Card out=Card in" (repeatable)')
-    d.add_argument("--compare", action="store_true", help="the list with and without the swaps")
-    d.add_argument("--hold-interaction", action="store_true",
-                   help="never cast modal removal just to face a dilemma")
-    d.add_argument("--sisko-first", action="store_true",
-                   help="cast Sisko before 2-mana ramp (default: ramp first)")
-    d.add_argument("--turns", type=int, default=TURNS)
-    d.add_argument("--games", type=int, default=20000)
-    d.add_argument("--seed", type=int, default=1)
-    d.add_argument("--log", action="store_true", help="print the first game turn by turn")
-    d.add_argument("--json", action="store_true")
-    sub.add_parser("cards", help="how the sim reads each card")
-    a = ap.parse_args()
-    if a.mode == "cards":
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="mode", required=True)
+    deck_command = commands.add_parser("deck", help="play the list")
+    deck_command.add_argument("--list", default=os.path.join(HERE, "decklist.txt"))
+    deck_command.add_argument("--swap", action="append",
+                              help='"Card out=Card in" (repeatable)')
+    deck_command.add_argument("--compare", action="store_true",
+                              help="the list with and without the swaps")
+    deck_command.add_argument("--hold-interaction", action="store_true",
+                              help="never cast modal removal just to face a dilemma")
+    deck_command.add_argument("--sisko-first", action="store_true",
+                              help="cast Sisko before 2-mana ramp (default: ramp first)")
+    deck_command.add_argument("--turns", type=int, default=TURNS)
+    deck_command.add_argument("--games", type=int, default=20000)
+    deck_command.add_argument("--seed", type=int, default=1)
+    deck_command.add_argument("--log", action="store_true",
+                              help="print the first game turn by turn")
+    deck_command.add_argument("--json", action="store_true")
+    commands.add_parser("cards", help="how the sim reads each card")
+    args = parser.parse_args()
+    if args.mode == "cards":
         card_roles()
         sys.exit()
-    base = read_list(a.list)
-    new = swap(base, a.swap)
-    kw = dict(games=a.games, seed=a.seed, turns=a.turns, hold_interaction=a.hold_interaction,
-              sisko_first=a.sisko_first, verbose=a.log)
-    if a.compare:
-        ra, rb = deck_test(base, **kw), deck_test(new, **kw)
-        if a.json:
-            print(json.dumps({"before": ra, "after": rb}, indent=2))
+    original_deck = read_list(args.list)
+    changed_deck = swap(original_deck, args.swap)
+    test_options = dict(games=args.games, seed=args.seed, turns=args.turns,
+                        hold_interaction=args.hold_interaction, sisko_first=args.sisko_first,
+                        verbose=args.log)
+    if args.compare:
+        before = deck_test(original_deck, **test_options)
+        after = deck_test(changed_deck, **test_options)
+        if args.json:
+            print(json.dumps({"before": before, "after": after}, indent=2))
         else:
-            show_compare(ra, rb, "Before", "After")
+            show_compare(before, after, "Before", "After")
     else:
-        r = deck_test(new, **kw)
-        if a.log:
-            for line in r.pop("logs")[0]:
+        result = deck_test(changed_deck, **test_options)
+        if args.log:
+            for line in result.pop("logs")[0]:
                 print(line)
             print()
-        print(json.dumps(r, indent=2) if a.json else "", end="")
-        if not a.json:
-            show(r)
+        print(json.dumps(result, indent=2) if args.json else "", end="")
+        if not args.json:
+            show(result)

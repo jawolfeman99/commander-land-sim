@@ -26,61 +26,63 @@ ADDS = ["Warleader's Call", "Slash, Reptile Rampager", "Skullclamp", "Kindred Di
 CUTS = ["Suture Priest", "Ghostly Prison", "Soul Warden", "Mountain"]
 
 
-def run(kw):
-    tag, swaps = kw.pop("tag"), kw.pop("swaps", [])
+def run(settings):
+    tag, swaps = settings.pop("tag"), settings.pop("swaps", [])
     deck = swap(read_list(os.path.join(HERE, "decklist.txt")), swaps)
-    r = deck_test(deck, **kw)
-    out = {"tag": tag, "swaps": "; ".join(swaps), "games": r["games"]}
-    for k in KEYS:
-        v = r[k]
-        out[k] = round(v, 4) if v is not None else ""
-    return out
+    result = deck_test(deck, **settings)
+    row = {"tag": tag, "swaps": "; ".join(swaps), "games": result["games"]}
+    for key in KEYS:
+        value = result[key]
+        row[key] = round(value, 4) if value is not None else ""
+    return row
 
 
 def write(name, rows):
-    with open(os.path.join(DATA, name), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    with open(os.path.join(DATA, name), "w", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
     print("wrote", name)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--games", type=int, default=20000)
-    g = ap.parse_args().games
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--games", type=int, default=20000)
+    games = parser.parse_args().games
+    half = max(games // 2, 1000)
     os.makedirs(DATA, exist_ok=True)
     deck = read_list(os.path.join(HERE, "decklist.txt"))
     jobs = {}
     # 1. The list as it is, and how you play it.
     jobs["1_baseline.csv"] = [
-        dict(tag="your list", games=g),
+        dict(tag="your list", games=games),
         dict(tag="hold modal removal (never cast it just for a dilemma)", hold_interaction=True,
-             games=g),
-        dict(tag="cast Sisko before 2-mana ramp", sisko_first=True, games=g),
+             games=games),
+        dict(tag="cast Sisko before 2-mana ramp", sisko_first=True, games=games),
     ]
     # 2. What each card is worth: the same games with that card made blank.
-    names = []
-    for n in deck:
-        if n not in names and n != COMMANDER:
-            names.append(n)
-    jobs["2_card_value.csv"] = [dict(tag="your list", games=max(g // 2, 1000))] + [
-        dict(tag=n, swaps=[f"{n}={BLANK}"], games=max(g // 2, 1000))
-        for n in sorted(names, key=lambda n: (n in LAND_INFO, n))]
+    card_names = []
+    for card_name in deck:
+        if card_name not in card_names and card_name != COMMANDER:
+            card_names.append(card_name)
+    jobs["2_card_value.csv"] = [dict(tag="your list", games=half)] + [
+        dict(tag=card_name, swaps=[f"{card_name}={BLANK}"], games=half)
+        for card_name in sorted(card_names, key=lambda name: (name in LAND_INFO, name))]
     # 3. Swaps: each candidate in for each weak card, and land count.
-    jobs["3_swaps.csv"] = [dict(tag="your list", games=g)] + [
-        dict(tag=f"{c} -> {a}", swaps=[f"{c}={a}"], games=g) for a in ADDS for c in CUTS] + [
+    jobs["3_swaps.csv"] = [dict(tag="your list", games=games)] + [
+        dict(tag=f"{cut} -> {add}", swaps=[f"{cut}={add}"], games=games)
+        for add in ADDS for cut in CUTS] + [
         dict(tag="Suture Priest, Ghostly Prison -> Warleader's Call, Slash",
              swaps=["Suture Priest=Warleader's Call", "Ghostly Prison=Slash, Reptile Rampager"],
-             games=g),
-        dict(tag="37 lands: Suture Priest -> Plains", swaps=["Suture Priest=Plains"], games=g),
+             games=games),
+        dict(tag="37 lands: Suture Priest -> Plains", swaps=["Suture Priest=Plains"], games=games),
     ]
 
-    flat = [(name, kw) for name, lst in jobs.items() for kw in lst]
+    flat = [(file_name, settings) for file_name, runs in jobs.items() for settings in runs]
     with Pool() as pool:
-        res = pool.map(run, [dict(kw) for _, kw in flat])
-    for name in jobs:
-        write(name, [r for (n, _), r in zip(flat, res) if n == name])
+        rows = pool.map(run, [dict(settings) for _, settings in flat])
+    for file_name in jobs:
+        write(file_name, [row for (row_file, _), row in zip(flat, rows) if row_file == file_name])
 
 
 if __name__ == "__main__":

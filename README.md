@@ -22,6 +22,23 @@ python3 landsim.py --lands 36 --rocks 6 --draw 3
 You get a table for turns 1 to 10: chance your mana is at least the turn number,
 chance you hit every land drop, average mana, and spells seen so far.
 
+## New: check your whole deck with every sim
+
+Export your list from Moxfield, Archidekt or Arena as text and run:
+
+```
+python3 analyze.py mydeck.txt
+```
+
+It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
+draw and other spells, and runs the list through every sim in this project, each asking the question from its video.
+The results go in a `mydeck/` folder next to your list. The sorting uses the cards' rules text, so check
+`mydeck/classification.csv`. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
+text file and add `--overrides thatfile.txt`.
+
+- `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
+- `--commander "Name"` if it doesn't find your commander, `--classify-only` to check the sorting first
+
 ## New: should you keep a two-land hand?
 
 The [`two-land-hand/`](two-land-hand/) folder has the code behind our second video. Give it an opening hand and it

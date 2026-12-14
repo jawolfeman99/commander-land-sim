@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""
+Check any Commander deck with every sim in this project.
+
+Give it a decklist as text (a Moxfield, Archidekt, Arena or MTGO export).
+It looks up every card on Scryfall (once: after that the cards are cached),
+sorts them into lands, ramp, draw and other spells, and runs the list through
+every folder's sim, each asking the question from its video.
+
+    python3 analyze.py mydeck.txt
+    python3 analyze.py mydeck.txt --games 3000                 # quick look
+    python3 analyze.py mydeck.txt --sims ramp tapped curve     # just these
+    python3 analyze.py mydeck.txt --commander "Atraxa, Praetors' Voice"
+    python3 analyze.py mydeck.txt --overrides fixes.txt        # correct the sorting
+    python3 analyze.py mydeck.txt --classify-only              # check the sorting first
+
+Writes a folder next to your list (mydeck/) with:
+    deck.json            every card's Scryfall data, its kind and the deck's counts
+    classification.csv   each card's kind and the rule that picked it
+    sims.csv             each sim's question and answer
+    report.txt           what's printed on screen
+
+The sorting is done by text rules, so check classification.csv. To fix a
+card, put a line like "Smothering Tithe = rock" in a text file and pass it
+with --overrides (see tools/classify.py for the kinds).
+
+Only the first run of a new deck needs internet. Python standard library only.
+"""
+import argparse
+import csv
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from tools import classify, deckfile, scryfall  # noqa: E402
+from tools.run_sims import SIMS, describe, run_all  # noqa: E402
+
+
+class Tee:
+    """Prints a line and keeps it for report.txt."""
+
+    """Prints a line and keeps it for report.txt."""
+    def __init__(self):
+        self.lines = []
+
+    def __call__(self, line=""):
+        print(line)
+        self.lines.append(line)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("decklist")
+    parser.add_argument("--commander", action="append",
+                        help="your commander's exact name (twice for partners)")
+    parser.add_argument("--overrides", help="file of 'Card Name = kind' lines")
+    parser.add_argument("--sims", nargs="+", choices=SIMS, help="run only these (default: all)")
+    parser.add_argument("--games", type=int, default=20000)
+    parser.add_argument("--out", help="output folder (default: next to the list, named after it)")
+    parser.add_argument("--classify-only", action="store_true",
+                        help="sort the cards, run no sims")
+    parser.add_argument("--offline", action="store_true", help="use cached cards only")
+    args = parser.parse_args()
+
+    log = Tee()
+    parsed = deckfile.read(args.decklist)
+    names = deckfile.all_names(parsed) + list(args.commander or [])
+    cards = scryfall.lookup(names, offline=args.offline, log=log)
+    unknown = sorted({name for name in names if name not in cards})
+    commander = classify.find_commander(parsed, cards, args.commander)
+    for name in commander:
+        if name in cards and not classify.can_command(cards[name]):
+            log(f"Warning: {name} isn't a legendary creature; check --commander.")
+    entries, deck_profile = classify.build(parsed, cards, commander,
+                                           classify.read_overrides(args.overrides))
+
+    stem = os.path.splitext(os.path.basename(args.decklist))[0]
+    out_dir = args.out or os.path.join(os.path.dirname(os.path.abspath(args.decklist)), stem)
+    os.makedirs(out_dir, exist_ok=True)
+
+    log(f"Deck: {args.decklist}")
+    if unknown:
+        log(f"Skipped, not found on Scryfall: {', '.join(unknown)}")
+    if not commander:
+        log("No commander found (use --commander \"Name\"); the sims assume a 4-mana commander.")
+    else:
+        off_color = classify.outside_colors(entries, cards, commander)
+        if off_color:
+            log(f"Warning: not in your commander's colors, so not legal in this deck: "
+                f"{', '.join(off_color)}")
+    expected = 100 - max(1, len(commander))
+    if not commander and deck_profile["cards"] == 100:
+        log("Note: 100 cards and no commander set apart. If your commander is one of them, "
+            "name it with --commander so it isn't shuffled into the library.")
+    elif deck_profile["cards"] != expected:
+        log(f"Note: {deck_profile['cards']} cards besides the commander (expected {expected}). "
+            f"The sims always play a 99-card library.")
+    log(f"As the sims see it: {describe(deck_profile)}")
+    for kind in classify.KINDS:
+        if kind == "spell":
+            continue
+        group = [entry for entry in entries if entry["kind"] == kind]
+        if not group:
+            continue
+        label = {"land": "Lands that enter tapped or fetch"}.get(kind, kind.capitalize())
+        if kind == "land":
+            group = [entry for entry in group if entry["tapped"] or entry["fetch"]]
+            if not group:
+                continue
+        log(f"  {label}: " + ", ".join(
+            entry["name"] + (f" x{entry['qty']}" if entry["qty"] > 1 else "")
+            + (" (tapped, fetch)" if kind == "land" and entry["tapped"] and entry["fetch"]
+               else " (fetch)" if kind == "land" and entry["fetch"] else "")
+            for entry in group))
+    log()
+
+    with open(os.path.join(out_dir, "classification.csv"), "w", newline="",
+              encoding="utf-8") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=["name", "listed_as", "qty", "mv", "kind",
+                                                      "tapped", "fetch", "why"],
+                                extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(entries)
+    deck_json = {"decklist": os.path.abspath(args.decklist), "commander": commander,
+                 "profile": deck_profile,
+                 "cards": [dict(entry, card=cards.get(entry["listed_as"])) for entry in entries],
+                 "commander_cards": [cards[name] for name in commander if name in cards]}
+    with open(os.path.join(out_dir, "deck.json"), "w", encoding="utf-8") as json_file:
+        json.dump(deck_json, json_file, indent=1, ensure_ascii=False)
+
+    if not args.classify_only:
+        log(f"{args.games:,} games per run.\n")
+        rows = run_all(deck_profile, args.games, args.sims, log=log)
+        with open(os.path.join(out_dir, "sims.csv"), "w", newline="",
+                  encoding="utf-8") as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+    with open(os.path.join(out_dir, "report.txt"), "w", encoding="utf-8") as report_file:
+        report_file.write("\n".join(log.lines) + "\n")
+    print(f"\nWrote {out_dir}{os.sep}")
+
+
+if __name__ == "__main__":
+    main()

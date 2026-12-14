@@ -1,0 +1,114 @@
+"""
+Card data from Scryfall, cached in tools/card_cache.json so a deck only needs
+internet the first time. Only the Python standard library.
+
+Cards are looked up by name 70 at a time (Scryfall's /cards/collection). A
+name Scryfall doesn't know is tried once more as a text search, which finds
+printings with another printed name (S.H.I.E.L.D. Spy Satellite is Fellwar
+Stone); those are cached under the name you used.
+"""
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CACHE = os.path.join(HERE, "card_cache.json")
+API = "https://api.scryfall.com"
+HEADERS = {"Accept": "application/json", "User-Agent": "commander-land-sim/1.0"}
+
+
+def _get(url, body=None):
+    headers = dict(HEADERS)
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        headers["Content-Type"] = "application/json"
+    request = urllib.request.Request(url, data, headers)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+    finally:
+        time.sleep(0.12)        # Scryfall asks for 50-100 ms between requests
+
+
+def slim(card):
+    """The fields the classifier and sims use."""
+    faces = card.get("card_faces") or [card]
+    return {
+        "name": card["name"],
+        "mana_cost": card.get("mana_cost") or faces[0].get("mana_cost", ""),
+        "cmc": card.get("cmc", 0),
+        "type_line": card.get("type_line")
+        or " // ".join(face.get("type_line", "") for face in faces),
+        "oracle_text": card.get("oracle_text")
+        or " // ".join(face.get("oracle_text", "") for face in faces),
+        "faces": [{"type_line": face.get("type_line", ""),
+                   "oracle_text": face.get("oracle_text", ""),
+                   "mana_cost": face.get("mana_cost", "")} for face in faces],
+        "layout": card.get("layout"),
+        "power": card.get("power"), "toughness": card.get("toughness"),
+        "colors": card.get("colors") or faces[0].get("colors", []),
+        "color_identity": card.get("color_identity", []),
+        "produced_mana": card.get("produced_mana", []),
+        "keywords": card.get("keywords", []),
+        "game_changer": card.get("game_changer", False),
+        "commander_legal": (card.get("legalities") or {}).get("commander"),
+    }
+
+
+def load_cache():
+    if os.path.exists(CACHE):
+        with open(CACHE, encoding="utf-8") as cache_file:
+            return json.load(cache_file)
+    return {}
+
+
+def save_cache(cache):
+    with open(CACHE, "w", encoding="utf-8") as cache_file:
+        json.dump(cache, cache_file, indent=1, ensure_ascii=False, sort_keys=True)
+
+
+def lookup(names, offline=False, log=print):
+    """{name: card} for every name. Fetches what the cache lacks."""
+    cache = load_cache()
+    to_fetch = sorted({name for name in names if name not in cache})
+    if to_fetch and offline:
+        log(f"  Not in the card cache, skipped (--offline): {', '.join(to_fetch)}")
+        to_fetch = []
+    missing = []
+    for start in range(0, len(to_fetch), 70):
+        batch = to_fetch[start:start + 70]
+        response = _get(f"{API}/cards/collection",
+                        {"identifiers": [{"name": name} for name in batch]})
+        by_name = {}
+        for found in response.get("data", []):
+            card = slim(found)
+            by_name[card["name"].lower()] = card
+            front_face = card["name"].split(" // ")[0].lower()
+            by_name.setdefault(front_face, card)
+        for name in batch:
+            card = by_name.get(name.lower()) or by_name.get(name.split(" // ")[0].lower())
+            if card:
+                cache[name] = card
+            else:
+                missing.append(name)
+    for name in missing:
+        query = urllib.parse.quote(f'"{name}"')
+        response = _get(f"{API}/cards/search?q={query}&unique=cards")
+        if response and response.get("total_cards") == 1:
+            card = slim(response["data"][0])
+            log(f"  {name!r} is a printing of {card['name']!r}")
+            cache[name] = card
+        else:
+            log(f"  Scryfall doesn't know {name!r}: check the spelling")
+    if to_fetch:
+        save_cache(cache)
+        still_missing = [name for name in missing if name not in cache]
+        log(f"Fetched {len(to_fetch) - len(still_missing)} cards from Scryfall.")
+    return {name: cache[name] for name in names if name in cache}
