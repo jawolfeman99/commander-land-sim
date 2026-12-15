@@ -74,6 +74,12 @@ Commanders that change deck building (the Rulebreakers) go through `classify.dec
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
 fully read is reported as unknown and the color/size checks are skipped rather than guessed; `RULE_CASES` in
 `check.py` holds made-up future rules. Decks over 100 cards are scaled to 99 by `classify.fit_to`.
+`tools/legality.py` flags banned cards and Game Changers. Both lists come from Scryfall searches
+(`banned:commander`, `is:gamechanger f:commander`), saved in gitignored `tools/card_lists.json` and re-fetched once a
+day; don't use the per-card `game_changer`/`commander_legal` fields in the card cache, which go stale. What Scryfall
+can't search (the Permanent Fast Mana category, Game Changers allowed per bracket) is written in `legality.py` with
+its source date and needs a hand update when Wizards changes the brackets. The tests use the snapshot in
+`tools/tests/card_lists.json`.
 
 **`sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading
 mana costs from `cards.json` (Scryfall data, refreshed with `fetch_cards.py`) and each card's behavior from tables and

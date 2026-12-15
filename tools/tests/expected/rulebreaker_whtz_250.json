@@ -13,7 +13,7 @@
   "Austere Command": "spell",
   "Authority of the Consuls": "spell",
   "Azorius Signet": "rock",
-  "Basalt Monolith": "rock",
+  "Basalt Monolith": "spell",
   "Basilisk Collar": "spell",
   "Bender's Waterskin": "rock",
   "Blind Obedience": "spell",
@@ -65,7 +65,7 @@
   "Gitaxian Probe": "cantrip",
   "Grand Abolisher": "spell",
   "Hedron Archive": "rock",
-  "Herald's Horn": "spell",
+  "Herald's Horn": "engine",
   "Hullbreaker Horror": "spell",
   "Idol of Oblivion": "engine",
   "Island": "land x50",
@@ -78,7 +78,7 @@
   "Liquimetal Torque": "rock",
   "Lotus Petal": "spell",
   "Mana Drain": "spell",
-  "Mana Vault": "sol",
+  "Mana Vault": "spell",
   "Maskwood Nexus": "spell",
   "Mental Misstep": "spell",
   "Mind Stone": "rock",
@@ -156,6 +156,33 @@
  "commander": [
   "Whtz, the Bibliophile"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 5,
+  "fast_mana": [
+   "Chrome Mox",
+   "Mana Vault",
+   "Mox Diamond"
+  ],
+  "game_changers": [
+   "Chrome Mox",
+   "Cyclonic Rift",
+   "Displacer Kitten",
+   "Enlightened Tutor",
+   "Farewell",
+   "Fierce Guardianship",
+   "Force of Will",
+   "Mana Drain",
+   "Mana Vault",
+   "Mox Diamond",
+   "Mystical Tutor",
+   "Rhystic Study",
+   "Smothering Tithe",
+   "Teferi's Protection",
+   "Thassa's Oracle"
+  ]
+ },
  "not_found": [],
  "off_color": [
   "Lightning Bolt"

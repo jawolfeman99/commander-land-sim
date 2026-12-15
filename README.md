@@ -46,6 +46,10 @@ Commanders that bend the deck-building rules are read from their text: Maular's 
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
 a new commander's rule isn't one it understands, it says so and skips the color check instead of guessing.
 
+It also warns about banned cards and lists your Game Changers with the lowest bracket they allow. Both lists are
+fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change
+(`--refresh-lists` fetches them right away).
+
 ## New: should you keep a two-land hand?
 
 The [`two-land-hand/`](two-land-hand/) folder has the code behind our second video. Give it an opening hand and it

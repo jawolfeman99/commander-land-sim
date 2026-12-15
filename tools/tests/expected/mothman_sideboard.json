@@ -95,6 +95,16 @@
  "commander": [
   "The Wise Mothman"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Fierce Guardianship",
+   "Rhystic Study"
+  ]
+ },
  "not_found": [
   "kjhksdnf"
  ],

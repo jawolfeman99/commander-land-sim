@@ -87,6 +87,17 @@
  "commander": [
   "Laughing Jasper Flint"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Demonic Tutor",
+   "Jeska's Will",
+   "Opposition Agent"
+  ]
+ },
  "not_found": [],
  "off_color": [],
  "profile": {

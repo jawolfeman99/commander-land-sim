@@ -5,6 +5,8 @@
 1 Phyrexian Obliterator
 1 Gitaxian Probe
 1 Demonic Tutor
+1 Yawgmoth's Bargain
+1 Griselbrand
 20 Swamp
 5 Plains
 5 Island

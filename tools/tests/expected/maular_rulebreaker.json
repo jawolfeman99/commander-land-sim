@@ -82,6 +82,13 @@
  "commander": [
   "Maular, the Next Evolution"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
  "not_found": [],
  "off_color": [],
  "profile": {

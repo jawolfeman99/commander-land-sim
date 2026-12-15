@@ -3,25 +3,41 @@
   "Demonic Tutor": "spell",
   "Elesh Norn, Grand Cenobite": "spell",
   "Gitaxian Probe": "cantrip",
+  "Griselbrand": "engine",
   "Island": "land x5",
-  "Jin-Gitaxias, Core Augur": "spell",
+  "Jin-Gitaxias, Core Augur": "engine",
   "Phyrexian Obliterator": "spell",
   "Plains": "land x5",
   "Swamp": "land x20",
   "Urabrask the Hidden": "spell",
-  "Vorinclex, Monstrous Raider": "spell"
+  "Vorinclex, Monstrous Raider": "spell",
+  "Yawgmoth's Bargain": "engine"
  },
  "commander": [
   "Valko Indorian"
  ],
+ "legality": {
+  "banned": [
+   "Yawgmoth's Bargain"
+  ],
+  "both": [
+   "Griselbrand"
+  ],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Demonic Tutor",
+   "Griselbrand"
+  ]
+ },
  "not_found": [],
  "off_color": [
   "Gitaxian Probe"
  ],
  "profile": {
-  "avg": 5.0,
+  "avg": 5.444444444444445,
   "cantrip": 1,
-  "cards": 37,
+  "cards": 39,
   "commander": 4,
   "commander_known": true,
   "commander_names": [
@@ -33,14 +49,13 @@
    "4": 1,
    "5": 1,
    "6": 1,
-   "7": 1,
-   "8": 1
+   "7": 1
   },
   "dorks": 0,
-  "draw": 1,
+  "draw": 4,
   "draw2": 0,
   "draw3": 0,
-  "engine": 0,
+  "engine": 3,
   "fetches": 0,
   "growth": 0,
   "lands": 30,

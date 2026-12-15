@@ -15,6 +15,13 @@
  "commander": [
   "Seluma, Light of Aysen"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
  "not_found": [],
  "off_color": [
   "Llanowar Elves",

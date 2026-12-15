@@ -29,24 +29,117 @@ DRAW = ("cantrip", "draw2", "draw3", "engine", "value")
 PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
 
 MANA_ABILITY = re.compile(r"\{t\}(?:, [^:\n]*)?:[^\n.]*\badd\b")
+# The top card of your library put into your hand: a draw in all but name
+# (Necropotence, Ad Nauseam, Dark Confidant).
+TOP_TO_HAND = re.compile(r"top card of your library[^.]*\.?[^.]*\binto your hand")
+# An ability you can use again and again: "cost: effect", where the cost is
+# mana, tapping, life or the like (Griselbrand's "Pay 7 life: Draw seven cards").
+ACTIVATED = re.compile(r"^[^:\n\"]*(?:\{[^}]+\}|\bpay\b|\bremove\b|\bexile\b|\bdiscard\b"
+                       r"|\bsacrifice\b)[^:\n\"]*:")
 LAND_SEARCH = re.compile(r"search your library for [^.]*\b(lands?|forest|plains|island|swamp|mountain)\b")
-YOU_DRAW = re.compile(r"(?:\b(?:you|target player|each player) draws|\bdraw) "
-                      r"(?:a card|two cards|three cards|x cards|cards|that many|an additional)")
+# A count in rules text: "2", "x", "seven", "twenty-one", "one hundred". Any
+# such word is matched here and read by number(), so no list of counts to
+# keep up to date ("draw 67 cards" works as well as "draw seven cards").
+COUNT = r"(?:\d+|[a-z]+(?:-[a-z]+)?(?: hundred(?: and)?(?: [a-z]+(?:-[a-z]+)?)?)?)"
+ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+        "eighteen", "nineteen"]
+TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+WORD_VALUES = dict({word: value for value, word in enumerate(ONES)},
+                   **{word: 10 * value for value, word in enumerate(TENS) if word},
+                   a=1, an=1)
+X_COUNT = 3        # "draw X cards": counted as a big draw, like the videos' draw-threes
+
+
+def number(words):
+    """'67', 'sixty-seven', 'one hundred and five', 'x' -> a number; None if
+    the words aren't a count."""
+    words = words.strip().lower()
+    if words.isdigit():
+        return int(words)
+    if words == "x":
+        return X_COUNT
+    if " hundred" in words:
+        hundreds, _, rest = words.partition(" hundred")
+        rest = rest.replace(" and ", " ").strip()
+        hundreds, rest = number(hundreds), (number(rest) if rest else 0)
+        return None if hundreds is None or rest is None else 100 * hundreds + rest
+    total = 0
+    for part in words.split("-"):
+        if part not in WORD_VALUES:
+            return None
+        total += WORD_VALUES[part]
+    return total
+
+
+# Who draws, when it isn't you: "its controller may draw up to two cards"
+# (Arcane Denial), "each opponent draws a card".
+SOMEONE_ELSE = re.compile(r"\b(?:opponents?|controller|owner|that player|they|those players)"
+                          r"(?: may)? *$")
+
+
+def counts(pattern, text, yours=False):
+    """Every count that `pattern` (which has one COUNT group) finds in text.
+    yours: skip the ones someone else gets (an opponent draws)."""
+    found = [number(match.group(1)) for match in re.finditer(pattern, text)
+             if not (yours and SOMEONE_ELSE.search(text[max(0, match.start() - 30):match.start()]))]
+    return [value for value in found if value is not None]
+
+
+def cards_drawn(text):
+    """The most cards one "draw N cards" in text draws (0 if none)."""
+    return max(counts(rf"\bdraws? (?:up to )?({COUNT}) cards?\b", text, yours=True), default=0)
+
+
+def cards_kept(text):
+    """The most cards one "put N of them into your hand" keeps (0 if none)."""
+    return max(counts(rf"\bput ({COUNT}) of them into your hand", text), default=0)
+
+
+def lands_searched(text):
+    """How many lands one library search puts onto the battlefield (Cultivate: 2)."""
+    return max(counts(rf"search your library for (?:up to )?({COUNT}) (?:basic )?"
+                      rf"(?:land|forest|plains|island|swamp|mountain)", text), default=1)
+
+
+def mana_made(text):
+    """The most mana one "add ..." makes: {C}{C} is 2, "add three mana" is 3."""
+    most = 0
+    for clause in re.findall(r"\badd ([^.]*)", text):
+        leading = re.match(r"(?:\{[wubrgc]\})+", clause)
+        symbols = len(re.findall(r"\{[wubrgc]\}", leading.group(0))) if leading else 0
+        amounts = counts(rf"^({COUNT}) mana\b", clause)
+        most = max(most, symbols, *amounts)
+    return most
+
+
+YOU_DRAW_WORDS = r"(?:\b(?:you|target player|each player) draws|\bdraw) "
+YOU_DRAW_FIXED = re.compile(YOU_DRAW_WORDS + r"(?:a card|cards|that many|an additional)")
+
+
+def you_draw(text):
+    """True if text has you (or a player you choose) draw: "draw a card",
+    "draw cards equal to", "draw 67 cards". "Draw those cards" isn't a count."""
+    return bool(any(not SOMEONE_ELSE.search(text[max(0, match.start() - 30):match.start()])
+                    for match in YOU_DRAW_FIXED.finditer(text))
+                or counts(YOU_DRAW_WORDS + rf"(?:up to )?({COUNT}) cards?\b", text, yours=True))
 
 
 def text_of(card):
     """Oracle text, lowercase, with the card's own name as 'this' and the
     reminder text in parentheses dropped (Dredge's "if you would draw a
     card" isn't card draw)."""
-    text = re.sub(r"\s*\([^)]*\)", "", card["oracle_text"].lower())
+    text = re.sub(r"\s*\([^)]*\)", "", card["oracle_text"])
+    # Matched as written (capitalized, whole words) so a card named "Hundred"
+    # keeps the "one hundred" in its text.
     for name_part in [card["name"]] + card["name"].split(" // "):
-        name_part = name_part.lower().strip()
+        name_part = name_part.strip()
         if name_part:
-            text = text.replace(name_part, "this")
+            text = re.sub(rf"\b{re.escape(name_part)}\b", "this", text)
             short_name = name_part.split(",")[0]       # "Kaya" for "Kaya, Geist Hunter"
             if len(short_name) > 3:
-                text = text.replace(short_name, "this")
-    return text
+                text = re.sub(rf"\b{re.escape(short_name)}\b", "this", text)
+    return text.lower()
 
 
 def sentences(text):
@@ -87,7 +180,7 @@ def abilities(text):
 def lasting_mana(text):
     """True when a {T} mana ability can be used every turn on most spells.
     Not: sacrificing something for it (Generator Servant, Orcish Lumberjack:
-    a one-shot burst), or mana for one kind of spell (Flamebraider: Elementals
+    a one-shot burst; Mana Vault, which doesn't untap), or mana for one kind of spell (Flamebraider: Elementals
     only; Heartwood Crafter: not from your hand). Creature-only mana (Somberwald
     Sage) still counts: most of a deck's spells can use it."""
     for ability in abilities(text):
@@ -96,6 +189,8 @@ def lasting_mana(text):
         cost = ability.split(":")[0]
         if "sacrifice" in cost:
             continue
+        if "doesn't untap during your untap step" in text:
+            continue                         # Mana Vault, Grim Monolith: one burst
         if re.search(r"spend this mana only to cast (?!creature spells)|"
                      r"can't be spent to cast spells from your hand", ability):
             continue
@@ -140,6 +235,12 @@ def classify_card(card):
             and "Land" in type_line.split(" // ")[-1]:
         is_land = True
         result["why"] = "spell // land, counted as a land"
+    if is_land and not (MANA_ABILITY.search(text) or free_land_search(text) or LAND_SEARCH.search(text)
+                        or re.search(r"\b(?:plains|island|swamp|mountain|forest)\b", type_line.lower())
+                        or "add" in text or "as a copy of" in text):     # Vesuva copies a land
+        # The Tabernacle at Pendrell Vale, Glacial Chasm: a land that makes no
+        # mana doesn't do a land's job, so it isn't counted as one.
+        return dict(result, why="land that makes no mana (not counted as a land)")
     if is_land:
         tapped, fetch, why = land_flags(card)
         result.update(kind="land", tapped=tapped, fetch=fetch)
@@ -147,6 +248,8 @@ def classify_card(card):
             result["why"] = why
         return result
 
+    if "playing for ante" in text:
+        return dict(result, why="ante card (only in games played for ante)")
     is_creature = "Creature" in front_type
     is_artifact = "Artifact" in front_type
     is_permanent = any(card_type in front_type for card_type in PERMANENT)
@@ -155,9 +258,8 @@ def classify_card(card):
 
     # Ramp
     if taps_for_mana and is_artifact and not is_creature:
-        makes_two = re.search(r"add \{c\}\{c\}|add \{[wubrgc]\}\{[wubrgc]\}|add two", text)
-        if mana_value <= 1 and makes_two:
-            return dict(result, kind="sol", why="1-mana rock that makes two")
+        if mana_value <= 1 and mana_made(text) >= 2:
+            return dict(result, kind="sol", why="1-mana rock that makes two or more")
         if mana_value <= 4:
             return dict(result, kind="rock", why="mana rock")
     if taps_for_mana and is_creature and mana_value <= 2:
@@ -171,8 +273,8 @@ def classify_card(card):
     if is_instant_or_sorcery and LAND_SEARCH.search(text) and "onto the battlefield" in text \
             and mana_value <= 4 \
             and not re.search(r"sacrifice an? (?:\w+ )?land|return [^.]*lands? you control", text):
-        if re.search(r"(up to )?two (basic )?land", text) or "two basic" in text:
-            return dict(result, kind="cultivate", why="land ramp, two lands")
+        if lands_searched(text) >= 2:
+            return dict(result, kind="cultivate", why="land ramp, two lands or more")
         return dict(result, kind="growth", why="land ramp")
     if is_instant_or_sorcery and mana_value <= 4 \
             and "put a land card from your hand onto the battlefield" in text:
@@ -184,8 +286,8 @@ def classify_card(card):
                 and (re.match(r"when this (?:\w+ )?enters", ability)
                      or re.match(r"sacrifice this[^:]*:", ability))]
     if is_permanent and mana_value <= 4 and fetching:
-        if re.search(r"(up to )?two (basic )?land", fetching[0]):
-            return dict(result, kind="cultivate", why="land ramp, two lands (a permanent)")
+        if lands_searched(fetching[0]) >= 2:
+            return dict(result, kind="cultivate", why="land ramp, two lands or more (a permanent)")
         return dict(result, kind="growth", why="land ramp (a permanent that fetches a land)")
 
     # Draw. Looting (draw then discard) and one-shot "sacrifice: draw" don't count,
@@ -203,22 +305,24 @@ def classify_card(card):
         # A draw inside quotes is an ability the spell hands to a creature for
         # a turn (Unnatural Moonrise), not a draw from casting it.
         text = re.sub(r'"[^"]*"', "", text)
-        if re.search(r"\bdraws? (three|x|four|five|seven) cards|\bdraws? cards equal to", text):
+        if cards_drawn(text) >= 3 or re.search(r"\bdraws? cards equal to", text) \
+                or (TOP_TO_HAND.search(text) and "repeat this process any number of times" in text):
             return dict(result, kind="draw3", why="draws three or more")
-        if re.search(r"\bdraws? two cards", text):
+        if cards_drawn(text) == 2:
             return dict(result, kind="draw2", why="draws two")
-        if re.search(r"\bput (?:three|four) of them into your hand", text):
-            return dict(result, kind="draw3", why="puts three cards into your hand")
-        if re.search(r"\bput two of them into your hand", text):
+        if cards_kept(text) >= 3:
+            return dict(result, kind="draw3", why="puts three or more cards into your hand")
+        if cards_kept(text) == 2:
             return dict(result, kind="draw2", why="puts two cards into your hand")
-        if YOU_DRAW.search(text) and mana_value <= 2:
+        if (you_draw(text) or TOP_TO_HAND.search(text)) and mana_value <= 2:
             return dict(result, kind="cantrip", why="cheap spell that draws a card")
     if is_permanent:
         # Read ability by ability: the trigger and the draw must be the same
         # ability (The Master of Lake-town's "whenever" doesn't draw).
-        draw_abilities = [ability for ability in abilities(text) if YOU_DRAW.search(ability)]
-        if any(re.search(r"\bwhenever\b|\bat the beginning of\b|\{[^}]+\}[^:]*:", ability)
-               for ability in draw_abilities):
+        draw_abilities = [ability for ability in abilities(text)
+                          if you_draw(ability) or TOP_TO_HAND.search(ability)]
+        if any(re.search(r"\bwhenever\b|\bat the beginning of\b", ability)
+               or ACTIVATED.match(ability) for ability in draw_abilities):
             return dict(result, kind="engine", why="draws more than once")
         if is_creature and any(re.search(r"when (this|it)( \w+)? enters", ability)
                                for ability in draw_abilities):
@@ -263,7 +367,7 @@ ANY_COLOR_CARDS = re.compile(
     r"can have ((?:[\w-]+ )+?)cards(?: with mana value (\d+) or (greater|less))? "
     r"of any color identity")
 EXTRA_COLOR = re.compile(
-    r"the color identity of ((?:[\w-]+ )+?)cards in your deck can include (one|two) "
+    rf"the color identity of ((?:[\w-]+ )+?)cards in your deck can include ({COUNT}) "
     r"colors? of your choice not in your commander's color identity")
 FILLER = {"rulebreaker", "a", "deck", "with", "this", "commander", "can", "have", "and",
           "your", "if", "is", "the", "—", "-", "deck's", "also"}
@@ -316,12 +420,15 @@ def deck_rules(commander_cards):
                                      f"of any color are legal")
             rest = ANY_COLOR_CARDS.sub(" ", rest)
             for match in EXTRA_COLOR.finditer(rest):
-                rules["extra_color"].append((card_kinds(match.group(1)),
-                                             1 if match.group(2) == "one" else 2))
-                more = "one more color" if match.group(2) == "one" else "two more colors"
+                how_many = number(match.group(2))
+                if how_many is None:
+                    continue                 # not a count: left for "unknown" below
+                rules["extra_color"].append((card_kinds(match.group(1)), how_many))
+                more = f"{match.group(2)} more color" + ("s" if how_many > 1 else "")
                 rules["said"].append(f"{card['name']}: {match.group(1).strip()} cards may have "
                                      f"{more} of your choice")
-            rest = EXTRA_COLOR.sub(" ", rest)
+            rest = EXTRA_COLOR.sub(lambda match: " " if number(match.group(2)) is not None
+                                   else match.group(0), rest)
             if "has no maximum deck size" in rest:
                 rules["no_max_size"] = True
                 rules["said"].append(f"{card['name']}: no maximum deck size")

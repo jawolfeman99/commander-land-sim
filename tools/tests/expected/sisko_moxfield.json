@@ -101,6 +101,16 @@
  "commander": [
   "Captain Benjamin Sisko"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Farewell",
+   "Jeska's Will"
+  ]
+ },
  "not_found": [],
  "off_color": [],
  "profile": {

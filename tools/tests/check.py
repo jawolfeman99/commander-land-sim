@@ -21,11 +21,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from tools import classify, deckfile, scryfall  # noqa: E402
+from tools import classify, deckfile, legality, scryfall  # noqa: E402
 
 DECKS = os.path.join(HERE, "decks")
 EXPECTED = os.path.join(HERE, "expected")
 CARDS = os.path.join(HERE, "cards.json")
+# The banned and Game Changer lists as of the date inside, so results don't
+# change when Wizards updates them. To test a newer list, copy
+# tools/card_lists.json here and --update.
+LISTS = os.path.join(HERE, "card_lists.json")
 CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout",
                "color_identity")
 
@@ -70,8 +74,16 @@ CASES = {
     # One extra color (red here), as errata'd: Mystic Retrieval (blue, red
     # flashback) is legal, Ancient Grudge (red, green flashback) isn't.
     "rulebreaker_tolabow": ("rulebreaker_tolabow.txt", {}),
-    "rulebreaker_valko": ("rulebreaker_valko.txt", {}),              # Phyrexian cards
+    # Phyrexian cards; also a banned card (Yawgmoth's Bargain) and one Scryfall
+    # listed as both banned and a Game Changer on unban day (Griselbrand).
+    "rulebreaker_valko": ("rulebreaker_valko.txt", {}),
     "rulebreaker_whtz_250": ("rulebreaker_whtz_250.txt", {}),        # 250 cards, fitted to 99
+    # Every banned card and Game Changer as of tests/card_lists.json (not a
+    # real deck). Caught: Griselbrand's "Pay 7 life: Draw seven", Necropotence
+    # and Ad Nauseam (top card into your hand), Mana Vault and Grim Monolith
+    # (don't untap: one burst, not ramp), lands that make no mana (Tabernacle,
+    # Glacial Chasm), ante cards (Jeweled Bird).
+    "banned_and_game_changers": ("banned_and_game_changers.txt", {}),
 }
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -130,7 +142,49 @@ def save_cards():
     print(f"wrote {len(slim)} cards to {os.path.relpath(CARDS)}")
 
 
-def read_case(list_file, options, cards):
+# Made-up cards for counts written any way (no list of number words to keep
+# up to date): (name, type line, mana value, rules text, expected kind).
+CARD_CASES = [
+    ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
+    ("Word Draw", "Instant", 6, "Draw sixty-seven cards.", "draw3"),
+    ("Hundred", "Sorcery", 9, "Target player draws one hundred cards.", "draw3"),  # name in text
+    ("Up To", "Sorcery", 5, "You draw up to twenty cards.", "draw3"),
+    ("Two", "Instant", 3, "Draw two cards.", "draw2"),
+    ("Upkeep Twelve", "Enchantment", 5, "At the beginning of your upkeep, draw twelve cards.",
+     "engine"),
+    ("Keep Five", "Sorcery", 4, "Look at the top ten cards of your library. Put five of them "
+     "into your hand and the rest on the bottom of your library in any order.", "draw3"),
+    ("Three Lands", "Sorcery", 4, "Search your library for up to three basic land cards, put "
+     "them onto the battlefield tapped, then shuffle.", "cultivate"),
+    ("Three Mana Rock", "Artifact", 1, "{T}: Add three mana of any one color.", "sol"),
+    ("Not A Count", "Sorcery", 1, "Exile the top two cards of your library. Draw those cards.",
+     "spell"),
+    ("Their Draw", "Instant", 2, "Counter target spell. Its controller may draw up to two "
+     "cards at the beginning of the next turn's upkeep. You draw a card at the beginning of "
+     "the next turn's upkeep.", "cantrip"),
+]
+
+# Bracket from Game Changers: (cards in the deck, lowest bracket, counted as
+# Game Changers, counted as banned). The lists here are made up: "GC1".."GC7"
+# are Game Changers, Mana Vault and Mox Opal are also Permanent Fast Mana,
+# "Old Ban" is banned, and "Unbanned" is on both lists as Scryfall shows a
+# card on unban day.
+FAKE_LISTS = {"banned": ["Old Ban", "Unbanned"],
+              "game_changers": ["GC1", "GC2", "GC3", "GC4", "GC5", "GC6", "GC7",
+                                "Mana Vault", "Mox Opal", "Unbanned"]}
+BRACKET_CASES = [
+    (["Sol Ring"], 1, 0, 0),
+    (["GC1", "GC2", "GC3"], 3, 3, 0),
+    (["GC1", "Mana Vault"], 4, 2, 0),                  # fast mana: not Bracket 3
+    (["GC1", "GC2", "GC3", "GC4"], 4, 4, 0),
+    (["GC1", "GC2", "GC3", "GC4", "GC5", "GC6", "GC7"], 5, 7, 0),
+    (["GC1", "GC2", "GC3", "GC4", "Mana Vault", "Mox Opal"], 4, 6, 0),
+    (["Old Ban", "Sol Ring"], 1, 0, 1),
+    (["Unbanned"], 3, 1, 0),                           # on both lists: a Game Changer
+]
+
+
+def read_case(list_file, options, cards, lists):
     """What analyze.py would make of this list, as plain data."""
     parsed = deckfile.read(os.path.join(DECKS, list_file))
     named = options.get("commander")
@@ -144,6 +198,8 @@ def read_case(list_file, options, cards):
         "not_found": sorted({name for name in names if name not in cards}),
         "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
         "rules": classify.deck_rules([cards[name] for name in commander if name in cards])["said"],
+        "legality": {key: value for key, value in legality.check(
+            [cards[name]["name"] for name in names if name in cards], lists).items()},
         "profile": classify.fit_to(profile, 99),
         "cards": {entry["listed_as"]: " ".join(
             [entry["kind"]] + [flag for flag in ("tapped", "fetch") if entry[flag]])
@@ -153,7 +209,7 @@ def read_case(list_file, options, cards):
 
 def differences(expected, actual):
     lines = []
-    for key in ("commander", "not_found", "off_color", "rules"):
+    for key in ("commander", "not_found", "off_color", "rules", "legality"):
         if expected.get(key, []) != actual[key]:
             lines.append(f"{key}: {expected.get(key, [])} -> {actual[key]}")
     for key in sorted(set(expected["profile"]) | set(actual["profile"])):
@@ -185,6 +241,8 @@ def main():
         save_cards()
     with open(CARDS, encoding="utf-8") as cards_file:
         cards = json.load(cards_file)
+    with open(LISTS, encoding="utf-8") as lists_file:
+        lists = json.load(lists_file)
 
     failures = 0
     for text, blocks, commander in PARSE_CASES:
@@ -205,9 +263,31 @@ def main():
     failures += rule_failures
     print(f"deck rules: {len(RULE_CASES) - rule_failures} of {len(RULE_CASES)} read right")
 
+    card_failures = 0
+    for name, type_line, mana_value, text, kind in CARD_CASES:
+        result = classify.classify_card({"name": name, "type_line": type_line, "cmc": mana_value,
+                                         "mana_cost": "", "oracle_text": text, "faces": [],
+                                         "layout": "normal"})
+        if result["kind"] != kind:
+            card_failures += 1
+            print(f"FAIL card {name!r}: {result['kind']} ({result['why']}), expected {kind}")
+    failures += card_failures
+    print(f"made-up cards: {len(CARD_CASES) - card_failures} of {len(CARD_CASES)} sorted right")
+
+    bracket_failures = 0
+    for deck, bracket, changers, banned in BRACKET_CASES:
+        result = legality.check(deck, FAKE_LISTS)
+        if (result["bracket"], len(result["game_changers"]), len(result["banned"])) \
+                != (bracket, changers, banned):
+            bracket_failures += 1
+            print(f"FAIL bracket for {deck}: got {result}; expected Bracket {bracket}, "
+                  f"{changers} Game Changers, {banned} banned")
+    failures += bracket_failures
+    print(f"brackets: {len(BRACKET_CASES) - bracket_failures} of {len(BRACKET_CASES)} right")
+
     os.makedirs(EXPECTED, exist_ok=True)
     for case, (list_file, options) in CASES.items():
-        actual = json.loads(json.dumps(read_case(list_file, options, cards)))
+        actual = json.loads(json.dumps(read_case(list_file, options, cards, lists)))
         path = os.path.join(EXPECTED, case + ".json")
         if args.update or not os.path.exists(path):
             with open(path, "w", encoding="utf-8", newline="\n") as expected_file:

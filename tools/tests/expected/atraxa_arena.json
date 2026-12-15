@@ -101,6 +101,18 @@
  "commander": [
   "Atraxa, Praetors' Voice"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 4,
+  "fast_mana": [],
+  "game_changers": [
+   "Cyclonic Rift",
+   "Rhystic Study",
+   "Smothering Tithe",
+   "Teferi's Protection"
+  ]
+ },
  "not_found": [],
  "off_color": [],
  "profile": {

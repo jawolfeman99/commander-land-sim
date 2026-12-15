@@ -94,6 +94,15 @@
  "commander": [
   "Ms. Bumbleflower"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Seedborn Muse"
+  ]
+ },
  "not_found": [],
  "off_color": [],
  "profile": {

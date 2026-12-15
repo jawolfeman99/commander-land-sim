@@ -14,7 +14,7 @@
   "Crawling Barrens": "land",
   "Crop Rotation": "spell",
   "Crucible of Worlds": "spell",
-  "Dark Depths": "land",
+  "Dark Depths": "spell",
   "Darksteel Citadel": "land",
   "Demolition Field": "land",
   "Deserted Temple": "land",
@@ -41,7 +41,7 @@
   "Life from the Loam": "spell",
   "Lumbering Falls": "land tapped",
   "Manor Gate": "land tapped",
-  "Maze of Ith": "land",
+  "Maze of Ith": "spell",
   "Maze's End": "land tapped",
   "Mirrex": "land",
   "Mishra's Factory": "land",
@@ -91,10 +91,21 @@
  "commander": [
   "Arixmethes, Slumbering Isle"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Crop Rotation",
+   "Field of the Dead",
+   "Seedborn Muse"
+  ]
+ },
  "not_found": [],
  "off_color": [],
  "profile": {
-  "avg": 3.4,
+  "avg": 3.0,
   "cantrip": 0,
   "cards": 99,
   "commander": 4,
@@ -104,7 +115,7 @@
   ],
   "cult": 0,
   "curve": {
-   "1": 3,
+   "1": 5,
    "2": 1,
    "3": 4,
    "5": 1,
@@ -117,7 +128,7 @@
   "engine": 3,
   "fetches": 5,
   "growth": 1,
-  "lands": 84,
+  "lands": 82,
   "pips": 2,
   "ramp": 2,
   "rocks": 0,

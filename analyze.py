@@ -13,6 +13,11 @@ every folder's sim, each asking the question from its video.
     python3 analyze.py mydeck.txt --commander "Atraxa, Praetors' Voice"
     python3 analyze.py mydeck.txt --overrides fixes.txt        # correct the sorting
     python3 analyze.py mydeck.txt --classify-only              # check the sorting first
+    python3 analyze.py mydeck.txt --refresh-lists              # re-fetch banned/Game Changers
+
+It also flags banned cards and lists your Game Changers, with the lowest
+Commander bracket they allow. Those two lists come from Scryfall and are
+re-fetched daily, so bans, unbans and Game Changer changes show up on their own.
 
 Writes a folder next to your list (mydeck/) with:
     deck.json            every card's Scryfall data, its kind and the deck's counts
@@ -34,7 +39,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from tools import classify, deckfile, scryfall  # noqa: E402
+from tools import classify, deckfile, legality, scryfall  # noqa: E402
 from tools.run_sims import SIMS, describe, run_all  # noqa: E402
 
 
@@ -62,7 +67,10 @@ def main():
     parser.add_argument("--out", help="output folder (default: next to the list, named after it)")
     parser.add_argument("--classify-only", action="store_true",
                         help="sort the cards, run no sims")
-    parser.add_argument("--offline", action="store_true", help="use cached cards only")
+    parser.add_argument("--offline", action="store_true",
+                        help="use cached cards and the saved banned/Game Changer lists only")
+    parser.add_argument("--refresh-lists", action="store_true",
+                        help="fetch the banned and Game Changer lists now, even if a day hasn't passed")
     args = parser.parse_args()
 
     log = Tee()
@@ -100,6 +108,16 @@ def main():
         if off_color:
             log(f"Warning: not in your commander's colors, so not legal in this deck: "
                 f"{', '.join(off_color)}")
+    lists = legality.load_lists(offline=args.offline, refresh=args.refresh_lists, log=log)
+    if lists:
+        in_deck = [cards[name]["name"] for name in commander if name in cards] \
+            + [entry["name"] for entry in entries]
+        legal = legality.check(in_deck, lists)
+        for line in legality.describe(legal, lists["fetched"]):
+            log(line)
+    else:
+        legal = None
+        log("Note: no banned or Game Changer lists saved yet, and --offline: skipped.")
     expected = 100 - max(1, len(commander))
     if not commander and deck_profile["cards"] == 100:
         log("Note: 100 cards and no commander set apart. If your commander is one of them, "
@@ -141,7 +159,7 @@ def main():
         writer.writeheader()
         writer.writerows(entries)
     deck_json = {"decklist": os.path.abspath(args.decklist), "commander": commander,
-                 "profile": deck_profile,
+                 "profile": deck_profile, "legality": legal,
                  "cards": [dict(entry, card=cards.get(entry["listed_as"])) for entry in entries],
                  "commander_cards": [cards[name] for name in commander if name in cards]}
     with open(os.path.join(out_dir, "deck.json"), "w", encoding="utf-8") as json_file:

@@ -87,6 +87,17 @@
  "commander": [
   "Prosper, Tome-Bound"
  ],
+ "legality": {
+  "banned": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Demonic Tutor",
+   "Jeska's Will",
+   "Opposition Agent"
+  ]
+ },
  "not_found": [],
  "off_color": [
   "Counterspell"
