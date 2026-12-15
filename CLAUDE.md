@@ -70,6 +70,10 @@ as in the videos. The classifier's rules are heuristics, and a fix for one card 
 `tools/tests/check.py` replays the test decks in `tools/tests/decks/` offline (card data in `tools/tests/cards.json`)
 against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`.
+Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule
+generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
+fully read is reported as unknown and the color/size checks are skipped rather than guessed; `RULE_CASES` in
+`check.py` holds made-up future rules. Decks over 100 cards are scaled to 99 by `classify.fit_to`.
 
 **`sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading
 mana costs from `cards.json` (Scryfall data, refreshed with `fetch_cards.py`) and each card's behavior from tables and

@@ -53,7 +53,50 @@ CASES = {
     # Alternate printed names (NOT A WOLF is Tovolar), a spell that grants a
     # draw (Unnatural Moonrise), "draw cards equal to".
     "tovolar_flavor_name": ("tovolar_flavor_name.txt", {}),
+    # Two partner commanders in the last block; mana that isn't ramp: sacrifice
+    # for mana (Generator Servant, Orcish Lumberjack), Elemental-only mana
+    # (Flamebraider), mana that can't cast spells from your hand (Heartwood Crafter).
+    "haldan_pako_partners": ("haldan_pako_partners.txt", {}),
+    # A commander that changes the color rule (creatures of mana value 7+ and
+    # basics of any color are legal); land-fetching permanents (Sakura-Tribe
+    # Elder, Encroaching Dragonstorm's two basics).
+    "maular_rulebreaker": ("maular_rulebreaker.txt", {}),
+    # The other Rulebreakers. Each list has cards their rule makes legal and
+    # one card that is still off-color (it must stay in "off_color").
+    "rulebreaker_grizzlegom": ("rulebreaker_grizzlegom.txt", {}),    # any lands
+    "rulebreaker_seluma": ("rulebreaker_seluma.txt", {}),            # Angels; not nonbasic lands
+    "rulebreaker_everforger": ("rulebreaker_everforger.txt", {}),    # artifact creatures, Equipment
+    "rulebreaker_unluckiest": ("rulebreaker_unluckiest.txt", {}),    # Auras; a planeswalker commander
+    # One extra color (red here), as errata'd: Mystic Retrieval (blue, red
+    # flashback) is legal, Ancient Grudge (red, green flashback) isn't.
+    "rulebreaker_tolabow": ("rulebreaker_tolabow.txt", {}),
+    "rulebreaker_valko": ("rulebreaker_valko.txt", {}),              # Phyrexian cards
+    "rulebreaker_whtz_250": ("rulebreaker_whtz_250.txt", {}),        # 250 cards, fitted to 99
 }
+
+# Deck-building rules a future commander might print. Each: rules text, how
+# many rules it should read, whether it should be "unknown" (color and size
+# checks skipped). A new kind of rule should land in "unknown", never be misread.
+RULE_CASES = [
+    ("Rulebreaker — A deck with this commander can have Dragon cards of any color identity "
+     "and any basic land cards.", 2, False),
+    ("Rulebreaker — A deck with this commander can have creature cards with mana value 2 or "
+     "less of any color identity.", 1, False),
+    ("Rulebreaker — If Testcard is your commander, the color identity of artifact cards in your "
+     "deck can include two colors of your choice not in your commander's color identity.",
+     1, False),
+    ("Rulebreaker — A deck with this commander can have up to four copies of each nonland "
+     "card.", 0, True),
+    ("Rulebreaker — Your minimum deck size is reduced by ten.", 0, True),
+    ("Rulebreaker — A deck with this commander can have Dragon cards of any color identity "
+     "and any number of cards named Testcard.", 1, True),
+    ("Partner\nFlying\nTestcard can be your commander.", 0, False),
+    # Tolabow as printed, before its day-zero errata (Aug 3, 2026): a stale card
+    # cache could still have it. It must be skipped, not read as the new rule.
+    ("Rulebreaker — A deck with this commander can have instant and sorcery cards of one "
+     "additional color not in this commander's color identity and any basic land cards.",
+     1, True),
+]
 
 # Reader-only cases: list text -> (blocks, commander header) it must give.
 PARSE_CASES = [
@@ -100,7 +143,8 @@ def read_case(list_file, options, cards):
         "commander": commander,
         "not_found": sorted({name for name in names if name not in cards}),
         "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
-        "profile": profile,
+        "rules": classify.deck_rules([cards[name] for name in commander if name in cards])["said"],
+        "profile": classify.fit_to(profile, 99),
         "cards": {entry["listed_as"]: " ".join(
             [entry["kind"]] + [flag for flag in ("tapped", "fetch") if entry[flag]])
             + f" x{entry['qty']}" * (entry["qty"] > 1) for entry in entries},
@@ -109,9 +153,9 @@ def read_case(list_file, options, cards):
 
 def differences(expected, actual):
     lines = []
-    for key in ("commander", "not_found", "off_color"):
-        if expected[key] != actual[key]:
-            lines.append(f"{key}: {expected[key]} -> {actual[key]}")
+    for key in ("commander", "not_found", "off_color", "rules"):
+        if expected.get(key, []) != actual[key]:
+            lines.append(f"{key}: {expected.get(key, [])} -> {actual[key]}")
     for key in sorted(set(expected["profile"]) | set(actual["profile"])):
         before, after = expected["profile"].get(key), actual["profile"].get(key)
         if isinstance(before, float) or isinstance(after, float):
@@ -150,6 +194,16 @@ def main():
             print(f"FAIL reading {text!r}:\n    got {parsed}\n    expected blocks {blocks}, "
                   f"commander {commander}")
     print(f"reader: {len(PARSE_CASES) - failures} of {len(PARSE_CASES)} lists read right")
+
+    rule_failures = 0
+    for text, read, unknown in RULE_CASES:
+        rules = classify.deck_rules([{"name": "Testcard", "oracle_text": text}])
+        if len(rules["said"]) != read or bool(rules["unknown"]) != unknown:
+            rule_failures += 1
+            print(f"FAIL deck rule {text!r}:\n    read {rules['said']}, unknown "
+                  f"{rules['unknown']}; expected {read} read, unknown {unknown}")
+    failures += rule_failures
+    print(f"deck rules: {len(RULE_CASES) - rule_failures} of {len(RULE_CASES)} read right")
 
     os.makedirs(EXPECTED, exist_ok=True)
     for case, (list_file, options) in CASES.items():

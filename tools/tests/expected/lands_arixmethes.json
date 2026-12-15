@@ -124,5 +124,6 @@
   "sol": 1,
   "tapped": 20,
   "value": 0
- }
+ },
+ "rules": []
 }

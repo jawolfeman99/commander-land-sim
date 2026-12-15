@@ -84,6 +84,25 @@ def abilities(text):
     return result
 
 
+def lasting_mana(text):
+    """True when a {T} mana ability can be used every turn on most spells.
+    Not: sacrificing something for it (Generator Servant, Orcish Lumberjack:
+    a one-shot burst), or mana for one kind of spell (Flamebraider: Elementals
+    only; Heartwood Crafter: not from your hand). Creature-only mana (Somberwald
+    Sage) still counts: most of a deck's spells can use it."""
+    for ability in abilities(text):
+        if not MANA_ABILITY.search(ability):
+            continue
+        cost = ability.split(":")[0]
+        if "sacrifice" in cost:
+            continue
+        if re.search(r"spend this mana only to cast (?!creature spells)|"
+                     r"can't be spent to cast spells from your hand", ability):
+            continue
+        return True
+    return False
+
+
 def land_flags(card):
     """(tapped, fetch, why) for a land."""
     text = text_of(card)
@@ -131,7 +150,7 @@ def classify_card(card):
     is_creature = "Creature" in front_type
     is_artifact = "Artifact" in front_type
     is_permanent = any(card_type in front_type for card_type in PERMANENT)
-    taps_for_mana = bool(MANA_ABILITY.search(text))
+    taps_for_mana = lasting_mana(text)
     is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
 
     # Ramp
@@ -158,6 +177,16 @@ def classify_card(card):
     if is_instant_or_sorcery and mana_value <= 4 \
             and "put a land card from your hand onto the battlefield" in text:
         return dict(result, kind="growth", why="land ramp (an extra land from your hand)")
+    # A permanent that fetches a land when it enters or when you sacrifice it
+    # (Sakura-Tribe Elder, Wood Elves); not a later trigger (Kodama of the West Tree).
+    fetching = [ability for ability in abilities(text)
+                if LAND_SEARCH.search(ability) and "onto the battlefield" in ability
+                and (re.match(r"when this (?:\w+ )?enters", ability)
+                     or re.match(r"sacrifice this[^:]*:", ability))]
+    if is_permanent and mana_value <= 4 and fetching:
+        if re.search(r"(up to )?two (basic )?land", fetching[0]):
+            return dict(result, kind="cultivate", why="land ramp, two lands (a permanent)")
+        return dict(result, kind="growth", why="land ramp (a permanent that fetches a land)")
 
     # Draw. Looting (draw then discard) and one-shot "sacrifice: draw" don't count,
     # and neither does drawing as a trigger's condition ("Whenever you draw a
@@ -224,15 +253,126 @@ def can_command(card):
             or "can be your commander" in card["oracle_text"])
 
 
-def outside_colors(entries, cards, commander):
-    """Names of the cards whose color identity isn't the commander's."""
+# Commanders that change the deck-building rules (the Rulebreakers, so far).
+# Each sentence that mentions "a deck with this commander", "is your commander"
+# or "deck size" is read piece by piece; a piece no pattern explains makes the
+# rule "unknown", and then the color check is skipped instead of guessing.
+DECK_RULE_SENTENCE = re.compile(
+    r"[^.]*\b(?:a deck with this commander|is your commander|deck size)\b[^.]*")
+ANY_COLOR_CARDS = re.compile(
+    r"can have ((?:[\w-]+ )+?)cards(?: with mana value (\d+) or (greater|less))? "
+    r"of any color identity")
+EXTRA_COLOR = re.compile(
+    r"the color identity of ((?:[\w-]+ )+?)cards in your deck can include (one|two) "
+    r"colors? of your choice not in your commander's color identity")
+FILLER = {"rulebreaker", "a", "deck", "with", "this", "commander", "can", "have", "and",
+          "your", "if", "is", "the", "—", "-", "deck's", "also"}
+
+
+def card_kinds(words):
+    """'artifact creature and equipment' -> [['artifact', 'creature'], ['equipment']]:
+    a card fits if every word of one group is in its type line."""
+    return [group.split() for group in re.split(r"\s*(?:,|\band\b|\bor\b)\s*", words.strip())
+            if group]
+
+
+def fits(card, kinds):
+    type_line = card["type_line"].split(" // ")[0].lower()
+    type_words = set(re.findall(r"[\w-]+", type_line))
+    singular = {word[:-1] for word in type_words if word.endswith("s")}
+    return any(all(word in type_words or word in singular or word.rstrip("s") in type_words
+                   for word in group) for group in kinds)
+
+
+def deck_rules(commander_cards):
+    """What the commander(s) change about deck building: {"any_lands",
+    "any_basics", "any_color" [(kinds, mana value test)], "extra_color"
+    [(kinds, how many)], "no_max_size", "said" [plain-language lines],
+    "unknown" [sentences this code can't read]}."""
+    rules = {"any_lands": False, "any_basics": False, "any_color": [], "extra_color": [],
+             "no_max_size": False, "said": [], "unknown": []}
+    for card in commander_cards:
+        text = card["oracle_text"].lower().replace(card["name"].lower(), "this commander")
+        for sentence in DECK_RULE_SENTENCE.findall(text):
+            if "can be your commander" in sentence and "deck" not in sentence:
+                continue
+            rest = sentence
+            if re.search(r"can have any land cards", rest):
+                rules["any_lands"] = True
+                rules["said"].append(f"{card['name']}: lands of any color are legal")
+                rest = re.sub(r"can have any land cards", " ", rest)
+            if re.search(r"(?:can have )?any basic land cards", rest):
+                rules["any_basics"] = True
+                rules["said"].append(f"{card['name']}: basic lands of any color are legal")
+                rest = re.sub(r"(?:can have )?any basic land cards", " ", rest)
+            for match in ANY_COLOR_CARDS.finditer(rest):
+                kinds = card_kinds(match.group(1))
+                mana_value = int(match.group(2)) if match.group(2) else None
+                at_least = match.group(3) != "less"
+                rules["any_color"].append((kinds, mana_value, at_least))
+                limit = (f" with mana value {mana_value} or {match.group(3)}"
+                         if mana_value is not None else "")
+                rules["said"].append(f"{card['name']}: {match.group(1).strip()} cards{limit} "
+                                     f"of any color are legal")
+            rest = ANY_COLOR_CARDS.sub(" ", rest)
+            for match in EXTRA_COLOR.finditer(rest):
+                rules["extra_color"].append((card_kinds(match.group(1)),
+                                             1 if match.group(2) == "one" else 2))
+                more = "one more color" if match.group(2) == "one" else "two more colors"
+                rules["said"].append(f"{card['name']}: {match.group(1).strip()} cards may have "
+                                     f"{more} of your choice")
+            rest = EXTRA_COLOR.sub(" ", rest)
+            if "has no maximum deck size" in rest:
+                rules["no_max_size"] = True
+                rules["said"].append(f"{card['name']}: no maximum deck size")
+                rest = rest.replace("has no maximum deck size", " ")
+            leftover = [word for word in re.findall(r"[\w'—-]+", rest) if word not in FILLER]
+            if leftover:
+                rules["unknown"].append(f"{card['name']}: {sentence.strip()}")
+    return rules
+
+
+def outside_colors(entries, cards, commander, rules=None):
+    """Names of the cards whose color identity isn't the commander's, after
+    any rule the commander adds (see deck_rules). Returns [] when a rule
+    can't be read: better no warning than a wrong one."""
     allowed = set()
     for name in commander:
         if name not in cards:
             return []
         allowed |= set(cards[name].get("color_identity", []))
-    return [entry["name"] for entry in entries
-            if not set(entry["card_colors"]) <= allowed]
+    rules = rules or deck_rules([cards[name] for name in commander])
+    if rules["unknown"]:
+        return []
+
+    def exempt(entry):
+        card = cards[entry["listed_as"]]
+        front = card["type_line"].split(" // ")[0]
+        if rules["any_lands"] and "Land" in front:
+            return True
+        if rules["any_basics"] and front.startswith("Basic Land"):
+            return True
+        for kinds, mana_value, at_least in rules["any_color"]:
+            if fits(card, kinds) and (mana_value is None
+                                      or (entry["mv"] >= mana_value if at_least
+                                          else entry["mv"] <= mana_value)):
+                return True
+        return False
+
+    outside = [entry for entry in entries
+               if not set(entry["card_colors"]) <= allowed and not exempt(entry)]
+    # "One color of your choice" for some kinds of cards (Tolabow): choose the
+    # extra color(s) most of those cards need, as the deck's builder would have.
+    for kinds, how_many in rules["extra_color"]:
+        candidates = [entry for entry in outside if fits(cards[entry["listed_as"]], kinds)]
+        need = {}
+        for entry in candidates:
+            for color in set(entry["card_colors"]) - allowed:
+                need[color] = need.get(color, 0) + entry["qty"]
+        chosen = set(sorted(need, key=lambda color: (-need[color], color))[:how_many])
+        outside = [entry for entry in outside if not (
+            entry in candidates and set(entry["card_colors"]) <= allowed | chosen)]
+    return [entry["name"] for entry in outside]
 
 
 def find_commander(parsed, cards, named=None):
@@ -308,3 +448,30 @@ def profile(entries, commanders):
     deck["ramp"] = sum(deck[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult"))
     deck["draw"] = sum(deck[kind] for kind in ("cantrip", "draw2", "draw3", "engine", "value"))
     return deck
+
+
+def fit_to(deck, size=99):
+    """The same deck shrunk to `size` cards, keeping each kind's share (for
+    decks bigger than the sims' 99-card library, like Whtz, the
+    Bibliophile's 200+). Counts are rounded so they still add up to `size`.
+    One card over is left alone: the sims cope with it, and it's usually a
+    commander left in the list."""
+    if deck["cards"] <= size + 1:
+        return deck
+    groups = {kind: deck[kind] for kind in ("lands", "sol", "rocks", "dorks", "growth", "cult",
+                                             "cantrip", "draw2", "draw3", "engine", "value")}
+    groups.update({("curve", mana_value): count for mana_value, count in deck["curve"].items()})
+    exact = {key: count * size / deck["cards"] for key, count in groups.items()}
+    fitted = {key: int(share) for key, share in exact.items()}
+    for key in sorted(exact, key=lambda key: fitted[key] - exact[key])[:size - sum(fitted.values())]:
+        fitted[key] += 1                     # largest remainders round up
+    small = dict(deck, cards=size, fitted_from=deck["cards"],
+                 curve={key[1]: count for key, count in fitted.items()
+                        if isinstance(key, tuple) and count},
+                 **{key: count for key, count in fitted.items() if not isinstance(key, tuple)})
+    for flag in ("tapped", "fetches"):
+        small[flag] = min(small["lands"], round(deck[flag] * small["lands"] / deck["lands"])
+                          if deck["lands"] else 0)
+    small["ramp"] = sum(small[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult"))
+    small["draw"] = sum(small[kind] for kind in ("cantrip", "draw2", "draw3", "engine", "value"))
+    return small

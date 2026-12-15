@@ -84,10 +84,19 @@ def main():
     log(f"Deck: {args.decklist}")
     if unknown:
         log(f"Skipped, not found on Scryfall: {', '.join(unknown)}")
+    rules = classify.deck_rules([cards[name] for name in commander if name in cards])
     if not commander:
         log("No commander found (use --commander \"Name\"); the sims assume a 4-mana commander.")
     else:
-        off_color = classify.outside_colors(entries, cards, commander)
+        for line in rules["said"]:
+            log(f"Deck-building rule from your commander: {line}.")
+        if rules["unknown"]:
+            # A new Rulebreaker-style card this code can't read yet: say so and
+            # skip the checks it could change, rather than give wrong warnings.
+            log("Note: your commander changes the deck-building rules in a way this tool "
+                "doesn't read yet, so the color and deck-size checks are skipped: "
+                + "; ".join(f'"{line}"' for line in rules["unknown"]))
+        off_color = classify.outside_colors(entries, cards, commander, rules)
         if off_color:
             log(f"Warning: not in your commander's colors, so not legal in this deck: "
                 f"{', '.join(off_color)}")
@@ -95,9 +104,16 @@ def main():
     if not commander and deck_profile["cards"] == 100:
         log("Note: 100 cards and no commander set apart. If your commander is one of them, "
             "name it with --commander so it isn't shuffled into the library.")
-    elif deck_profile["cards"] != expected:
+    elif deck_profile["cards"] != expected and not rules["unknown"] \
+            and not (rules["no_max_size"] and deck_profile["cards"] > expected):
         log(f"Note: {deck_profile['cards']} cards besides the commander (expected {expected}). "
             f"The sims always play a 99-card library.")
+    if deck_profile["cards"] > 100:
+        deck_profile = classify.fit_to(deck_profile, 99)
+        log(f"Note: the sims play a 99-card library, so your {deck_profile['fitted_from']} cards "
+            f"are scaled down to 99 with the same share of lands, ramp, draw and spells. "
+            f"Chances per draw stay the same; running out of cards doesn't come up by turn 10 "
+            f"either way.")
     log(f"As the sims see it: {describe(deck_profile)}")
     for kind in classify.KINDS:
         if kind == "spell":

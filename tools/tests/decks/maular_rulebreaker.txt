@@ -1,0 +1,80 @@
+1 Abundant Countryside
+1 Apex Devastator
+1 Atraxa, Grand Unifier
+1 Beast Within
+1 Birds of Paradise
+1 Castle Garenbrig
+1 Cavern-Hoard Dragon
+1 City of Brass
+1 Cultivate
+1 Dryad of the Ilysian Grove
+1 Earth's Mightiest Heroes
+1 Elvish Piper
+1 Emrakul, the Exigent Doom
+1 Encroaching Dragonstorm
+1 Etali, Primal Conqueror
+1 Exotic Orchard
+1 Fabled Passage
+1 Fanatic of Rhonas
+1 Farseek
+1 Forbidden Orchard
+16 Forest
+1 Garruk's Uprising
+1 Ghalta the Unstoppable
+1 Ghalta, Primal Hunger
+1 Ghalta, Stampede Tyrant
+1 Goreclaw, Terror of Qal Sisma
+1 Greater Good
+1 Gwenna, Eyes of Gaea
+1 Heroic Intervention
+2 Island
+1 Klauth, Unrivaled Ancient
+1 Kodama's Reach
+1 Last March of the Ents
+1 Lightning Greaves
+1 Lurking Predators
+1 Maelstrom Wanderer
+1 Majestic Genesis
+1 Mana Confluence
+1 Monster Manual
+1 Mosswort Bridge
+4 Mountain
+1 Nezahal, Primal Tide
+1 Nissa, Leyline Tamer
+1 Old Gnawbone
+1 Oviya, Automech Artisan
+2 Plains
+1 Planar Engineering
+1 Prismatic Vista
+1 Radagast of Rhosgobel
+1 Rampant Growth
+1 Raph & Mikey, Troublemakers
+1 Reflecting Pool
+1 Sakura-Tribe Elder
+1 Sauron, Lord of the Rings
+1 See the Unwritten
+1 Selvala, Heart of the Wilds
+1 Selvala's Stampede
+1 Shared Roots
+1 Sledge-Class Seedship
+1 Smaug the Impenetrable
+1 Smuggler's Surprise
+1 Sol Ring
+1 Somberwald Sage
+1 Starting Town
+1 Surrak and Goreclaw
+2 Swamp
+1 The Great Henge
+1 The Skullspore Nexus
+1 The Ur-Dragon
+1 Tiamat
+1 Tooth and Nail
+1 Turntimber Symbiosis
+1 Up the Beanstalk
+1 Ureni, the Song Unending
+1 Vaultborn Tyrant
+1 World War Hulk
+1 Yavimaya, Cradle of Growth
+1 Zacama, Primal Calamity
+
+1 Maular, the Next Evolution

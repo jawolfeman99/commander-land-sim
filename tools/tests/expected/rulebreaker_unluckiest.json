@@ -1,0 +1,55 @@
+{
+ "cards": {
+  "All That Glitters": "spell",
+  "Daybreak Coronet": "spell",
+  "Eldrazi Conscription": "spell",
+  "Enchantress's Presence": "engine",
+  "Ethereal Armor": "spell",
+  "Forest": "land x5",
+  "Lightning Bolt": "spell",
+  "Mountain": "land x20",
+  "Plains": "land x5",
+  "Rancor": "spell"
+ },
+ "commander": [
+  "The Unluckiest Planeswalker"
+ ],
+ "not_found": [],
+ "off_color": [
+  "Enchantress's Presence"
+ ],
+ "profile": {
+  "avg": 2.5714285714285716,
+  "cantrip": 0,
+  "cards": 37,
+  "commander": 3,
+  "commander_known": true,
+  "commander_names": [
+   "The Unluckiest Planeswalker"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 3,
+   "2": 2,
+   "8": 1
+  },
+  "dorks": 0,
+  "draw": 1,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 1,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 30,
+  "pips": 1,
+  "ramp": 0,
+  "rocks": 0,
+  "sol": 0,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": [
+  "The Unluckiest Planeswalker: basic lands of any color are legal",
+  "The Unluckiest Planeswalker: aura cards of any color are legal"
+ ]
+}
