@@ -359,12 +359,13 @@ HAND_FILTERS = {
 
 
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
-              seed=1, turns=TURNS, engine_early=True, hand=None):
+              seed=1, turns=TURNS, engine_early=True, hand=None, curve=None):
     """Whole games with the mulligan rule. engine_early=False holds draw
     engines until your other spells are cast. hand: optional name from
-    HAND_FILTERS; only games whose kept hand passes it count."""
+    HAND_FILTERS; only games whose kept hand passes it count. curve:
+    {mana value: count} for the other spells (default: a typical curve)."""
     rng = random.Random(seed)
-    deck = build_deck(lands, ramp, draw)
+    deck = build_deck(lands, ramp, draw, curve)
     t = Tally(turns)
     keep = HAND_FILTERS[hand] if hand else None
     while t.n < games:

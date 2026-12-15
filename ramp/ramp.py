@@ -336,15 +336,16 @@ HAND_FILTERS = {
 
 
 def deck_test(lands=36, ramp=None, draw=3, commander=4, games=20000, seed=1,
-              hand=None, random_search=False):
+              hand=None, random_search=False, curve=None):
     """Whole games with the mulligan rule. hand: optional name from
     HAND_FILTERS; only games whose kept hand passes it count
     (for example "rock-only": a 2-mana rock and no other ramp).
     random_search: land searches take a random land, not the next one.
-    Uses its own random stream, so the shuffles match the default run."""
+    Uses its own random stream, so the shuffles match the default run.
+    curve: {mana value: count} for the other spells (default: a typical curve)."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
-    deck = build_deck(lands, ramp, draw)
+    deck = build_deck(lands, ramp, draw, curve)
     t = Tally()
     keep = HAND_FILTERS[hand] if hand else None
     while t.n < games:

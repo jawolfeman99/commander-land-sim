@@ -1,0 +1,101 @@
+Commander
+1 Atraxa, Praetors' Voice
+
+Deck
+1 Sol Ring
+1 Arcane Signet
+1 Fellwar Stone
+1 Mind Stone
+1 Birds of Paradise
+1 Llanowar Elves
+1 Utopia Sprawl
+1 Cultivate
+1 Kodama's Reach
+1 Rampant Growth
+1 Farseek
+1 Smothering Tithe
+1 Rhystic Study
+1 Phyrexian Arena
+1 Night's Whisper
+1 Sign in Blood
+1 Brainstorm
+1 Ponder
+1 Harmonize
+1 Elvish Visionary
+1 Mulldrifter
+1 Swords to Plowshares
+1 Path to Exile
+1 Beast Within
+1 Counterspell
+1 Cyclonic Rift
+1 Toxic Deluge
+1 Wrath of God
+1 Doubling Season
+1 Hardened Scales
+1 Corpsejack Menace
+1 Inexorable Tide
+1 Deepglow Skate
+1 Evolution Sage
+1 Flux Channeler
+1 Karn's Bastion
+1 Tezzeret's Gambit
+1 Ezuri's Predation
+1 Vorinclex, Monstrous Raider
+1 Tamiyo, Field Researcher
+1 Nissa, Who Shakes the World
+1 Teferi, Temporal Archmage
+1 Oko, Thief of Crowns
+1 Ajani, Mentor of Heroes
+1 Grateful Apparition
+1 Pollenbright Druid
+1 Thrummingbird
+1 Bloom Tender
+1 Ozolith, the Shattered Spire
+1 Branching Evolution
+1 Rishkar, Peema Renegade
+1 Kalonian Hydra
+1 Walking Ballista
+1 Hydroid Krasis
+1 Heroic Intervention
+1 Teferi's Protection
+1 Command Tower
+1 Exotic Orchard
+1 City of Brass
+1 Mana Confluence
+1 Breeding Pool
+1 Temple Garden
+1 Hallowed Fountain
+1 Watery Grave
+1 Overgrown Tomb
+1 Godless Shrine
+1 Misty Rainforest
+1 Verdant Catacombs
+1 Windswept Heath
+1 Flooded Strand
+1 Polluted Delta
+1 Indatha Triome
+1 Raffine's Tower
+1 Spara's Headquarters
+1 Zagoth Triome
+1 Evolving Wilds
+1 Fabled Passage
+1 Hinterland Harbor
+1 Sunpetal Grove
+1 Glacial Fortress
+1 Woodland Cemetery
+1 Drowned Catacomb
+1 Isolated Chapel
+1 Llanowar Wastes
+1 Yavimaya Coast
+1 Caves of Koilos
+1 Adarkar Wastes
+1 Underground River
+1 Brushland
+1 Simic Growth Chamber
+1 Reliquary Tower
+1 Path of Ancestry
+1 Clearwater Pathway
+3 Forest
+1 Island
+1 Plains
+1 Swamp

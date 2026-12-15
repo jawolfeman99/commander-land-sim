@@ -39,6 +39,9 @@ text file and add `--overrides thatfile.txt`.
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
 - `--commander "Name"` if it doesn't find your commander, `--classify-only` to check the sorting first
 
+The sims play your real spell curve, not the typical one from the videos, so a deck full of cheap spells runs out of
+things to cast sooner than the videos' decks would.
+
 ## New: should you keep a two-land hand?
 
 The [`two-land-hand/`](two-land-hand/) folder has the code behind our second video. Give it an opening hand and it

@@ -49,6 +49,9 @@ def run_all(deck, games=20000, which=None, log=print):
     if unknown:
         raise SystemExit(f"Unknown sims {sorted(unknown)}. Choose from: {', '.join(SIMS)}")
     commander_cost = deck["commander"]
+    # Your other spells by mana value. Sims given it build their library from
+    # it instead of their typical curve (they stretch or shrink it to fit).
+    spell_curve = dict(deck["curve"]) or None
     rows = []
 
     def add_row(folder, question, answer, value=""):
@@ -91,9 +94,11 @@ def run_all(deck, games=20000, which=None, log=print):
         ramp = ramp_counts(sim)
         half_ramp = {kind: count // 2 for kind, count in ramp.items()}
         yours = sim.deck_test(lands=deck["lands"], ramp=ramp, draw=deck["draw"],
-                              commander=commander_cost, games=games, random_search=True)
+                              commander=commander_cost, games=games, random_search=True,
+                              curve=spell_curve)
         half = sim.deck_test(lands=deck["lands"], ramp=half_ramp, draw=deck["draw"],
-                             commander=commander_cost, games=games, random_search=True)
+                             commander=commander_cost, games=games, random_search=True,
+                             curve=spell_curve)
         add_row("ramp", f"Is {deck['ramp']} ramp right for a {commander_cost}-mana commander?",
                 f"{deck['ramp']} ramp: commander turn {yours['cmdr_turn']:.2f}, 5 mana on T4 "
                 f"{yours['p_5_mana_t4']:.0%}, mana spent T1-8 {yours['spent_t1_t8']:.1f}, T1-10 "
@@ -106,9 +111,10 @@ def run_all(deck, games=20000, which=None, log=print):
         sim = load("card-draw", "draw")
         ramp, draw = ramp_counts(sim), draw_counts(sim)
         with_draw = sim.deck_test(lands=deck["lands"], ramp=ramp, draw=draw,
-                                  commander=commander_cost, games=games)
+                                  commander=commander_cost, games=games, curve=spell_curve)
+        # The draw cards' slots go to more of your other spells, not blanks.
         no_draw = sim.deck_test(lands=deck["lands"], ramp=ramp, draw={kind: 0 for kind in draw},
-                                commander=commander_cost, games=games)
+                                commander=commander_cost, games=games, curve=spell_curve)
         add_row("card-draw", f"What are your {deck['draw']} draw cards worth?",
                 f"empty hand by T8: {with_draw['empty_t8']:.0%} (with no draw: "
                 f"{no_draw['empty_t8']:.0%}); mana spent T1-10 "
@@ -164,7 +170,8 @@ def run_all(deck, games=20000, which=None, log=print):
     elif "tapped" in which:
         sim = load("tapped", "tapped")
         settings = dict(lands=deck["lands"], ramp=deck["ramp"], draw=deck["draw"],
-                        avg=deck["avg"], commander=commander_cost, games=games)
+                        avg=deck["avg"], curve=spell_curve, commander=commander_cost,
+                        games=games)
         with_tapped = sim.deck_test(tapped=min(deck["tapped"], deck["lands"]), **settings)
         all_untapped = sim.deck_test(tapped=0, **settings)
         add_row("tapped", f"What do your {deck['tapped']} tapped lands cost?",
@@ -187,7 +194,7 @@ def run_all(deck, games=20000, which=None, log=print):
                                growth=deck["growth"], cult=deck["cult"])
         result = sim.deck_test(lands=deck["lands"], ramp=ramp, draw=deck["draw"],
                                commander=commander_cost, pips=deck["pips"], colors=True,
-                               games=games)
+                               games=games, curve=spell_curve)
         add_row("bonus-01",
                 f"When does your {commander_cost}-mana commander come down (colors counted)?",
                 "  ".join(f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (3, 4, 5, 6))
@@ -201,7 +208,7 @@ def run_all(deck, games=20000, which=None, log=print):
         ramp = sim.ramp_custom(sol=deck["sol"], rocks=deck["rocks"], dorks=deck["dorks"],
                                growth=deck["growth"], cult=deck["cult"])
         settings = dict(lands=deck["lands"], ramp=ramp, draw=deck["draw"],
-                        commander=commander_cost, games=games)
+                        commander=commander_cost, games=games, curve=spell_curve)
         with_fetches = sim.deck_test(fetches=min(deck["fetches"], deck["lands"]), **settings)
         no_fetches = sim.deck_test(fetches=0, **settings)
         add_row("bonus-04",

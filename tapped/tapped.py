@@ -56,11 +56,13 @@ class TapTally(Tally):
 
 
 def deck_test(tapped=0, lands=36, ramp=8, draw=10, avg=None, commander=4,
-              games=20000, seed=1, policy="smart", turns=TURNS):
+              games=20000, seed=1, policy="smart", turns=TURNS, curve=None):
     """Whole games with the mulligan rule. tapped: how many of the lands
-    enter tapped. Same seed, same shuffles for every value of tapped."""
+    enter tapped. Same seed, same shuffles for every value of tapped.
+    curve: {mana value: count} for the other spells; it wins over avg."""
     rm, dm = ramp_mix(ramp), draw_mix(draw)
-    curve = curve_for(avg, lands, rm, dm) if avg is not None else None
+    if curve is None and avg is not None:
+        curve = curve_for(avg, lands, rm, dm)
     deck = build_deck(lands, rm, dm, curve, tapped=tapped)
     rng = random.Random(seed)
     t = TapTally(turns, commander)

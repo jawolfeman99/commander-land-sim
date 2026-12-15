@@ -10,7 +10,8 @@ used in the edit. The root folder is the original land-count video. "bonus-NN-*"
 answered" videos.
 
 Simulators use only the Python standard library. Charts need `matplotlib` (headless, `Agg` backend). There is no test
-suite, linter config or build step; verify changes by running the CLI with a small `--games`.
+suite, linter config or build step; verify sim changes by running the CLI with a small `--games`. The exception is
+`python tools/tests/check.py` for the decklist reader and card sorter (below).
 
 ## Commands
 
@@ -23,6 +24,7 @@ cd curve && python curve.py deck --avg 3.6 --lands 37     # later sims: `deck` o
 python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine-readable output
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
 python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
+python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
 ```
 
@@ -62,8 +64,12 @@ step by step), and a `README.md` with usage, model assumptions and findings.
 `tools/scryfall.py` fetches card data into a gitignored cache (`tools/card_cache.json`), `tools/classify.py` sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
 `tools/run_sims.py` holds one runner per folder, each loaded from its own file by path. A new episode folder should
-get a block in `run_sims.py` (and an entry in `SIMS`). The classifier's rules are heuristics: check a change against a
-few real lists with `--classify-only`.
+get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curve reaches the sims through a defaulted
+`curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
+as in the videos. The classifier's rules are heuristics, and a fix for one card has broken others:
+`tools/tests/check.py` replays the test decks in `tools/tests/decks/` offline (card data in `tools/tests/cards.json`)
+against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
+new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`.
 
 **`sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading
 mana costs from `cards.json` (Scryfall data, refreshed with `fetch_cards.py`) and each card's behavior from tables and

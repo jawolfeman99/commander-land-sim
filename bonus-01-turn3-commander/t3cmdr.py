@@ -102,10 +102,11 @@ class T3Tally:
 
 
 def deck_test(lands=36, ramp=None, draw=10, commander=5, games=20000, seed=1,
-              hunt=False, pips=2, colors=True, turns=TURNS):
-    """ramp: a count (the earlier videos' typical mix) or a dict of kinds."""
+              hunt=False, pips=2, colors=True, turns=TURNS, curve=None):
+    """ramp: a count (the earlier videos' typical mix) or a dict of kinds.
+    curve: {mana value: count} for the other spells (default: a typical curve)."""
     rm = ramp_mix(ramp if ramp is not None else 8) if not isinstance(ramp, dict) else ramp
-    deck = build_deck(lands, rm, draw_mix(draw))
+    deck = build_deck(lands, rm, draw_mix(draw), curve)
     rng = random.Random(seed)
     t = T3Tally(turns)
     for _ in range(games):

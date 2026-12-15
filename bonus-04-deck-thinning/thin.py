@@ -74,14 +74,15 @@ class ThinTally(Tally):
 
 
 def deck_test(fetches=0, lands=36, ramp=8, draw=10, commander=4, ramp_thins=True,
-              games=20000, seed=1, turns=TURNS, search="random"):
+              games=20000, seed=1, turns=TURNS, search="random", curve=None):
     """Whole games with the mulligan rule. fetches: how many of the lands are
     fetchlands. ramp: a count (the earlier videos' typical mix) or a dict of
     kinds. Same seed, same shuffles for every deck of the same size.
     search: "random" takes a random basic when you search (you shuffle after),
-    "next" takes the next basic in the library as the earlier videos did."""
+    "next" takes the next basic in the library as the earlier videos did.
+    curve: {mana value: count} for the other spells (default: a typical curve)."""
     rm = ramp if isinstance(ramp, dict) else ramp_mix(ramp)
-    deck = build_deck(lands, rm, draw_mix(draw), fetches=fetches)
+    deck = build_deck(lands, rm, draw_mix(draw), curve, fetches=fetches)
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if search == "random" else None
     t = ThinTally(turns, commander)
