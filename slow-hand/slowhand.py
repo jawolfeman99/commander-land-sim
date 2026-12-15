@@ -110,18 +110,19 @@ def make_deck(lands=36, ramp=8, draw=10, avg=None):
 
 def hand_test(lands=3, cards=None, any_cards=False, deck_lands=36, ramp=8,
               draw=10, avg=None, commander=4, games=20000, seed=1,
-              already_mulled=False, turns=TURNS):
+              already_mulled=False, turns=TURNS, random_search=False):
     """Keep this hand, or mulligan it? Same seed, same deck, both ways."""
     rng = random.Random(seed)
+    srng = random.Random(seed + 1_000_003) if random_search else None
     deck = make_deck(deck_lands, ramp, draw, avg)
     pick = (lambda c: True) if any_cards else is_slow
     keep, mull = SlowTally(turns, commander), SlowTally(turns, commander)
     start = 2 if already_mulled else 1
     for _ in range(games):
         h, lib = deal(deck, rng, lands, cards, pick)
-        keep.game(play(h, lib, commander, turns), 0)
+        keep.game(play(h, lib, commander, turns, search_rng=srng), 0)
         h, lib, m = mulligan(deck, rng, start)
-        mull.game(play(h, lib, commander, turns), m)
+        mull.game(play(h, lib, commander, turns, search_rng=srng), m)
     return {"deck_avg": round(avg_mv(deck), 3), "deck_lands": deck_lands,
             "ramp": ramp, "draw": draw, "commander": commander,
             "already_mulled": already_mulled, "games": games,
@@ -162,6 +163,8 @@ if __name__ == "__main__":
     h.add_argument("--games", type=int, default=20000)
     h.add_argument("--seed", type=int, default=1)
     h.add_argument("--json", action="store_true")
+    h.add_argument("--random-search", action="store_true",
+                   help="land searches take a random basic (off by default to match the video)")
     a = ap.parse_args()
     cards = [parse_card(t) for t in a.cards] if a.cards else None
     r = hand_test(a.lands, cards, a.any, a.deck_lands, a.ramp, a.draw, a.avg,
