@@ -22,6 +22,17 @@ python3 landsim.py --lands 36 --rocks 6 --draw 3
 You get a table for turns 1 to 10: chance your mana is at least the turn number,
 chance you hit every land drop, average mana, and spells seen so far.
 
+## New: check your own deck list
+
+The [`deck-check/`](deck-check/) folder reads the deck list you export from Moxfield or Archidekt, sorts every
+card into the sim's card kinds (looking cards up on Scryfall), and plays your deck next to the videos'
+typical deck:
+
+```
+cd deck-check
+python3 deckcheck.py mydeck.txt --sweep
+```
+
 ## New: should you keep a two-land hand?
 
 The [`two-land-hand/`](two-land-hand/) folder has the code behind our second video. Give it an opening hand and it
