@@ -52,6 +52,10 @@ def run_all(deck, games=20000, which=None, log=print):
     # Your other spells by mana value. Sims given it build their library from
     # it instead of their typical curve (they stretch or shrink it to fit).
     spell_curve = dict(deck["curve"]) or None
+    # Land ramp (Rampant Growth, Cultivate) takes a random land from the
+    # library, not the next one down: random_search=True in every sim that has
+    # it. The videos' published numbers used the old "next land" search (see
+    # random_search_check.md); five-lands and bonus-04 search at random already.
     rows = []
 
     def add_row(folder, question, answer, value=""):
@@ -111,10 +115,12 @@ def run_all(deck, games=20000, which=None, log=print):
         sim = load("card-draw", "draw")
         ramp, draw = ramp_counts(sim), draw_counts(sim)
         with_draw = sim.deck_test(lands=deck["lands"], ramp=ramp, draw=draw,
-                                  commander=commander_cost, games=games, curve=spell_curve)
+                                  commander=commander_cost, games=games, curve=spell_curve,
+                                  random_search=True)
         # The draw cards' slots go to more of your other spells, not blanks.
         no_draw = sim.deck_test(lands=deck["lands"], ramp=ramp, draw={kind: 0 for kind in draw},
-                                commander=commander_cost, games=games, curve=spell_curve)
+                                commander=commander_cost, games=games, curve=spell_curve,
+                                random_search=True)
         add_row("card-draw", f"What are your {deck['draw']} draw cards worth?",
                 f"empty hand by T8: {with_draw['empty_t8']:.0%} (with no draw: "
                 f"{no_draw['empty_t8']:.0%}); mana spent T1-10 "
@@ -134,7 +140,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 curve[priciest] -= 1                 # the new land replaces your priciest spell
             by_land_count[land_count] = sim.deck_test(lands=land_count, ramp=ramp, draw=draw,
                                                       commander=commander_cost, games=games,
-                                                      curve=curve)
+                                                      curve=curve, random_search=True)
         add_row("curve", f"Your curve (average {deck['avg']:.2f}): one land more or less?",
                 "  ".join(f"{land_count} lands: spent T1-8 "
                           f"{by_land_count[land_count]['spent_t1_t8']:.1f}, missed drops T1-6 "
@@ -149,7 +155,7 @@ def run_all(deck, games=20000, which=None, log=print):
     if "slow-hand" in which:
         sim = load("slow-hand", "slowhand")
         hand = [sim.parse_card(cost) for cost in ("4", "5", "6", "7")]
-        result = sim.hand_test(lands=3, cards=hand, **deck_settings)
+        result = sim.hand_test(lands=3, cards=hand, random_search=True, **deck_settings)
         add_row("slow-hand", "Three lands and nothing to cast before turn 4: keep?",
                 f"keep: spent T1-8 {result['keep']['spent_t1_t8']:.1f}; mulligan: "
                 f"{result['mulligan']['spent_t1_t8']:.1f}",
@@ -157,7 +163,8 @@ def run_all(deck, games=20000, which=None, log=print):
 
     if "solring" in which:
         sim = load("solring", "solring")
-        result = sim.hand_test(lands=1, colors=True, pips=deck["pips"], **deck_settings)
+        result = sim.hand_test(lands=1, colors=True, pips=deck["pips"], random_search=True,
+                               **deck_settings)
         keep, mulligan = result["keep"], result["mulligan"]
         add_row("solring", "One land and Sol Ring: keep?",
                 f"keep: spent T1-8 {keep['spent_t1_t8']:.1f}, stuck T4 {keep['stuck_t4']:.0%}; "
@@ -171,7 +178,7 @@ def run_all(deck, games=20000, which=None, log=print):
         sim = load("tapped", "tapped")
         settings = dict(lands=deck["lands"], ramp=deck["ramp"], draw=deck["draw"],
                         avg=deck["avg"], curve=spell_curve, commander=commander_cost,
-                        games=games)
+                        games=games, random_search=True)
         with_tapped = sim.deck_test(tapped=min(deck["tapped"], deck["lands"]), **settings)
         all_untapped = sim.deck_test(tapped=0, **settings)
         add_row("tapped", f"What do your {deck['tapped']} tapped lands cost?",
@@ -194,7 +201,7 @@ def run_all(deck, games=20000, which=None, log=print):
                                growth=deck["growth"], cult=deck["cult"])
         result = sim.deck_test(lands=deck["lands"], ramp=ramp, draw=deck["draw"],
                                commander=commander_cost, pips=deck["pips"], colors=True,
-                               games=games, curve=spell_curve)
+                               games=games, curve=spell_curve, random_search=True)
         add_row("bonus-01",
                 f"When does your {commander_cost}-mana commander come down (colors counted)?",
                 "  ".join(f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (3, 4, 5, 6))

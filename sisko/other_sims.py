@@ -84,7 +84,7 @@ def main():
     result = turn3_sim.deck_test(lands=deck_profile["lands"], ramp=ramp_counts,
                                  draw=deck_profile["draw"], commander=7, pips=5,
                                  colors=True, games=args.games,
-                                 curve=dict(deck_profile["curve"]) or None)
+                                 curve=dict(deck_profile["curve"]) or None, random_search=True)
     question = "When can you pay 7 mana with all five colors (Sisko's ability)?"
     answer = ("  ".join(f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (4, 5, 6))
               + f"; average turn {result['cmdr_turn']:.2f}")

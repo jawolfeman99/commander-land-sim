@@ -77,10 +77,10 @@ landfall cards are why the land matters more here.
 over holding them. On turn 2, a 2-mana rock before Sisko beats Sisko first by 1.8 points, even though Sisko then comes
 down half a turn later.
 
-**The other folders, with this deck's numbers** (`data/other_sims.csv`): your 7 tapped lands cost 0.4 mana over 6
+**The other folders, with this deck's numbers** (`data/other_sims.csv`): your 7 tapped lands cost 0.3 mana over 6
 turns. The three Capenna lands don't thin the deck enough to matter. Keep a 1-land Sol Ring hand, a 2-land hand with
 a rock, and a 3-land hand with nothing before turn 4. Mulligan a 5-land hand (19.8 vs 22.0 mana spent by turn 8). On
-average Sisko's 7-mana, five-color ability is first payable on turn 7 (25% by turn 5, 48% by turn 6). With a 2-mana
+average Sisko's 7-mana, five-color ability is first payable around turn 7 (27% by turn 5, 52% by turn 6). With a 2-mana
 commander and this deck's cheap spells, half your ramp would actually spend a little more mana by turn 8 (25.2 vs
 23.7): the extra spells give the mana somewhere to go. Ramp here is for speed and colors, not size.
 
