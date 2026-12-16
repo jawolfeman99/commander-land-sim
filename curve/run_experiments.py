@@ -3,6 +3,8 @@
 Runs every experiment for the mana curve episode and writes data/*.csv.
     python3 run_experiments.py               # 40,000 games per deck
     python3 run_experiments.py --games 5000  # quick draft
+    python3 run_experiments.py --random-search --out data_random_search
+                                             # land searches take a random basic
 Only needs the Python standard library.
 """
 import argparse
@@ -48,7 +50,13 @@ def write(name, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--games", type=int, default=40000)
-    g = ap.parse_args().games
+    ap.add_argument("--random-search", action="store_true",
+                    help="land searches take a random basic, not the next one")
+    ap.add_argument("--out", default="data", help="output folder (default data)")
+    a = ap.parse_args()
+    g = a.games
+    global DATA
+    DATA = os.path.join(HERE, a.out)
     os.makedirs(DATA, exist_ok=True)
     # Base deck: 8 ramp (the ramp video's rule for a 4-mana commander) and
     # 10 draw (the card draw video's rule), 4-mana commander.
@@ -72,7 +80,7 @@ def main():
 
     flat = [(name, kw) for name, lst in jobs.items() for kw in lst]
     with Pool() as pool:
-        res = pool.map(run, [kw for _, kw in flat])
+        res = pool.map(run, [dict(kw, random_search=a.random_search) for _, kw in flat])
     for name in jobs:
         write(name, [r for (n, _), r in zip(flat, res) if n == name])
 

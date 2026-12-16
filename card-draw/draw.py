@@ -36,6 +36,11 @@ count, ramp and draw cards don't). Draw only matters if it turns into that.
     python3 draw.py deck --lands 36 --ramp 8 --draw2 4 --engine 3 --value 3
     python3 draw.py deck --lands 36 --ramp 8 --draw 10 --turns 8
 
+Land search (Rampant Growth, Cultivate) takes the next land down in the
+library, as the video did. --random-search takes a random land instead,
+as a real search and shuffle does (see the ramp folder's
+random_search_check.md).
+
 Requires only the Python standard library.
 """
 import argparse
@@ -167,7 +172,10 @@ def mulligan(deck, rng):
 
 # ---------------------------------------------------------------- one game
 
-def play(hand, lib, commander=4, turns=TURNS, engine_early=True):
+def play(hand, lib, commander=4, turns=TURNS, engine_early=True, search_rng=None):
+    """search_rng: if given, a land search takes a random land from the
+    library (a real search, then shuffle). Left out, it takes the next land
+    down, which is what the published video used."""
     hand = list(hand)
     lib = list(lib)
     st = dict(pos=0, lands=0, rocks=0, dorks_ready=0, dorks_new=0, engines=0,
@@ -184,6 +192,12 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True):
                 st["drawn"] += 1
 
     def fetch_land():
+        if search_rng is not None:
+            idx = [i for i in range(st["pos"], len(lib)) if lib[i][0] == LAND]
+            if not idx:
+                return False
+            lib.pop(search_rng.choice(idx))
+            return True
         for i in range(st["pos"], len(lib)):
             if lib[i][0] == LAND:
                 lib.pop(i)
@@ -359,12 +373,16 @@ HAND_FILTERS = {
 
 
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
-              seed=1, turns=TURNS, engine_early=True, hand=None, curve=None):
+              seed=1, turns=TURNS, engine_early=True, hand=None, curve=None,
+              random_search=False):
     """Whole games with the mulligan rule. engine_early=False holds draw
     engines until your other spells are cast. hand: optional name from
     HAND_FILTERS; only games whose kept hand passes it count. curve:
-    {mana value: count} for the other spells (default: a typical curve)."""
+    {mana value: count} for the other spells (default: a typical curve).
+    random_search: land searches take a random land, not the next one. Uses
+    its own random stream, so the shuffles match the default run."""
     rng = random.Random(seed)
+    srng = random.Random(seed + 1_000_003) if random_search else None
     deck = build_deck(lands, ramp, draw, curve)
     t = Tally(turns)
     keep = HAND_FILTERS[hand] if hand else None
@@ -372,7 +390,7 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
         h, lib, m = mulligan(deck, rng)
         if keep and not keep(h):
             continue
-        t.game(play(h, lib, commander, turns, engine_early), m)
+        t.game(play(h, lib, commander, turns, engine_early, srng), m)
     r = t.result()
     r.update({"lands": lands, "commander": commander, "turns": turns})
     r["ramp"] = sum((ramp or {}).values())
@@ -419,9 +437,12 @@ if __name__ == "__main__":
     d.add_argument("--games", type=int, default=20000)
     d.add_argument("--seed", type=int, default=1)
     d.add_argument("--json", action="store_true")
+    d.add_argument("--random-search", action="store_true",
+                   help="land searches take a random basic (off by default to match the video)")
     a = ap.parse_args()
     dm = draw_mix(a.draw) if a.draw is not None else {k: getattr(a, k) for k in DRAWS}
-    r = deck_test(a.lands, ramp_mix(a.ramp), dm, a.commander, a.games, a.seed, a.turns)
+    r = deck_test(a.lands, ramp_mix(a.ramp), dm, a.commander, a.games, a.seed, a.turns,
+                  random_search=a.random_search)
     print(json.dumps(r, indent=2) if a.json else "", end="")
     if not a.json:
         show(r)

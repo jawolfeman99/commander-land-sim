@@ -102,16 +102,19 @@ class T3Tally:
 
 
 def deck_test(lands=36, ramp=None, draw=10, commander=5, games=20000, seed=1,
-              hunt=False, pips=2, colors=True, turns=TURNS, curve=None):
+              hunt=False, pips=2, colors=True, turns=TURNS, curve=None,
+              random_search=False):
     """ramp: a count (the earlier videos' typical mix) or a dict of kinds.
     curve: {mana value: count} for the other spells (default: a typical curve)."""
     rm = ramp_mix(ramp if ramp is not None else 8) if not isinstance(ramp, dict) else ramp
     deck = build_deck(lands, rm, draw_mix(draw), curve)
     rng = random.Random(seed)
+    srng = random.Random(seed + 1_000_003) if random_search else None
     t = T3Tally(turns)
     for _ in range(games):
         h, lib, m = mulligan(deck, rng, hunt)
-        t.game(play(h, lib, commander, turns, colors=colors, cmdr_pips=pips), m, h)
+        t.game(play(h, lib, commander, turns, colors=colors, cmdr_pips=pips,
+                    search_rng=srng), m, h)
     r = t.result()
     r.update({"lands": lands, "commander": commander, "hunt": hunt,
               "avg": round(avg_mv(deck), 3), "draw": draw,
@@ -149,6 +152,8 @@ if __name__ == "__main__":
     d.add_argument("--games", type=int, default=20000)
     d.add_argument("--seed", type=int, default=1)
     d.add_argument("--json", action="store_true")
+    d.add_argument("--random-search", action="store_true",
+                   help="land searches take a random basic (off by default to match the video)")
     l = sub.add_parser("lands", help="chance of hitting each land drop on time")
     l.add_argument("--deck-lands", type=int, default=36)
     l.add_argument("--ramp", type=int, default=8)

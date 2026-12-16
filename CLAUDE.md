@@ -51,8 +51,10 @@ mulligan, with vs without fetches/tapped lands) replay the same seed on both sid
 alone. Land search uses a separate RNG (`seed + 7919`, or `seed + 1_000_003` in `ramp/`) so enabling it does not
 perturb the main shuffles. `ramp/` keeps the old "take the next land" search by default so its `data/` stays
 byte-identical to the video; `--random-search` writes the corrected run to `data_random_search/`
-(see `ramp/random_search_check.md`). `five-lands` and `bonus-04-deck-thinning` pass a `search_rng`; older `curve.py`-based folders don't, to keep their
-published data unchanged.
+(see `ramp/random_search_check.md`). `five-lands` and `bonus-04-deck-thinning` pass a `search_rng`; the older
+`curve.py`-based folders (card-draw, curve, slow-hand, solring, tapped, bonus-01) take it only with `--random-search`
+(`random_search=True`), which writes to `data_random_search/` and leaves their published `data/` unchanged (see
+`random_search_check.md`).
 
 **Episode folder pattern.** `<sim>.py` (argparse CLI with `deck`/`hand` subcommands, `--games`, `--seed`, `--json`;
 module docstring holds usage and model notes), `run_experiments.py` (a dict of `data/*.csv` filename -> list of
