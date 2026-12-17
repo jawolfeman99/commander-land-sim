@@ -82,6 +82,7 @@
  "commander": [
   "Maular, the Next Evolution"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -93,6 +94,7 @@
   "game_changers": []
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
   "Cavern-Hoard Dragon": "makes Treasure, played as a plain spell",
   "Emrakul, the Exigent Doom": "makes mana in a way the sims don't play, played as a plain spell",
@@ -102,7 +104,7 @@
   "Klauth, Unrivaled Ancient": "makes mana in a way the sims don't play, played as a plain spell",
   "Old Gnawbone": "makes Treasure, played as a plain spell",
   "Radagast of Rhosgobel": "makes spells cheaper, played as a plain spell",
-  "Selvala, Heart of the Wilds": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Selvala, Heart of the Wilds": "makes more mana as the game goes on, played as a 2-mana rock that adds 1",
   "Smaug the Impenetrable": "makes Treasure, played as a plain spell",
   "Somberwald Sage": "costs 3 and adds 3, played as a 2-mana rock that adds 1",
   "The Great Henge": "makes mana in a way the sims don't play, played as card draw only",

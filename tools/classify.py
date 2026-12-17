@@ -28,7 +28,10 @@ RAMP = ("sol", "rock", "dork", "growth", "cultivate")
 DRAW = ("cantrip", "draw2", "draw3", "engine", "value")
 PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
 
-MANA_ABILITY = re.compile(r"\{t\}(?:, [^:\n]*)?:[^\n.]*\badd\b")
+# "{T}: Add ...", also after "Choose a color." (Selvala, Eager Trailblazer).
+# Not after other sentences: Selvala, Explorer Returned's mana depends on what
+# a reveal turns up, and she's sorted by her sure thing, the draw.
+MANA_ABILITY = re.compile(r"\{t\}(?:, [^:\n]*)?:(?: choose a color[^.\n]*\.)?[^\n.]*\badd\b")
 # The top card of your library put into your hand: a draw in all but name
 # (Necropotence, Ad Nauseam, Dark Confidant).
 TOP_TO_HAND = re.compile(r"top card of your library[^.]*\.?[^.]*\binto your hand")
@@ -139,7 +142,26 @@ def text_of(card):
             short_name = name_part.split(",")[0]       # "Kaya" for "Kaya, Geist Hunter"
             if len(short_name) > 3:
                 text = re.sub(rf"\b{re.escape(short_name)}\b", "this", text)
-    return text.lower()
+    return spell_out(text.lower())
+
+
+# Keyword actions whose card draw is only in their reminder text, which
+# text_of drops: say it out loud so the draw rules see it. A Clue (Tireless
+# Tracker's investigate) is a card for {2}; the monarch draws each end step.
+SPELLED_OUT = [
+    (r"\binvestigates?\b", "draw a card"),
+    (r"\byou become the monarch\b",
+     "you become the monarch. at the beginning of your end step, draw a card"),
+]
+
+
+def spell_out(text):
+    for pattern, meaning in SPELLED_OUT:
+        text = re.sub(pattern, meaning, text)
+    # "At the beginning of each player's draw step, that player draws an
+    # additional card" (Howling Mine): "that player" is everyone, you included.
+    text = re.sub(r"(each player's [^.]*?)\bthat player draws\b", r"\1each player draws", text)
+    return text
 
 
 def sentences(text):
@@ -191,7 +213,7 @@ def lasting_mana(text):
             continue
         if "doesn't untap during your untap step" in text:
             continue                         # Mana Vault, Grim Monolith: one burst
-        if re.search(r"spend this mana only to cast (?!creature spells)|"
+        if re.search(r"spend this mana only to (?:cast (?!creature spells)|activate)|"
                      r"can't be spent to cast spells from your hand", ability):
             continue
         return True
@@ -320,11 +342,15 @@ def classify_card(card):
     if is_instant_or_sorcery and mana_value <= 4 \
             and "put a land card from your hand onto the battlefield" in text:
         return dict(result, kind="growth", why="land ramp (an extra land from your hand)")
-    # A permanent that fetches a land when it enters or when you sacrifice it
-    # (Sakura-Tribe Elder, Wood Elves); not a later trigger (Kodama of the West Tree).
+    # A permanent that fetches a land when it enters, when you cast it, when you
+    # sacrifice it, or in a Saga's first chapter (Sakura-Tribe Elder, Wood
+    # Elves, Sowing Mycospawn, The Weatherseed Treaty); not a later trigger
+    # (Kodama of the West Tree).
     fetching = [ability for ability in abilities(text)
                 if LAND_SEARCH.search(ability) and "onto the battlefield" in ability
                 and (re.match(r"when this (?:\w+ )?enters", ability)
+                     or re.match(r"when you cast this", ability)
+                     or re.match(r"i(?:, ii)? \u2014", ability)
                      or re.match(r"sacrifice this[^:]*:", ability))]
     if is_permanent and mana_value <= 4 and fetching:
         if lands_searched(fetching[0]) >= 2:
@@ -393,9 +419,75 @@ def read_overrides(path):
 
 
 def can_command(card):
-    type_line = card["type_line"]
-    return (("Legendary" in type_line and "Creature" in type_line)
-            or "can be your commander" in card["oracle_text"])
+    """A legendary creature, or a card that says it can be your commander. Only
+    the front face counts: Westvale Abbey becomes a legendary creature, but it
+    starts the game as a land, so it can't be a commander."""
+    type_line = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
+    text = card["faces"][0]["oracle_text"] if card.get("faces") else card["oracle_text"]
+    return ("Legendary" in type_line and "Creature" in type_line) \
+        or "can be your commander" in text
+
+
+def pairing(card):
+    """How a card may share the command zone: ("partner",), ("partner with",
+    name), ("partner group", group), ("friends forever",), ("background",),
+    ("chooses background",), ("doctor's companion",), ("doctor",), or None."""
+    text = card["faces"][0]["oracle_text"] if card.get("faces") else card["oracle_text"]
+    type_line = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
+    for line in text.split("\n"):
+        line = re.sub(r"\s*\([^)]*\)", "", line).strip()
+        found = re.match(r"partner with (.+?)\.?$", line, re.I)
+        if found:
+            return ("partner with", found.group(1))
+        found = re.match(r"partner\s*[\u2014-]\s*(.+?)\.?$", line, re.I)
+        if found:
+            return ("partner group", found.group(1).lower())
+        if line.lower() == "partner":
+            return ("partner",)
+        if line.lower() == "friends forever":
+            return ("friends forever",)
+        if line.lower() == "choose a background":
+            return ("chooses background",)
+        if line.lower() == "doctor's companion":
+            return ("doctor's companion",)
+    if is_background(card):
+        return ("background",)
+    if "Time Lord Doctor" in type_line or re.search(r"\bTime Lord\b.*\bDoctor\b", type_line):
+        return ("doctor",)
+    return None
+
+
+def commander_problem(commander_cards):
+    """Why these can't be the commander(s) as listed, or "" if they can."""
+    for card in commander_cards:
+        if not can_command(card) and not is_background(card):
+            front = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
+            front = front.split(" \u2014")[0].lower()
+            return (f"{card['name']} can't be a commander: its front face is a {front}, "
+                    f"not a legendary creature")
+    if len(commander_cards) > 2:
+        return "a deck has at most two commanders"
+    if len(commander_cards) < 2:
+        if commander_cards and is_background(commander_cards[0]):
+            return f"{commander_cards[0]['name']} is a Background: it needs a commander " \
+                   f"that says \"Choose a Background\""
+        return ""
+    first, second = commander_cards
+    one, two = pairing(first), pairing(second)
+    kinds = {one and one[0], two and two[0]}
+    if one == two == ("partner",) or one == two == ("friends forever",):
+        return ""
+    if one and two and one[0] == two[0] == "partner group" and one[1] == two[1]:
+        return ""
+    if one and two and one[0] == two[0] == "partner with" \
+            and one[1] == second["name"] and two[1] == first["name"]:
+        return ""
+    if kinds == {"chooses background", "background"} or kinds == {"doctor's companion", "doctor"}:
+        return ""
+    return (f"{first['name']} and {second['name']} can't be commanders together: two "
+            f"commanders need Partner, Partner with each other, Friends forever, the same "
+            f"Partner\u2014group, a creature that chooses a Background with a Background, or a "
+            f"Doctor with a Doctor's companion")
 
 
 def is_background(card):
@@ -510,6 +602,9 @@ def deck_rules(commander_cards):
 # is faster in real games than the sims show.
 COST_REDUCER = re.compile(r"\bspells?\b[^.]*\bcosts? (?:\{[^}]+\})+ less to cast")
 TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
+MANA_TOKENS = re.compile(r"\bcreates? [^.]*\b(?:gold|powerstone) tokens?\b")
+LANDCYCLING = re.compile(r"\b(?:basic )?(?:land|plains|island|swamp|mountain|forest|desert)"
+                         r"cycling\b")
 ONE_SHOT_TYPES = ("Instant", "Sorcery")
 PLAYED_AS = {"spell": "a plain spell", "land": "1 mana"}
 
@@ -529,7 +624,10 @@ def tap_mana(text):
         if not colon or "{t}" not in cost:
             continue
         # "For each" counts even with a cost: Cabal Coffers' {2} buys far more.
-        grows = grows or bool(re.search(r"\badd [^.]*\b(?:for each|equal to)\b", effect))
+        # "For each", "equal to", "where X is": more mana as the board grows
+        # (Gaea's Cradle, Nykthos, Selvala, Heart of the Wilds).
+        grows = grows or bool(re.search(r"\badd [^.]*\b(?:for each|equal to|where x is)\b",
+                                        effect))
         if not re.search(r"\{[0-9wubrgcsx]\}", cost):
             most = max(most, mana_made(effect))
     return most, grows
@@ -547,6 +645,8 @@ def not_modeled(card, kind):
         if most >= 2:
             return "land that makes 2 or more mana, played as 1 mana"
         return ""
+    if kind in SIM_RAMP and tap_mana(text)[1] and "multikicker" not in text:
+        return f"makes more mana as the game goes on, played as {SIM_RAMP[kind][2]}"
     if kind in SIM_RAMP and "multikicker" not in text:
         cost, adds, label = SIM_RAMP[kind]
         real_cost, real_adds = card_mana_value(card), max(tap_mana(text)[0], 1)
@@ -559,6 +659,10 @@ def not_modeled(card, kind):
         return f"one-shot mana (a ritual), played as {played_as}"
     if TREASURE.search(text):
         return f"makes Treasure, played as {played_as}"
+    if MANA_TOKENS.search(text):
+        return f"makes one-shot mana tokens (Gold, Powerstone), played as {played_as}"
+    if LANDCYCLING.search(text):
+        return f"can be cycled for a land, played as {played_as}"
     # Other spells made cheaper; "this spell costs {1} less" (Embercleave) is
     # just its own cost, which the sims already use.
     if any(COST_REDUCER.search(sentence) for sentence in re.split(r"[.\n]", text)
@@ -566,7 +670,7 @@ def not_modeled(card, kind):
         return f"makes spells cheaper, played as {played_as}"
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
     # Guide from your hand) or a trigger (Carpet of Flowers).
-    if re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of)", text):
+    if re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional)", text):
         return f"makes mana in a way the sims don't play, played as {played_as}"
     return ""
 
@@ -585,6 +689,15 @@ def copies_allowed(card):
     if not found:
         return 1
     return None if found.group(1) == "any number" else (number(found.group(2)) or 1)
+
+
+def not_legal(names, cards):
+    """Cards that aren't Commander cards at all (not banned: never legal), such
+    as Un-set acorn cards, Alchemy cards made for MTG Arena, and playtest
+    cards. Scryfall's per-card legality says so; unlike the banned list it
+    doesn't change, so the cached card is good enough."""
+    return sorted({cards[name]["name"] for name in names
+                   if name in cards and cards[name].get("commander_legal") == "not_legal"})
 
 
 def duplicates(entries, cards, commander=(), parsed=None):

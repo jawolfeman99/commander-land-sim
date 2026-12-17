@@ -94,6 +94,7 @@
  "commander": [
   "Ms. Bumbleflower"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -107,12 +108,13 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
   "An Offer You Can't Refuse": "makes Treasure, played as a plain spell",
   "Faeburrow Elder": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Gluntch, the Bestower": "makes Treasure, played as card draw only",
   "Incubation Druid": "costs 2 and adds 3, played as a 1-mana creature that adds 1",
-  "Kami of Whispered Hopes": "costs 3 and adds 3, played as a 2-mana rock that adds 1",
+  "Kami of Whispered Hopes": "makes more mana as the game goes on, played as a 2-mana rock that adds 1",
   "Rishkar, Peema Renegade": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Selvala, Explorer Returned": "makes mana in a way the sims don't play, played as card draw only",
   "Tataru Taru": "makes Treasure, played as card draw only"

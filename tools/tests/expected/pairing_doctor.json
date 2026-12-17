@@ -20,6 +20,7 @@
   "The Thirteenth Doctor",
   "Martha Jones"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -33,6 +34,7 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {},
  "off_color": [],
  "profile": {

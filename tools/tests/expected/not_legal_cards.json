@@ -1,0 +1,66 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Island": "land x30",
+  "Ring of Unity": "spell",
+  "Rusko, Clockmaker": "spell",
+  "Sol Ring": "sol"
+ },
+ "commander": [
+  "Goramou the Coral-Taken"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [
+  "Goramou the Coral-Taken",
+  "Ring of Unity",
+  "Rusko, Clockmaker"
+ ],
+ "not_modeled": {
+  "Ring of Unity": "makes mana in a way the sims don't play, played as a plain spell"
+ },
+ "off_color": [
+  "Rusko, Clockmaker",
+  "Island"
+ ],
+ "profile": {
+  "avg": 3.5,
+  "cantrip": 0,
+  "cards": 34,
+  "commander": 3,
+  "commander_known": true,
+  "commander_names": [
+   "Goramou the Coral-Taken"
+  ],
+  "cult": 0,
+  "curve": {
+   "4": 1,
+   "7": 1
+  },
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 30,
+  "pips": 2,
+  "ramp": 2,
+  "rocks": 1,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

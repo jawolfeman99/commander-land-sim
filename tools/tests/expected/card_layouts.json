@@ -30,6 +30,7 @@
  "commander": [
   "Jodah, the Unifier"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [
   [
@@ -47,6 +48,7 @@
   "game_changers": []
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {},
  "off_color": [],
  "profile": {

@@ -1,0 +1,92 @@
+{
+ "cards": {
+  "Ash Barrens": "land",
+  "Cityscape Leveler": "spell",
+  "Command Tower": "land",
+  "Crypt Ghast": "spell",
+  "Follow the Bodies": "spell",
+  "Forensic Gadgeteer": "engine",
+  "Forest": "land x6",
+  "Island": "land x6",
+  "King Macar, the Gold-Cursed": "spell",
+  "Ledger Shredder": "spell",
+  "Lórien Revealed": "draw3",
+  "Migratory Route": "spell",
+  "Monstrosity of the Lake": "spell",
+  "Mountain": "land x6",
+  "Mulldrifter": "value",
+  "Palace Jailer": "engine",
+  "Plains": "land x6",
+  "Preordain": "cantrip",
+  "Queen Marchesa": "engine",
+  "Rampant Growth": "growth",
+  "Search for Tomorrow": "growth",
+  "Sol Ring": "sol",
+  "Sowing Mycospawn": "growth",
+  "Swamp": "land x6",
+  "The Enigma Jewel": "spell",
+  "The Weatherseed Treaty": "growth",
+  "Tireless Tracker": "engine",
+  "Wall of Omens": "value"
+ },
+ "commander": [
+  "Jodah, the Unifier"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {
+  "Cityscape Leveler": "makes one-shot mana tokens (Gold, Powerstone), played as a plain spell",
+  "Crypt Ghast": "makes mana in a way the sims don't play, played as a plain spell",
+  "King Macar, the Gold-Cursed": "makes one-shot mana tokens (Gold, Powerstone), played as a plain spell",
+  "Lórien Revealed": "can be cycled for a land, played as card draw only",
+  "Migratory Route": "can be cycled for a land, played as a plain spell",
+  "Monstrosity of the Lake": "can be cycled for a land, played as a plain spell",
+  "The Enigma Jewel": "makes mana in a way the sims don't play, played as a plain spell"
+ },
+ "off_color": [],
+ "profile": {
+  "avg": 3.4285714285714284,
+  "cantrip": 1,
+  "cards": 53,
+  "commander": 5,
+  "commander_known": true,
+  "commander_names": [
+   "Jodah, the Unifier"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 2,
+   "5": 2,
+   "8": 1
+  },
+  "dorks": 0,
+  "draw": 8,
+  "draw2": 0,
+  "draw3": 1,
+  "engine": 4,
+  "fetches": 0,
+  "growth": 4,
+  "lands": 32,
+  "pips": 5,
+  "ramp": 5,
+  "rocks": 0,
+  "sol": 1,
+  "tapped": 0,
+  "value": 2
+ },
+ "rules": []
+}

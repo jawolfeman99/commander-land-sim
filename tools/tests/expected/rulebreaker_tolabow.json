@@ -15,6 +15,7 @@
  "commander": [
   "Tolabow, Loch Rascal"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -26,6 +27,7 @@
   "game_changers": []
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {},
  "off_color": [
   "Ancient Grudge",

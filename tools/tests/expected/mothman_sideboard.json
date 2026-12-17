@@ -95,6 +95,7 @@
  "commander": [
   "The Wise Mothman"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -111,6 +112,7 @@
  "not_found": [
   "kjhksdnf"
  ],
+ "not_legal": [],
  "not_modeled": {
   "Biophagus": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
   "Bloom Tender": "costs 2 and adds 1, played as a 1-mana creature that adds 1",

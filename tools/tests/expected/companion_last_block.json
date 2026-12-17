@@ -13,6 +13,7 @@
  "commander": [
   "Teysa Karlov"
  ],
+ "commander_problem": "",
  "companion": [
   "Lurrus of the Dream-Den"
  ],
@@ -26,6 +27,7 @@
   "game_changers": []
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {},
  "off_color": [],
  "profile": {

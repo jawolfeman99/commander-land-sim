@@ -101,6 +101,7 @@
  "commander": [
   "Captain Benjamin Sisko"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -115,11 +116,13 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
   "Black Market Connections": "makes Treasure, played as card draw only",
   "Chromatic Lantern": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Commander's Sphere": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Cryptolith Rite": "makes mana in a way the sims don't play, played as a plain spell",
+  "Curse of Opulence": "makes one-shot mana tokens (Gold, Powerstone), played as a plain spell",
   "Gala Greeters": "makes Treasure, played as a plain spell",
   "Jeska's Will": "one-shot mana (a ritual), played as card draw only",
   "Ornithopter of Paradise": "costs 2 and adds 1, played as a 1-mana creature that adds 1",

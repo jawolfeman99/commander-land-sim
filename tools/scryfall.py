@@ -44,6 +44,12 @@ def _get(url, body=None):
             wait = error.headers.get("Retry-After") if error.headers else None
             time.sleep(float(wait) if wait and wait.replace(".", "", 1).isdigit()
                        else 2 ** attempt)
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
+            # A dropped or reset connection is usually gone a moment later; no
+            # internet at all still fails after the retries (lookup reports it).
+            if attempt >= 2:
+                raise
+            time.sleep(1 + 2 * attempt)
         finally:
             time.sleep(0.12)    # Scryfall asks for 50-100 ms between requests
 

@@ -142,6 +142,7 @@
   "Yawgmoth's Bargain": "engine"
  },
  "commander": [],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -311,6 +312,7 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
   "Ancient Tomb": "land that makes 2 or more mana, played as 1 mana",
   "Black Lotus": "makes mana in a way the sims don't play, played as a plain spell",
@@ -338,7 +340,7 @@
   "Mox Pearl": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
   "Mox Ruby": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
   "Mox Sapphire": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
-  "Rofellos, Llanowar Emissary": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Rofellos, Llanowar Emissary": "makes more mana as the game goes on, played as a 1-mana creature that adds 1",
   "Secrets of Paradise": "makes mana in a way the sims don't play, played as a plain spell",
   "Serra's Sanctum": "land that makes more mana as the game goes on, played as 1 mana",
   "Smothering Tithe": "makes Treasure, played as a plain spell",

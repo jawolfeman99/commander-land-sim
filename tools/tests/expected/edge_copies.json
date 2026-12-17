@@ -14,6 +14,7 @@
  "commander": [
   "Kardur, Doomscourge"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [
   [
@@ -48,6 +49,7 @@
  "not_found": [
   "Sol Rnig"
  ],
+ "not_legal": [],
  "not_modeled": {},
  "off_color": [],
  "profile": {

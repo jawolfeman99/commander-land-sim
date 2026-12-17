@@ -14,6 +14,7 @@
  "commander": [
   "The Unluckiest Planeswalker"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -25,6 +26,7 @@
   "game_changers": []
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {},
  "off_color": [
   "Enchantress's Presence"

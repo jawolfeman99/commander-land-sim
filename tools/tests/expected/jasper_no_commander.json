@@ -86,6 +86,7 @@
   "Zidane Tribal": "spell"
  },
  "commander": [],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -101,6 +102,7 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
   "Bandit's Haul": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Big Score": "makes Treasure, played as card draw only",

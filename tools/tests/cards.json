@@ -4,6 +4,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -20,6 +21,7 @@
  "Abundant Countryside": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -38,6 +40,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -56,6 +59,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -72,6 +76,7 @@
  "Academy Manufactor": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -85,11 +90,31 @@
   "oracle_text": "If you would create a Clue, Food, or Treasure token, instead create one of each.",
   "type_line": "Artifact Creature — Assembly-Worker"
  },
+ "Acidic Slime": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}{G}",
+    "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhen this creature enters, destroy target artifact, enchantment, or land.",
+    "type_line": "Creature — Ooze"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}{G}",
+  "name": "Acidic Slime",
+  "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhen this creature enters, destroy target artifact, enchantment, or land.",
+  "type_line": "Creature — Ooze"
+ },
  "Ad Nauseam": {
   "cmc": 5.0,
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}{B}",
@@ -109,6 +134,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -127,6 +153,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -143,6 +170,7 @@
  "Advantageous Proclamation": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -162,6 +190,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{U}",
@@ -178,6 +207,7 @@
  "Aetherflux Reservoir": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -196,6 +226,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -214,6 +245,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{B}{B}{B}",
@@ -237,6 +269,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -255,6 +288,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -274,6 +308,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{W}",
@@ -292,6 +327,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -311,6 +347,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -329,6 +366,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -345,6 +383,7 @@
  "Altar of Dementia": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -361,6 +400,7 @@
  "Amulet of Quoz": {
   "cmc": 6.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{6}",
@@ -379,6 +419,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -397,6 +438,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -416,6 +458,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -432,6 +475,7 @@
  "Ancient Tomb": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -450,6 +494,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{R}{R}",
@@ -468,6 +513,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -486,6 +532,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}{G}{G}",
@@ -505,6 +552,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}{W}",
@@ -523,6 +571,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -539,6 +588,7 @@
  "Arcane Signet": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -557,6 +607,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -576,6 +627,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{U}",
@@ -595,6 +647,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{G}",
@@ -619,6 +672,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{G}",
@@ -637,9 +691,27 @@
   "oracle_text": "Daybound (If a player casts no spells during their own turn, it becomes night next turn.)\n+1: Until your next turn, you may cast creature spells as though they had flash, and each creature you control enters with an additional +1/+1 counter on it.\n−3: Create two 2/2 green Wolf creature tokens. // Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)\n+2: Add {R}{G}.\n0: Until end of turn, Arlinn becomes a 5/5 Werewolf creature with trample, indestructible, and haste.",
   "type_line": "Legendary Planeswalker — Arlinn // Legendary Planeswalker — Arlinn"
  },
+ "Ash Barrens": {
+  "cmc": 0.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {C}.\nBasic landcycling {1} ({1}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Ash Barrens",
+  "oracle_text": "{T}: Add {C}.\nBasic landcycling {1} ({1}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "type_line": "Land"
+ },
  "Ashnod's Altar": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -659,6 +731,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{G}",
@@ -677,6 +750,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -696,6 +770,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{R}",
@@ -717,6 +792,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{W}{U}{B}",
@@ -738,6 +814,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{W}{U}{B}",
@@ -757,6 +834,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{W}",
@@ -776,6 +854,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{R}{W}{W}",
@@ -794,6 +873,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}{W}",
@@ -812,6 +892,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{B}",
@@ -830,6 +911,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -848,6 +930,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -866,9 +949,49 @@
   "oracle_text": "Hexproof\nAt the beginning of combat on your turn, put two +1/+1 counters on another target creature you control.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.) // Hexproof\nOther permanents you control have hexproof.\nAt the beginning of combat on your turn, put two +1/+1 counters on each creature you control.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)",
   "type_line": "Creature — Human Werewolf // Creature — Werewolf"
  },
+ "Avacyn's Pilgrim": {
+  "cmc": 1.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{G}",
+    "oracle_text": "{T}: Add {W}.",
+    "type_line": "Creature — Human Monk"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "name": "Avacyn's Pilgrim",
+  "oracle_text": "{T}: Add {W}.",
+  "type_line": "Creature — Human Monk"
+ },
+ "Avenger of Zendikar": {
+  "cmc": 7.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{G}{G}",
+    "oracle_text": "When this creature enters, create a 0/1 green Plant creature token for each land you control.\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+    "type_line": "Creature — Elemental"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}",
+  "name": "Avenger of Zendikar",
+  "oracle_text": "When this creature enters, create a 0/1 green Plant creature token for each land you control.\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.",
+  "type_line": "Creature — Elemental"
+ },
  "Avengers Monitoring Station": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -888,6 +1011,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -906,6 +1030,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -924,6 +1049,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -940,6 +1066,7 @@
  "Backup Plan": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -959,6 +1086,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -977,6 +1105,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -1000,6 +1129,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -1016,6 +1146,7 @@
  "Baldur's Gate": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1032,6 +1163,7 @@
  "Bandit's Haul": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -1048,6 +1180,7 @@
  "Basalt Monolith": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -1064,6 +1197,7 @@
  "Basilisk Collar": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -1080,6 +1214,7 @@
  "Basilisk Gate": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1099,6 +1234,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1117,6 +1253,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -1135,6 +1272,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -1153,6 +1291,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -1171,6 +1310,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -1187,6 +1327,7 @@
  "Bender's Waterskin": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -1205,6 +1346,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{R}",
@@ -1223,6 +1365,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}",
@@ -1241,6 +1384,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -1259,6 +1403,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -1277,6 +1422,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -1295,6 +1441,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -1313,6 +1460,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -1336,6 +1484,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -1355,6 +1504,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{R}",
@@ -1371,6 +1521,7 @@
  "Black Lotus": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -1389,6 +1540,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -1408,6 +1560,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1426,6 +1579,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}{R}",
@@ -1442,6 +1596,7 @@
  "Blast Zone": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1461,6 +1616,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1479,6 +1635,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1498,6 +1655,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1521,6 +1679,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -1539,6 +1698,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{U}",
@@ -1558,6 +1718,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1576,6 +1737,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -1594,6 +1756,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -1612,6 +1775,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1630,6 +1794,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}{B}{B}",
@@ -1646,6 +1811,7 @@
  "Bonders' Enclave": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1664,6 +1830,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -1687,6 +1854,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1706,6 +1874,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1722,6 +1891,7 @@
  "Brago's Favor": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -1740,6 +1910,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}{B}",
@@ -1758,6 +1929,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -1776,6 +1948,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{B}{B}",
@@ -1794,6 +1967,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -1812,6 +1986,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -1830,6 +2005,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{U}",
@@ -1853,6 +2029,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -1872,6 +2049,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1890,6 +2068,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -1910,6 +2089,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{W}{U}",
@@ -1926,6 +2106,7 @@
  "Brokers Hideout": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1942,6 +2123,7 @@
  "Bronze Tablet": {
   "cmc": 6.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{6}",
@@ -1958,6 +2140,7 @@
  "Brotherhood Regalia": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -1977,6 +2160,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -1995,6 +2179,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -2013,6 +2198,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -2029,6 +2215,7 @@
  "Burnished Hart": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -2047,6 +2234,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2065,6 +2253,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -2081,6 +2270,7 @@
  "Cabaretti Courtyard": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2100,6 +2290,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2122,6 +2313,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -2140,6 +2332,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -2160,6 +2353,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{R}{W}",
@@ -2178,6 +2372,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -2196,6 +2391,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -2214,6 +2410,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -2232,6 +2429,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -2250,6 +2448,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2268,6 +2467,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2286,6 +2486,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}{W}",
@@ -2302,6 +2503,7 @@
  "Cavern of Souls": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2320,6 +2522,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{7}{R}{R}",
@@ -2339,6 +2542,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2359,6 +2563,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{B}{R}",
@@ -2377,6 +2582,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{G}",
@@ -2395,6 +2601,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{R}",
@@ -2413,6 +2620,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -2431,6 +2639,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{G}{G}",
@@ -2447,6 +2656,7 @@
  "Chaos Orb": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -2465,6 +2675,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -2483,6 +2694,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -2501,6 +2713,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -2517,6 +2730,7 @@
  "Chromatic Lantern": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -2533,6 +2747,7 @@
  "Chrome Mox": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -2552,6 +2767,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2568,6 +2784,7 @@
  "City of Brass": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2584,6 +2801,7 @@
  "City of Traitors": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2597,11 +2815,29 @@
   "oracle_text": "When you play another land, sacrifice this land.\n{T}: Add {C}{C}.",
   "type_line": "Land"
  },
+ "Cityscape Leveler": {
+  "cmc": 8.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{8}",
+    "oracle_text": "Trample\nWhen you cast this spell and whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.\nUnearth {8}",
+    "type_line": "Artifact Creature — Construct"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{8}",
+  "name": "Cityscape Leveler",
+  "oracle_text": "Trample\nWhen you cast this spell and whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.\nUnearth {8}",
+  "type_line": "Artifact Creature — Construct"
+ },
  "Cleanse": {
   "cmc": 4.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}{W}{W}",
@@ -2621,6 +2857,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2645,6 +2882,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2668,6 +2906,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{W}",
@@ -2684,6 +2923,7 @@
  "Cloud Key": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -2702,6 +2942,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -2720,6 +2961,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -2733,9 +2975,29 @@
   "oracle_text": "Escalate {G} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Target creature gains hexproof and indestructible until end of turn.",
   "type_line": "Instant"
  },
+ "Collective Voyage": {
+  "cmc": 1.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{G}",
+    "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "name": "Collective Voyage",
+  "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.",
+  "type_line": "Sorcery"
+ },
  "Command Tower": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2752,6 +3014,7 @@
  "Commander's Plate": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -2768,6 +3031,7 @@
  "Commander's Sphere": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -2786,6 +3050,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -2807,6 +3072,7 @@
  "Conjurer's Closet": {
   "cmc": 5.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}",
@@ -2825,6 +3091,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -2843,6 +3110,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -2861,6 +3129,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -2880,6 +3149,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2899,6 +3169,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}{G}",
@@ -2912,11 +3183,31 @@
   "oracle_text": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on it instead.",
   "type_line": "Creature — Fungus"
  },
+ "Council's Judgment": {
+  "cmc": 3.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{W}{W}",
+    "oracle_text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{W}{W}",
+  "name": "Council's Judgment",
+  "oracle_text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes.",
+  "type_line": "Sorcery"
+ },
  "Counterspell": {
   "cmc": 2.0,
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{U}",
@@ -2936,6 +3227,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2954,9 +3246,29 @@
   "oracle_text": "{T}: Add {R}. // {T}: Add {G}.",
   "type_line": "Land // Land"
  },
+ "Craterhoof Behemoth": {
+  "cmc": 8.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{G}{G}{G}",
+    "oracle_text": "Haste\nWhen this creature enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.",
+    "type_line": "Creature — Beast"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}{G}",
+  "name": "Craterhoof Behemoth",
+  "oracle_text": "Haste\nWhen this creature enters, creatures you control gain trample and get +X/+X until end of turn, where X is the number of creatures you control.",
+  "type_line": "Creature — Beast"
+ },
  "Crawling Barrens": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -2975,6 +3287,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}",
@@ -2993,6 +3306,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -3009,6 +3323,7 @@
  "Crucible of Worlds": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -3029,6 +3344,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3047,6 +3363,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{W}{W}",
@@ -3060,11 +3377,31 @@
   "oracle_text": "White creatures get +1/+1.",
   "type_line": "Enchantment"
  },
+ "Crypt Ghast": {
+  "cmc": 4.0,
+  "color_identity": [
+   "B"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{B}",
+    "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nWhenever you tap a Swamp for mana, add an additional {B}.",
+    "type_line": "Creature — Spirit"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{B}",
+  "name": "Crypt Ghast",
+  "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nWhenever you tap a Swamp for mana, add an additional {B}.",
+  "type_line": "Creature — Spirit"
+ },
  "Cryptolith Rite": {
   "cmc": 2.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -3083,6 +3420,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -3101,6 +3439,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -3119,6 +3458,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -3137,6 +3477,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -3155,6 +3496,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}{W}",
@@ -3173,6 +3515,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -3189,6 +3532,7 @@
  "Dark Depths": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3207,6 +3551,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -3225,6 +3570,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{B}{B}{B}",
@@ -3241,6 +3587,7 @@
  "Darksteel Citadel": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3259,6 +3606,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -3277,6 +3625,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -3295,6 +3644,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}{W}",
@@ -3313,6 +3663,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -3331,6 +3682,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}",
@@ -3347,6 +3699,7 @@
  "Decanter of Endless Water": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -3366,6 +3719,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{U}",
@@ -3384,6 +3738,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{U}",
@@ -3402,6 +3757,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -3420,6 +3776,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -3438,6 +3795,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -3456,6 +3814,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -3477,6 +3836,7 @@
  "Demolition Field": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3495,6 +3855,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -3513,6 +3874,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -3531,6 +3893,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -3547,6 +3910,7 @@
  "Deserted Temple": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3565,6 +3929,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -3583,6 +3948,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -3596,12 +3962,33 @@
   "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nSearch your library for a card, put that card into your hand, then shuffle.",
   "type_line": "Sorcery"
  },
+ "Dimir Signet": {
+  "cmc": 2.0,
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "{1}, {T}: Add {U}{B}.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "name": "Dimir Signet",
+  "oracle_text": "{1}, {T}: Add {U}{B}.",
+  "type_line": "Artifact"
+ },
  "Dire-Strain Rampage": {
   "cmc": 3.0,
   "color_identity": [
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}{G}",
@@ -3620,6 +4007,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -3638,6 +4026,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -3657,6 +4046,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{U}",
@@ -3675,6 +4065,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -3693,6 +4084,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -3709,6 +4101,7 @@
  "Doom Variant": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -3725,6 +4118,7 @@
  "Double Stroke": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -3743,6 +4137,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}",
@@ -3762,6 +4157,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}{U}",
@@ -3781,6 +4177,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3799,6 +4196,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -3818,6 +4216,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3836,6 +4235,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{U}",
@@ -3855,6 +4255,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3873,6 +4274,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{G}",
@@ -3891,6 +4293,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -3909,6 +4312,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -3928,6 +4332,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{B}",
@@ -3946,6 +4351,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -3969,6 +4375,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -3985,6 +4392,7 @@
  "Echoing Boon": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -4001,6 +4409,7 @@
  "Echoing Deeps": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4017,6 +4426,7 @@
  "Eldrazi Conscription": {
   "cmc": 8.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}",
@@ -4033,6 +4443,7 @@
  "Eldrazi Temple": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4052,6 +4463,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{R}",
@@ -4065,11 +4477,31 @@
   "oracle_text": "Electrolyze deals 2 damage divided as you choose among one or two targets.\nDraw a card.",
   "type_line": "Instant"
  },
+ "Elemental Bond": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Whenever a creature you control with power 3 or greater enters, draw a card.",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "name": "Elemental Bond",
+  "oracle_text": "Whenever a creature you control with power 3 or greater enters, draw a card.",
+  "type_line": "Enchantment"
+ },
  "Elesh Norn, Grand Cenobite": {
   "cmc": 7.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{W}{W}",
@@ -4088,6 +4520,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -4101,11 +4534,31 @@
   "oracle_text": "Menace\nWhenever you face a dilemma, each opponent loses 2 life and you gain 2 life. (You face a dilemma as you choose one or more modes for a spell or ability.)",
   "type_line": "Legendary Creature — Cardassian Rogue"
  },
+ "Elvish Archdruid": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{G}",
+    "oracle_text": "Other Elf creatures you control get +1/+1.\n{T}: Add {G} for each Elf you control.",
+    "type_line": "Creature — Elf Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}{G}",
+  "name": "Elvish Archdruid",
+  "oracle_text": "Other Elf creatures you control get +1/+1.\n{T}: Add {G} for each Elf you control.",
+  "type_line": "Creature — Elf Druid"
+ },
  "Elvish Mystic": {
   "cmc": 1.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -4124,6 +4577,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -4142,6 +4596,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -4160,6 +4615,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -4178,6 +4634,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{R}{R}",
@@ -4194,6 +4651,7 @@
  "Emerald Medallion": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -4212,6 +4670,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}{W}{W}",
@@ -4233,6 +4692,7 @@
  "Emissary's Ploy": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -4249,6 +4709,7 @@
  "Emrakul, the Aeons Torn": {
   "cmc": 15.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{15}",
@@ -4265,6 +4726,7 @@
  "Emrakul, the Exigent Doom": {
   "cmc": 10.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{10}",
@@ -4281,6 +4743,7 @@
  "Emrakul, the Promised End": {
   "cmc": 13.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{13}",
@@ -4299,6 +4762,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -4317,6 +4781,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -4330,9 +4795,29 @@
   "oracle_text": "When this enchantment enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.\nWhen a Dragon you control enters, return this enchantment to its owner's hand.",
   "type_line": "Enchantment"
  },
+ "End-Raze Forerunners": {
+  "cmc": 8.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{G}{G}{G}",
+    "oracle_text": "Vigilance, trample, haste\nWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and trample until end of turn.",
+    "type_line": "Creature — Boar"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}{G}",
+  "name": "End-Raze Forerunners",
+  "oracle_text": "Vigilance, trample, haste\nWhen this creature enters, other creatures you control get +2/+2 and gain vigilance and trample until end of turn.",
+  "type_line": "Creature — Boar"
+ },
  "Endless One": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}",
@@ -4351,6 +4836,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -4369,6 +4855,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -4387,6 +4874,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -4405,6 +4893,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -4428,6 +4917,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -4446,6 +4936,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -4465,6 +4956,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{R}{R}",
@@ -4483,11 +4975,31 @@
   "oracle_text": "Trample\nWhen Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.\n{9}{G/P}: Transform Etali. Activate only as a sorcery. // Trample, indestructible\nWhenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)",
   "type_line": "Legendary Creature — Elder Dinosaur // Legendary Creature — Phyrexian Elder Dinosaur"
  },
+ "Eternal Witness": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{G}",
+    "oracle_text": "When this creature enters, you may return target card from your graveyard to your hand.",
+    "type_line": "Creature — Human Shaman"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}{G}",
+  "name": "Eternal Witness",
+  "oracle_text": "When this creature enters, you may return target card from your graveyard to your hand.",
+  "type_line": "Creature — Human Shaman"
+ },
  "Ethereal Armor": {
   "cmc": 1.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -4506,6 +5018,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -4522,6 +5035,7 @@
  "Everflowing Chalice": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -4540,6 +5054,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -4558,6 +5073,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -4574,6 +5090,7 @@
  "Evolving Wilds": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4590,6 +5107,7 @@
  "Exotic Orchard": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4606,6 +5124,7 @@
  "Expedition Map": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -4624,6 +5143,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -4642,6 +5162,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -4660,6 +5181,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{B}{B}",
@@ -4678,6 +5200,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}{G}",
@@ -4694,6 +5217,7 @@
  "Fabled Passage": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4712,6 +5236,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -4728,6 +5253,7 @@
  "Faceless Haven": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4746,6 +5272,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -4764,6 +5291,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -4783,6 +5311,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{W}",
@@ -4801,6 +5330,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -4819,6 +5349,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -4837,6 +5368,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -4855,6 +5387,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -4873,6 +5406,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -4891,6 +5425,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}{W}",
@@ -4909,6 +5444,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -4927,6 +5463,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -4946,6 +5483,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{U}",
@@ -4964,6 +5502,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -4982,6 +5521,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -4998,6 +5538,7 @@
  "Fellwar Stone": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -5014,6 +5555,7 @@
  "Field of the Dead": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5032,6 +5574,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -5050,6 +5593,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -5063,12 +5607,32 @@
   "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1} — All creatures lose all abilities until end of turn.\n+ {1} — Choose a creature you control. It gains indestructible until end of turn.\n+ {3}{W}{W} — Destroy all creatures.",
   "type_line": "Instant"
  },
+ "Finale of Devastation": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{X}{G}{G}",
+    "oracle_text": "Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{X}{G}{G}",
+  "name": "Finale of Devastation",
+  "oracle_text": "Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.",
+  "type_line": "Sorcery"
+ },
  "Fire // Ice": {
   "cmc": 4.0,
   "color_identity": [
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -5093,6 +5657,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -5116,6 +5681,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -5134,6 +5700,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -5152,6 +5719,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -5168,6 +5736,7 @@
  "Flooded Strand": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5186,6 +5755,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -5204,6 +5774,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -5217,9 +5788,29 @@
   "oracle_text": "Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
   "type_line": "Creature — Human Wizard"
  },
+ "Follow the Bodies": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Gravestorm (When you cast this spell, copy it for each permanent put into a graveyard from the battlefield this turn.)\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Follow the Bodies",
+  "oracle_text": "Gravestorm (When you cast this spell, copy it for each permanent put into a graveyard from the battlefield this turn.)\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+  "type_line": "Sorcery"
+ },
  "Forbidden Orchard": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5238,6 +5829,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{U}",
@@ -5256,6 +5848,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}{U}",
@@ -5269,11 +5862,31 @@
   "oracle_text": "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target spell.",
   "type_line": "Instant"
  },
+ "Forensic Gadgeteer": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Whenever you cast an artifact spell, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nActivated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+    "type_line": "Creature — Vedalken Artificer Detective"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Forensic Gadgeteer",
+  "oracle_text": "Whenever you cast an artifact spell, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nActivated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+  "type_line": "Creature — Vedalken Artificer Detective"
+ },
  "Forest": {
   "cmc": 0.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5292,6 +5905,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -5310,6 +5924,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}{R}",
@@ -5326,6 +5941,7 @@
  "Foundry Inspector": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -5342,6 +5958,7 @@
  "Fountainport": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5360,6 +5977,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{U}{U}",
@@ -5378,6 +5996,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -5397,6 +6016,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5410,11 +6030,31 @@
   "oracle_text": "As this land enters, you may reveal an Island or Mountain card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {R}.",
   "type_line": "Land"
  },
+ "Fyndhorn Elves": {
+  "cmc": 1.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{G}",
+    "oracle_text": "{T}: Add {G}.",
+    "type_line": "Creature — Elf Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "name": "Fyndhorn Elves",
+  "oracle_text": "{T}: Add {G}.",
+  "type_line": "Creature — Elf Druid"
+ },
  "Gaea's Cradle": {
   "cmc": 0.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5433,6 +6073,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -5451,6 +6092,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -5469,6 +6111,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -5488,6 +6131,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5506,6 +6150,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -5519,9 +6164,29 @@
   "oracle_text": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.\nCreatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever a creature you control with power 4 or greater enters, draw a card.",
   "type_line": "Enchantment"
  },
+ "Garruk, Primal Hunter": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}{G}{G}",
+    "oracle_text": "+1: Create a 3/3 green Beast creature token.\n−3: Draw cards equal to the greatest power among creatures you control.\n−6: Create a 6/6 green Wurm creature token for each land you control.",
+    "type_line": "Legendary Planeswalker — Garruk"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}{G}",
+  "name": "Garruk, Primal Hunter",
+  "oracle_text": "+1: Create a 3/3 green Beast creature token.\n−3: Draw cards equal to the greatest power among creatures you control.\n−6: Create a 6/6 green Wurm creature token for each land you control.",
+  "type_line": "Legendary Planeswalker — Garruk"
+ },
  "Gateway Plaza": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5538,6 +6203,7 @@
  "Gemstone Caverns": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5556,6 +6222,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -5574,6 +6241,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -5592,6 +6260,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}{G}",
@@ -5610,6 +6279,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{10}{G}{G}",
@@ -5628,6 +6298,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}{G}",
@@ -5646,6 +6317,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -5664,6 +6336,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -5682,6 +6355,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -5698,6 +6372,7 @@
  "Gilded Lotus": {
   "cmc": 5.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}",
@@ -5716,6 +6391,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}{B}",
@@ -5734,6 +6410,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U/P}",
@@ -5750,6 +6427,7 @@
  "Glacial Chasm": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5769,6 +6447,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5787,6 +6466,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -5806,6 +6486,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{W}",
@@ -5824,6 +6505,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -5843,6 +6525,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5861,6 +6544,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{R}",
@@ -5880,6 +6564,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5899,6 +6584,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -5921,6 +6607,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{5}",
@@ -5937,6 +6624,7 @@
  "Gond Gate": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -5950,11 +6638,32 @@
   "oracle_text": "Gates you control enter untapped.\n{T}: Add {C}.\n{T}: Add one mana of any color that a Gate you control could produce.",
   "type_line": "Land — Gate"
  },
+ "Goramou the Coral-Taken": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "commander_legal": "not_legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{G}",
+    "oracle_text": "When Goramou enters, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nWhenever you discard one or more land cards, you may exile one of them from your graveyard. If you do, put that card onto the battlefield tapped at the beginning of the next end step.",
+    "type_line": "Legendary Creature — Shark"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{G}",
+  "name": "Goramou the Coral-Taken",
+  "oracle_text": "When Goramou enters, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nWhenever you discard one or more land cards, you may exile one of them from your graveyard. If you do, put that card onto the battlefield tapped at the beginning of the next end step.",
+  "type_line": "Legendary Creature — Shark"
+ },
  "Goreclaw, Terror of Qal Sisma": {
   "cmc": 4.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -5973,6 +6682,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}{W}",
@@ -5992,6 +6702,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{U}",
@@ -6008,6 +6719,7 @@
  "Grand Coliseum": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6026,6 +6738,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -6044,6 +6757,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -6057,11 +6771,31 @@
   "oracle_text": "Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards.",
   "type_line": "Enchantment"
  },
+ "Green Sun's Zenith": {
+  "cmc": 1.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{X}{G}",
+    "oracle_text": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{X}{G}",
+  "name": "Green Sun's Zenith",
+  "oracle_text": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+  "type_line": "Sorcery"
+ },
  "Grenzo, Havoc Raiser": {
   "cmc": 2.0,
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}{R}",
@@ -6081,6 +6815,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6099,6 +6834,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}",
@@ -6115,6 +6851,7 @@
  "Grim Monolith": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -6133,6 +6870,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{B}{B}{B}{B}",
@@ -6152,6 +6890,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{R}{G}",
@@ -6170,6 +6909,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -6194,6 +6934,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{U}",
@@ -6213,6 +6954,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6231,6 +6973,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -6249,6 +6992,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -6267,6 +7011,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -6285,6 +7030,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6303,6 +7049,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6322,6 +7069,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6338,6 +7086,7 @@
  "Hangarback Walker": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{X}",
@@ -6356,6 +7105,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -6374,6 +7124,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -6393,6 +7144,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6409,6 +7161,7 @@
  "Heap Gate": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6428,6 +7181,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -6449,6 +7203,7 @@
  "Hedron Archive": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -6467,6 +7222,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{R}",
@@ -6485,6 +7241,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -6501,6 +7258,7 @@
  "Herald's Horn": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -6519,6 +7277,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}",
@@ -6537,6 +7296,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -6556,6 +7316,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -6574,6 +7335,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -6592,6 +7354,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{B}{B}{B}",
@@ -6608,6 +7371,7 @@
  "Hold the Perimeter": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -6627,6 +7391,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{G}",
@@ -6640,11 +7405,48 @@
   "oracle_text": "As this enchantment enters, choose Sultai or Abzan.\n• Sultai — Whenever a counter is put on a creature you control, draw a card. This ability triggers only once each turn.\n• Abzan — Whenever you attack, put a +1/+1 counter on target attacking creature. It gains menace until end of turn.",
   "type_line": "Enchantment"
  },
+ "Hornet Queen": {
+  "cmc": 7.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{G}{G}{G}",
+    "oracle_text": "Flying, deathtouch\nWhen this creature enters, create four 1/1 green Insect creature tokens with flying and deathtouch.",
+    "type_line": "Creature — Insect"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}{G}",
+  "name": "Hornet Queen",
+  "oracle_text": "Flying, deathtouch\nWhen this creature enters, create four 1/1 green Insect creature tokens with flying and deathtouch.",
+  "type_line": "Creature — Insect"
+ },
+ "Howling Mine": {
+  "cmc": 2.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "name": "Howling Mine",
+  "oracle_text": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
+  "type_line": "Artifact"
+ },
  "Howling Moon": {
   "cmc": 3.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -6663,6 +7465,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -6686,6 +7489,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -6704,6 +7508,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -6722,6 +7527,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{U}{U}",
@@ -6740,6 +7546,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{W}",
@@ -6758,6 +7565,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -6776,6 +7584,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -6795,6 +7604,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{G}",
@@ -6819,6 +7629,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{G}{U}",
@@ -6835,6 +7646,7 @@
  "Hymn of the Wilds": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -6851,6 +7663,7 @@
  "Idol of Oblivion": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -6869,6 +7682,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{R}",
@@ -6890,6 +7704,7 @@
  "Immediate Action": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -6909,6 +7724,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}{G}",
@@ -6927,6 +7743,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -6945,6 +7762,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -6963,6 +7781,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -6981,6 +7800,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -6999,6 +7819,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -7017,6 +7838,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -7037,6 +7859,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7055,6 +7878,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}{U}",
@@ -7071,6 +7895,7 @@
  "Inkmoth Nexus": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7089,6 +7914,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -7107,6 +7933,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{B}{B}",
@@ -7125,6 +7952,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -7143,6 +7971,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}",
@@ -7166,6 +7995,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -7184,6 +8014,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -7202,6 +8033,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{U}{U}{U}{U}",
@@ -7220,6 +8052,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{6}{W}{W}{W}",
@@ -7238,6 +8071,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7254,6 +8088,7 @@
  "Isochron Scepter": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -7273,6 +8108,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7289,6 +8125,7 @@
  "Iterative Analysis": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -7302,12 +8139,37 @@
   "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nWhenever you cast an instant or sorcery spell with the chosen name, you may draw a card.",
   "type_line": "Conspiracy"
  },
+ "Itlimoc, Cradle of the Sun": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "When Growing Rites of Itlimoc enters, look at the top four cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\nAt the beginning of your end step, if you control four or more creatures, transform Growing Rites of Itlimoc.",
+    "type_line": "Legendary Enchantment"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "(Transforms from Growing Rites of Itlimoc.)\n{T}: Add {G}.\n{T}: Add {G} for each creature you control.",
+    "type_line": "Legendary Land"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{2}{G}",
+  "name": "Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun",
+  "oracle_text": "When Growing Rites of Itlimoc enters, look at the top four cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\nAt the beginning of your end step, if you control four or more creatures, transform Growing Rites of Itlimoc. // (Transforms from Growing Rites of Itlimoc.)\n{T}: Add {G}.\n{T}: Add {G} for each creature you control.",
+  "type_line": "Legendary Enchantment // Legendary Land"
+ },
  "Izzet Signet": {
   "cmc": 2.0,
   "color_identity": [
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -7326,6 +8188,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -7344,6 +8207,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -7360,6 +8224,7 @@
  "Jet Medallion": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -7380,6 +8245,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7396,6 +8262,7 @@
  "Jeweled Bird": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -7412,6 +8279,7 @@
  "Jeweled Lotus": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -7430,6 +8298,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{W}{W}{W}",
@@ -7448,6 +8317,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}{U}{U}",
@@ -7470,6 +8340,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}{U}{B}{R}{G}",
@@ -7488,6 +8359,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -7507,6 +8379,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{U}",
@@ -7520,11 +8393,33 @@
   "oracle_text": "At the beginning of combat on your turn, up to one target land you control becomes an X/X green and blue Bird creature with flying and haste until end of turn, where X is the number of cards in your hand. It's still a land.\nWhenever a land creature you control deals combat damage to a player, draw a card.",
   "type_line": "Legendary Creature — Human Druid"
  },
+ "Jungle Shrine": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "R",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped.\n{T}: Add {R}, {G}, or {W}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Jungle Shrine",
+  "oracle_text": "This land enters tapped.\n{T}: Add {R}, {G}, or {W}.",
+  "type_line": "Land"
+ },
  "Kabira Takedown // Kabira Plateau": {
   "cmc": 2.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -7548,6 +8443,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -7566,6 +8462,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}",
@@ -7584,6 +8481,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -7597,11 +8495,31 @@
   "oracle_text": "If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.\n{T}: Add X mana of any one color, where X is this creature's power.",
   "type_line": "Creature — Spirit"
  },
+ "Kami of the Crescent Moon": {
+  "cmc": 2.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{U}{U}",
+    "oracle_text": "At the beginning of each player's draw step, that player draws an additional card.",
+    "type_line": "Legendary Creature — Spirit"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{U}{U}",
+  "name": "Kami of the Crescent Moon",
+  "oracle_text": "At the beginning of each player's draw step, that player draws an additional card.",
+  "type_line": "Legendary Creature — Spirit"
+ },
  "Karakas": {
   "cmc": 0.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -7621,6 +8539,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}{R}",
@@ -7637,6 +8556,7 @@
  "Karn's Bastion": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7656,6 +8576,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7675,6 +8596,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{B}",
@@ -7697,6 +8619,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}",
@@ -7715,6 +8638,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}",
@@ -7734,6 +8658,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7752,6 +8677,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -7770,6 +8696,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}{U}",
@@ -7783,12 +8710,32 @@
   "oracle_text": "As this enchantment enters, choose a creature type.\nWhenever a creature you control of the chosen type enters or attacks, draw a card.",
   "type_line": "Enchantment"
  },
+ "King Macar, the Gold-Cursed": {
+  "cmc": 4.0,
+  "color_identity": [
+   "B"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{B}{B}",
+    "oracle_text": "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+    "type_line": "Legendary Creature — Human Noble"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{B}{B}",
+  "name": "King Macar, the Gold-Cursed",
+  "oracle_text": "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+  "type_line": "Legendary Creature — Human Noble"
+ },
  "King T'Challa": {
   "cmc": 3.0,
   "color_identity": [
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{U}",
@@ -7813,6 +8760,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{R}{G}",
@@ -7831,6 +8779,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -7849,6 +8798,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -7868,6 +8818,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{R}",
@@ -7884,6 +8835,7 @@
  "Kozilek, the Great Distortion": {
   "cmc": 10.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}{C}{C}",
@@ -7903,6 +8855,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}{R}",
@@ -7922,6 +8875,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}{U}",
@@ -7940,6 +8894,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -7956,6 +8911,7 @@
  "Labyrinth of Skophos": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7974,6 +8930,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -7992,6 +8949,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -8010,6 +8968,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{6}{G}{G}",
@@ -8029,6 +8988,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{G}",
@@ -8048,6 +9008,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{R}",
@@ -8061,6 +9022,25 @@
   "oracle_text": "Creatures you control but don't own are Mercenaries in addition to their other types.\nAt the beginning of your upkeep, exile the top X cards of target opponent's library, where X is the number of outlaws you control. Until end of turn, you may cast spells from among those cards, and mana of any type can be spent to cast those spells.",
   "type_line": "Legendary Creature — Lizard Rogue"
  },
+ "Ledger Shredder": {
+  "cmc": 2.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{U}",
+    "oracle_text": "Flying\nWhenever a player casts their second spell each turn, this creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+    "type_line": "Creature — Bird Advisor"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "name": "Ledger Shredder",
+  "oracle_text": "Flying\nWhenever a player casts their second spell each turn, this creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "type_line": "Creature — Bird Advisor"
+ },
  "Leovold, Emissary of Trest": {
   "cmc": 3.0,
   "color_identity": [
@@ -8068,6 +9048,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{B}{G}{U}",
@@ -8084,6 +9065,7 @@
  "Library of Alexandria": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -8102,6 +9084,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -8120,6 +9103,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -8136,6 +9120,7 @@
  "Lightning Greaves": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -8154,6 +9139,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -8170,6 +9156,7 @@
  "Lion's Eye Diamond": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -8186,6 +9173,7 @@
  "Liquimetal Torque": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -8204,6 +9192,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -8222,6 +9211,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -8241,6 +9231,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8259,6 +9250,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -8277,6 +9269,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{U}",
@@ -8295,6 +9288,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -8313,6 +9307,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{U}{U}",
@@ -8329,6 +9324,7 @@
  "Lotus Petal": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -8347,6 +9343,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -8371,6 +9368,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8389,6 +9387,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -8408,6 +9407,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W/B}{W/B}",
@@ -8427,6 +9427,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U/R}{U/R}",
@@ -8446,6 +9447,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8464,6 +9466,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}{W}",
@@ -8477,11 +9480,31 @@
   "oracle_text": "Flying\nFirst strike (This creature deals combat damage before creatures without first strike.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nOther Angels you control get +1/+1 and have lifelink.",
   "type_line": "Legendary Creature — Angel"
  },
+ "Lórien Revealed": {
+  "cmc": 5.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}{U}",
+    "oracle_text": "Draw three cards.\nIslandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}{U}",
+  "name": "Lórien Revealed",
+  "oracle_text": "Draw three cards.\nIslandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+  "type_line": "Sorcery"
+ },
  "M'Ress, Crew Coordinator": {
   "cmc": 5.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}",
@@ -8500,6 +9523,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -8520,6 +9544,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{U}{R}",
@@ -8538,6 +9563,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{6}{G}{G}",
@@ -8554,6 +9580,7 @@
  "Mana Confluence": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8570,6 +9597,7 @@
  "Mana Crypt": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -8588,6 +9616,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{U}",
@@ -8604,6 +9633,7 @@
  "Mana Vault": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -8622,6 +9652,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -8640,6 +9671,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -8658,6 +9690,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8678,6 +9711,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}{G}{W}",
@@ -8696,6 +9730,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -8714,6 +9749,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -8730,6 +9766,7 @@
  "Maskwood Nexus": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -8748,6 +9785,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}{B}",
@@ -8766,6 +9804,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -8784,6 +9823,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}",
@@ -8802,6 +9842,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -8823,6 +9864,7 @@
  "Maze of Ith": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8839,6 +9881,7 @@
  "Maze's End": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8857,6 +9900,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -8875,6 +9919,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U/P}",
@@ -8891,6 +9936,7 @@
  "Mesmeric Orb": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -8904,11 +9950,32 @@
   "oracle_text": "Whenever a permanent becomes untapped, that permanent's controller mills a card.",
   "type_line": "Artifact"
  },
+ "Migratory Route": {
+  "cmc": 5.0,
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{W}{U}",
+    "oracle_text": "Create four 1/1 white Bird creature tokens with flying.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{W}{U}",
+  "name": "Migratory Route",
+  "oracle_text": "Create four 1/1 white Bird creature tokens with flying.\nBasic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)",
+  "type_line": "Sorcery"
+ },
  "Minas Morgul, Dark Fortress": {
   "cmc": 0.0,
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8925,6 +9992,7 @@
  "Mind Stone": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -8943,6 +10011,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -8959,6 +10028,7 @@
  "Mindcrank": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -8972,9 +10042,30 @@
   "oracle_text": "Whenever an opponent loses life, that player mills that many cards. (Damage causes loss of life.)",
   "type_line": "Artifact"
  },
+ "Mirari's Wake": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}{W}",
+    "oracle_text": "Creatures you control get +1/+1.\nWhenever you tap a land for mana, add one mana of any type that land produced.",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}{W}",
+  "name": "Mirari's Wake",
+  "oracle_text": "Creatures you control get +1/+1.\nWhenever you tap a land for mana, add one mana of any type that land produced.",
+  "type_line": "Enchantment"
+ },
  "Mirrex": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -8991,6 +10082,7 @@
  "Mishra's Factory": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9007,6 +10099,7 @@
  "Mishra's Foundry": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9023,6 +10116,7 @@
  "Mishra's Workshop": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9039,6 +10133,7 @@
  "Misty Rainforest": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9055,6 +10150,7 @@
  "Mobilized District": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9073,6 +10169,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -9091,6 +10188,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -9109,11 +10207,31 @@
   "oracle_text": "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield. // Mill five cards, then return a creature card milled this way to your hand. (Then exile this card. You may cast the artifact later from exile.)",
   "type_line": "Artifact — Book // Sorcery — Adventure"
  },
+ "Monstrosity of the Lake": {
+  "cmc": 5.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{U}",
+    "oracle_text": "When Monstrosity of the Lake enters, you may pay {5}. If you do, tap all creatures your opponents control, then put a stun counter on each of those creatures. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nIslandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+    "type_line": "Legendary Creature — Kraken"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{U}",
+  "name": "Monstrosity of the Lake",
+  "oracle_text": "When Monstrosity of the Lake enters, you may pay {5}. If you do, tap all creatures your opponents control, then put a stun counter on each of those creatures. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nIslandcycling {2} ({2}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+  "type_line": "Legendary Creature — Kraken"
+ },
  "Moonlight Hunt": {
   "cmc": 2.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -9132,6 +10250,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{R}{R}",
@@ -9150,6 +10269,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9168,6 +10288,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -9186,6 +10307,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9202,6 +10324,7 @@
  "Mouth of Ronom": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9218,6 +10341,7 @@
  "Mox Amber": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9234,6 +10358,7 @@
  "Mox Diamond": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9252,6 +10377,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9270,6 +10396,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9286,6 +10413,7 @@
  "Mox Opal": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9304,6 +10432,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9322,6 +10451,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9340,6 +10470,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -9360,6 +10491,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{W}{U}",
@@ -9380,6 +10512,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}{G}{U}",
@@ -9398,6 +10531,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{U}",
@@ -9414,6 +10548,7 @@
  "Mutavault": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9430,6 +10565,7 @@
  "Muzzio's Preparations": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -9446,6 +10582,7 @@
  "Myriad Landscape": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9462,6 +10599,7 @@
  "Mystic Forge": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -9480,6 +10618,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -9499,6 +10638,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -9517,6 +10657,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9535,6 +10676,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -9554,6 +10696,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}{G}",
@@ -9578,6 +10721,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{G}{U}",
@@ -9596,6 +10740,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{U}",
@@ -9614,6 +10759,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -9632,6 +10778,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -9650,6 +10797,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -9668,6 +10816,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{B}{B}",
@@ -9687,6 +10836,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9710,6 +10860,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -9728,6 +10879,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{U}{U}",
@@ -9746,6 +10898,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -9764,6 +10917,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}",
@@ -9782,6 +10936,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -9800,6 +10955,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -9821,6 +10977,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}{U}{B}{R}",
@@ -9839,6 +10996,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}",
@@ -9858,6 +11016,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{U}{U}{R}{R}{R}",
@@ -9878,6 +11037,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -9897,6 +11057,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{B}",
@@ -9915,6 +11076,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{2}{R}{R}",
@@ -9933,6 +11095,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{B}{B}",
@@ -9949,6 +11112,7 @@
  "Nykthos, Shrine to Nyx": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9965,6 +11129,7 @@
  "Obscura Storefront": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -9984,6 +11149,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{U}",
@@ -10002,6 +11168,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}",
@@ -10020,6 +11187,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -10038,6 +11206,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -10056,6 +11225,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -10075,6 +11245,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -10093,6 +11264,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -10109,6 +11281,7 @@
  "Ornithopter of Paradise": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -10127,6 +11300,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10145,6 +11319,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -10163,6 +11338,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -10187,6 +11363,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10200,12 +11377,33 @@
   "oracle_text": "{1}, {T}: Add {G}{U}.",
   "type_line": "Land"
  },
+ "Overgrown Farmland": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {G} or {W}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Overgrown Farmland",
+  "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {G} or {W}.",
+  "type_line": "Land"
+ },
  "Overgrown Tomb": {
   "cmc": 0.0,
   "color_identity": [
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10224,6 +11422,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -10242,6 +11441,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -10260,6 +11460,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{0}",
@@ -10279,6 +11480,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{G}",
@@ -10292,9 +11494,29 @@
   "oracle_text": "Partner with Haldan, Avid Arcanist\nHaste\nWhenever Pako attacks, exile the top card of each player's library and put a fetch counter on each of them. Put a +1/+1 counter on Pako for each noncreature card exiled this way.",
   "type_line": "Legendary Creature — Elemental Dog"
  },
+ "Palace Jailer": {
+  "cmc": 4.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{W}{W}",
+    "oracle_text": "When this creature enters, you become the monarch.\nWhen this creature enters, exile target creature an opponent controls until an opponent becomes the monarch.",
+    "type_line": "Creature — Human Soldier"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{W}{W}",
+  "name": "Palace Jailer",
+  "oracle_text": "When this creature enters, you become the monarch.\nWhen this creature enters, exile target creature an opponent controls until an opponent becomes the monarch.",
+  "type_line": "Creature — Human Soldier"
+ },
  "Panharmonicon": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -10311,6 +11533,7 @@
  "Paradox Engine": {
   "cmc": 5.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{5}",
@@ -10329,6 +11552,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -10345,6 +11569,7 @@
  "Patchwork Banner": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -10361,6 +11586,7 @@
  "Path of Ancestry": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10379,6 +11605,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -10392,9 +11619,29 @@
   "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
   "type_line": "Instant"
  },
+ "Pathbreaker Ibex": {
+  "cmc": 6.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{G}{G}",
+    "oracle_text": "Whenever this creature attacks, creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among creatures you control.",
+    "type_line": "Creature — Goat"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}",
+  "name": "Pathbreaker Ibex",
+  "oracle_text": "Whenever this creature attacks, creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among creatures you control.",
+  "type_line": "Creature — Goat"
+ },
  "Pearl Medallion": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -10413,6 +11660,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -10431,6 +11679,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10447,6 +11696,7 @@
  "Pentad Prism": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -10463,6 +11713,7 @@
  "Petrified Field": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10479,6 +11730,7 @@
  "Phyrexian Altar": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -10497,6 +11749,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -10515,6 +11768,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U/P}",
@@ -10533,6 +11787,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{B}{B}{B}",
@@ -10549,6 +11804,7 @@
  "Pip-Boy 3000": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -10562,11 +11818,31 @@
   "oracle_text": "Whenever equipped creature attacks, choose one —\n• Sort Inventory — Draw a card, then discard a card.\n• Pick a Perk — Put a +1/+1 counter on that creature.\n• Check Map — Untap up to two target lands.\nEquip {2}",
   "type_line": "Artifact — Equipment"
  },
+ "Pir, Imaginative Rascal": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Partner with Toothy, Imaginary Friend (When this creature enters, target player may put Toothy into their hand from their library, then shuffle.)\nIf one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
+    "type_line": "Legendary Creature — Human"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "name": "Pir, Imaginative Rascal",
+  "oracle_text": "Partner with Toothy, Imaginary Friend (When this creature enters, target player may put Toothy into their hand from their library, then shuffle.)\nIf one or more counters would be put on a permanent your team controls, that many plus one of each of those kinds of counters are put on that permanent instead.",
+  "type_line": "Legendary Creature — Human"
+ },
  "Pitiless Plunderer": {
   "cmc": 4.0,
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}",
@@ -10585,6 +11861,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10603,6 +11880,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -10621,6 +11899,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{R}",
@@ -10639,6 +11918,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -10655,6 +11935,7 @@
  "Polluted Delta": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10673,6 +11954,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -10691,6 +11973,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -10709,6 +11992,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{R}",
@@ -10725,6 +12009,7 @@
  "Power Play": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -10743,6 +12028,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -10762,6 +12048,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10780,6 +12067,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -10793,11 +12081,31 @@
   "oracle_text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
   "type_line": "Sorcery"
  },
+ "Priest of Titania": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "{T}: Add {G} for each Elf on the battlefield.",
+    "type_line": "Creature — Elf Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Priest of Titania",
+  "oracle_text": "{T}: Add {G} for each Elf on the battlefield.",
+  "type_line": "Creature — Elf Druid"
+ },
  "Primal Adversary": {
   "cmc": 3.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -10816,6 +12124,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -10832,6 +12141,7 @@
  "Prismatic Vista": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -10850,6 +12160,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -10868,6 +12179,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -10886,6 +12198,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -10905,6 +12218,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{3}{G}{U}",
@@ -10924,6 +12238,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}{R}",
@@ -10942,6 +12257,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -10958,6 +12274,7 @@
  "Psychic Paper": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -10974,6 +12291,7 @@
  "Psychosis Crawler": {
   "cmc": 5.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}",
@@ -10992,6 +12310,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}{W}",
@@ -11010,6 +12329,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}",
@@ -11028,6 +12348,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -11046,6 +12367,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -11065,6 +12387,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{U}",
@@ -11078,11 +12401,33 @@
   "oracle_text": "Flying, trample\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)\nInstant and sorcery spells you cast from your hand have cascade.",
   "type_line": "Legendary Creature — Elder Dragon"
  },
+ "Queen Marchesa": {
+  "cmc": 4.0,
+  "color_identity": [
+   "B",
+   "R",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{W}{B}",
+    "oracle_text": "Deathtouch, haste\nWhen Queen Marchesa enters, you become the monarch.\nAt the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.",
+    "type_line": "Legendary Creature — Human Assassin"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{W}{B}",
+  "name": "Queen Marchesa",
+  "oracle_text": "Deathtouch, haste\nWhen Queen Marchesa enters, you become the monarch.\nAt the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.",
+  "type_line": "Legendary Creature — Human Assassin"
+ },
  "Radagast of Rhosgobel": {
   "cmc": 4.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -11103,6 +12448,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11122,6 +12468,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -11140,6 +12487,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -11158,6 +12506,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -11176,6 +12525,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -11194,6 +12544,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -11213,6 +12564,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{R/G}{R/G}",
@@ -11231,6 +12583,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{R}",
@@ -11249,6 +12602,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -11268,6 +12622,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11286,6 +12641,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -11304,6 +12660,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -11322,6 +12679,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -11340,6 +12698,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}{G}",
@@ -11358,6 +12717,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -11376,6 +12736,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -11399,6 +12760,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -11417,6 +12779,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -11433,6 +12796,7 @@
  "Reflecting Pool": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11446,12 +12810,32 @@
   "oracle_text": "{T}: Add one mana of any type that a land you control could produce.",
   "type_line": "Land"
  },
+ "Regrowth": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "Return target card from your graveyard to your hand.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Regrowth",
+  "oracle_text": "Return target card from your graveyard to your hand.",
+  "type_line": "Sorcery"
+ },
  "Rejuvenating Springs": {
   "cmc": 0.0,
   "color_identity": [
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11470,6 +12854,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -11486,6 +12871,7 @@
  "Relic of Legends": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -11502,6 +12888,7 @@
  "Reliquary Tower": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11520,6 +12907,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -11539,6 +12927,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{G}{U}",
@@ -11557,6 +12946,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -11575,6 +12965,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{6}{G}{G}{G}",
@@ -11593,6 +12984,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{W}",
@@ -11612,6 +13004,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11630,6 +13023,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -11648,6 +13042,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -11666,6 +13061,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -11684,6 +13080,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -11702,6 +13099,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}",
@@ -11720,6 +13118,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}",
@@ -11738,6 +13137,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}{R}",
@@ -11756,6 +13156,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}{U}",
@@ -11775,6 +13176,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B/G}",
@@ -11798,6 +13200,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -11817,6 +13220,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}{G}",
@@ -11830,11 +13234,29 @@
   "oracle_text": "Creature spells you control can't be countered.\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)",
   "type_line": "Enchantment"
  },
+ "Ring of Unity": {
+  "cmc": 7.0,
+  "color_identity": [],
+  "commander_legal": "not_legal",
+  "faces": [
+   {
+    "mana_cost": "{7}",
+    "oracle_text": "Artifacts you control have \"{T}: Add {C}{C}.\"",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{7}",
+  "name": "Ring of Unity",
+  "oracle_text": "Artifacts you control have \"{T}: Add {C}{C}.\"",
+  "type_line": "Artifact"
+ },
  "Ripples of Potential": {
   "cmc": 2.0,
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -11848,11 +13270,31 @@
   "oracle_text": "Proliferate, then choose any number of permanents you control that had a counter put on them this way. Those permanents phase out. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there. Treat phased-out permanents and anything attached to them as though they don't exist until their controller's next turn.)",
   "type_line": "Instant"
  },
+ "Rishkar's Expertise": {
+  "cmc": 6.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{G}{G}",
+    "oracle_text": "Draw cards equal to the greatest power among creatures you control.\nYou may cast a spell with mana value 5 or less from your hand without paying its mana cost.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}",
+  "name": "Rishkar's Expertise",
+  "oracle_text": "Draw cards equal to the greatest power among creatures you control.\nYou may cast a spell with mana value 5 or less from your hand without paying its mana cost.",
+  "type_line": "Sorcery"
+ },
  "Rishkar, Peema Renegade": {
   "cmc": 3.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -11871,6 +13313,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -11884,9 +13327,29 @@
   "oracle_text": "Add {R}{R}, then add {R} for each card named Rite of Flame in each graveyard.",
   "type_line": "Sorcery"
  },
+ "Rites of Flourishing": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "At the beginning of each player's draw step, that player draws an additional card.\nEach player may play an additional land on each of their turns.",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "name": "Rites of Flourishing",
+  "oracle_text": "At the beginning of each player's draw step, that player draws an additional card.\nEach player may play an additional land on each of their turns.",
+  "type_line": "Enchantment"
+ },
  "Roaming Throne": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -11906,6 +13369,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11924,6 +13388,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{G}{G}",
@@ -11940,6 +13405,7 @@
  "Rogue's Passage": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11959,6 +13425,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -11975,6 +13442,7 @@
  "Ruby Medallion": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -11993,6 +13461,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -12011,6 +13480,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -12024,9 +13494,30 @@
   "oracle_text": "Choose two target creatures controlled by different players. Return those creatures to their owners' hands.",
   "type_line": "Instant"
  },
+ "Rusko, Clockmaker": {
+  "cmc": 4.0,
+  "color_identity": [
+   "B",
+   "U"
+  ],
+  "commander_legal": "not_legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}{B}",
+    "oracle_text": "When Rusko enters, conjure a card named Midnight Clock onto the battlefield.\nWhenever you cast a noncreature spell, put an hour counter on each permanent you control named Midnight Clock. Each opponent loses 1 life and you gain 1 life.",
+    "type_line": "Legendary Creature — Human Artificer"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}{B}",
+  "name": "Rusko, Clockmaker",
+  "oracle_text": "When Rusko enters, conjure a card named Midnight Clock onto the battlefield.\nWhenever you cast a noncreature spell, put an hour counter on each permanent you control named Midnight Clock. Each opponent loses 1 life and you gain 1 life.",
+  "type_line": "Legendary Creature — Human Artificer"
+ },
  "S.H.I.E.L.D. Spy Satellite": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -12043,6 +13534,7 @@
  "SOL RING": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -12062,6 +13554,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12080,6 +13573,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -12096,6 +13590,7 @@
  "Sapphire Medallion": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -12115,6 +13610,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -12135,6 +13631,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{U}{B}{R}",
@@ -12151,6 +13648,7 @@
  "Scalding Tarn": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12164,11 +13662,32 @@
   "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Mountain card, put it onto the battlefield, then shuffle.",
   "type_line": "Land"
  },
+ "Scattered Groves": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "({T}: Add {G} or {W}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+    "type_line": "Land — Forest Plains"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Scattered Groves",
+  "oracle_text": "({T}: Add {G} or {W}.)\nThis land enters tapped.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "type_line": "Land — Forest Plains"
+ },
  "Scorned Villager": {
   "cmc": 2.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -12190,6 +13709,7 @@
  "Scrawling Crawler": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -12208,6 +13728,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{B}{B}",
@@ -12226,6 +13747,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12244,6 +13766,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{U}{U}{U}",
@@ -12268,6 +13791,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12281,11 +13805,31 @@
   "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {W} or {U}.",
   "type_line": "Land"
  },
+ "Search for Tomorrow": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Search your library for a basic land card, put it onto the battlefield, then shuffle.\nSuspend 2—{G} (Rather than cast this card from your hand, you may pay {G} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "name": "Search for Tomorrow",
+  "oracle_text": "Search your library for a basic land card, put it onto the battlefield, then shuffle.\nSuspend 2—{G} (Rather than cast this card from your hand, you may pay {G} and exile it with two time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)",
+  "type_line": "Sorcery"
+ },
  "Search for the Frozen Esper": {
   "cmc": 1.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -12306,6 +13850,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12324,6 +13869,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12340,6 +13886,7 @@
  "Secluded Courtyard": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12358,6 +13905,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -12376,6 +13924,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{W}",
@@ -12392,6 +13941,7 @@
  "Secret Summoning": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -12408,6 +13958,7 @@
  "Secrets of Paradise": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -12426,6 +13977,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -12444,6 +13996,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}",
@@ -12457,11 +14010,32 @@
   "oracle_text": "Untap all permanents you control during each other player's untap step.",
   "type_line": "Creature — Spirit"
  },
+ "Selesnya Signet": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "{1}, {T}: Add {G}{W}.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "name": "Selesnya Signet",
+  "oracle_text": "{1}, {T}: Add {G}{W}.",
+  "type_line": "Artifact"
+ },
  "Selfless Spirit": {
   "cmc": 2.0,
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -12480,6 +14054,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}",
@@ -12493,11 +14068,50 @@
   "oracle_text": "Rulebreaker — A deck with this commander can have Angel cards of any color identity and any basic land cards.\nFlying\nWhenever Seluma deals combat damage to a player, return target Angel creature card from your graveyard to the battlefield.",
   "type_line": "Legendary Creature — Angel Warrior"
  },
+ "Selvala's Charge": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{G}",
+    "oracle_text": "Parley — Each player reveals the top card of their library. For each nonland card revealed this way, you create a 3/3 green Elephant creature token. Then each player draws a card.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}",
+  "name": "Selvala's Charge",
+  "oracle_text": "Parley — Each player reveals the top card of their library. For each nonland card revealed this way, you create a 3/3 green Elephant creature token. Then each player draws a card.",
+  "type_line": "Sorcery"
+ },
+ "Selvala's Enforcer": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}",
+    "oracle_text": "Parley — When this creature enters, each player reveals the top card of their library. For each nonland card revealed this way, put a +1/+1 counter on this creature. Then each player draws a card.",
+    "type_line": "Creature — Elf Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "name": "Selvala's Enforcer",
+  "oracle_text": "Parley — When this creature enters, each player reveals the top card of their library. For each nonland card revealed this way, put a +1/+1 counter on this creature. Then each player draws a card.",
+  "type_line": "Creature — Elf Warrior"
+ },
  "Selvala's Stampede": {
   "cmc": 6.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -12511,12 +14125,33 @@
   "oracle_text": "Council's dilemma — Starting with you, each player votes for wild or free. Reveal cards from the top of your library until you reveal a creature card for each wild vote. Put those creature cards onto the battlefield, then shuffle the rest into your library. You may put a permanent card from your hand onto the battlefield for each free vote.",
   "type_line": "Sorcery"
  },
+ "Selvala, Eager Trailblazer": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}{W}",
+    "oracle_text": "Vigilance\nWhenever you cast a creature spell, create a 1/1 red Mercenary creature token with \"{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.\"\n{T}: Choose a color. Add one mana of that color for each different power among creatures you control.",
+    "type_line": "Legendary Creature — Elf Scout"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}{W}",
+  "name": "Selvala, Eager Trailblazer",
+  "oracle_text": "Vigilance\nWhenever you cast a creature spell, create a 1/1 red Mercenary creature token with \"{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery.\"\n{T}: Choose a color. Add one mana of that color for each different power among creatures you control.",
+  "type_line": "Legendary Creature — Elf Scout"
+ },
  "Selvala, Explorer Returned": {
   "cmc": 3.0,
   "color_identity": [
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{W}",
@@ -12535,6 +14170,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{G}",
@@ -12551,6 +14187,7 @@
  "Sensei's Divining Top": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -12567,6 +14204,7 @@
  "Sentinel Dispatch": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -12585,6 +14223,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12603,6 +14242,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -12622,6 +14262,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{B}",
@@ -12640,6 +14281,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -12658,6 +14300,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{W}{W}",
@@ -12676,6 +14319,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -12694,6 +14338,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -12712,6 +14357,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{R}{R}",
@@ -12736,6 +14382,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12755,6 +14402,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12773,6 +14421,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12789,6 +14438,7 @@
  "Shrine of the Forsaken Gods": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12807,6 +14457,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -12825,6 +14476,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -12848,6 +14500,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -12867,6 +14520,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{W}{W}",
@@ -12885,6 +14539,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{B}",
@@ -12903,6 +14558,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -12921,6 +14577,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -12940,6 +14597,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{U}",
@@ -12959,6 +14617,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12978,6 +14637,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -12997,6 +14657,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -13016,6 +14677,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13032,6 +14694,7 @@
  "Skullclamp": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -13051,6 +14714,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13069,6 +14733,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -13088,6 +14753,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{B}{R}",
@@ -13106,6 +14772,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -13124,6 +14791,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}",
@@ -13142,6 +14810,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -13160,6 +14829,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -13178,6 +14848,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -13196,6 +14867,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13214,6 +14886,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13232,6 +14905,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13248,6 +14922,7 @@
  "Snow-Covered Wastes": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13266,6 +14941,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}",
@@ -13285,6 +14961,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13301,6 +14978,7 @@
  "Sol Ring": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -13317,6 +14995,7 @@
  "Solemn Simulacrum": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -13335,6 +15014,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -13353,6 +15033,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -13369,6 +15050,7 @@
  "Sovereign's Realm": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -13382,6 +15064,25 @@
   "oracle_text": "(Start the game with this conspiracy face up in the command zone.)\nYour starting deck can't have basic land cards and your starting hand size is five.\nExile a card from your hand: This turn, you may play basic lands from outside the game.\nBasic lands you control have \"{T}: Add one mana of any color.\"",
   "type_line": "Conspiracy"
  },
+ "Sowing Mycospawn": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}",
+    "oracle_text": "Devoid (This card has no color.)\nKicker {1}{C} (You may pay an additional {1}{C} as you cast this spell.)\nWhen you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle.\nWhen you cast this spell, if it was kicked, exile target land.",
+    "type_line": "Creature — Eldrazi Fungus"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "name": "Sowing Mycospawn",
+  "oracle_text": "Devoid (This card has no color.)\nKicker {1}{C} (You may pay an additional {1}{C} as you cast this spell.)\nWhen you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle.\nWhen you cast this spell, if it was kicked, exile target land.",
+  "type_line": "Creature — Eldrazi Fungus"
+ },
  "Spara's Headquarters": {
   "cmc": 0.0,
   "color_identity": [
@@ -13389,6 +15090,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13407,6 +15109,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -13425,6 +15128,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -13443,6 +15147,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -13462,6 +15167,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13478,6 +15184,7 @@
  "Springleaf Drum": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -13496,6 +15203,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{G}{G}",
@@ -13514,6 +15222,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}",
@@ -13532,6 +15241,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -13548,6 +15258,7 @@
  "Starting Town": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13567,6 +15278,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13583,6 +15295,7 @@
  "Steel Overseer": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -13601,6 +15314,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -13619,6 +15333,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{R}",
@@ -13638,6 +15353,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13656,6 +15372,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -13672,6 +15389,7 @@
  "Stonecoil Serpent": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}",
@@ -13690,6 +15408,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{R}",
@@ -13706,6 +15425,7 @@
  "Strionic Resonator": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -13722,6 +15442,7 @@
  "Strip Mine": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13740,6 +15461,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -13759,6 +15481,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R/G}",
@@ -13783,6 +15506,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13802,6 +15526,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13818,6 +15543,7 @@
  "Summoner's Bond": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -13836,6 +15562,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}{W}",
@@ -13852,6 +15579,7 @@
  "Sundering Titan": {
   "cmc": 8.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{8}",
@@ -13871,6 +15599,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13890,6 +15619,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -13908,6 +15638,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}{W}",
@@ -13927,6 +15658,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{W}{U}",
@@ -13945,6 +15677,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -13963,6 +15696,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -13981,6 +15715,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -13999,6 +15734,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14017,6 +15753,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -14033,6 +15770,7 @@
  "Swiftfoot Boots": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -14051,6 +15789,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -14067,6 +15806,7 @@
  "Sword of Feast and Famine": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -14083,6 +15823,7 @@
  "Sword of Fire and Ice": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -14101,6 +15842,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W}",
@@ -14119,6 +15861,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -14137,6 +15880,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}",
@@ -14155,6 +15899,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}{B}",
@@ -14173,6 +15918,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}",
@@ -14192,6 +15938,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -14211,6 +15958,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -14230,6 +15978,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -14246,6 +15995,7 @@
  "Talon Gates of Madara": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14264,6 +16014,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -14283,6 +16034,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G/U}",
@@ -14303,6 +16055,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{W}{U}",
@@ -14323,6 +16076,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{R}{W}{B}",
@@ -14341,6 +16095,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -14360,6 +16115,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{U}",
@@ -14378,6 +16134,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -14396,6 +16153,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -14414,6 +16172,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{U}{U}",
@@ -14432,6 +16191,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{R}{R}{R}",
@@ -14451,6 +16211,7 @@
    "G",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14470,6 +16231,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14486,6 +16248,7 @@
  "Temple of the False God": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14504,6 +16267,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -14522,6 +16286,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -14535,11 +16300,31 @@
   "oracle_text": "Target creature gains double strike until end of turn.\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater.",
   "type_line": "Instant"
  },
+ "Terastodon": {
+  "cmc": 8.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{6}{G}{G}",
+    "oracle_text": "When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.",
+    "type_line": "Creature — Elephant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{6}{G}{G}",
+  "name": "Terastodon",
+  "oracle_text": "When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.",
+  "type_line": "Creature — Elephant"
+ },
  "Tergrid, God of Fright // Tergrid's Lantern": {
   "cmc": 5.0,
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}{B}",
@@ -14561,6 +16346,7 @@
  "Terramorphic Expanse": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14579,6 +16365,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -14597,6 +16384,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -14616,6 +16404,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{B}",
@@ -14634,6 +16423,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U/P}",
@@ -14652,6 +16442,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{U}",
@@ -14668,6 +16459,7 @@
  "Thawing Glaciers": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14686,6 +16478,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14704,6 +16497,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{U}",
@@ -14717,9 +16511,34 @@
   "oracle_text": "Vigilance, ward {2}\nAt the beginning of each end step, if you faced a dilemma this turn, target opponent exiles cards from the top of their library until they exile a nonland card. You may cast that card without paying its mana cost. (You face a dilemma as you choose one or more modes for a spell or ability.)",
   "type_line": "Legendary Creature — Elemental"
  },
+ "The Enigma Jewel": {
+  "cmc": 1.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{U}",
+    "oracle_text": "The Enigma Jewel enters tapped.\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\nCraft with four or more nonlands with activated abilities {8}{U} ({8}{U}, Exile this artifact, Exile the four or more from among other permanents you control and/or cards in your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.)",
+    "type_line": "Legendary Artifact"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "Locus of Enlightenment has each activated ability of the exiled cards used to craft it. You may activate each of those abilities only once each turn.\nWhenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.",
+    "type_line": "Legendary Artifact"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{U}",
+  "name": "The Enigma Jewel // Locus of Enlightenment",
+  "oracle_text": "The Enigma Jewel enters tapped.\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\nCraft with four or more nonlands with activated abilities {8}{U} ({8}{U}, Exile this artifact, Exile the four or more from among other permanents you control and/or cards in your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.) // Locus of Enlightenment has each activated ability of the exiled cards used to craft it. You may activate each of those abilities only once each turn.\nWhenever you activate an ability that isn't a mana ability, copy it. You may choose new targets for the copy.",
+  "type_line": "Legendary Artifact // Legendary Artifact"
+ },
  "The Everforger": {
   "cmc": 6.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{6}",
@@ -14738,6 +16557,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{7}{G}{G}",
@@ -14756,6 +16576,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -14772,6 +16593,7 @@
  "The One Ring": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -14790,6 +16612,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{6}{G}{G}",
@@ -14806,6 +16629,7 @@
  "The Tabernacle at Pendrell Vale": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14825,6 +16649,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{U}",
@@ -14843,6 +16668,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -14865,6 +16691,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{W}{U}{B}{R}{G}",
@@ -14883,6 +16710,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -14896,6 +16724,25 @@
   "oracle_text": "Blue spells you cast cost {1} less to cast.\nIf an opponent would mill one or more cards, they mill that many cards plus four instead.\n{4}{U}{U}, {T}: Each opponent mills cards equal to the number of cards in your hand.",
   "type_line": "Legendary Artifact"
  },
+ "The Weatherseed Treaty": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\nI — Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nII — Create a 1/1 green Saproling creature token.\nIII — Domain — Target creature you control gets +X/+X and gains trample until end of turn, where X is the number of basic land types among lands you control.",
+    "type_line": "Enchantment — Saga"
+   }
+  ],
+  "layout": "saga",
+  "mana_cost": "{2}{G}",
+  "name": "The Weatherseed Treaty",
+  "oracle_text": "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. Skipped chapters don't trigger. Sacrifice after III.)\nI — Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nII — Create a 1/1 green Saproling creature token.\nIII — Domain — Target creature you control gets +X/+X and gains trample until end of turn, where X is the number of basic land types among lands you control.",
+  "type_line": "Enchantment — Saga"
+ },
  "The Wise Mothman": {
   "cmc": 4.0,
   "color_identity": [
@@ -14903,6 +16750,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{B}{G}{U}",
@@ -14919,6 +16767,7 @@
  "Thespian's Stage": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -14938,6 +16787,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}{R}",
@@ -14958,6 +16808,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{W/B}{U}",
@@ -14974,6 +16825,7 @@
  "Thought Vessel": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -14987,9 +16839,29 @@
   "oracle_text": "You have no maximum hand size.\n{T}: Add {C}.",
   "type_line": "Artifact"
  },
+ "Thragtusk": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{G}",
+    "oracle_text": "When this creature enters, you gain 5 life.\nWhen this creature leaves the battlefield, create a 3/3 green Beast creature token.",
+    "type_line": "Creature — Beast"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}",
+  "name": "Thragtusk",
+  "oracle_text": "When this creature enters, you gain 5 life.\nWhen this creature leaves the battlefield, create a 3/3 green Beast creature token.",
+  "type_line": "Creature — Beast"
+ },
  "Thran Dynamo": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -15006,6 +16878,7 @@
  "Thran Portal": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15024,6 +16897,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -15042,6 +16916,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -15064,6 +16939,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{U}{B}{R}{G}",
@@ -15080,6 +16956,7 @@
  "Time Vault": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -15098,6 +16975,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -15116,6 +16994,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{B}{B}",
@@ -15134,6 +17013,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -15147,11 +17027,31 @@
   "oracle_text": "As an additional cost to cast this spell, sacrifice an artifact.\nSearch your library for an artifact card, put that card onto the battlefield, then shuffle.",
   "type_line": "Sorcery"
  },
+ "Tireless Tracker": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+    "type_line": "Creature — Human Scout"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "name": "Tireless Tracker",
+  "oracle_text": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+  "type_line": "Creature — Human Scout"
+ },
  "Tolabow, Loch Rascal": {
   "cmc": 4.0,
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}{U}",
@@ -15170,6 +17070,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15188,6 +17089,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -15206,6 +17108,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}",
@@ -15219,11 +17122,31 @@
   "oracle_text": "Choose one —\n• Search your library for up to two creature cards, reveal them, put them into your hand, then shuffle.\n• Put up to two creature cards from your hand onto the battlefield.\nEntwine {2} (Choose both if you pay the entwine cost.)",
   "type_line": "Sorcery"
  },
+ "Toothy, Imaginary Friend": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)\nWhenever you draw a card, put a +1/+1 counter on Toothy.\nWhen Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.",
+    "type_line": "Legendary Creature — Illusion"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Toothy, Imaginary Friend",
+  "oracle_text": "Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)\nWhenever you draw a card, put a +1/+1 counter on Toothy.\nWhen Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.",
+  "type_line": "Legendary Creature — Illusion"
+ },
  "Tovolar's Huntmaster": {
   "cmc": 6.0,
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -15247,6 +17170,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -15265,6 +17189,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{1}{U}{U}",
@@ -15284,6 +17209,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15302,6 +17228,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -15320,6 +17247,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{7}{U}",
@@ -15336,6 +17264,7 @@
  "Treasure Map": {
   "cmc": 2.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}",
@@ -15359,6 +17288,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -15377,6 +17307,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15395,6 +17326,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15413,6 +17345,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}{G}",
@@ -15431,6 +17364,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -15450,6 +17384,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15468,6 +17403,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{W}",
@@ -15486,6 +17422,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}{G}",
@@ -15510,6 +17447,7 @@
    "B",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{B}",
@@ -15528,6 +17466,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{G}",
@@ -15546,6 +17485,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{W}{W}",
@@ -15562,6 +17502,7 @@
  "Ugin, the Spirit Dragon": {
   "cmc": 8.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{8}",
@@ -15578,6 +17519,7 @@
  "Ulamog, the Ceaseless Hunger": {
   "cmc": 10.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{10}",
@@ -15596,6 +17538,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{R}",
@@ -15614,6 +17557,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -15632,6 +17576,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -15650,6 +17595,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{U}",
@@ -15669,6 +17615,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15688,6 +17635,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15707,6 +17655,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15725,6 +17674,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -15741,6 +17691,7 @@
  "Unexpected Potential": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -15759,6 +17710,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}{R}",
@@ -15777,6 +17729,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}{G}{G}{G}",
@@ -15796,6 +17749,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}{G}",
@@ -15814,6 +17768,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -15832,6 +17787,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -15848,6 +17804,7 @@
  "Unwinding Clock": {
   "cmc": 4.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}",
@@ -15866,6 +17823,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -15884,6 +17842,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{4}{U}{U}",
@@ -15902,6 +17861,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{R}",
@@ -15918,6 +17878,7 @@
  "Urborg, Tomb of Yawgmoth": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15938,6 +17899,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{U}{R}",
@@ -15954,6 +17916,7 @@
  "Urza's Cave": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -15970,6 +17933,7 @@
  "Urza's Incubator": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -15986,6 +17950,7 @@
  "Urza's Saga": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16004,6 +17969,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -16022,6 +17988,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -16040,6 +18007,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -16063,6 +18031,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{B}",
@@ -16081,6 +18050,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -16099,6 +18069,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",
@@ -16115,6 +18086,7 @@
  "Vanquisher's Banner": {
   "cmc": 5.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}",
@@ -16133,6 +18105,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{B}",
@@ -16151,6 +18124,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{G}{G}",
@@ -16169,6 +18143,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -16185,6 +18160,7 @@
  "Verdant Catacombs": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16198,12 +18174,32 @@
   "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Forest card, put it onto the battlefield, then shuffle.",
   "type_line": "Land"
  },
+ "Verdant Force": {
+  "cmc": 8.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{G}{G}{G}",
+    "oracle_text": "At the beginning of each upkeep, create a 1/1 green Saproling creature token.",
+    "type_line": "Creature — Elemental"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}{G}",
+  "name": "Verdant Force",
+  "oracle_text": "At the beginning of each upkeep, create a 1/1 green Saproling creature token.",
+  "type_line": "Creature — Elemental"
+ },
  "Vernal Fen": {
   "cmc": 0.0,
   "color_identity": [
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16222,6 +18218,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -16238,6 +18235,7 @@
  "Vesuva": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16256,6 +18254,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -16275,6 +18274,7 @@
    "B",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{R}",
@@ -16293,6 +18293,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}",
@@ -16312,6 +18313,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16330,6 +18332,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}",
@@ -16349,6 +18352,7 @@
    "R",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16367,6 +18371,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16385,6 +18390,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{4}{G}{G}",
@@ -16401,6 +18407,7 @@
  "Walking Ballista": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{X}{X}",
@@ -16414,11 +18421,31 @@
   "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
   "type_line": "Artifact Creature — Construct"
  },
+ "Wall of Omens": {
+  "cmc": 2.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{W}",
+    "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+    "type_line": "Creature — Wall"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{W}",
+  "name": "Wall of Omens",
+  "oracle_text": "Defender\nWhen this creature enters, draw a card.",
+  "type_line": "Creature — Wall"
+ },
  "Waltz of Rage": {
   "cmc": 5.0,
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{R}",
@@ -16435,6 +18462,7 @@
  "War Room": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16453,6 +18481,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -16472,6 +18501,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{G}",
@@ -16490,6 +18520,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{W}",
@@ -16506,6 +18537,7 @@
  "Wastes": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16524,6 +18556,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -16543,6 +18576,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16562,6 +18596,7 @@
    "B",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16578,6 +18613,7 @@
  "Wayfarer's Bauble": {
   "cmc": 1.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}",
@@ -16594,6 +18630,7 @@
  "Weight Advantage": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -16612,6 +18649,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}",
@@ -16630,6 +18668,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}{G}",
@@ -16643,9 +18682,34 @@
   "oracle_text": "Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, draw a card.\n{3}{G}: Until end of turn, this creature has base power and toughness 5/3, gains trample, and is a Werewolf.",
   "type_line": "Creature — Human Werewolf"
  },
+ "Westvale Abbey": {
+  "cmc": 0.0,
+  "color_identity": [
+   "B"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {C}.\n{5}, {T}, Pay 1 life: Create a 1/1 white and black Human Cleric creature token.\n{5}, {T}, Sacrifice five creatures: Transform this land, then untap it.",
+    "type_line": "Land"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "Flying, lifelink, indestructible, haste",
+    "type_line": "Legendary Creature — Demon"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "",
+  "name": "Westvale Abbey // Ormendahl, Profane Prince",
+  "oracle_text": "{T}: Add {C}.\n{5}, {T}, Pay 1 life: Create a 1/1 white and black Human Cleric creature token.\n{5}, {T}, Sacrifice five creatures: Transform this land, then untap it. // Flying, lifelink, indestructible, haste",
+  "type_line": "Land // Legendary Creature — Demon"
+ },
  "Whispersilk Cloak": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -16665,6 +18729,7 @@
    "U",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{W}{U}",
@@ -16683,6 +18748,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{B}",
@@ -16701,6 +18767,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -16719,6 +18786,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}",
@@ -16737,6 +18805,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}",
@@ -16756,6 +18825,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{G}",
@@ -16774,6 +18844,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{U}",
@@ -16793,6 +18864,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{G}",
@@ -16809,6 +18881,7 @@
  "Windswept Heath": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16828,6 +18901,7 @@
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{B}{G}",
@@ -16846,6 +18920,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -16859,12 +18934,51 @@
   "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nYou have no maximum hand size.\n{2}{U}: Level 2\nWhen this Class becomes level 2, draw two cards.\n{4}{U}: Level 3\nWhenever you draw a card, put a +1/+1 counter on target creature you control.",
   "type_line": "Enchantment — Class"
  },
+ "Wood Elves": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "When this creature enters, search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+    "type_line": "Creature — Elf Scout"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}",
+  "name": "Wood Elves",
+  "oracle_text": "When this creature enters, search your library for a Forest card, put that card onto the battlefield, then shuffle.",
+  "type_line": "Creature — Elf Scout"
+ },
+ "Woodfall Primus": {
+  "cmc": 8.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{G}{G}{G}",
+    "oracle_text": "Trample\nWhen this creature enters, destroy target noncreature permanent.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+    "type_line": "Creature — Treefolk Shaman"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{G}{G}{G}",
+  "name": "Woodfall Primus",
+  "oracle_text": "Trample\nWhen this creature enters, destroy target noncreature permanent.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+  "type_line": "Creature — Treefolk Shaman"
+ },
  "Woodland Cemetery": {
   "cmc": 0.0,
   "color_identity": [
    "B",
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -16883,6 +18997,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{G}{G}",
@@ -16899,6 +19014,7 @@
  "Worldknit": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "",
@@ -16917,6 +19033,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{G}",
@@ -16933,6 +19050,7 @@
  "Worn Powerstone": {
   "cmc": 3.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}",
@@ -16951,6 +19069,7 @@
   "color_identity": [
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{W}{W}",
@@ -16970,6 +19089,7 @@
    "G",
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{3}{R}{G}",
@@ -16988,6 +19108,7 @@
   "color_identity": [
    "G"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{G}",
@@ -17006,6 +19127,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{2}{R}",
@@ -17025,6 +19147,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -17041,6 +19164,7 @@
  "Yavimaya, Cradle of Growth": {
   "cmc": 0.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -17059,6 +19183,7 @@
   "color_identity": [
    "B"
   ],
+  "commander_legal": "banned",
   "faces": [
    {
     "mana_cost": "{4}{B}{B}",
@@ -17077,6 +19202,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{U}",
@@ -17095,6 +19221,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{1}{R}",
@@ -17113,6 +19240,7 @@
   "color_identity": [
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{U}",
@@ -17133,6 +19261,7 @@
    "R",
    "W"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{6}{R}{G}{W}",
@@ -17153,6 +19282,7 @@
    "G",
    "U"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "",
@@ -17169,6 +19299,7 @@
  "Zhulodok, Void Gorger": {
   "cmc": 6.0,
   "color_identity": [],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{5}{C}",
@@ -17187,6 +19318,7 @@
   "color_identity": [
    "R"
   ],
+  "commander_legal": "legal",
   "faces": [
    {
     "mana_cost": "{R}",

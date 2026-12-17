@@ -81,7 +81,11 @@ fully read is reported as unknown and the color/size checks are skipped rather t
 sim the deck can't feed (no lands, too few for its sample hand) is skipped with a reason, and one that errors is
 reported on its row instead of stopping the run. `classify.duplicates` checks the one-copy rule (basics and "a deck
 can have any number" cards aside), and `classify.not_modeled` names mana the sims have no card for (rituals,
-Treasure, cost reducers, lands that make 2+ mana).
+Treasure, cost reducers, lands that make 2+ mana). `classify.commander_problem` checks the command zone (front face
+only; two commanders need a pairing ability that matches), and `classify.not_legal` uses the cached per-card
+legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. Reminder text
+is dropped before sorting, so keyword actions whose draw lives only there (investigate, the monarch) are spelled out
+in `classify.SPELLED_OUT`; a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.
 `tools/legality.py` flags banned cards and Game Changers. Both lists come from Scryfall searches
 (`banned:commander`, `is:gamechanger f:commander`), saved in gitignored `tools/card_lists.json` and re-fetched once a
 day; don't use the per-card `game_changer`/`commander_legal` fields in the card cache, which go stale. What Scryfall

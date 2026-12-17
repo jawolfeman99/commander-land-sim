@@ -31,7 +31,7 @@ CARDS = os.path.join(HERE, "cards.json")
 # tools/card_lists.json here and --update.
 LISTS = os.path.join(HERE, "card_lists.json")
 CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout",
-               "color_identity")
+               "color_identity", "commander_legal")
 
 # case name: (decklist, options). Options: "commander" (like --commander),
 # "overrides" (an overrides file in decks/).
@@ -122,6 +122,28 @@ CASES = {
     "lutri_companion_block": ("lutri_companion_block.txt", {}),
     "lutri_in_deck": ("lutri_in_deck.txt", {}),
     "lutri_commander": ("lutri_commander.txt", {}),
+    # From a sweep of every Scryfall keyword and ability word: draw only in
+    # reminder text (investigate, the monarch), land ramp on cast or in a
+    # Saga's chapter I, landcycling, Gold and Powerstone tokens, "add an
+    # additional" mana, mana only for abilities (The Enigma Jewel), and cards
+    # that were already right (Mulldrifter, Ledger Shredder's loot, Preordain).
+    "mechanics_sweep": ("mechanics_sweep.txt", {}),
+    # Commander rules: only the front face counts (Westvale Abbey starts as a
+    # land), two commanders need a pairing ability, a Background needs a
+    # creature that chooses one, and some cards are never legal (acorn,
+    # Alchemy).
+    "commander_back_face": ("commander_back_face.txt", {"commander": ["Westvale Abbey"]}),
+    "pairing_invalid": ("pairing_invalid.txt", {}),
+    "pairing_partner_with": ("pairing_partner_with.txt", {}),
+    "background_alone": ("background_alone.txt", {}),
+    "not_legal_cards": ("not_legal_cards.txt", {}),
+    # Every Selvala card in one green-white deck: Heart of the Wilds' "{G},
+    # {T}: Add X mana" and Eager Trailblazer's "{T}: Choose a color. Add ..."
+    # are mana that grows; Explorer Returned's parley is a draw engine first.
+    # Also Howling Mine-style "that player draws" (you too), a banned card
+    # (Rofellos), Itlimoc listed by its back face's name, and three off-color
+    # cards (Kessig Wolf Run, Jungle Shrine, Kami of the Crescent Moon).
+    "selvala_parley": ("selvala_parley.txt", {}),
 }
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -234,6 +256,9 @@ def read_case(list_file, options, cards, lists):
     companion = classify.find_companion(parsed, cards, commander)
     return {
         "commander": commander,
+        "commander_problem": classify.commander_problem(
+            [cards[name] for name in commander if name in cards]),
+        "not_legal": classify.not_legal(names, cards),
         "companion": companion,
         "not_found": sorted({name for name in names if name not in cards}),
         "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
@@ -254,10 +279,10 @@ def read_case(list_file, options, cards, lists):
 
 def differences(expected, actual):
     lines = []
-    for key in ("commander", "companion", "not_found", "off_color", "rules", "duplicates",
-                "legality"):
-        if expected.get(key, []) != actual[key]:
-            lines.append(f"{key}: {expected.get(key, [])} -> {actual[key]}")
+    for key in ("commander", "commander_problem", "not_legal", "companion", "not_found",
+                "off_color", "rules", "duplicates", "legality"):
+        if expected.get(key, type(actual[key])()) != actual[key]:
+            lines.append(f"{key}: {expected.get(key, type(actual[key])())!r} -> {actual[key]!r}")
     before, after = expected.get("not_modeled", {}), actual["not_modeled"]
     for name in sorted(set(before) | set(after)):
         if before.get(name) != after.get(name):

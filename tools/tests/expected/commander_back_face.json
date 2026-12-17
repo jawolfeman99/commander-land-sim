@@ -1,0 +1,55 @@
+{
+ "cards": {
+  "Mind Stone": "rock",
+  "Sol Ring": "sol",
+  "Thran Dynamo": "rock",
+  "Wastes": "land x30"
+ },
+ "commander": [
+  "Westvale Abbey"
+ ],
+ "commander_problem": "Westvale Abbey // Ormendahl, Profane Prince can't be a commander: its front face is a land, not a legendary creature",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {
+  "Thran Dynamo": "costs 4 and adds 3, played as a 2-mana rock that adds 1"
+ },
+ "off_color": [],
+ "profile": {
+  "avg": 2.3333333333333335,
+  "cantrip": 0,
+  "cards": 33,
+  "commander": 0,
+  "commander_known": true,
+  "commander_names": [
+   "Westvale Abbey // Ormendahl, Profane Prince"
+  ],
+  "cult": 0,
+  "curve": {},
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 30,
+  "pips": 1,
+  "ramp": 3,
+  "rocks": 2,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

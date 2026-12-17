@@ -56,6 +56,7 @@
   "Tymna the Weaver",
   "Kraum, Ludevic's Opus"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -102,6 +103,7 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
   "Ancient Tomb": "land that makes 2 or more mana, played as 1 mana",
   "Cabal Ritual": "one-shot mana (a ritual), played as a plain spell",

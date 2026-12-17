@@ -91,6 +91,7 @@
  "commander": [
   "Arixmethes, Slumbering Isle"
  ],
+ "commander_problem": "",
  "companion": [],
  "duplicates": [],
  "legality": {
@@ -106,7 +107,9 @@
   ]
  },
  "not_found": [],
+ "not_legal": [],
  "not_modeled": {
+  "Baldur's Gate": "land that makes more mana as the game goes on, played as 1 mana",
   "Simic Growth Chamber": "land that makes 2 or more mana, played as 1 mana",
   "Temple of the False God": "land that makes 2 or more mana, played as 1 mana"
  },

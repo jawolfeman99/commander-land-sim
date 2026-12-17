@@ -91,9 +91,7 @@ def main():
                          "decklist (one card per line, like \"1 Sol Ring\")?")
     commander = classify.find_commander(parsed, cards, args.commander)
     commander_cards = [cards[name] for name in commander if name in cards]
-    if commander_cards and not classify.can_lead(commander_cards):
-        log(f"Warning: {' and '.join(commander)} can't be your commander"
-            f"{'s' if len(commander) > 1 else ''} as listed; check --commander.")
+    problem = classify.commander_problem(commander_cards)
     companion = classify.find_companion(parsed, cards, commander)
     entries, deck_profile = classify.build(parsed, cards, commander,
                                            classify.read_overrides(args.overrides))
@@ -103,6 +101,12 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     log(f"Deck: {args.decklist}")
+    if problem:
+        log(f"Warning: {problem}.")
+    never_legal = classify.not_legal(names, cards)
+    if never_legal:
+        log(f"Warning: not Commander cards at all (Un-set acorn, Alchemy or playtest "
+            f"cards): {', '.join(never_legal)}")
     if companion:
         log(f"Companion (outside the deck, not played by the sims): {', '.join(companion)}")
     if unknown:
