@@ -2,7 +2,7 @@
  "cards": {
   "Arcane Signet": "rock",
   "Birds of Paradise": "dork",
-  "Brainstorm": "draw3",
+  "Brainstorm": "cantrip",
   "Breeding Pool": "land",
   "Command Tower": "land",
   "Counterspell": "spell",
@@ -48,7 +48,7 @@
  "off_color": [],
  "profile": {
   "avg": 2.3333333333333335,
-  "cantrip": 0,
+  "cantrip": 1,
   "cards": 34,
   "colors": "WUBG",
   "commander": 4,
@@ -67,7 +67,7 @@
   "dorks": 1,
   "draw": 3,
   "draw2": 0,
-  "draw3": 1,
+  "draw3": 0,
   "engine": 2,
   "fetches": 0,
   "growth": 1,

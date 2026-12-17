@@ -98,7 +98,7 @@
  "not_legal": [],
  "not_modeled": {
   "Cavern-Hoard Dragon": "makes Treasure, played as a plain spell",
-  "Emrakul, the Exigent Doom": "makes mana in a way the sims don't play, played as a plain spell",
+  "Emrakul, the Exigent Doom": "makes mana by untapping lands, played as a plain spell",
   "Fanatic of Rhonas": "costs 2 and adds 4, played as a 1-mana creature that adds 1",
   "Goreclaw, Terror of Qal Sisma": "makes spells cheaper, played as a plain spell",
   "Gwenna, Eyes of Gaea": "costs 3 and adds 2, played as a 2-mana rock that adds 1",
@@ -109,7 +109,8 @@
   "Smaug the Impenetrable": "makes Treasure, played as a plain spell",
   "Somberwald Sage": "costs 3 and adds 3, played as a 2-mana rock that adds 1",
   "The Great Henge": "makes mana in a way the sims don't play, played as card draw only",
-  "The Ur-Dragon": "makes spells cheaper, played as card draw only"
+  "The Ur-Dragon": "makes spells cheaper, played as card draw only",
+  "Zacama, Primal Calamity": "makes mana by untapping lands, played as a plain spell"
  },
  "off_color": [],
  "profile": {

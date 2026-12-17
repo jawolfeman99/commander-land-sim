@@ -1,7 +1,7 @@
 {
  "cards": {
   "Birds of Paradise": "dork",
-  "Brainstorm": "draw3",
+  "Brainstorm": "cantrip",
   "Breeding Pool": "land",
   "Command Tower": "land",
   "Counterspell": "spell",
@@ -42,7 +42,7 @@
  "off_color": [],
  "profile": {
   "avg": 1.7777777777777777,
-  "cantrip": 0,
+  "cantrip": 1,
   "cards": 43,
   "colors": "UG",
   "commander": 3,
@@ -64,7 +64,7 @@
   "dorks": 1,
   "draw": 3,
   "draw2": 0,
-  "draw3": 1,
+  "draw3": 0,
   "engine": 2,
   "fetches": 0,
   "growth": 1,

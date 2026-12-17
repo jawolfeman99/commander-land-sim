@@ -152,6 +152,12 @@ CASES = {
     # "tap three untapped Merfolk:" and "+1:" engines; an unreleased card;
     # rummaging ("discard a card. If you do, draw a card") isn't draw.
     "top64_finds": ("top64_finds.txt", {}),
+    # Planeswalkers from EDHREC's planeswalkers tag: Grist, the Hunger Tide is
+    # a creature off the battlefield, so it can be a commander; Aminatou's
+    # "draw a card, then put a card back" nets nothing; Teferi, Temporal
+    # Archmage's "look at the top two, put one into your hand" draws; Garruk
+    # Wildspeaker's "untap two target lands" is mana the sims don't play.
+    "planeswalkers": ("planeswalkers.txt", {}),
     # A list that marks the commander with "(Commander)" after the set and
     # number; Universes Beyond names (Black Panther's Claws is Hammer of
     # Nazahn, Donnie's Bo is Shadowspear, Volcano of Roku's Island is

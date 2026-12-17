@@ -34,7 +34,10 @@ PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
 MANA_ABILITY = re.compile(r"\{t\}(?:, [^:\n]*)?:(?: choose a color[^.\n]*\.)?[^\n.]*\badd\b")
 # The top card of your library put into your hand: a draw in all but name
 # (Necropotence, Ad Nauseam, Dark Confidant).
-TOP_TO_HAND = re.compile(r"top card of your library[^.]*\.?[^.]*\binto your hand")
+TOP_TO_HAND = re.compile(r"top card of your library[^.]*\.?[^.]*\binto your hand"
+                         # Teferi, Temporal Archmage: "Look at the top two cards of your
+                         # library. Put one of them into your hand and the other on the bottom"
+                         r"|top \w+ cards of your library\. put (?:one|a card) of them into your hand")
 # An ability you can use again and again: "cost: effect", where the cost is
 # mana, tapping, life or the like (Griselbrand's "Pay 7 life: Draw seven cards"),
 # tapping your creatures (Kumena's "Tap three untapped Merfolk you control:")
@@ -129,6 +132,13 @@ def net_draw(words, drawn, discarded):
     if drawn is None or discarded is None or drawn - discarded < 2:
         return words
     return f"draw {drawn - discarded} cards"
+
+
+def put_back(drawn, returned):
+    """'draw three cards, then put two back' -> 'draw a card'; nothing kept ->
+    'look at cards' (no draw)."""
+    kept = (drawn or 0) - (returned or 0)
+    return "look at cards" if kept < 1 else "draw a card" if kept == 1 else f"draw {kept} cards"
 
 
 def you_draw(text):
@@ -401,6 +411,12 @@ def classify_card(card):
     text = re.sub(r"\b(discard [^.\n]*)\. (if you do, (?:you )?draw)", r"\1, \2", text)
     text = re.sub(rf"\bdraw ({COUNT}) cards?, then discard ({COUNT}) cards?",
                   lambda m: net_draw(m.group(0), number(m.group(1)), number(m.group(2))), text)
+    # Putting cards back is the same: Brainstorm's "draw three cards, then put
+    # two cards from your hand on top of your library" nets one, Aminatou's
+    # "draw a card, then put a card from your hand on top" nets none.
+    text = re.sub(rf"\bdraw ({COUNT}) cards?, then put ({COUNT}) cards? from your hand on "
+                  rf"(?:top|the bottom) of your library",
+                  lambda m: put_back(number(m.group(1)), number(m.group(2))), text)
     text = "".join(sentence for sentence in re.split(r"(?<=[.\n])", text)
                     if not ("discard" in sentence and "draw" in sentence)
                     and not re.search(r"sacrifice (this|it)[^:\n]*:[^\n]*draw", sentence))
@@ -468,7 +484,12 @@ def can_command(card):
     starts the game as a land, so it can't be a commander."""
     type_line = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
     text = card["faces"][0]["oracle_text"] if card.get("faces") else card["oracle_text"]
-    return ("Legendary" in type_line and "Creature" in type_line) \
+    # Grist, the Hunger Tide: "As long as Grist isn't on the battlefield, it's
+    # a 1/1 Insect creature in addition to its other types": a legendary
+    # creature in the command zone.
+    off_battlefield_creature = bool(re.search(r"isn't on the battlefield, it's an? [^.]*\bcreature\b",
+                                              text))
+    return ("Legendary" in type_line and ("Creature" in type_line or off_battlefield_creature)) \
         or "can be your commander" in text
 
 
@@ -720,6 +741,10 @@ def not_modeled(card, kind):
     if kind not in ("growth", "cultivate", "land") and re.search(
             r"search your library for [^.]*\bland cards?\b[^.]*onto the battlefield", text):
         return f"finds lands in a way the sims don't play, played as {played_as}"
+    # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
+    if re.search(r"\buntap (?:up to )?(?:" + COUNT + r" )?target lands?\b|\buntap all lands you "
+                 r"control\b", text):
+        return f"makes mana by untapping lands, played as {played_as}"
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
     # Guide from your hand) or a trigger (Carpet of Flowers).
     if re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional)", text):

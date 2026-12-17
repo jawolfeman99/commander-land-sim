@@ -1,0 +1,83 @@
+{
+ "cards": {
+  "Aminatou, the Fateshifter": "spell",
+  "Brainstorm": "cantrip",
+  "Chandra, Torch of Defiance": "engine",
+  "Commodore Guff": "spell",
+  "Garruk Wildspeaker": "spell",
+  "Jace, Multiverse Architect": "engine",
+  "Jace, the Mind Sculptor": "spell",
+  "Teferi, Hero of Dominaria": "engine",
+  "Teferi, Temporal Archmage": "engine",
+  "Tevesh Szat, Doom of Fools": "engine",
+  "Wilderness Reclamation": "spell"
+ },
+ "commander": [
+  "Grist, the Hunger Tide"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": [],
+  "reasons": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {
+  "Chandra, Torch of Defiance": "makes mana in a way the sims don't play, played as card draw only",
+  "Commodore Guff": "makes mana in a way the sims don't play, played as a plain spell",
+  "Garruk Wildspeaker": "makes mana by untapping lands, played as a plain spell",
+  "Wilderness Reclamation": "makes mana by untapping lands, played as a plain spell"
+ },
+ "off_color": [
+  "Aminatou, the Fateshifter",
+  "Teferi, Temporal Archmage",
+  "Jace, Multiverse Architect",
+  "Teferi, Hero of Dominaria",
+  "Commodore Guff",
+  "Jace, the Mind Sculptor",
+  "Brainstorm",
+  "Chandra, Torch of Defiance"
+ ],
+ "profile": {
+  "avg": 4.090909090909091,
+  "cantrip": 1,
+  "cards": 11,
+  "colors": "BG",
+  "commander": 3,
+  "commander_ability": {},
+  "commander_ability_notes": [],
+  "commander_known": true,
+  "commander_names": [
+   "Grist, the Hunger Tide"
+  ],
+  "cult": 0,
+  "curve": {
+   "3": 1,
+   "4": 4
+  },
+  "dorks": 0,
+  "draw": 6,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 5,
+  "fetches": 0,
+  "growth": 0,
+  "land_colors": {},
+  "lands": 0,
+  "pips": 2,
+  "ramp": 0,
+  "rocks": 0,
+  "sol": 0,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": [],
+ "unreleased": []
+}

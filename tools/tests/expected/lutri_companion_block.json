@@ -1,7 +1,7 @@
 {
  "cards": {
   "Arcane Signet": "rock",
-  "Brainstorm": "draw3",
+  "Brainstorm": "cantrip",
   "Command Tower": "land",
   "Counterspell": "spell",
   "Fork": "spell",
@@ -42,7 +42,7 @@
  "off_color": [],
  "profile": {
   "avg": 1.4545454545454546,
-  "cantrip": 3,
+  "cantrip": 4,
   "cards": 42,
   "colors": "UR",
   "commander": 6,
@@ -64,7 +64,7 @@
   "dorks": 0,
   "draw": 4,
   "draw2": 0,
-  "draw3": 1,
+  "draw3": 0,
   "engine": 0,
   "fetches": 0,
   "growth": 0,

@@ -559,6 +559,29 @@
   "released_at": null,
   "type_line": "Artifact"
  },
+ "Aminatou, the Fateshifter": {
+  "cmc": 3.0,
+  "color_identity": [
+   "B",
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{W}{U}{B}",
+    "oracle_text": "+1: Draw a card, then put a card from your hand on top of your library.\n−1: Exile another target permanent you own, then return it to the battlefield under your control.\n−6: Choose left or right. Each player gains control of all nonland permanents other than Aminatou controlled by the next player in the chosen direction.\nAminatou, the Fateshifter can be your commander.",
+    "type_line": "Legendary Planeswalker — Aminatou"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{W}{U}{B}",
+  "name": "Aminatou, the Fateshifter",
+  "oracle_text": "+1: Draw a card, then put a card from your hand on top of your library.\n−1: Exile another target permanent you own, then return it to the battlefield under your control.\n−6: Choose left or right. Each player gains control of all nonland permanents other than Aminatou controlled by the next player in the chosen direction.\nAminatou, the Fateshifter can be your commander.",
+  "produced_mana": [],
+  "released_at": "2022-07-08",
+  "type_line": "Legendary Planeswalker — Aminatou"
+ },
  "Amulet of Quoz": {
   "cmc": 6.0,
   "color_identity": [],
@@ -3470,6 +3493,29 @@
   "released_at": null,
   "type_line": "Creature — Human Warrior"
  },
+ "Chandra, Torch of Defiance": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "+1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent.\n+1: Add {R}{R}.\n−3: Chandra deals 4 damage to target creature.\n−7: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\"",
+    "type_line": "Legendary Planeswalker — Chandra"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "Chandra, Torch of Defiance",
+  "oracle_text": "+1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent.\n+1: Add {R}{R}.\n−3: Chandra deals 4 damage to target creature.\n−7: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\"",
+  "produced_mana": [
+   "R"
+  ],
+  "released_at": "2026-10-02",
+  "type_line": "Legendary Planeswalker — Chandra"
+ },
  "Changeling Outcast": {
   "cmc": 1.0,
   "color_identity": [
@@ -4084,6 +4130,31 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Instant // Sorcery"
+ },
+ "Commodore Guff": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R",
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{U}{R}{W}",
+    "oracle_text": "At the beginning of your end step, put a loyalty counter on another target planeswalker you control.\n+1: Create a 1/1 red Wizard creature token with \"{T}: Add {R}. Spend this mana only to cast a planeswalker spell.\"\n−3: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.\nCommodore Guff can be your commander.",
+    "type_line": "Legendary Planeswalker — Guff"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}{R}{W}",
+  "name": "Commodore Guff",
+  "oracle_text": "At the beginning of your end step, put a loyalty counter on another target planeswalker you control.\n+1: Create a 1/1 red Wizard creature token with \"{T}: Add {R}. Spend this mana only to cast a planeswalker spell.\"\n−3: You draw X cards and Commodore Guff deals X damage to each opponent, where X is the number of planeswalkers you control.\nCommodore Guff can be your commander.",
+  "produced_mana": [
+   "R"
+  ],
+  "released_at": "2023-08-04",
+  "type_line": "Legendary Planeswalker — Guff"
  },
  "Conjurer's Closet": {
   "cmc": 5.0,
@@ -8194,6 +8265,27 @@
   "released_at": null,
   "type_line": "Land"
  },
+ "Garruk Wildspeaker": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}{G}",
+    "oracle_text": "+1: Untap two target lands.\n−1: Create a 3/3 green Beast creature token.\n−4: Creatures you control get +3/+3 and gain trample until end of turn.",
+    "type_line": "Legendary Planeswalker — Garruk"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}",
+  "name": "Garruk Wildspeaker",
+  "oracle_text": "+1: Untap two target lands.\n−1: Create a 3/3 green Beast creature token.\n−4: Creatures you control get +3/+3 and gain trample until end of turn.",
+  "produced_mana": [],
+  "released_at": "2011-06-17",
+  "type_line": "Legendary Planeswalker — Garruk"
+ },
  "Garruk's Uprising": {
   "cmc": 3.0,
   "color_identity": [
@@ -9210,6 +9302,28 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Legendary Creature — Demon"
+ },
+ "Grist, the Hunger Tide": {
+  "cmc": 3.0,
+  "color_identity": [
+   "B",
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{B}{G}",
+    "oracle_text": "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.\n+1: Create a 1/1 black and green Insect creature token, then mill a card. If an Insect card was milled this way, put a loyalty counter on Grist and repeat this process.\n−2: You may sacrifice a creature. When you do, destroy target creature or planeswalker.\n−5: Each opponent loses life equal to the number of creature cards in your graveyard.",
+    "type_line": "Legendary Planeswalker — Grist"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{B}{G}",
+  "name": "Grist, the Hunger Tide",
+  "oracle_text": "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.\n+1: Create a 1/1 black and green Insect creature token, then mill a card. If an Insect card was milled this way, put a loyalty counter on Grist and repeat this process.\n−2: You may sacrifice a creature. When you do, destroy target creature or planeswalker.\n−5: Each opponent loses life equal to the number of creature cards in your graveyard.",
+  "produced_mana": [],
+  "released_at": "2024-09-27",
+  "type_line": "Legendary Planeswalker — Grist"
  },
  "Grizzlegom, Hurloon Hero": {
   "cmc": 7.0,
@@ -10899,6 +11013,51 @@
   ],
   "released_at": null,
   "type_line": "Artifact"
+ },
+ "Jace, Multiverse Architect": {
+  "cmc": 5.0,
+  "color_identity": [
+   "B",
+   "R",
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{W}{U}{B}{R}",
+    "oracle_text": "At the beginning of combat on each opponent's turn, they may pay {2}. If they don't, creatures they control can't attack Jaces you control this turn.\n+1: Draw two cards, then put a card from your hand on the bottom of your library.\n−3: Exile another target planeswalker or creature you control. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\nJace, Multiverse Architect can be your commander.",
+    "type_line": "Legendary Planeswalker — Jace"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{W}{U}{B}{R}",
+  "name": "Jace, Multiverse Architect",
+  "oracle_text": "At the beginning of combat on each opponent's turn, they may pay {2}. If they don't, creatures they control can't attack Jaces you control this turn.\n+1: Draw two cards, then put a card from your hand on the bottom of your library.\n−3: Exile another target planeswalker or creature you control. Reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\nJace, Multiverse Architect can be your commander.",
+  "produced_mana": [],
+  "released_at": "2026-10-02",
+  "type_line": "Legendary Planeswalker — Jace"
+ },
+ "Jace, the Mind Sculptor": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}{U}",
+    "oracle_text": "+2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.\n0: Draw three cards, then put two cards from your hand on top of your library in any order.\n−1: Return target creature to its owner's hand.\n−12: Exile all cards from target player's library, then that player shuffles their hand into their library.",
+    "type_line": "Legendary Planeswalker — Jace"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}{U}",
+  "name": "Jace, the Mind Sculptor",
+  "oracle_text": "+2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.\n0: Draw three cards, then put two cards from your hand on top of your library in any order.\n−1: Return target creature to its owner's hand.\n−12: Exile all cards from target player's library, then that player shuffles their hand into their library.",
+  "produced_mana": [],
+  "released_at": "2020-08-07",
+  "type_line": "Legendary Planeswalker — Jace"
  },
  "Jaheira, Friend of the Forest": {
   "cmc": 3.0,
@@ -21029,6 +21188,28 @@
   "released_at": null,
   "type_line": "Instant"
  },
+ "Teferi, Hero of Dominaria": {
+  "cmc": 5.0,
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{W}{U}",
+    "oracle_text": "+1: Draw a card. At the beginning of the next end step, untap up to two lands.\n−3: Put target nonland permanent into its owner's library third from the top.\n−8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
+    "type_line": "Legendary Planeswalker — Teferi"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{W}{U}",
+  "name": "Teferi, Hero of Dominaria",
+  "oracle_text": "+1: Draw a card. At the beginning of the next end step, untap up to two lands.\n−3: Put target nonland permanent into its owner's library third from the top.\n−8: You get an emblem with \"Whenever you draw a card, exile target permanent an opponent controls.\"",
+  "produced_mana": [],
+  "released_at": "2018-04-27",
+  "type_line": "Legendary Planeswalker — Teferi"
+ },
  "Teferi, Master of Time": {
   "cmc": 4.0,
   "color_identity": [
@@ -21337,6 +21518,27 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Legendary Creature — Human Rogue"
+ },
+ "Tevesh Szat, Doom of Fools": {
+  "cmc": 5.0,
+  "color_identity": [
+   "B"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{B}",
+    "oracle_text": "+2: Create two 0/1 black Thrull creature tokens.\n+1: You may sacrifice another creature or planeswalker. If you do, draw two cards, then draw another card if the sacrificed permanent was a commander.\n−10: Gain control of all commanders. Put all commanders from the command zone onto the battlefield under your control.\nTevesh Szat, Doom of Fools can be your commander.\nPartner",
+    "type_line": "Legendary Planeswalker — Szat"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{B}",
+  "name": "Tevesh Szat, Doom of Fools",
+  "oracle_text": "+2: Create two 0/1 black Thrull creature tokens.\n+1: You may sacrifice another creature or planeswalker. If you do, draw two cards, then draw another card if the sacrificed permanent was a commander.\n−10: Gain control of all commanders. Put all commanders from the command zone onto the battlefield under your control.\nTevesh Szat, Doom of Fools can be your commander.\nPartner",
+  "produced_mana": [],
+  "released_at": "2020-11-20",
+  "type_line": "Legendary Planeswalker — Szat"
  },
  "Teysa Karlov": {
   "cmc": 4.0,
