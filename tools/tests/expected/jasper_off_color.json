@@ -87,8 +87,11 @@
  "commander": [
   "Prosper, Tome-Bound"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 3,
   "fast_mana": [],
@@ -99,11 +102,31 @@
   ]
  },
  "not_found": [],
+ "not_modeled": {
+  "Bandit's Haul": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Big Score": "makes Treasure, played as card draw only",
+  "Birgi, God of Storytelling": "makes mana in a way the sims don't play, played as a plain spell",
+  "Black Market Connections": "makes Treasure, played as card draw only",
+  "Cabal Coffers": "land that makes more mana as the game goes on, played as 1 mana",
+  "Dark Ritual": "one-shot mana (a ritual), played as a plain spell",
+  "Deadly Dispute": "makes Treasure, played as card draw only",
+  "Gilded Lotus": "makes mana in a way the sims don't play, played as a plain spell",
+  "Goldspan Dragon": "makes Treasure, played as a plain spell",
+  "Grim Hireling": "makes Treasure, played as a plain spell",
+  "Jeska's Will": "one-shot mana (a ritual), played as a plain spell",
+  "Mari, the Killing Quill": "makes Treasure, played as card draw only",
+  "Professional Face-Breaker": "makes Treasure, played as a plain spell",
+  "Rev, Tithe Extractor": "makes Treasure, played as a plain spell",
+  "Thran Dynamo": "costs 4 and adds 3, played as a 2-mana rock that adds 1",
+  "Vaan, Street Thief": "makes Treasure, played as a plain spell",
+  "Xorn": "makes Treasure, played as a plain spell",
+  "Zidane Tribal": "makes Treasure, played as a plain spell"
+ },
  "off_color": [
   "Counterspell"
  ],
  "profile": {
-  "avg": 3.1587301587301586,
+  "avg": 3.2063492063492065,
   "cantrip": 0,
   "cards": 99,
   "commander": 4,
@@ -114,10 +137,10 @@
   "cult": 0,
   "curve": {
    "1": 5,
-   "2": 15,
+   "2": 14,
    "3": 13,
    "4": 8,
-   "5": 6,
+   "5": 7,
    "7": 2,
    "8": 2
   },

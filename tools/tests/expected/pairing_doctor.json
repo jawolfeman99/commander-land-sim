@@ -1,0 +1,68 @@
+{
+ "cards": {
+  "Birds of Paradise": "dork",
+  "Brainstorm": "draw3",
+  "Breeding Pool": "land",
+  "Command Tower": "land",
+  "Counterspell": "spell",
+  "Forest": "land x15",
+  "Hinterland Harbor": "land",
+  "Island": "land x15",
+  "Kodama's Reach": "cultivate",
+  "Mystic Remora": "engine",
+  "Rhystic Study": "engine",
+  "Simic Signet": "rock",
+  "Sol Ring": "sol",
+  "Three Visits": "growth",
+  "Yavimaya Coast": "land"
+ },
+ "commander": [
+  "The Thirteenth Doctor",
+  "Martha Jones"
+ ],
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Rhystic Study"
+  ]
+ },
+ "not_found": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 1.7777777777777777,
+  "cantrip": 0,
+  "cards": 43,
+  "commander": 3,
+  "commander_known": true,
+  "commander_names": [
+   "The Thirteenth Doctor",
+   "Martha Jones"
+  ],
+  "cult": 1,
+  "curve": {
+   "2": 1
+  },
+  "dorks": 1,
+  "draw": 3,
+  "draw2": 0,
+  "draw3": 1,
+  "engine": 2,
+  "fetches": 0,
+  "growth": 1,
+  "lands": 34,
+  "pips": 2,
+  "ramp": 5,
+  "rocks": 1,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

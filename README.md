@@ -48,7 +48,13 @@ a new commander's rule isn't one it understands, it says so and skips the color 
 
 It also warns about banned cards and lists your Game Changers with the lowest bracket they allow. Both lists are
 fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change
-(`--refresh-lists` fetches them right away).
+(`--refresh-lists` fetches them right away). It flags a second copy of a card (basic lands and cards like Relentless Rats
+aside).
+
+The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
+(Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
+are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
+the numbers show.
 
 ## New: should you keep a two-land hand?
 
@@ -148,6 +154,17 @@ fetches, same shuffles:
 ```
 cd bonus-04-deck-thinning
 python3 thin.py deck --fetches 10 --compare
+```
+
+## New: one real deck, card by card
+
+The other folders play a deck made of card types. The [`sisko/`](sisko/) folder plays one real 100-card list, a
+Captain Benjamin Sisko deck, card by card with each card's own rules, against three goldfish opponents at 40 life.
+It tells you how often you win and by when, and what swapping one card is worth, on the same shuffles:
+
+```
+cd sisko
+python3 sisko.py deck --swap "Suture Priest=Warleader's Call" --compare
 ```
 
 ## Rebuild the video's charts

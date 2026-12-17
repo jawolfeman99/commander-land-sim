@@ -1,0 +1,20 @@
+Commander
+1 The Thirteenth Doctor
+1 Martha Jones
+
+Deck
+1 Sol Ring (CMM) 400
+1 Simic Signet (C21) 250
+1 Three Visits (C21) 199
+1 Kodama's Reach (C21) 192
+1 Birds of Paradise (RVR) 120
+1 Rhystic Study (PCY) 45
+1 Mystic Remora (ICE) 87
+1 Brainstorm (C21) 103
+1 Counterspell (CMM) 81
+1 Breeding Pool (RNA) 246
+1 Hinterland Harbor (ISD) 241
+1 Yavimaya Coast (DMU) 261
+1 Command Tower (C21) 281
+15 Forest (UNF) 239
+15 Island (UNF) 236

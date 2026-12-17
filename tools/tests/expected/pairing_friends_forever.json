@@ -1,0 +1,77 @@
+{
+ "cards": {
+  "Blood Crypt": "land",
+  "Command Tower": "land",
+  "Crumbling Necropolis": "land tapped",
+  "Dark Ritual": "spell",
+  "Fact or Fiction": "spell",
+  "Fellwar Stone": "rock",
+  "Island": "land x10",
+  "Jeska's Will": "spell",
+  "Mountain": "land x10",
+  "Ponder": "cantrip",
+  "Preordain": "cantrip",
+  "Rite of Flame": "spell",
+  "Sol Ring": "sol",
+  "Steam Vents": "land",
+  "Swamp": "land x10",
+  "Talisman of Dominance": "rock",
+  "Treasure Cruise": "draw3",
+  "Watery Grave": "land"
+ },
+ "commander": [
+  "Bjorna, Nightfall Alchemist",
+  "Cecily, Haunted Mage"
+ ],
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Jeska's Will"
+  ]
+ },
+ "not_found": [],
+ "not_modeled": {
+  "Dark Ritual": "one-shot mana (a ritual), played as a plain spell",
+  "Jeska's Will": "one-shot mana (a ritual), played as a plain spell",
+  "Rite of Flame": "one-shot mana (a ritual), played as a plain spell"
+ },
+ "off_color": [],
+ "profile": {
+  "avg": 2.4,
+  "cantrip": 2,
+  "cards": 45,
+  "commander": 4,
+  "commander_known": true,
+  "commander_names": [
+   "Bjorna, Nightfall Alchemist",
+   "Cecily, Haunted Mage"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 2,
+   "3": 1,
+   "4": 1
+  },
+  "dorks": 0,
+  "draw": 3,
+  "draw2": 0,
+  "draw3": 1,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 35,
+  "pips": 3,
+  "ramp": 3,
+  "rocks": 2,
+  "sol": 1,
+  "tapped": 1,
+  "value": 0
+ },
+ "rules": []
+}

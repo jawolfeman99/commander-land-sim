@@ -12,8 +12,9 @@ its date is shown.
     is:gamechanger f:commander    the Game Changers list
 
 What Scryfall can't search for is written here, with its source, and needs a
-hand update when Wizards changes it: the "Permanent Fast Mana" Game Changers
-and how many Game Changers each bracket allows.
+hand update when Wizards changes it: the "Permanent Fast Mana" Game Changers,
+how many Game Changers each bracket allows, and cards banned only as a
+companion (Scryfall lists those as legal, since they are, in the deck).
 """
 import datetime
 import json
@@ -38,6 +39,13 @@ FAST_MANA = {
     "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond",
     "Mox Opal", "Serra's Sanctum",
 }
+# Banned as a companion only: legal in the 99 and as your commander. Commander
+# Banned and Restricted, February 9, 2026 (magic.wizards.com/en/news/
+# announcements/commander-banned-and-restricted-february-9-2026): Lutri's
+# companion condition (no two nonland cards with the same name) is free in a
+# singleton format, so every blue-red deck would get it for nothing.
+BANNED_AS_COMPANION = {"Lutri, the Spellchaser"}
+COMPANION_BAN_DATE = "February 9, 2026"
 # bracket: (most Game Changers, most of them Permanent Fast Mana); None = no limit
 BRACKET_LIMITS = {1: (0, 0), 2: (0, 0), 3: (3, 0), 4: (6, 3), 5: (None, None)}
 BRACKET_NAMES = {1: "Exhibition", 2: "Battlecruiser", 3: "Clash", 4: "High-Power",
@@ -97,23 +105,27 @@ def load_lists(offline=False, refresh=False, log=print):
     return fresh
 
 
-def check(names, lists):
+def check(names, lists, companions=()):
     """names: Scryfall names of every card in the deck, commander included.
-    Returns {"banned", "game_changers", "fast_mana", "both", "bracket"}:
+    companions: Scryfall names of the companion(s) outside the deck; a banned
+    card is banned there too, and BANNED_AS_COMPANION cards only there.
+    Returns {"banned", "banned_companion", "game_changers", "fast_mana",
+    "both", "bracket"}:
     "both" are cards on both lists, which happens for a day or so after an
     unban while Scryfall updates; they are counted as Game Changers (an
     unbanned card usually moves onto that list). "bracket" is the lowest
     bracket the Game Changers allow."""
     banned_list, changer_list = set(lists["banned"]), set(lists["game_changers"])
-    names = sorted(set(names))
+    banned_companion = sorted(name for name in set(companions) if name in BANNED_AS_COMPANION)
+    names = sorted(set(names) | set(companions))
     both = [name for name in names if name in banned_list and name in changer_list]
     banned = [name for name in names if name in banned_list and name not in changer_list]
     changers = [name for name in names if name in changer_list]
     fast = [name for name in changers if name in FAST_MANA]
     bracket = min(level for level, (most, most_fast) in BRACKET_LIMITS.items()
                   if most is None or (len(changers) <= most and len(fast) <= most_fast))
-    return {"banned": banned, "game_changers": changers, "fast_mana": fast, "both": both,
-            "bracket": bracket}
+    return {"banned": banned, "banned_companion": banned_companion, "game_changers": changers,
+            "fast_mana": fast, "both": both, "bracket": bracket}
 
 
 def describe(result, fetched=None):
@@ -121,6 +133,10 @@ def describe(result, fetched=None):
     lines = []
     if result["banned"]:
         lines.append(f"Warning: banned in Commander: {', '.join(result['banned'])}.")
+    for name in result.get("banned_companion", []):
+        lines.append(f"Warning: {name} is banned as a companion in Commander (since "
+                     f"{COMPANION_BAN_DATE}). It's legal in your 99 or as your commander, "
+                     f"just not as your companion.")
     if result["both"]:
         lines.append(f"Note: Scryfall lists {', '.join(result['both'])} as both banned and a "
                      f"Game Changer, which usually means a recent unban it hasn't finished "

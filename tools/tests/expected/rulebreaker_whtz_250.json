@@ -156,8 +156,11 @@
  "commander": [
   "Whtz, the Bibliophile"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 5,
   "fast_mana": [
@@ -184,11 +187,46 @@
   ]
  },
  "not_found": [],
+ "not_modeled": {
+  "Academy Manufactor": "makes Treasure, played as a plain spell",
+  "An Offer You Can't Refuse": "makes Treasure, played as a plain spell",
+  "Ashnod's Altar": "makes mana in a way the sims don't play, played as a plain spell",
+  "Basalt Monolith": "makes mana in a way the sims don't play, played as a plain spell",
+  "Bender's Waterskin": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Chromatic Lantern": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Chrome Mox": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Cloud Key": "makes spells cheaper, played as a plain spell",
+  "Commander's Sphere": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Decanter of Endless Water": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Emerald Medallion": "makes spells cheaper, played as a plain spell",
+  "Etherium Sculptor": "makes spells cheaper, played as a plain spell",
+  "Foundry Inspector": "makes spells cheaper, played as a plain spell",
+  "Gilded Lotus": "makes mana in a way the sims don't play, played as a plain spell",
+  "Hedron Archive": "costs 4 and adds 2, played as a 2-mana rock that adds 1",
+  "Herald's Horn": "makes spells cheaper, played as card draw only",
+  "Jet Medallion": "makes spells cheaper, played as a plain spell",
+  "Lotus Petal": "makes mana in a way the sims don't play, played as a plain spell",
+  "Mana Drain": "makes mana in a way the sims don't play, played as a plain spell",
+  "Mana Vault": "makes mana in a way the sims don't play, played as a plain spell",
+  "Mox Diamond": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Ornithopter of Paradise": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Patchwork Banner": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Pearl Medallion": "makes spells cheaper, played as a plain spell",
+  "Phyrexian Altar": "makes mana in a way the sims don't play, played as a plain spell",
+  "Relic of Legends": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Ruby Medallion": "makes spells cheaper, played as a plain spell",
+  "Sapphire Medallion": "makes spells cheaper, played as a plain spell",
+  "Smothering Tithe": "makes Treasure, played as a plain spell",
+  "Springleaf Drum": "costs 1 and adds 1, played as a 2-mana rock that adds 1",
+  "Thran Dynamo": "costs 4 and adds 3, played as a 2-mana rock that adds 1",
+  "Urza's Incubator": "makes spells cheaper, played as a plain spell",
+  "Worn Powerstone": "costs 3 and adds 2, played as a 2-mana rock that adds 1"
+ },
  "off_color": [
   "Lightning Bolt"
  ],
  "profile": {
-  "avg": 2.493333333333333,
+  "avg": 2.513333333333333,
   "cantrip": 3,
   "cards": 99,
   "commander": 3,
@@ -200,12 +238,12 @@
   "curve": {
    "1": 10,
    "2": 10,
-   "3": 10,
+   "3": 11,
    "4": 7,
    "5": 2,
    "6": 1
   },
-  "dorks": 1,
+  "dorks": 0,
   "draw": 9,
   "draw2": 0,
   "draw3": 0,
@@ -215,7 +253,7 @@
   "growth": 0,
   "lands": 40,
   "pips": 2,
-  "ramp": 10,
+  "ramp": 9,
   "rocks": 8,
   "sol": 1,
   "tapped": 0,

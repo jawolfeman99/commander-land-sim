@@ -1,0 +1,84 @@
+{
+ "cards": {
+  "Arcane Signet": "rock x2",
+  "Command Tower": "land",
+  "Mountain": "land x20",
+  "Rakdos Signet": "rock",
+  "Relentless Rats": "spell x40",
+  "SOL RING": "sol",
+  "Seven Dwarves": "spell x8",
+  "Snow-Covered Swamp": "land",
+  "Sol Ring": "sol",
+  "Swamp": "land x20"
+ },
+ "commander": [
+  "Kardur, Doomscourge"
+ ],
+ "companion": [],
+ "duplicates": [
+  [
+   "Arcane Signet",
+   2,
+   1
+  ],
+  [
+   "Kardur, Doomscourge",
+   2,
+   1
+  ],
+  [
+   "Seven Dwarves",
+   8,
+   7
+  ],
+  [
+   "Sol Ring",
+   2,
+   1
+  ]
+ ],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [
+  "Sol Rnig"
+ ],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 2.7169811320754715,
+  "cantrip": 0,
+  "cards": 99,
+  "commander": 4,
+  "commander_known": true,
+  "commander_names": [
+   "Kardur, Doomscourge"
+  ],
+  "cult": 0,
+  "curve": {
+   "2": 8,
+   "3": 41
+  },
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "fitted_from": 96,
+  "growth": 0,
+  "lands": 45,
+  "pips": 2,
+  "ramp": 5,
+  "rocks": 3,
+  "sol": 2,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

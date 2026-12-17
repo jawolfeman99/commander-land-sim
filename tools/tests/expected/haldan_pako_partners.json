@@ -85,17 +85,33 @@
   "Haldan, Avid Arcanist",
   "Pako, Arcane Retriever"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 1,
   "fast_mana": [],
   "game_changers": []
  },
  "not_found": [],
+ "not_modeled": {
+  "Devoted Druid": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Doc Aurlock, Grizzled Genius": "makes spells cheaper, played as a plain spell",
+  "Flamebraider": "makes mana in a way the sims don't play, played as a plain spell",
+  "Generator Servant": "makes mana in a way the sims don't play, played as a plain spell",
+  "Heartwood Crafter": "makes mana in a way the sims don't play, played as a plain spell",
+  "Orcish Lumberjack": "makes mana in a way the sims don't play, played as a plain spell",
+  "Pentad Prism": "makes mana in a way the sims don't play, played as a plain spell",
+  "Reckless Barbarian": "makes mana in a way the sims don't play, played as a plain spell",
+  "Satyr Hedonist": "makes mana in a way the sims don't play, played as a plain spell",
+  "Smokebraider": "makes mana in a way the sims don't play, played as a plain spell",
+  "Vessel of Volatility": "makes mana in a way the sims don't play, played as a plain spell"
+ },
  "off_color": [],
  "profile": {
-  "avg": 2.2698412698412698,
+  "avg": 2.4603174603174605,
   "cantrip": 3,
   "cards": 98,
   "commander": 5,
@@ -107,11 +123,12 @@
   "cult": 0,
   "curve": {
    "1": 7,
-   "2": 33,
+   "2": 31,
    "3": 6,
-   "4": 5,
-   "5": 2,
-   "6": 1
+   "4": 4,
+   "5": 4,
+   "6": 1,
+   "7": 1
   },
   "dorks": 2,
   "draw": 6,

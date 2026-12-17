@@ -101,8 +101,11 @@
  "commander": [
   "Captain Benjamin Sisko"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 3,
   "fast_mana": [],
@@ -112,9 +115,21 @@
   ]
  },
  "not_found": [],
+ "not_modeled": {
+  "Black Market Connections": "makes Treasure, played as card draw only",
+  "Chromatic Lantern": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Commander's Sphere": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Cryptolith Rite": "makes mana in a way the sims don't play, played as a plain spell",
+  "Gala Greeters": "makes Treasure, played as a plain spell",
+  "Jeska's Will": "one-shot mana (a ritual), played as card draw only",
+  "Ornithopter of Paradise": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Springleaf Parade": "makes mana in a way the sims don't play, played as a plain spell",
+  "Stable Wormhole": "makes mana in a way the sims don't play, played as a plain spell",
+  "Xenobotanist": "costs 2 and adds 1, played as a 1-mana creature that adds 1"
+ },
  "off_color": [],
  "profile": {
-  "avg": 2.6825396825396823,
+  "avg": 2.7777777777777777,
   "cantrip": 0,
   "cards": 99,
   "commander": 2,
@@ -125,10 +140,10 @@
   "cult": 0,
   "curve": {
    "1": 6,
-   "2": 14,
+   "2": 12,
    "3": 15,
    "4": 6,
-   "5": 2,
+   "5": 4,
    "6": 2
   },
   "dorks": 3,

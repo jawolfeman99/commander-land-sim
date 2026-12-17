@@ -142,6 +142,8 @@
   "Yawgmoth's Bargain": "engine"
  },
  "commander": [],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [
    "Adriana's Valor",
@@ -226,6 +228,7 @@
    "Worldknit",
    "Yawgmoth's Bargain"
   ],
+  "banned_companion": [],
   "both": [
    "Griselbrand",
    "Sylvan Primordial"
@@ -308,6 +311,41 @@
   ]
  },
  "not_found": [],
+ "not_modeled": {
+  "Ancient Tomb": "land that makes 2 or more mana, played as 1 mana",
+  "Black Lotus": "makes mana in a way the sims don't play, played as a plain spell",
+  "Brago's Favor": "makes spells cheaper, played as a plain spell",
+  "Channel": "one-shot mana (a ritual), played as a plain spell",
+  "Chrome Mox": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Dockside Extortionist": "makes Treasure, played as a plain spell",
+  "Gaea's Cradle": "land that makes more mana as the game goes on, played as 1 mana",
+  "Grand Arbiter Augustin IV": "makes spells cheaper, played as a plain spell",
+  "Grim Monolith": "makes mana in a way the sims don't play, played as a plain spell",
+  "Hullbreacher": "makes Treasure, played as a plain spell",
+  "Hymn of the Wilds": "makes spells cheaper, played as a plain spell",
+  "Jeska's Will": "one-shot mana (a ritual), played as a plain spell",
+  "Jeweled Lotus": "makes mana in a way the sims don't play, played as a plain spell",
+  "Lion's Eye Diamond": "makes mana in a way the sims don't play, played as a plain spell",
+  "Mana Crypt": "costs 0 and adds 2, played as Sol Ring",
+  "Mana Drain": "makes mana in a way the sims don't play, played as a plain spell",
+  "Mana Vault": "makes mana in a way the sims don't play, played as a plain spell",
+  "Mishra's Workshop": "land that makes 2 or more mana, played as 1 mana",
+  "Mox Amber": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Diamond": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Emerald": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Jet": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Opal": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Pearl": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Ruby": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Mox Sapphire": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
+  "Rofellos, Llanowar Emissary": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Secrets of Paradise": "makes mana in a way the sims don't play, played as a plain spell",
+  "Serra's Sanctum": "land that makes more mana as the game goes on, played as 1 mana",
+  "Smothering Tithe": "makes Treasure, played as a plain spell",
+  "Sovereign's Realm": "makes mana in a way the sims don't play, played as a plain spell",
+  "Tolarian Academy": "land that makes more mana as the game goes on, played as 1 mana",
+  "Worldknit": "makes mana in a way the sims don't play, played as a plain spell"
+ },
  "off_color": [],
  "profile": {
   "avg": 2.2900763358778624,

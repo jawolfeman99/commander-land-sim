@@ -91,8 +91,11 @@
  "commander": [
   "Arixmethes, Slumbering Isle"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 3,
   "fast_mana": [],
@@ -103,6 +106,10 @@
   ]
  },
  "not_found": [],
+ "not_modeled": {
+  "Simic Growth Chamber": "land that makes 2 or more mana, played as 1 mana",
+  "Temple of the False God": "land that makes 2 or more mana, played as 1 mana"
+ },
  "off_color": [],
  "profile": {
   "avg": 3.0,

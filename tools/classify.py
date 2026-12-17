@@ -222,11 +222,52 @@ def land_flags(card):
     return tapped, fetch, why
 
 
+def cost_value(mana_cost):
+    """Mana value of a printed cost: {2}{U}{U} is 4, {X} is 0, {W/U} is 1, {2/W} is 2."""
+    total = 0
+    for symbol in re.findall(r"\{([^}]+)\}", mana_cost or ""):
+        first = symbol.split("/")[0]
+        total += int(first) if first.isdigit() else 0 if first in ("X", "Y", "Z") else 1
+    return total
+
+
+X_CAST = 3      # an X spell (Walking Ballista, Endless One) is cast for about 3 more
+
+
+def card_mana_value(card):
+    """What you pay to cast it. A split card (Fire // Ice) is cast one half at a
+    time, but Scryfall adds both halves together (4): use the cheaper half (2).
+    An X in the cost counts as X_CAST in all: Scryfall counts it as 0, and the
+    sims would cast a Hangarback Walker for free."""
+    if card.get("layout") == "split" and card.get("faces"):
+        halves = [cost_value(face["mana_cost"]) for face in card["faces"] if face["mana_cost"]]
+        if halves:
+            return min(halves)
+    front_cost = card["faces"][0]["mana_cost"] if card.get("faces") else card["mana_cost"]
+    if "{X}" in (front_cost or ""):
+        return int(card["cmc"]) + X_CAST
+    return int(card["cmc"])
+
+
+# Cards that turn into their back face during the game are played as the
+# front face: Treasure Map is a 1-mana artifact, not the land it becomes.
+FRONT_FACE_ONLY = ("transform", "flip", "meld")
+
+
+def playable_face(card):
+    """The card as it's cast: front face only for transforming cards."""
+    if card.get("layout") not in FRONT_FACE_ONLY or not card.get("faces"):
+        return card
+    front = card["faces"][0]
+    return dict(card, type_line=front["type_line"], oracle_text=front["oracle_text"])
+
+
 def classify_card(card):
     """{"kind", "tapped", "fetch", "why"} for one card."""
+    card = playable_face(card)
     type_line = card["type_line"]
     front_type = card["faces"][0]["type_line"] if card.get("faces") else type_line
-    mana_value = int(card["cmc"])
+    mana_value = card_mana_value(card)
     text = text_of(card)
     result = {"kind": "spell", "tapped": False, "fetch": False, "why": "other spell"}
 
@@ -357,6 +398,31 @@ def can_command(card):
             or "can be your commander" in card["oracle_text"])
 
 
+def is_background(card):
+    return "Background" in card["type_line"]
+
+
+def is_companion(card):
+    """A companion starts the game outside the deck ("Companion — ...")."""
+    return bool(re.search(r"^companion\b", card["oracle_text"], re.I | re.M))
+
+
+def can_lead(block_cards):
+    """Can these one or two cards be the commander(s)? A Background is only
+    a commander next to a creature that says "choose a background"."""
+    if not block_cards or len(block_cards) > 2:
+        return False
+    for card in block_cards:
+        partner = [other for other in block_cards if other is not card]
+        if can_command(card):
+            continue
+        if is_background(card) and partner \
+                and "choose a background" in partner[0]["oracle_text"].lower():
+            continue
+        return False
+    return True
+
+
 # Commanders that change the deck-building rules (the Rulebreakers, so far).
 # Each sentence that mentions "a deck with this commander", "is your commander"
 # or "deck size" is read piece by piece; a piece no pattern explains makes the
@@ -439,6 +505,116 @@ def deck_rules(commander_cards):
     return rules
 
 
+# Mana the sims have no card for. They play these as what classify_card
+# says (a plain spell, or a land that makes one mana), so a deck full of them
+# is faster in real games than the sims show.
+COST_REDUCER = re.compile(r"\bspells?\b[^.]*\bcosts? (?:\{[^}]+\})+ less to cast")
+TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
+ONE_SHOT_TYPES = ("Instant", "Sorcery")
+PLAYED_AS = {"spell": "a plain spell", "land": "1 mana"}
+
+
+# The sims' ramp: (mana value, mana it adds, how it's described).
+SIM_RAMP = {"sol": (1, 2, "Sol Ring"), "rock": (2, 1, "a 2-mana rock that adds 1"),
+            "dork": (1, 1, "a 1-mana creature that adds 1")}
+
+
+def tap_mana(text):
+    """(most mana from one "{T}: Add" ability with no mana in its cost, whether
+    any "{T}: Add" ability adds "for each" something). A filter land's "{1}, {T}: Add
+    {W}{U}" nets 1 mana, like any land, so it doesn't count."""
+    most, grows = 0, False
+    for line in text.split("\n"):
+        cost, colon, effect = line.partition(":")
+        if not colon or "{t}" not in cost:
+            continue
+        # "For each" counts even with a cost: Cabal Coffers' {2} buys far more.
+        grows = grows or bool(re.search(r"\badd [^.]*\b(?:for each|equal to)\b", effect))
+        if not re.search(r"\{[0-9wubrgcsx]\}", cost):
+            most = max(most, mana_made(effect))
+    return most, grows
+
+
+def not_modeled(card, kind):
+    """Why the sims can't play this card the way it works ("" if they can)."""
+    card = playable_face(card)
+    text = text_of(card)
+    front_type = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
+    if kind == "land":
+        most, grows = tap_mana(text)
+        if grows:
+            return "land that makes more mana as the game goes on, played as 1 mana"
+        if most >= 2:
+            return "land that makes 2 or more mana, played as 1 mana"
+        return ""
+    if kind in SIM_RAMP and "multikicker" not in text:
+        cost, adds, label = SIM_RAMP[kind]
+        real_cost, real_adds = card_mana_value(card), max(tap_mana(text)[0], 1)
+        if (real_cost, real_adds) != (cost, adds):
+            return f"costs {real_cost} and adds {real_adds}, played as {label}"
+    if kind in RAMP:
+        return ""
+    played_as = PLAYED_AS.get(kind, "card draw only")
+    if any(word in front_type for word in ONE_SHOT_TYPES) and mana_made(text):
+        return f"one-shot mana (a ritual), played as {played_as}"
+    if TREASURE.search(text):
+        return f"makes Treasure, played as {played_as}"
+    # Other spells made cheaper; "this spell costs {1} less" (Embercleave) is
+    # just its own cost, which the sims already use.
+    if any(COST_REDUCER.search(sentence) for sentence in re.split(r"[.\n]", text)
+           if not sentence.strip().startswith("this")):
+        return f"makes spells cheaper, played as {played_as}"
+    # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
+    # Guide from your hand) or a trigger (Carpet of Flowers).
+    if re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of)", text):
+        return f"makes mana in a way the sims don't play, played as {played_as}"
+    return ""
+
+
+# Cards exempt from the one-copy rule say so: "A deck can have any number of
+# cards named Relentless Rats." / "...up to seven cards named Seven Dwarves."
+COPIES_ALLOWED = re.compile(r"a deck can have (any number|up to (" + COUNT + r")) (?:of )?cards named")
+
+
+def copies_allowed(card):
+    """How many copies the deck may hold: 1 for most cards, None for no limit
+    (basic lands, Relentless Rats), or the card's own number (Seven Dwarves)."""
+    if "basic" in card.get("type_line", "").lower():
+        return None
+    found = COPIES_ALLOWED.search(card.get("oracle_text", "").lower())
+    if not found:
+        return 1
+    return None if found.group(1) == "any number" else (number(found.group(2)) or 1)
+
+
+def duplicates(entries, cards, commander=(), parsed=None):
+    """[(name, copies, allowed)] for cards listed more often than the one-copy
+    rule allows, however they were spelled or split across lines. A commander
+    listed again in the 99 counts as a second copy (parsed: the list, to see
+    those lines, which build() leaves out of entries)."""
+    totals, card_of = {}, {}
+    for entry in entries:
+        totals[entry["name"]] = totals.get(entry["name"], 0) + entry["qty"]
+        card_of[entry["name"]] = cards[entry["listed_as"]]
+    for name in commander:
+        if name not in cards:
+            continue
+        listed = sum(quantity for block in (parsed or {}).get("blocks", [])
+                     for quantity, listed_name in block if listed_name == name)
+        # Under a Commander header the commander isn't in the blocks; found
+        # from a block of its own (or named with --commander), one listing is it.
+        from_header = bool(parsed and parsed.get("commander") and name in parsed["commander"])
+        real = cards[name]["name"]
+        totals[real] = totals.get(real, 0) + (listed + 1 if from_header else max(listed, 1))
+        card_of[real] = cards[name]
+    found = []
+    for name, copies in sorted(totals.items()):
+        allowed = copies_allowed(card_of[name])
+        if allowed is not None and copies > allowed:
+            found.append((name, copies, allowed))
+    return found
+
+
 def outside_colors(entries, cards, commander, rules=None):
     """Names of the cards whose color identity isn't the commander's, after
     any rule the commander adds (see deck_rules). Returns [] when a rule
@@ -491,29 +667,49 @@ def find_commander(parsed, cards, named=None):
     if parsed["commander"]:
         return parsed["commander"]
     blocks = parsed["blocks"]
-    if len(blocks) > 1:
-        for block in reversed(blocks):
-            if sum(quantity for quantity, _ in block) <= 2 and all(
-                    name in cards and can_command(cards[name]) for _, name in block):
-                return [name for _, name in block]
-    return []
+    if len(blocks) < 2:
+        return []
+    candidates = [[name for _, name in block] for block in reversed(blocks)
+                  if sum(quantity for quantity, _ in block) <= 2
+                  and all(name in cards for _, name in block)
+                  and can_lead([cards[name] for _, name in block])]
+    # A companion in a block of its own after the commander's (Lurrus after
+    # Teysa) is the companion; it's the commander only if it's the sole choice.
+    if len(candidates) > 1 and len(candidates[0]) == 1 and is_companion(cards[candidates[0][0]]):
+        return candidates[1]
+    return candidates[0] if candidates else []
+
+
+def find_companion(parsed, cards, commander):
+    """Names of the companion(s), which sit outside the deck: from a Companion
+    header, or a block of one companion card set apart that isn't the commander."""
+    named = list(parsed.get("companion") or [])
+    if len(parsed["blocks"]) > 1:
+        for block in parsed["blocks"]:
+            if len(block) == 1 and block[0][0] == 1:
+                name = block[0][1]
+                if name not in commander and name in cards and is_companion(cards[name]):
+                    named.append(name)
+    return named
 
 
 def build(parsed, cards, commander, overrides=None):
     """Classify the 99 (or 98) and return (entries, profile)."""
     overrides = overrides or {}
     entries = []
+    companion = find_companion(parsed, cards, commander)
     for block in parsed["blocks"]:
         for quantity, name in block:
-            if name in commander or name not in cards:
+            if name in commander or name in companion or name not in cards:
                 continue
             card = cards[name]
             entry = {"name": card["name"], "listed_as": name, "qty": quantity,
-                     "mv": int(card["cmc"]), "card_colors": card.get("color_identity", [])}
+                     "mv": card_mana_value(card), "card_colors": card.get("color_identity", [])}
             entry.update(classify_card(card))
             spec = overrides.get(name.lower()) or overrides.get(card["name"].lower())
             if spec:
                 apply_override(entry, spec)
+            entry["not_modeled"] = not_modeled(card, entry["kind"])
             entries.append(entry)
     return entries, profile(entries, [cards[name] for name in commander if name in cards])
 
@@ -557,13 +753,18 @@ def profile(entries, commanders):
     return deck
 
 
+MIN_CARDS = 60     # fewer than this isn't a Commander deck to simulate
+
+
 def fit_to(deck, size=99):
-    """The same deck shrunk to `size` cards, keeping each kind's share (for
-    decks bigger than the sims' 99-card library, like Whtz, the
-    Bibliophile's 200+). Counts are rounded so they still add up to `size`.
-    One card over is left alone: the sims cope with it, and it's usually a
-    commander left in the list."""
-    if deck["cards"] <= size + 1:
+    """The same deck scaled to `size` cards, keeping each kind's share: shrunk
+    for decks bigger than the sims' 99-card library (Whtz, the Bibliophile's
+    200+), grown for short lists (a 90-card list plays like 99 cards in the
+    same mix). Counts are rounded so they still add up to `size`. One card
+    over or under is left alone: the sims cope with it, and it's usually a
+    commander left in the list or a partner pair. Lists under MIN_CARDS are
+    left alone too; analyze.py doesn't simulate them."""
+    if size - 1 <= deck["cards"] <= size + 1 or deck["cards"] < MIN_CARDS:
         return deck
     groups = {kind: deck[kind] for kind in ("lands", "sol", "rocks", "dorks", "growth", "cult",
                                              "cantrip", "draw2", "draw3", "engine", "value")}

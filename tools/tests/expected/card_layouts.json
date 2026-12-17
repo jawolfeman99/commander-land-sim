@@ -1,0 +1,84 @@
+{
+ "cards": {
+  "Agadeem's Awakening // Agadeem, the Undercrypt": "land",
+  "Arcane Signet": "rock",
+  "Bonecrusher Giant": "spell",
+  "Brazen Borrower // Petty Theft": "spell",
+  "Clearwater Pathway // Murkwater Pathway": "land",
+  "Command Tower": "land",
+  "Commit // Memory": "draw3",
+  "Delver of Secrets // Insectile Aberration": "spell",
+  "Emeria's Call // Emeria, Shattered Skyclave": "land",
+  "Esika's Chariot": "spell",
+  "Fire // Ice": "cantrip",
+  "Fire/Ice": "cantrip",
+  "Forest": "land x8",
+  "Growing Rites of Itlimoc": "spell",
+  "Island": "land x8",
+  "Kabira Takedown // Kabira Plateau": "land tapped",
+  "Kodama's Reach": "cultivate",
+  "Lovestruck Beast": "spell",
+  "Mountain": "land x8",
+  "Needleverge Pathway": "land",
+  "Plains": "land x8",
+  "Sea Gate Restoration": "land",
+  "Shatterskull Smashing // Shatterskull, the Hammer Pass": "land",
+  "Sol Ring": "sol",
+  "Swamp": "land x8",
+  "Valakut Awakening": "land tapped"
+ },
+ "commander": [
+  "Jodah, the Unifier"
+ ],
+ "companion": [],
+ "duplicates": [
+  [
+   "Fire // Ice",
+   2,
+   1
+  ]
+ ],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 2.5833333333333335,
+  "cantrip": 3,
+  "cards": 99,
+  "commander": 5,
+  "commander_known": true,
+  "commander_names": [
+   "Jodah, the Unifier"
+  ],
+  "cult": 2,
+  "curve": {
+   "1": 2,
+   "3": 6,
+   "4": 1
+  },
+  "dorks": 0,
+  "draw": 5,
+  "draw2": 0,
+  "draw3": 2,
+  "engine": 0,
+  "fetches": 0,
+  "fitted_from": 61,
+  "growth": 0,
+  "lands": 79,
+  "pips": 5,
+  "ramp": 6,
+  "rocks": 2,
+  "sol": 2,
+  "tapped": 3,
+  "value": 0
+ },
+ "rules": []
+}

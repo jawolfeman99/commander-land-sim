@@ -1,0 +1,68 @@
+{
+ "cards": {
+  "Big Score": "draw2",
+  "Command Tower": "land",
+  "Consider": "cantrip",
+  "Faithless Looting": "spell",
+  "Island": "land x12",
+  "Izzet Signet": "rock",
+  "Mind Stone": "rock",
+  "Mountain": "land x12",
+  "Opt": "cantrip",
+  "Shivan Reef": "land",
+  "Sol Ring": "sol",
+  "Spirebluff Canal": "land",
+  "Thought Vessel": "rock",
+  "Unexpected Windfall": "draw2"
+ },
+ "commander": [
+  "Donatello, the Brains",
+  "Raphael, the Muscle"
+ ],
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_modeled": {
+  "Big Score": "makes Treasure, played as card draw only",
+  "Unexpected Windfall": "makes Treasure, played as card draw only"
+ },
+ "off_color": [],
+ "profile": {
+  "avg": 2.0,
+  "cantrip": 2,
+  "cards": 36,
+  "commander": 5,
+  "commander_known": true,
+  "commander_names": [
+   "Donatello, the Brains",
+   "Raphael, the Muscle"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 1
+  },
+  "dorks": 0,
+  "draw": 4,
+  "draw2": 2,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 27,
+  "pips": 1,
+  "ramp": 4,
+  "rocks": 3,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

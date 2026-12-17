@@ -76,12 +76,25 @@ def main():
     log = Tee()
     parsed = deckfile.read(args.decklist)
     names = deckfile.all_names(parsed) + list(args.commander or [])
-    cards = scryfall.lookup(names, offline=args.offline, log=log)
+    try:
+        cards = scryfall.lookup(names, offline=args.offline, log=log)
+    except scryfall.Unreachable as error:
+        raise SystemExit(f"{error}\nCheck your internet connection and run it again. "
+                         f"(--offline runs with the cached cards only, skipping the rest.)")
     unknown = sorted({name for name in names if name not in cards})
+    if args.offline and unknown and len(unknown) * 2 > len(set(names)):
+        raise SystemExit(f"{len(unknown)} of {len(set(names))} cards aren't in the card cache "
+                         f"yet, too many to check the deck without them. Run once without "
+                         f"--offline to fetch them from Scryfall.")
+    if not set(names) - set(unknown):
+        raise SystemExit("None of the cards in this list were found on Scryfall. Is it a "
+                         "decklist (one card per line, like \"1 Sol Ring\")?")
     commander = classify.find_commander(parsed, cards, args.commander)
-    for name in commander:
-        if name in cards and not classify.can_command(cards[name]):
-            log(f"Warning: {name} isn't a legendary creature; check --commander.")
+    commander_cards = [cards[name] for name in commander if name in cards]
+    if commander_cards and not classify.can_lead(commander_cards):
+        log(f"Warning: {' and '.join(commander)} can't be your commander"
+            f"{'s' if len(commander) > 1 else ''} as listed; check --commander.")
+    companion = classify.find_companion(parsed, cards, commander)
     entries, deck_profile = classify.build(parsed, cards, commander,
                                            classify.read_overrides(args.overrides))
 
@@ -90,8 +103,11 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     log(f"Deck: {args.decklist}")
+    if companion:
+        log(f"Companion (outside the deck, not played by the sims): {', '.join(companion)}")
     if unknown:
-        log(f"Skipped, not found on Scryfall: {', '.join(unknown)}")
+        where = "not in the card cache (--offline)" if args.offline else "not found on Scryfall"
+        log(f"Skipped, {where}: {', '.join(unknown)}")
     rules = classify.deck_rules([cards[name] for name in commander if name in cards])
     if not commander:
         log("No commander found (use --commander \"Name\"); the sims assume a 4-mana commander.")
@@ -108,11 +124,15 @@ def main():
         if off_color:
             log(f"Warning: not in your commander's colors, so not legal in this deck: "
                 f"{', '.join(off_color)}")
+    for name, copies, allowed in classify.duplicates(entries, cards, commander, parsed):
+        log(f"Warning: {copies} copies of {name}; "
+            + ("Commander decks allow one of each card (basic lands aside)." if allowed == 1
+               else f"its text allows up to {allowed}."))
     lists = legality.load_lists(offline=args.offline, refresh=args.refresh_lists, log=log)
     if lists:
         in_deck = [cards[name]["name"] for name in commander if name in cards] \
             + [entry["name"] for entry in entries]
-        legal = legality.check(in_deck, lists)
+        legal = legality.check(in_deck, lists, [cards[name]["name"] for name in companion])
         for line in legality.describe(legal, lists["fetched"]):
             log(line)
     else:
@@ -124,15 +144,30 @@ def main():
             "name it with --commander so it isn't shuffled into the library.")
     elif deck_profile["cards"] != expected and not rules["unknown"] \
             and not (rules["no_max_size"] and deck_profile["cards"] > expected):
-        log(f"Note: {deck_profile['cards']} cards besides the commander (expected {expected}). "
-            f"The sims always play a 99-card library.")
-    if deck_profile["cards"] > 100:
-        deck_profile = classify.fit_to(deck_profile, 99)
+        log(f"Note: {deck_profile['cards']} cards besides the commander (expected {expected})."
+            + ("" if classify.fit_to(deck_profile, 99) is not deck_profile
+               or deck_profile["cards"] < classify.MIN_CARDS
+               else " The sims always play a 99-card library."))
+    too_few = deck_profile["cards"] < classify.MIN_CARDS
+    if too_few and not args.classify_only:
+        log(f"Note: only {deck_profile['cards']} cards, too few to play as a Commander deck "
+            f"(the sims need at least {classify.MIN_CARDS}). The cards are sorted below; "
+            f"the sims are skipped.")
+    fitted = classify.fit_to(deck_profile, 99)
+    if fitted is not deck_profile:
+        deck_profile = fitted
         log(f"Note: the sims play a 99-card library, so your {deck_profile['fitted_from']} cards "
-            f"are scaled down to 99 with the same share of lands, ramp, draw and spells. "
-            f"Chances per draw stay the same; running out of cards doesn't come up by turn 10 "
-            f"either way.")
+            f"are scaled {'down' if deck_profile['fitted_from'] > 99 else 'up'} to 99 with the "
+            f"same share of lands, ramp, draw and spells. Chances per draw stay the same.")
     log(f"As the sims see it: {describe(deck_profile)}")
+    odd_mana = {}
+    for entry in entries:
+        if entry["not_modeled"]:
+            odd_mana.setdefault(entry["not_modeled"], []).append(entry["name"])
+    if odd_mana:
+        log("  The sims have no card for these, so your deck is a bit faster than they show:")
+        for why, names in odd_mana.items():
+            log(f"    {', '.join(names)}: {why}")
     for kind in classify.KINDS:
         if kind == "spell":
             continue
@@ -154,7 +189,8 @@ def main():
     with open(os.path.join(out_dir, "classification.csv"), "w", newline="",
               encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=["name", "listed_as", "qty", "mv", "kind",
-                                                      "tapped", "fetch", "why"],
+                                                      "tapped", "fetch", "why",
+                                                      "not_modeled"],
                                 extrasaction="ignore")
         writer.writeheader()
         writer.writerows(entries)
@@ -165,7 +201,7 @@ def main():
     with open(os.path.join(out_dir, "deck.json"), "w", encoding="utf-8") as json_file:
         json.dump(deck_json, json_file, indent=1, ensure_ascii=False)
 
-    if not args.classify_only:
+    if not args.classify_only and not too_few:
         log(f"{args.games:,} games per run.\n")
         rows = run_all(deck_profile, args.games, args.sims, log=log)
         with open(os.path.join(out_dir, "sims.csv"), "w", newline="",

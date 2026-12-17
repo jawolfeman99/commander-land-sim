@@ -1,0 +1,67 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Brainstorm": "draw3",
+  "Command Tower": "land",
+  "Counterspell": "spell",
+  "Fork": "spell",
+  "Island": "land x14",
+  "Izzet Signet": "rock",
+  "Lightning Bolt": "spell",
+  "Mountain": "land x14",
+  "Niv-Mizzet, Parun": "engine",
+  "Opt": "cantrip",
+  "Ponder": "cantrip",
+  "Preordain": "cantrip",
+  "Reverberate": "spell",
+  "Sol Ring": "sol",
+  "Spirebluff Canal": "land",
+  "Steam Vents": "land"
+ },
+ "commander": [
+  "Lutri, the Spellchaser"
+ ],
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 1.8333333333333333,
+  "cantrip": 3,
+  "cards": 43,
+  "commander": 3,
+  "commander_known": true,
+  "commander_names": [
+   "Lutri, the Spellchaser"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 1,
+   "2": 3
+  },
+  "dorks": 0,
+  "draw": 5,
+  "draw2": 0,
+  "draw3": 1,
+  "engine": 1,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 31,
+  "pips": 2,
+  "ramp": 3,
+  "rocks": 2,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

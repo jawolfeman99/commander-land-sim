@@ -95,8 +95,11 @@
  "commander": [
   "The Wise Mothman"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 3,
   "fast_mana": [],
@@ -108,9 +111,16 @@
  "not_found": [
   "kjhksdnf"
  ],
+ "not_modeled": {
+  "Biophagus": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Bloom Tender": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Incubation Druid": "costs 2 and adds 3, played as a 1-mana creature that adds 1",
+  "The Great Henge": "makes mana in a way the sims don't play, played as card draw only",
+  "The Water Crystal": "makes spells cheaper, played as a plain spell"
+ },
  "off_color": [],
  "profile": {
-  "avg": 2.8412698412698414,
+  "avg": 2.888888888888889,
   "cantrip": 0,
   "cards": 99,
   "commander": 4,
@@ -121,10 +131,10 @@
   "cult": 0,
   "curve": {
    "1": 5,
-   "2": 17,
+   "2": 16,
    "3": 11,
    "4": 8,
-   "5": 3,
+   "5": 4,
    "6": 3
   },
   "dorks": 5,

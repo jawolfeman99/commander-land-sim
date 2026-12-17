@@ -84,6 +84,44 @@ CASES = {
     # (don't untap: one burst, not ramp), lands that make no mana (Tabernacle,
     # Glacial Chasm), ante cards (Jeweled Bird).
     "banned_and_game_changers": ("banned_and_game_changers.txt", {}),
+    # Commander pairs that aren't Partner: a creature and its Background (an
+    # enchantment), a Doctor and a Doctor's companion, Friends forever, and a
+    # "Partner—" group (the Turtles).
+    "pairing_background": ("pairing_background.txt", {}),
+    "pairing_doctor": ("pairing_doctor.txt", {}),
+    "pairing_friends_forever": ("pairing_friends_forever.txt", {}),
+    "pairing_partner_variant": ("pairing_partner_variant.txt", {}),
+    # A companion outside the 100: under Arena's Companion header, and as a
+    # block of its own after the commander's (it must not become a commander).
+    "companion_arena": ("companion_arena.txt", {}),
+    "companion_last_block": ("companion_last_block.txt", {}),
+    # Two-faced and split cards, named each way lists write them: modal
+    # spell // land cards (and a tapped one), Pathways, split cards ("Fire //
+    # Ice" and MTGO's "Fire/Ice"), adventures, transforming cards.
+    "card_layouts": ("card_layouts.txt", {}),
+    # Fast mana the sims have no card for (Moxen, rituals, Lotus Petal, Ancient
+    # Tomb), banned fast mana (Mana Crypt, Jeweled Lotus), fetchlands.
+    "cedh_fast_mana": ("cedh_fast_mana.txt", {}),
+    # Colorless big mana: lands that make 2+ (Temple, Eldrazi Temple) or more
+    # as the game goes on (Cabal Coffers, Nykthos), X costs (Everflowing
+    # Chalice, Walking Ballista), Treasure, Wastes; two off-color cards.
+    "big_mana_eldrazi": ("big_mana_eldrazi.txt", {}),
+    # The same Atraxa list in four export formats; all four must read alike.
+    "format_archidekt": ("format_archidekt.txt", {}),        # [Category] tags, ^tags^
+    "format_tappedout": ("format_tappedout.txt", {}),        # *CMDR*, *f*
+    "format_mtgo": ("format_mtgo.txt", {}),                  # commander in the sideboard
+    "format_mtgo_dek": ("format_mtgo.dek", {}),              # MTGO's XML .dek file
+    # The one-copy rule: Sol Ring twice (spelled two ways), two Arcane Signets,
+    # the commander again in the 99, eight Seven Dwarves (seven allowed);
+    # Relentless Rats and basics exempt. Plus a misspelled card (Sol Rnig).
+    "edge_copies": ("edge_copies.txt", {}),
+    # Lutri is banned only as a companion (February 9, 2026), which Scryfall
+    # can't show: warned as a companion (under a header or in a block of its
+    # own), legal in the 99 and as the commander.
+    "lutri_companion_arena": ("lutri_companion_arena.txt", {}),
+    "lutri_companion_block": ("lutri_companion_block.txt", {}),
+    "lutri_in_deck": ("lutri_in_deck.txt", {}),
+    "lutri_commander": ("lutri_commander.txt", {}),
 }
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -193,13 +231,20 @@ def read_case(list_file, options, cards, lists):
         os.path.join(DECKS, options["overrides"]) if "overrides" in options else None)
     entries, profile = classify.build(parsed, cards, commander, overrides)
     names = deckfile.all_names(parsed) + list(named or [])
+    companion = classify.find_companion(parsed, cards, commander)
     return {
         "commander": commander,
+        "companion": companion,
         "not_found": sorted({name for name in names if name not in cards}),
         "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
         "rules": classify.deck_rules([cards[name] for name in commander if name in cards])["said"],
+        "duplicates": [list(found)
+                       for found in classify.duplicates(entries, cards, commander, parsed)],
+        "not_modeled": {entry["listed_as"]: entry["not_modeled"]
+                        for entry in entries if entry["not_modeled"]},
         "legality": {key: value for key, value in legality.check(
-            [cards[name]["name"] for name in names if name in cards], lists).items()},
+            [cards[name]["name"] for name in names if name in cards and name not in companion],
+            lists, [cards[name]["name"] for name in companion]).items()},
         "profile": classify.fit_to(profile, 99),
         "cards": {entry["listed_as"]: " ".join(
             [entry["kind"]] + [flag for flag in ("tapped", "fetch") if entry[flag]])
@@ -209,9 +254,15 @@ def read_case(list_file, options, cards, lists):
 
 def differences(expected, actual):
     lines = []
-    for key in ("commander", "not_found", "off_color", "rules", "legality"):
+    for key in ("commander", "companion", "not_found", "off_color", "rules", "duplicates",
+                "legality"):
         if expected.get(key, []) != actual[key]:
             lines.append(f"{key}: {expected.get(key, [])} -> {actual[key]}")
+    before, after = expected.get("not_modeled", {}), actual["not_modeled"]
+    for name in sorted(set(before) | set(after)):
+        if before.get(name) != after.get(name):
+            lines.append(f"{name} not modeled: {before.get(name) or '-'} -> "
+                         f"{after.get(name) or '-'}")
     for key in sorted(set(expected["profile"]) | set(actual["profile"])):
         before, after = expected["profile"].get(key), actual["profile"].get(key)
         if isinstance(before, float) or isinstance(after, float):

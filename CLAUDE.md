@@ -25,6 +25,7 @@ python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
 python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
+cd sisko && python sisko.py deck --games 2000             # the one-real-deck sim (`cards` shows its card rules)
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
 ```
 
@@ -75,12 +76,18 @@ new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it la
 Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
 fully read is reported as unknown and the color/size checks are skipped rather than guessed; `RULE_CASES` in
-`check.py` holds made-up future rules. Decks over 100 cards are scaled to 99 by `classify.fit_to`.
+`check.py` holds made-up future rules. Decks over 100 or under 98 cards are scaled to 99 by `classify.fit_to`
+(under 60 cards, `analyze.py` sorts the cards and skips the sims). `run_sims.run_all` runs each sim on its own: a
+sim the deck can't feed (no lands, too few for its sample hand) is skipped with a reason, and one that errors is
+reported on its row instead of stopping the run. `classify.duplicates` checks the one-copy rule (basics and "a deck
+can have any number" cards aside), and `classify.not_modeled` names mana the sims have no card for (rituals,
+Treasure, cost reducers, lands that make 2+ mana).
 `tools/legality.py` flags banned cards and Game Changers. Both lists come from Scryfall searches
 (`banned:commander`, `is:gamechanger f:commander`), saved in gitignored `tools/card_lists.json` and re-fetched once a
 day; don't use the per-card `game_changer`/`commander_legal` fields in the card cache, which go stale. What Scryfall
-can't search (the Permanent Fast Mana category, Game Changers allowed per bracket) is written in `legality.py` with
-its source date and needs a hand update when Wizards changes the brackets. The tests use the snapshot in
+can't search (the Permanent Fast Mana category, Game Changers allowed per bracket, cards banned only as a companion
+like Lutri, which Scryfall lists as legal) is written in `legality.py` with its source date and needs a hand update
+when Wizards changes them. The tests use the snapshot in
 `tools/tests/card_lists.json`.
 
 **`sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading

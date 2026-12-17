@@ -1,0 +1,75 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Birds of Paradise": "dork",
+  "Brainstorm": "draw3",
+  "Breeding Pool": "land",
+  "Command Tower": "land",
+  "Counterspell": "spell",
+  "Deepglow Skate": "spell",
+  "Doubling Season": "spell",
+  "Exotic Orchard": "land",
+  "Farseek": "growth",
+  "Fellwar Stone": "rock",
+  "Forest": "land x4",
+  "Godless Shrine": "land",
+  "Hallowed Fountain": "land",
+  "Island": "land x4",
+  "Phyrexian Arena": "engine",
+  "Plains": "land x4",
+  "Rhystic Study": "engine",
+  "Sol Ring": "sol",
+  "Swamp": "land x4",
+  "Swords to Plowshares": "spell",
+  "Watery Grave": "land"
+ },
+ "commander": [
+  "Atraxa, Praetors' Voice"
+ ],
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 3,
+  "fast_mana": [],
+  "game_changers": [
+   "Rhystic Study"
+  ]
+ },
+ "not_found": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 2.3333333333333335,
+  "cantrip": 0,
+  "cards": 34,
+  "commander": 4,
+  "commander_known": true,
+  "commander_names": [
+   "Atraxa, Praetors' Voice"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 1,
+   "2": 1,
+   "5": 2
+  },
+  "dorks": 1,
+  "draw": 3,
+  "draw2": 0,
+  "draw3": 1,
+  "engine": 2,
+  "fetches": 0,
+  "growth": 1,
+  "lands": 22,
+  "pips": 4,
+  "ramp": 5,
+  "rocks": 2,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

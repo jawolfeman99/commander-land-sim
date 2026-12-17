@@ -15,14 +15,18 @@
  "commander": [
   "The Everforger"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 1,
   "fast_mana": [],
   "game_changers": []
  },
  "not_found": [],
+ "not_modeled": {},
  "off_color": [
   "Thopter Foundry",
   "Llanowar Elves"

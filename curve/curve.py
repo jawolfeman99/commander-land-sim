@@ -157,12 +157,16 @@ def curve_for(avg, lands=36, ramp=None, draw=None):
                key=lambda c: abs(sum(mv * x for mv, x in c.items()) - want))
     # Rounding can leave the average a little off: nudge single cards up or
     # down one mana value (from the fullest slot) until it's as close as it gets.
+    # Each nudge moves the total by exactly 1, so a gap of exactly 0.5 is as
+    # close as it gets (nudging again would flip it to -0.5 and back forever).
     while True:
         gap = want - sum(mv * x for mv, x in best.items())
-        if abs(gap) < 0.5:
+        if abs(gap) <= 0.5:
             break
         step = 1 if gap > 0 else -1
         ok = [mv for mv in best if best[mv] and 1 <= mv + step <= 8]
+        if not ok:
+            break
         mv = max(ok, key=lambda m: best[m])
         best[mv] -= 1
         best[mv + step] += 1

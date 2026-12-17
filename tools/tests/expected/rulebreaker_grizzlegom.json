@@ -17,14 +17,18 @@
  "commander": [
   "Grizzlegom, Hurloon Hero"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [],
+  "banned_companion": [],
   "both": [],
   "bracket": 1,
   "fast_mana": [],
   "game_changers": []
  },
  "not_found": [],
+ "not_modeled": {},
  "off_color": [
   "Counterspell"
  ],

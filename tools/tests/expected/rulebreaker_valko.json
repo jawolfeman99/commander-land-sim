@@ -16,10 +16,13 @@
  "commander": [
   "Valko Indorian"
  ],
+ "companion": [],
+ "duplicates": [],
  "legality": {
   "banned": [
    "Yawgmoth's Bargain"
   ],
+  "banned_companion": [],
   "both": [
    "Griselbrand"
   ],
@@ -31,6 +34,7 @@
   ]
  },
  "not_found": [],
+ "not_modeled": {},
  "off_color": [
   "Gitaxian Probe"
  ],

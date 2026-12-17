@@ -1,0 +1,24 @@
+1x Atraxa, Praetors' Voice (2x2) 190 [Commander{top}]
+1x Sol Ring (c21) 263 [Ramp] ^Have,#37d67a^
+1x Arcane Signet (c21) 236 [Ramp]
+1x Fellwar Stone (c21) 243 [Ramp]
+1x Farseek (c21) 170 [Ramp] ^Have,#37d67a^
+1x Birds of Paradise (rvr) 120 [Ramp]
+1x Rhystic Study (pcy) 45 [Draw]
+1x Phyrexian Arena (c21) 142 [Draw] ^Have,#37d67a^
+1x Brainstorm (c21) 103 [Draw]
+1x Swords to Plowshares (c21) 96 [Removal]
+1x Counterspell (cmm) 81 [Interaction] ^Have,#37d67a^
+1x Doubling Season (2x2) 143 [Synergy]
+1x Deepglow Skate (c21) 26 [Synergy]
+1x Command Tower (c21) 281 [Land] ^Have,#37d67a^
+1x Breeding Pool (rna) 246 [Land]
+1x Watery Grave (grn) 259 [Land]
+1x Godless Shrine (rna) 248 [Land] ^Have,#37d67a^
+1x Hallowed Fountain (rna) 251 [Land]
+1x Exotic Orchard (c21) 285 [Land]
+1x Smothering Tithe (cmr) 37 [Maybeboard{noDeck}{noPrice},Ramp]
+4x Plains (unf) 235 [Land]
+4x Island (unf) 236 [Land]
+4x Swamp (unf) 237 [Land]
+4x Forest (unf) 239 [Land]

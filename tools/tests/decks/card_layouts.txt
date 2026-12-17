@@ -1,0 +1,28 @@
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Valakut Awakening
+1 Emeria's Call // Emeria, Shattered Skyclave
+1 Sea Gate Restoration
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Kabira Takedown // Kabira Plateau
+1 Fire // Ice
+1 Fire/Ice
+1 Commit // Memory
+1 Bonecrusher Giant
+1 Brazen Borrower // Petty Theft
+1 Lovestruck Beast
+1 Delver of Secrets // Insectile Aberration
+1 Growing Rites of Itlimoc
+1 Esika's Chariot
+1 Sol Ring
+1 Arcane Signet
+1 Kodama's Reach
+1 Command Tower
+1 Clearwater Pathway // Murkwater Pathway
+1 Needleverge Pathway
+8 Plains
+8 Island
+8 Swamp
+8 Mountain
+8 Forest
+
+1 Jodah, the Unifier

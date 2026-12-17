@@ -8,6 +8,7 @@ printings with another printed name (S.H.I.E.L.D. Spy Satellite is Fellwar
 Stone); those are cached under the name you used.
 """
 import json
+import re
 import os
 import time
 import urllib.parse
@@ -19,22 +20,32 @@ API = "https://api.scryfall.com"
 HEADERS = {"Accept": "application/json", "User-Agent": "commander-land-sim/1.0"}
 
 
+RETRIES = 5
+
+
 def _get(url, body=None):
     headers = dict(HEADERS)
     data = None
     if body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
-    request = urllib.request.Request(url, data, headers)
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return json.load(response)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            return None
-        raise
-    finally:
-        time.sleep(0.12)        # Scryfall asks for 50-100 ms between requests
+    for attempt in range(RETRIES + 1):
+        request = urllib.request.Request(url, data, headers)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None
+            # 429: too many requests. Wait as long as Scryfall says (or a
+            # little longer each time) and try again.
+            if error.code != 429 or attempt == RETRIES:
+                raise
+            wait = error.headers.get("Retry-After") if error.headers else None
+            time.sleep(float(wait) if wait and wait.replace(".", "", 1).isdigit()
+                       else 2 ** attempt)
+        finally:
+            time.sleep(0.12)    # Scryfall asks for 50-100 ms between requests
 
 
 def slim(card):
@@ -74,9 +85,26 @@ def save_cache(cache):
         json.dump(cache, cache_file, indent=1, ensure_ascii=False, sort_keys=True)
 
 
+class Unreachable(Exception):
+    """Scryfall couldn't be reached (no internet, or Scryfall is down)."""
+
+
 def lookup(names, offline=False, log=print):
-    """{name: card} for every name. Fetches what the cache lacks."""
+    """{name: card} for every name. Fetches what the cache lacks. Raises
+    Unreachable, after saving whatever it did fetch, if Scryfall can't be
+    reached."""
     cache = load_cache()
+    try:
+        return _lookup(names, cache, offline, log)
+    except OSError as error:                 # no internet, DNS failure, Scryfall 5xx
+        save_cache(cache)
+        reason = getattr(error, "reason", error)
+        missing = sorted({name for name in names if name not in cache})
+        raise Unreachable(f"Couldn't reach Scryfall ({reason}). {len(missing)} of "
+                          f"{len(set(names))} cards aren't in the card cache yet.") from None
+
+
+def _lookup(names, cache, offline, log):
     to_fetch = sorted({name for name in names if name not in cache})
     if to_fetch and offline:
         log(f"  Not in the card cache, skipped (--offline): {', '.join(to_fetch)}")
@@ -99,14 +127,19 @@ def lookup(names, offline=False, log=print):
             else:
                 missing.append(name)
     for name in missing:
-        query = urllib.parse.quote(f'"{name}"')
+        # MTGO writes split cards "Fire/Ice"; Scryfall names them "Fire // Ice".
+        exact = re.sub(r"\s*/\s*", " // ", name) if "/" in name and "//" not in name else name
+        query = urllib.parse.quote(f'"{exact}"')
         response = _get(f"{API}/cards/search?q={query}&unique=cards")
         if response and response.get("total_cards") == 1:
             card = slim(response["data"][0])
-            log(f"  {name!r} is a printing of {card['name']!r}")
+            if card["name"].lower() != name.lower():
+                log(f"  {name!r} is read as {card['name']!r}")
             cache[name] = card
         else:
-            log(f"  Scryfall doesn't know {name!r}: check the spelling")
+            guess = _get(f"{API}/cards/named?fuzzy={urllib.parse.quote(name)}")
+            hint = f" (did you mean {guess['name']!r}?)" if guess else ""
+            log(f"  Scryfall doesn't know {name!r}: check the spelling{hint}")
     if to_fetch:
         save_cache(cache)
         still_missing = [name for name in missing if name not in cache]

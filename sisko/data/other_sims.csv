@@ -1,5 +1,5 @@
 folder,question,answer,value
-landsim,How often is your mana at least the turn number?,T2: 100%  T3: 99%  T4: 94%  T5: 84%  T6: 70%; every land drop through T4: 81%,0.9417
+landsim,How often is your mana at least the turn number?,T2: 100%  T3: 100%  T4: 96%  T5: 89%  T6: 79%; every land drop through T4: 79%,0.9635
 two-land-hand,Two lands and a rock: keep or mulligan?,"keep: mana spent T1-8 25.9, stuck on 2 lands T4 11%; mulligan: 24.7, 3%",1.1192
 ramp,Is 11 ramp right for a 2-mana commander?,"11 ramp: commander turn 1.96, 5 mana on T4 63%, mana spent T1-8 23.7, T1-10 27.8. Half the ramp: 2.00, 30%, 25.2, 30.4",-1.4732
 card-draw,What are your 6 draw cards worth?,empty hand by T8: 76% (with no draw: 86%); mana spent T1-10 27.6 vs 24.8,0.7569

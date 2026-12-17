@@ -41,6 +41,42 @@ def describe(deck):
             f"(mana value {deck['commander']}{assumed}).")
 
 
+# Each sim's question, for rows that are skipped or fail.
+QUESTIONS = {
+    "landsim": "How often is your mana at least the turn number?",
+    "two-land-hand": "Two lands and a rock: keep or mulligan?",
+    "ramp": "Is your ramp right for your commander?",
+    "card-draw": "What are your draw cards worth?",
+    "curve": "Your curve: one land more or less?",
+    "slow-hand": "Three lands and nothing to cast before turn 4: keep?",
+    "solring": "One land and Sol Ring: keep?",
+    "tapped": "What do your tapped lands cost?",
+    "five-lands": "Five lands and two spells: keep?",
+    "bonus-01": "When does your commander come down (colors counted)?",
+    "bonus-04": "Do your land-fetching lands thin the deck enough to matter?",
+}
+# The sample hand each hand sim deals: (lands, other cards) it takes from the deck.
+HANDS = {"two-land-hand": (2, 5), "slow-hand": (3, 4), "solring": (1, 6), "five-lands": (5, 2)}
+
+
+def cannot_run(folder, deck):
+    """Why this sim can't play this deck, or "" if it can."""
+    lands, spells = deck["lands"], deck["cards"] - deck["lands"]
+    if not lands:
+        return "your deck has no lands"
+    if not spells:
+        return "your deck is all lands"
+    if folder in HANDS:
+        hand_lands, hand_spells = HANDS[folder]
+        if lands < hand_lands:
+            return f"the hand needs {hand_lands} lands and your deck has {lands}"
+        if spells < hand_spells:
+            return f"the hand needs {hand_spells} nonland cards and your deck has {spells}"
+    if folder == "two-land-hand" and not deck["ramp"]:
+        return "the hand needs a mana rock and your deck has no ramp"
+    return ""
+
+
 def run_all(deck, games=20000, which=None, log=print):
     """deck: a profile from classify.profile. Returns a list of
     {"folder", "question", "answer", "value"} rows."""
@@ -72,9 +108,12 @@ def run_all(deck, games=20000, which=None, log=print):
         return {sim.ENGINE: deck["engine"], sim.DRAW2: deck["draw2"], sim.DRAW3: deck["draw3"],
                 sim.CANTRIP: deck["cantrip"], sim.VALUE: deck["value"]}
 
-    if "landsim" in which:
+    def run_landsim():
         sim = load(".", "landsim")
-        result = sim.simulate(deck["lands"], rocks=deck["rocks"] + deck["dorks"],
+        # This sim's only ramp is a 2-mana rock that adds 1 mana. Sol Ring,
+        # dorks and land ramp (Rampant Growth, Cultivate) all add mana that
+        # stays, so they count as rocks here, as in the two-land-hand sim.
+        result = sim.simulate(deck["lands"], rocks=deck["ramp"],
                               draw=deck["draw2"], games=games)
         add_row("landsim", "How often is your mana at least the turn number?",
                 "  ".join(f"T{turn}: {result['p_on_curve'][turn - 1]:.0%}"
@@ -82,7 +121,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 + f"; every land drop through T4: {result['p_all_land_drops'][3]:.0%}",
                 result["p_on_curve"][3])
 
-    if "two-land-hand" in which:
+    def run_two_land_hand():
         sim = load("two-land-hand", "twoland")
         result = sim.hand_test(lands=2, rocks=1, deck_lands=deck["lands"],
                                deck_rocks=deck["ramp"], deck_draw=deck["draw"], games=games)
@@ -93,7 +132,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"{mulligan['p_stuck_on_2_t4']:.0%}",
                 keep["mana_spent_t1_t8"] - mulligan["mana_spent_t1_t8"])
 
-    if "ramp" in which:
+    def run_ramp():
         sim = load("ramp", "ramp")
         ramp = ramp_counts(sim)
         half_ramp = {kind: count // 2 for kind, count in ramp.items()}
@@ -111,7 +150,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"{half['spent_t1_t10']:.1f}",
                 yours["spent_t1_t8"] - half["spent_t1_t8"])
 
-    if "card-draw" in which:
+    def run_card_draw():
         sim = load("card-draw", "draw")
         ramp, draw = ramp_counts(sim), draw_counts(sim)
         with_draw = sim.deck_test(lands=deck["lands"], ramp=ramp, draw=draw,
@@ -127,7 +166,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"{with_draw['spent_t1_t10']:.1f} vs {no_draw['spent_t1_t10']:.1f}",
                 with_draw["empty_t8"])
 
-    if "curve" in which:
+    def run_curve():
         sim = load("curve", "curve")
         ramp, draw = ramp_counts(sim), draw_counts(sim)
         by_land_count = {}
@@ -152,7 +191,7 @@ def run_all(deck, games=20000, which=None, log=print):
     deck_settings = dict(deck_lands=deck["lands"], ramp=deck["ramp"], draw=deck["draw"],
                          avg=deck["avg"], commander=commander_cost, games=games)
 
-    if "slow-hand" in which:
+    def run_slow_hand():
         sim = load("slow-hand", "slowhand")
         hand = [sim.parse_card(cost) for cost in ("4", "5", "6", "7")]
         result = sim.hand_test(lands=3, cards=hand, random_search=True, **deck_settings)
@@ -161,7 +200,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"{result['mulligan']['spent_t1_t8']:.1f}",
                 result["keep"]["spent_t1_t8"] - result["mulligan"]["spent_t1_t8"])
 
-    if "solring" in which:
+    def run_solring():
         sim = load("solring", "solring")
         result = sim.hand_test(lands=1, colors=True, pips=deck["pips"], random_search=True,
                                **deck_settings)
@@ -171,10 +210,11 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"mulligan: {mulligan['spent_t1_t8']:.1f}, {mulligan['stuck_t4']:.0%}",
                 keep["spent_t1_t8"] - mulligan["spent_t1_t8"])
 
-    if "tapped" in which and not deck["tapped"]:
-        add_row("tapped", "What do your tapped lands cost?",
-                "none of your lands enter tapped: nothing to measure")
-    elif "tapped" in which:
+    def run_tapped():
+        if not deck["tapped"]:
+            add_row("tapped", "What do your tapped lands cost?",
+                    "none of your lands enter tapped: nothing to measure")
+            return
         sim = load("tapped", "tapped")
         settings = dict(lands=deck["lands"], ramp=deck["ramp"], draw=deck["draw"],
                         avg=deck["avg"], curve=spell_curve, commander=commander_cost,
@@ -187,7 +227,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"{with_tapped['cmdr_turn']:.2f} vs {all_untapped['cmdr_turn']:.2f}",
                 with_tapped["spent_t1_t6"] - all_untapped["spent_t1_t6"])
 
-    if "five-lands" in which:
+    def run_five_lands():
         sim = load("five-lands", "fivelands")
         result = sim.hand_test(lands=5, **deck_settings)
         add_row("five-lands", "Five lands and two spells: keep?",
@@ -195,7 +235,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"{result['mulligan']['spent_t1_t8']:.1f}",
                 result["keep"]["spent_t1_t8"] - result["mulligan"]["spent_t1_t8"])
 
-    if "bonus-01" in which:
+    def run_bonus_01():
         sim = load("bonus-01-turn3-commander", "t3cmdr")
         ramp = sim.ramp_custom(sol=deck["sol"], dorks=deck["dorks"], rocks=deck["rocks"],
                                growth=deck["growth"], cult=deck["cult"])
@@ -207,10 +247,11 @@ def run_all(deck, games=20000, which=None, log=print):
                 "  ".join(f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (3, 4, 5, 6))
                 + f"; average turn {result['cmdr_turn']:.2f}", result["cmdr_turn"])
 
-    if "bonus-04" in which and not deck["fetches"]:
-        add_row("bonus-04", "Do your land-fetching lands thin the deck enough to matter?",
-                "you have no lands that fetch a land: nothing to measure")
-    elif "bonus-04" in which:
+    def run_bonus_04():
+        if not deck["fetches"]:
+            add_row("bonus-04", "Do your land-fetching lands thin the deck enough to matter?",
+                    "you have no lands that fetch a land: nothing to measure")
+            return
         sim = load("bonus-04-deck-thinning", "thin")
         ramp = sim.ramp_custom(sol=deck["sol"], rocks=deck["rocks"], dorks=deck["dorks"],
                                growth=deck["growth"], cult=deck["cult"])
@@ -223,4 +264,20 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"spells drawn T1-8 {with_fetches['spell_draws_t1_t8']:.2f} vs "
                 f"{no_fetches['spell_draws_t1_t8']:.2f} without them",
                 with_fetches["spell_draws_t1_t8"] - no_fetches["spell_draws_t1_t8"])
+    runners = {"landsim": run_landsim, "two-land-hand": run_two_land_hand, "ramp": run_ramp,
+               "card-draw": run_card_draw, "curve": run_curve, "slow-hand": run_slow_hand,
+               "solring": run_solring, "tapped": run_tapped, "five-lands": run_five_lands,
+               "bonus-01": run_bonus_01, "bonus-04": run_bonus_04}
+    for folder in SIMS:
+        if folder not in which:
+            continue
+        reason = cannot_run(folder, deck)
+        if reason:
+            add_row(folder, QUESTIONS[folder], f"skipped: {reason}")
+            continue
+        try:
+            runners[folder]()
+        except Exception as error:          # one odd deck shouldn't stop the other sims
+            add_row(folder, QUESTIONS[folder],
+                    f"couldn't run on this deck ({type(error).__name__}: {error})")
     return rows
