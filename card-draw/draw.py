@@ -172,10 +172,17 @@ def mulligan(deck, rng):
 
 # ---------------------------------------------------------------- one game
 
-def play(hand, lib, commander=4, turns=TURNS, engine_early=True, search_rng=None):
+def play(hand, lib, commander=4, turns=TURNS, engine_early=True, search_rng=None,
+         cmdr_ability=None):
     """search_rng: if given, a land search takes a random land from the
     library (a real search, then shuffle). Left out, it takes the next land
-    down, which is what the published video used."""
+    down, which is what the published video used.
+
+    cmdr_ability (added for analyze.py): what your commander does once it's
+    out, as a dict: "draws" extra cards each turn and "mana" each turn (both
+    from your next turn on, like a draw engine or a mana creature), and
+    "cast_draw" cards drawn when it's cast. Left out, the commander does
+    nothing once cast, as in the videos."""
     hand = list(hand)
     lib = list(lib)
     st = dict(pos=0, lands=0, rocks=0, dorks_ready=0, dorks_new=0, engines=0,
@@ -220,6 +227,12 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, search_rng=None
             st["avail"] -= commander
             st["spent"] += commander
             st["cmdr"] = st["t"]
+            if cmdr_ability:
+                st["engines_new"] += cmdr_ability.get("draws", 0)
+                st["dorks_new"] += cmdr_ability.get("mana", 0)
+                if cmdr_ability.get("cast_draw"):
+                    draw(cmdr_ability["cast_draw"])
+                    land_drop()
             return True
         return False
 
@@ -374,13 +387,14 @@ HAND_FILTERS = {
 
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
               seed=1, turns=TURNS, engine_early=True, hand=None, curve=None,
-              random_search=False):
+              random_search=False, cmdr_ability=None):
     """Whole games with the mulligan rule. engine_early=False holds draw
     engines until your other spells are cast. hand: optional name from
     HAND_FILTERS; only games whose kept hand passes it count. curve:
     {mana value: count} for the other spells (default: a typical curve).
     random_search: land searches take a random land, not the next one. Uses
-    its own random stream, so the shuffles match the default run."""
+    its own random stream, so the shuffles match the default run.
+    cmdr_ability: what your commander does once cast (see play)."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
     deck = build_deck(lands, ramp, draw, curve)
@@ -390,7 +404,7 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
         h, lib, m = mulligan(deck, rng)
         if keep and not keep(h):
             continue
-        t.game(play(h, lib, commander, turns, engine_early, srng), m)
+        t.game(play(h, lib, commander, turns, engine_early, srng, cmdr_ability), m)
     r = t.result()
     r.update({"lands": lands, "commander": commander, "turns": turns})
     r["ramp"] = sum((ramp or {}).values())

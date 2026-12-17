@@ -147,11 +147,17 @@ def mulligan(deck, rng):
 
 # ---------------------------------------------------------------- one game
 
-def play(hand, lib, commander=4, search_rng=None):
+def play(hand, lib, commander=4, search_rng=None, cmdr_ability=None):
     """Goldfish turns 1-10. Returns a dict of per-turn lists.
     search_rng: if given, Rampant Growth and Cultivate take a random land
     from the library (as a real search then shuffle does). Left out, they take
-    the next land down, which is what the published video used."""
+    the next land down, which is what the published video used.
+
+    cmdr_ability (added for analyze.py): what your commander does once it's
+    out, as a dict: "draws" extra cards each turn and "mana" each turn (both
+    from your next turn on, like a draw engine or a mana creature), and
+    "cast_draw" cards drawn when it's cast. Left out, the commander does
+    nothing once cast, as in the videos."""
     hand = list(hand)
     lib = list(lib)
     pos = 0
@@ -159,6 +165,7 @@ def play(hand, lib, commander=4, search_rng=None):
     rocks = 0            # mana from rocks and Sol Ring
     dorks_ready = dorks_new = 0
     cmdr_turn = None
+    cmdr_draws = 0       # extra cards a turn from your commander (cmdr_ability)
     spent = ramp_spent = wasted = 0
     seen = sum(1 for c in hand if c[0] != LAND)
     out = {k: [] for k in ("lands", "mana", "spent", "ramp_spent", "wasted",
@@ -193,7 +200,7 @@ def play(hand, lib, commander=4, search_rng=None):
     for t in range(1, TURNS + 1):
         dorks_ready += dorks_new
         dorks_new = 0
-        draw(1)
+        draw(1 + cmdr_draws)
         played = False
 
         def land_drop():
@@ -210,11 +217,19 @@ def play(hand, lib, commander=4, search_rng=None):
         mana_now = avail
 
         def cast_commander():
-            nonlocal avail, spent, cmdr_turn
+            nonlocal avail, spent, cmdr_turn, cmdr_draws, dorks_new, mana_now
             if cmdr_turn is None and avail >= commander:
                 avail -= commander
                 spent += commander
                 cmdr_turn = t
+                if cmdr_ability:
+                    cmdr_draws += cmdr_ability.get("draws", 0)
+                    dorks_new += cmdr_ability.get("mana", 0)
+                    if cmdr_ability.get("cast_draw"):
+                        draw(cmdr_ability["cast_draw"])
+                        got = land_drop()
+                        avail += got
+                        mana_now += got
 
         def cast_ramp():
             nonlocal avail, rocks, dorks_new, lands, ramp_spent, ramp_cast, mana_now
@@ -336,13 +351,14 @@ HAND_FILTERS = {
 
 
 def deck_test(lands=36, ramp=None, draw=3, commander=4, games=20000, seed=1,
-              hand=None, random_search=False, curve=None):
+              hand=None, random_search=False, curve=None, cmdr_ability=None):
     """Whole games with the mulligan rule. hand: optional name from
     HAND_FILTERS; only games whose kept hand passes it count
     (for example "rock-only": a 2-mana rock and no other ramp).
     random_search: land searches take a random land, not the next one.
     Uses its own random stream, so the shuffles match the default run.
-    curve: {mana value: count} for the other spells (default: a typical curve)."""
+    curve: {mana value: count} for the other spells (default: a typical curve).
+    cmdr_ability: what your commander does once cast (see play)."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
     deck = build_deck(lands, ramp, draw, curve)
@@ -352,7 +368,7 @@ def deck_test(lands=36, ramp=None, draw=3, commander=4, games=20000, seed=1,
         h, lib, m = mulligan(deck, rng)
         if keep and not keep(h):
             continue
-        t.game(play(h, lib, commander, srng), m)
+        t.game(play(h, lib, commander, srng, cmdr_ability), m)
     r = t.result()
     r.update({"lands": lands, "draw": draw, "commander": commander})
     r.update({k: (ramp or {}).get(k, 0) for k in RAMP})

@@ -195,6 +195,7 @@
   "Ashnod's Altar": "makes mana in a way the sims don't play, played as a plain spell",
   "Basalt Monolith": "makes mana in a way the sims don't play, played as a plain spell",
   "Bender's Waterskin": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
+  "Burnished Hart": "finds lands in a way the sims don't play, played as a plain spell",
   "Chromatic Lantern": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Chrome Mox": "costs 0 and adds 1, played as a 2-mana rock that adds 1",
   "Cloud Key": "makes spells cheaper, played as a plain spell",
@@ -222,6 +223,7 @@
   "Springleaf Drum": "costs 1 and adds 1, played as a 2-mana rock that adds 1",
   "Thran Dynamo": "costs 4 and adds 3, played as a 2-mana rock that adds 1",
   "Urza's Incubator": "makes spells cheaper, played as a plain spell",
+  "Wayfarer's Bauble": "finds lands in a way the sims don't play, played as a plain spell",
   "Worn Powerstone": "costs 3 and adds 2, played as a 2-mana rock that adds 1"
  },
  "off_color": [
@@ -232,6 +234,10 @@
   "cantrip": 3,
   "cards": 99,
   "commander": 3,
+  "commander_ability": {},
+  "commander_ability_notes": [
+   "Whtz, the Bibliophile's draw costs mana each time, so it isn't counted"
+  ],
   "commander_known": true,
   "commander_names": [
    "Whtz, the Bibliophile"

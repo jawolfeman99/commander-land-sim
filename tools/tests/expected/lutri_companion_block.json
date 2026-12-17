@@ -44,6 +44,12 @@
   "cantrip": 3,
   "cards": 42,
   "commander": 6,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Niv-Mizzet, Parun draws an extra card each turn after it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "Niv-Mizzet, Parun"

@@ -55,10 +55,11 @@ class SolTally(SlowTally):
 
 def hand_test(lands=1, cards=None, deck_lands=36, ramp=8, draw=10, avg=None,
               commander=4, games=20000, seed=1, already_mulled=False,
-              colors=False, pips=2, turns=TURNS, random_search=False):
+              colors=False, pips=2, turns=TURNS, random_search=False, cmdr_ability=None):
     """Keep this hand, or mulligan it? Same seed, same deck, both ways.
     cards: the nonland cards you name (default: just Sol Ring). The rest of
-    the seven are random nonland cards from the deck."""
+    the seven are random nonland cards from the deck.
+    cmdr_ability: what your commander does once cast (see curve.play)."""
     if cards is None:
         cards = [parse_card("sol")]
     rng = random.Random(seed)
@@ -69,10 +70,10 @@ def hand_test(lands=1, cards=None, deck_lands=36, ramp=8, draw=10, avg=None,
     for _ in range(games):
         h, lib = deal(deck, rng, lands, cards, pick=lambda c: True)
         keep.game(play(h, lib, commander, turns, colors=colors, cmdr_pips=pips,
-                       search_rng=srng), 0)
+                       search_rng=srng, cmdr_ability=cmdr_ability), 0)
         h, lib, m = mulligan(deck, rng, start)
         mull.game(play(h, lib, commander, turns, colors=colors, cmdr_pips=pips,
-                       search_rng=srng), m)
+                       search_rng=srng, cmdr_ability=cmdr_ability), m)
     return {"deck_avg": round(avg_mv(deck), 3), "deck_lands": deck_lands,
             "ramp": ramp, "draw": draw, "commander": commander,
             "already_mulled": already_mulled, "colors": colors, "pips": pips,

@@ -117,6 +117,8 @@
   "cantrip": 3,
   "cards": 98,
   "commander": 5,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Haldan, Avid Arcanist",

@@ -48,6 +48,10 @@
   "cantrip": 0,
   "cards": 47,
   "commander": 3,
+  "commander_ability": {},
+  "commander_ability_notes": [
+   "Jaheira, Friend of the Forest gives a mana ability to other permanents; not counted"
+  ],
   "commander_known": true,
   "commander_names": [
    "Jaheira, Friend of the Forest",

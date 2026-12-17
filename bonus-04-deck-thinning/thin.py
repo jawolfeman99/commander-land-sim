@@ -74,13 +74,15 @@ class ThinTally(Tally):
 
 
 def deck_test(fetches=0, lands=36, ramp=8, draw=10, commander=4, ramp_thins=True,
-              games=20000, seed=1, turns=TURNS, search="random", curve=None):
+              games=20000, seed=1, turns=TURNS, search="random", curve=None,
+              cmdr_ability=None):
     """Whole games with the mulligan rule. fetches: how many of the lands are
     fetchlands. ramp: a count (the earlier videos' typical mix) or a dict of
     kinds. Same seed, same shuffles for every deck of the same size.
     search: "random" takes a random basic when you search (you shuffle after),
     "next" takes the next basic in the library as the earlier videos did.
-    curve: {mana value: count} for the other spells (default: a typical curve)."""
+    curve: {mana value: count} for the other spells (default: a typical curve).
+    cmdr_ability: what your commander does once cast (see curve.play)."""
     rm = ramp if isinstance(ramp, dict) else ramp_mix(ramp)
     deck = build_deck(lands, rm, draw_mix(draw), curve, fetches=fetches)
     rng = random.Random(seed)
@@ -88,7 +90,8 @@ def deck_test(fetches=0, lands=36, ramp=8, draw=10, commander=4, ramp_thins=True
     t = ThinTally(turns, commander)
     for _ in range(games):
         h, lib, m = mulligan(deck, rng)
-        t.game(play(h, lib, commander, turns, ramp_thins=ramp_thins, search_rng=srng), m)
+        t.game(play(h, lib, commander, turns, ramp_thins=ramp_thins, search_rng=srng,
+                    cmdr_ability=cmdr_ability), m)
     r = t.result()
     r.update({"fetches": fetches, "lands": lands, "draw": draw, "commander": commander,
               "ramp_thins": ramp_thins, "search": search, "deck_avg": round(avg_mv(deck), 3),

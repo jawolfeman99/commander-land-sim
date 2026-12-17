@@ -5,12 +5,13 @@ Reads a Commander decklist in the usual text formats:
     Archidekt              1x Sol Ring (FDC) 286 [Ramp] ^Have,#37d67a^
     MTG Arena              Commander / Deck headers, 1 Sol Ring (FDC) 286
     TappedOut              1x Sol Ring, the commander marked *CMDR*
+    Marked at the end      1 Kratos, God of War (SLD) 2207 (Commander)
     MTGO / plain           1 Sol Ring, 1x Sol Ring, or just Sol Ring
     MTGO .dek              XML: <Cards Quantity="1" Sideboard="false" Name="Sol Ring" />
 
 Set codes, collector numbers and foil tags are dropped. The commander comes
 from a "Commander" header, an Archidekt [Commander] category, TappedOut's
-*CMDR*, or from a block of one or two cards set apart by
+*CMDR*, a "(Commander)" at the end of the line, or from a block of one or two cards set apart by
 blank lines (Moxfield puts it first or last); classify.py checks that it's
 legendary once it has the card data. Sideboard and maybeboard sections are
 skipped up to the next blank line or header: Moxfield puts the commander in
@@ -24,6 +25,9 @@ COUNT_ONLY = re.compile(r"^(\d+)\s*x?$", re.I)                  # "1" with the n
 SET_TAG = re.compile(r"\s+\([A-Za-z0-9]{2,6}\)(\s+\S+)?")      # (TRK) 6, (PLST) CMR-3
 FOIL = re.compile(r"(\s+\*[A-Za-z]+\*)+$")                     # *F*, *E*
 CMDR = re.compile(r"\s+\*CMDR\*", re.I)                          # TappedOut's commander mark
+# "(Commander)" or "(Sideboard)" after the set and number. Only these words:
+# an Un-card's name can end in brackets ("Erase (Not the Urza's Legacy One)").
+ROLE_TAG = re.compile(r"\s+\((commander|cmdr|sideboard|maybeboard|considering)\)\s*$", re.I)
 CARET_TAG = re.compile(r"\s+\^[^^]*\^")                           # Archidekt: ^Have,#37d67a^
 CATEGORY = re.compile(r"\s+\[([^\]]*)\]\s*$")                     # Archidekt: [Ramp], [Commander{top}]
 # Archidekt categories that keep a card out of the deck.
@@ -94,6 +98,12 @@ def parse(text):
         line = CARET_TAG.sub("", line)
         marked_commander = bool(CMDR.search(line))
         line = CMDR.sub("", line)
+        role = ROLE_TAG.search(line)
+        if role:
+            line = line[:role.start()]
+            if role.group(1).lower() not in ("commander", "cmdr"):
+                continue
+            marked_commander = True
         category = CATEGORY.search(line)
         if category:
             line = line[:category.start()]

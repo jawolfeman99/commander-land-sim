@@ -33,6 +33,8 @@
   "cantrip": 0,
   "cards": 33,
   "commander": 4,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Pir, Imaginative Rascal",

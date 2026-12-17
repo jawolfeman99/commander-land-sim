@@ -57,6 +57,8 @@
   "cantrip": 0,
   "cards": 99,
   "commander": 4,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Kardur, Doomscourge"

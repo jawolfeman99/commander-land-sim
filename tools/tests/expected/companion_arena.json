@@ -40,6 +40,10 @@
   "cantrip": 0,
   "cards": 34,
   "commander": 5,
+  "commander_ability": {},
+  "commander_ability_notes": [
+   "Kenrith, the Returned King's draw costs mana each time, so it isn't counted"
+  ],
   "commander_known": true,
   "commander_names": [
    "Kenrith, the Returned King"

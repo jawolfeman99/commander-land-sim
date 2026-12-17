@@ -138,6 +138,13 @@
   "cantrip": 0,
   "cards": 52,
   "commander": 5,
+  "commander_ability": {
+   "draws": 2
+  },
+  "commander_ability_notes": [
+   "Tymna the Weaver draws an extra card each turn after it's cast",
+   "Kraum, Ludevic's Opus draws an extra card each turn after it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "Tymna the Weaver",

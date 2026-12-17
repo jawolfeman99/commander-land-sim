@@ -38,6 +38,8 @@
   "cantrip": 0,
   "cards": 38,
   "commander": 5,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Seluma, Light of Aysen"

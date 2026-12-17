@@ -117,6 +117,7 @@
   "Biophagus": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
   "Bloom Tender": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
   "Incubation Druid": "costs 2 and adds 3, played as a 1-mana creature that adds 1",
+  "Kodama of the West Tree": "finds lands in a way the sims don't play, played as a plain spell",
   "The Great Henge": "makes mana in a way the sims don't play, played as card draw only",
   "The Water Crystal": "makes spells cheaper, played as a plain spell"
  },
@@ -126,6 +127,8 @@
   "cantrip": 0,
   "cards": 99,
   "commander": 4,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "The Wise Mothman"

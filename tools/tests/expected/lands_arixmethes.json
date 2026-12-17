@@ -110,6 +110,8 @@
  "not_legal": [],
  "not_modeled": {
   "Baldur's Gate": "land that makes more mana as the game goes on, played as 1 mana",
+  "Crop Rotation": "finds lands in a way the sims don't play, played as a plain spell",
+  "Reshape the Earth": "finds lands in a way the sims don't play, played as a plain spell",
   "Simic Growth Chamber": "land that makes 2 or more mana, played as 1 mana",
   "Temple of the False God": "land that makes 2 or more mana, played as 1 mana"
  },
@@ -119,6 +121,12 @@
   "cantrip": 0,
   "cards": 99,
   "commander": 4,
+  "commander_ability": {
+   "mana": 2
+  },
+  "commander_ability_notes": [
+   "Arixmethes, Slumbering Isle adds 2 mana each turn after it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "Arixmethes, Slumbering Isle"

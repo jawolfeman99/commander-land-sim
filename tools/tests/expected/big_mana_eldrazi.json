@@ -82,6 +82,8 @@
   "cantrip": 0,
   "cards": 41,
   "commander": 6,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Zhulodok, Void Gorger"

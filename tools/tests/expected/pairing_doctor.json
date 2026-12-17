@@ -42,6 +42,12 @@
   "cantrip": 0,
   "cards": 43,
   "commander": 3,
+  "commander_ability": {
+   "cast_draw": 1
+  },
+  "commander_ability_notes": [
+   "Martha Jones draws a card when it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "The Thirteenth Doctor",

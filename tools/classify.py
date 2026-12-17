@@ -155,9 +155,26 @@ SPELLED_OUT = [
 ]
 
 
+# Impulse draw, red's card draw: "Exile the top two cards of your library.
+# Until the end of your next turn, you may play those cards" (Light Up the
+# Stage, Outpost Siege, Laelia). A goldfish plays them like drawn cards. Only
+# your own library: "each opponent's library" is stealing, not drawing.
+IMPULSE = re.compile(r"\bexile the top (card|(" + COUNT + r") cards) of your library"
+                     r"(?: face down)?\.\s*[^.]*?\byou may (?:play|cast) "
+                     r"(one of (?:them|those cards)|that card|those cards|them|it|"
+                     r"cards exiled this way)[^.]*")
+
+
+def impulse_as_draw(match):
+    if match.group(1) == "card" or match.group(3).startswith("one of"):
+        return "draw a card"
+    return f"draw {match.group(2)} cards"
+
+
 def spell_out(text):
     for pattern, meaning in SPELLED_OUT:
         text = re.sub(pattern, meaning, text)
+    text = IMPULSE.sub(impulse_as_draw, text)
     # "At the beginning of each player's draw step, that player draws an
     # additional card" (Howling Mine): "that player" is everyone, you included.
     text = re.sub(r"(each player's [^.]*?)\bthat player draws\b", r"\1each player draws", text)
@@ -668,6 +685,12 @@ def not_modeled(card, kind):
     if any(COST_REDUCER.search(sentence) for sentence in re.split(r"[.\n]", text)
            if not sentence.strip().startswith("this")):
         return f"makes spells cheaper, played as {played_as}"
+    # Lands found some other way: Sword of the Animist on each attack,
+    # Knight of the White Orchid when behind. Land ramp the sims play already
+    # (Rampant Growth) was sorted as such before this.
+    if kind not in ("growth", "cultivate", "land") and re.search(
+            r"search your library for [^.]*\bland cards?\b[^.]*onto the battlefield", text):
+        return f"finds lands in a way the sims don't play, played as {played_as}"
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
     # Guide from your hand) or a trigger (Carpet of Flowers).
     if re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional)", text):
@@ -827,6 +850,47 @@ def build(parsed, cards, commander, overrides=None):
     return entries, profile(entries, [cards[name] for name in commander if name in cards])
 
 
+def commander_ability(commanders):
+    """What your commander does once it's cast, in the sims' terms: ({"draws":
+    extra cards each turn, "mana": mana each turn, "cast_draw": cards drawn
+    when cast}, a line per commander saying what was counted). The commander
+    is sorted like any card: a draw engine (Selvala, Explorer Returned's
+    parley) draws a card a turn, a mana creature (Selvala, Heart of the Wilds)
+    adds its mana from the next turn, a creature that draws when it enters
+    draws once. Partners add up. Anything else isn't counted."""
+    ability, lines = {}, []
+    for card in commanders:
+        kind = classify_card(card)["kind"]
+        name = card["name"]
+        draw_lines = [line for line in text_of(playable_face(card)).split("\n") if "draw" in line]
+        if kind in ("engine", "value") and draw_lines and all(
+                re.search(r"\{[0-9wubrgcx]\}", line.partition(":")[0]) and ":" in line
+                for line in draw_lines):
+            # Kenrith's "{4}{U}: Target player draws a card": the sims would
+            # have to spend mana on it, so it isn't a free card a turn.
+            lines.append(f"{name}'s draw costs mana each time, so it isn't counted")
+        elif kind == "engine":
+            ability["draws"] = ability.get("draws", 0) + 1
+            lines.append(f"{name} draws an extra card each turn after it's cast")
+        elif kind == "value":
+            ability["cast_draw"] = ability.get("cast_draw", 0) + 1
+            lines.append(f"{name} draws a card when it's cast")
+        elif kind in ("sol", "rock", "dork") and re.search(
+                r'\bha(?:ve|s) "\{t\}: add', text_of(playable_face(card))):
+            # Jaheira: 'Tokens you control have "{T}: Add {G}."'
+            lines.append(f"{name} gives a mana ability to other permanents; not counted")
+        elif kind in ("sol", "rock", "dork"):
+            most, grows = tap_mana(text_of(playable_face(card)))
+            mana = 2 if kind == "sol" else max(1, most)
+            ability["mana"] = ability.get("mana", 0) + mana
+            lines.append(f"{name} adds {mana} mana each turn after it's cast"
+                         + (" (it can make more as the game goes on)" if grows else ""))
+        elif kind in ("growth", "cultivate"):
+            lines.append(f"{name}'s land ramp isn't counted (the sims have no land ramp "
+                         f"for a commander)")
+    return ability, lines
+
+
 def profile(entries, commanders):
     """The deck as counts of each kind: what run_sims.run_all reads."""
     def count(kind):
@@ -861,6 +925,7 @@ def profile(entries, commanders):
         "commander_names": [card["name"] for card in commanders],
         "pips": max(1, colored_pips),
     }
+    deck["commander_ability"], deck["commander_ability_notes"] = commander_ability(commanders)
     deck["ramp"] = sum(deck[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult"))
     deck["draw"] = sum(deck[kind] for kind in ("cantrip", "draw2", "draw3", "engine", "value"))
     return deck

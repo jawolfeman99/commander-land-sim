@@ -115,6 +115,12 @@
   "cantrip": 0,
   "cards": 99,
   "commander": 3,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Tovolar, Dire Overlord // Tovolar, the Midnight Scourge draws an extra card each turn after it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "Tovolar, Dire Overlord // Tovolar, the Midnight Scourge"

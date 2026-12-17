@@ -39,6 +39,12 @@
   "cantrip": 0,
   "cards": 42,
   "commander": 7,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Grizzlegom, Hurloon Hero draws an extra card each turn after it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "Grizzlegom, Hurloon Hero"

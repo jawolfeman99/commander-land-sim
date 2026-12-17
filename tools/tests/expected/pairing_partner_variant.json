@@ -42,6 +42,8 @@
   "cantrip": 2,
   "cards": 36,
   "commander": 5,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Donatello, the Brains",

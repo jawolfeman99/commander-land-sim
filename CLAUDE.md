@@ -69,7 +69,10 @@ cards into the earlier sims' kinds with oracle-text regexes (users correct it wi
 `tools/run_sims.py` holds one runner per folder, each loaded from its own file by path. A new episode folder should
 get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curve reaches the sims through a defaulted
 `curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
-as in the videos. The classifier's rules are heuristics, and a fix for one card has broken others:
+as in the videos. The commander's own ability works the same way: `classify.commander_ability` sorts the commander
+like any card into `{"draws", "mana", "cast_draw"}`, and a defaulted `cmdr_ability=` on `play` (curve, card-draw,
+ramp) and every `deck_test`/`hand_test` that calls it applies it once the commander is cast (off = the videos'
+do-nothing commander; `analyze.py --no-commander-ability`). The classifier's rules are heuristics, and a fix for one card has broken others:
 `tools/tests/check.py` replays the test decks in `tools/tests/decks/` offline (card data in `tools/tests/cards.json`)
 against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`.
@@ -85,7 +88,8 @@ Treasure, cost reducers, lands that make 2+ mana). `classify.commander_problem` 
 only; two commanders need a pairing ability that matches), and `classify.not_legal` uses the cached per-card
 legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. Reminder text
 is dropped before sorting, so keyword actions whose draw lives only there (investigate, the monarch) are spelled out
-in `classify.SPELLED_OUT`; a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.
+in `classify.SPELLED_OUT`, and impulse draw ("exile the top card of your library ... you may play it") is read as
+drawing (`classify.IMPULSE`); a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.
 `tools/legality.py` flags banned cards and Game Changers. Both lists come from Scryfall searches
 (`banned:commander`, `is:gamechanger f:commander`), saved in gitignored `tools/card_lists.json` and re-fetched once a
 day; don't use the per-card `game_changer`/`commander_legal` fields in the card cache, which go stale. What Scryfall

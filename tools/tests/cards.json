@@ -90,6 +90,23 @@
   "oracle_text": "If you would create a Clue, Food, or Treasure token, instead create one of each.",
   "type_line": "Artifact Creature — Assembly-Worker"
  },
+ "Access Tunnel": {
+  "cmc": 0.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {C}.\n{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Access Tunnel",
+  "oracle_text": "{T}: Add {C}.\n{3}, {T}: Target creature with power 3 or less can't be blocked this turn.",
+  "type_line": "Land"
+ },
  "Acidic Slime": {
   "cmc": 5.0,
   "color_identity": [
@@ -302,6 +319,25 @@
   "oracle_text": "{3}{R}{R}: Untap all creatures you control. After this main phase, there is an additional combat phase followed by an additional main phase. Activate only as a sorcery.",
   "type_line": "Enchantment"
  },
+ "Agitator Ant": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "At the beginning of your end step, each player may put two +1/+1 counters on a creature they control. Goad each creature that had counters put on it this way. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+    "type_line": "Creature — Insect"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Agitator Ant",
+  "oracle_text": "At the beginning of your end step, each player may put two +1/+1 counters on a creature they control. Goad each creature that had counters put on it this way. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+  "type_line": "Creature — Insect"
+ },
  "Ajani, Mentor of Heroes": {
   "cmc": 5.0,
   "color_identity": [
@@ -360,6 +396,25 @@
   "name": "Alchemist's Refuge",
   "oracle_text": "{T}: Add {C}.\n{G}{U}, {T}: You may cast spells this turn as though they had flash.",
   "type_line": "Land"
+ },
+ "Alexios, Deimos of Kosmos": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{R}",
+    "oracle_text": "Trample\nAlexios attacks each combat if able, can't be sacrificed, and can't attack its owner.\nAt the beginning of each player's upkeep, that player gains control of Alexios, untaps it, and puts a +1/+1 counter on it. It gains haste until end of turn.",
+    "type_line": "Legendary Creature — Human Berserker"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{R}",
+  "name": "Alexios, Deimos of Kosmos",
+  "oracle_text": "Trample\nAlexios attacks each combat if able, can't be sacrificed, and can't attack its owner.\nAt the beginning of each player's upkeep, that player gains control of Alexios, untaps it, and puts a +1/+1 counter on it. It gains haste until end of turn.",
+  "type_line": "Legendary Creature — Human Berserker"
  },
  "All That Glitters": {
   "cmc": 2.0,
@@ -602,6 +657,25 @@
   "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
   "type_line": "Artifact"
  },
+ "Archetype of Aggression": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{R}",
+    "oracle_text": "Creatures you control have trample.\nCreatures your opponents control lose trample and can't have or gain trample.",
+    "type_line": "Enchantment Creature — Human Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{R}",
+  "name": "Archetype of Aggression",
+  "oracle_text": "Creatures you control have trample.\nCreatures your opponents control lose trample and can't have or gain trample.",
+  "type_line": "Enchantment Creature — Human Warrior"
+ },
  "Archmage Emeritus": {
   "cmc": 4.0,
   "color_identity": [
@@ -620,6 +694,25 @@
   "name": "Archmage Emeritus",
   "oracle_text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.",
   "type_line": "Creature — Human Wizard"
+ },
+ "Arena of Glory": {
+  "cmc": 0.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Arena of Glory",
+  "oracle_text": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert this land: Add {R}{R}. If any of that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+  "type_line": "Land"
  },
  "Arixmethes, Slumbering Isle": {
   "cmc": 4.0,
@@ -968,6 +1061,25 @@
   "name": "Avacyn's Pilgrim",
   "oracle_text": "{T}: Add {W}.",
   "type_line": "Creature — Human Monk"
+ },
+ "Avatar of Slaughter": {
+  "cmc": 8.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{6}{R}{R}",
+    "oracle_text": "All creatures have double strike and attack each combat if able.",
+    "type_line": "Creature — Avatar"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{6}{R}{R}",
+  "name": "Avatar of Slaughter",
+  "oracle_text": "All creatures have double strike and attack each combat if able.",
+  "type_line": "Creature — Avatar"
  },
  "Avenger of Zendikar": {
   "cmc": 7.0,
@@ -1553,6 +1665,40 @@
   "name": "Black Market Connections",
   "oracle_text": "At the beginning of your first main phase, choose one or more —\n• Sell Contraband — Create a Treasure token. You lose 1 life.\n• Buy Information — Draw a card. You lose 2 life.\n• Hire a Mercenary — Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)",
   "type_line": "Enchantment"
+ },
+ "Black Panther's Claws": {
+  "cmc": 4.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}",
+    "oracle_text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.\nEquipped creature gets +2/+0 and has indestructible.\nEquip {4}",
+    "type_line": "Legendary Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}",
+  "name": "Hammer of Nazahn",
+  "oracle_text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.\nEquipped creature gets +2/+0 and has indestructible.\nEquip {4}",
+  "type_line": "Legendary Artifact — Equipment"
+ },
+ "Blackblade Reforged": {
+  "cmc": 2.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "Equipped creature gets +1/+1 for each land you control.\nEquip legendary creature {3}\nEquip {7}",
+    "type_line": "Legendary Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "name": "Blackblade Reforged",
+  "oracle_text": "Equipped creature gets +1/+1 for each land you control.\nEquip legendary creature {3}\nEquip {7}",
+  "type_line": "Legendary Artifact — Equipment"
  },
  "Blackcleave Cliffs": {
   "cmc": 0.0,
@@ -2228,6 +2374,23 @@
   "name": "Burnished Hart",
   "oracle_text": "{3}, Sacrifice this creature: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
   "type_line": "Artifact Creature — Elk"
+ },
+ "Buster Sword": {
+  "cmc": 3.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}",
+    "oracle_text": "Equipped creature gets +3/+2.\nWhenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.\nEquip {2}",
+    "type_line": "Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}",
+  "name": "Buster Sword",
+  "oracle_text": "Equipped creature gets +3/+2.\nWhenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.\nEquip {2}",
+  "type_line": "Artifact — Equipment"
  },
  "Cabal Coffers": {
   "cmc": 0.0,
@@ -2920,6 +3083,30 @@
   "oracle_text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAny number of target nonland permanents you control phase out. (Treat them and anything attached to them as though they don't exist until your next turn.)",
   "type_line": "Instant"
  },
+ "Clive, Ifrit's Dominant / Ifrit, Warden of Inferno": {
+  "cmc": 6.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}{R}",
+    "oracle_text": "When Clive enters, you may discard your hand, then draw cards equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)\n{4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.",
+    "type_line": "Legendary Creature — Human Noble Warrior"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Lunge — Ifrit fights up to one other target creature.\nII, III — Brimstone — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield (front face up).",
+    "type_line": "Legendary Enchantment Creature — Saga Demon"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{4}{R}{R}",
+  "name": "Clive, Ifrit's Dominant // Ifrit, Warden of Inferno",
+  "oracle_text": "When Clive enters, you may discard your hand, then draw cards equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)\n{4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery. // (As this Saga enters and after your draw step, add a lore counter.)\nI — Lunge — Ifrit fights up to one other target creature.\nII, III — Brimstone — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield (front face up).",
+  "type_line": "Legendary Creature — Human Noble Warrior // Legendary Enchantment Creature — Saga Demon"
+ },
  "Cloud Key": {
   "cmc": 3.0,
   "color_identity": [],
@@ -2993,6 +3180,25 @@
   "name": "Collective Voyage",
   "oracle_text": "Join forces — Starting with you, each player may pay any amount of mana. Each player searches their library for up to X basic land cards, where X is the total amount of mana paid this way, puts them onto the battlefield tapped, then shuffles.",
   "type_line": "Sorcery"
+ },
+ "Combat Celebrant": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+    "type_line": "Creature — Human Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Combat Celebrant",
+  "oracle_text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+  "type_line": "Creature — Human Warrior"
  },
  "Command Tower": {
   "cmc": 0.0,
@@ -3220,6 +3426,25 @@
   "name": "Counterspell",
   "oracle_text": "Counter target spell.",
   "type_line": "Instant"
+ },
+ "Court of Embereth": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, create a 3/1 red Knight creature token. Then if you're the monarch, this enchantment deals X damage to each opponent, where X is the number of creatures you control.",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "Court of Embereth",
+  "oracle_text": "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, create a 3/1 red Knight creature token. Then if you're the monarch, this enchantment deals X damage to each opponent, where X is the number of creatures you control.",
+  "type_line": "Enchantment"
  },
  "Cragcrown Pathway": {
   "cmc": 0.0,
@@ -3453,6 +3678,25 @@
   "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
   "type_line": "Enchantment — Aura"
  },
+ "Curse of Hospitality": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Enchant player\nCreatures attacking enchanted player have trample.\nWhenever a creature deals combat damage to enchanted player, that player exiles the top card of their library. Until end of turn, that creature's controller may play that card and they may spend mana as though it were mana of any color to cast that spell.",
+    "type_line": "Enchantment — Aura Curse"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Curse of Hospitality",
+  "oracle_text": "Enchant player\nCreatures attacking enchanted player have trample.\nWhenever a creature deals combat damage to enchanted player, that player exiles the top card of their library. Until end of turn, that creature's controller may play that card and they may spend mana as though it were mana of any color to cast that spell.",
+  "type_line": "Enchantment — Aura Curse"
+ },
  "Curse of Opulence": {
   "cmc": 1.0,
   "color_identity": [
@@ -3471,6 +3715,25 @@
   "name": "Curse of Opulence",
   "oracle_text": "Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of any color.\")",
   "type_line": "Enchantment — Aura Curse"
+ },
+ "Cursed Mirror": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "{T}: Add {R}.\nAs this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Cursed Mirror",
+  "oracle_text": "{T}: Add {R}.\nAs this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.",
+  "type_line": "Artifact"
  },
  "Cyclonic Rift": {
   "cmc": 2.0,
@@ -3696,6 +3959,25 @@
   "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nExile target creature.",
   "type_line": "Instant"
  },
+ "Death Kiss": {
+  "cmc": 6.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{R}",
+    "oracle_text": "Whenever a creature an opponent controls attacks one of your opponents, double its power until end of turn.\n{X}{X}{R}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, goad up to X target creatures your opponents control.",
+    "type_line": "Creature — Beholder"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{R}",
+  "name": "Death Kiss",
+  "oracle_text": "Whenever a creature an opponent controls attacks one of your opponents, double its power until end of turn.\n{X}{X}{R}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, goad up to X target creatures your opponents control.",
+  "type_line": "Creature — Beholder"
+ },
  "Decanter of Endless Water": {
   "cmc": 3.0,
   "color_identity": [],
@@ -3907,6 +4189,25 @@
   "oracle_text": "Search your library for a card, put that card into your hand, then shuffle.",
   "type_line": "Sorcery"
  },
+ "Desert Were-Worm": {
+  "cmc": 6.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}{R}",
+    "oracle_text": "This creature gets +2/+0 for each Mountain you control.\nWhenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase.",
+    "type_line": "Creature — Dragon Wurm"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{R}{R}",
+  "name": "Desert Were-Worm",
+  "oracle_text": "This creature gets +2/+0 for each Mountain you control.\nWhenever you attack with creatures with total power 12 or greater for the first time each turn, untap all attacking creatures. After this phase, there is an additional combat phase.",
+  "type_line": "Creature — Dragon Wurm"
+ },
  "Deserted Temple": {
   "cmc": 0.0,
   "color_identity": [],
@@ -4040,6 +4341,25 @@
   "oracle_text": "Avoidance — Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.",
   "type_line": "Creature — Cat Beast"
  },
+ "Disrupt Decorum": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "Disrupt Decorum",
+  "oracle_text": "Goad all creatures you don't control. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)",
+  "type_line": "Sorcery"
+ },
  "Doc Aurlock, Grizzled Genius": {
   "cmc": 2.0,
   "color_identity": [
@@ -4079,6 +4399,23 @@
   "oracle_text": "When this creature enters, create X Treasure tokens, where X is the number of artifacts and enchantments your opponents control. (Treasure tokens are artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
   "type_line": "Creature — Goblin Pirate"
  },
+ "Dolmen Gate": {
+  "cmc": 2.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "Prevent all combat damage that would be dealt to attacking creatures you control.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "name": "Dolmen Gate",
+  "oracle_text": "Prevent all combat damage that would be dealt to attacking creatures you control.",
+  "type_line": "Artifact"
+ },
  "Donatello, the Brains": {
   "cmc": 3.0,
   "color_identity": [
@@ -4097,6 +4434,23 @@
   "name": "Donatello, the Brains",
   "oracle_text": "If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead.\nPartner—Character select (You can have two commanders if both have this ability.)",
   "type_line": "Legendary Creature — Mutant Ninja Turtle"
+ },
+ "Donnie's Bō": {
+  "cmc": 1.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}",
+    "oracle_text": "Equipped creature gets +1/+1 and has trample and lifelink.\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\nEquip {2}",
+    "type_line": "Legendary Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}",
+  "name": "Shadowspear",
+  "oracle_text": "Equipped creature gets +1/+1 and has trample and lifelink.\n{1}: Permanents your opponents control lose hexproof and indestructible until end of turn.\nEquip {2}",
+  "type_line": "Legendary Artifact — Equipment"
  },
  "Doom Variant": {
   "cmc": 4.0,
@@ -4131,6 +4485,25 @@
   "name": "Double Stroke",
   "oracle_text": "Hidden agenda (Start the game with this conspiracy face down in the command zone and secretly choose a card name. You may turn this conspiracy face up any time and reveal that name.)\nWhenever you cast an instant or sorcery spell with the chosen name, you may copy it. You may choose new targets for the copy.",
   "type_line": "Conspiracy"
+ },
+ "Double Trouble": {
+  "cmc": 5.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}",
+    "oracle_text": "Double the power of each creature you control until end of turn.",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{R}",
+  "name": "Double Trouble",
+  "oracle_text": "Double the power of each creature you control until end of turn.",
+  "type_line": "Instant"
  },
  "Doubling Season": {
   "cmc": 5.0,
@@ -4170,6 +4543,28 @@
   "name": "Dovin's Veto",
   "oracle_text": "This spell can't be countered.\nCounter target noncreature spell.",
   "type_line": "Instant"
+ },
+ "Dowsing Dagger / Lost Vale": {
+  "cmc": 2.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.\nEquipped creature gets +2/+1.\nWhenever equipped creature deals combat damage to a player, you may transform this Equipment.\nEquip {2}",
+    "type_line": "Artifact — Equipment"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "(Transforms from Dowsing Dagger.)\n{T}: Add three mana of any one color.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{2}",
+  "name": "Dowsing Dagger // Lost Vale",
+  "oracle_text": "When this Equipment enters, target opponent creates two 0/2 green Plant creature tokens with defender.\nEquipped creature gets +2/+1.\nWhenever equipped creature deals combat damage to a player, you may transform this Equipment.\nEquip {2} // (Transforms from Dowsing Dagger.)\n{T}: Add three mana of any one color.",
+  "type_line": "Artifact — Equipment // Land"
  },
  "Dragonskull Summit": {
   "cmc": 0.0,
@@ -4326,6 +4721,25 @@
   "oracle_text": "You may play an additional land on each of your turns.\nLands you control are every basic land type in addition to their other types.",
   "type_line": "Enchantment Creature — Nymph Dryad"
  },
+ "Duelist's Flame": {
+  "cmc": 2.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{X}{R}{R}",
+    "oracle_text": "Until end of turn, target blocked creature you control gets +X/+0 and gains trample and \"Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.\"",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{X}{R}{R}",
+  "name": "Duelist's Flame",
+  "oracle_text": "Until end of turn, target blocked creature you control gets +X/+0 and gains trample and \"Whenever this creature deals combat damage to a player, look at that many cards from the top of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.\"",
+  "type_line": "Instant"
+ },
  "Duskmantle Guildmage": {
   "cmc": 2.0,
   "color_identity": [
@@ -4456,6 +4870,25 @@
   "name": "Eldrazi Temple",
   "oracle_text": "{T}: Add {C}.\n{T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi.",
   "type_line": "Land"
+ },
+ "Electro, Assaulting Battery": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{R}",
+    "oracle_text": "Flying\nYou don't lose unspent red mana as steps and phases end.\nWhenever you cast an instant or sorcery spell, add {R}.\nWhen Electro leaves the battlefield, you may pay {X}. When you do, he deals X damage to target player.",
+    "type_line": "Legendary Creature — Human Villain"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{R}",
+  "name": "Electro, Assaulting Battery",
+  "oracle_text": "Flying\nYou don't lose unspent red mana as steps and phases end.\nWhenever you cast an instant or sorcery spell, add {R}.\nWhen Electro leaves the battlefield, you may pay {X}. When you do, he deals X damage to target player.",
+  "type_line": "Legendary Creature — Human Villain"
  },
  "Electrolyze": {
   "cmc": 3.0,
@@ -5588,6 +6021,25 @@
   "oracle_text": "If you control a commander, you may cast this spell without paying its mana cost.\nCounter target noncreature spell.",
   "type_line": "Instant"
  },
+ "Fiery Confluence": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "Choose three. You may choose the same mode more than once.\n• Fiery Confluence deals 1 damage to each creature.\n• Fiery Confluence deals 2 damage to each opponent.\n• Destroy target artifact.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "Fiery Confluence",
+  "oracle_text": "Choose three. You may choose the same mode more than once.\n• Fiery Confluence deals 1 damage to each creature.\n• Fiery Confluence deals 2 damage to each opponent.\n• Destroy target artifact.",
+  "type_line": "Sorcery"
+ },
  "Final Showdown": {
   "cmc": 1.0,
   "color_identity": [
@@ -5694,6 +6146,25 @@
   "name": "Flamebraider",
   "oracle_text": "{T}: Add two mana in any combination of colors. Spend this mana only to cast Elemental spells or activate abilities of Elemental sources.",
   "type_line": "Creature — Elemental Bard"
+ },
+ "Flare of Duplication": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{R}",
+    "oracle_text": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{R}",
+  "name": "Flare of Duplication",
+  "oracle_text": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+  "type_line": "Instant"
  },
  "Flash": {
   "cmc": 2.0,
@@ -6030,6 +6501,25 @@
   "oracle_text": "As this land enters, you may reveal an Island or Mountain card from your hand. If you don't, this land enters tapped.\n{T}: Add {U} or {R}.",
   "type_line": "Land"
  },
+ "Full Throttle": {
+  "cmc": 6.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}{R}",
+    "oracle_text": "After this main phase, there are two additional combat phases.\nAt the beginning of each combat this turn, untap all creatures that attacked this turn.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{R}{R}",
+  "name": "Full Throttle",
+  "oracle_text": "After this main phase, there are two additional combat phases.\nAt the beginning of each combat this turn, untap all creatures that attacked this turn.",
+  "type_line": "Sorcery"
+ },
  "Fyndhorn Elves": {
   "cmc": 1.0,
   "color_identity": [
@@ -6255,6 +6745,23 @@
   "oracle_text": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token.",
   "type_line": "Instant"
  },
+ "Genji Glove": {
+  "cmc": 5.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}",
+    "oracle_text": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+    "type_line": "Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}",
+  "name": "Genji Glove",
+  "oracle_text": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+  "type_line": "Artifact — Equipment"
+ },
  "Ghalta the Unstoppable": {
   "cmc": 9.0,
   "color_identity": [
@@ -6311,6 +6818,25 @@
   "name": "Ghalta, Stampede Tyrant",
   "oracle_text": "Trample\nWhen Ghalta enters, put any number of creature cards from your hand onto the battlefield.",
   "type_line": "Legendary Creature — Elder Dinosaur"
+ },
+ "Ghost-Spider, Gwen Stacy": {
+  "cmc": 5.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{R}{R}",
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever Ghost-Spider attacks, she deals X damage to defending player, where X is the number of attacking creatures.",
+    "type_line": "Legendary Creature — Spider Human Hero"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{R}{R}",
+  "name": "Ghost-Spider, Gwen Stacy",
+  "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhenever Ghost-Spider attacks, she deals X damage to defending player, where X is the number of attacking creatures.",
+  "type_line": "Legendary Creature — Spider Human Hero"
  },
  "Ghostly Flicker": {
   "cmc": 3.0,
@@ -6385,6 +6911,25 @@
   "name": "Gilded Lotus",
   "oracle_text": "{T}: Add three mana of any one color.",
   "type_line": "Artifact"
+ },
+ "Gilgamesh, Master-at-Arms": {
+  "cmc": 6.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}{R}",
+    "oracle_text": "Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control.",
+    "type_line": "Legendary Creature — Human Samurai"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{R}{R}",
+  "name": "Gilgamesh, Master-at-Arms",
+  "oracle_text": "Whenever Gilgamesh enters or attacks, look at the top six cards of your library. You may put any number of Equipment cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order. When you put one or more Equipment onto the battlefield this way, you may attach one of them to a Samurai you control.",
+  "type_line": "Legendary Creature — Human Samurai"
  },
  "Gisa, the Hellraiser": {
   "cmc": 5.0,
@@ -6676,6 +7221,25 @@
   "name": "Goreclaw, Terror of Qal Sisma",
   "oracle_text": "Creature spells you cast with power 4 or greater cost {2} less to cast.\nWhenever Goreclaw attacks, each creature you control with power 4 or greater gets +1/+1 and gains trample until end of turn.",
   "type_line": "Legendary Creature — Bear"
+ },
+ "Gornog, the Red Reaper": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Haste\nCowards can't block Warriors.\nWhenever one or more Warriors you control attack a player, target creature that player controls becomes a Coward.\nAttacking Warriors you control get +X/+0, where X is the number of Cowards your opponents control.",
+    "type_line": "Legendary Creature — Minotaur Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Gornog, the Red Reaper",
+  "oracle_text": "Haste\nCowards can't block Warriors.\nWhenever one or more Warriors you control attack a player, target creature that player controls becomes a Coward.\nAttacking Warriors you control get +X/+0, where X is the number of Cowards your opponents control.",
+  "type_line": "Legendary Creature — Minotaur Warrior"
  },
  "Grand Abolisher": {
   "cmc": 2.0,
@@ -8009,6 +8573,23 @@
   "oracle_text": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.",
   "type_line": "Instant"
  },
+ "Inventors' Fair": {
+  "cmc": 0.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\n{T}: Add {C}.\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+    "type_line": "Legendary Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Inventors' Fair",
+  "oracle_text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\n{T}: Add {C}.\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+  "type_line": "Legendary Land"
+ },
  "Invigorating Surge": {
   "cmc": 3.0,
   "color_identity": [
@@ -8553,6 +9134,25 @@
   "oracle_text": "When Kardur enters, until your next turn, creatures your opponents control attack each combat if able and attack a player other than you if able.\nWhenever an attacking creature dies, each opponent loses 1 life and you gain 1 life.",
   "type_line": "Legendary Creature — Demon Berserker"
  },
+ "Karlach, Fury of Avernus": {
+  "cmc": 5.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}",
+    "oracle_text": "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase.\nChoose a Background (You can have a Background as a second commander.)",
+    "type_line": "Legendary Creature — Tiefling Barbarian"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{R}",
+  "name": "Karlach, Fury of Avernus",
+  "oracle_text": "Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase.\nChoose a Background (You can have a Background as a second commander.)",
+  "type_line": "Legendary Creature — Tiefling Barbarian"
+ },
  "Karn's Bastion": {
   "cmc": 0.0,
   "color_identity": [],
@@ -8609,6 +9209,25 @@
   "name": "Kaya, Geist Hunter",
   "oracle_text": "+1: Creatures you control gain deathtouch until end of turn. Put a +1/+1 counter on up to one target creature token you control.\n−2: Until end of turn, if one or more tokens would be created under your control, twice that many of those tokens are created instead.\n−6: Exile all cards from all graveyards, then create a 1/1 white Spirit creature token with flying for each card exiled this way.",
   "type_line": "Legendary Planeswalker — Kaya"
+ },
+ "Kediss, Emberclaw Familiar": {
+  "cmc": 2.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}",
+    "oracle_text": "Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other opponent.\nPartner (You can have two commanders if both have partner.)",
+    "type_line": "Legendary Creature — Elemental Lizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}",
+  "name": "Kediss, Emberclaw Familiar",
+  "oracle_text": "Whenever a commander you control deals combat damage to an opponent, it deals that much damage to each other opponent.\nPartner (You can have two commanders if both have partner.)",
+  "type_line": "Legendary Creature — Elemental Lizard"
  },
  "Kenrith, the Returned King": {
   "cmc": 5.0,
@@ -8774,6 +9393,25 @@
   "oracle_text": "Flying, haste\nWhenever Klauth attacks, add X mana in any combination of colors, where X is the total power of attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases end.",
   "type_line": "Legendary Creature — Dragon"
  },
+ "Knuckles the Echidna": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "Double strike, trample, haste\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nTreasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.",
+    "type_line": "Legendary Creature — Echidna Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "Knuckles the Echidna",
+  "oracle_text": "Double strike, trample, haste\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nTreasure Hunter — At the beginning of your upkeep, if you control thirty or more artifacts, you win the game.",
+  "type_line": "Legendary Creature — Echidna Warrior"
+ },
  "Kodama of the West Tree": {
   "cmc": 3.0,
   "color_identity": [
@@ -8848,6 +9486,25 @@
   "name": "Kozilek, the Great Distortion",
   "oracle_text": "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.\nMenace\nDiscard a card with mana value X: Counter target spell with mana value X.",
   "type_line": "Legendary Creature — Eldrazi"
+ },
+ "Kratos, God of War": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{R}{R}{R}",
+    "oracle_text": "Double strike\nAll creatures have haste.\nAt the beginning of each player's end step, Kratos deals damage to that player equal to the number of creatures that player controls that didn't attack this turn.",
+    "type_line": "Legendary Creature — God Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{R}{R}{R}",
+  "name": "Kratos, God of War",
+  "oracle_text": "Double strike\nAll creatures have haste.\nAt the beginning of each player's end step, Kratos deals damage to that player equal to the number of creatures that player controls that didn't attack this turn.",
+  "type_line": "Legendary Creature — God Warrior"
  },
  "Kraum, Ludevic's Opus": {
   "cmc": 5.0,
@@ -9537,6 +10194,25 @@
   "oracle_text": "Kicker {3}{U}\nEach opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up.",
   "type_line": "Sorcery"
  },
+ "Maddening Hex": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{R}",
+    "oracle_text": "Enchant player\nWhenever enchanted player casts a noncreature spell, roll a d6. This Aura deals damage to that player equal to the result. Then attach this Aura to another one of your opponents chosen at random.",
+    "type_line": "Enchantment — Aura Curse"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{R}",
+  "name": "Maddening Hex",
+  "oracle_text": "Enchant player\nWhenever enchanted player casts a noncreature spell, roll a d6. This Aura deals damage to that player equal to the result. Then attach this Aura to another one of your opponents chosen at random.",
+  "type_line": "Enchantment — Aura Curse"
+ },
  "Maelstrom Wanderer": {
   "cmc": 8.0,
   "color_identity": [
@@ -9895,6 +10571,25 @@
   "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{3}, {T}, Return this land to its owner's hand: Search your library for a Gate card, put it onto the battlefield, then shuffle. If you control ten or more Gates with different names, you win the game.",
   "type_line": "Land"
  },
+ "Mega Flare": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Kicker {3}{R}{R}\nIf this spell was kicked, create a 6/6 red Dragon creature token with flying.\nFor each opponent, choose up to one target creature that player controls. Mega Flare deals damage equal to the greatest power among creatures you control to each of the chosen creatures.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Mega Flare",
+  "oracle_text": "Kicker {3}{R}{R}\nIf this spell was kicked, create a 6/6 red Dragon creature token with flying.\nFor each opponent, choose up to one target creature that player controls. Mega Flare deals damage equal to the greatest power among creatures you control to each of the chosen creatures.",
+  "type_line": "Sorcery"
+ },
  "Memory Lapse": {
   "cmc": 2.0,
   "color_identity": [
@@ -10042,6 +10737,25 @@
   "oracle_text": "Whenever an opponent loses life, that player mills that many cards. (Damage causes loss of life.)",
   "type_line": "Artifact"
  },
+ "Mines of Moria": {
+  "cmc": 0.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "Mines of Moria enters tapped unless you control a legendary creature.\n{T}: Add {R}.\n{3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens.",
+    "type_line": "Legendary Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Mines of Moria",
+  "oracle_text": "Mines of Moria enters tapped unless you control a legendary creature.\n{T}: Add {R}.\n{3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens.",
+  "type_line": "Legendary Land"
+ },
  "Mirari's Wake": {
   "cmc": 5.0,
   "color_identity": [
@@ -10146,6 +10860,23 @@
   "name": "Misty Rainforest",
   "oracle_text": "{T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle.",
   "type_line": "Land"
+ },
+ "Mithril Coat": {
+  "cmc": 3.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}",
+    "oracle_text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+    "type_line": "Legendary Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}",
+  "name": "Mithril Coat",
+  "oracle_text": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+  "type_line": "Legendary Artifact — Equipment"
  },
  "Mobilized District": {
   "cmc": 0.0,
@@ -12597,6 +13328,25 @@
   "oracle_text": "Double all damage that creatures you control with counters on them would deal.\nWhen Raphael enters, create a Mutagen token.\nPartner—Character select (You can have two commanders if both have this ability.)",
   "type_line": "Legendary Creature — Mutant Ninja Turtle"
  },
+ "Raphael, the Nightwatcher": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "Sneak {1}{R}{R} (You may cast this spell for {1}{R}{R} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)\nAttacking creatures you control have double strike.",
+    "type_line": "Legendary Creature — Mutant Ninja Turtle"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "Raphael, the Nightwatcher",
+  "oracle_text": "Sneak {1}{R}{R} (You may cast this spell for {1}{R}{R} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.)\nAttacking creatures you control have double strike.",
+  "type_line": "Legendary Creature — Mutant Ninja Turtle"
+ },
  "Rapid Hybridization": {
   "cmc": 1.0,
   "color_identity": [
@@ -14747,6 +15497,30 @@
   "oracle_text": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying\nWhenever this Spacecraft attacks, you may put a creature card from your hand onto the battlefield.",
   "type_line": "Artifact — Spacecraft"
  },
+ "Slicer, Hired Muscle / Slicer, High-Speed Antagonist": {
+  "cmc": 5.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}",
+    "oracle_text": "More Than Meets the Eye {2}{R} (You may cast this card converted for {2}{R}.)\nDouble strike, haste\nAt the beginning of each opponent's upkeep, you may have that player gain control of Slicer until end of turn. If you do, untap Slicer, goad it, and it can't be sacrificed this turn. If you don't, convert it.",
+    "type_line": "Legendary Artifact Creature — Robot"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "Living metal (During your turn, this Vehicle is also a creature.)\nFirst strike, haste\nWhenever Slicer deals combat damage to a player, convert it at end of combat.",
+    "type_line": "Legendary Artifact — Vehicle"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{4}{R}",
+  "name": "Slicer, Hired Muscle // Slicer, High-Speed Antagonist",
+  "oracle_text": "More Than Meets the Eye {2}{R} (You may cast this card converted for {2}{R}.)\nDouble strike, haste\nAt the beginning of each opponent's upkeep, you may have that player gain control of Slicer until end of turn. If you do, untap Slicer, goad it, and it can't be sacrificed this turn. If you don't, convert it. // Living metal (During your turn, this Vehicle is also a creature.)\nFirst strike, haste\nWhenever Slicer deals combat damage to a player, convert it at end of combat.",
+  "type_line": "Legendary Artifact Creature — Robot // Legendary Artifact — Vehicle"
+ },
  "Smaug the Impenetrable": {
   "cmc": 7.0,
   "color_identity": [
@@ -14975,6 +15749,25 @@
   "oracle_text": "({T}: Add {G} or {U}.)\nThis land enters tapped unless you control two or more basic lands.",
   "type_line": "Land — Forest Island"
  },
+ "Sokenzan, Crucible of Defiance": {
+  "cmc": 0.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {R}.\nChannel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.",
+    "type_line": "Legendary Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Sokenzan, Crucible of Defiance",
+  "oracle_text": "{T}: Add {R}.\nChannel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.",
+  "type_line": "Legendary Land"
+ },
  "Sol Ring": {
   "cmc": 1.0,
   "color_identity": [],
@@ -15027,6 +15820,25 @@
   "name": "Somberwald Sage",
   "oracle_text": "{T}: Add three mana of any one color. Spend this mana only to cast creature spells.",
   "type_line": "Creature — Human Druid"
+ },
+ "Soul Immolation": {
+  "cmc": 5.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{R}{R}",
+    "oracle_text": "As an additional cost to cast this spell, blight X. X can't be greater than the greatest toughness among creatures you control. (Put X -1/-1 counters on a creature you control.)\nSoul Immolation deals X damage to each opponent and each creature they control.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{R}{R}",
+  "name": "Soul Immolation",
+  "oracle_text": "As an additional cost to cast this spell, blight X. X can't be greater than the greatest toughness among creatures you control. (Put X -1/-1 counters on a creature you control.)\nSoul Immolation deals X damage to each opponent and each creature they control.",
+  "type_line": "Sorcery"
  },
  "Soul Warden": {
   "cmc": 1.0,
@@ -15160,6 +15972,25 @@
   "name": "Sphere Grid",
   "oracle_text": "Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature.\nUnlock Ability — Creatures you control with +1/+1 counters on them have reach and trample.",
   "type_line": "Enchantment"
+ },
+ "Spider-Punk": {
+  "cmc": 2.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}",
+    "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nOther Spiders you control have riot.\nSpells and abilities can't be countered.\nDamage can't be prevented.",
+    "type_line": "Legendary Creature — Spider Human Hero"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}",
+  "name": "Spider-Punk",
+  "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nOther Spiders you control have riot.\nSpells and abilities can't be countered.\nDamage can't be prevented.",
+  "type_line": "Legendary Creature — Spider Human Hero"
  },
  "Spirebluff Canal": {
   "cmc": 0.0,
@@ -15836,6 +16667,23 @@
   "name": "Sword of Fire and Ice",
   "oracle_text": "Equipped creature gets +2/+2 and has protection from red and from blue.\nWhenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.\nEquip {2}",
   "type_line": "Artifact — Equipment"
+ },
+ "Sword of the Animist": {
+  "cmc": 2.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}",
+    "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {2}",
+    "type_line": "Legendary Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}",
+  "name": "Sword of the Animist",
+  "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {2}",
+  "type_line": "Legendary Artifact — Equipment"
  },
  "Swords to Plowshares": {
   "cmc": 1.0,
@@ -16552,6 +17400,25 @@
   "oracle_text": "Rulebreaker — A deck with this commander can have artifact creature and Equipment cards of any color identity and any basic land cards.\nWhenever you cast an artifact creature or Equipment spell, you may copy that spell. Do this only once each turn. (The copy becomes a token.)",
   "type_line": "Legendary Artifact Creature — Construct"
  },
+ "The Fire Crystal": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}{R}",
+    "oracle_text": "Red spells you cast cost {1} less to cast.\nCreatures you control have haste.\n{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
+    "type_line": "Legendary Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}{R}",
+  "name": "The Fire Crystal",
+  "oracle_text": "Red spells you cast cost {1} less to cast.\nCreatures you control have haste.\n{4}{R}{R}, {T}: Create a token that's a copy of target creature you control. Sacrifice it at the beginning of the next end step.",
+  "type_line": "Legendary Artifact"
+ },
  "The Great Henge": {
   "cmc": 9.0,
   "color_identity": [
@@ -16570,6 +17437,25 @@
   "name": "The Great Henge",
   "oracle_text": "This spell costs {X} less to cast, where X is the greatest power among creatures you control.\n{T}: Add {G}{G}. You gain 2 life.\nWhenever a nontoken creature you control enters, put a +1/+1 counter on it and draw a card.",
   "type_line": "Legendary Artifact"
+ },
+ "The Lonely Mountain": {
+  "cmc": 0.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "({T}: Add {R}.)\nThis land enters tapped unless you control an Equipment.\n{4}{R}, {T}: Create a 2/2 red Dwarf creature token. This ability costs {1} less to activate for each Equipment you control. Activate only as a sorcery.",
+    "type_line": "Land — Mountain"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "The Lonely Mountain",
+  "oracle_text": "({T}: Add {R}.)\nThis land enters tapped unless you control an Equipment.\n{4}{R}, {T}: Create a 2/2 red Dwarf creature token. This ability costs {1} less to activate for each Equipment you control. Activate only as a sorcery.",
+  "type_line": "Land — Mountain"
  },
  "The Master of Lake-town": {
   "cmc": 3.0,
@@ -16606,6 +17492,25 @@
   "name": "The One Ring",
   "oracle_text": "Indestructible\nWhen The One Ring enters, if you cast it, you gain protection from everything until your next turn.\nAt the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.\n{T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.",
   "type_line": "Legendary Artifact"
+ },
+ "The Reaver Cleaver": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"\nEquip {3}",
+    "type_line": "Legendary Artifact — Equipment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "The Reaver Cleaver",
+  "oracle_text": "Equipped creature gets +1/+1 and has trample and \"Whenever this creature deals combat damage to a player or planeswalker, create that many Treasure tokens.\"\nEquip {3}",
+  "type_line": "Legendary Artifact — Equipment"
  },
  "The Skullspore Nexus": {
   "cmc": 8.0,
@@ -17141,6 +18046,25 @@
   "oracle_text": "Partner with Pir, Imaginative Rascal (When this creature enters, target player may put Pir into their hand from their library, then shuffle.)\nWhenever you draw a card, put a +1/+1 counter on Toothy.\nWhen Toothy leaves the battlefield, draw a card for each +1/+1 counter on it.",
   "type_line": "Legendary Creature — Illusion"
  },
+ "Torbran, Thane of Red Fell": {
+  "cmc": 4.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{R}{R}{R}",
+    "oracle_text": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
+    "type_line": "Legendary Creature — Dwarf Noble"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}{R}{R}",
+  "name": "Torbran, Thane of Red Fell",
+  "oracle_text": "If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.",
+  "type_line": "Legendary Creature — Dwarf Noble"
+ },
  "Tovolar's Huntmaster": {
   "cmc": 6.0,
   "color_identity": [
@@ -17461,6 +18385,23 @@
   "oracle_text": "Lifelink\nAt the beginning of each of your postcombat main phases, you may pay X life, where X is the number of opponents that were dealt combat damage this turn. If you do, draw X cards.\nPartner (You can have two commanders if both have partner.)",
   "type_line": "Legendary Creature — Human Cleric"
  },
+ "Tyrite Sanctum": {
+  "cmc": 0.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {C}.\n{2}, {T}: Target legendary creature becomes a God in addition to its other types. Put a +1/+1 counter on it.\n{4}, {T}, Sacrifice this land: Put an indestructible counter on target God.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Tyrite Sanctum",
+  "oracle_text": "{T}: Add {C}.\n{2}, {T}: Target legendary creature becomes a God in addition to its other types. Put a +1/+1 counter on it.\n{4}, {T}, Sacrifice this land: Put an indestructible counter on target God.",
+  "type_line": "Land"
+ },
  "Tyvar's Stand": {
   "cmc": 1.0,
   "color_identity": [
@@ -17589,6 +18530,25 @@
   "name": "Unbreakable Formation",
   "oracle_text": "Creatures you control gain indestructible until end of turn.\nAddendum — If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vigilance until end of turn.",
   "type_line": "Instant"
+ },
+ "Uncivil Unrest": {
+  "cmc": 5.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{R}",
+    "oracle_text": "Nontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)\nIf a creature you control with a +1/+1 counter on it would deal damage to a permanent or player, it deals double that damage instead.",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{R}",
+  "name": "Uncivil Unrest",
+  "oracle_text": "Nontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)\nIf a creature you control with a +1/+1 counter on it would deal damage to a permanent or player, it deals double that damage instead.",
+  "type_line": "Enchantment"
  },
  "Undead Alchemist": {
   "cmc": 4.0,
@@ -18100,6 +19060,25 @@
   "oracle_text": "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get +1/+1.\nWhenever you cast a creature spell of the chosen type, draw a card.",
   "type_line": "Artifact"
  },
+ "Varchild, Betrayer of Kjeldor": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Whenever Varchild deals combat damage to a player, that player creates that many 1/1 red Survivor creature tokens.\nSurvivors your opponents control can't block, and they can't attack you or planeswalkers you control.\nWhen Varchild leaves the battlefield, gain control of all Survivors.",
+    "type_line": "Legendary Creature — Human Knight"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Varchild, Betrayer of Kjeldor",
+  "oracle_text": "Whenever Varchild deals combat damage to a player, that player creates that many 1/1 red Survivor creature tokens.\nSurvivors your opponents control can't block, and they can't attack you or planeswalkers you control.\nWhen Varchild leaves the battlefield, gain control of all Survivors.",
+  "type_line": "Legendary Creature — Human Knight"
+ },
  "Varragoth, Bloodsky Sire": {
   "cmc": 3.0,
   "color_identity": [
@@ -18307,6 +19286,25 @@
   "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
   "type_line": "Instant"
  },
+ "Vincent, Vengeful Atoner": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent.\nChaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.",
+    "type_line": "Legendary Creature — Assassin"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Vincent, Vengeful Atoner",
+  "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent.\nChaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.",
+  "type_line": "Legendary Creature — Assassin"
+ },
  "Vineglimmer Snarl": {
   "cmc": 0.0,
   "color_identity": [
@@ -18365,6 +19363,25 @@
   "name": "Volcanic Island",
   "oracle_text": "({T}: Add {U} or {R}.)",
   "type_line": "Land — Island Mountain"
+ },
+ "Volcano of Roku's Island": {
+  "cmc": 0.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped.\nWhenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.\n{T}: Add {R}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Valakut, the Molten Pinnacle",
+  "oracle_text": "This land enters tapped.\nWhenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.\n{T}: Add {R}.",
+  "type_line": "Land"
  },
  "Volrath's Stronghold": {
   "cmc": 0.0,

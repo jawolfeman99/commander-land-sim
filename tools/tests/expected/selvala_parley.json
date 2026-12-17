@@ -125,6 +125,12 @@
   "cantrip": 0,
   "cards": 99,
   "commander": 3,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Selvala, Explorer Returned draws an extra card each turn after it's cast"
+  ],
   "commander_known": true,
   "commander_names": [
    "Selvala, Explorer Returned"

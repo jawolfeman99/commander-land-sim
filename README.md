@@ -42,6 +42,11 @@ text file and add `--overrides thatfile.txt`.
 The sims play your real spell curve, not the typical one from the videos, so a deck full of cheap spells runs out of
 things to cast sooner than the videos' decks would.
 
+Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
+extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
+enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
+`--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
+
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
 a new commander's rule isn't one it understands, it says so and skips the color check instead of guessing.

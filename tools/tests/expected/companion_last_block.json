@@ -28,13 +28,17 @@
  },
  "not_found": [],
  "not_legal": [],
- "not_modeled": {},
+ "not_modeled": {
+  "Wayfarer's Bauble": "finds lands in a way the sims don't play, played as a plain spell"
+ },
  "off_color": [],
  "profile": {
   "avg": 1.4,
   "cantrip": 0,
   "cards": 37,
   "commander": 4,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Teysa Karlov"

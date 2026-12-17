@@ -57,10 +57,11 @@ class TapTally(Tally):
 
 def deck_test(tapped=0, lands=36, ramp=8, draw=10, avg=None, commander=4,
               games=20000, seed=1, policy="smart", turns=TURNS, curve=None,
-              random_search=False):
+              random_search=False, cmdr_ability=None):
     """Whole games with the mulligan rule. tapped: how many of the lands
     enter tapped. Same seed, same shuffles for every value of tapped.
-    curve: {mana value: count} for the other spells; it wins over avg."""
+    curve: {mana value: count} for the other spells; it wins over avg.
+    cmdr_ability: what your commander does once cast (see curve.play)."""
     rm, dm = ramp_mix(ramp), draw_mix(draw)
     if curve is None and avg is not None:
         curve = curve_for(avg, lands, rm, dm)
@@ -70,7 +71,8 @@ def deck_test(tapped=0, lands=36, ramp=8, draw=10, avg=None, commander=4,
     t = TapTally(turns, commander)
     for _ in range(games):
         h, lib, m = mulligan(deck, rng)
-        t.game(play(h, lib, commander, turns, tap_policy=policy, search_rng=srng), m)
+        t.game(play(h, lib, commander, turns, tap_policy=policy, search_rng=srng,
+                    cmdr_ability=cmdr_ability), m)
     r = t.result()
     r.update({"tapped": tapped, "lands": lands, "ramp": ramp, "draw": draw, "avg": avg,
               "commander": commander, "policy": policy,

@@ -144,6 +144,12 @@ CASES = {
     # (Rofellos), Itlimoc listed by its back face's name, and three off-color
     # cards (Kessig Wolf Run, Jungle Shrine, Kami of the Crescent Moon).
     "selvala_parley": ("selvala_parley.txt", {}),
+    # A list that marks the commander with "(Commander)" after the set and
+    # number; Universes Beyond names (Black Panther's Claws is Hammer of
+    # Nazahn, Donnie's Bo is Shadowspear, Volcano of Roku's Island is
+    # Valakut); red's impulse draw ("exile the top card, you may play it")
+    # and Sword of the Animist's land on each attack.
+    "kratos_commander_tag": ("kratos_commander_tag.txt", {}),
 }
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -295,7 +301,7 @@ def differences(expected, actual):
         else:
             same = before == after
         if not same:
-            if isinstance(before, dict) and isinstance(after, dict):   # the curve
+            if key == "curve" and isinstance(before, dict) and isinstance(after, dict):
                 before = {cost: before[cost] for cost in sorted(before, key=int)}
                 after = {cost: after[cost] for cost in sorted(after, key=int)}
             lines.append(f"profile {key}: {before} -> {after}")

@@ -29,6 +29,8 @@
   "cantrip": 0,
   "cards": 32,
   "commander": 3,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Agent of the Iron Throne"

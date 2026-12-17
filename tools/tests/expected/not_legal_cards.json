@@ -38,6 +38,8 @@
   "cantrip": 0,
   "cards": 34,
   "commander": 3,
+  "commander_ability": {},
+  "commander_ability_notes": [],
   "commander_known": true,
   "commander_names": [
    "Goramou the Coral-Taken"

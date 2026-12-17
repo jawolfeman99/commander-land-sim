@@ -69,6 +69,8 @@ def main():
                         help="sort the cards, run no sims")
     parser.add_argument("--offline", action="store_true",
                         help="use cached cards and the saved banned/Game Changer lists only")
+    parser.add_argument("--no-commander-ability", action="store_true",
+                        help="the commander does nothing once cast, as in the videos")
     parser.add_argument("--refresh-lists", action="store_true",
                         help="fetch the banned and Game Changer lists now, even if a day hasn't passed")
     args = parser.parse_args()
@@ -164,6 +166,12 @@ def main():
             f"are scaled {'down' if deck_profile['fitted_from'] > 99 else 'up'} to 99 with the "
             f"same share of lands, ramp, draw and spells. Chances per draw stay the same.")
     log(f"As the sims see it: {describe(deck_profile)}")
+    if args.no_commander_ability:
+        deck_profile["commander_ability"] = {}
+        log("  Your commander does nothing once it's cast (--no-commander-ability).")
+    elif deck_profile.get("commander_ability_notes"):
+        log("  Your commander's own ability: "
+            + "; ".join(deck_profile["commander_ability_notes"]) + ".")
     odd_mana = {}
     for entry in entries:
         if entry["not_modeled"]:
