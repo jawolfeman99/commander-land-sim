@@ -30,8 +30,11 @@ CARDS = os.path.join(HERE, "cards.json")
 # change when Wizards updates them. To test a newer list, copy
 # tools/card_lists.json here and --update.
 LISTS = os.path.join(HERE, "card_lists.json")
+# "Today" for the tests, so a previewed card stays unreleased in them after
+# its real release day.
+TEST_DAY = "2026-12-17"
 CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout",
-               "color_identity", "commander_legal", "produced_mana")
+               "color_identity", "commander_legal", "produced_mana", "released_at")
 
 # case name: (decklist, options). Options: "commander" (like --commander),
 # "overrides" (an overrides file in decks/).
@@ -144,6 +147,11 @@ CASES = {
     # (Rofellos), Itlimoc listed by its back face's name, and three off-color
     # cards (Kessig Wolf Run, Jungle Shrine, Kami of the Crescent Moon).
     "selvala_parley": ("selvala_parley.txt", {}),
+    # Cards from Moxfield's 64 most-liked decks that were sorted wrong: net
+    # draw from "draw three, then discard one", noncreature enters-draws,
+    # "tap three untapped Merfolk:" and "+1:" engines; an unreleased card;
+    # rummaging ("discard a card. If you do, draw a card") isn't draw.
+    "top64_finds": ("top64_finds.txt", {}),
     # A list that marks the commander with "(Commander)" after the set and
     # number; Universes Beyond names (Black Panther's Claws is Hammer of
     # Nazahn, Donnie's Bo is Shadowspear, Volcano of Roku's Island is
@@ -193,6 +201,12 @@ PARSE_CASES = [
      [[[1, "Sol Ring"]]], ["Atraxa, Praetors' Voice"]),
     ("1x Sol Ring\nCommand Tower\n// comment\n1 Arcane Signet",
      [[[1, "Sol Ring"], [1, "Command Tower"]], [[1, "Arcane Signet"]]], None),
+    # The whole deck six times over (2020 Moxfield decks): one copy each.
+    ("Commander\n6 Thrasios, Triton Hero\n\nDeck\n"
+     + "".join(f"6 Card {number}\n" for number in range(98)),
+     [[[1, f"Card {number}"] for number in range(98)]], ["Thrasios, Triton Hero"]),
+    # Two of everything in a short list is left as written.
+    ("2 Sol Ring\n2 Arcane Signet", [[[2, "Sol Ring"], [2, "Arcane Signet"]]], None),
 ]
 
 
@@ -271,7 +285,8 @@ def read_case(list_file, options, cards, lists):
         "commander": commander,
         "commander_problem": classify.commander_problem(
             [cards[name] for name in commander if name in cards]),
-        "not_legal": classify.not_legal(names, cards),
+        "not_legal": classify.not_legal(names, cards, TEST_DAY),
+        "unreleased": classify.unreleased(names, cards, TEST_DAY),
         "companion": companion,
         "not_found": sorted({name for name in names if name not in cards}),
         "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
@@ -292,7 +307,8 @@ def read_case(list_file, options, cards, lists):
 
 def differences(expected, actual):
     lines = []
-    for key in ("commander", "commander_problem", "not_legal", "companion", "not_found",
+    for key in ("commander", "commander_problem", "not_legal", "unreleased", "companion",
+                "not_found",
                 "off_color", "rules", "duplicates", "legality"):
         if expected.get(key, type(actual[key])()) != actual[key]:
             lines.append(f"{key}: {expected.get(key, type(actual[key])())!r} -> {actual[key]!r}")
@@ -335,7 +351,7 @@ def main():
 
     failures = 0
     for text, blocks, commander in PARSE_CASES:
-        parsed = json.loads(json.dumps(deckfile.parse(text)))      # tuples -> lists
+        parsed = json.loads(json.dumps(deckfile.one_copy_each(deckfile.parse(text))))
         if parsed["blocks"] != blocks or parsed["commander"] != commander:
             failures += 1
             print(f"FAIL reading {text!r}:\n    got {parsed}\n    expected blocks {blocks}, "

@@ -18,6 +18,7 @@ skipped up to the next blank line or header: Moxfield puts the commander in
 its own block right after the sideboard.
 """
 import html
+import math
 import re
 
 LINE = re.compile(r"^\s*(?:(\d+)\s*x?\s+)?(.+?)\s*$", re.I)
@@ -135,7 +136,22 @@ def parse(text):
 
 def read(path):
     with open(path, encoding="utf-8-sig") as list_file:
-        return parse(list_file.read())
+        return one_copy_each(parse(list_file.read()))
+
+
+def one_copy_each(parsed):
+    """A list that holds the whole deck several times over, every card the
+    same number of times (some 2020 Moxfield decks: 6 Sol Ring, 6 Thrasios,
+    588 cards in all), read as one copy of each. parsed["copies"] says how
+    many it held. A real deck's basics (30 Island beside 1 Sol Ring) never
+    share a count with every other card, so it's left alone."""
+    quantities = [quantity for block in parsed["blocks"] for quantity, _ in block]
+    copies = math.gcd(*quantities) if quantities else 1
+    if copies < 2 or not 98 <= sum(quantities) // copies <= 101:
+        return parsed
+    return dict(parsed, copies=copies,
+                blocks=[[(quantity // copies, name) for quantity, name in block]
+                        for block in parsed["blocks"]])
 
 
 def all_names(parsed):

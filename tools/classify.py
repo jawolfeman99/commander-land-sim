@@ -36,9 +36,11 @@ MANA_ABILITY = re.compile(r"\{t\}(?:, [^:\n]*)?:(?: choose a color[^.\n]*\.)?[^\
 # (Necropotence, Ad Nauseam, Dark Confidant).
 TOP_TO_HAND = re.compile(r"top card of your library[^.]*\.?[^.]*\binto your hand")
 # An ability you can use again and again: "cost: effect", where the cost is
-# mana, tapping, life or the like (Griselbrand's "Pay 7 life: Draw seven cards").
+# mana, tapping, life or the like (Griselbrand's "Pay 7 life: Draw seven cards"),
+# tapping your creatures (Kumena's "Tap three untapped Merfolk you control:")
+# or a planeswalker's plus ability (Ob Nixilis Reignited's "+1: You draw a card").
 ACTIVATED = re.compile(r"^[^:\n\"]*(?:\{[^}]+\}|\bpay\b|\bremove\b|\bexile\b|\bdiscard\b"
-                       r"|\bsacrifice\b)[^:\n\"]*:")
+                       r"|\bsacrifice\b|\btap [^:\n\"]*\buntapped\b|^\+\d+)[^:\n\"]*:")
 LAND_SEARCH = re.compile(r"search your library for [^.]*\b(lands?|forest|plains|island|swamp|mountain)\b")
 # A count in rules text: "2", "x", "seven", "twenty-one", "one hundred". Any
 # such word is matched here and read by number(), so no list of counts to
@@ -91,7 +93,8 @@ def counts(pattern, text, yours=False):
 
 def cards_drawn(text):
     """The most cards one "draw N cards" in text draws (0 if none)."""
-    return max(counts(rf"\bdraws? (?:up to )?({COUNT}) cards?\b", text, yours=True), default=0)
+    return max(counts(rf"\bdraws? (?:up to )?({COUNT}) (?:additional )?cards?\b", text,
+                      yours=True), default=0)
 
 
 def cards_kept(text):
@@ -120,12 +123,21 @@ YOU_DRAW_WORDS = r"(?:\b(?:you|target player|each player) draws|\bdraw) "
 YOU_DRAW_FIXED = re.compile(YOU_DRAW_WORDS + r"(?:a card|cards|that many|an additional)")
 
 
+def net_draw(words, drawn, discarded):
+    """'draw three cards, then discard a card' -> 'draw 2 cards' (looting
+    that draws at least two more than it discards); anything else as written."""
+    if drawn is None or discarded is None or drawn - discarded < 2:
+        return words
+    return f"draw {drawn - discarded} cards"
+
+
 def you_draw(text):
     """True if text has you (or a player you choose) draw: "draw a card",
     "draw cards equal to", "draw 67 cards". "Draw those cards" isn't a count."""
     return bool(any(not SOMEONE_ELSE.search(text[max(0, match.start() - 30):match.start()])
                     for match in YOU_DRAW_FIXED.finditer(text))
-                or counts(YOU_DRAW_WORDS + rf"(?:up to )?({COUNT}) cards?\b", text, yours=True))
+                or counts(YOU_DRAW_WORDS + rf"(?:up to )?({COUNT}) (?:additional )?cards?\b", text,
+                          yours=True))
 
 
 def text_of(card):
@@ -382,6 +394,13 @@ def classify_card(card):
     text = re.sub(r"\b(whenever|when|if|each time)\b([^,.\n]*),",
                   lambda clause: clause.group(1) + re.sub(r"\bdraws?\b", "[draw]", clause.group(2))
                   + ",", text)
+    # Drawing more than you discard is still card draw: Focus the Mind's
+    # "draw three cards, then discard a card" nets two.
+    # Rummaging is looting too: "you may discard a card. If you do, draw a
+    # card" (Artist's Talent, Veronica) is one sentence for the check below.
+    text = re.sub(r"\b(discard [^.\n]*)\. (if you do, (?:you )?draw)", r"\1, \2", text)
+    text = re.sub(rf"\bdraw ({COUNT}) cards?, then discard ({COUNT}) cards?",
+                  lambda m: net_draw(m.group(0), number(m.group(1)), number(m.group(2))), text)
     text = "".join(sentence for sentence in re.split(r"(?<=[.\n])", text)
                     if not ("discard" in sentence and "draw" in sentence)
                     and not re.search(r"sacrifice (this|it)[^:\n]*:[^\n]*draw", sentence))
@@ -408,9 +427,17 @@ def classify_card(card):
         if any(re.search(r"\bwhenever\b|\bat the beginning of\b", ability)
                or ACTIVATED.match(ability) for ability in draw_abilities):
             return dict(result, kind="engine", why="draws more than once")
-        if is_creature and any(re.search(r"when (this|it)( \w+)? enters", ability)
-                               for ability in draw_abilities):
+        entering = [ability for ability in draw_abilities
+                    if re.search(r"when (this|it)( \w+)? enters", ability)]
+        if is_creature and entering:
             return dict(result, kind="value", why="creature that draws when it enters")
+        # A noncreature permanent that draws as it enters is a draw spell that
+        # stays around (Demonic Lore, Greed's Gambit).
+        drawn = max((cards_drawn(ability) for ability in entering), default=0)
+        if drawn >= 3:
+            return dict(result, kind="draw3", why="draws three or more as it enters")
+        if drawn == 2:
+            return dict(result, kind="draw2", why="draws two as it enters")
     return result
 
 
@@ -716,13 +743,24 @@ def copies_allowed(card):
     return None if found.group(1) == "any number" else (number(found.group(2)) or 1)
 
 
-def not_legal(names, cards):
+def unreleased(names, cards, today=None):
+    """[(name, release date)] for previewed cards whose set isn't out yet
+    (The Darkhold before April 9, 2027): not legal until release day."""
+    today = today or __import__("datetime").date.today().isoformat()
+    found = {cards[name]["name"]: cards[name]["released_at"] for name in names
+             if name in cards and (cards[name].get("released_at") or "") > today}
+    return [[name, found[name]] for name in sorted(found)]
+
+
+def not_legal(names, cards, today=None):
     """Cards that aren't Commander cards at all (not banned: never legal), such
     as Un-set acorn cards, Alchemy cards made for MTG Arena, and playtest
     cards. Scryfall's per-card legality says so; unlike the banned list it
     doesn't change, so the cached card is good enough."""
+    upcoming = {name for name, _ in unreleased(names, cards, today)}
     return sorted({cards[name]["name"] for name in names
-                   if name in cards and cards[name].get("commander_legal") == "not_legal"})
+                   if name in cards and cards[name].get("commander_legal") == "not_legal"
+                   and cards[name]["name"] not in upcoming})
 
 
 def duplicates(entries, cards, commander=(), parsed=None):

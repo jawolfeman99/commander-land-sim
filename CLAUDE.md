@@ -88,14 +88,17 @@ fully read is reported as unknown and the color/size checks are skipped rather t
 `check.py` holds made-up future rules. With no commander marked or set apart, `classify.listed_first_or_last` takes a first (or last) line that's out of
 A-Z order in an exactly-100-card list whose cards all fit its colors (Moxfield's export with set codes); analyze.py
 says so. Arena exports (`parsed["arena"]`) leave out cards not on Arena, and analyze.py notes it when the list is
-short. Decks over 100 or under 98 cards are scaled to 99 by `classify.fit_to`
+short. A list holding the whole deck several times over (every card the same count, some 2020 Moxfield decks) is read as
+one copy each by `deckfile.one_copy_each`. Decks over 100 or under 98 cards are scaled to 99 by `classify.fit_to`
 (under 60 cards, `analyze.py` sorts the cards and skips the sims). `run_sims.run_all` runs each sim on its own: a
 sim the deck can't feed (no lands, too few for its sample hand) is skipped with a reason, and one that errors is
 reported on its row instead of stopping the run. `classify.duplicates` checks the one-copy rule (basics and "a deck
 can have any number" cards aside), and `classify.not_modeled` names mana the sims have no card for (rituals,
 Treasure, cost reducers, lands that make 2+ mana). `classify.commander_problem` checks the command zone (front face
 only; two commanders need a pairing ability that matches), and `classify.not_legal` uses the cached per-card
-legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. Reminder text
+legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. A previewed
+card is also "not legal" until its set comes out, so `classify.unreleased` reports it apart by its `released_at`, and
+the card cache re-fetches it until it's out. Reminder text
 is dropped before sorting, so keyword actions whose draw lives only there (investigate, the monarch) are spelled out
 in `classify.SPELLED_OUT`, and impulse draw ("exile the top card of your library ... you may play it") is read as
 drawing (`classify.IMPULSE`); a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.

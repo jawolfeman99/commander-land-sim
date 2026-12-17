@@ -125,6 +125,17 @@ def run_all(deck, games=20000, which=None, log=print):
     # that keeps playing after it's cast counts it; landsim and two-land-hand
     # have no commander, and bonus-01 only asks when it's cast.
     cmdr_ability = deck.get("commander_ability") or None
+    # slow-hand, solring, tapped, five-lands and missing-color take your ramp
+    # and draw as counts and play the videos' typical mix of them, which goes
+    # up to 24 of each (curve.RAMP_ORDER). A deck with more (Ovika's 32 mana
+    # rocks) plays 24 there.
+    curve = load("curve", "curve")
+    mix_ramp = min(deck["ramp"], len(curve.RAMP_ORDER))
+    mix_draw = min(deck["draw"], len(curve.DRAW_ORDER))
+    if (mix_ramp, mix_draw) != (deck["ramp"], deck["draw"]):
+        log(f"Note: slow-hand, solring, tapped, five-lands and missing-color play at most "
+            f"{len(curve.RAMP_ORDER)} ramp and {len(curve.DRAW_ORDER)} draw cards; your deck "
+            f"has {deck['ramp']} and {deck['draw']}, so they play {mix_ramp} and {mix_draw}.")
     rows = []
 
     def add_row(folder, question, answer, value=""):
@@ -222,7 +233,7 @@ def run_all(deck, games=20000, which=None, log=print):
                 by_land_count[deck["lands"] - 1]["spent_t1_t8"]
                 - by_land_count[deck["lands"]]["spent_t1_t8"])
 
-    deck_settings = dict(deck_lands=deck["lands"], ramp=deck["ramp"], draw=deck["draw"],
+    deck_settings = dict(deck_lands=deck["lands"], ramp=mix_ramp, draw=mix_draw,
                          avg=deck["avg"], commander=commander_cost, games=games,
                          cmdr_ability=cmdr_ability)
 
@@ -251,7 +262,7 @@ def run_all(deck, games=20000, which=None, log=print):
                     "none of your lands enter tapped: nothing to measure")
             return
         sim = load("tapped", "tapped")
-        settings = dict(lands=deck["lands"], ramp=deck["ramp"], draw=deck["draw"],
+        settings = dict(lands=deck["lands"], ramp=mix_ramp, draw=mix_draw,
                         avg=deck["avg"], curve=spell_curve, commander=commander_cost,
                         games=games, random_search=True, cmdr_ability=cmdr_ability)
         with_tapped = sim.deck_test(tapped=min(deck["tapped"], deck["lands"]), **settings)
@@ -309,8 +320,8 @@ def run_all(deck, games=20000, which=None, log=print):
         setup = missing_color_deck(deck)
         colors, main = setup["colors"], setup["main"]
         missing = "".join(color for color in colors if color != main)
-        result = sim.hand_test(lands=(main,) * 3, deck_lands=deck["lands"], ramp=deck["ramp"],
-                               draw=deck["draw"], avg=deck["avg"], commander=commander_cost,
+        result = sim.hand_test(lands=(main,) * 3, deck_lands=deck["lands"], ramp=mix_ramp,
+                               draw=mix_draw, avg=deck["avg"], commander=commander_cost,
                                colors=colors, duals=0, split=setup["split"],
                                land_list=setup["land_list"], games=games)
         keep, mulligan = result["keep"], result["mulligan"]

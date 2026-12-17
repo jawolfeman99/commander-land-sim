@@ -7,6 +7,7 @@ name Scryfall doesn't know is tried once more as a text search, which finds
 printings with another printed name (S.H.I.E.L.D. Spy Satellite is Fellwar
 Stone); those are cached under the name you used.
 """
+import datetime
 import json
 import re
 import os
@@ -76,6 +77,7 @@ def slim(card):
         "keywords": card.get("keywords", []),
         "game_changer": card.get("game_changer", False),
         "commander_legal": (card.get("legalities") or {}).get("commander"),
+        "released_at": card.get("released_at"),
     }
 
 
@@ -110,8 +112,18 @@ def lookup(names, offline=False, log=print):
                           f"{len(set(names))} cards aren't in the card cache yet.") from None
 
 
+def stale(card, today=None):
+    """A cached card that's "not legal" and not yet released (or cached before
+    release dates were kept): a previewed card is "not legal" until its set
+    comes out, then Scryfall makes it legal. Fetched again so it catches up.
+    Never-legal cards (acorn, Alchemy) were released long ago and stay put."""
+    today = today or datetime.date.today().isoformat()
+    return card.get("commander_legal") == "not_legal" and (card.get("released_at") or today) >= today
+
+
 def _lookup(names, cache, offline, log):
-    to_fetch = sorted({name for name in names if name not in cache})
+    to_fetch = sorted({name for name in names if name not in cache
+                       or (not offline and stale(cache[name]))})
     if to_fetch and offline:
         log(f"  Not in the card cache, skipped (--offline): {', '.join(to_fetch)}")
         to_fetch = []

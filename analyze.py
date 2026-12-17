@@ -77,6 +77,9 @@ def main():
 
     log = Tee()
     parsed = deckfile.read(args.decklist)
+    if parsed.get("copies"):
+        log(f"Note: every card in this list is there {parsed['copies']} times (the whole deck "
+            f"{parsed['copies']} times over), so it's read as one copy of each.")
     names = deckfile.all_names(parsed) + list(args.commander or [])
     try:
         cards = scryfall.lookup(names, offline=args.offline, log=log)
@@ -108,6 +111,9 @@ def main():
     log(f"Deck: {args.decklist}")
     if problem:
         log(f"Warning: {problem}.")
+    for name, release in classify.unreleased(names, cards):
+        log(f"Note: {name} isn't out until {release}, so it isn't legal yet (Scryfall lists "
+            f"previewed cards as not legal until their set comes out).")
     never_legal = classify.not_legal(names, cards)
     if never_legal:
         log(f"Warning: not Commander cards at all (Un-set acorn, Alchemy or playtest "
