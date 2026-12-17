@@ -100,6 +100,10 @@
   "game_changers": [
    "Gaea's Cradle",
    "Natural Order"
+  ],
+  "reasons": [
+   "Not Bracket 3: Gaea's Cradle is Permanent Fast Mana, which it doesn't allow.",
+   "Not Brackets 1-2: they allow no Game Changers; you have 2 (Gaea's Cradle, Natural Order)."
   ]
  },
  "not_found": [],

@@ -50,6 +50,10 @@
    "Ancient Tomb",
    "Gaea's Cradle",
    "Smothering Tithe"
+  ],
+  "reasons": [
+   "Not Bracket 3: Ancient Tomb, Gaea's Cradle are Permanent Fast Mana, which it doesn't allow.",
+   "Not Brackets 1-2: they allow no Game Changers; you have 3 (Ancient Tomb, Gaea's Cradle, Smothering Tithe)."
   ]
  },
  "not_found": [],

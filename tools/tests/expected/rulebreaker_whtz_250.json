@@ -185,6 +185,11 @@
    "Smothering Tithe",
    "Teferi's Protection",
    "Thassa's Oracle"
+  ],
+  "reasons": [
+   "Not Bracket 4: it allows 6 Game Changers; you have 15 (all listed above).",
+   "Not Bracket 3: it allows 3 Game Changers; you have 15 (all listed above); Chrome Mox, Mana Vault, Mox Diamond are Permanent Fast Mana, which it doesn't allow.",
+   "Not Brackets 1-2: they allow no Game Changers; you have 15 (all listed above)."
   ]
  },
  "not_found": [],

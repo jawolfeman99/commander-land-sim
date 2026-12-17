@@ -3,7 +3,7 @@ Reads a Commander decklist in the usual text formats:
 
     Moxfield               1 Sol Ring (FDC) 286 *F*
     Archidekt              1x Sol Ring (FDC) 286 [Ramp] ^Have,#37d67a^
-    MTG Arena              Commander / Deck headers, 1 Sol Ring (FDC) 286
+    MTG Arena              About / Commander / Deck headers, 1 Sol Ring (FDC) 286
     TappedOut              1x Sol Ring, the commander marked *CMDR*
     Marked at the end      1 Kratos, God of War (SLD) 2207 (Commander)
     MTGO / plain           1 Sol Ring, 1x Sol Ring, or just Sol Ring
@@ -36,7 +36,8 @@ DEK_CARD = re.compile(r"<Cards\b([^>]*)/?>", re.I)
 DEK_FIELD = re.compile(r'(\w+)="([^"]*)"')
 HEADERS = {"commander": "commander", "commanders": "commander", "deck": "deck",
            "mainboard": "deck", "main": "deck", "companion": "companion", "sideboard": "skip",
-           "maybeboard": "skip", "considering": "skip", "tokens": "skip"}
+           "maybeboard": "skip", "considering": "skip", "tokens": "skip",
+           "about": "about"}       # MTG Arena: "About", then "Name My Deck"
 
 
 def clean_name(text):
@@ -70,6 +71,7 @@ def parse(text):
     blocks, current_block = [], []
     section = "deck"
     named_commanders, companions = [], []
+    arena = False                     # an MTG Arena export ("About" header)
     count_waiting = None              # a count on a line of its own, for the next card
     for raw_line in text.splitlines():
         line = raw_line.strip()
@@ -90,10 +92,11 @@ def parse(text):
                 blocks.append(current_block)
                 current_block = []
             section = HEADERS[header]
+            arena = arena or section == "about"
             continue
         if line.upper().startswith("SB:"):
             continue
-        if section == "skip":
+        if section in ("skip", "about"):
             continue
         line = CARET_TAG.sub("", line)
         marked_commander = bool(CMDR.search(line))
@@ -126,7 +129,8 @@ def parse(text):
             current_block.append((quantity, name))
     if current_block:
         blocks.append(current_block)
-    return {"blocks": blocks, "commander": named_commanders or None, "companion": companions}
+    return {"blocks": blocks, "commander": named_commanders or None, "companion": companions,
+            "arena": arena}
 
 
 def read(path):

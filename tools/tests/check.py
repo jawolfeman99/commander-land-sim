@@ -150,6 +150,13 @@ CASES = {
     # Valakut); red's impulse draw ("exile the top card, you may play it")
     # and Sword of the Animist's land on each attack.
     "kratos_commander_tag": ("kratos_commander_tag.txt", {}),
+    # Moxfield's export with set codes: the commander on the first line, not
+    # set apart, then the 99 in A-Z order; filter lands with hybrid costs
+    # (Flooded Grove) and creature-only mana (Herd Heirloom).
+    "bumble_moxfield_first_line": ("bumble_moxfield_first_line.txt", {}),
+    # MTG Arena export: an "About" block, and only the cards that are on
+    # Arena (64, no commander).
+    "bumble_arena_about": ("bumble_arena_about.txt", {}),
 }
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -364,8 +371,16 @@ def main():
             bracket_failures += 1
             print(f"FAIL bracket for {deck}: got {result}; expected Bracket {bracket}, "
                   f"{changers} Game Changers, {banned} banned")
+    # The report names the cards behind the bracket.
+    reasons = legality.check(["GC1", "Mana Vault"], FAKE_LISTS)["reasons"]
+    if reasons != ["Not Bracket 3: Mana Vault is Permanent Fast Mana, which it doesn't allow.",
+                   "Not Brackets 1-2: they allow no Game Changers; you have 2 "
+                   "(GC1, Mana Vault)."]:
+        bracket_failures += 1
+        print(f"FAIL bracket reasons: got {reasons}")
     failures += bracket_failures
-    print(f"brackets: {len(BRACKET_CASES) - bracket_failures} of {len(BRACKET_CASES)} right")
+    print(f"brackets: {len(BRACKET_CASES) + 1 - bracket_failures} of {len(BRACKET_CASES) + 1} "
+          f"right")
 
     os.makedirs(EXPECTED, exist_ok=True)
     for case, (list_file, options) in CASES.items():

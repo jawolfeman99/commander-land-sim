@@ -110,11 +110,12 @@ def check(names, lists, companions=()):
     companions: Scryfall names of the companion(s) outside the deck; a banned
     card is banned there too, and BANNED_AS_COMPANION cards only there.
     Returns {"banned", "banned_companion", "game_changers", "fast_mana",
-    "both", "bracket"}:
+    "both", "bracket", "reasons"}:
     "both" are cards on both lists, which happens for a day or so after an
     unban while Scryfall updates; they are counted as Game Changers (an
     unbanned card usually moves onto that list). "bracket" is the lowest
-    bracket the Game Changers allow."""
+    bracket the Game Changers allow; "reasons" says, for each bracket below
+    it, which cards rule it out (see why_not)."""
     banned_list, changer_list = set(lists["banned"]), set(lists["game_changers"])
     banned_companion = sorted(name for name in set(companions) if name in BANNED_AS_COMPANION)
     names = sorted(set(names) | set(companions))
@@ -125,7 +126,44 @@ def check(names, lists, companions=()):
     bracket = min(level for level, (most, most_fast) in BRACKET_LIMITS.items()
                   if most is None or (len(changers) <= most and len(fast) <= most_fast))
     return {"banned": banned, "banned_companion": banned_companion, "game_changers": changers,
-            "fast_mana": fast, "both": both, "bracket": bracket}
+            "fast_mana": fast, "both": both, "bracket": bracket,
+            "reasons": why_not(changers, fast, bracket)}
+
+
+def why_not(changers, fast, bracket):
+    """For each bracket below `bracket`, highest first, the cards that rule it
+    out: "Not Bracket 3: Ancient Tomb is Permanent Fast Mana, which Bracket 3
+    doesn't allow." Brackets with the same limits (1 and 2) share a line."""
+    lines, level = [], bracket - 1
+    while level >= 1:
+        most, most_fast = BRACKET_LIMITS[level]
+        low = level
+        while low > 1 and BRACKET_LIMITS[low - 1] == (most, most_fast):
+            low -= 1
+        which = f"Bracket {level}" if low == level else f"Brackets {low}-{level}"
+        it, allows = ("it", "allows") if low == level else ("they", "allow")
+        # A long list is already on the Game Changers line just above.
+        named = ", ".join(changers) if len(changers) <= 6 else "all listed above"
+        problems = []
+        if most == 0:
+            problems.append(f"{it} {allows} no Game Changers; you have {len(changers)} ({named})")
+        else:
+            if len(changers) > most:
+                problems.append(f"{it} {allows} {most} Game Changers; you have {len(changers)} "
+                                f"({named})")
+            if len(fast) > most_fast:
+                cards = ", ".join(fast)
+                if most_fast == 0:
+                    problems.append(f"{cards} {'is' if len(fast) == 1 else 'are'} Permanent "
+                                    f"Fast Mana, which {it} {'doesn' if it == 'it' else 'don'}'t "
+                                    f"allow")
+                else:
+                    problems.append(f"{it} {allows} {most_fast} Permanent Fast Mana; you have "
+                                    f"{len(fast)} ({cards})")
+        if problems:
+            lines.append(f"Not {which}: " + "; ".join(problems) + ".")
+        level = low - 1
+    return lines
 
 
 def describe(result, fetched=None):
@@ -153,4 +191,5 @@ def describe(result, fetched=None):
         f"By Game Changers alone this deck fits Bracket {level} ({BRACKET_NAMES[level]}) or "
         f"higher (bracket rules of {RULES_DATE}; combos, extra turns and land denial "
         f"aren't checked)" + (f"; lists from Scryfall, {local_date(fetched)}." if fetched else "."))
+    lines += ["  " + reason for reason in result.get("reasons", [])]
     return lines

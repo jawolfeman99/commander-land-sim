@@ -115,6 +115,10 @@
    "Rhystic Study",
    "Smothering Tithe",
    "Teferi's Protection"
+  ],
+  "reasons": [
+   "Not Bracket 3: it allows 3 Game Changers; you have 4 (Cyclonic Rift, Rhystic Study, Smothering Tithe, Teferi's Protection).",
+   "Not Brackets 1-2: they allow no Game Changers; you have 4 (Cyclonic Rift, Rhystic Study, Smothering Tithe, Teferi's Protection)."
   ]
  },
  "not_found": [],

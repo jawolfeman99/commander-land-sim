@@ -455,6 +455,26 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Berserker"
  },
+ "Alisaie Leveilleur": {
+  "cmc": 3.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{W}",
+    "oracle_text": "Partner with Alphinaud Leveilleur (When this creature enters, target player may put Alphinaud Leveilleur into their hand from their library, then shuffle.)\nFirst strike\nDualcast — The second spell you cast each turn costs {2} less to cast.",
+    "type_line": "Legendary Creature — Elf Wizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{W}",
+  "name": "Alisaie Leveilleur",
+  "oracle_text": "Partner with Alphinaud Leveilleur (When this creature enters, target player may put Alphinaud Leveilleur into their hand from their library, then shuffle.)\nFirst strike\nDualcast — The second spell you cast each turn costs {2} less to cast.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Elf Wizard"
+ },
  "All That Glitters": {
   "cmc": 2.0,
   "color_identity": [
@@ -474,6 +494,26 @@
   "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each artifact and/or enchantment you control.",
   "produced_mana": [],
   "type_line": "Enchantment — Aura"
+ },
+ "Alphinaud Leveilleur": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Partner with Alisaie Leveilleur (When this creature enters, target player may put Alisaie Leveilleur into their hand from their library, then shuffle.)\nVigilance\nEukrasia — Whenever you cast your second spell each turn, draw a card.",
+    "type_line": "Legendary Creature — Elf Wizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Alphinaud Leveilleur",
+  "oracle_text": "Partner with Alisaie Leveilleur (When this creature enters, target player may put Alisaie Leveilleur into their hand from their library, then shuffle.)\nVigilance\nEukrasia — Whenever you cast your second spell each turn, draw a card.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Elf Wizard"
  },
  "Altar of Dementia": {
   "cmc": 2.0,
@@ -1328,6 +1368,26 @@
   ],
   "type_line": "Land — Swamp Mountain"
  },
+ "Baird, Steward of Argive": {
+  "cmc": 4.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{W}{W}",
+    "oracle_text": "Vigilance\nCreatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.",
+    "type_line": "Legendary Creature — Human Soldier"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{W}{W}",
+  "name": "Baird, Steward of Argive",
+  "oracle_text": "Vigilance\nCreatures can't attack you or planeswalkers you control unless their controller pays {1} for each of those creatures.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Soldier"
+ },
  "Bala Ged Recovery": {
   "cmc": 3.0,
   "color_identity": [
@@ -1506,6 +1566,26 @@
    "W"
   ],
   "type_line": "Land"
+ },
+ "Baxter, Fly in the Ointment": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Whenever Baxter enters or attacks, each creature you control with a counter on it gains flying until end of turn.\nWhenever you draw a card, put a +1/+1 counter on Baxter.",
+    "type_line": "Legendary Creature — Insect Mutant Scientist"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Baxter, Fly in the Ointment",
+  "oracle_text": "Whenever Baxter enters or attacks, each creature you control with a counter on it gains flying until end of turn.\nWhenever you draw a card, put a +1/+1 counter on Baxter.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Insect Mutant Scientist"
  },
  "Bear Umbra": {
   "cmc": 4.0,
@@ -2472,6 +2552,60 @@
   ],
   "type_line": "Land — Forest Island"
  },
+ "Bridgeworks Battle": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)",
+    "type_line": "Sorcery"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "modal_dfc",
+  "mana_cost": "{2}{G}",
+  "name": "Bridgeworks Battle // Tanglespan Bridgeworks",
+  "oracle_text": "Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.) // As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+  "produced_mana": [
+   "G"
+  ],
+  "type_line": "Sorcery // Land"
+ },
+ "Bridgeworks Battle / Tanglespan Bridgeworks": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}",
+    "oracle_text": "Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)",
+    "type_line": "Sorcery"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "modal_dfc",
+  "mana_cost": "{2}{G}",
+  "name": "Bridgeworks Battle // Tanglespan Bridgeworks",
+  "oracle_text": "Target creature you control gets +2/+2 until end of turn. It fights up to one target creature you don't control. (Each deals damage equal to its power to the other.) // As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+  "produced_mana": [
+   "G"
+  ],
+  "type_line": "Sorcery // Land"
+ },
  "Brimstone Roundup": {
   "cmc": 2.0,
   "color_identity": [
@@ -3103,6 +3237,26 @@
   "produced_mana": [],
   "type_line": "Sorcery"
  },
+ "Champion of Lambholt": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{G}",
+    "oracle_text": "Creatures with power less than this creature's power can't block creatures you control.\nWhenever another creature you control enters, put a +1/+1 counter on this creature.",
+    "type_line": "Creature — Human Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}{G}",
+  "name": "Champion of Lambholt",
+  "oracle_text": "Creatures with power less than this creature's power can't block creatures you control.\nWhenever another creature you control enters, put a +1/+1 counter on this creature.",
+  "produced_mana": [],
+  "type_line": "Creature — Human Warrior"
+ },
  "Changeling Outcast": {
   "cmc": 1.0,
   "color_identity": [
@@ -3202,6 +3356,26 @@
   "oracle_text": "Target creature gains trample until end of turn.\nDraw a card.",
   "produced_mana": [],
   "type_line": "Instant"
+ },
+ "Chocobo Knights": {
+  "cmc": 4.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{W}",
+    "oracle_text": "Whenever you attack, creatures you control with counters on them gain double strike until end of turn.",
+    "type_line": "Creature — Human Knight"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{W}",
+  "name": "Chocobo Knights",
+  "oracle_text": "Whenever you attack, creatures you control with counters on them gain double strike until end of turn.",
+  "produced_mana": [],
+  "type_line": "Creature — Human Knight"
  },
  "Choose Your Weapon": {
   "cmc": 3.0,
@@ -4203,6 +4377,31 @@
   "produced_mana": [],
   "type_line": "Instant"
  },
+ "Daily Bugle Building": {
+  "cmc": 0.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\nSmear Campaign — {1}, {T}: Target legendary creature gains menace until end of turn. Activate only as a sorcery.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Daily Bugle Building",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\nSmear Campaign — {1}, {T}: Target legendary creature gains menace until end of turn. Activate only as a sorcery.",
+  "produced_mana": [
+   "B",
+   "C",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "type_line": "Land"
+ },
  "Damning Verdict": {
   "cmc": 5.0,
   "color_identity": [
@@ -4706,6 +4905,30 @@
   "produced_mana": [],
   "type_line": "Creature — Dragon Wurm"
  },
+ "Deserted Beach": {
+  "cmc": 0.0,
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {W} or {U}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Deserted Beach",
+  "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {W} or {U}.",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "type_line": "Land"
+ },
  "Deserted Temple": {
   "cmc": 0.0,
   "color_identity": [],
@@ -4812,6 +5035,60 @@
   "oracle_text": "Destroy target artifact, enchantment, or land. If a land was destroyed this way, its controller may search their library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. Otherwise, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.\nFlashback {3}{R}{G}",
   "produced_mana": [],
   "type_line": "Sorcery"
+ },
+ "Disciple of Freyalise": {
+  "cmc": 6.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}{G}{G}",
+    "oracle_text": "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.",
+    "type_line": "Creature — Elf Druid"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "modal_dfc",
+  "mana_cost": "{3}{G}{G}{G}",
+  "name": "Disciple of Freyalise // Garden of Freyalise",
+  "oracle_text": "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power. // As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+  "produced_mana": [
+   "G"
+  ],
+  "type_line": "Creature — Elf Druid // Land"
+ },
+ "Disciple of Freyalise / Garden of Freyalise": {
+  "cmc": 6.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}{G}{G}",
+    "oracle_text": "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.",
+    "type_line": "Creature — Elf Druid"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "modal_dfc",
+  "mana_cost": "{3}{G}{G}{G}",
+  "name": "Disciple of Freyalise // Garden of Freyalise",
+  "oracle_text": "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power. // As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}.",
+  "produced_mana": [
+   "G"
+  ],
+  "type_line": "Creature — Elf Druid // Land"
  },
  "Dispatch": {
   "cmc": 1.0,
@@ -5189,6 +5466,26 @@
   "oracle_text": "Flying\nAt the beginning of combat on your turn, choose up to one —\n• Tap target creature.\n• Target creature doesn't untap during its controller's next untap step.",
   "produced_mana": [],
   "type_line": "Creature — Spirit"
+ },
+ "Dreamtide Whale": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhenever a player casts their second spell each turn, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "type_line": "Creature — Whale"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Dreamtide Whale",
+  "oracle_text": "Vanishing 2 (This creature enters with two time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhenever a player casts their second spell each turn, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "produced_mana": [],
+  "type_line": "Creature — Whale"
  },
  "Drowned Catacomb": {
   "cmc": 0.0,
@@ -6893,6 +7190,31 @@
   "produced_mana": [],
   "type_line": "Instant"
  },
+ "Flooded Grove": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{T}: Add {C}.\n{G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Flooded Grove",
+  "oracle_text": "{T}: Add {C}.\n{G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}.",
+  "produced_mana": [
+   "C",
+   "G",
+   "U"
+  ],
+  "type_line": "Land"
+ },
  "Flooded Strand": {
   "cmc": 0.0,
   "color_identity": [],
@@ -7656,6 +7978,24 @@
   "produced_mana": [],
   "type_line": "Instant"
  },
+ "Giggling Skitterspike": {
+  "cmc": 4.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}",
+    "oracle_text": "Indestructible\nWhenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.\n{5}: Monstrosity 5. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)",
+    "type_line": "Artifact Creature — Toy"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}",
+  "name": "Giggling Skitterspike",
+  "oracle_text": "Indestructible\nWhenever this creature attacks, blocks, or becomes the target of a spell, it deals damage equal to its power to each opponent.\n{5}: Monstrosity 5. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)",
+  "produced_mana": [],
+  "type_line": "Artifact Creature — Toy"
+ },
  "Gilded Lotus": {
   "cmc": 5.0,
   "color_identity": [],
@@ -7799,6 +8139,26 @@
   "mana_cost": "{3}{U}",
   "name": "Glen Elendra Archmage",
   "oracle_text": "Flying\n{U}, Sacrifice this creature: Counter target noncreature spell.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+  "produced_mana": [],
+  "type_line": "Creature — Faerie Wizard"
+ },
+ "Glen Elendra Guardian": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Flash\nFlying\nThis creature enters with a -1/-1 counter on it.\n{1}{U}, Remove a counter from this creature: Counter target noncreature spell. Its controller draws a card.",
+    "type_line": "Creature — Faerie Wizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Glen Elendra Guardian",
+  "oracle_text": "Flash\nFlying\nThis creature enters with a -1/-1 counter on it.\n{1}{U}, Remove a counter from this creature: Counter target noncreature spell. Its controller draws a card.",
   "produced_mana": [],
   "type_line": "Creature — Faerie Wizard"
  },
@@ -8419,6 +8779,92 @@
   ],
   "type_line": "Legendary Creature — Elf Druid Scout"
  },
+ "Gyre Sage": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\n{T}: Add {G} for each +1/+1 counter on this creature.",
+    "type_line": "Creature — Elf Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Gyre Sage",
+  "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\n{T}: Add {G} for each +1/+1 counter on this creature.",
+  "produced_mana": [
+   "G"
+  ],
+  "type_line": "Creature — Elf Druid"
+ },
+ "Hadana's Climb": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{U}",
+    "oracle_text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has three or more +1/+1 counters on it, transform Hadana's Climb.",
+    "type_line": "Legendary Enchantment"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "(Transforms from Hadana's Climb.)\n{T}: Add one mana of any color.\n{1}{G}{U}, {T}: Target creature you control gains flying and gets +X/+X until end of turn, where X is its power.",
+    "type_line": "Legendary Land"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{1}{G}{U}",
+  "name": "Hadana's Climb // Winged Temple of Orazca",
+  "oracle_text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has three or more +1/+1 counters on it, transform Hadana's Climb. // (Transforms from Hadana's Climb.)\n{T}: Add one mana of any color.\n{1}{G}{U}, {T}: Target creature you control gains flying and gets +X/+X until end of turn, where X is its power.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "type_line": "Legendary Enchantment // Legendary Land"
+ },
+ "Hadana's Climb / Winged Temple of Orazca": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{U}",
+    "oracle_text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has three or more +1/+1 counters on it, transform Hadana's Climb.",
+    "type_line": "Legendary Enchantment"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "(Transforms from Hadana's Climb.)\n{T}: Add one mana of any color.\n{1}{G}{U}, {T}: Target creature you control gains flying and gets +X/+X until end of turn, where X is its power.",
+    "type_line": "Legendary Land"
+   }
+  ],
+  "layout": "transform",
+  "mana_cost": "{1}{G}{U}",
+  "name": "Hadana's Climb // Winged Temple of Orazca",
+  "oracle_text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has three or more +1/+1 counters on it, transform Hadana's Climb. // (Transforms from Hadana's Climb.)\n{T}: Add one mana of any color.\n{1}{G}{U}, {T}: Target creature you control gains flying and gets +X/+X until end of turn, where X is its power.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "type_line": "Legendary Enchantment // Legendary Land"
+ },
  "Haldan, Avid Arcanist": {
   "cmc": 3.0,
   "color_identity": [
@@ -8739,6 +9185,32 @@
   "oracle_text": "Whenever one or more +1/+1 counters are put on this creature, you may create a 4/4 green Beast creature token.",
   "produced_mana": [],
   "type_line": "Creature — Beast"
+ },
+ "Herd Heirloom": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell.\n{T}: Until end of turn, target creature you control with power 4 or greater gains trample and \"Whenever this creature deals combat damage to a player, draw a card.\"",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Herd Heirloom",
+  "oracle_text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell.\n{T}: Until end of turn, target creature you control with power 4 or greater gains trample and \"Whenever this creature deals combat damage to a player, draw a card.\"",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "type_line": "Artifact"
  },
  "Heroic Intervention": {
   "cmc": 2.0,
@@ -9097,6 +9569,60 @@
   "oracle_text": "Whenever this creature enters or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature. // Trample\nWhenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
   "produced_mana": [],
   "type_line": "Creature — Human Werewolf // Creature — Werewolf"
+ },
+ "Hydroelectric Specimen": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Flash\nWhen this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature.",
+    "type_line": "Creature — Weird"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "modal_dfc",
+  "mana_cost": "{2}{U}",
+  "name": "Hydroelectric Specimen // Hydroelectric Laboratory",
+  "oracle_text": "Flash\nWhen this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature. // As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.",
+  "produced_mana": [
+   "U"
+  ],
+  "type_line": "Creature — Weird // Land"
+ },
+ "Hydroelectric Specimen / Hydroelectric Laboratory": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Flash\nWhen this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature.",
+    "type_line": "Creature — Weird"
+   },
+   {
+    "mana_cost": "",
+    "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "modal_dfc",
+  "mana_cost": "{2}{U}",
+  "name": "Hydroelectric Specimen // Hydroelectric Laboratory",
+  "oracle_text": "Flash\nWhen this creature enters, you may change the target of target instant or sorcery spell with a single target to this creature. // As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}.",
+  "produced_mana": [
+   "U"
+  ],
+  "type_line": "Creature — Weird // Land"
  },
  "Hydroid Krasis": {
   "cmc": 2.0,
@@ -10339,6 +10865,27 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — God Hero Villain"
  },
+ "Kimahri, Valiant Guardian": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}{U}",
+    "oracle_text": "Vigilance\nRonso Rage — At the beginning of combat on your turn, put a +1/+1 counter on Kimahri and tap target creature an opponent controls. Then you may have Kimahri become a copy of that creature, except its name is Kimahri, Valiant Guardian and it has vigilance and this ability.",
+    "type_line": "Legendary Creature — Cat Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}{U}",
+  "name": "Kimahri, Valiant Guardian",
+  "oracle_text": "Vigilance\nRonso Rage — At the beginning of combat on your turn, put a +1/+1 counter on Kimahri and tap target creature an opponent controls. Then you may have Kimahri become a copy of that creature, except its name is Kimahri, Valiant Guardian and it has vigilance and this ability.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Cat Warrior"
+ },
  "Kindred Discovery": {
   "cmc": 5.0,
   "color_identity": [
@@ -10994,6 +11541,26 @@
   ],
   "type_line": "Land"
  },
+ "Loading Zone": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}",
+    "oracle_text": "If one or more counters would be put on a creature, Spacecraft, or Planet you control, twice that many of each of those kinds of counters are put on it instead.\nWarp {G} (You may cast this card from your hand for its warp cost. Exile this enchantment at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "name": "Loading Zone",
+  "oracle_text": "If one or more counters would be put on a creature, Spacecraft, or Planet you control, twice that many of each of those kinds of counters are put on it instead.\nWarp {G} (You may cast this card from your hand for its warp cost. Exile this enchantment at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+  "produced_mana": [],
+  "type_line": "Enchantment"
+ },
  "Loki, God of Mischief": {
   "cmc": 2.0,
   "color_identity": [
@@ -11123,6 +11690,26 @@
   "produced_mana": [],
   "type_line": "Creature — Beast Noble // Sorcery — Adventure"
  },
+ "Lulu, Stern Guardian": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Whenever an opponent attacks you, choose target creature attacking you. Put a stun counter on that creature.\n{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "type_line": "Legendary Creature — Human Wizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Lulu, Stern Guardian",
+  "oracle_text": "Whenever an opponent attacks you, choose target creature attacking you. Put a stun counter on that creature.\n{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Wizard"
+ },
  "Lumbering Falls": {
   "cmc": 0.0,
   "color_identity": [
@@ -11232,6 +11819,26 @@
    "R"
   ],
   "type_line": "Land"
+ },
+ "Lyla, Holographic Assistant": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Whenever you draw a card, put a +1/+1 counter on target creature.",
+    "type_line": "Legendary Artifact Creature — Illusion Advisor"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Lyla, Holographic Assistant",
+  "oracle_text": "Whenever you draw a card, put a +1/+1 counter on target creature.",
+  "produced_mana": [],
+  "type_line": "Legendary Artifact Creature — Illusion Advisor"
  },
  "Lyra Dawnbringer": {
   "cmc": 5.0,
@@ -11548,6 +12155,27 @@
   "oracle_text": "Marath enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it.\n{X}, Remove X +1/+1 counters from Marath: Choose one —\n• Put X +1/+1 counters on target creature. X can't be 0.\n• Marath deals X damage to any target. X can't be 0.\n• Create an X/X green Elemental creature token. X can't be 0.",
   "produced_mana": [],
   "type_line": "Legendary Creature — Elemental Beast"
+ },
+ "Marcus, Mutant Mayor": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}{U}",
+    "oracle_text": "Vigilance, trample\nWhenever a creature you control deals combat damage to a player, draw a card if that creature has a +1/+1 counter on it. If it doesn't, put a +1/+1 counter on it.",
+    "type_line": "Legendary Creature — Mutant Advisor"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}{U}",
+  "name": "Marcus, Mutant Mayor",
+  "oracle_text": "Vigilance, trample\nWhenever a creature you control deals combat damage to a player, draw a card if that creature has a +1/+1 counter on it. If it doesn't, put a +1/+1 counter on it.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Mutant Advisor"
  },
  "Mari, the Killing Quill": {
   "cmc": 3.0,
@@ -12534,6 +13162,27 @@
   "produced_mana": [],
   "type_line": "Creature — Elemental"
  },
+ "Mutational Advantage": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G",
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{U}",
+    "oracle_text": "Permanents you control with counters on them gain hexproof and indestructible until end of turn. Prevent all damage that would be dealt to those permanents this turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}{U}",
+  "name": "Mutational Advantage",
+  "oracle_text": "Permanents you control with counters on them gain hexproof and indestructible until end of turn. Prevent all damage that would be dealt to those permanents this turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "produced_mana": [],
+  "type_line": "Instant"
+ },
  "Mutavault": {
   "cmc": 0.0,
   "color_identity": [],
@@ -13167,6 +13816,26 @@
   ],
   "type_line": "Legendary Land"
  },
+ "O'aka, Traveling Merchant": {
+  "cmc": 2.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{U}",
+    "oracle_text": "{T}, Remove a counter from a nonland permanent you control: Draw a card.",
+    "type_line": "Legendary Creature — Human Citizen"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "name": "O'aka, Traveling Merchant",
+  "oracle_text": "{T}, Remove a counter from a nonland permanent you control: Draw a card.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Citizen"
+ },
  "Obscura Storefront": {
   "cmc": 0.0,
   "color_identity": [],
@@ -13184,6 +13853,26 @@
   "oracle_text": "When this land enters, sacrifice it. When you do, search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle and you gain 1 life.",
   "produced_mana": [],
   "type_line": "Land"
+ },
+ "Observed Stasis": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Flash\nEnchant creature an opponent controls\nWhen this Aura enters, remove enchanted creature from combat. Then draw a card for each tapped creature its controller controls.\nEnchanted creature loses all abilities and can't attack or block.",
+    "type_line": "Enchantment — Aura"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Observed Stasis",
+  "oracle_text": "Flash\nEnchant creature an opponent controls\nWhen this Aura enters, remove enchanted creature from combat. Then draw a card for each tapped creature its controller controls.\nEnchanted creature loses all abilities and can't attack or block.",
+  "produced_mana": [],
+  "type_line": "Enchantment — Aura"
  },
  "Oko, Thief of Crowns": {
   "cmc": 3.0,
@@ -13822,6 +14511,26 @@
   ],
   "type_line": "Artifact"
  },
+ "Perch Protection": {
+  "cmc": 6.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{W}{W}",
+    "oracle_text": "Gift an extra turn (You may promise an opponent a gift as you cast this spell. If you do, they take an extra turn after this one.)\nCreate four 2/2 blue Bird creature tokens with flying. If the gift was promised, all permanents you control phase out, and until your next turn, your life total can't change and you gain protection from everything.\nExile Perch Protection.",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{W}{W}",
+  "name": "Perch Protection",
+  "oracle_text": "Gift an extra turn (You may promise an opponent a gift as you cast this spell. If you do, they take an extra turn after this one.)\nCreate four 2/2 blue Bird creature tokens with flying. If the gift was promised, all permanents you control phase out, and until your next turn, your life total can't change and you gain protection from everything.\nExile Perch Protection.",
+  "produced_mana": [],
+  "type_line": "Instant"
+ },
  "Petrified Field": {
   "cmc": 0.0,
   "color_identity": [],
@@ -14090,6 +14799,26 @@
   "produced_mana": [],
   "type_line": "Land"
  },
+ "Pollywog Prodigy": {
+  "cmc": 2.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{U}",
+    "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever an opponent casts a noncreature spell with mana value less than this creature's power, draw a card.",
+    "type_line": "Creature — Frog Wizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}",
+  "name": "Pollywog Prodigy",
+  "oracle_text": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever an opponent casts a noncreature spell with mana value less than this creature's power, draw a card.",
+  "produced_mana": [],
+  "type_line": "Creature — Frog Wizard"
+ },
  "Ponder": {
   "cmc": 1.0,
   "color_identity": [
@@ -14352,6 +15081,26 @@
   "produced_mana": [],
   "type_line": "Legendary Enchantment"
  },
+ "Promise of Loyalty": {
+  "cmc": 5.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{W}",
+    "oracle_text": "Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{W}",
+  "name": "Promise of Loyalty",
+  "oracle_text": "Each player puts a vow counter on a creature they control and sacrifices the rest. Each of those creatures can't attack you or planeswalkers you control for as long as it has a vow counter on it.",
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
  "Propaganda": {
   "cmc": 3.0,
   "color_identity": [
@@ -14613,6 +15362,26 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Avatar Wizard"
  },
+ "Radstorm": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Storm (When you cast this spell, copy it for each spell cast before it this turn.)\nProliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Radstorm",
+  "oracle_text": "Storm (When you cast this spell, copy it for each spell cast before it this turn.)\nProliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "produced_mana": [],
+  "type_line": "Instant"
+ },
  "Raffine's Tower": {
   "cmc": 0.0,
   "color_identity": [
@@ -14823,6 +15592,26 @@
   "oracle_text": "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token.",
   "produced_mana": [],
   "type_line": "Instant"
+ },
+ "Ray Fillet, Wave Warrior": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Flying\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever a creature you control with a counter on it deals combat damage to a player, draw a card.",
+    "type_line": "Legendary Creature — Fish Mutant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Ray Fillet, Wave Warrior",
+  "oracle_text": "Flying\nEvolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever a creature you control with a counter on it deals combat damage to a player, draw a card.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Fish Mutant"
  },
  "Razorverge Thicket": {
   "cmc": 0.0,
@@ -15508,6 +16297,26 @@
   "produced_mana": [],
   "type_line": "Enchantment"
  },
+ "Rikku, Resourceful Guardian": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Whenever you put one or more counters on a creature, until end of turn, that creature can't be blocked by creatures your opponents control.\nSteal — {1}, {T}: Move a counter from target creature an opponent controls onto target creature you control. Activate only as a sorcery.",
+    "type_line": "Legendary Creature — Human Artificer"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Rikku, Resourceful Guardian",
+  "oracle_text": "Whenever you put one or more counters on a creature, until end of turn, that creature can't be blocked by creatures your opponents control.\nSteal — {1}, {T}: Move a counter from target creature an opponent controls onto target creature you control. Activate only as a sorcery.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Artificer"
+ },
  "Ring of Unity": {
   "cmc": 7.0,
   "color_identity": [],
@@ -15970,6 +16779,30 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Avatar Horror"
  },
+ "Savannah": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "({T}: Add {G} or {W}.)",
+    "type_line": "Land — Forest Plains"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Savannah",
+  "oracle_text": "({T}: Add {G} or {W}.)",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "type_line": "Land — Forest Plains"
+ },
  "Scalding Tarn": {
   "cmc": 0.0,
   "color_identity": [],
@@ -16129,6 +16962,30 @@
    "U"
   ],
   "type_line": "Sorcery // Land"
+ },
+ "Sea of Clouds": {
+  "cmc": 0.0,
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {U}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Sea of Clouds",
+  "oracle_text": "This land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {U}.",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "type_line": "Land"
  },
  "Seachrome Coast": {
   "cmc": 0.0,
@@ -17149,6 +18006,26 @@
    "C"
   ],
   "type_line": "Land"
+ },
+ "Skatewing Spy": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "{5}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nEach creature you control with a +1/+1 counter on it has flying.",
+    "type_line": "Creature — Vedalken Rogue Mutant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Skatewing Spy",
+  "oracle_text": "{5}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nEach creature you control with a +1/+1 counter on it has flying.",
+  "produced_mana": [],
+  "type_line": "Creature — Vedalken Rogue Mutant"
  },
  "Skullclamp": {
   "cmc": 1.0,
@@ -18277,6 +19154,30 @@
   "produced_mana": [],
   "type_line": "Artifact Creature — Golem"
  },
+ "Sungrass Prairie": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "{1}, {T}: Add {G}{W}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Sungrass Prairie",
+  "oracle_text": "{1}, {T}: Add {G}{W}.",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "type_line": "Land"
+ },
  "Sunken Hollow": {
   "cmc": 0.0,
   "color_identity": [
@@ -19014,6 +19915,30 @@
   ],
   "type_line": "Land"
  },
+ "Temple of Plenty": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {G} or {W}.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Temple of Plenty",
+  "oracle_text": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {G} or {W}.",
+  "produced_mana": [
+   "G",
+   "W"
+  ],
+  "type_line": "Land"
+ },
  "Temple of the False God": {
   "cmc": 0.0,
   "color_identity": [],
@@ -19524,6 +20449,26 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Time Lord Doctor"
  },
+ "The Unagi of Kyoshi Island": {
+  "cmc": 5.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}{U}",
+    "oracle_text": "Flash\nWard—Waterbend {4}. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}. They can tap their artifacts and creatures to help. Each one pays for {1}.)\nWhenever an opponent draws their second card each turn, you draw two cards.",
+    "type_line": "Legendary Creature — Serpent"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}{U}",
+  "name": "The Unagi of Kyoshi Island",
+  "oracle_text": "Flash\nWard—Waterbend {4}. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}. They can tap their artifacts and creatures to help. Each one pays for {1}.)\nWhenever an opponent draws their second card each turn, you draw two cards.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Serpent"
+ },
  "The Unluckiest Planeswalker": {
   "cmc": 3.0,
   "color_identity": [
@@ -19840,6 +20785,28 @@
   "oracle_text": "Flying\nWhen Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle.",
   "produced_mana": [],
   "type_line": "Legendary Creature — Dragon God"
+ },
+ "Tidus, Yuna's Guardian": {
+  "cmc": 3.0,
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{G}{W}{U}",
+    "oracle_text": "At the beginning of combat on your turn, you may move a counter from target creature you control onto a second target creature you control.\nCheer — Whenever one or more creatures you control with counters on them deal combat damage to a player, you may draw a card and proliferate. Do this only once each turn.",
+    "type_line": "Legendary Creature — Human Warrior"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}{W}{U}",
+  "name": "Tidus, Yuna's Guardian",
+  "oracle_text": "At the beginning of combat on your turn, you may move a counter from target creature you control onto a second target creature you control.\nCheer — Whenever one or more creatures you control with counters on them deal combat damage to a player, you may draw a card and proliferate. Do this only once each turn.",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Warrior"
  },
  "Time Vault": {
   "cmc": 2.0,
@@ -20371,6 +21338,30 @@
   "produced_mana": [],
   "type_line": "Enchantment"
  },
+ "Tundra": {
+  "cmc": 0.0,
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "({T}: Add {W} or {U}.)",
+    "type_line": "Land — Plains Island"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Tundra",
+  "oracle_text": "({T}: Add {W} or {U}.)",
+  "produced_mana": [
+   "U",
+   "W"
+  ],
+  "type_line": "Land — Plains Island"
+ },
  "Turntimber Symbiosis": {
   "cmc": 7.0,
   "color_identity": [
@@ -20397,6 +21388,26 @@
    "G"
   ],
   "type_line": "Sorcery // Land"
+ },
+ "Twenty-Toed Toad": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Your maximum hand size is twenty.\nWhenever you attack with two or more creatures, put a +1/+1 counter on this creature and draw a card.\nWhenever this creature attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.",
+    "type_line": "Creature — Frog Wizard"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Twenty-Toed Toad",
+  "oracle_text": "Your maximum hand size is twenty.\nWhenever you attack with two or more creatures, put a +1/+1 counter on this creature and draw a card.\nWhenever this creature attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.",
+  "produced_mana": [],
+  "type_line": "Creature — Frog Wizard"
  },
  "Tymna the Weaver": {
   "cmc": 3.0,
@@ -20910,6 +21921,32 @@
   "oracle_text": "Creatures you control have haste.\nCreatures your opponents control enter tapped.",
   "produced_mana": [],
   "type_line": "Legendary Creature — Phyrexian Praetor"
+ },
+ "Urban Retreat": {
+  "cmc": 0.0,
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "",
+    "oracle_text": "This land enters tapped.\n{T}: Add {G}, {W}, or {U}.\n{2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.",
+    "type_line": "Land"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "",
+  "name": "Urban Retreat",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}, {W}, or {U}.\n{2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.",
+  "produced_mana": [
+   "G",
+   "U",
+   "W"
+  ],
+  "type_line": "Land"
  },
  "Urborg, Tomb of Yawgmoth": {
   "cmc": 0.0,
@@ -21802,6 +22839,26 @@
   "produced_mana": [],
   "type_line": "Artifact"
  },
+ "Wear Down": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nDestroy target artifact or enchantment. If the gift was promised, instead destroy two target artifacts and/or enchantments.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Wear Down",
+  "oracle_text": "Gift a card (You may promise an opponent a gift as you cast this spell. If you do, they draw a card before its other effects.)\nDestroy target artifact or enchantment. If the gift was promised, instead destroy two target artifacts and/or enchantments.",
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
  "Weight Advantage": {
   "cmc": 0.0,
   "color_identity": [],
@@ -22028,6 +23085,26 @@
   "oracle_text": "Trample\nEnchantment spells you cast from your hand have cascade. (Whenever you cast an enchantment spell from your hand, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
   "produced_mana": [],
   "type_line": "Legendary Creature — Elemental Wolf"
+ },
+ "Windborn Muse": {
+  "cmc": 4.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{W}",
+    "oracle_text": "Flying\nCreatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+    "type_line": "Creature — Spirit"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{W}",
+  "name": "Windborn Muse",
+  "oracle_text": "Flying\nCreatures can't attack you unless their controller pays {2} for each creature they control that's attacking you.",
+  "produced_mana": [],
+  "type_line": "Creature — Spirit"
  },
  "Windfall": {
   "cmc": 3.0,
@@ -22488,6 +23565,34 @@
   "oracle_text": "Choose one —\n• Distract the Guard — Tap target creature.\n• Hide — Target creature you control gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
   "produced_mana": [],
   "type_line": "Instant"
+ },
+ "Yuna, Grand Summoner": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G",
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}{W}{U}",
+    "oracle_text": "Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it.\nWhenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.",
+    "type_line": "Legendary Creature — Human Cleric"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}{W}{U}",
+  "name": "Yuna, Grand Summoner",
+  "oracle_text": "Grand Summon — {T}: Add one mana of any color. When you next cast a creature spell this turn, that creature enters with two additional +1/+1 counters on it.\nWhenever another permanent you control is put into a graveyard from the battlefield, if it had one or more counters on it, you may put that number of +1/+1 counters on target creature.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "type_line": "Legendary Creature — Human Cleric"
  },
  "Zacama, Primal Calamity": {
   "cmc": 9.0,

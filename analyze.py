@@ -92,6 +92,9 @@ def main():
         raise SystemExit("None of the cards in this list were found on Scryfall. Is it a "
                          "decklist (one card per line, like \"1 Sol Ring\")?")
     commander = classify.find_commander(parsed, cards, args.commander)
+    if parsed.get("commander_from"):
+        log(f"Commander: {commander[0]}, taken from the {parsed['commander_from']} line (it's out "
+            f"of A-Z order and every card fits its colors). If that's wrong, use --commander.")
     commander_cards = [cards[name] for name in commander if name in cards]
     problem = classify.commander_problem(commander_cards)
     companion = classify.find_companion(parsed, cards, commander)
@@ -154,6 +157,9 @@ def main():
             + ("" if classify.fit_to(deck_profile, 99) is not deck_profile
                or deck_profile["cards"] < classify.MIN_CARDS
                else " The sims always play a 99-card library."))
+    if parsed.get("arena") and deck_profile["cards"] < expected - 1:
+        log("Note: this is an MTG Arena export, which leaves out cards that aren't on Arena "
+            "(often the commander too). Export as text or MTGO for the whole deck.")
     too_few = deck_profile["cards"] < classify.MIN_CARDS
     if too_few and not args.classify_only:
         log(f"Note: only {deck_profile['cards']} cards, too few to play as a Commander deck "

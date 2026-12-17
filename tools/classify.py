@@ -230,7 +230,7 @@ def lasting_mana(text):
             continue
         if "doesn't untap during your untap step" in text:
             continue                         # Mana Vault, Grim Monolith: one burst
-        if re.search(r"spend this mana only to (?:cast (?!creature spells)|activate)|"
+        if re.search(r"spend this mana only to (?:cast (?!(?:a )?creature spells?)|activate)|"
                      r"can't be spent to cast spells from your hand", ability):
             continue
         return True
@@ -645,7 +645,9 @@ def tap_mana(text):
         # (Gaea's Cradle, Nykthos, Selvala, Heart of the Wilds).
         grows = grows or bool(re.search(r"\badd [^.]*\b(?:for each|equal to|where x is)\b",
                                         effect))
-        if not re.search(r"\{[0-9wubrgcsx]\}", cost):
+        # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
+        # nets one mana, like any land.
+        if not re.search(r"\{[0-9wubrgcsx](?:/[wubrgp2])?\}", cost):
             most = max(most, mana_made(effect))
     return most, grows
 
@@ -804,7 +806,7 @@ def find_commander(parsed, cards, named=None):
         return parsed["commander"]
     blocks = parsed["blocks"]
     if len(blocks) < 2:
-        return []
+        return listed_first_or_last(parsed, cards)
     candidates = [[name for _, name in block] for block in reversed(blocks)
                   if sum(quantity for quantity, _ in block) <= 2
                   and all(name in cards for _, name in block)
@@ -813,7 +815,36 @@ def find_commander(parsed, cards, named=None):
     # Teysa) is the companion; it's the commander only if it's the sole choice.
     if len(candidates) > 1 and len(candidates[0]) == 1 and is_companion(cards[candidates[0][0]]):
         return candidates[1]
-    return candidates[0] if candidates else []
+    return candidates[0] if candidates else listed_first_or_last(parsed, cards)
+
+
+def listed_first_or_last(parsed, cards):
+    """Moxfield's export with set codes puts the commander on the first line,
+    not set apart ("1 Ms. Bumbleflower (BLC) 3", then the 99 in A-Z order).
+    Taken as the commander only if the list is exactly 100 cards, the rest are
+    in alphabetical order and it isn't, it can be a commander, and every other
+    card fits its colors. The same for the last line. Sets
+    parsed["commander_from"] so the report can say it was a guess."""
+    entries = [(quantity, name) for block in parsed["blocks"] for quantity, name in block]
+    if sum(quantity for quantity, _ in entries) != 100 or len(entries) < 3:
+        return []
+
+    def in_order(names):
+        keys = [name.lower() for name in names]
+        return sum(a > b for a, b in zip(keys, keys[1:])) <= 1
+
+    names = [name for _, name in entries]
+    for position, name, rest in (("first", names[0], names[1:]), ("last", names[-1], names[:-1])):
+        out_of_place = (name.lower() > rest[0].lower() if position == "first"
+                        else name.lower() < rest[-1].lower())
+        if not (out_of_place and in_order(rest) and name in cards
+                and can_command(cards[name])):
+            continue
+        identity = set(cards[name]["color_identity"])
+        if all(set(cards[other]["color_identity"]) <= identity for other in rest if other in cards):
+            parsed["commander_from"] = position
+            return [name]
+    return []
 
 
 def find_companion(parsed, cards, commander):

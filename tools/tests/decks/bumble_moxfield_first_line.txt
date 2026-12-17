@@ -1,0 +1,124 @@
+1 Ms. Bumbleflower (BLC) 3
+1 Adarkar Wastes (BLC) 291
+1 Alisaie Leveilleur (FIC) 9
+1 Alphinaud Leveilleur (FIC) 33
+1 Ancient Tomb (PLST) TMP-315
+1 Baird, Steward of Argive (BLC) 135
+1 Baxter, Fly in the Ointment (TMC) 10
+1 Birds of Paradise (BLC) 81 *F*
+1 Branching Evolution (PIP) 195
+1 Bridgeworks Battle / Tanglespan Bridgeworks (MH3) 249
+1 Brushland (BLC) 295
+1 Castle Garenbrig (ELD) 240
+1 Champion of Lambholt (C16) 144
+1 Chocobo Knights (FIC) 12
+1 City of Brass (CHR) 112
+1 Collective Resistance (MH3) 147
+1 Command Tower (CMR) 350
+1 Daily Bugle Building (SPM) 179
+1 Damning Verdict (NCC) 15
+1 Dawn's Truce (PBLB) 9p
+1 Deserted Beach (MID) 281
+1 Devoted Druid (NCC) 286
+1 Disciple of Freyalise / Garden of Freyalise (MH3) 250
+1 Dreamtide Whale (MH3) 450
+1 Evolution Sage (ZNC) 65
+1 Evolution Witness (MH3) 151
+1 Exotic Orchard (WHO) 276
+1 Fabled Passage (M21) 246
+1 Farseek (M13) 170
+1 Fathom Mage (FIC) 325
+1 Flooded Grove (BLC) 304
+2 Forest (AKH) 254
+1 Forgotten Ancient (BLC) 217
+1 Generous Gift (CMM) 624
+1 Ghostly Prison (C16) 66
+1 Giggling Skitterspike (DSC) 66
+1 Glacial Fortress (BLC) 307
+1 Glen Elendra Guardian (ECL) 51
+1 Gyre Sage (FIC) 306
+1 Hadana's Climb / Winged Temple of Orazca (RIX) 158
+1 Hardened Scales (PKTK) 133p
+1 Herald of Secret Streams (LCC) 158
+1 Herd Heirloom (TDM) 347
+1 Hinterland Harbor (PIP) 267
+1 Hydroelectric Specimen / Hydroelectric Laboratory (MH3) 240
+1 Incubation Druid (C21) 195
+1 Inspiring Call (JMP) 404
+2 Island (AKH) 251
+1 Jolrael, Mwonvuli Recluse (BLC) 225
+1 Kalonian Hydra (BLC) 226
+1 Kimahri, Valiant Guardian (FIC) 85
+1 Loading Zone (EOE) 196
+1 Lulu, Stern Guardian (FIC) 38
+1 Lyla, Holographic Assistant (SPE) 7 *F*
+1 Marcus, Mutant Mayor (PIP) 109
+1 Mutational Advantage (PIP) 111
+1 O'aka, Traveling Merchant (FIC) 39
+1 Observed Stasis (FIC) 40
+1 Path to Exile (ACR) 81
+1 Perch Protection (BLC) 47
+1 Pir, Imaginative Rascal (BBD) 11
+1 Plains (AKH) 250
+1 Pollywog Prodigy (BLC) 50
+1 Promise of Loyalty (BLC) 148
+1 Propaganda (ACR) 85
+1 Psychosis Crawler (BLC) 282
+1 Radstorm (PIP) 37
+1 Ray Fillet, Wave Warrior (TMC) 14
+1 Rejuvenating Springs (CMR) 354
+1 Reliquary Tower (M13) 227
+1 Rhystic Study (PCY) 45
+1 Rikku, Resourceful Guardian (FIC) 41
+1 Savannah (3ED) 285
+1 Scrawling Crawler (FDN) 354
+1 Sea of Clouds (CLB) 360
+1 Seaside Citadel (BLC) 329
+1 Skatewing Spy (RNA) 52
+1 Skycloud Expanse (BLC) 332
+1 Sol Ring (C13) 259
+1 Spara's Headquarters (SNC) 355
+1 Sungrass Prairie (MOC) 427
+1 Sunpetal Grove (PIP) 297
+1 Swords to Plowshares (MOC) 211
+1 Teferi's Protection (SLD) 1691
+1 Temple of Mystery (PIP) 308
+1 Temple of Plenty (PIP) 309
+1 Terramorphic Expanse (HOP) 139
+1 The Unagi of Kyoshi Island (TLA) 319
+1 Tidus, Yuna's Guardian (FIC) 5
+1 Toothy, Imaginary Friend (BBD) 12
+1 Tropical Island (3ED) 288
+1 Tundra (3ED) 289
+1 Twenty-Toed Toad (BLC) 16
+1 Urban Retreat (SPM) 283 *F*
+1 Wear Down (BLB) 203
+1 Windborn Muse (MKC) 92
+1 Yavimaya Coast (BLC) 355
+1 Yuna, Grand Summoner (FIC) 8
+
+SIDEBOARD:
+1 Adamantium Bonding Tank (SLD) 1741
+1 Body of Knowledge (BLC) 163
+1 Brainstorm (DSC) 113
+1 Chasm Skulker (BLC) 164
+1 Cultivate (DMC) 130
+1 Family's Favor (NCC) 59
+1 Glenn, the Voice of Calm (SLD) 145 *F*
+1 Homunculus Horde (FDN) 308 *F*
+1 Hoofprints of the Stag (NCC) 203
+1 Kros, Defense Contractor (NCC) 7
+1 Kwain, Itinerant Meddler (BLC) 254
+1 Long River's Pull (BLB) 58
+1 Loran of the Third Path (BLC) 143
+1 Luminarch Aspirant (NCC) 205
+1 Mr. Foxglove (BLC) 42
+1 Nerd Rage (PIP) 34
+1 Peerless Recycling (BLB) 188
+1 Rishkar, Peema Renegade (MOC) 310
+1 Steelbane Hydra (ELD) 322
+1 Struggle for Project Purity (PIP) 39
+1 Sunscorch Regent (BLC) 158
+1 The Great Henge (ELD) 161
+1 Thrummingbird (ONE) 288
+1 Wakandan Skyscraper (SLD) 1751

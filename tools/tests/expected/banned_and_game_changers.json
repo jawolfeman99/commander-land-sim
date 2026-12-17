@@ -309,6 +309,11 @@
    "Underworld Breach",
    "Vampiric Tutor",
    "Worldly Tutor"
+  ],
+  "reasons": [
+   "Not Bracket 4: it allows 6 Game Changers; you have 59 (all listed above); it allows 3 Permanent Fast Mana; you have 12 (Ancient Tomb, Chrome Mox, Gaea's Cradle, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal, Serra's Sanctum).",
+   "Not Bracket 3: it allows 3 Game Changers; you have 59 (all listed above); Ancient Tomb, Chrome Mox, Gaea's Cradle, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal, Serra's Sanctum are Permanent Fast Mana, which it doesn't allow.",
+   "Not Brackets 1-2: they allow no Game Changers; you have 59 (all listed above)."
   ]
  },
  "not_found": [],
