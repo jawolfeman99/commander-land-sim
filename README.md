@@ -67,6 +67,17 @@ The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
 the numbers show.
 
+## New: check your own deck list
+
+The [`deck-check/`](deck-check/) folder reads the deck list you export from Moxfield or Archidekt, sorts every
+card into the sim's card kinds (looking cards up on Scryfall), and plays your deck next to the videos'
+typical deck:
+
+```
+cd deck-check
+python3 deckcheck.py mydeck.txt --sweep
+```
+
 ## New: should you keep a two-land hand?
 
 The [`two-land-hand/`](two-land-hand/) folder has the code behind our second video. Give it an opening hand and it

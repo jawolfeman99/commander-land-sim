@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 tools/card_cache.json
 tools/card_lists.json
+deck-check/card_cache.json
