@@ -39,8 +39,11 @@ The root `run_experiments.py` writes both `data/` and `charts/`; episode folders
 rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw/draw.py`. From the mana curve video on,
 `curve/curve.py` is the shared engine (`build_deck`, `keep_rule`, `mulligan`, `bottom_cards`, `play`, `Tally`,
 `deck_test`, `ramp_mix`/`draw_mix`/`curve_for`). Later folders (`slow-hand`, `solring`, `tapped`, `five-lands`,
-`bonus-01-*`, `bonus-04-*`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports from
-`slow-hand/slowhand.py`. These folders must stay side by side.
+`bonus-01-*`, `bonus-04-*`, `missing-color`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports
+from `slow-hand/slowhand.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
+real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
+of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
+`deck-check/` is an earlier standalone deck reader (curve engine only); `analyze.py` and `tools/` supersede it.
 
 **Changing `curve.py` affects every later episode's published numbers.** New behavior is added as opt-in parameters
 whose defaults reproduce the old results exactly (e.g. `tapped=`/`fetches=` in `build_deck`; `colors`, `tap_policy`,
@@ -72,7 +75,10 @@ get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curv
 as in the videos. The commander's own ability works the same way: `classify.commander_ability` sorts the commander
 like any card into `{"draws", "mana", "cast_draw"}`, and a defaulted `cmdr_ability=` on `play` (curve, card-draw,
 ramp) and every `deck_test`/`hand_test` that calls it applies it once the commander is cast (off = the videos'
-do-nothing commander; `analyze.py --no-commander-ability`). The classifier's rules are heuristics, and a fix for one card has broken others:
+do-nothing commander; `analyze.py --no-commander-ability`). The missing-color sim gets the deck's real lands:
+`classify.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
+into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=...)` (opt-in) uses them in place of
+the video's duals-and-basics split. The classifier's rules are heuristics, and a fix for one card has broken others:
 `tools/tests/check.py` replays the test decks in `tools/tests/decks/` offline (card data in `tools/tests/cards.json`)
 against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`.

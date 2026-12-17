@@ -124,6 +124,7 @@
   "avg": 2.6,
   "cantrip": 0,
   "cards": 99,
+  "colors": "WUG",
   "commander": 4,
   "commander_ability": {
    "draws": 1
@@ -151,6 +152,16 @@
   "engine": 10,
   "fetches": 0,
   "growth": 2,
+  "land_colors": {
+   "": 2,
+   "G": 4,
+   "U": 4,
+   "UG": 6,
+   "W": 4,
+   "WG": 5,
+   "WU": 6,
+   "WUG": 3
+  },
   "lands": 34,
   "pips": 3,
   "ramp": 11,

@@ -43,6 +43,7 @@
   "avg": 1.4545454545454546,
   "cantrip": 3,
   "cards": 42,
+  "colors": "UR",
   "commander": 6,
   "commander_ability": {
    "draws": 1
@@ -66,6 +67,11 @@
   "engine": 0,
   "fetches": 0,
   "growth": 0,
+  "land_colors": {
+   "R": 14,
+   "U": 14,
+   "UR": 3
+  },
   "lands": 31,
   "pips": 6,
   "ramp": 3,

@@ -120,6 +120,7 @@
   "avg": 3.0,
   "cantrip": 0,
   "cards": 99,
+  "colors": "UG",
   "commander": 4,
   "commander_ability": {
    "mana": 2
@@ -146,6 +147,12 @@
   "engine": 3,
   "fetches": 5,
   "growth": 1,
+  "land_colors": {
+   "": 27,
+   "G": 15,
+   "U": 15,
+   "UG": 25
+  },
   "lands": 82,
   "pips": 2,
   "ramp": 2,

@@ -67,7 +67,7 @@ def makes(c, deck_colors):
 # ---------------------------------------------------------------- the deck
 
 def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
-               ramp_color=None, draw_color=None, seed=0):
+               ramp_color=None, draw_color=None, seed=0, land_list=None):
     """Give curve.build_deck's 99 cards colors.
 
     colors      the commander's colors, e.g. "GU"
@@ -80,6 +80,10 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                 pips of their color (Cultivate-style "GG" cards are rare)
     ramp_color  color of dorks, Rampant Growth and Cultivate (default: first)
     draw_color  color of the draw spells and engines (default: last)
+    land_list   the colors each land makes, one string per land ("GU" for a
+                dual, "WG" in a four-color deck, "" for Rogue's Passage), in
+                place of duals and basics (added for analyze.py, which reads
+                them from a real deck). split still sets the spells' colors.
     """
     n = len(colors)
     split = list(split or [1] * n)
@@ -99,10 +103,15 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
         return out
 
     lands = [c for c in deck if c[0] == LAND]
-    if duals > len(lands):
-        raise ValueError("more duals than lands")
-    out = [(LAND, 0, colors)] * duals
-    out += [(LAND, 0, col) for col in deal_out(len(lands) - duals)]
+    if land_list is not None:
+        if len(land_list) != len(lands):
+            raise ValueError(f"land_list has {len(land_list)} lands, the deck {len(lands)}")
+        out = [(LAND, 0, made) for made in land_list]
+    else:
+        if duals > len(lands):
+            raise ValueError("more duals than lands")
+        out = [(LAND, 0, colors)] * duals
+        out += [(LAND, 0, col) for col in deal_out(len(lands) - duals)]
     spells = [c for c in deck if c[0] == SPELL]
     ngold = round(gold * len(spells)) if n > 1 else 0
     labels = [colors] * ngold + deal_out(len(spells) - ngold)

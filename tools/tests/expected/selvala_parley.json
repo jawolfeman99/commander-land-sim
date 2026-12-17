@@ -124,6 +124,7 @@
   "avg": 3.693548387096774,
   "cantrip": 0,
   "cards": 99,
+  "colors": "WG",
   "commander": 3,
   "commander_ability": {
    "draws": 1
@@ -153,6 +154,12 @@
   "engine": 6,
   "fetches": 0,
   "growth": 6,
+  "land_colors": {
+   "": 1,
+   "G": 17,
+   "W": 7,
+   "WG": 12
+  },
   "lands": 37,
   "pips": 2,
   "ramp": 22,

@@ -32,6 +32,7 @@
   "avg": 1.5,
   "cantrip": 0,
   "cards": 33,
+  "colors": "UG",
   "commander": 4,
   "commander_ability": {},
   "commander_ability_notes": [],
@@ -49,6 +50,11 @@
   "engine": 0,
   "fetches": 0,
   "growth": 0,
+  "land_colors": {
+   "": 15,
+   "U": 15,
+   "UG": 1
+  },
   "lands": 31,
   "pips": 1,
   "ramp": 2,

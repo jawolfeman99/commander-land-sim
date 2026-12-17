@@ -846,8 +846,32 @@ def build(parsed, cards, commander, overrides=None):
             if spec:
                 apply_override(entry, spec)
             entry["not_modeled"] = not_modeled(card, entry["kind"])
+            if entry["kind"] == "land":
+                entry["makes"] = land_colors(card)
             entries.append(entry)
     return entries, profile(entries, [cards[name] for name in commander if name in cards])
+
+
+WUBRG = "WUBRG"
+BASIC_TYPES = {"plains": "W", "island": "U", "swamp": "B", "mountain": "R", "forest": "G"}
+
+
+def land_colors(card):
+    """The colors a land can make, in WUBRG order ("" if only colorless):
+    Scryfall's produced_mana (Command Tower makes all five), its basic land
+    types (a Breeding Pool is a Forest Island), or for a land that fetches,
+    what it can find (Evolving Wilds: any basic, so every color)."""
+    card = playable_face(card)
+    made = set(card.get("produced_mana") or []) & set(WUBRG)
+    type_line = card["type_line"].lower()
+    made |= {color for land_type, color in BASIC_TYPES.items() if land_type in type_line}
+    if "choose a basic land type" in text_of(card):
+        made |= set(WUBRG)                   # Thran Portal: the type you pick
+    search = re.search(r"search your library for ([^.]*?)\bcards?\b", text_of(card))
+    if search:
+        named = {color for land_type, color in BASIC_TYPES.items() if land_type in search.group(1)}
+        made |= named or (set(WUBRG) if "land" in search.group(1) else set())
+    return "".join(color for color in WUBRG if color in made)
 
 
 def commander_ability(commanders):
@@ -926,6 +950,15 @@ def profile(entries, commanders):
         "pips": max(1, colored_pips),
     }
     deck["commander_ability"], deck["commander_ability_notes"] = commander_ability(commanders)
+    # Your colors (the commander's color identity) and how many lands make
+    # which of them: {"GU": 6, "G": 15, "U": 14, "": 1}. For the missing color sim.
+    deck["colors"] = "".join(color for color in WUBRG
+                             if any(color in card["color_identity"] for card in commanders))
+    land_colors_count = {}
+    for entry in lands:
+        key = "".join(color for color in entry.get("makes", "") if color in deck["colors"])
+        land_colors_count[key] = land_colors_count.get(key, 0) + entry["qty"]
+    deck["land_colors"] = land_colors_count
     deck["ramp"] = sum(deck[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult"))
     deck["draw"] = sum(deck[kind] for kind in ("cantrip", "draw2", "draw3", "engine", "value"))
     return deck

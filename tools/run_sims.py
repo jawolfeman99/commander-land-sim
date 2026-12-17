@@ -10,7 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIMS = ["landsim", "two-land-hand", "ramp", "card-draw", "curve", "slow-hand", "solring",
-        "tapped", "five-lands", "bonus-01", "bonus-04"]
+        "tapped", "five-lands", "bonus-01", "bonus-04", "missing-color"]
 
 
 def load(folder, module_name):
@@ -54,9 +54,11 @@ QUESTIONS = {
     "five-lands": "Five lands and two spells: keep?",
     "bonus-01": "When does your commander come down (colors counted)?",
     "bonus-04": "Do your land-fetching lands thin the deck enough to matter?",
+    "missing-color": "Three lands of one color, none of your other: keep?",
 }
 # The sample hand each hand sim deals: (lands, other cards) it takes from the deck.
-HANDS = {"two-land-hand": (2, 5), "slow-hand": (3, 4), "solring": (1, 6), "five-lands": (5, 2)}
+HANDS = {"two-land-hand": (2, 5), "slow-hand": (3, 4), "solring": (1, 6), "five-lands": (5, 2),
+         "missing-color": (3, 4)}
 
 
 def cannot_run(folder, deck):
@@ -74,7 +76,33 @@ def cannot_run(folder, deck):
             return f"the hand needs {hand_spells} nonland cards and your deck has {spells}"
     if folder == "two-land-hand" and not deck["ramp"]:
         return "the hand needs a mana rock and your deck has no ramp"
+    if folder == "missing-color":
+        if len(deck.get("colors", "")) < 2:
+            return "your commander has fewer than two colors, so no color can be missing"
+        if missing_color_deck(deck)["main_lands"] < 3:
+            return "your deck has fewer than 3 lands that make only your main color"
     return ""
+
+
+def missing_color_deck(deck):
+    """The deck's lands in the missing color sim's terms: one string per land
+    of the colors it makes (classify.land_colors), scaled to the deck's land
+    count (the sims play 99 cards). The main color is the one the most lands
+    make; the spells' colors are split the same way."""
+    colors, counts = deck["colors"], deck.get("land_colors") or {}
+    listed = sum(counts.values()) or 1
+    exact = {made: count * deck["lands"] / listed for made, count in counts.items()}
+    scaled = {made: int(share) for made, share in exact.items()}
+    for made in sorted(exact, key=lambda made: scaled[made] - exact[made])[
+            :deck["lands"] - sum(scaled.values())]:
+        scaled[made] += 1                    # largest remainders round up
+    land_list = [made for made, count in sorted(scaled.items()) for _ in range(count)]
+    weight = {color: sum(count for made, count in scaled.items() if color in made)
+              for color in colors}
+    main = max(colors, key=lambda color: weight[color])
+    return {"colors": colors, "land_list": land_list, "main": main,
+            "main_lands": scaled.get(main, 0), "duals": scaled.get(colors, 0),
+            "split": [max(weight[color], 0.01) for color in colors]}
 
 
 def run_all(deck, games=20000, which=None, log=print):
@@ -272,7 +300,30 @@ def run_all(deck, games=20000, which=None, log=print):
                 f"spells drawn T1-8 {with_fetches['spell_draws_t1_t8']:.2f} vs "
                 f"{no_fetches['spell_draws_t1_t8']:.2f} without them",
                 with_fetches["spell_draws_t1_t8"] - no_fetches["spell_draws_t1_t8"])
-    runners = {"landsim": run_landsim, "two-land-hand": run_two_land_hand, "ramp": run_ramp,
+    def run_missing_color():
+        # Video 10's sim: real colored mana, with your lands' real colors.
+        # Three lands that make only your main color and four random spells. It plays
+        # the typical ramp and draw mix (as slow-hand does) and colored pips
+        # spread like the video's deck; your commander's ability isn't in it.
+        sim = load("missing-color", "missingcolor")
+        setup = missing_color_deck(deck)
+        colors, main = setup["colors"], setup["main"]
+        missing = "".join(color for color in colors if color != main)
+        result = sim.hand_test(lands=(main,) * 3, deck_lands=deck["lands"], ramp=deck["ramp"],
+                               draw=deck["draw"], avg=deck["avg"], commander=commander_cost,
+                               colors=colors, duals=0, split=setup["split"],
+                               land_list=setup["land_list"], games=games)
+        keep, mulligan = result["keep"], result["mulligan"]
+        add_row("missing-color",
+                f"Three {main} lands, no {missing} ({setup['duals']} of your lands make every "
+                f"color): keep?",
+                f"keep: all colors by T4 {keep['colors_by_t4']:.0%}, commander turn "
+                f"{keep['cmdr_turn']:.2f}, spent T1-8 {keep['spent_t1_t8']:.1f}; mulligan: "
+                f"{mulligan['colors_by_t4']:.0%}, {mulligan['cmdr_turn']:.2f}, "
+                f"{mulligan['spent_t1_t8']:.1f}",
+                keep["spent_t1_t8"] - mulligan["spent_t1_t8"])
+
+    runners = {"missing-color": run_missing_color, "landsim": run_landsim, "two-land-hand": run_two_land_hand, "ramp": run_ramp,
                "card-draw": run_card_draw, "curve": run_curve, "slow-hand": run_slow_hand,
                "solring": run_solring, "tapped": run_tapped, "five-lands": run_five_lands,
                "bonus-01": run_bonus_01, "bonus-04": run_bonus_04}

@@ -31,7 +31,7 @@ CARDS = os.path.join(HERE, "cards.json")
 # tools/card_lists.json here and --update.
 LISTS = os.path.join(HERE, "card_lists.json")
 CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout",
-               "color_identity", "commander_legal")
+               "color_identity", "commander_legal", "produced_mana")
 
 # case name: (decklist, options). Options: "commander" (like --commander),
 # "overrides" (an overrides file in decks/).

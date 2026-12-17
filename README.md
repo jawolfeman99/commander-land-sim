@@ -53,6 +53,10 @@ extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it 
 enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
 `--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
 
+For decks of two or more colors it also asks the missing color video's question with your real lands: three lands of
+your most common color and none of the others, keep or mulligan? Each land counts with the colors it makes (Command
+Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find).
+
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
 a new commander's rule isn't one it understands, it says so and skips the color check instead of guessing.

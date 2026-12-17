@@ -129,6 +129,7 @@
   "avg": 3.21875,
   "cantrip": 0,
   "cards": 100,
+  "colors": "",
   "commander": 4,
   "commander_ability": {},
   "commander_ability_notes": [],
@@ -151,6 +152,9 @@
   "engine": 5,
   "fetches": 0,
   "growth": 0,
+  "land_colors": {
+   "": 36
+  },
   "lands": 36,
   "pips": 1,
   "ramp": 7,

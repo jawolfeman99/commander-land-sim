@@ -137,6 +137,7 @@
   "avg": 1.6176470588235294,
   "cantrip": 0,
   "cards": 52,
+  "colors": "WUBR",
   "commander": 5,
   "commander_ability": {
    "draws": 2
@@ -165,6 +166,17 @@
   "engine": 3,
   "fetches": 4,
   "growth": 0,
+  "land_colors": {
+   "": 3,
+   "B": 1,
+   "BR": 1,
+   "R": 1,
+   "U": 4,
+   "UB": 2,
+   "UR": 2,
+   "WU": 1,
+   "WUBR": 3
+  },
   "lands": 18,
   "pips": 2,
   "ramp": 10,

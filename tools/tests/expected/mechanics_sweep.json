@@ -59,6 +59,7 @@
   "avg": 3.4285714285714284,
   "cantrip": 1,
   "cards": 53,
+  "colors": "WUBRG",
   "commander": 5,
   "commander_ability": {},
   "commander_ability_notes": [],
@@ -82,6 +83,15 @@
   "engine": 4,
   "fetches": 0,
   "growth": 4,
+  "land_colors": {
+   "": 1,
+   "B": 6,
+   "G": 6,
+   "R": 6,
+   "U": 6,
+   "W": 6,
+   "WUBRG": 1
+  },
   "lands": 32,
   "pips": 5,
   "ramp": 5,
