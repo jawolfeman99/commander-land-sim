@@ -28,6 +28,45 @@ python3 landsim.py --lands 36 --rocks 6 --draw 3
 You get a table for turns 1 to 10: chance your mana is at least the turn number,
 chance you hit every land drop, average mana, and spells seen so far.
 
+## New: check your whole deck with every sim
+
+Export your list from Moxfield, Archidekt or Arena as text and run:
+
+```
+python3 analyze.py mydeck.txt
+```
+
+It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
+draw and other spells, and runs the list through every sim in this project, each asking the question from its video.
+The results go in a `mydeck/` folder next to your list. The sorting uses the cards' rules text, so check
+`mydeck/classification.csv`. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
+text file and add `--overrides thatfile.txt`.
+
+- `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
+- `--commander "Name"` if it doesn't find your commander, `--classify-only` to check the sorting first
+
+The sims play your real spell curve, not the typical one from the videos, so a deck full of cheap spells runs out of
+things to cast sooner than the videos' decks would.
+
+Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
+extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
+enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
+`--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
+
+Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
+extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
+a new commander's rule isn't one it understands, it says so and skips the color check instead of guessing.
+
+It also warns about banned cards and lists your Game Changers with the lowest bracket they allow. Both lists are
+fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change
+(`--refresh-lists` fetches them right away). It flags a second copy of a card (basic lands and cards like Relentless Rats
+aside).
+
+The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
+(Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
+are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
+the numbers show.
+
 ## New: should you keep a two-land hand?
 
 The [`two-land-hand/`](two-land-hand/) folder has the code behind our second video. Give it an opening hand and it
@@ -136,6 +175,17 @@ fetches, same shuffles:
 ```
 cd bonus-04-deck-thinning
 python3 thin.py deck --fetches 10 --compare
+```
+
+## New: one real deck, card by card
+
+The other folders play a deck made of card types. The [`sisko/`](sisko/) folder plays one real 100-card list, a
+Captain Benjamin Sisko deck, card by card with each card's own rules, against three goldfish opponents at 40 life.
+It tells you how often you win and by when, and what swapping one card is worth, on the same shuffles:
+
+```
+cd sisko
+python3 sisko.py deck --swap "Suture Priest=Warleader's Call" --compare
 ```
 
 ## Rebuild the video's charts

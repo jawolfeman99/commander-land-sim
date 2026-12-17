@@ -1,0 +1,82 @@
+1 Selvala, Heart of the Wilds
+1 Selvala, Eager Trailblazer
+1 Selvala's Charge
+1 Selvala's Enforcer
+1 Selvala's Stampede
+1 Rofellos, Llanowar Emissary
+1 Kami of Whispered Hopes
+1 Sol Ring
+1 Arcane Signet
+1 Selesnya Signet
+1 Llanowar Elves
+1 Elvish Mystic
+1 Fyndhorn Elves
+1 Birds of Paradise
+1 Avacyn's Pilgrim
+1 Elvish Archdruid
+1 Priest of Titania
+1 Rampant Growth
+1 Nature's Lore
+1 Three Visits
+1 Cultivate
+1 Kodama's Reach
+1 Wood Elves
+1 Sakura-Tribe Elder
+1 Council's Judgment
+1 Swords to Plowshares
+1 Path to Exile
+1 Beast Within
+1 Generous Gift
+1 Wrath of God
+1 Heroic Intervention
+1 Selfless Spirit
+1 Mirari's Wake
+1 Guardian Project
+1 Beast Whisperer
+1 Elemental Bond
+1 Harmonize
+1 Rishkar's Expertise
+1 Return of the Wildspeaker
+1 Tempt with Discovery
+1 Collective Voyage
+1 Rites of Flourishing
+1 Howling Mine
+1 Kami of the Crescent Moon
+1 Craterhoof Behemoth
+1 Pathbreaker Ibex
+1 Ghalta, Primal Hunger
+1 End-Raze Forerunners
+1 Woodfall Primus
+1 Verdant Force
+1 Terastodon
+1 Avenger of Zendikar
+1 Hornet Queen
+1 Thragtusk
+1 Acidic Slime
+1 Eternal Witness
+1 Regrowth
+1 Finale of Devastation
+1 Green Sun's Zenith
+1 Natural Order
+1 Garruk, Primal Hunter
+1 Gaea's Cradle
+1 Itlimoc, Cradle of the Sun
+1 Command Tower
+1 Temple Garden
+1 Brushland
+1 Sunpetal Grove
+1 Razorverge Thicket
+1 Scattered Groves
+1 Canopy Vista
+1 Overgrown Farmland
+1 Jungle Shrine
+1 Exotic Orchard
+1 Path of Ancestry
+1 Castle Garenbrig
+1 Pendelhaven
+1 Nykthos, Shrine to Nyx
+1 Kessig Wolf Run
+14 Forest
+7 Plains
+
+1 Selvala, Explorer Returned

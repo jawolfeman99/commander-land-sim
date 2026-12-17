@@ -1,0 +1,71 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Birds of Paradise": "dork",
+  "City of Brass": "land",
+  "Command Tower": "land",
+  "Farseek": "growth",
+  "Forest": "land x5",
+  "Island": "land x5",
+  "Mana Confluence": "land",
+  "Mountain": "land x5",
+  "Plains": "land x5",
+  "Sol Ring": "sol",
+  "Swamp": "land x5",
+  "Swords to Plowshares": "spell",
+  "Village Rites": "draw2"
+ },
+ "commander": [
+  "Kenrith, the Returned King"
+ ],
+ "commander_problem": "",
+ "companion": [
+  "Lurrus of the Dream-Den"
+ ],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 1.3333333333333333,
+  "cantrip": 0,
+  "cards": 34,
+  "commander": 5,
+  "commander_ability": {},
+  "commander_ability_notes": [
+   "Kenrith, the Returned King's draw costs mana each time, so it isn't counted"
+  ],
+  "commander_known": true,
+  "commander_names": [
+   "Kenrith, the Returned King"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 1
+  },
+  "dorks": 1,
+  "draw": 1,
+  "draw2": 1,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 1,
+  "lands": 28,
+  "pips": 1,
+  "ramp": 4,
+  "rocks": 1,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

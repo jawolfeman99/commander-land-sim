@@ -166,6 +166,8 @@ def curve_for(avg, lands=36, ramp=None, draw=None):
             break
         step = 1 if gap > 0 else -1
         ok = [mv for mv in best if best[mv] and 1 <= mv + step <= 8]
+        if not ok:
+            break
         mv = max(ok, key=lambda m: best[m])
         best[mv] -= 1
         best[mv + step] += 1
@@ -245,7 +247,8 @@ def mulligan(deck, rng):
 # ---------------------------------------------------------------- one game
 
 def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
-         cmdr_pips=2, tap_policy="smart", ramp_thins=True, search_rng=None):
+         cmdr_pips=2, tap_policy="smart", ramp_thins=True, search_rng=None,
+         cmdr_ability=None):
     """One goldfish game. colors=True (added for the Sol Ring episode) adds a
     simple color rule: Sol Ring makes colorless mana, everything else makes
     colored mana. Your commander needs cmdr_pips colored mana, every other
@@ -271,7 +274,13 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
     it, so the basic you take is a random one. Give a random.Random here and
     the sim takes a random basic. Without it the sim takes the next basic in
     the library, as the earlier videos did (that slightly overstates what
-    thinning does to your next few draws)."""
+    thinning does to your next few draws).
+
+    cmdr_ability (added for analyze.py): what your commander does once it's
+    out, as a dict: "draws" extra cards each turn and "mana" each turn (both
+    from your next turn on, like a draw engine or a mana creature), and
+    "cast_draw" cards drawn when it's cast. Left out, the commander does
+    nothing once cast, as in the videos."""
     hand = list(hand)
     lib = list(lib)
     st = dict(pos=0, lands=0, rocks=0, dorks_ready=0, dorks_new=0, engines=0,
@@ -357,6 +366,12 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
             spend(commander, need)
             st["spent"] += commander
             st["cmdr"] = st["t"]
+            if cmdr_ability:
+                st["engines_new"] += cmdr_ability.get("draws", 0)
+                st["dorks_new"] += cmdr_ability.get("mana", 0)
+                if cmdr_ability.get("cast_draw"):
+                    draw(cmdr_ability["cast_draw"])
+                    land_drop()
             return True
         return False
 
@@ -469,15 +484,19 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
             run_turn(TAPLAND)
         else:
             # Smart: try the untapped land, then the tapped one, and keep the
-            # tapped one unless it costs you mana this turn. The game has no
-            # randomness inside a turn, so this is an exact look ahead.
-            snap = (list(hand), list(lib), dict(st))
+            # tapped one unless it costs you mana this turn. The only
+            # randomness inside a turn is a random land search, and its
+            # state is saved too, so this is an exact look ahead.
+            snap = (list(hand), list(lib), dict(st),
+                    search_rng.getstate() if search_rng is not None else None)
 
             def restore():
                 hand[:] = snap[0]
                 lib[:] = snap[1]
                 st.clear()
                 st.update(snap[2])
+                if snap[3] is not None:
+                    search_rng.setstate(snap[3])
             got_untapped = run_turn(LAND)
             restore()
             if run_turn(TAPLAND) < got_untapped:
@@ -563,13 +582,16 @@ HAND_FILTERS = {
 
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
               seed=1, turns=TURNS, engine_early=True, hand=None, avg=None,
-              curve=None):
+              curve=None, random_search=False, cmdr_ability=None):
     """Whole games with the mulligan rule. avg: target nonland average mana
     value (builds the spell curve). curve: give the spell curve yourself
     instead. engine_early=False holds draw engines until your other spells
     are cast. hand: optional name from HAND_FILTERS; only games whose kept
-    hand passes it count."""
+    hand passes it count. random_search: land searches take a random basic,
+    not the next one (own random stream, so the shuffles don't change).
+    cmdr_ability: what your commander does once cast (see play)."""
     rng = random.Random(seed)
+    srng = random.Random(seed + 1_000_003) if random_search else None
     if avg is not None:
         curve = curve_for(avg, lands, ramp, draw)
     deck = build_deck(lands, ramp, draw, curve)
@@ -579,7 +601,8 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
         h, lib, m = mulligan(deck, rng)
         if keep and not keep(h):
             continue
-        t.game(play(h, lib, commander, turns, engine_early), m)
+        t.game(play(h, lib, commander, turns, engine_early, search_rng=srng,
+                    cmdr_ability=cmdr_ability), m)
     r = t.result()
     r.update({"lands": lands, "commander": commander, "turns": turns,
               "avg": round(avg_mv(deck), 3), "target": avg})
@@ -636,11 +659,13 @@ if __name__ == "__main__":
     d.add_argument("--games", type=int, default=20000)
     d.add_argument("--seed", type=int, default=1)
     d.add_argument("--json", action="store_true")
+    d.add_argument("--random-search", action="store_true",
+                   help="land searches take a random basic (off by default to match the video)")
     a = ap.parse_args()
     own = any(getattr(a, k) for k in DRAWS)
     dm = {k: getattr(a, k) for k in DRAWS} if own else draw_mix(a.draw)
     r = deck_test(a.lands, ramp_mix(a.ramp), dm, a.commander, a.games, a.seed, a.turns,
-                  avg=a.avg)
+                  avg=a.avg, random_search=a.random_search)
     print(json.dumps(r, indent=2) if a.json else "", end="")
     if not a.json:
         show(r)

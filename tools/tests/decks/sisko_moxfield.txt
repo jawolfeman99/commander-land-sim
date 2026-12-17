@@ -1,0 +1,99 @@
+1 Academy Instructor (TRK) 1 *F*
+1 Adarkar Wastes (TRK) 2
+1 Akroma's Will (TRK) 3
+1 Arabella, Abandoned Doll (TRK) 4
+1 Arcane Signet (TRK) 5
+1 Authority of the Consuls (TRK) 6
+1 Battlefield Forge (TRK) 7
+1 Birds of Paradise (TRK) 8
+1 Black Market Connections (TRK) 9
+1 Blood Crypt (TRK) 10 *F*
+1 Breeding Pool (TRK) 11
+1 Brokers Hideout (TRK) 12
+1 Brushland (TRK) 13
+1 Cabaretti Courtyard (TRK) 14
+1 Captain James T. Kirk (TRK) 15
+1 Captain Janeway, Endgame (TRK) 16
+1 Captain Jean-Luc Picard (TRK) 17
+1 Captain Kathryn Janeway (TRK) 18
+1 Caves of Koilos (TRK) 19 *F*
+1 Chromatic Lantern (TRK) 20
+1 City of Brass (TRK) 21
+1 Collective Resistance (TRK) 22
+1 Command Tower (TRK) 23
+1 Commander's Sphere (TRK) 24
+1 Counterspell (TRK) 25
+1 Cryptolith Rite (TRK) 26
+1 Curse of Opulence (TRK) 27
+1 Dreamshackle Geist (TRK) 28 *F*
+1 Elim Garak, Simple Tailor (TRK) 29
+1 Exotic Orchard (TRK) 30
+1 Exsanguinate (TRK) 31
+1 Farewell (TRK) 32
+1 Farseek (TRK) 33
+1 Final Showdown (TRK) 34
+2 Forest (TRK) 35
+1 Gala Greeters (TRK) 36
+1 Ghostly Prison (TRK) 37 *F*
+1 Godless Shrine (TRK) 38
+1 Grand Coliseum (TRK) 39
+1 Hallowed Fountain (TRK) 40
+1 Heroic Intervention (TRK) 41
+1 Impact Tremors (TRK) 42
+1 Island (TRK) 43
+1 Jeska's Will (TRK) 44
+1 Jetmir's Garden (TRK) 45
+1 Karplusan Forest (TRK) 46 *F*
+1 Kaya, Geist Hunter (TRK) 47
+1 Lita, Little Orphan Amphibian (TRK) 48
+1 Llanowar Wastes (TRK) 49
+1 M'Ress, Crew Coordinator (TRK) 50
+1 Marath, Will of the Wild (TRK) 51
+1 Molten Gatekeeper (TRK) 52
+1 Mountain (TRK) 53
+1 Nature's Lore (TRK) 54
+1 Obscura Storefront (TRK) 55 *F*
+1 Ornithopter of Paradise (TRK) 56
+1 Overgrown Tomb (TRK) 57
+1 Path of Ancestry (TRK) 58
+1 Pip-Boy 3000 (TRK) 59
+2 Plains (TRK) 60
+1 Propaganda (TRK) 61
+1 Purphoros, God of the Forge (TRK) 62
+1 Retreat to Emeria (TRK) 63
+1 Retreat to Hagra (TRK) 64 *F*
+1 Retreat to Kazandu (TRK) 65
+1 Reverse the Polarity (TRK) 66
+1 S.H.I.E.L.D. Spy Satellite (TRK) 67
+1 Sacred Foundry (TRK) 68
+1 Secluded Courtyard (TRK) 69
+1 Seven of Nine (TRK) 70
+1 Shared Animosity (TRK) 71
+1 Shivan Reef (TRK) 72
+1 Shuttlecraft Galileo (TRK) 73 *F*
+1 Sol Ring (TRK) 74
+1 Soul Warden (TRK) 75
+1 Spara's Headquarters (TRK) 76
+1 Springleaf Parade (TRK) 77
+1 Stable Wormhole (TRK) 78
+1 Stomping Ground (TRK) 79
+1 Sulfurous Springs (TRK) 80
+1 Suture Priest (TRK) 81
+1 Swamp (TRK) 82 *F*
+1 Swords to Plowshares (TRK) 83
+1 Temple Garden (TRK) 84
+1 Tetsuko Umezawa, Fugitive (TRK) 85
+1 The Caretaker (TRK) 86
+1 Third Path Iconoclast (TRK) 87
+1 Three Visits (TRK) 88
+1 U.S.S. Enterprise-A, Free Spirit (TRK) 89
+1 Untimely Malfunction (TRK) 90
+1 Warp Speed (TRK) 91 *F*
+1 Warren Warleader (TRK) 92
+1 Watery Grave (TRK) 93
+1 Welcoming Vampire (TRK) 94
+1 Witherbloom Charm (TRK) 95
+1 Xenobotanist (TRK) 96
+1 Yavimaya Coast (TRK) 97
+
+1 Captain Benjamin Sisko (TRK) 6

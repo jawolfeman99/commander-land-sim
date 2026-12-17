@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""
+Checks that the decklist reader and the card sorter still read the test
+decks the way they did. Run it after any change to tools/deckfile.py or
+tools/classify.py:
+
+    python tools/tests/check.py              # compare with expected/
+    python tools/tests/check.py --update     # accept the new results
+    python tools/tests/check.py --save-cards # refresh cards.json from the cache
+
+Needs no internet: tools/tests/cards.json holds the Scryfall data of every
+card in decks/ (just the fields the sorter reads). Each test deck was sent in
+to catch a bug: the comments in CASES say which. When a check fails, read the
+diff: if the new sorting is right, run --update and commit expected/ with the
+code change.
+"""
+import argparse
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+from tools import classify, deckfile, legality, scryfall  # noqa: E402
+
+DECKS = os.path.join(HERE, "decks")
+EXPECTED = os.path.join(HERE, "expected")
+CARDS = os.path.join(HERE, "cards.json")
+# The banned and Game Changer lists as of the date inside, so results don't
+# change when Wizards updates them. To test a newer list, copy
+# tools/card_lists.json here and --update.
+LISTS = os.path.join(HERE, "card_lists.json")
+CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout",
+               "color_identity", "commander_legal")
+
+# case name: (decklist, options). Options: "commander" (like --commander),
+# "overrides" (an overrides file in decks/).
+CASES = {
+    # Arena format: Commander/Deck headers, set codes, foil tags.
+    "atraxa_arena": ("atraxa_arena.txt", {}),
+    # Moxfield export with the commander last, and an overrides file.
+    "sisko_moxfield": ("sisko_moxfield.txt", {"overrides": "sisko_overrides.txt"}),
+    # 84 lands: paid fetches (Urza's Cave), reminder text (Dredge, Transmute),
+    # land swaps that aren't ramp (Crop Rotation), a 9-mana "ramp" spell.
+    "lands_arixmethes": ("lands_arixmethes.txt", {}),
+    # Commander after a SIDEBOARD section, a made-up card name, draw as a
+    # trigger's condition (Psychic Corrosion), Master of Lake-town.
+    "mothman_sideboard": ("mothman_sideboard.txt", {}),
+    # A count on its own line ("1" then "Counterspell"), no commander set apart.
+    "jasper_no_commander": ("jasper_counterspell.txt", {}),
+    # The same list with a commander named: Counterspell is off-color.
+    "jasper_off_color": ("jasper_counterspell.txt", {"commander": ["Prosper, Tome-Bound"]}),
+    # The real list: Laughing Jasper Flint found from the last block.
+    "jasper_flint": ("jasper_flint.txt", {}),
+    # "Each player draws", Faerie Mastermind, Stock Up, Growth Spiral, 3-mana dorks.
+    "bumbleflower": ("bumbleflower.txt", {}),
+    # Alternate printed names (NOT A WOLF is Tovolar), a spell that grants a
+    # draw (Unnatural Moonrise), "draw cards equal to".
+    "tovolar_flavor_name": ("tovolar_flavor_name.txt", {}),
+    # Two partner commanders in the last block; mana that isn't ramp: sacrifice
+    # for mana (Generator Servant, Orcish Lumberjack), Elemental-only mana
+    # (Flamebraider), mana that can't cast spells from your hand (Heartwood Crafter).
+    "haldan_pako_partners": ("haldan_pako_partners.txt", {}),
+    # A commander that changes the color rule (creatures of mana value 7+ and
+    # basics of any color are legal); land-fetching permanents (Sakura-Tribe
+    # Elder, Encroaching Dragonstorm's two basics).
+    "maular_rulebreaker": ("maular_rulebreaker.txt", {}),
+    # The other Rulebreakers. Each list has cards their rule makes legal and
+    # one card that is still off-color (it must stay in "off_color").
+    "rulebreaker_grizzlegom": ("rulebreaker_grizzlegom.txt", {}),    # any lands
+    "rulebreaker_seluma": ("rulebreaker_seluma.txt", {}),            # Angels; not nonbasic lands
+    "rulebreaker_everforger": ("rulebreaker_everforger.txt", {}),    # artifact creatures, Equipment
+    "rulebreaker_unluckiest": ("rulebreaker_unluckiest.txt", {}),    # Auras; a planeswalker commander
+    # One extra color (red here), as errata'd: Mystic Retrieval (blue, red
+    # flashback) is legal, Ancient Grudge (red, green flashback) isn't.
+    "rulebreaker_tolabow": ("rulebreaker_tolabow.txt", {}),
+    # Phyrexian cards; also a banned card (Yawgmoth's Bargain) and one Scryfall
+    # listed as both banned and a Game Changer on unban day (Griselbrand).
+    "rulebreaker_valko": ("rulebreaker_valko.txt", {}),
+    "rulebreaker_whtz_250": ("rulebreaker_whtz_250.txt", {}),        # 250 cards, fitted to 99
+    # Every banned card and Game Changer as of tests/card_lists.json (not a
+    # real deck). Caught: Griselbrand's "Pay 7 life: Draw seven", Necropotence
+    # and Ad Nauseam (top card into your hand), Mana Vault and Grim Monolith
+    # (don't untap: one burst, not ramp), lands that make no mana (Tabernacle,
+    # Glacial Chasm), ante cards (Jeweled Bird).
+    "banned_and_game_changers": ("banned_and_game_changers.txt", {}),
+    # Commander pairs that aren't Partner: a creature and its Background (an
+    # enchantment), a Doctor and a Doctor's companion, Friends forever, and a
+    # "Partner—" group (the Turtles).
+    "pairing_background": ("pairing_background.txt", {}),
+    "pairing_doctor": ("pairing_doctor.txt", {}),
+    "pairing_friends_forever": ("pairing_friends_forever.txt", {}),
+    "pairing_partner_variant": ("pairing_partner_variant.txt", {}),
+    # A companion outside the 100: under Arena's Companion header, and as a
+    # block of its own after the commander's (it must not become a commander).
+    "companion_arena": ("companion_arena.txt", {}),
+    "companion_last_block": ("companion_last_block.txt", {}),
+    # Two-faced and split cards, named each way lists write them: modal
+    # spell // land cards (and a tapped one), Pathways, split cards ("Fire //
+    # Ice" and MTGO's "Fire/Ice"), adventures, transforming cards.
+    "card_layouts": ("card_layouts.txt", {}),
+    # Fast mana the sims have no card for (Moxen, rituals, Lotus Petal, Ancient
+    # Tomb), banned fast mana (Mana Crypt, Jeweled Lotus), fetchlands.
+    "cedh_fast_mana": ("cedh_fast_mana.txt", {}),
+    # Colorless big mana: lands that make 2+ (Temple, Eldrazi Temple) or more
+    # as the game goes on (Cabal Coffers, Nykthos), X costs (Everflowing
+    # Chalice, Walking Ballista), Treasure, Wastes; two off-color cards.
+    "big_mana_eldrazi": ("big_mana_eldrazi.txt", {}),
+    # The same Atraxa list in four export formats; all four must read alike.
+    "format_archidekt": ("format_archidekt.txt", {}),        # [Category] tags, ^tags^
+    "format_tappedout": ("format_tappedout.txt", {}),        # *CMDR*, *f*
+    "format_mtgo": ("format_mtgo.txt", {}),                  # commander in the sideboard
+    "format_mtgo_dek": ("format_mtgo.dek", {}),              # MTGO's XML .dek file
+    # The one-copy rule: Sol Ring twice (spelled two ways), two Arcane Signets,
+    # the commander again in the 99, eight Seven Dwarves (seven allowed);
+    # Relentless Rats and basics exempt. Plus a misspelled card (Sol Rnig).
+    "edge_copies": ("edge_copies.txt", {}),
+    # Lutri is banned only as a companion (February 9, 2026), which Scryfall
+    # can't show: warned as a companion (under a header or in a block of its
+    # own), legal in the 99 and as the commander.
+    "lutri_companion_arena": ("lutri_companion_arena.txt", {}),
+    "lutri_companion_block": ("lutri_companion_block.txt", {}),
+    "lutri_in_deck": ("lutri_in_deck.txt", {}),
+    "lutri_commander": ("lutri_commander.txt", {}),
+    # From a sweep of every Scryfall keyword and ability word: draw only in
+    # reminder text (investigate, the monarch), land ramp on cast or in a
+    # Saga's chapter I, landcycling, Gold and Powerstone tokens, "add an
+    # additional" mana, mana only for abilities (The Enigma Jewel), and cards
+    # that were already right (Mulldrifter, Ledger Shredder's loot, Preordain).
+    "mechanics_sweep": ("mechanics_sweep.txt", {}),
+    # Commander rules: only the front face counts (Westvale Abbey starts as a
+    # land), two commanders need a pairing ability, a Background needs a
+    # creature that chooses one, and some cards are never legal (acorn,
+    # Alchemy).
+    "commander_back_face": ("commander_back_face.txt", {"commander": ["Westvale Abbey"]}),
+    "pairing_invalid": ("pairing_invalid.txt", {}),
+    "pairing_partner_with": ("pairing_partner_with.txt", {}),
+    "background_alone": ("background_alone.txt", {}),
+    "not_legal_cards": ("not_legal_cards.txt", {}),
+    # Every Selvala card in one green-white deck: Heart of the Wilds' "{G},
+    # {T}: Add X mana" and Eager Trailblazer's "{T}: Choose a color. Add ..."
+    # are mana that grows; Explorer Returned's parley is a draw engine first.
+    # Also Howling Mine-style "that player draws" (you too), a banned card
+    # (Rofellos), Itlimoc listed by its back face's name, and three off-color
+    # cards (Kessig Wolf Run, Jungle Shrine, Kami of the Crescent Moon).
+    "selvala_parley": ("selvala_parley.txt", {}),
+    # A list that marks the commander with "(Commander)" after the set and
+    # number; Universes Beyond names (Black Panther's Claws is Hammer of
+    # Nazahn, Donnie's Bo is Shadowspear, Volcano of Roku's Island is
+    # Valakut); red's impulse draw ("exile the top card, you may play it")
+    # and Sword of the Animist's land on each attack.
+    "kratos_commander_tag": ("kratos_commander_tag.txt", {}),
+}
+
+# Deck-building rules a future commander might print. Each: rules text, how
+# many rules it should read, whether it should be "unknown" (color and size
+# checks skipped). A new kind of rule should land in "unknown", never be misread.
+RULE_CASES = [
+    ("Rulebreaker — A deck with this commander can have Dragon cards of any color identity "
+     "and any basic land cards.", 2, False),
+    ("Rulebreaker — A deck with this commander can have creature cards with mana value 2 or "
+     "less of any color identity.", 1, False),
+    ("Rulebreaker — If Testcard is your commander, the color identity of artifact cards in your "
+     "deck can include two colors of your choice not in your commander's color identity.",
+     1, False),
+    ("Rulebreaker — A deck with this commander can have up to four copies of each nonland "
+     "card.", 0, True),
+    ("Rulebreaker — Your minimum deck size is reduced by ten.", 0, True),
+    ("Rulebreaker — A deck with this commander can have Dragon cards of any color identity "
+     "and any number of cards named Testcard.", 1, True),
+    ("Partner\nFlying\nTestcard can be your commander.", 0, False),
+    # Tolabow as printed, before its day-zero errata (Aug 3, 2026): a stale card
+    # cache could still have it. It must be skipped, not read as the new rule.
+    ("Rulebreaker — A deck with this commander can have instant and sorcery cards of one "
+     "additional color not in this commander's color identity and any basic land cards.",
+     1, True),
+]
+
+# Reader-only cases: list text -> (blocks, commander header) it must give.
+PARSE_CASES = [
+    ("2\nForest\n1 Sol Ring\n3x\n\nIsland\n4x Swamp",
+     [[[2, "Forest"], [1, "Sol Ring"]], [[1, "Island"], [4, "Swamp"]]], None),
+    ("1 Sol Ring\n\nSIDEBOARD:\n1 Duress\n\n1 Atraxa, Praetors' Voice",
+     [[[1, "Sol Ring"]], [[1, "Atraxa, Praetors' Voice"]]], None),
+    ("Commander\n1 Atraxa, Praetors' Voice\n\nDeck\n1 Sol Ring (C21) 263 *F*\nSB: 1 Duress",
+     [[[1, "Sol Ring"]]], ["Atraxa, Praetors' Voice"]),
+    ("1x Sol Ring\nCommand Tower\n// comment\n1 Arcane Signet",
+     [[[1, "Sol Ring"], [1, "Command Tower"]], [[1, "Arcane Signet"]]], None),
+]
+
+
+def deck_names():
+    names = set()
+    for list_file, options in CASES.values():
+        parsed = deckfile.read(os.path.join(DECKS, list_file))
+        names.update(deckfile.all_names(parsed), options.get("commander", []))
+    return sorted(names)
+
+
+def save_cards():
+    """Copy every test deck's cards from the Scryfall cache (fetching any it lacks)."""
+    found = scryfall.lookup(deck_names())
+    slim = {name: {field: card.get(field) for field in CARD_FIELDS}
+            for name, card in sorted(found.items())}
+    with open(CARDS, "w", encoding="utf-8", newline="\n") as cards_file:
+        json.dump(slim, cards_file, indent=1, ensure_ascii=False, sort_keys=True)
+        cards_file.write("\n")
+    print(f"wrote {len(slim)} cards to {os.path.relpath(CARDS)}")
+
+
+# Made-up cards for counts written any way (no list of number words to keep
+# up to date): (name, type line, mana value, rules text, expected kind).
+CARD_CASES = [
+    ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
+    ("Word Draw", "Instant", 6, "Draw sixty-seven cards.", "draw3"),
+    ("Hundred", "Sorcery", 9, "Target player draws one hundred cards.", "draw3"),  # name in text
+    ("Up To", "Sorcery", 5, "You draw up to twenty cards.", "draw3"),
+    ("Two", "Instant", 3, "Draw two cards.", "draw2"),
+    ("Upkeep Twelve", "Enchantment", 5, "At the beginning of your upkeep, draw twelve cards.",
+     "engine"),
+    ("Keep Five", "Sorcery", 4, "Look at the top ten cards of your library. Put five of them "
+     "into your hand and the rest on the bottom of your library in any order.", "draw3"),
+    ("Three Lands", "Sorcery", 4, "Search your library for up to three basic land cards, put "
+     "them onto the battlefield tapped, then shuffle.", "cultivate"),
+    ("Three Mana Rock", "Artifact", 1, "{T}: Add three mana of any one color.", "sol"),
+    ("Not A Count", "Sorcery", 1, "Exile the top two cards of your library. Draw those cards.",
+     "spell"),
+    ("Their Draw", "Instant", 2, "Counter target spell. Its controller may draw up to two "
+     "cards at the beginning of the next turn's upkeep. You draw a card at the beginning of "
+     "the next turn's upkeep.", "cantrip"),
+]
+
+# Bracket from Game Changers: (cards in the deck, lowest bracket, counted as
+# Game Changers, counted as banned). The lists here are made up: "GC1".."GC7"
+# are Game Changers, Mana Vault and Mox Opal are also Permanent Fast Mana,
+# "Old Ban" is banned, and "Unbanned" is on both lists as Scryfall shows a
+# card on unban day.
+FAKE_LISTS = {"banned": ["Old Ban", "Unbanned"],
+              "game_changers": ["GC1", "GC2", "GC3", "GC4", "GC5", "GC6", "GC7",
+                                "Mana Vault", "Mox Opal", "Unbanned"]}
+BRACKET_CASES = [
+    (["Sol Ring"], 1, 0, 0),
+    (["GC1", "GC2", "GC3"], 3, 3, 0),
+    (["GC1", "Mana Vault"], 4, 2, 0),                  # fast mana: not Bracket 3
+    (["GC1", "GC2", "GC3", "GC4"], 4, 4, 0),
+    (["GC1", "GC2", "GC3", "GC4", "GC5", "GC6", "GC7"], 5, 7, 0),
+    (["GC1", "GC2", "GC3", "GC4", "Mana Vault", "Mox Opal"], 4, 6, 0),
+    (["Old Ban", "Sol Ring"], 1, 0, 1),
+    (["Unbanned"], 3, 1, 0),                           # on both lists: a Game Changer
+]
+
+
+def read_case(list_file, options, cards, lists):
+    """What analyze.py would make of this list, as plain data."""
+    parsed = deckfile.read(os.path.join(DECKS, list_file))
+    named = options.get("commander")
+    commander = classify.find_commander(parsed, cards, named)
+    overrides = classify.read_overrides(
+        os.path.join(DECKS, options["overrides"]) if "overrides" in options else None)
+    entries, profile = classify.build(parsed, cards, commander, overrides)
+    names = deckfile.all_names(parsed) + list(named or [])
+    companion = classify.find_companion(parsed, cards, commander)
+    return {
+        "commander": commander,
+        "commander_problem": classify.commander_problem(
+            [cards[name] for name in commander if name in cards]),
+        "not_legal": classify.not_legal(names, cards),
+        "companion": companion,
+        "not_found": sorted({name for name in names if name not in cards}),
+        "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
+        "rules": classify.deck_rules([cards[name] for name in commander if name in cards])["said"],
+        "duplicates": [list(found)
+                       for found in classify.duplicates(entries, cards, commander, parsed)],
+        "not_modeled": {entry["listed_as"]: entry["not_modeled"]
+                        for entry in entries if entry["not_modeled"]},
+        "legality": {key: value for key, value in legality.check(
+            [cards[name]["name"] for name in names if name in cards and name not in companion],
+            lists, [cards[name]["name"] for name in companion]).items()},
+        "profile": classify.fit_to(profile, 99),
+        "cards": {entry["listed_as"]: " ".join(
+            [entry["kind"]] + [flag for flag in ("tapped", "fetch") if entry[flag]])
+            + f" x{entry['qty']}" * (entry["qty"] > 1) for entry in entries},
+    }
+
+
+def differences(expected, actual):
+    lines = []
+    for key in ("commander", "commander_problem", "not_legal", "companion", "not_found",
+                "off_color", "rules", "duplicates", "legality"):
+        if expected.get(key, type(actual[key])()) != actual[key]:
+            lines.append(f"{key}: {expected.get(key, type(actual[key])())!r} -> {actual[key]!r}")
+    before, after = expected.get("not_modeled", {}), actual["not_modeled"]
+    for name in sorted(set(before) | set(after)):
+        if before.get(name) != after.get(name):
+            lines.append(f"{name} not modeled: {before.get(name) or '-'} -> "
+                         f"{after.get(name) or '-'}")
+    for key in sorted(set(expected["profile"]) | set(actual["profile"])):
+        before, after = expected["profile"].get(key), actual["profile"].get(key)
+        if isinstance(before, float) or isinstance(after, float):
+            same = before is not None and after is not None and abs(before - after) < 1e-9
+        else:
+            same = before == after
+        if not same:
+            if key == "curve" and isinstance(before, dict) and isinstance(after, dict):
+                before = {cost: before[cost] for cost in sorted(before, key=int)}
+                after = {cost: after[cost] for cost in sorted(after, key=int)}
+            lines.append(f"profile {key}: {before} -> {after}")
+    for name in sorted(set(expected["cards"]) | set(actual["cards"])):
+        before, after = expected["cards"].get(name), actual["cards"].get(name)
+        if before != after:
+            lines.append(f"{name}: {before or 'not in deck'} -> {after or 'not in deck'}")
+    return lines
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--update", action="store_true", help="accept the current results")
+    parser.add_argument("--save-cards", action="store_true",
+                        help="rebuild cards.json from the Scryfall cache")
+    args = parser.parse_args()
+    if args.save_cards:
+        save_cards()
+    with open(CARDS, encoding="utf-8") as cards_file:
+        cards = json.load(cards_file)
+    with open(LISTS, encoding="utf-8") as lists_file:
+        lists = json.load(lists_file)
+
+    failures = 0
+    for text, blocks, commander in PARSE_CASES:
+        parsed = json.loads(json.dumps(deckfile.parse(text)))      # tuples -> lists
+        if parsed["blocks"] != blocks or parsed["commander"] != commander:
+            failures += 1
+            print(f"FAIL reading {text!r}:\n    got {parsed}\n    expected blocks {blocks}, "
+                  f"commander {commander}")
+    print(f"reader: {len(PARSE_CASES) - failures} of {len(PARSE_CASES)} lists read right")
+
+    rule_failures = 0
+    for text, read, unknown in RULE_CASES:
+        rules = classify.deck_rules([{"name": "Testcard", "oracle_text": text}])
+        if len(rules["said"]) != read or bool(rules["unknown"]) != unknown:
+            rule_failures += 1
+            print(f"FAIL deck rule {text!r}:\n    read {rules['said']}, unknown "
+                  f"{rules['unknown']}; expected {read} read, unknown {unknown}")
+    failures += rule_failures
+    print(f"deck rules: {len(RULE_CASES) - rule_failures} of {len(RULE_CASES)} read right")
+
+    card_failures = 0
+    for name, type_line, mana_value, text, kind in CARD_CASES:
+        result = classify.classify_card({"name": name, "type_line": type_line, "cmc": mana_value,
+                                         "mana_cost": "", "oracle_text": text, "faces": [],
+                                         "layout": "normal"})
+        if result["kind"] != kind:
+            card_failures += 1
+            print(f"FAIL card {name!r}: {result['kind']} ({result['why']}), expected {kind}")
+    failures += card_failures
+    print(f"made-up cards: {len(CARD_CASES) - card_failures} of {len(CARD_CASES)} sorted right")
+
+    bracket_failures = 0
+    for deck, bracket, changers, banned in BRACKET_CASES:
+        result = legality.check(deck, FAKE_LISTS)
+        if (result["bracket"], len(result["game_changers"]), len(result["banned"])) \
+                != (bracket, changers, banned):
+            bracket_failures += 1
+            print(f"FAIL bracket for {deck}: got {result}; expected Bracket {bracket}, "
+                  f"{changers} Game Changers, {banned} banned")
+    failures += bracket_failures
+    print(f"brackets: {len(BRACKET_CASES) - bracket_failures} of {len(BRACKET_CASES)} right")
+
+    os.makedirs(EXPECTED, exist_ok=True)
+    for case, (list_file, options) in CASES.items():
+        actual = json.loads(json.dumps(read_case(list_file, options, cards, lists)))
+        path = os.path.join(EXPECTED, case + ".json")
+        if args.update or not os.path.exists(path):
+            with open(path, "w", encoding="utf-8", newline="\n") as expected_file:
+                json.dump(actual, expected_file, indent=1, ensure_ascii=False, sort_keys=True)
+                expected_file.write("\n")
+            print(f"saved  {case}")
+            continue
+        with open(path, encoding="utf-8") as expected_file:
+            expected = json.load(expected_file)
+        changes = differences(expected, actual)
+        if changes:
+            failures += 1
+            print(f"FAIL   {case}:")
+            for line in changes:
+                print("    " + line)
+        else:
+            print(f"ok     {case}")
+    if failures:
+        print(f"\n{failures} failed. If the new results are right: "
+              f"python tools/tests/check.py --update")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

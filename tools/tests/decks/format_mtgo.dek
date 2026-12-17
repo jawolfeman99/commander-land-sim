@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Deck xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <NetDeckID>0</NetDeckID>
+  <PreconstructedDeckID>0</PreconstructedDeckID>
+  <Cards CatID="1000" Quantity="1" Sideboard="false" Name="Sol Ring" Annotation="0" />
+  <Cards CatID="1001" Quantity="1" Sideboard="false" Name="Arcane Signet" Annotation="0" />
+  <Cards CatID="1002" Quantity="1" Sideboard="false" Name="Fellwar Stone" Annotation="0" />
+  <Cards CatID="1003" Quantity="1" Sideboard="false" Name="Farseek" Annotation="0" />
+  <Cards CatID="1004" Quantity="1" Sideboard="false" Name="Birds of Paradise" Annotation="0" />
+  <Cards CatID="1005" Quantity="1" Sideboard="false" Name="Rhystic Study" Annotation="0" />
+  <Cards CatID="1006" Quantity="1" Sideboard="false" Name="Phyrexian Arena" Annotation="0" />
+  <Cards CatID="1007" Quantity="1" Sideboard="false" Name="Brainstorm" Annotation="0" />
+  <Cards CatID="1008" Quantity="1" Sideboard="false" Name="Swords to Plowshares" Annotation="0" />
+  <Cards CatID="1009" Quantity="1" Sideboard="false" Name="Counterspell" Annotation="0" />
+  <Cards CatID="1010" Quantity="1" Sideboard="false" Name="Doubling Season" Annotation="0" />
+  <Cards CatID="1011" Quantity="1" Sideboard="false" Name="Deepglow Skate" Annotation="0" />
+  <Cards CatID="1012" Quantity="1" Sideboard="false" Name="Command Tower" Annotation="0" />
+  <Cards CatID="1013" Quantity="1" Sideboard="false" Name="Breeding Pool" Annotation="0" />
+  <Cards CatID="1014" Quantity="1" Sideboard="false" Name="Watery Grave" Annotation="0" />
+  <Cards CatID="1015" Quantity="1" Sideboard="false" Name="Godless Shrine" Annotation="0" />
+  <Cards CatID="1016" Quantity="1" Sideboard="false" Name="Hallowed Fountain" Annotation="0" />
+  <Cards CatID="1017" Quantity="1" Sideboard="false" Name="Exotic Orchard" Annotation="0" />
+  <Cards CatID="2000" Quantity="4" Sideboard="false" Name="Plains" Annotation="0" />
+  <Cards CatID="2001" Quantity="4" Sideboard="false" Name="Island" Annotation="0" />
+  <Cards CatID="2002" Quantity="4" Sideboard="false" Name="Swamp" Annotation="0" />
+  <Cards CatID="2003" Quantity="4" Sideboard="false" Name="Forest" Annotation="0" />
+  <Cards CatID="3000" Quantity="1" Sideboard="true" Name="Atraxa, Praetors&apos; Voice" Annotation="0" />
+</Deck>

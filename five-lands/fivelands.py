@@ -111,8 +111,9 @@ def make_deck(lands=36, ramp=8, draw=10, avg=None):
 
 def hand_test(lands=5, cards=None, deck_lands=36, ramp=8, draw=10, avg=None,
               commander=4, games=20000, seed=1, already_mulled=False,
-              turns=TURNS):
-    """Keep this hand, or mulligan it? Same seed, same deck, both ways."""
+              turns=TURNS, cmdr_ability=None):
+    """Keep this hand, or mulligan it? Same seed, same deck, both ways.
+    cmdr_ability: what your commander does once cast (see curve.play)."""
     rng = random.Random(seed)
     search = random.Random(seed + 7919)     # which basic a land search finds
     deck = make_deck(deck_lands, ramp, draw, avg)
@@ -120,9 +121,9 @@ def hand_test(lands=5, cards=None, deck_lands=36, ramp=8, draw=10, avg=None,
     start = 2 if already_mulled else 1
     for _ in range(games):
         h, lib = deal(deck, rng, lands, cards)
-        keep.game(play(h, lib, commander, turns, search_rng=search), 0)
+        keep.game(play(h, lib, commander, turns, search_rng=search, cmdr_ability=cmdr_ability), 0)
         h, lib, m = mulligan(deck, rng, start)
-        mull.game(play(h, lib, commander, turns, search_rng=search), m)
+        mull.game(play(h, lib, commander, turns, search_rng=search, cmdr_ability=cmdr_ability), m)
     return {"deck_avg": round(avg_mv(deck), 3), "deck_lands": deck_lands,
             "ramp": ramp, "draw": draw, "commander": commander,
             "already_mulled": already_mulled, "games": games,

@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+tools/card_cache.json
+tools/card_lists.json

@@ -1,0 +1,14 @@
+1 Elesh Norn, Grand Cenobite
+1 Jin-Gitaxias, Core Augur
+1 Vorinclex, Monstrous Raider
+1 Urabrask the Hidden
+1 Phyrexian Obliterator
+1 Gitaxian Probe
+1 Demonic Tutor
+1 Yawgmoth's Bargain
+1 Griselbrand
+20 Swamp
+5 Plains
+5 Island
+
+1 Valko Indorian

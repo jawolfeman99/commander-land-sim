@@ -1,0 +1,61 @@
+{
+ "cards": {
+  "Command Tower": "land",
+  "Island": "land x15",
+  "Izzet Signet": "rock",
+  "Mountain": "land x15",
+  "Sol Ring": "sol"
+ },
+ "commander": [
+  "Pir, Imaginative Rascal",
+  "Toothy, Imaginary Friend"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {},
+ "off_color": [
+  "Izzet Signet",
+  "Mountain"
+ ],
+ "profile": {
+  "avg": 1.5,
+  "cantrip": 0,
+  "cards": 33,
+  "commander": 4,
+  "commander_ability": {},
+  "commander_ability_notes": [],
+  "commander_known": true,
+  "commander_names": [
+   "Pir, Imaginative Rascal",
+   "Toothy, Imaginary Friend"
+  ],
+  "cult": 0,
+  "curve": {},
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 31,
+  "pips": 1,
+  "ramp": 2,
+  "rocks": 1,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

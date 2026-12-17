@@ -56,17 +56,23 @@ class TapTally(Tally):
 
 
 def deck_test(tapped=0, lands=36, ramp=8, draw=10, avg=None, commander=4,
-              games=20000, seed=1, policy="smart", turns=TURNS):
+              games=20000, seed=1, policy="smart", turns=TURNS, curve=None,
+              random_search=False, cmdr_ability=None):
     """Whole games with the mulligan rule. tapped: how many of the lands
-    enter tapped. Same seed, same shuffles for every value of tapped."""
+    enter tapped. Same seed, same shuffles for every value of tapped.
+    curve: {mana value: count} for the other spells; it wins over avg.
+    cmdr_ability: what your commander does once cast (see curve.play)."""
     rm, dm = ramp_mix(ramp), draw_mix(draw)
-    curve = curve_for(avg, lands, rm, dm) if avg is not None else None
+    if curve is None and avg is not None:
+        curve = curve_for(avg, lands, rm, dm)
     deck = build_deck(lands, rm, dm, curve, tapped=tapped)
     rng = random.Random(seed)
+    srng = random.Random(seed + 1_000_003) if random_search else None
     t = TapTally(turns, commander)
     for _ in range(games):
         h, lib, m = mulligan(deck, rng)
-        t.game(play(h, lib, commander, turns, tap_policy=policy), m)
+        t.game(play(h, lib, commander, turns, tap_policy=policy, search_rng=srng,
+                    cmdr_ability=cmdr_ability), m)
     r = t.result()
     r.update({"tapped": tapped, "lands": lands, "ramp": ramp, "draw": draw, "avg": avg,
               "commander": commander, "policy": policy,
@@ -104,6 +110,8 @@ if __name__ == "__main__":
     d.add_argument("--games", type=int, default=20000)
     d.add_argument("--seed", type=int, default=1)
     d.add_argument("--json", action="store_true")
+    d.add_argument("--random-search", action="store_true",
+                   help="land searches take a random basic (off by default to match the video)")
     a = ap.parse_args()
     kw = dict(lands=a.lands, ramp=a.ramp, draw=a.draw, avg=a.avg, commander=a.commander,
               games=a.games, seed=a.seed, policy=a.play)

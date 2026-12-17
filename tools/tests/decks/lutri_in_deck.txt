@@ -1,0 +1,19 @@
+1 Sol Ring
+1 Izzet Signet
+1 Arcane Signet
+1 Ponder
+1 Preordain
+1 Brainstorm
+1 Opt
+1 Lightning Bolt
+1 Counterspell
+1 Fork
+1 Reverberate
+1 Steam Vents
+1 Spirebluff Canal
+1 Command Tower
+14 Island
+14 Mountain
+1 Lutri, the Spellchaser
+
+1 Niv-Mizzet, Parun

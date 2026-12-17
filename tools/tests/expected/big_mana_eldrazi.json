@@ -1,0 +1,115 @@
+{
+ "cards": {
+  "Ancient Tomb": "land",
+  "Basalt Monolith": "spell",
+  "Cabal Coffers": "land",
+  "Cavern of Souls": "land",
+  "Eldrazi Temple": "land",
+  "Emrakul, the Promised End": "spell",
+  "Endless One": "spell",
+  "Everflowing Chalice": "rock",
+  "Gaea's Cradle": "land",
+  "Gilded Lotus": "spell",
+  "Hangarback Walker": "spell",
+  "Hedron Archive": "rock",
+  "Kozilek, the Great Distortion": "spell",
+  "Nykthos, Shrine to Nyx": "land",
+  "Pitiless Plunderer": "spell",
+  "Reliquary Tower": "land",
+  "Shrine of the Forsaken Gods": "land",
+  "Smothering Tithe": "spell",
+  "Snow-Covered Wastes": "land",
+  "Sol Ring": "sol",
+  "Stonecoil Serpent": "spell",
+  "Temple of the False God": "land",
+  "Thran Dynamo": "rock",
+  "Treasure Map": "spell",
+  "Ugin, the Spirit Dragon": "spell",
+  "Ulamog, the Ceaseless Hunger": "spell",
+  "Urza's Saga": "land",
+  "Walking Ballista": "spell",
+  "Wastes": "land x12",
+  "Worn Powerstone": "rock"
+ },
+ "commander": [
+  "Zhulodok, Void Gorger"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 4,
+  "fast_mana": [
+   "Ancient Tomb",
+   "Gaea's Cradle"
+  ],
+  "game_changers": [
+   "Ancient Tomb",
+   "Gaea's Cradle",
+   "Smothering Tithe"
+  ]
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {
+  "Ancient Tomb": "land that makes 2 or more mana, played as 1 mana",
+  "Basalt Monolith": "makes mana in a way the sims don't play, played as a plain spell",
+  "Cabal Coffers": "land that makes more mana as the game goes on, played as 1 mana",
+  "Eldrazi Temple": "land that makes 2 or more mana, played as 1 mana",
+  "Gaea's Cradle": "land that makes more mana as the game goes on, played as 1 mana",
+  "Gilded Lotus": "makes mana in a way the sims don't play, played as a plain spell",
+  "Hedron Archive": "costs 4 and adds 2, played as a 2-mana rock that adds 1",
+  "Nykthos, Shrine to Nyx": "land that makes more mana as the game goes on, played as 1 mana",
+  "Pitiless Plunderer": "makes Treasure, played as a plain spell",
+  "Shrine of the Forsaken Gods": "land that makes 2 or more mana, played as 1 mana",
+  "Smothering Tithe": "makes Treasure, played as a plain spell",
+  "Temple of the False God": "land that makes 2 or more mana, played as 1 mana",
+  "Thran Dynamo": "costs 4 and adds 3, played as a 2-mana rock that adds 1",
+  "Treasure Map": "makes Treasure, played as a plain spell",
+  "Worn Powerstone": "costs 3 and adds 2, played as a 2-mana rock that adds 1"
+ },
+ "off_color": [
+  "Smothering Tithe",
+  "Pitiless Plunderer",
+  "Cabal Coffers",
+  "Gaea's Cradle"
+ ],
+ "profile": {
+  "avg": 4.611111111111111,
+  "cantrip": 0,
+  "cards": 41,
+  "commander": 6,
+  "commander_ability": {},
+  "commander_ability_notes": [],
+  "commander_known": true,
+  "commander_names": [
+   "Zhulodok, Void Gorger"
+  ],
+  "cult": 0,
+  "curve": {
+   "2": 1,
+   "3": 5,
+   "4": 2,
+   "5": 1,
+   "8": 4
+  },
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 23,
+  "pips": 1,
+  "ramp": 5,
+  "rocks": 4,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

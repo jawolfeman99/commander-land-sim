@@ -1,0 +1,65 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Command Tower": "land",
+  "Forest": "land x10",
+  "Island": "land x10",
+  "Mountain": "land x2",
+  "Plains": "land x10",
+  "Sol Ring": "sol",
+  "Swamp": "land x10"
+ },
+ "commander": [
+  "Atraxa, Praetors' Voice",
+  "Niv-Mizzet, Parun"
+ ],
+ "commander_problem": "Atraxa, Praetors' Voice and Niv-Mizzet, Parun can't be commanders together: two commanders need Partner, Partner with each other, Friends forever, the same Partner—group, a creature that chooses a Background with a Background, or a Doctor with a Doctor's companion",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 1.5,
+  "cantrip": 0,
+  "cards": 45,
+  "commander": 6,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Niv-Mizzet, Parun draws an extra card each turn after it's cast"
+  ],
+  "commander_known": true,
+  "commander_names": [
+   "Atraxa, Praetors' Voice",
+   "Niv-Mizzet, Parun"
+  ],
+  "cult": 0,
+  "curve": {},
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 43,
+  "pips": 6,
+  "ramp": 2,
+  "rocks": 1,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

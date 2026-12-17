@@ -1,0 +1,76 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Brainstorm": "draw3",
+  "Command Tower": "land",
+  "Counterspell": "spell",
+  "Fork": "spell",
+  "Island": "land x14",
+  "Izzet Signet": "rock",
+  "Lightning Bolt": "spell",
+  "Lutri, the Spellchaser": "spell",
+  "Mountain": "land x14",
+  "Opt": "cantrip",
+  "Ponder": "cantrip",
+  "Preordain": "cantrip",
+  "Reverberate": "spell",
+  "Sol Ring": "sol",
+  "Spirebluff Canal": "land",
+  "Steam Vents": "land"
+ },
+ "commander": [
+  "Niv-Mizzet, Parun"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 1.5833333333333333,
+  "cantrip": 3,
+  "cards": 43,
+  "commander": 6,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Niv-Mizzet, Parun draws an extra card each turn after it's cast"
+  ],
+  "commander_known": true,
+  "commander_names": [
+   "Niv-Mizzet, Parun"
+  ],
+  "cult": 0,
+  "curve": {
+   "1": 1,
+   "2": 3,
+   "3": 1
+  },
+  "dorks": 0,
+  "draw": 4,
+  "draw2": 0,
+  "draw3": 1,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "lands": 31,
+  "pips": 6,
+  "ramp": 3,
+  "rocks": 2,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": []
+}

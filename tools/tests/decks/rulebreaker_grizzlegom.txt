@@ -1,0 +1,15 @@
+1 Overgrown Tomb
+1 Hallowed Fountain
+1 Watery Grave
+1 Command Tower
+6 Island
+6 Plains
+6 Swamp
+8 Forest
+8 Mountain
+1 Cultivate
+1 Rampant Growth
+1 Lightning Bolt
+1 Counterspell
+
+1 Grizzlegom, Hurloon Hero

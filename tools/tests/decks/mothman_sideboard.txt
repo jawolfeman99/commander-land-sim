@@ -1,0 +1,101 @@
+1 Altar of Dementia
+1 Arcane Signet
+1 Assassin's Trophy
+1 Biophagus
+1 Birds of Paradise
+1 Bloodbender's Rise
+1 Bloom Tender
+1 Bojuka Bog
+1 Branching Evolution
+1 Breeding Pool
+1 Bruvac the Grandiloquent
+1 City of Brass
+1 Collective Resistance
+1 Command Tower
+1 Danny Pink
+1 Deadly Rollick
+1 Delighted Halfling
+1 Dreamroot Cascade
+1 Drowned Catacomb
+1 Duskmantle Guildmage
+1 Evolution Sage
+1 Evolution Witness
+1 Fabled Passage
+1 Farseek
+1 Fathom Mage
+1 Fierce Guardianship
+1 Flux Channeler
+5 Forest
+1 Forgotten Ancient
+1 Fractured Sanity
+1 Glen Elendra Archmage
+1 Greater Good
+1 Hardened Scales
+1 Herald of Secret Streams
+1 Herd Baloth
+1 Heroic Intervention
+1 Hinterland Harbor
+1 Hollowmurk Siege
+1 Incubation Druid
+1 Inexorable Tide
+1 Innkeeper's Talent
+1 Inspiring Call
+4 Island
+1 Karn's Bastion
+1 Kodama of the West Tree
+1 Life from the Loam
+1 Lightning Greaves
+1 Maddening Cacophony
+1 Mesmeric Orb
+1 Mindcrank
+1 Misty Rainforest
+1 Muldrotha, the Gravetide
+1 Nature's Lore
+1 Nuclear Fallout
+1 Ouroboroid
+1 Overgrown Tomb
+1 Ozolith, the Shattered Spire
+1 Polluted Delta
+1 Psychic Corrosion
+1 Reanimate
+1 Rejuvenating Springs
+1 Retribution of the Ancients
+1 Revitalizing Repast
+1 Rhystic Study
+1 Ripples of Potential
+1 Rogue's Passage
+1 Ruin Crab
+1 Screeching Scorchbeast
+1 Shipwreck Marsh
+1 Simic Ascendancy
+1 Sodden Verdure
+1 Sol Ring
+1 Sunken Hollow
+2 Swamp
+1 Syr Konrad, the Grim
+1 Terrasymbiosis
+1 The Great Henge
+1 The Master of Lake-town
+1 The Water Crystal
+1 Three Visits
+1 Undead Alchemist
+1 Underground River
+1 Undergrowth Stadium
+1 Verdant Catacombs
+1 Vernal Fen
+1 Vexing Radgull
+1 Vorinclex, Monstrous Raider
+1 Watery Grave
+1 Winding Constrictor
+1 Woodland Cemetery
+1 Zagoth Triome
+
+SIDEBOARD:
+1 Boseiju, Who Endures
+1 Otawara, Soaring City
+1 Pensive Professor
+1 Takenuma, Abandoned Mire
+
+1 The Wise Mothman
+
+1 kjhksdnf
