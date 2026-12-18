@@ -470,6 +470,97 @@ CARD_CASES = [
     ),
 ]
 
+# Made-up commanders for pairing abilities: (first, second, how the
+# commander_problem answer starts: "" when they may lead together). Each is
+# (name, type line, rules text).
+LEGEND = "Legendary Creature \u2014 Human Wizard"
+PAIRING_CASES = [
+    # A future "Choose a ..." is read from its reminder text.
+    (
+        (
+            "Sidekick Seeker",
+            LEGEND,
+            "Choose a Sidekick (You can have a Sidekick as a second "
+            "commander.)",
+        ),
+        ("Loyal Sidekick", "Legendary Enchantment \u2014 Sidekick", ""),
+        "",
+    ),
+    (
+        (
+            "Sidekick Seeker",
+            LEGEND,
+            "Choose a Sidekick (You can have a Sidekick as a second "
+            "commander.)",
+        ),
+        ("Some Background", "Legendary Enchantment \u2014 Background", ""),
+        "Sidekick Seeker and Some Background can't be commanders",
+    ),
+    # So is a future "if both have this ability" keyword.
+    (
+        (
+            "Best Friend A",
+            LEGEND,
+            "Best friends (You can have two commanders if both have this "
+            "ability.)",
+        ),
+        (
+            "Best Friend B",
+            LEGEND,
+            "Best friends (You can have two commanders if both have this "
+            "ability.)",
+        ),
+        "",
+    ),
+    (
+        (
+            "Best Friend A",
+            LEGEND,
+            "Best friends (You can have two commanders if both have this "
+            "ability.)",
+        ),
+        ("Plain Partner", LEGEND, "Partner"),
+        "Best Friend A and Plain Partner can't be commanders",
+    ),
+    # A pairing this code can't read is reported, not called illegal.
+    (
+        (
+            "Rival One",
+            LEGEND,
+            "Rivalry (You can have two commanders if the other is your rival.)",
+        ),
+        ("Anyone", LEGEND, ""),
+        "can't check that Rival One and Anyone",
+    ),
+    # A Doctor's companion needs a Time Lord Doctor with no other creature
+    # types: not a Star Trek doctor, not a Human Time Lord Doctor.
+    (
+        ("Companion", LEGEND, "Doctor's companion"),
+        ("Star Doctor", "Legendary Creature \u2014 Denobulan Doctor", ""),
+        "Companion and Star Doctor can't be commanders",
+    ),
+    (
+        ("Companion", LEGEND, "Doctor's companion"),
+        (
+            "Half Human",
+            "Legendary Creature \u2014 Human Time Lord Doctor",
+            "",
+        ),
+        "Companion and Half Human can't be commanders",
+    ),
+    (
+        ("Companion", LEGEND, "Doctor's companion"),
+        ("The Doctor", "Legendary Creature \u2014 Time Lord Doctor", ""),
+        "",
+    ),
+    # Two Backgrounds can't lead together.
+    (
+        ("Background A", "Legendary Enchantment \u2014 Background", ""),
+        ("Background B", "Legendary Enchantment \u2014 Background", ""),
+        "Background A and Background B can't be commanders",
+    ),
+]
+
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
@@ -1154,6 +1245,26 @@ def check_made_up_cards() -> int:
     return failures
 
 
+def check_pairings() -> int:
+    """Checks the made-up commander pairs. Returns how many failed."""
+    failures = 0
+    for first, second, answer in PAIRING_CASES:
+        cards = [
+            made_up_card(name, type_line, 3, text)
+            for name, type_line, text in (first, second)
+        ]
+        got = classify.commander_problem(cards)
+        if not got.startswith(answer) or (not answer and got):
+            failures += 1
+            print(
+                f"FAIL pairing {first[0]} + {second[0]}: {got!r}, expected "
+                f"{answer or 'no problem'!r}"
+            )
+    total = len(PAIRING_CASES)
+    print(f"pairings: {total - failures} of {total} right")
+    return failures
+
+
 def check_brackets() -> int:
     """Checks brackets from the made-up lists. Returns how many failed."""
     failures = 0
@@ -1258,6 +1369,7 @@ def main() -> None:
         + check_replay_guard()
         + check_rules()
         + check_made_up_cards()
+        + check_pairings()
         + check_brackets()
         + check_decks(cards, lists, args.update)
     )

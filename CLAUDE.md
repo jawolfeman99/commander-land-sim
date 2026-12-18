@@ -130,7 +130,7 @@ sim the deck can't feed (no lands, too few for its sample hand) is skipped with 
 reported on its row instead of stopping the run. `classify.duplicates` checks the one-copy rule (basics and "a deck
 can have any number" cards aside), and `classify.not_modeled` names mana the sims have no card for (rituals,
 Treasure, cost reducers, lands that make 2+ mana). `classify.commander_problem` checks the command zone (front face
-only; two commanders need a pairing ability that matches), and `classify.not_legal` uses the cached per-card
+only; two commanders need a pairing ability that matches: `classify.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `classify.not_legal` uses the cached per-card
 legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. A previewed
 card is also "not legal" until its set comes out, so `classify.unreleased` reports it apart by its `released_at`, and
 the card cache re-fetches it until it's out. Reminder text

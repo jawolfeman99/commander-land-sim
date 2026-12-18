@@ -1091,60 +1091,157 @@ def can_command(card: Card) -> bool:
     ) or "can be your commander" in text
 
 
-def pairing(card: Card) -> tuple[str, ...] | None:
-    """Returns the first way a card may share the command zone, or None.
+# Pairing abilities whose partner the card's text doesn't name (Comprehensive
+# Rules 702.124): the other commander must be a legendary card of this card
+# type with these subtypes ("exact": and no others). The other card's role
+# name marks it in pairings. A new "Choose a ..." ability needs no entry: its
+# reminder text names the subtype ("You can have a Background as a second
+# commander").
+TYPE_PAIRINGS: dict[str, tuple[str, tuple[str, ...], bool, str]] = {
+    "chooses background": ("Enchantment", ("Background",), False, "background"),
+    # "if the other is the Doctor": a Time Lord Doctor creature with no other
+    # creature types (not Star Trek's doctors).
+    "doctor's companion": (
+        "Creature",
+        ("Time", "Lord", "Doctor"),
+        True,
+        "doctor",
+    ),
+}
+# A pairing whose reminder text this code can't read.
+UNKNOWN_PAIRING = "unknown pairing"
 
-    See pairings for the forms it takes.
+
+def front_face(card: Card) -> Card:
+    """Returns the face a card is in the command zone with (its front)."""
+    return card["faces"][0] if card.get("faces") else card
+
+
+def fits_type(
+    card: Card, card_type: str, subtypes: Sequence[str], exact: bool
+) -> bool:
+    """Tells whether a card is a legendary card of a type with subtypes.
+
+    Args:
+        card: The card.
+        card_type: A card type it must have ("Creature"), or "" for any.
+        subtypes: Subtypes it must have, one word each.
+        exact: It may have no other subtypes.
     """
-    found = pairings(card)
-    return found[0] if found else None
+    types, _, subs = front_face(card)["type_line"].partition("\u2014")
+    words, sub_words = types.split(), subs.split()
+    if "Legendary" not in words or (card_type and card_type not in words):
+        return False
+    if exact:
+        return sorted(sub_words) == sorted(subtypes)
+    return all(word in sub_words for word in subtypes)
+
+
+def read_pairing(line: str, reminder: str) -> tuple[str, ...] | None:
+    """Reads one line of a card's text as a pairing ability, or None.
+
+    Args:
+        line: The line without its reminder text ("Choose a Background").
+        reminder: Its reminder text, without parentheses.
+    """
+    lower = line.lower().rstrip(".")
+    partner_with = re.match(r"partner with (.+?)\.?$", line, re.IGNORECASE)
+    group = re.match(r"partner\s*[\u2014-]\s*(.+?)\.?$", line, re.IGNORECASE)
+    if partner_with:
+        return ("partner with", partner_with.group(1))
+    if group:
+        return ("partner group", group.group(1).lower())
+    if lower in ("partner", "friends forever", "doctor's companion"):
+        return (lower,)
+    # Volo, Itinerant Scholar prints "Choose a Background" with no reminder
+    # text: a known ability is read without one.
+    chooses = re.match(r"choose an? (.+)$", lower)
+    if chooses and (
+        f"chooses {chooses.group(1)}" in TYPE_PAIRINGS
+        or re.search(r"as a second commander", reminder, re.IGNORECASE)
+    ):
+        return (f"chooses {chooses.group(1)}",)
+    if re.search(
+        r"two commanders if both have this ability", reminder, re.IGNORECASE
+    ):
+        return (lower,)
+    if re.search(r"\b(?:two|second) commanders?\b", reminder, re.IGNORECASE):
+        return (UNKNOWN_PAIRING, line)
+    return None
 
 
 def pairings(card: Card) -> list[tuple[str, ...]]:
     """Returns every way a card may share the command zone.
 
     Amy Pond is a Doctor's companion and has Partner with Rory Williams;
-    Faceless One chooses a Background and is one.
+    Faceless One chooses a Background and is one. A new "Choose a ..." or
+    "if both have this ability" pairing is read from its reminder text; one
+    whose reminder text can't be read is ("unknown pairing", its line).
 
     Returns:
         Tuples: ("partner",), ("partner with", name), ("partner group",
-        group), ("friends forever",), ("background",), ("chooses
-        background",), ("doctor's companion",) or ("doctor",).
+        group), ("friends forever",), ("chooses background",), ("doctor's
+        companion",), a new ability's name, ("unknown pairing", line), then
+        the roles of TYPE_PAIRINGS the card fits: ("background",) or
+        ("doctor",).
     """
-    text = (
-        card["faces"][0]["oracle_text"]
-        if card.get("faces")
-        else card["oracle_text"]
-    )
-    type_line = (
-        card["faces"][0]["type_line"]
-        if card.get("faces")
-        else card["type_line"]
-    )
     found: list[tuple[str, ...]] = []
-    for raw_line in text.split("\n"):
+    for raw_line in front_face(card)["oracle_text"].split("\n"):
+        reminder = " ".join(re.findall(r"\(([^)]*)\)", raw_line))
         line = re.sub(r"\s*\([^)]*\)", "", raw_line).strip()
-        partner_with = re.match(r"partner with (.+?)\.?$", line, re.IGNORECASE)
-        group = re.match(
-            r"partner\s*[\u2014-]\s*(.+?)\.?$", line, re.IGNORECASE
-        )
-        if partner_with:
-            found.append(("partner with", partner_with.group(1)))
-        elif group:
-            found.append(("partner group", group.group(1).lower()))
-        elif line.lower() in (
-            "partner",
-            "friends forever",
-            "doctor's companion",
-        ):
-            found.append((line.lower(),))
-        elif line.lower() == "choose a background":
-            found.append(("chooses background",))
-    if is_background(card):
-        found.append(("background",))
-    if re.search(r"\bTime Lord\b.*\bDoctor\b", type_line):
-        found.append(("doctor",))
+        ability = read_pairing(line, reminder)
+        if ability:
+            found.append(ability)
+    for card_type, subtypes, exact, role in TYPE_PAIRINGS.values():
+        if fits_type(card, card_type, subtypes, exact):
+            found.append((role,))
     return found
+
+
+def lets_join(card: Card, ability: tuple[str, ...], other: Card) -> bool:
+    """Tells whether one of a card's pairing abilities lets another join it.
+
+    Args:
+        card: The card with the ability.
+        ability: One of pairings(card).
+        other: The other commander.
+    """
+    name = ability[0]
+    # Secret Lair's reversible printings are named "Okaun, Eye of Chaos //
+    # Okaun, Eye of Chaos"; Partner with names one face.
+    if name == "partner with":
+        return ability[1] == other["name"].split(" // ")[0] and (
+            "partner with",
+            card["name"].split(" // ")[0],
+        ) in pairings(other)
+    if name in TYPE_PAIRINGS:
+        card_type, subtypes, exact, _ = TYPE_PAIRINGS[name]
+        return fits_type(other, card_type, subtypes, exact)
+    if name.startswith("chooses "):
+        subtype = name.removeprefix("chooses ")
+        return fits_type(other, "", subtype.title().split(), False)
+    # A role ("background") is what another card chooses, not an ability:
+    # two Backgrounds can't lead together.
+    roles = {role for *_, role in TYPE_PAIRINGS.values()}
+    if name == UNKNOWN_PAIRING or name in roles:
+        return False
+    # Partner, Friends forever, Partner-group (the same group) and any "if
+    # both have this ability": the other has the same one.
+    return ability in pairings(other)
+
+
+def chosen_by_other(card: Card, commander_cards: Sequence[Card]) -> bool:
+    """Tells whether another commander chooses this card ("Choose a ...").
+
+    Such a card may lead without being a creature, as a Background does.
+    """
+    return any(
+        lets_join(other, ability, card)
+        for other in commander_cards
+        if other is not card
+        for ability in pairings(other)
+        if ability[0] in TYPE_PAIRINGS or ability[0].startswith("chooses ")
+    )
 
 
 def commander_problem(commander_cards: Sequence[Card]) -> str:
@@ -1163,7 +1260,11 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
                 f"{card['name']} can't be a commander: it's a meld result, "
                 f"which only exists on the battlefield once two cards meld"
             )
-        if not can_command(card) and not is_background(card):
+        if (
+            not can_command(card)
+            and not is_background(card)
+            and not chosen_by_other(card, commander_cards)
+        ):
             front = (
                 card["faces"][0]["type_line"]
                 if card.get("faces")
@@ -1185,26 +1286,18 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
             )
         return ""
     first, second = commander_cards
-    for one in pairings(first):
-        for two in pairings(second):
-            kinds = {one[0], two[0]}
-            if one == two == ("partner",) or one == two == ("friends forever",):
-                return ""
-            if one[0] == two[0] == "partner group" and one[1] == two[1]:
-                return ""
-            # Secret Lair's reversible printings are named "Okaun, Eye of
-            # Chaos // Okaun, Eye of Chaos"; Partner with names one face.
-            if (
-                one[0] == two[0] == "partner with"
-                and one[1] == second["name"].split(" // ")[0]
-                and two[1] == first["name"].split(" // ")[0]
-            ):
-                return ""
-            if kinds in (
-                {"chooses background", "background"},
-                {"doctor's companion", "doctor"},
-            ):
-                return ""
+    for card, other in ((first, second), (second, first)):
+        if any(lets_join(card, ability, other) for ability in pairings(card)):
+            return ""
+    for card in commander_cards:
+        for ability in pairings(card):
+            if ability[0] == UNKNOWN_PAIRING:
+                return (
+                    f"can't check that {first['name']} and {second['name']} "
+                    f"can be commanders together: {card['name']}'s "
+                    f'"{ability[1]}" pairs commanders in a way this code '
+                    f"can't read"
+                )
     return (
         f"{first['name']} and {second['name']} can't be commanders together: "
         f"two commanders need Partner, Partner with each other, Friends "
