@@ -1,0 +1,57 @@
+{
+ "cards": {
+  "Arcane Signet": "rock",
+  "Sol Ring": "sol"
+ },
+ "commander": [
+  "Esika's Chariot"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": [],
+  "reasons": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {},
+ "off_color": [],
+ "profile": {
+  "avg": 1.5,
+  "cantrip": 0,
+  "cards": 2,
+  "colors": "G",
+  "commander": 4,
+  "commander_ability": {},
+  "commander_ability_notes": [],
+  "commander_known": true,
+  "commander_names": [
+   "Esika's Chariot"
+  ],
+  "cult": 0,
+  "curve": {},
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "land_colors": {},
+  "lands": 0,
+  "pips": 1,
+  "ramp": 2,
+  "rocks": 1,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": [],
+ "unreleased": []
+}

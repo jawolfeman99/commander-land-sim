@@ -58,6 +58,17 @@ def _get(url, body=None):
 def slim(card):
     """The fields the classifier and sims use."""
     faces = card.get("card_faces") or [card]
+    if card.get("layout") == "reversible_card":
+        # A Secret Lair printing with the same card on both sides ("Okaun,
+        # Eye of Chaos // Okaun, Eye of Chaos"): read it as its front face,
+        # which holds the mana value, power and colors.
+        front = dict(faces[0], layout="normal",
+                     legalities=card.get("legalities"), released_at=card.get("released_at"),
+                     color_identity=card.get("color_identity", []),
+                     game_changer=card.get("game_changer", False),
+                     produced_mana=faces[0].get("produced_mana") or card.get("produced_mana", []))
+        front.pop("card_faces", None)
+        return slim(front) | {"layout": "reversible_card"}
     return {
         "name": card["name"],
         "mana_cost": card.get("mana_cost") or faces[0].get("mana_cost", ""),
@@ -68,7 +79,8 @@ def slim(card):
         or " // ".join(face.get("oracle_text", "") for face in faces),
         "faces": [{"type_line": face.get("type_line", ""),
                    "oracle_text": face.get("oracle_text", ""),
-                   "mana_cost": face.get("mana_cost", "")} for face in faces],
+                   "mana_cost": face.get("mana_cost", ""),
+                   "power": face.get("power")} for face in faces],
         "layout": card.get("layout"),
         "power": card.get("power"), "toughness": card.get("toughness"),
         "colors": card.get("colors") or faces[0].get("colors", []),
@@ -118,6 +130,8 @@ def stale(card, today=None):
     comes out, then Scryfall makes it legal. Fetched again so it catches up.
     Never-legal cards (acorn, Alchemy) were released long ago and stay put."""
     today = today or datetime.date.today().isoformat()
+    if card.get("layout") == "reversible_card" and " // " in card["name"]:
+        return True       # cached before reversible cards were read as their front face
     return card.get("commander_legal") == "not_legal" and (card.get("released_at") or today) >= today
 
 

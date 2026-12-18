@@ -84,7 +84,9 @@ the video's duals-and-basics split. The classifier's rules are heuristics, and a
 against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`. It also
 sorts every Commander-legal card (`tools/tests/all_cards.json.gz`, refetched only with `--save-all-cards`) against
-`expected/all_cards.tsv`, so a rule fix that moves cards outside the test decks shows up. `tag_check.py` lists where
+`expected/all_cards.tsv` (kind, note, whether it can be a commander and how it pairs, a land's colors), so a rule
+fix that moves cards outside the test decks shows up; commander eligibility there matches Scryfall's `is:commander`
+(legendary Vehicles and Spacecraft count since 2025; meld results don't). `tag_check.py` lists where
 the sorter and Scryfall's community tags disagree; the tags count looting and opponents' draws, so read, don't obey.
 Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't

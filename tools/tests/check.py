@@ -43,11 +43,12 @@ LISTS = os.path.join(HERE, "card_lists.json")
 # Every Commander-legal card, just what the sorter reads.
 ALL_CARDS = os.path.join(HERE, "all_cards.json.gz")
 ALL_EXPECTED = os.path.join(EXPECTED, "all_cards.tsv")
-ALL_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout")
+ALL_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout", "power",
+              "produced_mana")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
-CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout",
+CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout", "power",
                "color_identity", "commander_legal", "produced_mana", "released_at")
 
 # case name: (decklist, options). Options: "commander" (like --commander),
@@ -179,6 +180,23 @@ CASES = {
     # many", Junk tokens, untapping a Forest, extra land drops, Lander tokens,
     # lands put onto the battlefield (Cavalier of Thorns; not Erode's, for them).
     "all_cards_finds": ("all_cards_finds.txt", {}),
+    # Command zone rules checked against Scryfall's is:commander for every
+    # card: a legendary Vehicle with power and toughness can be a commander
+    # (Edge of Eternities, 2025); Amy Pond pairs with a Doctor as well as with
+    # Rory Williams; a meld result never starts in the command zone.
+    "commander_vehicle": ("commander_vehicle.txt", {}),
+    "pairing_two_ways": ("pairing_two_ways.txt", {}),
+    "commander_meld_result": ("commander_meld_result.txt", {}),
+    # Found running all 206 official precons (MTGJSON): Secret Lair's
+    # reversible printings ("Okaun, Eye of Chaos // Okaun, Eye of Chaos")
+    # had mana value 0 and failed Partner with; Kongming, "Sleeping Dragon"
+    # lost its closing quote.
+    "reversible_partners": ("reversible_partners.txt", {}),
+    # One card from each layout card_layouts doesn't have: saga, prepare,
+    # Adventure (each half read on its own: Beanstalk Giant's Fertile
+    # Footsteps is land ramp), class, mutate, leveler, meld, flip, prototype,
+    # case, battle (read by its front face: no opponent defeats it).
+    "card_layouts_more": ("card_layouts_more.txt", {}),
     # A list that marks the commander with "(Commander)" after the set and
     # number; Universes Beyond names (Black Panther's Claws is Hammer of
     # Nazahn, Donnie's Bo is Shadowspear, Volcano of Roku's Island is
@@ -228,6 +246,13 @@ PARSE_CASES = [
      [[[1, "Sol Ring"]]], ["Atraxa, Praetors' Voice"]),
     ("1x Sol Ring\nCommand Tower\n// comment\n1 Arcane Signet",
      [[[1, "Sol Ring"], [1, "Command Tower"]], [[1, "Arcane Signet"]]], None),
+    # Pasted from a word processor or a web page: a byte-order mark, bullets,
+    # doubled spaces, a curly apostrophe; a quoted CSV cell and a name that
+    # ends in a quote (Kongming, "Sleeping Dragon").
+    ("\ufeffCommander\n\u2022 1 Atraxa, Praetors\u2019 Voice\n\nDeck\n- 1 Sol  Ring\n* 1x Arcane Signet\n"
+     '"Command Tower"\n1 Kongming, "Sleeping Dragon"',
+     [[[1, "Sol Ring"], [1, "Arcane Signet"], [1, "Command Tower"],
+       [1, 'Kongming, "Sleeping Dragon"']]], ["Atraxa, Praetors' Voice"]),
     # The whole deck six times over (2020 Moxfield decks): one copy each.
     ("Commander\n6 Thrasios, Triton Hero\n\nDeck\n"
      + "".join(f"6 Card {number}\n" for number in range(98)),
@@ -380,16 +405,26 @@ def save_all_cards():
     print(f"wrote {len(found)} cards to {os.path.relpath(ALL_CARDS)}")
 
 
+def command_zone(card):
+    """"commander", "background" or "", then how it pairs: "commander partner"."""
+    role = "commander" if classify.can_command(card) else \
+        "background" if classify.is_background(card) else ""
+    return " ".join([role] + [" ".join(how) for how in classify.pairings(card)]).strip()
+
+
 def sort_every_card():
-    """{name: "kind<TAB>note"} for every card that isn't a plain spell."""
+    """{name: "kind<TAB>note<TAB>command zone<TAB>land colors"} for every card
+    that isn't a plain spell that can't be a commander."""
     with gzip.open(ALL_CARDS, "rt", encoding="utf-8") as packed:
         cards = json.load(packed)["cards"]
     result = {}
     for name, card in cards.items():
         kind = classify.classify_card(card)["kind"]
         note = classify.not_modeled(card, kind)
-        if kind != "spell" or note:
-            result[name] = f"{kind}\t{note}"
+        zone = command_zone(card)
+        colors = (classify.land_colors(card) or "C") if kind == "land" else ""
+        if kind != "spell" or note or zone:
+            result[name] = f"{kind}\t{note}\t{zone}\t{colors}"
     return result, len(cards)
 
 
@@ -409,17 +444,25 @@ def check_every_card(update):
         for line in saved:
             name, _, rest = line.rstrip("\n").partition("\t")
             expected[name] = rest
-    plain = "spell\t"
+    plain = "spell\t\t\t"
     changed = sorted(name for name in set(expected) | set(actual)
                      if expected.get(name, plain) != actual.get(name, plain))
     if not changed:
         print(f"every card: {total} sorted as before")
         return 0
     def show(line):
-        kind, _, note = line.partition("\t")
-        return kind + (f" ({note})" if note else "")
-    moves = collections.Counter(f"{expected.get(name, plain).split(chr(9))[0]} -> "
-                                f"{actual.get(name, plain).split(chr(9))[0]}" for name in changed)
+        kind, note, zone, colors = (line.split("\t") + ["", "", ""])[:4]
+        return kind + (f" {colors}" if colors else "") + (f" ({note})" if note else "") \
+            + (f" [{zone}]" if zone else "")
+
+    def move(name):
+        before, after = expected.get(name, plain).split("\t"), actual.get(name, plain).split("\t")
+        if before[0] != after[0]:
+            return f"{before[0]} -> {after[0]}"
+        if before[2:3] != after[2:3]:
+            return "command zone"
+        return "land colors" if before[3:] != after[3:] else "note"
+    moves = collections.Counter(move(name) for name in changed)
     print(f"FAIL   every card: {len(changed)} of {total} cards sorted differently: "
           + ", ".join(f"{move} {count}" for move, count in moves.most_common()))
     for name in changed[:40]:

@@ -8,7 +8,7 @@
  "commander": [
   "Westvale Abbey"
  ],
- "commander_problem": "Westvale Abbey // Ormendahl, Profane Prince can't be a commander: its front face is a land, not a legendary creature",
+ "commander_problem": "Westvale Abbey // Ormendahl, Profane Prince can't be a commander: its front face is a land, not a legendary creature (or a legendary Vehicle or Spacecraft with power and toughness)",
  "companion": [],
  "duplicates": [],
  "legality": {

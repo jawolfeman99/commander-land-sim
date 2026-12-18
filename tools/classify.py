@@ -369,8 +369,35 @@ def playable_face(card):
     return dict(card, type_line=front["type_line"], oracle_text=front["oracle_text"])
 
 
+def two_halves(card):
+    """An Adventure (Beanstalk Giant // Fertile Footsteps) or a prepare card
+    (Studious First-Year // Rampant Growth): a creature and a one-shot spell,
+    each read on its own. The creature's kind wins if it has one; otherwise
+    the spell's. A prepare card's spell counts only if the creature "enters
+    prepared": one that waits for a trigger (three creatures died this turn)
+    may never cast it."""
+    creature_face, spell_face = card["faces"]
+
+    def half(face, mana_value):
+        return dict(card, layout="normal", faces=[], type_line=face["type_line"],
+                    oracle_text=face["oracle_text"], mana_cost=face["mana_cost"], cmc=mana_value,
+                    power=face.get("power"))
+    creature = classify_card(half(creature_face, card["cmc"]))
+    if creature["kind"] != "spell":
+        return creature
+    if card["layout"] == "prepare" and "enters prepared" not in text_of(half(creature_face, 0)):
+        return creature
+    spell = classify_card(half(spell_face, cost_value(spell_face["mana_cost"])))
+    if spell["kind"] == "spell":
+        return creature
+    how = "Adventure" if card["layout"] == "adventure" else "prepared"
+    return dict(spell, why=f"its {how} spell: {spell['why']}")
+
+
 def classify_card(card):
     """{"kind", "tapped", "fetch", "why"} for one card."""
+    if card.get("layout") in ("adventure", "prepare") and len(card.get("faces") or []) == 2:
+        return two_halves(card)
     card = playable_face(card)
     type_line = card["type_line"]
     front_type = card["faces"][0]["type_line"] if card.get("faces") else type_line
@@ -542,47 +569,67 @@ def can_command(card):
     # creature in the command zone.
     off_battlefield_creature = bool(re.search(r"isn't on the battlefield, it's an? [^.]*\bcreature\b",
                                               text))
-    return ("Legendary" in type_line and ("Creature" in type_line or off_battlefield_creature)) \
+    # Since Edge of Eternities (2025): a legendary Vehicle or Spacecraft with
+    # a printed power and toughness (Esika's Chariot, Starship Enterprise).
+    power = card["faces"][0].get("power") if card.get("faces") and card["faces"][0].get("power") \
+        else card.get("power")
+    vehicle = bool(re.search(r"\b(?:Vehicle|Spacecraft)\b", type_line)) and power is not None
+    # A meld result (Brisela, Titania, Gaea Incarnate) only exists on the
+    # battlefield: no mana cost, never in the command zone.
+    if card.get("layout") == "meld" and not card.get("mana_cost") and "Creature" in type_line:
+        return False
+    return ("Legendary" in type_line
+            and ("Creature" in type_line or off_battlefield_creature or vehicle)) \
         or "can be your commander" in text
 
 
 def pairing(card):
     """How a card may share the command zone: ("partner",), ("partner with",
     name), ("partner group", group), ("friends forever",), ("background",),
-    ("chooses background",), ("doctor's companion",), ("doctor",), or None."""
+    ("chooses background",), ("doctor's companion",), ("doctor",), or None.
+    The first of pairings(card)."""
+    found = pairings(card)
+    return found[0] if found else None
+
+
+def pairings(card):
+    """Every way a card may share the command zone: Amy Pond is a Doctor's
+    companion and has Partner with Rory Williams; Faceless One chooses a
+    Background and is one."""
     text = card["faces"][0]["oracle_text"] if card.get("faces") else card["oracle_text"]
     type_line = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
+    found = []
     for line in text.split("\n"):
         line = re.sub(r"\s*\([^)]*\)", "", line).strip()
-        found = re.match(r"partner with (.+?)\.?$", line, re.I)
-        if found:
-            return ("partner with", found.group(1))
-        found = re.match(r"partner\s*[\u2014-]\s*(.+?)\.?$", line, re.I)
-        if found:
-            return ("partner group", found.group(1).lower())
-        if line.lower() == "partner":
-            return ("partner",)
-        if line.lower() == "friends forever":
-            return ("friends forever",)
-        if line.lower() == "choose a background":
-            return ("chooses background",)
-        if line.lower() == "doctor's companion":
-            return ("doctor's companion",)
+        partner_with = re.match(r"partner with (.+?)\.?$", line, re.I)
+        group = re.match(r"partner\s*[\u2014-]\s*(.+?)\.?$", line, re.I)
+        if partner_with:
+            found.append(("partner with", partner_with.group(1)))
+        elif group:
+            found.append(("partner group", group.group(1).lower()))
+        elif line.lower() in ("partner", "friends forever", "doctor's companion"):
+            found.append((line.lower(),))
+        elif line.lower() == "choose a background":
+            found.append(("chooses background",))
     if is_background(card):
-        return ("background",)
+        found.append(("background",))
     if "Time Lord Doctor" in type_line or re.search(r"\bTime Lord\b.*\bDoctor\b", type_line):
-        return ("doctor",)
-    return None
+        found.append(("doctor",))
+    return found
 
 
 def commander_problem(commander_cards):
     """Why these can't be the commander(s) as listed, or "" if they can."""
     for card in commander_cards:
+        if card.get("layout") == "meld" and not card.get("mana_cost") and "Creature" in card["type_line"]:
+            return (f"{card['name']} can't be a commander: it's a meld result, which only "
+                    f"exists on the battlefield once two cards meld")
         if not can_command(card) and not is_background(card):
             front = card["faces"][0]["type_line"] if card.get("faces") else card["type_line"]
             front = front.split(" \u2014")[0].lower()
             return (f"{card['name']} can't be a commander: its front face is a {front}, "
-                    f"not a legendary creature")
+                    f"not a legendary creature (or a legendary Vehicle or Spacecraft with "
+                    f"power and toughness)")
     if len(commander_cards) > 2:
         return "a deck has at most two commanders"
     if len(commander_cards) < 2:
@@ -591,17 +638,21 @@ def commander_problem(commander_cards):
                    f"that says \"Choose a Background\""
         return ""
     first, second = commander_cards
-    one, two = pairing(first), pairing(second)
-    kinds = {one and one[0], two and two[0]}
-    if one == two == ("partner",) or one == two == ("friends forever",):
-        return ""
-    if one and two and one[0] == two[0] == "partner group" and one[1] == two[1]:
-        return ""
-    if one and two and one[0] == two[0] == "partner with" \
-            and one[1] == second["name"] and two[1] == first["name"]:
-        return ""
-    if kinds == {"chooses background", "background"} or kinds == {"doctor's companion", "doctor"}:
-        return ""
+    for one in pairings(first):
+        for two in pairings(second):
+            kinds = {one[0], two[0]}
+            if one == two == ("partner",) or one == two == ("friends forever",):
+                return ""
+            if one[0] == two[0] == "partner group" and one[1] == two[1]:
+                return ""
+            # Secret Lair's reversible printings are named "Okaun, Eye of
+            # Chaos // Okaun, Eye of Chaos"; Partner with names one face.
+            if one[0] == two[0] == "partner with" and one[1] == second["name"].split(" // ")[0] \
+                    and two[1] == first["name"].split(" // ")[0]:
+                return ""
+            if kinds == {"chooses background", "background"} \
+                    or kinds == {"doctor's companion", "doctor"}:
+                return ""
     return (f"{first['name']} and {second['name']} can't be commanders together: two "
             f"commanders need Partner, Partner with each other, Friends forever, the same "
             f"Partner\u2014group, a creature that chooses a Background with a Background, or a "
@@ -1026,9 +1077,11 @@ def land_colors(card):
     made |= {color for land_type, color in BASIC_TYPES.items() if land_type in type_line}
     if "choose a basic land type" in text_of(card):
         made |= set(WUBRG)                   # Thran Portal: the type you pick
-    search = re.search(r"search your library for ([^.]*?)\bcards?\b", text_of(card))
+    # Up to ", put": Krosan Verge finds "a forest card and a plains card".
+    search = re.search(r"search your library for ([^.]*?)\bcards?\b(?:(?!, put)[^.])*", text_of(card))
     if search:
-        named = {color for land_type, color in BASIC_TYPES.items() if land_type in search.group(1)}
+        found = search.group(0)
+        named = {color for land_type, color in BASIC_TYPES.items() if land_type in found}
         made |= named or (set(WUBRG) if "land" in search.group(1) else set())
     return "".join(color for color in WUBRG if color in made)
 

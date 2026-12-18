@@ -1,0 +1,69 @@
+{
+ "cards": {
+  "Kongming, \"Sleeping Dragon\"": "spell",
+  "Rin and Seri, Inseparable // Rin and Seri, Inseparable": "spell",
+  "Sol Ring": "sol"
+ },
+ "commander": [
+  "Zndrsplt, Eye of Wisdom // Zndrsplt, Eye of Wisdom",
+  "Okaun, Eye of Chaos // Okaun, Eye of Chaos"
+ ],
+ "commander_problem": "",
+ "companion": [],
+ "duplicates": [],
+ "legality": {
+  "banned": [],
+  "banned_companion": [],
+  "both": [],
+  "bracket": 1,
+  "fast_mana": [],
+  "game_changers": [],
+  "reasons": []
+ },
+ "not_found": [],
+ "not_legal": [],
+ "not_modeled": {},
+ "off_color": [
+  "Kongming, \"Sleeping Dragon\"",
+  "Rin and Seri, Inseparable"
+ ],
+ "profile": {
+  "avg": 3.0,
+  "cantrip": 0,
+  "cards": 3,
+  "colors": "UR",
+  "commander": 5,
+  "commander_ability": {
+   "draws": 1
+  },
+  "commander_ability_notes": [
+   "Zndrsplt, Eye of Wisdom draws an extra card each turn after it's cast"
+  ],
+  "commander_known": true,
+  "commander_names": [
+   "Zndrsplt, Eye of Wisdom",
+   "Okaun, Eye of Chaos"
+  ],
+  "cult": 0,
+  "curve": {
+   "4": 2
+  },
+  "dorks": 0,
+  "draw": 0,
+  "draw2": 0,
+  "draw3": 0,
+  "engine": 0,
+  "fetches": 0,
+  "growth": 0,
+  "land_colors": {},
+  "lands": 0,
+  "pips": 1,
+  "ramp": 1,
+  "rocks": 0,
+  "sol": 1,
+  "tapped": 0,
+  "value": 0
+ },
+ "rules": [],
+ "unreleased": []
+}

@@ -45,7 +45,14 @@ def clean_name(text):
     text = FOIL.sub("", text)
     text = SET_TAG.sub("", text)
     text = re.sub(r"\s+\*[A-Za-z]+\*", "", text)
-    return text.strip().strip('"')
+    # Double spaces and a curly apostrophe (Praetors\u2019 Voice) from a word
+    # processor or a web page.
+    text = re.sub(r"\s+", " ", text.replace("\u2019", "'")).strip()
+    # A CSV cell in quotes ("Sol Ring"), but not a name that ends in one
+    # (Kongming, "Sleeping Dragon").
+    if len(text) > 1 and text[0] == text[-1] == '"':
+        text = text[1:-1]
+    return text
 
 
 def parse_dek(text):
@@ -74,8 +81,10 @@ def parse(text):
     named_commanders, companions = [], []
     arena = False                     # an MTG Arena export ("About" header)
     count_waiting = None              # a count on a line of its own, for the next card
-    for raw_line in text.splitlines():
+    for raw_line in text.lstrip("\ufeff").splitlines():
         line = raw_line.strip()
+        # A pasted bulleted list: "- 1 Sol Ring", "* Sol Ring", "• Sol Ring".
+        line = re.sub(r"^[-*\u2022]\s+(?=\S)", "", line)
         if COUNT_ONLY.match(line):
             count_waiting = int(COUNT_ONLY.match(line).group(1))
             continue
