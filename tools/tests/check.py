@@ -23,10 +23,12 @@ test decks shows up here too.
 
 import argparse
 import collections
+import datetime
 import gzip
 import json
 import os
 import sys
+import tempfile
 import time
 from typing import Any
 
@@ -39,6 +41,7 @@ from tools import (  # noqa: E402
     legality,
     run_sims,
     scryfall,
+    staging,
 )
 
 DECKS = os.path.join(HERE, "decks")
@@ -890,6 +893,67 @@ def check_replay_guard() -> int:
     return 0
 
 
+# Pastes: (the lines typed or piped in, the list read from them).
+PASTE_CASES = [
+    # Enter twice after the list ends it; what comes after isn't read.
+    (["1 Sol Ring\n", "1 Forest\n", "\n", "\n", "1 Island\n"],
+     "1 Sol Ring\n1 Forest\n"),
+    # One blank line (between the commander and the deck) doesn't.
+    (["Commander\n", "1 Atraxa\n", "\n", "1 Sol Ring\n"],
+     "Commander\n1 Atraxa\n\n1 Sol Ring\n"),
+    # Blank lines before the paste starts are skipped.
+    (["\n", "\n", "\n", "1 Sol Ring\n", "\n", "\n"], "1 Sol Ring\n"),
+    # Windows line ends, and the end of the input without a blank line.
+    (["1 Sol Ring\r\n", "1 Forest"], "1 Sol Ring\n1 Forest\n"),
+    ([], ""),
+    (["\n", "\n"], ""),
+]  # fmt: skip
+# Results folder names: (decks given, the folder each one's results go in).
+FOLDER_CASES = [
+    (["decks/Atraxa.txt", "C:/lists/Atraxa.dek", "Kratos deck.txt"],
+     ["Atraxa", "Atraxa_2", "Kratos deck"]),
+    (["https://archidekt.com/decks/42/x", "https://moxfield.com/decks/a",
+      staging.PASTE], ["archidekt_42", "link", "pasted_2026-12-18_1405"]),
+    (["what?.txt", " .txt", "x" * 200 + ".txt"],
+     ["what_", "deck", "x" * staging.MAX_NAME]),
+]  # fmt: skip
+
+
+def check_staging() -> int:
+    """Checks the staging folder, pastes and results folder names.
+
+    Returns:
+        How many failed.
+    """
+    failures = 0
+    for lines, expected in PASTE_CASES:
+        got = staging.read_paste(lines)
+        if got != expected:
+            failures += 1
+            print(f"FAIL paste {lines!r}: got {got!r}, expected {expected!r}")
+    when = datetime.datetime(2026, 12, 18, 14, 5)
+    for sources, expected_names in FOLDER_CASES:
+        got_names = staging.folder_names(sources, when)
+        if got_names != expected_names:
+            failures += 1
+            print(f"FAIL folders {sources}: got {got_names}")
+    with tempfile.TemporaryDirectory() as folder:
+        for name in ("b.txt", "A.dek", "c.csv", "README.txt", "notes.md"):
+            with open(os.path.join(folder, name), "w") as staged_file:
+                staged_file.write("1 Sol Ring\n")
+        os.mkdir(os.path.join(folder, "old results.txt"))
+        found = [os.path.basename(path) for path in staging.staged(folder)]
+        if found != ["A.dek", "b.txt", "c.csv"]:
+            failures += 1
+            print(f"FAIL staging folder: found {found}")
+        if staging.staged(os.path.join(folder, "missing")):
+            failures += 1
+            print("FAIL a missing staging folder holds decks")
+    total = len(PASTE_CASES) + len(FOLDER_CASES) + 2
+    print(f"staging: {total - failures} of {total} right")
+    return failures
+
+
 def check_links() -> int:
     """Checks the deck link reader offline. Returns how many failed."""
     failures = 0
@@ -1053,6 +1117,7 @@ def main() -> None:
     failures = (
         check_reader()
         + check_links()
+        + check_staging()
         + check_release_dates()
         + check_replay_guard()
         + check_rules()

@@ -12,7 +12,8 @@ and in under a second.
 
 What's read: tools/deckfile.py (parse, both text and .dek), the steps
 analyze.py runs on what it reads (one copy each, the card names, the
-commander guess), the deck link reader (tools/decklinks.py: the link, and
+commander guess), the paste reader and results folder names
+(tools/staging.py), the deck link reader (tools/decklinks.py: the link, and
 the text as an Archidekt deck's card names and categories) and
 deck-check/deckcheck.py's own reader. The same seed
 always makes the same inputs, so a failure can be replayed.
@@ -32,7 +33,7 @@ from collections.abc import Callable
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
-from tools import classify, deckfile, decklinks  # noqa: E402
+from tools import classify, deckfile, decklinks, staging  # noqa: E402
 
 # Longer than any line a real list has, so a slow regex shows.
 LONG = 20_000
@@ -140,6 +141,9 @@ def read_all(text: str, deckcheck_read: Callable[[str], object]) -> None:
     classify.listed_first_or_last(parsed, {})
     deckfile.parse_dek(text)
     assert all(isinstance(name, str) and name for name in names)
+    pasted = staging.read_paste(text.splitlines(keepends=True))
+    deckfile.parse(pasted)
+    assert all(staging.folder_names([text, text]))
     decklinks.is_link(text)
     decklinks.archidekt_id(text)
     decklinks.cannot_read(text)

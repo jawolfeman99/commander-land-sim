@@ -26,8 +26,10 @@ python landsim.py --lands 36 --rocks 6 --draw 3          # root sim (flags, no s
 cd curve && python curve.py deck --avg 3.6 --lands 37     # later sims: `deck` or `hand` subcommand
 python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine-readable output
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
-python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
+python analyze.py                                         # every decklist in decks/ through every sim
+python analyze.py mydeck.txt --games 3000                # given files (results next to each file)
 python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
+python analyze.py -                                       # a pasted list (ends at two blank lines)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tools/tests/fuzz.py                                # junk decklists: the readers never crash or hang
@@ -77,6 +79,9 @@ between folders; some charts are saved as `name_a.png`, `name_b.png`, ... build 
 step by step), and a `README.md` with usage, model assumptions and findings.
 
 **`analyze.py` and `tools/` run any decklist through the earlier sims.** `tools/deckfile.py` parses list formats,
+`tools/staging.py` finds the decks to check (the gitignored `decks/` staging folder when none is given, files,
+links, or `-` for a paste) and names each one's results folder (`results/`, gitignored, except a named file's,
+which go next to it); analyze.py checks them one after another, and one that fails is skipped, not fatal.
 `tools/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
 "premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest
 offer no API), `tools/html_report.py` writes `report.html` (one self-contained page, no scripts),

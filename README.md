@@ -11,17 +11,26 @@ and tells you how often you hit your land drops and have mana on curve.
 2. **Get this project:** the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
 3. **Open a terminal in that folder.** Windows: open the folder, right-click an empty spot and choose **Open in
    Terminal**. macOS: right-click the folder and choose **New Terminal at Folder**.
-4. **Give it your deck**, either as a link to a public Archidekt deck or as a text file. From Moxfield, Arena,
-   EDHREC and most other sites, export the deck as text and save it as `mydeck.txt` in this folder.
+4. **Put your decks in the `decks` folder.** From Moxfield, Arena, EDHREC and most other sites, export the deck as
+   text, paste it into Notepad (or TextEdit) and save it in `decks` as a `.txt` file named after the deck, like
+   `Atraxa.txt`. Put in as many decks as you like.
 5. **Run it.** On Windows the command is `python`; on macOS and Linux it's `python3`.
 
    ```
-   python analyze.py mydeck.txt
-   python analyze.py https://archidekt.com/decks/123456/my_deck
+   python analyze.py
    ```
 
-It takes a minute or two (a new deck's first run also looks up its cards). Open `report.html` in the folder it writes (`mydeck/`, or `archidekt_123456/` for
-a link) to see every sim's answer. No extra installs: the sims use only what comes with Python.
+It checks every deck in `decks`, a minute or two each (a new deck's first run also looks up its cards). Open
+`report.html` in `results/Atraxa/` (one folder per deck) to see every sim's answer. No extra installs: the sims
+use only what comes with Python.
+
+Other ways to give it a deck, without the `decks` folder:
+
+```
+python analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
+python analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
+python analyze.py -                                            # paste the list, then press Enter twice
+```
 
 ## No Python? Use the web page
 
@@ -49,18 +58,21 @@ chance you hit every land drop, average mana, and spells seen so far.
 
 ## New: check your whole deck with every sim
 
-Export your list from Moxfield, Archidekt or Arena as text and run (or give it a public Archidekt deck's link):
+Export your lists from Moxfield, Archidekt or Arena as text, save them in the `decks` folder and run:
 
 ```
-python3 analyze.py mydeck.txt
-python3 analyze.py https://archidekt.com/decks/123456/my_deck
+python3 analyze.py                                              # every deck in decks/
+python3 analyze.py mydeck.txt other.txt                         # these files
+python3 analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
+python3 analyze.py -                                            # paste a list
 ```
 
 It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
 draw and other spells, and runs the list through every sim in this project, each asking the question from its video.
-The results go in a `mydeck/` folder next to your list, with `report.html` to open in your browser (the same
+Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
+next to a file you name. Each holds `report.html` to open in your browser (the same
 report as `report.txt`, with the answers in a table). The sorting uses the cards' rules text, so check
-`mydeck/classification.csv`. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
+`classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
 text file and add `--overrides thatfile.txt`.
 
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some

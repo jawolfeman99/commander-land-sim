@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Checks any Commander deck with every sim in this project.
 
-Give it a decklist as text (a Moxfield, Archidekt, Arena or MTGO export),
-or the link to a public Archidekt deck. It looks up every card on Scryfall
-(once: after that the cards are cached), sorts them into lands, ramp, draw
-and other spells, and runs the list through every folder's sim, each asking
-the question from its video.
+Give it decklists as text (Moxfield, Archidekt, Arena or MTGO exports),
+links to public Archidekt decks, or a list pasted into the terminal. It
+looks up every card on Scryfall (once: after that the cards are cached),
+sorts them into lands, ramp, draw and other spells, and runs each deck
+through every folder's sim, each asking the question from its video.
 
-    python3 analyze.py mydeck.txt
-    commander-sim mydeck.txt        # the same, from any folder, once
-                                    # installed: python -m pip install -e .
+    python3 analyze.py              # every decklist in the decks/ folder
+    python3 analyze.py mydeck.txt   # one file (or several, or a full path)
     python3 analyze.py https://archidekt.com/decks/123456   # from a link
+    python3 analyze.py -            # paste a list, then press Enter twice
+    commander-sim                   # the same, from any folder, once
+                                    # installed: python -m pip install -e .
     python3 analyze.py mydeck.txt --games 3000              # quick look
     python3 analyze.py mydeck.txt --until-sure              # stop once sure
     python3 analyze.py mydeck.txt --sims ramp tapped curve  # just these
@@ -24,9 +26,12 @@ Commander bracket they allow. Those two lists come from Scryfall and are
 re-fetched daily, so bans, unbans and Game Changer changes show up on their
 own.
 
-Writes a folder next to your list (mydeck/; for a link, archidekt_<number>/
-in the folder you run it from) with:
-    decklist.txt        the list read from the link (links only)
+Each deck gets a folder of results. Decks from the decks/ folder, links
+and pasted lists go in results/ (results/mydeck/, results/archidekt_123456/,
+results/pasted_<date>_<time>/); a file you name goes next to the file. With
+--out, one deck's results go in that folder, several decks' in folders
+inside it. Each folder holds:
+    decklist.txt        the list read from a link or a paste
     deck.json           every card's Scryfall data, its kind, the deck's counts
     classification.csv  each card's kind and the rule that picked it
     sims.csv            each sim's question and answer
@@ -43,6 +48,7 @@ only.
 
 import argparse
 import csv
+import dataclasses
 import json
 import os
 import sys
@@ -56,6 +62,7 @@ from tools import (
     legality,
     run_sims,
     scryfall,
+    staging,
 )
 
 CLASSIFICATION_FIELDS = [
@@ -93,7 +100,17 @@ def parse_args() -> argparse.Namespace:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
-        "decklist", help="a decklist file, or a public Archidekt deck's link"
+        "decklists",
+        nargs="*",
+        metavar="decklist",
+        help="decklist files, public Archidekt deck links, or - to paste a "
+        "list (default: every decklist in the decks folder)",
+    )
+    parser.add_argument(
+        "--decks",
+        default=staging.DECKS,
+        help="the staging folder checked when no deck is given (default: "
+        "decks in this project)",
     )
     parser.add_argument(
         "--commander",
@@ -135,7 +152,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--out",
-        help="output folder (default: next to the list, named after it)",
+        help="output folder: one deck's results, or for several decks the "
+        "folder their results folders go in (default: next to a file you "
+        "name, or the results folder)",
     )
     parser.add_argument(
         "--classify-only",
@@ -448,50 +467,178 @@ def write_files(
         json.dump(deck_json, json_file, indent=1, ensure_ascii=False)
 
 
-def read_decklist(
-    source: str, out: str | None
-) -> tuple[deckfile.ParsedList, str]:
-    """Reads the decklist from a file or a link and picks the output folder.
+@dataclasses.dataclass
+class Deck:
+    """One deck to check, and where its results go.
 
-    A link's list is saved as decklist.txt in the output folder, so it can
-    be edited and run again as a file.
+    Attributes:
+        source: A file path, a link, or staging.PASTE for a pasted list.
+        out_dir: The folder its results are written to.
+        listing: The list's text when it came from a paste or a link, saved
+            as decklist.txt with the results; "" for a file.
+    """
 
-    Args:
-        source: The decklist argument: a file name or a link.
-        out: The --out folder, if given.
+    source: str
+    out_dir: str
+    listing: str = ""
 
-    Returns:
-        (the list as read, the output folder, which now exists).
+    @property
+    def label(self) -> str:
+        """Says what the deck is, for the report: its file, link or paste."""
+        if self.source == staging.PASTE:
+            return "pasted list"
+        if decklinks.is_link(self.source):
+            return self.source
+        return os.path.abspath(self.source)
+
+
+def ask_for_paste() -> str:
+    """Asks for a decklist to be pasted into the terminal and reads it.
 
     Raises:
-        SystemExit: The link can't be read; the message says what to do.
+        SystemExit: Nothing was pasted.
     """
-    if decklinks.is_link(source):
-        try:
-            listing, name = decklinks.fetch(source)
-        except ValueError as error:
-            raise SystemExit(str(error)) from error
-        out_dir = out or os.path.abspath(name)
-        os.makedirs(out_dir, exist_ok=True)
-        with open(
-            os.path.join(out_dir, "decklist.txt"), "w", encoding="utf-8"
-        ) as list_file:
-            list_file.write(listing)
-        return deckfile.one_copy_each(deckfile.parse(listing)), out_dir
-    stem = os.path.splitext(os.path.basename(source))[0]
-    out_dir = out or os.path.join(
-        os.path.dirname(os.path.abspath(source)), stem
+    # Always shown (PyCharm's Run window isn't a terminal unless set to
+    # emulate one), on stderr so a piped list's output stays clean.
+    print(
+        "Paste your decklist, then press Enter twice (or Ctrl+Z and Enter on "
+        "Windows, Ctrl+D on a Mac):",
+        file=sys.stderr,
+        flush=True,
     )
-    parsed = deckfile.read(source)
-    os.makedirs(out_dir, exist_ok=True)
-    return parsed, out_dir
+    text = staging.read_paste(sys.stdin)
+    if not text:
+        raise SystemExit("Nothing was pasted, so there's no deck to check.")
+    return text
+
+
+def nothing_to_check(folder: str) -> str:
+    """Says how to give a deck when none was given and the folder is empty."""
+    return (
+        f"No deck to check: there are no decklists (.txt, .dek or .csv) in "
+        f"{folder}.\nAny of these works:\n"
+        f"  put exported decklists in that folder, then run: python "
+        f"analyze.py\n"
+        f"  name a file:   python analyze.py "
+        f'"C:\\path\\to\\mydeck.txt"\n'
+        f"  give a link:   python analyze.py "
+        f"https://archidekt.com/decks/123456\n"
+        f"  paste a list:  python analyze.py -"
+    )
+
+
+def plan_decks(args: argparse.Namespace) -> list[Deck]:
+    """Works out which decks to check and where each one's results go.
+
+    No deck given: every decklist in the staging folder, or, when it holds
+    none and someone is at the keyboard, a pasted list. A pasted list is
+    read here, before any deck is checked.
+
+    Raises:
+        SystemExit: There's no deck to check; the message says how to give
+            one.
+    """
+    sources = list(args.decklists)
+    from_staging = not sources
+    if from_staging:
+        sources = staging.staged(args.decks)
+        if not sources:
+            if not sys.stdin.isatty():
+                raise SystemExit(nothing_to_check(args.decks))
+            print(nothing_to_check(args.decks) + "\n")
+            sources = [staging.PASTE]
+        else:
+            print(
+                f"Checking {len(sources)} deck"
+                f"{'s' if len(sources) > 1 else ''} from {args.decks}\n"
+            )
+    pasted = ask_for_paste() if staging.PASTE in sources else ""
+    names = staging.folder_names(sources)
+    decks = []
+    for source, name in zip(sources, names, strict=True):
+        if args.out and len(sources) == 1:
+            out_dir = args.out
+        elif args.out:
+            out_dir = os.path.join(args.out, name)
+        elif (
+            from_staging or source == staging.PASTE or decklinks.is_link(source)
+        ):
+            out_dir = os.path.join(staging.RESULTS, name)
+        else:
+            # A file you name: its results go next to it.
+            out_dir = os.path.join(
+                os.path.dirname(os.path.abspath(source)), name
+            )
+        decks.append(
+            Deck(
+                source,
+                out_dir,
+                pasted if source == staging.PASTE else "",
+            )
+        )
+    return decks
+
+
+def read_decklist(deck: Deck) -> deckfile.ParsedList:
+    """Reads a deck's list from its file, link or paste.
+
+    A link's list is kept in deck.listing, to be saved as decklist.txt with
+    the results, so it can be edited and run again as a file.
+
+    Returns:
+        The list as read.
+
+    Raises:
+        SystemExit: The file or link can't be read; the message says what to
+            do.
+    """
+    if deck.source == staging.PASTE or decklinks.is_link(deck.source):
+        if deck.source != staging.PASTE:
+            try:
+                deck.listing, _ = decklinks.fetch(deck.source)
+            except ValueError as error:
+                raise SystemExit(str(error)) from error
+        return deckfile.one_copy_each(deckfile.parse(deck.listing))
+    if not os.path.isfile(deck.source):
+        raise SystemExit(
+            f"There's no file {deck.source!r} (looked in "
+            f"{os.path.dirname(os.path.abspath(deck.source))}). Give the "
+            f"file's full path, put it in the decks folder, or paste the "
+            f"list: python analyze.py -"
+        )
+    return deckfile.read(deck.source)
 
 
 def main() -> None:
-    """Reads the list, reports on it, runs the sims and writes the files."""
+    """Checks every deck asked for, one after another."""
     args = parse_args()
+    decks = plan_decks(args)
+    problems: list[str] = []
+    for number, deck in enumerate(decks, start=1):
+        if len(decks) > 1:
+            print(f"=== Deck {number} of {len(decks)}: {deck.label} ===")
+        try:
+            check_deck(deck, args)
+        except SystemExit as error:
+            # One deck that can't be read shouldn't stop the others.
+            if len(decks) == 1:
+                raise
+            print(f"Skipped: {error}\n")
+            problems.append(f"{deck.label}: {error}")
+    if len(decks) > 1:
+        print(
+            f"Checked {len(decks) - len(problems)} of {len(decks)} decks."
+            + "".join(f"\n  Skipped {problem}" for problem in problems)
+        )
+    if problems:
+        sys.exit(1)
+
+
+def check_deck(deck: Deck, args: argparse.Namespace) -> None:
+    """Reads one deck, reports on it, runs the sims and writes the files."""
     log = Tee()
-    parsed, out_dir = read_decklist(args.decklist, args.out)
+    parsed = read_decklist(deck)
+    out_dir = deck.out_dir
     if parsed.get("copies"):
         log(
             f"Note: every card in this list is there {parsed['copies']} times "
@@ -511,7 +658,7 @@ def main() -> None:
         parsed, cards, commander, classify.read_overrides(args.overrides)
     )
 
-    log(f"Deck: {args.decklist}")
+    log(f"Deck: {deck.label}")
     rules, legal = report_legality(
         args, names, cards, commander, entries, parsed, log
     )
@@ -520,12 +667,16 @@ def main() -> None:
         deck_profile, commander, rules, parsed, args.classify_only, log
     )
     report_sorting(deck_profile, entries, args.no_commander_ability, log)
+    os.makedirs(out_dir, exist_ok=True)
+    if deck.listing:
+        with open(
+            os.path.join(out_dir, "decklist.txt"), "w", encoding="utf-8"
+        ) as list_file:
+            list_file.write(deck.listing)
     write_files(
         out_dir,
         {
-            "decklist": args.decklist
-            if decklinks.is_link(args.decklist)
-            else os.path.abspath(args.decklist),
+            "decklist": deck.label,
             "commander": commander,
             "profile": deck_profile,
             "legality": legal,
@@ -575,13 +726,13 @@ def main() -> None:
         page_file.write(
             html_report.build(
                 os.path.basename(out_dir),
-                args.decklist,
+                deck.label,
                 log.lines,
                 rows,
                 entries,
             )
         )
-    print(f"\nWrote {out_dir}{os.sep}")
+    print(f"\nWrote {out_dir}{os.sep}\n")
 
 
 if __name__ == "__main__":

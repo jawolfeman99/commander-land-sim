@@ -9,3 +9,10 @@ tools/tests/tag_check/
 *.tmp
 *.egg-info/
 build/
+# Your decklists (the staging folder) and their results.
+/decks/*
+!/decks/README.md
+/results/
+
+# PyCharm settings
+.idea/
