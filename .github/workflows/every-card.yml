@@ -1,0 +1,27 @@
+# Once a week, downloads every Commander-legal card from Scryfall and reads
+# each one the way analyze.py does. It fails only if a card makes the code
+# crash, so a new set that breaks the sorter shows up here before it breaks
+# someone's deck. Wordings the code can't read yet are listed in the log.
+name: every card
+
+on:
+  schedule:
+    # Mondays, 06:00 UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+# Read-only: the check changes nothing in the repository.
+permissions:
+  contents: read
+
+jobs:
+  crash-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Read every card (downloads them, a few minutes)
+        run: python tools/tests/every_card.py --download --crash-check

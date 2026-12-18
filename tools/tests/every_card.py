@@ -15,6 +15,14 @@ pages, a few minutes) into tools/tests/every_card/, which git ignores;
 --download fetches them again (new sets come out all the time). Cards
 released after the baseline are listed apart, not as changes.
 
+    python tools/tests/every_card.py --crash-check
+
+sorts every card and reads every commander's rules the way analyze.py does,
+and fails only if one of them makes the code crash; it also lists pairing
+and deck-building wordings it can't read yet. CI runs it every week on a
+fresh download (.github/workflows/every-card.yml), so a new set that breaks
+the sorter shows up before someone's deck does.
+
     python tools/tests/every_card.py --pick-coverage
 
 rewrites coverage_cards.json: a few cards for each way the sorter files a
@@ -36,6 +44,7 @@ import os
 import re
 import sys
 import time
+import traceback
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +52,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from tools import classify, console, safe_write, scryfall  # noqa: E402
 from tools.tests import card_rows  # noqa: E402
 
+# The download's format: 2 keeps all of scryfall.slim's fields (the crash
+# check reads what analyze.py reads); an older download is fetched again.
+FORMAT = 2
 # Downloads and baselines (gitignored).
 WORK = os.path.join(HERE, "every_card")
 CARDS = os.path.join(WORK, "cards.json.gz")
@@ -75,11 +87,9 @@ def download() -> dict[str, scryfall.Card]:
     found = {}
     for raw in scryfall.search("f:commander"):
         card = scryfall.slim(raw)
-        found[card["name"]] = {
-            field: card.get(field) for field in card_rows.FIELDS
-        }
+        found[card["name"]] = card
     data = json.dumps(
-        {"date": time.strftime("%Y-%m-%d"), "cards": found},
+        {"date": time.strftime("%Y-%m-%d"), "format": FORMAT, "cards": found},
         ensure_ascii=False,
         sort_keys=True,
         separators=(",", ":"),
@@ -96,12 +106,12 @@ def download() -> dict[str, scryfall.Card]:
     return found
 
 
-def read_saved() -> tuple[dict[str, scryfall.Card], str]:
-    """Returns the saved cards and the day they were downloaded."""
+def read_saved() -> tuple[dict[str, scryfall.Card], str, int]:
+    """Returns the saved cards, the day they were downloaded and the format."""
     with gzip.open(CARDS, "rt", encoding="utf-8") as packed:
         saved = json.load(packed)
     cards: dict[str, scryfall.Card] = saved["cards"]
-    return cards, str(saved["date"])
+    return cards, str(saved["date"]), int(saved.get("format", 1))
 
 
 def load_cards(fetch: bool = False) -> dict[str, scryfall.Card]:
@@ -110,9 +120,9 @@ def load_cards(fetch: bool = False) -> dict[str, scryfall.Card]:
     Args:
         fetch: Download them again even if a copy is saved.
     """
-    if fetch or not os.path.exists(CARDS):
+    if fetch or not os.path.exists(CARDS) or read_saved()[2] < FORMAT:
         return download()
-    cards, day = read_saved()
+    cards, day, _ = read_saved()
     print(f"{len(cards)} cards from Scryfall, {day}")
     return cards
 
@@ -263,7 +273,10 @@ def save_coverage(cards: dict[str, scryfall.Card]) -> None:
     chosen = pick_coverage(cards)
     safe_write.json_file(
         COVERAGE,
-        {name: cards[name] for name in chosen},
+        {
+            name: {field: cards[name].get(field) for field in card_rows.FIELDS}
+            for name in chosen
+        },
         indent=1,
         ensure_ascii=False,
         sort_keys=True,
@@ -272,6 +285,64 @@ def save_coverage(cards: dict[str, scryfall.Card]) -> None:
         f"wrote {len(chosen)} coverage cards to {os.path.relpath(COVERAGE)};"
         " now run check.py --update and read what changed"
     )
+
+
+def read_card(card: scryfall.Card) -> list[str]:
+    """Reads one card the ways analyze.py does.
+
+    Its sorting and pairings and, for a card that can be a commander, the
+    command zone check, its deck-building rules and its own ability.
+
+    Returns:
+        Its unknown wordings: a pairing or deck-building rule this code
+        can't read yet.
+    """
+    card_rows.card_row(card)
+    unknown = [
+        f"pairing: {ability[1]}"
+        for ability in classify.pairings(card)
+        if ability[0] == classify.UNKNOWN_PAIRING
+    ]
+    if classify.can_command(card):
+        classify.commander_problem([card])
+        classify.commander_ability([card])
+        unknown += [
+            f"deck rule: {line}"
+            for line in classify.deck_rules([card])["unknown"]
+        ]
+    return unknown
+
+
+def crash_check(cards: dict[str, scryfall.Card]) -> int:
+    """Reads every card; reports crashes and wordings it can't read.
+
+    Returns:
+        1 if any card made the code crash, else 0. Unknown wordings are
+        listed but don't fail: the code reports them to the user already.
+    """
+    crashes = {}
+    unknown = {}
+    for name, card in cards.items():
+        try:
+            found = read_card(card)
+        except Exception as error:
+            crashes[name] = "".join(
+                traceback.format_exception_only(type(error), error)
+            ).strip()
+            continue
+        if found:
+            unknown[name] = found
+    for name in sorted(unknown)[: card_rows.SHOWN]:
+        print(f"can't read yet: {name}: {'; '.join(unknown[name])}")
+    if len(unknown) > card_rows.SHOWN:
+        print(f"    ... and {len(unknown) - card_rows.SHOWN} more")
+    for name in sorted(crashes)[: card_rows.SHOWN]:
+        print(f"CRASH  {name}: {crashes[name]}")
+    print(
+        f"crash check: {len(cards)} cards read, {len(crashes)} crashed, "
+        f"{len(unknown)} with wording the code can't read yet"
+    )
+    return 1 if crashes else 0
 
 
 def compare_with_baseline(rows: dict[str, str]) -> int:
@@ -321,6 +392,11 @@ def main() -> None:
         help="save the current sorting to compare later runs with",
     )
     parser.add_argument(
+        "--crash-check",
+        action="store_true",
+        help="read every card; fail only on a crash (CI runs this weekly)",
+    )
+    parser.add_argument(
         "--pick-coverage",
         action="store_true",
         help="rewrite coverage_cards.json from every card",
@@ -330,6 +406,8 @@ def main() -> None:
     if args.pick_coverage:
         save_coverage(cards)
         return
+    if args.crash_check:
+        sys.exit(crash_check(cards))
     rows = card_rows.sort_cards(cards)
     if args.baseline or not os.path.exists(BASELINE):
         card_rows.write_rows(BASELINE, rows, plain=True)

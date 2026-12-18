@@ -1,0 +1,117 @@
+# How this project fits together
+
+A guide for people who want to read or change the code. For running it, see the [README](README.md).
+
+## What's here
+
+| Where | What it is |
+|---|---|
+| Root (`landsim.py`), `two-land-hand/`, `ramp/`, `card-draw/` | The first videos. Each folder is self-contained, with its own copy of the deck, mulligan and play rules. |
+| `curve/curve.py` | The shared engine every later video uses: build a 99-card library, mulligan, play a goldfish game, count what happened. |
+| `slow-hand/`, `solring/`, `tapped/`, `five-lands/`, `missing-color/`, `bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) and asks one question. |
+| `analyze.py` and `tools/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
+| `sisko/` | One real deck played card by card, with a rule written for each card. |
+| `web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
+
+Each video folder follows one pattern: `<sim>.py` (the sim, with a `deck` and a `hand` command), `run_experiments.py`
+(writes `data/*.csv`), `make_charts.py` (draws `charts/*.png`) and a `README.md`. `data/` and `charts/` are what the
+video showed, so they're committed and never change unless the model does.
+
+## One deck through `analyze.py`
+
+```
+decklist ──► staging ──► deckfile ──► scryfall ──► legality
+ (file,      (which       (reads the    (card data,   (bans, Game
+  link,       decks, and   list's        cached in     Changers,
+  paste)      where the    format)       card_cache)   bracket)
+              results go)                                  │
+                                                           ▼
+   report.html ◄── html_report ◄── run_sims ◄──────── classify
+   report.txt                      (every sim,         (each card's kind,
+   sims.csv                         in batches,         commander rules,
+   classification.csv               on every core)      deck size)
+```
+
+1. **Finding the decks** (`tools/staging.py`, `tools/decklinks.py`). With no arguments, every list in `decks/`.
+   Otherwise files, a public Archidekt link (read through Archidekt's API; other sites only offer text exports) or
+   `-` for a paste. Each deck gets a results folder.
+2. **Reading the list** (`tools/deckfile.py`). Moxfield, Archidekt, Arena, MTGO (`.dek` too), TappedOut and plain
+   "1 Sol Ring" lists, with their commander, companion and sideboard sections. Lines over 1,000 characters are
+   skipped and counts are capped at 999, so a pasted mess can't hang it (`fuzz.py` checks this).
+3. **Looking up cards** (`tools/scryfall.py`). Each card is fetched once from Scryfall and kept in
+   `tools/card_cache.json`; later runs work offline. This is the only code that talks to Scryfall, and it refuses any
+   other address.
+4. **Legality** (`tools/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
+   daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date.
+5. **Sorting** (`tools/classify.py`). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
+   `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
+   rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. The same
+   file finds the commander, checks the command zone (partners, Backgrounds, Doctors), reads deck-building
+   rules (the Rulebreakers), names mana the sims don't play (Treasure, rituals), and scales odd-sized decks to 99.
+   A rule it can't read is reported and its check skipped, never guessed.
+6. **Running the sims** (`tools/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's
+   settings and its result into one report row. The first three rows play the deck itself on `curve.py`: next to the
+   videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
+   find the one that helps most. The rest ask each video's question.
+7. **Writing the report** (`tools/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
+
+### Batches and the margin of error
+
+`run_sims` splits each sim's games into batches (10 by default) with seeds 1, 2, 3... and plays every batch on its
+own core. It does this without changing any runner: `run.load()` hands the runner a stand-in for the sim that plays
+the batch and records the results, then the runner is replayed on the recorded results, once averaged for the
+answer and once per batch for the 95% margin of error. `--batches 1` is the single seed-1 run the videos made.
+
+## The engine and its one rule
+
+`curve.py` holds `build_deck`, `mulligan` (London, first one free), `play` (one goldfish game: land, commander,
+ramp, draw, then the biggest spell that fits) and `Tally` (what the report counts).
+
+**Changing `curve.py` changes the numbers of every video after the mana curve one**, and the web page's too. So new
+behavior is always a new option whose default plays exactly as before: `tapped=`, `fetches=`, `colors=`,
+`search_rng=`, `cmdr_ability=`. A new episode adds an option or a `Tally` subclass; it never edits what's there.
+
+Every run is seeded (`random.Random(seed)`, default 1), so the same command gives the same numbers on any machine.
+Comparisons replay the same seed on both sides, so the difference comes from the change alone. Land searches draw
+from their own random stream (seed + 1,000,003), so turning them on doesn't move the shuffles.
+
+## Tests
+
+| Command | What it guards | When to run it |
+|---|---|---|
+| `python tools/tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards and made-up cards), legality, links, the report plumbing | After any change to `tools/` or `analyze.py` |
+| `python tools/tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
+| `python tools/tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
+| `python tools/tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to `classify.py` |
+| `python tools/tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
+| `python tools/tests/tag_check.py` | Where the sorter and Scryfall's community tags disagree | When hunting for misread cards |
+| `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
+
+CI (`.github/workflows/checks.yml`) runs the first three and the style checks on Linux and Windows, Python 3.10 and
+3.13, plus the web page's check, on every push.
+
+When a check fails, read the diff. If the new result is right, accept it with `--update` and commit the new expected
+files with the change that caused it.
+
+## Common changes
+
+**A card is sorted wrong.** Find the rule in `classify.py` and fix the rule, not the one card. Add the card to a test
+deck (or a made-up card to `CARD_CASES`), run `every_card.py` before and after to see what else moved, and
+`check.py --update`.
+
+**A new set brings a new kind of card.** `every_card.py --pick-coverage`, then `check.py --update`, and read what
+changed.
+
+**A new question for `analyze.py`.** Write a runner in `run_sims.py` that loads its sim with `run.load()` and calls
+`run.add_row()`, then add it to `SIMS`, `QUESTIONS` and `RUNNERS`.
+
+**A new video.** A new folder following the pattern above. If it needs new engine behavior, add a defaulted option
+to `curve.py` and check that `engines.py` still passes. Add a section to the README and a runner to `run_sims.py`.
+
+## Safety
+
+- Network calls go only to Scryfall's API and Archidekt's deck API, at addresses the code builds itself.
+- Files later runs depend on (the card cache, the banned list) are written to a temporary file and then swapped in,
+  so a crash never leaves half a file. A broken one is set aside as `.broken` and fetched again.
+- Decklist readers skip huge lines and cap counts, so pasted text can't hang them.
+- ruff's security rules (Bandit) run on every push.

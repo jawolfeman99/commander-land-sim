@@ -14,7 +14,8 @@ build step; `python -m pip install -e .` (editable only: analyze.py reads the ep
 `commander-sim` command for analyze.py. Tests: `tools/tests/check.py` (decklist reader and card sorter; `every_card.py` for every card, online),
 `tools/tests/engines.py` (every episode's exact numbers), `tools/tests/fuzz.py` (junk input). GitHub Actions
 (`.github/workflows/checks.yml`) runs them with the style checks and the web port's check on every push, on Linux
-and Windows, Python 3.10 and 3.13. Lint and type settings are in `pyproject.toml` (see "Code style").
+and Windows, Python 3.10 and 3.13; `.github/workflows/every-card.yml` runs `every_card.py --crash-check` every
+Monday. Lint and type settings are in `pyproject.toml` (see "Code style").
 
 ## Commands
 
@@ -33,6 +34,7 @@ python analyze.py https://archidekt.com/decks/123456      # a public Archidekt d
 python analyze.py -                                       # a pasted list (ends at two blank lines)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python tools/tests/every_card.py --baseline               # before a sorter change; then without, after (online)
+python tools/tests/every_card.py --crash-check            # every card read without a crash (CI: weekly, online)
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tools/tests/fuzz.py                                # junk decklists: the readers never crash or hang
 python tools/tests/engines.py                             # every episode sim still plays the same games?
@@ -55,8 +57,10 @@ rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw
 from `slow-hand/slowhand.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
-`analyze.py`'s first two rows (`your-deck` and `land-sweep` in `tools/run_sims.py`) play the deck itself on the curve
-engine (`deck_test(tapped=, fetches=)`), next to the videos' typical deck and with 3 fewer to 3 more lands.
+`analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `tools/run_sims.py`) play the deck
+itself on the curve engine (`deck_test(tapped=, fetches=)`): next to the videos' typical deck, with 3 fewer to 3 more
+lands, and with every one-card swap in `run_sims.ADDS` (the best swap's gain is its value; picking the best of many
+adds a little luck). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes.
 
 **Changing `curve.py` affects every later episode's published numbers.** `tools/tests/engines.py` catches it: it
 replays each episode's default command (500 games, seed 1) against `tools/tests/expected/engines/`; run `--update`

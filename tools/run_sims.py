@@ -46,6 +46,7 @@ from tools import classify, scryfall
 SIMS = [
     "your-deck",
     "land-sweep",
+    "best-change",
     "landsim",
     "two-land-hand",
     "ramp",
@@ -63,6 +64,7 @@ SIMS = [
 QUESTIONS = {
     "your-deck": "Your whole deck, next to the videos' typical deck",
     "land-sweep": "Your deck with 3 fewer to 3 more lands",
+    "best-change": "What one card swap helps your deck most?",
     "landsim": "How often is your mana at least the turn number?",
     "two-land-hand": "Two lands and a rock: keep or mulligan?",
     "ramp": "Is your ramp right for your commander?",
@@ -102,6 +104,21 @@ SimModule = Any
 TYPICAL_LANDS, TYPICAL_RAMP, TYPICAL_DRAW = 36, 8, 10
 # land-sweep tries this many lands fewer and more than the deck has.
 SWEEP = 3
+# best-change swaps one card out for one in. Cuts: a basic land, your
+# priciest spell or a spell of your most common cost. Adds: (label, what it
+# does to the deck: "lands", or a ramp or draw kind of curve.py).
+ADDS = [
+    ("a land", "lands"),
+    ("a 2-mana rock", "rock"),
+    ("a 1-mana mana creature", "dork"),
+    ("a land ramp spell (Rampant Growth)", "growth"),
+    ("a draw-two spell", "draw2"),
+    ("a draw engine", "engine"),
+]
+# best-change lists this many of the best swaps, each gaining at least this
+# much mana by turn 8 (less shows as +0.0).
+SHOWN_CHANGES = 3
+SMALLEST_GAIN = 0.05
 # The sample hand each hand sim deals: (lands, other cards) it takes from the
 # deck.
 HANDS = {
@@ -1087,6 +1104,108 @@ def _run_land_sweep(run: SimRun) -> None:
     )
 
 
+def _cuts(run: SimRun) -> list[tuple[str, str, int]]:
+    """Returns the cards best-change may cut: (label, "land" or "spell", cost).
+
+    A basic land (if the deck has one that isn't tapped or a fetch), the
+    priciest spell, and a spell of the most common cost (the cheapest, on a
+    tie) if that's a different cost.
+    """
+    deck = run.deck
+    cuts = []
+    if deck["lands"] > deck["tapped"] + deck["fetches"]:
+        cuts.append(("a land", "land", 0))
+    curve = run.spell_curve or {}
+    spells = {cost: count for cost, count in curve.items() if count}
+    if spells:
+        priciest = max(spells)
+        common = max(spells, key=lambda mv: (spells[mv], -mv))
+        cuts.append(
+            (f"your priciest spell ({priciest} mana)", "spell", priciest)
+        )
+        if common != priciest:
+            cuts.append((f"a {common}-drop", "spell", common))
+    return cuts
+
+
+def _swapped(
+    run: SimRun, sim: SimModule, cut: tuple[str, str, int], add: str
+) -> dict[str, Any] | None:
+    """Returns _whole_deck's changes for one swap, or None if it's no change.
+
+    Args:
+        run: The run.
+        sim: The curve engine.
+        cut: From _cuts.
+        add: The kind added (see ADDS).
+    """
+    _, cut_kind, cost = cut
+    if cut_kind == "land" and add == "lands":
+        return None
+    lands = run.deck["lands"]
+    curve = dict(run.spell_curve or {})
+    ramp, draw = run.ramp_counts(sim), run.draw_counts(sim)
+    if cut_kind == "land":
+        lands -= 1
+    else:
+        curve[cost] -= 1
+    if add == "lands":
+        lands += 1
+    elif add in ramp:
+        ramp[add] += 1
+    else:
+        draw[add] += 1
+    return {"lands": lands, "curve": curve, "ramp": ramp, "draw": draw}
+
+
+def _run_best_change(run: SimRun) -> None:
+    """The one-card swap that spends the most mana by turn 8.
+
+    Every cut in _cuts against every add in ADDS, each played whole (tapped
+    lands and all) with the same seed as your deck. The value is the best
+    swap's gain; picking the best of many adds a little luck to it, so a
+    gain inside its margin of error isn't one to act on.
+    """
+    sim = run.load("curve", "curve")
+    yours = _whole_deck(run, sim)
+    gains = []
+    for cut in _cuts(run):
+        for label, add in ADDS:
+            changes = _swapped(run, sim, cut, add)
+            if changes is None:
+                continue
+            result = _whole_deck(run, sim, **changes)
+            gains.append(
+                (
+                    result["spent_t1_t8"] - yours["spent_t1_t8"],
+                    result["spent_t1_t12"] - yours["spent_t1_t12"],
+                    f"cut {cut[0]} for {label}",
+                )
+            )
+    gains.sort(key=lambda gain: -gain[0])
+    best = [gain for gain in gains[:SHOWN_CHANGES] if gain[0] >= SMALLEST_GAIN]
+    if best:
+        answer = "; ".join(
+            f"{swap}: mana spent T1-8 {t8:+.1f}, T1-12 {t12:+.1f}"
+            for t8, t12, swap in best
+        ) + (
+            f" (your deck: {yours['spent_t1_t8']:.1f} by turn 8; "
+            f"{len(gains)} swaps tried)"
+        )
+    else:
+        answer = (
+            f"none of the {len(gains)} swaps tried spends more mana by turn "
+            f"8 than your deck ({yours['spent_t1_t8']:.1f})"
+        )
+    run.add_row(
+        "best-change",
+        "What one card swap helps your deck most (mana spent by turn 8)?",
+        answer,
+        gains[0][0] if gains else 0.0,
+        value_label="mana spent T1-8, the best swap minus your deck",
+    )
+
+
 def _run_slow_hand(run: SimRun) -> None:
     """Video 6: three lands and nothing to cast before turn 4."""
     sim = run.load("slow-hand", "slowhand")
@@ -1297,6 +1416,7 @@ def _run_missing_color(run: SimRun) -> None:
 RUNNERS: dict[str, Callable[[SimRun], None]] = {
     "your-deck": _run_your_deck,
     "land-sweep": _run_land_sweep,
+    "best-change": _run_best_change,
     "landsim": _run_landsim,
     "two-land-hand": _run_two_land_hand,
     "ramp": _run_ramp,

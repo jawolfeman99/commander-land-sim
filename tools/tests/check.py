@@ -970,10 +970,12 @@ def whole_deck_profile(**changes: Any) -> dict[str, Any]:
 
 
 def check_whole_deck() -> int:
-    """Checks the your-deck and land-sweep rows and --as. Returns failures.
+    """Checks the whole-deck rows and --as. Returns how many failed.
 
     The sweep plays 3 fewer to 3 more lands and always the deck itself, even
     when every land enters tapped; a deck with no other spells skips it.
+    best-change cuts a land from a flooded deck, and never a tapped land or
+    a fetch.
     """
     checks = []
     sims = ["your-deck", "land-sweep"]
@@ -1012,6 +1014,33 @@ def check_whole_deck() -> int:
         batches=1,
     )[0]["answer"]  # fmt: skip
     checks.append(("no other spells: skipped", no_spells.startswith("skipped")))
+    flooded = run_sims.run_all(
+        whole_deck_profile(lands=50, tapped=0, fetches=0, curve={3: 35}),
+        400,
+        ["best-change"],
+        lambda _: None,
+        batches=1,
+    )[0]
+    checks.append(
+        (
+            "50 lands: the best swap cuts a land",
+            flooded["answer"].startswith("cut a land for")
+            and float(flooded["value"]) > 0,
+        )
+    )
+    no_basics = run_sims._cuts(
+        run_sims.new_run(
+            whole_deck_profile(lands=6, tapped=4, fetches=2),
+            100,
+            lambda _: None,
+        )
+    )
+    checks.append(
+        (
+            "no basic land: none cut",
+            [cut[1] for cut in no_basics] == ["spell", "spell"],
+        )
+    )
     names = ["Sol Ring", "Exsanguinate"]
     checks.append(
         (

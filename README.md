@@ -69,7 +69,9 @@ python3 analyze.py -                                            # paste a list
 
 It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
 draw and other spells, and plays your whole deck: first next to the videos' typical deck (36 lands, 8 ramp, 10 draw,
-same shuffles), then with 3 fewer to 3 more lands. Then it runs the list through every sim in this project, each
+same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
+spell or your most common cost for a land, a rock, a mana creature, land ramp, a draw-two or a draw engine) to find
+the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". Then it runs the list through every sim in this project, each
 asking the question from its video.
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
 next to a file you name. Each holds `report.html` to open in your browser (the same
@@ -267,6 +269,11 @@ Writes `charts/*.png` and `data/*.csv`. Takes about 30 seconds on a laptop.
 - Goldfish: no opponents, no removal, no colors. Sol Ring, land ramp and mana creatures are in `ramp/`.
 
 Found a bug or want something modeled? Open an issue.
+
+## How the code fits together
+
+[ARCHITECTURE.md](ARCHITECTURE.md) follows one deck through the code and says what each test guards and how to make
+common changes.
 
 ## License
 

@@ -39,8 +39,9 @@ inside it. Each folder holds:
     report.txt          what's printed on screen
     report.html         the same report as a page to open in a browser
 
-The first two answers play your whole deck: next to the videos' typical
-deck (36 lands, 8 ramp, 10 draw), then with 3 fewer to 3 more lands. The
+The first three answers play your whole deck: next to the videos' typical
+deck (36 lands, 8 ramp, 10 draw), with 3 fewer to 3 more lands, and with
+the one-card swap (a land, a rock, a draw spell...) that helps it most. The
 rest ask each video's question with your deck's numbers.
 
 The sorting is done by text rules, so check classification.csv. To fix a
