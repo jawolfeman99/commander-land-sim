@@ -12,6 +12,7 @@ A guide for people who want to read or change the code. For running it, see the 
 | `analyze.py` and `tools/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
 | `sisko/` | One real deck played card by card, with a rule written for each card. |
 | `web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
+| `check-decks.bat`, `check-decks.command` | Double-click launchers: find Python 3.10 or newer (or help install it), run `analyze.py` and open the reports. |
 
 Each video folder follows one pattern: `<sim>.py` (the sim, with a `deck` and a `hand` command), `run_experiments.py`
 (writes `data/*.csv`), `make_charts.py` (draws `charts/*.png`) and a `README.md`. `data/` and `charts/` are what the

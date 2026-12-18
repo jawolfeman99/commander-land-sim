@@ -7,5 +7,10 @@
 # run_experiments.py wrote them (Python's csv module ends rows with CRLF).
 *.csv -text
 
+# Windows' cmd needs CRLF to read a batch file reliably; the macOS and
+# Linux launcher needs LF.
+*.bat text eol=crlf
+*.command text eol=lf
+
 *.png binary
 *.gz binary

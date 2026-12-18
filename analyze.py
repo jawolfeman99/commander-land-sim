@@ -58,7 +58,9 @@ import csv
 import dataclasses
 import json
 import os
+import pathlib
 import sys
+import webbrowser
 from typing import Any
 
 from tools import (
@@ -191,6 +193,12 @@ def parse_args() -> argparse.Namespace:
         "--no-commander-ability",
         action="store_true",
         help="the commander does nothing once cast, as in the videos",
+    )
+    parser.add_argument(
+        "--open",
+        action="store_true",
+        help="open each deck's report.html in your browser when it's done "
+        "(the check-decks launchers do this)",
     )
     parser.add_argument(
         "--refresh-lists",
@@ -805,6 +813,12 @@ def as_overrides(lines: list[str], names: list[str]) -> dict[str, str]:
     return overrides
 
 
+def open_report(path: str) -> None:
+    """Opens a report in the browser; says where it is if that fails."""
+    if not webbrowser.open(pathlib.Path(path).resolve().as_uri()):
+        print(f"Open {path} in your browser to see the report.")
+
+
 def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     """Reads one deck, reports on it, runs the sims and writes the files."""
     log = Tee()
@@ -865,6 +879,8 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         rows = run_and_save_sims(deck_profile, args, deck.out_dir, log)
     write_reports(deck, log.lines, rows, entries)
     print(f"\nWrote {deck.out_dir}{os.sep}\n")
+    if args.open:
+        open_report(os.path.join(deck.out_dir, "report.html"))
 
 
 def run_and_save_sims(

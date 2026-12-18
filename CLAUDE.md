@@ -29,6 +29,7 @@ cd curve && python curve.py deck --avg 3.6 --lands 37     # later sims: `deck` o
 python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine-readable output
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
 python analyze.py                                         # every decklist in decks/ through every sim
+check-decks.bat / ./check-decks.command                   # double-click launchers: find Python 3.10+, run analyze --open
 python analyze.py mydeck.txt --games 3000                # given files (results next to each file)
 python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
 python analyze.py -                                       # a pasted list (ends at two blank lines)
@@ -60,7 +61,10 @@ of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change th
 `analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `tools/run_sims.py`) play the deck
 itself on the curve engine (`deck_test(tapped=, fetches=)`): next to the videos' typical deck, with 3 fewer to 3 more
 lands, and with every one-card swap in `run_sims.ADDS` (the best swap's gain is its value; picking the best of many
-adds a little luck). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes.
+adds a little luck). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
+CRLF, `.gitattributes`) and `check-decks.command` (Mac/Linux, executable) are the README's double-click start: they
+find Python 3.10+ (on Windows `py` first, since `python` can be the Microsoft Store stand-in; the Windows one offers a
+`winget` install after asking), and `tools/__init__.py` stops an older Python with a plain message (`MIN_PYTHON`).
 
 **Changing `curve.py` affects every later episode's published numbers.** `tools/tests/engines.py` catches it: it
 replays each episode's default command (500 games, seed 1) against `tools/tests/expected/engines/`; run `--update`

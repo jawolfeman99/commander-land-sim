@@ -6,31 +6,38 @@ and tells you how often you hit your land drops and have mana on curve.
 
 ## Quick start: check your deck in five minutes
 
-1. **Install Python** 3.10 or newer from [python.org](https://www.python.org/downloads/). On Windows, tick "Add
-   python.exe to PATH" in the installer. macOS and most Linux machines already have it.
-2. **Get this project:** the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
-3. **Open a terminal in that folder.** Windows: open the folder, right-click an empty spot and choose **Open in
-   Terminal**. macOS: right-click the folder and choose **New Terminal at Folder**.
-4. **Put your decks in the `decks` folder.** From Moxfield, Arena, EDHREC and most other sites, export the deck as
+1. **Get this project:** the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
+2. **Put your decks in the `decks` folder.** From Moxfield, Arena, EDHREC and most other sites, export the deck as
    text, paste it into Notepad (or TextEdit) and save it in `decks` as a `.txt` file named after the deck, like
    `Atraxa.txt`. Put in as many decks as you like.
-5. **Run it.** On Windows the command is `python`; on macOS and Linux it's `python3`.
+3. **Double-click `check-decks`** (Windows: `check-decks.bat`; Mac: `check-decks.command`, and the first time
+   right-click it and choose **Open**, since it didn't come from the App Store).
 
-   ```
-   python analyze.py
-   ```
+It checks every deck in `decks`, a minute or two each (a new deck's first run also looks up its cards), and opens
+each deck's report in your browser. The reports stay in `results/Atraxa/` (one folder per deck).
 
-It checks every deck in `decks`, a minute or two each (a new deck's first run also looks up its cards). Open
-`report.html` in `results/Atraxa/` (one folder per deck) to see every sim's answer. No extra installs: the sims
-use only what comes with Python.
+**Python.** The sims need Python 3.10 or newer, and nothing else. `check-decks` finds it for you. If it isn't
+installed, on Windows it offers to install it (with your OK, using Windows' own `winget`); on a Mac it opens the
+download page. To install it yourself, get it from [python.org](https://www.python.org/downloads/) and, on Windows,
+tick **Add python.exe to PATH** in the installer. Macs come with an older Python (3.9) that's too old for this.
+
+**From a terminal** (open one in the project folder: on Windows right-click an empty spot and choose **Open in
+Terminal**; on a Mac right-click the folder and choose **New Terminal at Folder**):
+
+```
+py analyze.py          # Windows ("python" may only open the Microsoft Store)
+python3 analyze.py     # Mac and Linux
+```
 
 Other ways to give it a deck, without the `decks` folder:
 
 ```
-python analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
-python analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-python analyze.py -                                            # paste the list, then press Enter twice
+py analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
+py analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
+py analyze.py -                                            # paste the list, then press Enter twice
 ```
+
+(On a Mac or Linux, `python3` in place of `py`. `check-decks` takes the same options.)
 
 ## No Python? Use the web page
 
