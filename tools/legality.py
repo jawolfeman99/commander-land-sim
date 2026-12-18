@@ -39,6 +39,8 @@ QUERIES = {
     "game_changers": "is:gamechanger f:commander",
 }
 MAX_AGE = datetime.timedelta(days=1)
+# Game Changers named in a bracket note; more are "all listed above".
+NAMED_CHANGERS = 6
 
 # Commander Brackets Beta Update, December 14, 2026 (magic.wizards.com/en/
 # news/announcements/commander-brackets-beta-update-december-14-2026).
@@ -259,7 +261,11 @@ def _bracket_problems(
     if not one:
         it, allows, dont = ("they", "allow", "don't")
     # A long list is already on the Game Changers line just above.
-    named = ", ".join(changers) if len(changers) <= 6 else "all listed above"
+    named = (
+        ", ".join(changers)
+        if len(changers) <= NAMED_CHANGERS
+        else "all listed above"
+    )
     have = f"you have {len(changers)} ({named})"
     if most == 0:
         return [f"{it} {allows} no Game Changers; {have}"]

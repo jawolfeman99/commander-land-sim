@@ -80,7 +80,10 @@ ignore = [
     # branch per rule; splitting it to meet a count would hide the order the
     # rules are tried in.
     "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917",
-    "PLR2004",     # numbers like 99 cards and 7-card hands read best inline
+    # Inline numbers: a tuning choice gets a named constant (classify's
+    # RAMP_COST, sisko's SAFE_LIFE); a number from a card's text ("power 2 or
+    # less") or a shape ("two faces", "draws three") reads best inline.
+    "PLR2004",
     "PLW0603",     # `global` for the card cache in sisko.py
     "ANN401",      # JSON from Scryfall is typed Any: its shape varies by card
     "RUF001", "RUF002", "RUF003",  # Magic text uses the em dash on purpose

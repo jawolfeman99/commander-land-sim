@@ -591,6 +591,16 @@ def cost_value(mana_cost: str | None) -> int:
 
 # An X spell (Walking Ballista, Endless One) is cast for about 3 more.
 X_CAST = 3
+# The priciest card counted as each kind of ramp; dearer ones are plain
+# spells. "sol" is a rock this cheap that makes two or more mana; a mana
+# creature past DORK_COST (up to RAMP_COST) is counted as a rock.
+SOL_COST = 1
+DORK_COST = 2
+RAMP_COST = 4
+# A spell drawing one card counts as a cantrip only this cheap.
+CANTRIP_COST = 2
+# One commander, or a pair (partners, a Background, Doctor's companion).
+MAX_COMMANDERS = 2
 
 
 def card_mana_value(card: Card) -> int:
@@ -700,6 +710,26 @@ def classify_card(card: Card) -> Sorted:
         "why": "other spell",
     }
 
+    land = _sort_land(card, front_type, text, result)
+    if land is not None:
+        return land
+    if "playing for ante" in text:
+        return dict(result, why="ante card (only in games played for ante)")
+    return (
+        _sort_ramp(text, front_type, mana_value, result)
+        or _sort_draw(_draw_text(text), front_type, mana_value, result)
+        or result
+    )
+
+
+def _sort_land(
+    card: Card, front_type: str, text: str, result: Sorted
+) -> Sorted | None:
+    """Sorts a land (or a spell // land); None for any other card.
+
+    A land that makes no mana (Glacial Chasm) is sorted as a plain spell.
+    """
+    type_line = card["type_line"]
     is_land = "Land" in front_type
     if (
         not is_land
@@ -729,9 +759,13 @@ def classify_card(card: Card) -> Sorted:
         if result["why"] == "other spell":
             result["why"] = why
         return result
+    return None
 
-    if "playing for ante" in text:
-        return dict(result, why="ante card (only in games played for ante)")
+
+def _sort_ramp(
+    text: str, front_type: str, mana_value: int, result: Sorted
+) -> Sorted | None:
+    """Sorts a mana rock, mana creature or land ramp; None if it isn't one."""
     is_creature = "Creature" in front_type
     is_artifact = "Artifact" in front_type
     is_permanent = any(card_type in front_type for card_type in PERMANENT)
@@ -740,15 +774,15 @@ def classify_card(card: Card) -> Sorted:
 
     # Ramp
     if taps_for_mana and is_artifact and not is_creature:
-        if mana_value <= 1 and mana_made(text) >= 2:
+        if mana_value <= SOL_COST and mana_made(text) >= 2:
             return dict(
                 result, kind="sol", why="1-mana rock that makes two or more"
             )
-        if mana_value <= 4:
+        if mana_value <= RAMP_COST:
             return dict(result, kind="rock", why="mana rock")
-    if taps_for_mana and is_creature and mana_value <= 2:
+    if taps_for_mana and is_creature and mana_value <= DORK_COST:
         return dict(result, kind="dork", why="mana creature")
-    if taps_for_mana and is_creature and mana_value <= 4:
+    if taps_for_mana and is_creature and mana_value <= RAMP_COST:
         return dict(
             result,
             kind="rock",
@@ -764,7 +798,7 @@ def classify_card(card: Card) -> Sorted:
         is_instant_or_sorcery
         and LAND_SEARCH.search(text)
         and "onto the battlefield" in text
-        and mana_value <= 4
+        and mana_value <= RAMP_COST
         and lands_searched(text) > lands_sacrificed(text)
         and not re.search(r"return [^.]*lands? you control", text)
     ):
@@ -775,7 +809,7 @@ def classify_card(card: Card) -> Sorted:
         return dict(result, kind="growth", why="land ramp")
     if (
         is_instant_or_sorcery
-        and mana_value <= 4
+        and mana_value <= RAMP_COST
         and "put a land card from your hand onto the battlefield" in text
     ):
         return dict(
@@ -799,7 +833,7 @@ def classify_card(card: Card) -> Sorted:
             or re.match(r"sacrifice this[^:]*:", ability)
         )
     ]
-    if is_permanent and mana_value <= 4 and fetching:
+    if is_permanent and mana_value <= RAMP_COST and fetching:
         if lands_searched(fetching[0]) >= 2:
             return dict(
                 result,
@@ -811,7 +845,15 @@ def classify_card(card: Card) -> Sorted:
             kind="growth",
             why="land ramp (a permanent that fetches a land)",
         )
+    return None
 
+
+def _draw_text(text: str) -> str:
+    """Rewrites a card's text so the draw rules see only real card draw.
+
+    Returns:
+        The text with looting, conditions and put-backs netted out.
+    """
     # Draw. Looting (draw then discard) and one-shot "sacrifice: draw" don't
     # count, and neither does drawing as a trigger's condition ("Whenever you
     # draw a card, each opponent mills two": Psychic Corrosion).
@@ -849,12 +891,28 @@ def classify_card(card: Card) -> Sorted:
         lambda m: put_back(number(m.group(1)), number(m.group(2))),
         text,
     )
-    text = "".join(
+    return "".join(
         sentence
         for sentence in re.split(r"(?<=[.\n])", text)
         if not ("discard" in sentence and "draw" in sentence)
         and not re.search(r"sacrifice (this|it)[^:\n]*:[^\n]*draw", sentence)
     )
+
+
+def _sort_draw(
+    text: str, front_type: str, mana_value: int, result: Sorted
+) -> Sorted | None:
+    """Sorts a draw spell or a permanent that draws; None if it doesn't.
+
+    Args:
+        text: The card's text as _draw_text rewrote it.
+        front_type: The front face's type line.
+        mana_value: The card's mana value.
+        result: The base result to fill in.
+    """
+    is_creature = "Creature" in front_type
+    is_permanent = any(card_type in front_type for card_type in PERMANENT)
+    is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
     if is_instant_or_sorcery:
         # A draw inside quotes is an ability the spell hands to a creature for
         # a turn (Unnatural Moonrise), not a draw from casting it.
@@ -889,7 +947,9 @@ def classify_card(card: Card) -> Sorted:
             return dict(
                 result, kind="draw2", why="puts two cards into your hand"
             )
-        if (you_draw(text) or TOP_TO_HAND.search(text)) and mana_value <= 2:
+        if (
+            you_draw(text) or TOP_TO_HAND.search(text)
+        ) and mana_value <= CANTRIP_COST:
             return dict(
                 result, kind="cantrip", why="cheap spell that draws a card"
             )
@@ -925,7 +985,7 @@ def classify_card(card: Card) -> Sorted:
             )
         if drawn == 2:
             return dict(result, kind="draw2", why="draws two as it enters")
-    return result
+    return None
 
 
 def apply_override(entry: Sorted, spec: str) -> None:
@@ -933,7 +993,9 @@ def apply_override(entry: Sorted, spec: str) -> None:
 
     Args:
         entry: The card's sorting, changed in place.
-        spec: The kind, then any land flags ("tapped", "fetch").
+        spec: The kind, then any land flags ("tapped", "fetch") and, for a
+            card whose cost the sims should read differently, a mana value
+            ("spell 6" for Exsanguinate cast for 4).
 
     Raises:
         SystemExit: The kind isn't one of KINDS.
@@ -949,6 +1011,14 @@ def apply_override(entry: Sorted, spec: str) -> None:
         fetch="fetch" in words,
         why="override",
     )
+    # One or two plain digits: no card costs 100, and "²" isn't a number.
+    values = [
+        word
+        for word in words[1:]
+        if word.isascii() and word.isdigit() and len(word) <= 2
+    ]
+    if values:
+        entry["mv"] = int(values[0])
 
 
 def read_overrides(path: str | None) -> dict[str, str]:
@@ -1107,9 +1177,9 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
                 f"{front}, not a legendary creature (or a legendary Vehicle or "
                 f"Spacecraft with power and toughness)"
             )
-    if len(commander_cards) > 2:
+    if len(commander_cards) > MAX_COMMANDERS:
         return "a deck has at most two commanders"
-    if len(commander_cards) < 2:
+    if len(commander_cards) < MAX_COMMANDERS:
         if commander_cards and is_background(commander_cards[0]):
             return (
                 f"{commander_cards[0]['name']} is a Background: it needs a "
@@ -1170,7 +1240,7 @@ def can_lead(block_cards: Sequence[Card]) -> bool:
     A Background is only a commander next to a creature that says "choose a
     background".
     """
-    if not block_cards or len(block_cards) > 2:
+    if not block_cards or len(block_cards) > MAX_COMMANDERS:
         return False
     for card in block_cards:
         partner = [other for other in block_cards if other is not card]
@@ -1289,68 +1359,83 @@ def deck_rules(commander_cards: Iterable[Card]) -> dict[str, Any]:
         for sentence in DECK_RULE_SENTENCE.findall(text):
             if "can be your commander" in sentence and "deck" not in sentence:
                 continue
-            rest = sentence
-            if re.search(r"can have any land cards", rest):
-                rules["any_lands"] = True
-                rules["said"].append(
-                    f"{card['name']}: lands of any color are legal"
-                )
-                rest = re.sub(r"can have any land cards", " ", rest)
-            if re.search(r"(?:can have )?any basic land cards", rest):
-                rules["any_basics"] = True
-                rules["said"].append(
-                    f"{card['name']}: basic lands of any color are legal"
-                )
-                rest = re.sub(r"(?:can have )?any basic land cards", " ", rest)
-            for match in ANY_COLOR_CARDS.finditer(rest):
-                kinds = card_kinds(match.group(1))
-                mana_value = int(match.group(2)) if match.group(2) else None
-                at_least = match.group(3) != "less"
-                rules["any_color"].append((kinds, mana_value, at_least))
-                limit = (
-                    f" with mana value {mana_value} or {match.group(3)}"
-                    if mana_value is not None
-                    else ""
-                )
-                rules["said"].append(
-                    f"{card['name']}: {match.group(1).strip()} cards{limit} "
-                    f"of any color are legal"
-                )
-            rest = ANY_COLOR_CARDS.sub(" ", rest)
-            for match in EXTRA_COLOR.finditer(rest):
-                how_many = number(match.group(2))
-                if how_many is None:
-                    continue  # not a count: left for "unknown" below
-                rules["extra_color"].append(
-                    (card_kinds(match.group(1)), how_many)
-                )
-                more = f"{match.group(2)} more color" + (
-                    "s" if how_many > 1 else ""
-                )
-                rules["said"].append(
-                    f"{card['name']}: {match.group(1).strip()} cards may have "
-                    f"{more} of your choice"
-                )
-            rest = EXTRA_COLOR.sub(
-                lambda match: (
-                    " "
-                    if number(match.group(2)) is not None
-                    else match.group(0)
-                ),
-                rest,
-            )
-            if "has no maximum deck size" in rest:
-                rules["no_max_size"] = True
-                rules["said"].append(f"{card['name']}: no maximum deck size")
-                rest = rest.replace("has no maximum deck size", " ")
-            leftover = [
-                word
-                for word in re.findall(r"[\w'—-]+", rest)
-                if word not in FILLER
-            ]
-            if leftover:
-                rules["unknown"].append(f"{card['name']}: {sentence.strip()}")
+            _read_rule(card["name"], sentence, rules)
     return rules
+
+
+def _read_rule(name: str, sentence: str, rules: dict[str, Any]) -> None:
+    """Adds what one deck-building sentence allows to rules (see deck_rules).
+
+    Each part read is cut from the sentence; words left over that aren't
+    FILLER make the sentence unknown.
+    """
+    rest = _read_land_rules(name, sentence, rules)
+    rest = _read_any_color(name, rest, rules)
+    rest = _read_extra_color(name, rest, rules)
+    if "has no maximum deck size" in rest:
+        rules["no_max_size"] = True
+        rules["said"].append(f"{name}: no maximum deck size")
+        rest = rest.replace("has no maximum deck size", " ")
+    leftover = [
+        word for word in re.findall(r"[\w'—-]+", rest) if word not in FILLER
+    ]
+    if leftover:
+        rules["unknown"].append(f"{name}: {sentence.strip()}")
+
+
+def _read_land_rules(name: str, rest: str, rules: dict[str, Any]) -> str:
+    """Reads "any land cards" and "any basic land cards"; returns the rest."""
+    if re.search(r"can have any land cards", rest):
+        rules["any_lands"] = True
+        rules["said"].append(f"{name}: lands of any color are legal")
+        rest = re.sub(r"can have any land cards", " ", rest)
+    if re.search(r"(?:can have )?any basic land cards", rest):
+        rules["any_basics"] = True
+        rules["said"].append(f"{name}: basic lands of any color are legal")
+        rest = re.sub(r"(?:can have )?any basic land cards", " ", rest)
+    return rest
+
+
+def _read_any_color(name: str, rest: str, rules: dict[str, Any]) -> str:
+    """Reads cards of any color identity; returns the rest."""
+    for match in ANY_COLOR_CARDS.finditer(rest):
+        kinds = card_kinds(match.group(1))
+        mana_value = int(match.group(2)) if match.group(2) else None
+        at_least = match.group(3) != "less"
+        rules["any_color"].append((kinds, mana_value, at_least))
+        limit = (
+            f" with mana value {mana_value} or {match.group(3)}"
+            if mana_value is not None
+            else ""
+        )
+        rules["said"].append(
+            f"{name}: {match.group(1).strip()} cards{limit} "
+            f"of any color are legal"
+        )
+    return ANY_COLOR_CARDS.sub(" ", rest)
+
+
+def _read_extra_color(name: str, rest: str, rules: dict[str, Any]) -> str:
+    """Reads extra colors of your choice; returns the rest.
+
+    A count this code can't read is left in, so the sentence is unknown.
+    """
+    for match in EXTRA_COLOR.finditer(rest):
+        how_many = number(match.group(2))
+        if how_many is None:
+            continue  # not a count: left for "unknown" below
+        rules["extra_color"].append((card_kinds(match.group(1)), how_many))
+        more = f"{match.group(2)} more color" + ("s" if how_many > 1 else "")
+        rules["said"].append(
+            f"{name}: {match.group(1).strip()} cards may have "
+            f"{more} of your choice"
+        )
+    return EXTRA_COLOR.sub(
+        lambda match: (
+            " " if number(match.group(2)) is not None else match.group(0)
+        ),
+        rest,
+    )
 
 
 # Mana the sims have no card for. They play these as what classify_card
@@ -1427,28 +1512,49 @@ def not_modeled(card: Card, kind: str) -> str:
         else card["type_line"]
     )
     if kind == "land":
-        most, grows = tap_mana(text)
-        if grows:
-            return (
-                "land that makes more mana as the game goes on, "
-                "played as 1 mana"
-            )
-        if most >= 2:
-            return "land that makes 2 or more mana, played as 1 mana"
+        return _land_note(text)
+    if kind in RAMP:
+        return _ramp_note(card, kind, text)
+    played_as = PLAYED_AS.get(kind, "card draw only")
+    return (
+        _one_shot_note(text, front_type, played_as)
+        or _land_mana_note(text, kind, played_as)
+        or _other_mana_note(text, played_as)
+    )
+
+
+def _land_note(text: str) -> str:
+    """Says how a land makes more than the 1 mana the sims give it."""
+    most, grows = tap_mana(text)
+    if grows:
+        return "land that makes more mana as the game goes on, played as 1 mana"
+    if most >= 2:
+        return "land that makes 2 or more mana, played as 1 mana"
+    return ""
+
+
+def _ramp_note(card: Card, kind: str, text: str) -> str:
+    """Says how a rock or mana creature differs from the sims' version.
+
+    Land ramp, and a card with multikicker (Everflowing Chalice, whose cost
+    and mana grow together), are played as they work.
+    """
+    if kind not in SIM_RAMP or "multikicker" in text:
         return ""
-    if kind in SIM_RAMP and tap_mana(text)[1] and "multikicker" not in text:
+    if tap_mana(text)[1]:
         return (
             "makes more mana as the game goes on, "
             f"played as {SIM_RAMP[kind][2]}"
         )
-    if kind in SIM_RAMP and "multikicker" not in text:
-        cost, adds, label = SIM_RAMP[kind]
-        real_cost, real_adds = card_mana_value(card), max(tap_mana(text)[0], 1)
-        if (real_cost, real_adds) != (cost, adds):
-            return f"costs {real_cost} and adds {real_adds}, played as {label}"
-    if kind in RAMP:
-        return ""
-    played_as = PLAYED_AS.get(kind, "card draw only")
+    cost, adds, label = SIM_RAMP[kind]
+    real_cost, real_adds = card_mana_value(card), max(tap_mana(text)[0], 1)
+    if (real_cost, real_adds) != (cost, adds):
+        return f"costs {real_cost} and adds {real_adds}, played as {label}"
+    return ""
+
+
+def _one_shot_note(text: str, front_type: str, played_as: str) -> str:
+    """Names mana the sims can't spend: rituals, Treasure, cost reducers."""
     if any(word in front_type for word in ONE_SHOT_TYPES) and mana_made(text):
         return f"one-shot mana (a ritual), played as {played_as}"
     if TREASURE.search(text):
@@ -1468,6 +1574,11 @@ def not_modeled(card: Card, kind: str) -> str:
         if not sentence.strip().startswith("this")
     ):
         return f"makes spells cheaper, played as {played_as}"
+    return ""
+
+
+def _land_mana_note(text: str, kind: str, played_as: str) -> str:
+    """Names mana from lands the sims don't play: found, untapped, extra."""
     # Lands found some other way: Sword of the Animist on each attack,
     # Knight of the White Orchid when behind. Land ramp the sims play already
     # (Rampant Growth) was sorted as such before this.
@@ -1511,6 +1622,11 @@ def not_modeled(card: Card, kind: str) -> str:
         return (
             f"finds lands in a way the sims don't play, played as {played_as}"
         )
+    return ""
+
+
+def _other_mana_note(text: str, played_as: str) -> str:
+    """Names any other mana a card makes that the sims don't play."""
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
     # Guide from your hand) or a trigger (Carpet of Flowers). Not a filter
     # or a land that taps for another color: no more mana than before.
@@ -1754,7 +1870,7 @@ def find_commander(
     candidates = [
         [name for _, name in block]
         for block in reversed(blocks)
-        if sum(quantity for quantity, _ in block) <= 2
+        if sum(quantity for quantity, _ in block) <= MAX_COMMANDERS
         and all(name in cards for _, name in block)
         and can_lead([cards[name] for _, name in block])
     ]
@@ -2012,6 +2128,41 @@ def commander_ability(
     return ability, lines
 
 
+# Spells costing this or more share the curve's top bucket, as in the curve
+# video; a commander whose cost is unknown costs the videos' typical 4.
+CURVE_TOP = 8
+TYPICAL_COMMANDER = 4
+
+
+def spell_curve(entries: list[Entry]) -> dict[int, int]:
+    """Counts the plain spells by mana value: {mana value: count}.
+
+    Free spells count as 1, and CURVE_TOP or more as CURVE_TOP.
+    """
+    curve: dict[int, int] = {}
+    for entry in entries:
+        if entry["kind"] == "spell":
+            mana_value = min(CURVE_TOP, max(1, entry["mv"]))
+            curve[mana_value] = curve.get(mana_value, 0) + entry["qty"]
+    return curve
+
+
+def lands_by_color(lands: list[Entry], colors: str) -> dict[str, int]:
+    """Counts lands by the deck colors they make: {"GU": 6, "G": 15, "": 1}.
+
+    Args:
+        lands: The deck's land entries.
+        colors: The deck's colors, such as "GU".
+    """
+    counts: dict[str, int] = {}
+    for entry in lands:
+        key = "".join(
+            color for color in entry.get("makes", "") if color in colors
+        )
+        counts[key] = counts.get(key, 0) + entry["qty"]
+    return counts
+
+
 def profile(entries: list[Entry], commanders: list[Card]) -> Profile:
     """Counts the deck by kind: what run_sims.run_all reads.
 
@@ -2029,15 +2180,12 @@ def profile(entries: list[Entry], commanders: list[Card]) -> Profile:
         return sum(entry["qty"] for entry in entries if entry["kind"] == kind)
 
     lands = [entry for entry in entries if entry["kind"] == "land"]
-    curve: dict[int, int] = {}
-    nonland_values = []
-    for entry in entries:
-        if entry["kind"] == "land":
-            continue
-        nonland_values += [entry["mv"]] * entry["qty"]
-        if entry["kind"] == "spell":
-            mana_value = min(8, max(1, entry["mv"]))
-            curve[mana_value] = curve.get(mana_value, 0) + entry["qty"]
+    nonland_values = [
+        entry["mv"]
+        for entry in entries
+        if entry["kind"] != "land"
+        for _ in range(entry["qty"])
+    ]
     commander_cost = max(
         (int(card["cmc"]) for card in commanders), default=None
     )
@@ -2066,8 +2214,10 @@ def profile(entries: list[Entry], commanders: list[Card]) -> Profile:
         "avg": sum(nonland_values) / len(nonland_values)
         if nonland_values
         else 0.0,
-        "curve": curve,
-        "commander": commander_cost if commander_cost is not None else 4,
+        "curve": spell_curve(entries),
+        "commander": (
+            commander_cost if commander_cost is not None else TYPICAL_COMMANDER
+        ),
         "commander_known": commander_cost is not None,
         "commander_names": [card["name"] for card in commanders],
         "pips": max(1, colored_pips),
@@ -2083,13 +2233,7 @@ def profile(entries: list[Entry], commanders: list[Card]) -> Profile:
         for color in WUBRG
         if any(color in card["color_identity"] for card in commanders)
     )
-    land_colors_count: dict[str, int] = {}
-    for entry in lands:
-        key = "".join(
-            color for color in entry.get("makes", "") if color in deck["colors"]
-        )
-        land_colors_count[key] = land_colors_count.get(key, 0) + entry["qty"]
-    deck["land_colors"] = land_colors_count
+    deck["land_colors"] = lands_by_color(lands, deck["colors"])
     deck["ramp"] = sum(
         deck[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult")
     )

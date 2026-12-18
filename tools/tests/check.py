@@ -1010,6 +1010,38 @@ def check_failure_paths() -> int:
     return failures
 
 
+# Overrides: (spec, the entry's kind, mana value, tapped after it), or None
+# for a spec that must be refused. The card starts as a 3-mana spell.
+OVERRIDE_CASES = [
+    ("rock", "rock", 3, False),
+    ("land tapped", "land", 3, True),
+    ("spell 6", "spell", 6, False),
+    ("spell, 0", "spell", 0, False),
+    ("spell ²", "spell", 3, False),
+    ("spell 123", "spell", 3, False),
+    ("wizard 6", None, None, None),
+    ("", None, None, None),
+]
+
+
+def check_overrides() -> int:
+    """Checks overrides set the kind, land flags and mana value."""
+    failures = 0
+    for spec, kind, mana_value, tapped in OVERRIDE_CASES:
+        entry: classify.Sorted = {"kind": "spell", "mv": 3, "tapped": False}
+        try:
+            classify.apply_override(entry, spec)
+            got = (entry["kind"], entry["mv"], entry["tapped"])
+        except SystemExit:
+            got = (None, None, None)
+        if got != (kind, mana_value, tapped):
+            failures += 1
+            print(f"FAIL override {spec!r}: got {got}")
+    total = len(OVERRIDE_CASES)
+    print(f"overrides: {total - failures} of {total} right")
+    return failures
+
+
 def check_same_everywhere() -> int:
     """Checks what could differ between machines. Returns how many failed.
 
@@ -1275,6 +1307,7 @@ def main() -> None:
         + check_staging()
         + check_failure_paths()
         + check_same_everywhere()
+        + check_overrides()
         + check_release_dates()
         + check_replay_guard()
         + check_rules()

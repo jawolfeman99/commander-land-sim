@@ -15,6 +15,7 @@ Typical use:
         parsed = deckfile.parse(listing)
 """
 
+import http
 import json
 import re
 import urllib.error
@@ -27,6 +28,8 @@ ARCHIDEKT = re.compile(
 )
 ARCHIDEKT_API = "https://archidekt.com/api/decks/{}/"
 HEADERS = {"User-Agent": "commander-land-sim/1.0", "Accept": "application/json"}
+# Seconds to wait for Archidekt's answer.
+TIMEOUT = 30
 # Sites people share decks from that other programs can't read: how to get
 # the list out of each by hand.
 EXPORT_HOW = {
@@ -92,11 +95,15 @@ def fetch(link: str) -> tuple[str, str]:
     request = urllib.request.Request(url, headers=HEADERS)  # noqa: S310
     try:
         with urllib.request.urlopen(  # noqa: S310 (fixed https address)
-            request, timeout=30
+            request, timeout=TIMEOUT
         ) as response:
             deck = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:
-        if error.code in (401, 403, 404):
+        if error.code in (
+            http.HTTPStatus.UNAUTHORIZED,
+            http.HTTPStatus.FORBIDDEN,
+            http.HTTPStatus.NOT_FOUND,
+        ):
             raise ValueError(
                 f"Archidekt deck {deck_id} is private or doesn't exist. Make "
                 f"it public (or unlisted), or export it as text."

@@ -242,8 +242,31 @@ def report_legality(
         None without lists).
     """
     commander_cards = [cards[name] for name in commander if name in cards]
-    problem = classify.commander_problem(commander_cards)
     companion = classify.find_companion(parsed, cards, commander)
+    report_card_problems(
+        names, cards, commander_cards, companion, args.offline, log
+    )
+    rules = report_commander_rules(
+        commander_cards, commander, entries, cards, log
+    )
+    report_duplicates(entries, cards, commander, parsed, log)
+    legal = report_lists(args, cards, commander_cards, entries, companion, log)
+    return rules, legal
+
+
+def report_card_problems(
+    names: list[str],
+    cards: dict[str, scryfall.Card],
+    commander_cards: list[scryfall.Card],
+    companion: list[str],
+    offline: bool,
+    log: Tee,
+) -> None:
+    """Reports the commander's and companion's problems, and odd cards.
+
+    Odd cards: previewed, never legal, or not found.
+    """
+    problem = classify.commander_problem(commander_cards)
     if problem:
         log(f"Warning: {problem}.")
     for name, release in classify.unreleased(names, cards):
@@ -267,15 +290,29 @@ def report_legality(
     if unknown:
         where = (
             "not in the card cache (--offline)"
-            if args.offline
+            if offline
             else "not found on Scryfall"
         )
         log(f"Skipped, {where}: {', '.join(unknown)}")
+
+
+def report_commander_rules(
+    commander_cards: list[scryfall.Card],
+    commander: list[str],
+    entries: list[classify.Entry],
+    cards: dict[str, scryfall.Card],
+    log: Tee,
+) -> dict[str, Any]:
+    """Reports the commander's deck-building rules and off-color cards.
+
+    Returns:
+        The rules, as classify.deck_rules reads them.
+    """
     rules = classify.deck_rules(commander_cards)
     if not commander:
         log(
             'No commander found (use --commander "Name"); the sims assume a '
-            "4-mana commander."
+            f"{classify.TYPICAL_COMMANDER}-mana commander."
         )
     else:
         for line in rules["said"]:
@@ -296,6 +333,17 @@ def report_legality(
                 f"Warning: not in your commander's colors, so not legal in "
                 f"this deck: {', '.join(off_color)}"
             )
+    return rules
+
+
+def report_duplicates(
+    entries: list[classify.Entry],
+    cards: dict[str, scryfall.Card],
+    commander: list[str],
+    parsed: deckfile.ParsedList,
+    log: Tee,
+) -> None:
+    """Reports cards past the one-copy rule (or the count a card allows)."""
     for name, copies, allowed in classify.duplicates(
         entries, cards, commander, parsed
     ):
@@ -305,6 +353,21 @@ def report_legality(
             else f"its text allows up to {allowed}."
         )
         log(f"Warning: {copies} copies of {name}; {rule}")
+
+
+def report_lists(
+    args: argparse.Namespace,
+    cards: dict[str, scryfall.Card],
+    commander_cards: list[scryfall.Card],
+    entries: list[classify.Entry],
+    companion: list[str],
+    log: Tee,
+) -> dict[str, Any] | None:
+    """Reports banned cards, Game Changers and the bracket.
+
+    Returns:
+        legality.check's result, or None without saved lists.
+    """
     lists = legality.load_lists(
         offline=args.offline, refresh=args.refresh_lists, log=log
     )
@@ -313,7 +376,7 @@ def report_legality(
             "Note: no banned or Game Changer lists saved yet, and --offline: "
             "skipped."
         )
-        return rules, None
+        return None
     in_deck = [card["name"] for card in commander_cards] + [
         entry["name"] for entry in entries
     ]
@@ -322,7 +385,7 @@ def report_legality(
     )
     for line in legality.describe(legal, lists["fetched"]):
         log(line)
-    return rules, legal
+    return legal
 
 
 def report_size(
@@ -690,7 +753,6 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     """Reads one deck, reports on it, runs the sims and writes the files."""
     log = Tee()
     parsed = read_decklist(deck)
-    out_dir = deck.out_dir
     if parsed.get("copies"):
         log(
             f"Note: every card in this list is there {parsed['copies']} times "
@@ -719,14 +781,14 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         deck_profile, commander, rules, parsed, args.classify_only, log
     )
     report_sorting(deck_profile, entries, args.no_commander_ability, log)
-    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(deck.out_dir, exist_ok=True)
     if deck.listing:
         with open(
-            os.path.join(out_dir, "decklist.txt"), "w", encoding="utf-8"
+            os.path.join(deck.out_dir, "decklist.txt"), "w", encoding="utf-8"
         ) as list_file:
             list_file.write(deck.listing)
     write_files(
-        out_dir,
+        deck.out_dir,
         {
             "decklist": deck.label,
             "commander": commander,
@@ -744,46 +806,71 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     )
     rows = None
     if not args.classify_only and not too_few:
-        log(
-            f"{args.games:,} games per sim"
-            + (" at most, stopping once sure" if args.until_sure else "")
-            + (f", in {args.batches} batches" if args.batches > 1 else "")
-            + ".\n"
-        )
-        rows = run_sims.run_all(
-            deck_profile,
-            args.games,
-            args.sims,
-            log=log,
-            batches=args.batches,
-            workers=args.workers,
-            until_sure=args.until_sure,
-            progress=show_progress if sys.stderr.isatty() else None,
-        )
-        clear_progress()
-        with open(
-            os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
-        ) as csv_file:
-            writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
+        rows = run_and_save_sims(deck_profile, args, deck.out_dir, log)
+    write_reports(deck, log.lines, rows, entries)
+    print(f"\nWrote {deck.out_dir}{os.sep}\n")
+
+
+def run_and_save_sims(
+    deck_profile: classify.Profile,
+    args: argparse.Namespace,
+    out_dir: str,
+    log: Tee,
+) -> list[dict[str, Any]]:
+    """Runs the deck through the sims and writes sims.csv.
+
+    Returns:
+        One row per sim (see run_sims.run_all).
+    """
+    log(
+        f"{args.games:,} games per sim"
+        + (" at most, stopping once sure" if args.until_sure else "")
+        + (f", in {args.batches} batches" if args.batches > 1 else "")
+        + ".\n"
+    )
+    rows = run_sims.run_all(
+        deck_profile,
+        args.games,
+        args.sims,
+        log=log,
+        batches=args.batches,
+        workers=args.workers,
+        until_sure=args.until_sure,
+        progress=show_progress if sys.stderr.isatty() else None,
+    )
+    clear_progress()
     with open(
-        os.path.join(out_dir, "report.txt"), "w", encoding="utf-8"
+        os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
+    ) as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
+
+
+def write_reports(
+    deck: Deck,
+    lines: list[str],
+    rows: list[dict[str, Any]] | None,
+    entries: list[classify.Entry],
+) -> None:
+    """Writes report.txt and report.html into the deck's results folder."""
+    with open(
+        os.path.join(deck.out_dir, "report.txt"), "w", encoding="utf-8"
     ) as report_file:
-        report_file.write("\n".join(log.lines) + "\n")
+        report_file.write("\n".join(lines) + "\n")
     with open(
-        os.path.join(out_dir, "report.html"), "w", encoding="utf-8"
+        os.path.join(deck.out_dir, "report.html"), "w", encoding="utf-8"
     ) as page_file:
         page_file.write(
             html_report.build(
-                os.path.basename(out_dir),
+                os.path.basename(deck.out_dir),
                 deck.label,
-                log.lines,
+                lines,
                 rows,
                 entries,
             )
         )
-    print(f"\nWrote {out_dir}{os.sep}\n")
 
 
 if __name__ == "__main__":

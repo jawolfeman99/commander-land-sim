@@ -198,10 +198,11 @@ def cannot_run(folder: str, deck: classify.Profile) -> str:
                 "your commander has fewer than two colors, so no color can "
                 "be missing"
             )
-        if missing_color_deck(deck)["main_lands"] < 3:
+        needed = HANDS["missing-color"][0]
+        if missing_color_deck(deck)["main_lands"] < needed:
             return (
-                "your deck has fewer than 3 lands that make only your main "
-                "color"
+                f"your deck has fewer than {needed} lands that make only your "
+                f"main color"
             )
     return ""
 

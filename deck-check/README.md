@@ -9,7 +9,8 @@ python3 deckcheck.py mydeck.txt --sweep              # also try 3 fewer to 3 mor
 python3 deckcheck.py mydeck.txt --sort-only          # just show how the cards were sorted
 ```
 
-The deck list is the plain text export from Moxfield, Archidekt and most deck sites:
+The deck list is the plain text export from Moxfield, Archidekt, MTG Arena, MTGO, TappedOut and most deck sites,
+read the same way as `../analyze.py` reads it:
 
 ```
 1 Captain Benjamin Sisko (TRK) 6
@@ -19,35 +20,35 @@ The deck list is the plain text export from Moxfield, Archidekt and most deck si
 ...
 ```
 
-The commander is a first block of one or two cards followed by a blank line (how Moxfield exports), or
-anything under a `Commander` heading. Lines under `Sideboard` or `Maybeboard` are skipped. Set codes and
-collector numbers are optional, but they let it find cards printed under another name (a Secret Lair or
-Universes Within printing, say).
+The commander is anything under a `Commander` heading or marked as one (`*CMDR*`, `[Commander]`), a block of
+one or two cards that can lead the deck, or Moxfield's out-of-order first line. Sideboard and Maybeboard cards
+are skipped.
 
 Card types, costs and rules text come from [Scryfall](https://scryfall.com). The first run looks each card up
-and saves it in `card_cache.json` here, so later runs are instant and work with `--offline`.
+and saves it in `../tools/card_cache.json`, shared with `analyze.py`, so later runs are instant and work with
+`--offline`.
 
 ## How cards are sorted
 
 The sim only knows these kinds, so every card becomes one of them:
 
+The cards are sorted by the same rules as `../analyze.py` (`../tools/classify.py`), so both tools agree:
+
 | Kind | What the sim does with it | Sorted here when the card... |
 |---|---|---|
-| `land`, `tapland`, `fetch` | one land drop a turn; tapped ones give no mana that turn | is a land; `tapland` if it always enters tapped |
-| `sol` | costs 1, taps for 2 | is Sol Ring (or a 1-mana rock that taps for two) |
-| `rock` | costs 2, taps for 1 right away | is an artifact, not a creature, that taps for mana and costs 3 or less |
+| `land`, `tapland`, `fetch` | one land drop a turn; tapped ones give no mana that turn | is a land that makes mana; `tapland` if it always enters tapped |
+| `sol` | costs 1, taps for 2 | is a 1-mana rock that taps for two or more (Sol Ring) |
+| `rock` | costs 2, taps for 1 right away | is an artifact that taps for mana and costs 4 or less, or a 3-4 mana creature that does |
 | `dork` | costs 1, taps for 1 from next turn | is a creature that taps for mana and costs 2 or less |
-| `growth` | costs 2, puts a land from your library onto the battlefield tapped | is a 1-2 mana spell that does that |
-| `cultivate` | costs 3, one land onto the battlefield, one into your hand | is a 3-4 mana land search spell |
-| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that says so |
-| `engine` | costs 3, an extra card every turn from next turn | is an artifact or enchantment that keeps drawing |
-| `value` | a 2-mana creature that draws a card | is a creature costing 3 or less that draws |
-| `spell N` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 2) |
+| `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
+| `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |
+| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less) |
+| `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing |
+| `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
+| `spell N` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3) |
 
-Every card that doesn't fit its kind exactly is shown with a note (a 3-mana rock counted as a 2-mana rock,
-say). Cards counted as plain spells whose text mentions mana, Treasure, drawing or searching are listed
-separately, because the rules can't tell how often they really help. Look over both lists, then fix any card
-yourself:
+Every card the sim plays differently from how it works is shown with a note (a 3-mana rock played as a 2-mana
+rock, a Treasure maker played as a plain spell, say). Look the notes over, then fix any card yourself:
 
 ```
 python3 deckcheck.py mydeck.txt --as "Welcoming Vampire=value" --as "Exsanguinate=spell 6"

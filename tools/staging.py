@@ -30,6 +30,8 @@ EXTENSIONS = (".txt", ".dek", ".csv")
 PASTE = "-"
 # More lines than any decklist has, so a runaway paste or pipe stops.
 MAX_PASTE_LINES = 5000
+# Blank lines in a row that end a paste (one can sit between sections).
+PASTE_END = 2
 # The longest results folder name: long enough for any deck name, short
 # enough to stay well inside Windows' 260-character path limit.
 MAX_NAME = 80
@@ -84,7 +86,7 @@ def read_paste(lines: Iterable[str]) -> str:
             blanks = 0
         elif kept:
             blanks += 1
-            if blanks >= 2:
+            if blanks >= PASTE_END:
                 break
         else:
             # Blank lines before the list starts.

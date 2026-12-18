@@ -13,6 +13,7 @@ Typical use:
 """
 
 import datetime
+import http
 import json
 import os
 import re
@@ -37,7 +38,14 @@ HEADERS = {
     "Accept": "application/json",
     "User-Agent": "commander-land-sim/1.0",
 }
+# Tries after a "too many requests" answer; a dropped connection gets
+# CONNECTION_RETRIES, since no internet at all won't come back in seconds.
 RETRIES = 5
+CONNECTION_RETRIES = 2
+# Seconds to wait for an answer.
+TIMEOUT = 30
+# Seconds between requests: Scryfall asks for 50-100 ms.
+PAUSE = 0.12
 BATCH = 70  # names per /cards/collection request (Scryfall allows 75)
 
 
@@ -75,15 +83,18 @@ def get_json(url: str, body: object = None) -> Any:
         request = urllib.request.Request(url, data, headers)  # noqa: S310
         try:
             with urllib.request.urlopen(  # noqa: S310 (checked above)
-                request, timeout=30
+                request, timeout=TIMEOUT
             ) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
-            if error.code == 404:
+            if error.code == http.HTTPStatus.NOT_FOUND:
                 return None
-            # 429: too many requests. Wait as long as Scryfall says (or a
-            # little longer each time) and try again.
-            if error.code != 429 or attempt == RETRIES:
+            # Too many requests: wait as long as Scryfall says (or a little
+            # longer each time) and try again.
+            if (
+                error.code != http.HTTPStatus.TOO_MANY_REQUESTS
+                or attempt == RETRIES
+            ):
                 raise
             wait = error.headers.get("Retry-After") if error.headers else None
             if wait and wait.replace(".", "", 1).isdigit():
@@ -94,11 +105,11 @@ def get_json(url: str, body: object = None) -> Any:
             # A dropped or reset connection is usually gone a moment later;
             # no internet at all still fails after the retries (lookup
             # reports it).
-            if attempt >= 2:
+            if attempt >= CONNECTION_RETRIES:
                 raise
             time.sleep(1 + 2 * attempt)
         finally:
-            time.sleep(0.12)  # Scryfall asks for 50-100 ms between requests
+            time.sleep(PAUSE)
     raise AssertionError("unreachable: the last attempt returns or raises")
 
 

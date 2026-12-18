@@ -53,7 +53,8 @@ rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw
 from `slow-hand/slowhand.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
-`deck-check/` is an earlier standalone deck reader (curve engine only); `analyze.py` and `tools/` supersede it.
+`deck-check/` plays a deck on the curve engine alone, next to the videos' typical deck, with a 3-fewer-to-3-more
+land sweep; it reads, looks up and sorts cards through `tools/`, like `analyze.py`.
 
 **Changing `curve.py` affects every later episode's published numbers.** `tools/tests/engines.py` catches it: it
 replays each episode's default command (500 games, seed 1) against `tools/tests/expected/engines/`; run `--update`
@@ -179,7 +180,7 @@ above must pass before a commit.
   (see `analyze.py`: look up cards, report legality, report size, report sorting, write files). No module-level
   work besides constants and loading a data file; scripts end with `if __name__ == "__main__": main()`.
   Behavior lives in one place: the Scryfall client is `tools/scryfall.py` (`get_json`, `search`, `lookup`), not
-  a copy per script (`deck-check/` keeps its own, as the standalone earlier tool).
+  a copy per script.
 - **Safety.** Files that later runs depend on (the card caches, the banned list, `sisko/cards.json`) are written
   with `tools/safe_write.py` (temporary file, then `os.replace`), and a broken one is set aside as `.broken`.
   Network calls go only to Scryfall's https API (`get_json` refuses any other address, since `next_page` comes from

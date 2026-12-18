@@ -149,6 +149,40 @@ def read_count(digits: str) -> int:
     return MAX_COPIES if len(digits) > 3 else min(int(digits), MAX_COPIES)
 
 
+def read_tags(line: str) -> tuple[str, bool] | None:
+    """Takes a card line's tags off and reads what they say.
+
+    Archidekt's ^color tags^ are dropped; TappedOut's *CMDR*, a
+    "(Commander)" role and an Archidekt [Commander] category mark the
+    commander.
+
+    Returns:
+        (the line without tags, whether it's marked as the commander), or
+        None for a card tagged as outside the deck (Maybeboard, Sideboard,
+        a role other than commander).
+    """
+    line = CARET_TAG.sub("", line)
+    marked_commander = bool(CMDR.search(line))
+    line = CMDR.sub("", line)
+    role = ROLE_TAG.search(line)
+    if role:
+        line = line[: role.start()]
+        if role.group(1).lower() not in ("commander", "cmdr"):
+            return None
+        marked_commander = True
+    category = CATEGORY.search(line)
+    if category:
+        line = line[: category.start()]
+        labels = category.group(1).lower()
+        if any(word in labels for word in OUT_OF_DECK):
+            return None
+        marked_commander = marked_commander or any(
+            label.split("{")[0].strip() == "commander"
+            for label in labels.split(",")
+        )
+    return line, marked_commander
+
+
 def parse(text: str) -> ParsedList:
     """Reads a decklist in any of the formats in this module's docstring.
 
@@ -196,25 +230,10 @@ def parse(text: str) -> ParsedList:
             continue
         if line.upper().startswith("SB:") or section in ("skip", "about"):
             continue
-        line = CARET_TAG.sub("", line)
-        marked_commander = bool(CMDR.search(line))
-        line = CMDR.sub("", line)
-        role = ROLE_TAG.search(line)
-        if role:
-            line = line[: role.start()]
-            if role.group(1).lower() not in ("commander", "cmdr"):
-                continue
-            marked_commander = True
-        category = CATEGORY.search(line)
-        if category:
-            line = line[: category.start()]
-            labels = category.group(1).lower()
-            if any(word in labels for word in OUT_OF_DECK):
-                continue
-            marked_commander = marked_commander or any(
-                label.split("{")[0].strip() == "commander"
-                for label in labels.split(",")
-            )
+        tagged = read_tags(line)
+        if tagged is None:
+            continue
+        line, marked_commander = tagged
         match = LINE.match(line)
         if match is None:  # LINE matches any line that has text
             continue

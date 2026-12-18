@@ -14,21 +14,21 @@ What's read: tools/deckfile.py (parse, both text and .dek), the steps
 analyze.py runs on what it reads (one copy each, the card names, the
 commander guess), the paste reader and results folder names
 (tools/staging.py), the deck link reader (tools/decklinks.py: the link, and
-the text as an Archidekt deck's card names and categories) and
-deck-check/deckcheck.py's own reader. The same seed
+the text as an Archidekt deck's card names and categories), reading the
+text as a file (deckfile.read) and as an overrides file, and an override's
+kind and mana value (classify.apply_override). The same seed
 always makes the same inputs, so a failure can be replayed.
 """
 
 import argparse
+import contextlib
 import glob
-import importlib.util
 import os
 import random
 import sys
 import tempfile
 import time
 import traceback
-from collections.abc import Callable
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -92,19 +92,6 @@ ADVERSARIAL = [
 ]
 
 
-def load_deckcheck() -> Callable[[str], object]:
-    """Returns deck-check/deckcheck.py's read_list, loaded by path."""
-    path = os.path.join(ROOT, "deck-check", "deckcheck.py")
-    spec = importlib.util.spec_from_file_location("deckcheck", path)
-    if spec is None or spec.loader is None:
-        raise ImportError(path)
-    module = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, os.path.join(ROOT, "curve"))
-    spec.loader.exec_module(module)
-    read_list: Callable[[str], object] = module.read_list
-    return read_list
-
-
 def random_text(rng: random.Random) -> str:
     """Makes one random input: pieces of list syntax, Unicode or a mutation."""
     style = rng.randrange(4)
@@ -133,7 +120,7 @@ def random_text(rng: random.Random) -> str:
     return "".join(rng.choice(PIECES) * rng.randrange(1, 500) for _ in range(3))
 
 
-def read_all(text: str, deckcheck_read: Callable[[str], object]) -> None:
+def read_all(text: str) -> None:
     """Runs every reader on one input; raises whatever they raise."""
     parsed = deckfile.one_copy_each(deckfile.parse(text))
     names = deckfile.all_names(parsed)
@@ -164,9 +151,15 @@ def read_all(text: str, deckcheck_read: Callable[[str], object]) -> None:
     ) as list_file:
         list_file.write(text)
     try:
-        deckcheck_read(list_file.name)
+        deckfile.read(list_file.name)
+        classify.read_overrides(list_file.name)
     finally:
         os.remove(list_file.name)
+    entry: classify.Sorted = {}
+    # An unknown kind stops with a message, which is right.
+    with contextlib.suppress(SystemExit):
+        classify.apply_override(entry, "spell " + text[:LONG])
+    assert entry.get("mv") is None or 0 <= entry["mv"] < 100
 
 
 def main() -> None:
@@ -179,13 +172,12 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=1)
     args = parser.parse_args()
     rng = random.Random(args.seed)
-    deckcheck_read = load_deckcheck()
     inputs = ADVERSARIAL + [random_text(rng) for _ in range(args.inputs)]
     failures, slowest = 0, (0.0, "")
     for number, text in enumerate(inputs):
         start = time.perf_counter()
         try:
-            read_all(text, deckcheck_read)
+            read_all(text)
         except Exception:  # any error is a failure to report
             failures += 1
             print(

@@ -64,8 +64,37 @@ OPPONENTS, OPPONENT_LIFE = 3, 40
 # Cards in an opponent's hand, for Jeska's Will (an assumption).
 OPPONENT_HAND_SIZE = 3
 HAND_LIMIT = 7
+LIBRARY = 99
 ANY_COLOR = "WUBRG"
 COMMANDER = "Captain Benjamin Sisko"
+
+# How the pilot plays: choices the sim makes, not card rules (a number from
+# a card's own text stays next to that card's rule).
+# Pay life to Black Market Connections only while above this.
+SAFE_LIFE = 12
+# Attackers that make a pump (Warren Warleader, Purphoros) worth more than a
+# token.
+WIDE_ATTACK = 4
+# Akroma's Will goes on a big late attack, not only a near-lethal one.
+ALL_IN_TURN, ALL_IN_DAMAGE = 7, 12
+# Exsanguinate for at least this much, if it doesn't kill someone.
+BIG_DRAIN = 8
+# Skullclamp tokens while the hand holds fewer cards than this.
+CLAMP_TO_HAND = 5
+# Mentor of the Meek draws while the hand holds fewer cards than this.
+MENTOR_TO_HAND = 6
+# Jeska's Will once the hand has this many cards to use the mana on.
+JESKA_HAND = 3
+# The Caretaker's stolen card: about this share are creatures.
+STOLEN_CREATURE_SHARE = 0.45
+# A card with at least this PRIORITY is worth keeping mana up for.
+WORTH_CASTING = 50
+# Lands in hand past this many are the first discards.
+LANDS_TO_KEEP = 2
+# A hand that would bottom this many cards is kept, whatever it holds.
+KEEP_ANY_BOTTOMING = 4
+# Games whose turn-by-turn log is kept (--log prints the first).
+LOGGED_GAMES = 3
 
 with open(os.path.join(HERE, "cards.json"), encoding="utf-8") as card_file:
     CARDS = json.load(card_file)
@@ -829,7 +858,7 @@ class Game:
             for creature in others:
                 if (
                     creature.name == "Mentor of the Meek"
-                    and len(self.hand) < 6
+                    and len(self.hand) < MENTOR_TO_HAND
                     and self.pay(1, {})
                 ):
                     self.draw()
@@ -964,7 +993,7 @@ class Game:
             return (
                 self.sisko_in_play()
                 and self.can_pay_for(card_name)
-                and len(self.hand) >= 3
+                and len(self.hand) >= JESKA_HAND
             )
         if card_name in LAND_RAMP_SPELLS:
             if card_name == "Farseek":
@@ -1076,35 +1105,10 @@ class Game:
     def resolve(self, card_name: str, x_value: int = 0) -> None:
         """Does what a card does when it resolves."""
         if card_name in CREATURE_INFO:
-            base_power, types = CREATURE_INFO[card_name]
-            creature = Creature(card_name, base_power, types)
-            if card_name == "Marath, Will of the Wild":
-                creature.counters = 3
-            if card_name == COMMANDER:
-                self.sisko_turn = self.sisko_turn or self.turn
-            self.creature_enters(creature)
-            if card_name == "Captain James T. Kirk":
-                self.kirk_trigger()
-            if card_name == "Warren Warleader" and self.pay(2, {}):
-                self.make_warren_offspring()
-            if card_name in DAMAGE_CARDS:
-                self.first_damage_card_turn = (
-                    self.first_damage_card_turn or self.turn
-                )
+            self.creature_resolves(card_name)
             return
         if card_name in MANA_ROCKS:
-            self.add_permanent(card_name)
-            if card_name == "Sol Ring":
-                self.mana_pool += [
-                    ManaSource("", 0, "rock"),
-                    ManaSource("", 0, "rock"),
-                ]
-            else:
-                self.mana_pool.append(ManaSource(ANY_COLOR, 0, "rock"))
-            if card_name == "Chromatic Lantern":
-                for source in self.mana_pool:
-                    if source.kind == "land":
-                        source.colors = ANY_COLOR
+            self.rock_resolves(card_name)
             return
         if card_name == "Farseek":
             self.search_for_land(
@@ -1167,6 +1171,39 @@ class Game:
                 self.first_damage_card_turn or self.turn
             )
 
+    def creature_resolves(self, card_name: str) -> None:
+        """A creature enters, with its enter-the-battlefield effects."""
+        base_power, types = CREATURE_INFO[card_name]
+        creature = Creature(card_name, base_power, types)
+        if card_name == "Marath, Will of the Wild":
+            creature.counters = 3
+        if card_name == COMMANDER:
+            self.sisko_turn = self.sisko_turn or self.turn
+        self.creature_enters(creature)
+        if card_name == "Captain James T. Kirk":
+            self.kirk_trigger()
+        if card_name == "Warren Warleader" and self.pay(2, {}):
+            self.make_warren_offspring()
+        if card_name in DAMAGE_CARDS:
+            self.first_damage_card_turn = (
+                self.first_damage_card_turn or self.turn
+            )
+
+    def rock_resolves(self, card_name: str) -> None:
+        """A mana rock enters and adds its mana source."""
+        self.add_permanent(card_name)
+        if card_name == "Sol Ring":
+            self.mana_pool += [
+                ManaSource("", 0, "rock"),
+                ManaSource("", 0, "rock"),
+            ]
+        else:
+            self.mana_pool.append(ManaSource(ANY_COLOR, 0, "rock"))
+        if card_name == "Chromatic Lantern":
+            for source in self.mana_pool:
+                if source.kind == "land":
+                    source.colors = ANY_COLOR
+
     def make_warren_offspring(self) -> None:
         """Makes Warren Warleader's 1/1 offspring token."""
         offspring = Creature(
@@ -1211,7 +1248,7 @@ class Game:
             return any(
                 self.castable(name)
                 for name in set(self.hand)
-                if PRIORITY.get(name, 0) >= 50
+                if PRIORITY.get(name, 0) >= WORTH_CASTING
             ) or (self.sisko_turn is None and self.can_pay_for(COMMANDER))
 
         pick = None
@@ -1312,10 +1349,10 @@ class Game:
             self.face_dilemma()
             self.treasures += 1
             self.mana_pool.append(ManaSource(ANY_COLOR, 2, "treasure"))
-            if self.life > 12:
+            if self.life > SAFE_LIFE:
                 self.life -= 3
                 self.draw()
-            if self.life > 12:
+            if self.life > SAFE_LIFE:
                 self.life -= 3
                 self.make_tokens("mercenary")
         land_drops = 1 + self.count_creature("Captain Kathryn Janeway")
@@ -1341,7 +1378,40 @@ class Game:
         """Attacks with everything that can, and resolves attack triggers."""
         # Dreamshackle Geist: "doesn't untap" on one of your untapped creatures.
         self.face_dilemma(self.count_creature("Dreamshackle Geist"))
-        # Pip-Boy: equip a creature that can attack.
+        self.equip_pip_boy()
+        attackers = [
+            creature
+            for creature in self.creatures
+            if self.could_attack(creature) and self.power(creature) > 0
+        ]
+        if not attackers:
+            return
+        # Attacking taps them: no mana from them now.
+        for creature in attackers:
+            creature.tapped = True
+        pump = self.attack_triggers(attackers)
+        pump += self.kirk_pump
+        damage = self.attack_damage(attackers, pump)
+        self.note(f"attack with {len(attackers)} for {damage}")
+        damage = self.akroma(damage)
+        self.combat_damage(damage)
+        self.janeway_draws(attackers)
+
+    @staticmethod
+    def could_attack(creature: Creature) -> bool:
+        """Says whether a creature is free to attack this turn.
+
+        Sisko stays home for his ability, and mana creatures for their mana.
+        """
+        return (
+            not creature.summoning_sick
+            and not creature.tapped
+            and creature.name != COMMANDER
+            and creature.name not in MANA_CREATURES
+        )
+
+    def equip_pip_boy(self) -> None:
+        """Pip-Boy: equip a creature that can attack."""
         if self.count_permanent("Pip-Boy 3000") and (
             self.pip_boy_holder is None
             or self.pip_boy_holder not in self.creatures
@@ -1349,10 +1419,7 @@ class Game:
             ready = [
                 creature
                 for creature in self.creatures
-                if not creature.summoning_sick
-                and not creature.tapped
-                and creature.name != COMMANDER
-                and creature.name not in MANA_CREATURES
+                if self.could_attack(creature)
             ]
             if ready and self.pay(2, {}):
                 self.pip_boy_holder = max(
@@ -1361,25 +1428,21 @@ class Game:
                         creature.base_power + creature.counters
                     ),
                 )
-        attackers = [
-            creature
-            for creature in self.creatures
-            if not creature.summoning_sick
-            and not creature.tapped
-            and creature.name != COMMANDER
-            and creature.name not in MANA_CREATURES
-            and self.power(creature) > 0
-        ]
-        if not attackers:
-            return
-        # Attacking taps them: no mana from them now.
-        for creature in attackers:
-            creature.tapped = True
-        # "Whenever you attack" and attack triggers.
+
+    def attack_triggers(self, attackers: list[Creature]) -> int:
+        """Resolves "whenever you attack" and attack triggers.
+
+        Args:
+            attackers: The attacking creatures; Warren Warleader's Rabbits
+                join them.
+
+        Returns:
+            The +1/+0 each attacker gets.
+        """
         pump = 0
         for _ in range(self.count_creature("Warren Warleader")):
             self.face_dilemma()
-            if len(attackers) >= 4:
+            if len(attackers) >= WIDE_ATTACK:
                 pump += 1
             else:
                 rabbits = self.make_tokens("rabbit")
@@ -1420,25 +1483,33 @@ class Game:
         # Purphoros: spare mana into +1/+0.
         if (
             self.count_permanent("Purphoros, God of the Forge")
-            and len(attackers) >= 4
+            and len(attackers) >= WIDE_ATTACK
         ):
             while self.pay(2, {"R": 1}):
                 pump += 1
-        pump += self.kirk_pump
-        damage = self.attack_damage(attackers, pump)
-        self.note(f"attack with {len(attackers)} for {damage}")
+        return pump
+
+    def akroma(self, damage: int) -> int:
+        """Casts Akroma's Will on a near-lethal or big late attack.
+
+        Returns:
+            The attack's damage, doubled if it was cast.
+        """
         if "Akroma's Will" in self.hand and self.can_pay_for("Akroma's Will"):
             life_left = sum(max(0, life) for life in self.opponent_life)
             lethal_already = damage >= life_left
             if (not lethal_already and 2 * damage >= life_left) or (
-                self.turn >= 7 and damage >= 12
+                self.turn >= ALL_IN_TURN and damage >= ALL_IN_DAMAGE
             ):
                 self.hand.remove("Akroma's Will")
                 generic, colored_pips, _ = COST["Akroma's Will"]
                 self.pay(generic, colored_pips)
                 self.cast("Akroma's Will")
                 damage *= 2
-        self.combat_damage(damage)
+        return damage
+
+    def janeway_draws(self, attackers: list[Creature]) -> None:
+        """Captain Janeway, Endgame: a card and an Officer per player hit."""
         if any(
             creature.name == "Captain Janeway, Endgame"
             for creature in self.creatures
@@ -1511,7 +1582,18 @@ class Game:
         Spare mana goes to more spells, Exsanguinate, modal instants (for
         dilemmas) and Skullclamp.
         """
-        # Picard: tap seven Officers that didn't attack, fetch a Spacecraft.
+        self.picard()
+        self.kaya()
+        self.sisko_ability()
+        self.marath()
+        self.cast_loop()
+        self.cast_loop(min_priority=0)
+        self.exsanguinate()
+        self.dilemma_instants()
+        self.skullclamp()
+
+    def picard(self) -> None:
+        """Picard: tap seven Officers that didn't attack, fetch a Spacecraft."""
         if self.count_creature("Captain Jean-Luc Picard"):
             untapped_officers = [
                 creature
@@ -1532,7 +1614,9 @@ class Game:
                 else:
                     self.creatures.append(Creature(ship, 3, set()))
                     self.add_permanent(ship)
-        # Kaya: double the end-step tokens, or a counter on a token.
+
+    def kaya(self) -> None:
+        """Kaya: double the end-step tokens, or a counter on a token."""
         if self.kaya_loyalty is not None:
             if (
                 self.kaya_loyalty >= 2
@@ -1543,7 +1627,9 @@ class Game:
                 self.kaya_doubling = True
             else:
                 self.kaya_loyalty += 1
-        # Sisko's ability.
+
+    def sisko_ability(self) -> None:
+        """Sisko's ability: with two Officers, free spells off the top five."""
         sisko = next(
             (
                 creature
@@ -1582,7 +1668,9 @@ class Game:
                 free_casts, key=lambda name: -PRIORITY.get(name, 0)
             ):
                 self.cast(name, free=True)
-        # Marath: X=1 at a time, each one a dilemma and a 1/1.
+
+    def marath(self) -> None:
+        """Marath: X=1 at a time, each one a dilemma and a 1/1."""
         for marath in [
             creature
             for creature in self.creatures
@@ -1592,9 +1680,9 @@ class Game:
                 marath.counters -= 1
                 self.face_dilemma()
                 self.make_tokens("elemental")
-        self.cast_loop()
-        self.cast_loop(min_priority=0)
-        # Exsanguinate: when it kills everyone left, or for 8 or more.
+
+    def exsanguinate(self) -> None:
+        """Exsanguinate: if it kills everyone left, or for BIG_DRAIN or more."""
         if "Exsanguinate" in self.hand:
             x_value = self.mana_available() - 2
             highest_life = max(
@@ -1603,13 +1691,15 @@ class Game:
             )
             if (
                 x_value >= 1
-                and (x_value >= highest_life or x_value >= 8)
+                and (x_value >= highest_life or x_value >= BIG_DRAIN)
                 and self.pay(x_value, {"B": 2})
             ):
                 self.hand.remove("Exsanguinate")
                 self.cast("Exsanguinate")
                 self.drain(x_value)
-        # Modal instants for one more dilemma, if something pays off dilemmas.
+
+    def dilemma_instants(self) -> None:
+        """Modal instants for one more dilemma, if dilemmas pay off."""
         if not self.options.get("hold_interaction") and (
             self.sisko_in_play()
             or self.count_creature("Elim Garak, Simple Tailor")
@@ -1628,9 +1718,11 @@ class Game:
                 if self.pay(generic + spree_cost, colored_pips):
                     self.hand.remove(name)
                     self.cast(name)
-        # Skullclamp: a spare token and {1} for two cards.
+
+    def skullclamp(self) -> None:
+        """Skullclamp: a spare token and {1} for two cards."""
         if self.count_permanent("Skullclamp"):
-            while len(self.hand) < 5:
+            while len(self.hand) < CLAMP_TO_HAND:
                 small_tokens = [
                     creature
                     for creature in self.creatures
@@ -1647,7 +1739,9 @@ class Game:
         if self.count_creature("The Caretaker") and self.dilemmas > 0:
             # A free nonland card off an opponent's library: about half are
             # creatures.
-            self.cast_stolen_card(is_creature=self.rng.random() < 0.45)
+            self.cast_stolen_card(
+                is_creature=self.rng.random() < STOLEN_CREATURE_SHARE
+            )
         officers_to_make = self.dilemmas if self.sisko_in_play() else 0
         if officers_to_make:
             self.note(
@@ -1685,7 +1779,7 @@ def keep_value(card_name: str, lands_in_hand: int) -> float:
     """
     if card_name in HELD_CARDS:
         return 0
-    if is_land(card_name) and lands_in_hand > 2:
+    if is_land(card_name) and lands_in_hand > LANDS_TO_KEEP:
         return 1
     if card_name in FILLER:
         return 2
@@ -1751,7 +1845,9 @@ def mulligan(
         hand, library = library[:7], library[7:]
         to_bottom = max(0, mulligans - 1)
         proxy_hand = [proxy(name) for name in hand]
-        if to_bottom >= 4 or curve.keep_rule(proxy_hand, mulligans, to_bottom):
+        if to_bottom >= KEEP_ANY_BOTTOMING or curve.keep_rule(
+            proxy_hand, mulligans, to_bottom
+        ):
             kept_proxies = curve.bottom_cards(proxy_hand, to_bottom)
             not_kept = list(hand)
             kept = []
@@ -1772,8 +1868,8 @@ def check(deck: list[str]) -> None:
         raise SystemExit(
             f"Not in cards.json: {unknown}. Add them with fetch_cards.py."
         )
-    if len(deck) != 99:
-        raise SystemExit(f"{len(deck)} cards in the 99, need 99.")
+    if len(deck) != LIBRARY:
+        raise SystemExit(f"{len(deck)} cards in the 99, need {LIBRARY}.")
 
 
 def swap(deck: list[str], swaps: list[str] | None) -> list[str]:
@@ -1860,7 +1956,7 @@ def deck_test(
         add("lands_t4", game["lands_t4"])
         add("tokens", game["tokens"])
         add("drawn", game["drawn"])
-        if verbose and game_number < 3:
+        if verbose and game_number < LOGGED_GAMES:
             logs.append(game["log"])
     result: Result = {
         key: value / float(games) for key, value in totals.items()
