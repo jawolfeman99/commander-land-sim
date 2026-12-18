@@ -590,6 +590,11 @@ class Deck:
         return os.path.abspath(self.source)
 
 
+def remind_enter() -> None:
+    """Says to press Enter when a paste has come and nothing since."""
+    print("Press Enter to check the deck.", file=sys.stderr, flush=True)
+
+
 def ask_for_paste() -> str:
     """Asks for a decklist to be pasted into the terminal and reads it.
 
@@ -604,9 +609,13 @@ def ask_for_paste() -> str:
         file=sys.stderr,
         flush=True,
     )
-    # A terminal's paste ends when the lines stop coming; a piped list at
-    # its end.
-    lines = staging.until_quiet(sys.stdin) if sys.stdin.isatty() else sys.stdin
+    # A terminal's paste ends at the Enter after it; a piped list at its
+    # end.
+    lines = (
+        staging.until_enter(sys.stdin, hint=remind_enter)
+        if sys.stdin.isatty()
+        else sys.stdin
+    )
     text = staging.read_paste(lines)
     if not text:
         raise SystemExit("Nothing was pasted, so there's no deck to check.")

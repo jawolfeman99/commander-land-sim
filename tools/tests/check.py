@@ -1272,18 +1272,18 @@ def check_same_everywhere() -> int:
     return failures
 
 
-def timed_paste(bursts: list[tuple[float, str]], quiet: float) -> list[str]:
-    """Feeds text into until_quiet through a pipe, as a terminal would.
+def timed_paste(bursts: list[tuple[float, str]]) -> tuple[list[str], int]:
+    """Feeds text into until_enter through a pipe, as a terminal would.
 
     Args:
         bursts: (seconds to wait first, text to send), in order; the pipe
             closes after the last.
-        quiet: until_quiet's quiet time.
 
     Returns:
-        The lines until_quiet gave.
+        The lines until_enter gave, and how many times it hinted.
     """
     read_end, write_end = os.pipe()
+    hints: list[int] = []
 
     def write() -> None:
         """Sends each burst after its wait, then closes the pipe."""
@@ -1296,37 +1296,58 @@ def timed_paste(bursts: list[tuple[float, str]], quiet: float) -> list[str]:
     writer = threading.Thread(target=write)
     writer.start()
     with os.fdopen(read_end, encoding="utf-8") as stream:
-        got = list(staging.until_quiet(stream, quiet=quiet, min_lines=5))
+        got = list(
+            staging.until_enter(
+                stream,
+                hint=lambda: hints.append(1),
+                enter_pause=0.2,
+                min_lines=5,
+                quiet=0.5,
+            )
+        )
         writer.join()
-    return got
+    return got, len(hints)
 
 
-def check_quiet_paste() -> int:
-    """Checks that a terminal paste ends when its lines stop coming.
+def check_paste_enter() -> int:
+    """Checks that a terminal paste ends at the Enter after it.
 
-    A burst of a deck (a blank line before its commander included) ends a
-    moment after it stops, and later input isn't read; a few lines typed
-    slowly don't end early. Returns how many failed.
+    A paste is one burst of lines (a blank line before the commander
+    included). A paste with no newline at its end holds its last line back
+    until Enter sends it, after a pause: that line is read, and nothing
+    after. Slow typing isn't a paste. Returns how many failed.
     """
-    deck = "".join(f"1 Card {n}\n" for n in range(6)) + "\n1 Commander\n"
+    cards = "".join(f"1 Card {n}\n" for n in range(6)) + "\n"
+    lines = cards.splitlines(keepends=True)
+    late = (0.3, "1 Too Late\n")
+    slow = [(0.25, "1 A\n"), (0.25, "1 B\n"), (0.25, "1 C\n")]
     checks = [
         (
-            "a paste ends when it stops",
-            timed_paste([(0, deck), (0.6, "1 Too Late\n")], 0.2)
-            == deck.splitlines(keepends=True),
+            "no newline at the end: Enter sends the commander",
+            timed_paste([(0, cards), (0.3, "1 Commander\n"), late])
+            == ([*lines, "1 Commander\n"], 0),
         ),
         (
-            "slow typing doesn't end early",
-            timed_paste([(0, "1 A\n"), (0.4, "1 B\n"), (0.4, "1 C\n")], 0.2)
-            == ["1 A\n", "1 B\n", "1 C\n"],
+            "a newline at the end: Enter sends an empty line",
+            timed_paste([(0, cards + "1 Commander\n"), (0.3, "\n"), late])
+            == ([*lines, "1 Commander\n", "\n"], 0),
+        ),
+        (
+            "a slow Enter: a reminder, then the commander",
+            timed_paste([(0, cards), (0.8, "1 Commander\n"), late])
+            == ([*lines, "1 Commander\n"], 1),
+        ),
+        (
+            "slow typing isn't a paste",
+            timed_paste(slow * 2) == ([line for _, line in slow * 2], 0),
         ),
     ]
     failures = 0
     for name, passed in checks:
         if not passed:
             failures += 1
-            print(f"FAIL quiet paste: {name}")
-    print(f"quiet paste: {len(checks) - failures} of {len(checks)} right")
+            print(f"FAIL paste Enter: {name}")
+    print(f"paste Enter: {len(checks) - failures} of {len(checks)} right")
     return failures
 
 
@@ -1586,7 +1607,7 @@ def main() -> None:
         check_reader()
         + check_links()
         + check_staging()
-        + check_quiet_paste()
+        + check_paste_enter()
         + check_failure_paths()
         + check_whole_deck()
         + check_same_everywhere()

@@ -7,7 +7,7 @@ or from a list pasted into the terminal.
 Typical use:
 
     paths = staging.staged(staging.DECKS)
-    text = staging.read_paste(staging.until_quiet(sys.stdin))
+    text = staging.read_paste(staging.until_enter(sys.stdin))
     names = staging.folder_names(["decks/Atraxa.txt", "-"])
 """
 
@@ -16,7 +16,8 @@ import os
 import queue
 import re
 import threading
-from collections.abc import Iterable, Iterator
+import time
+from collections.abc import Callable, Iterable, Iterator
 from typing import TextIO
 
 import tools
@@ -35,12 +36,19 @@ PASTE = "-"
 MAX_PASTE_LINES = 5000
 # Blank lines in a row that end a paste (one can sit between sections).
 PASTE_END = 2
-# A list pasted into a terminal arrives as a burst of lines. Once this many
-# seconds pass with no new line, the paste is over, so pasting and pressing
-# Enter (which sends the last line) is enough. Someone typing a list by hand
-# is slower, so the quiet ending waits for this many card lines first.
-PASTE_QUIET = 1.0
-QUIET_MIN_LINES = 5
+# A list pasted into a terminal arrives as a burst of lines, each one a
+# moment after the last. The Enter pressed after it sends a line (the last
+# card, if the paste didn't end with a newline, or an empty one) after a
+# pause, and that ends the list. A pause this long, in seconds, is an Enter:
+ENTER_PAUSE = 0.3
+# Lines with text that must come in a burst before it counts as a paste.
+# Someone typing a list by hand pauses at every line, so for them only two
+# empty lines (or Ctrl+Z, Ctrl+D) end it.
+PASTE_MIN_LINES = 5
+# Seconds of quiet after a paste before reminding to press Enter. The paste
+# can't just end then: a last line with no newline is still in the
+# terminal, unseen, until Enter sends it.
+PASTE_HINT = 1.0
 # The longest results folder name: long enough for any deck name, short
 # enough to stay well inside Windows' 260-character path limit.
 MAX_NAME = 80
@@ -70,49 +78,69 @@ def staged(folder: str) -> list[str]:
     return sorted(paths, key=lambda path: os.path.basename(path).lower())
 
 
-def until_quiet(
+def until_enter(
     stream: TextIO,
-    quiet: float = PASTE_QUIET,
-    min_lines: int = QUIET_MIN_LINES,
+    hint: Callable[[], None] | None = None,
+    enter_pause: float = ENTER_PAUSE,
+    min_lines: int = PASTE_MIN_LINES,
+    quiet: float = PASTE_HINT,
 ) -> Iterator[str]:
-    """Yields a stream's lines until it ends or goes quiet.
+    """Yields a terminal's lines until the Enter pressed after a paste.
 
     A thread reads the lines (a console can't be waited on with a time limit
-    on Windows); once min_lines lines with text have come, a wait of more
-    than quiet seconds for the next one ends it. The thread is left waiting
-    on the stream, which nothing reads afterwards.
+    on Windows) and notes when each comes. Once min_lines lines with text
+    have come each within enter_pause of the last (a paste), a line that
+    comes after a longer pause is the Enter: it's yielded, and that's the
+    end. The thread is left waiting on the stream, which nothing reads
+    afterwards.
 
     Args:
         stream: A terminal's input, such as sys.stdin.
-        quiet: Seconds without a new line that end the paste.
-        min_lines: Lines with text before quiet can end it.
+        hint: Called once if quiet seconds pass after a paste with no Enter.
+        enter_pause: A pause at least this long before a line is an Enter.
+        min_lines: Lines with text, in a burst, that make a paste.
+        quiet: Seconds after a paste before hint is called.
     """
-    lines: queue.Queue[str | None] = queue.Queue()
+    lines: queue.Queue[tuple[str, float] | None] = queue.Queue()
 
     def read() -> None:
-        """Passes each line on, then None at the end of the stream."""
+        """Passes each line on with its time, then None at the end."""
         for line in iter(stream.readline, ""):
-            lines.put(line)
+            lines.put((line, time.monotonic()))
         lines.put(None)
 
     threading.Thread(target=read, daemon=True).start()
-    seen = 0
+    last = time.monotonic()
+    burst = 0
+    hinted = False
     while True:
+        waiting = burst >= min_lines and not hinted
         try:
-            line = lines.get(timeout=quiet if seen >= min_lines else None)
+            item = lines.get(timeout=quiet if waiting else None)
         except queue.Empty:
+            hinted = True
+            if hint:
+                hint()
+            continue
+        if item is None:
             return
-        if line is None:
+        line, when = item
+        pause, last = when - last, when
+        if burst >= min_lines and pause >= enter_pause:
+            yield line
             return
-        seen += bool(line.strip())
+        if pause < enter_pause:
+            burst += bool(line.strip())
+        else:
+            burst = 0
         yield line
 
 
 def read_paste(lines: Iterable[str]) -> str:
     """Reads a pasted decklist, line by line, until it ends.
 
-    It ends at two blank lines in a row, when lines stop coming (see
-    until_quiet, for a terminal), at the end of the input (Ctrl+Z then
+    It ends at two blank lines in a row, at the Enter after a paste (see
+    until_enter, for a terminal), at the end of the input (Ctrl+Z then
     Enter on Windows, Ctrl+D on a Mac or Linux, or the end of a piped
     file), or after MAX_PASTE_LINES lines. One blank line doesn't end it:
     decklists use them between the commander and the deck.
