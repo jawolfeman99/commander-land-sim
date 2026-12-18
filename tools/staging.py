@@ -16,13 +16,13 @@ import os
 import re
 from collections.abc import Iterable
 
+import tools
 from tools import decklinks
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Drop decklists here; python analyze.py with no deck checks them all.
-DECKS = os.path.join(ROOT, "decks")
+DECKS = os.path.join(tools.ROOT, "decks")
 # Where results go for staged, linked and pasted decks.
-RESULTS = os.path.join(ROOT, "results")
+RESULTS = os.path.join(tools.ROOT, "results")
 # Decklist files the staging folder holds: text exports, MTGO's .dek and
 # CSV exports.
 EXTENSIONS = (".txt", ".dek", ".csv")

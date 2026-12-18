@@ -40,9 +40,9 @@ import types
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
+import tools
 from tools import classify, scryfall
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIMS = [
     "landsim",
     "two-land-hand",
@@ -76,6 +76,13 @@ QUESTIONS = {
 PLAYS = {"simulate", "deck_test", "hand_test"}
 # With until_sure: stop once the margin is this share of the value or less.
 SURE = 0.1
+# With until_sure, games are played in small batches so a clear answer can
+# stop after a few thousand: each batch is a fortieth of the games but at
+# least 100, and each round plays 2 to 8 batches (2 is the fewest that gives
+# a margin of error).
+SURE_SHARE = 40
+SURE_MIN_BATCH = 100
+SURE_ROUND = (2, 8)
 # Two-sided 95% t values by degrees of freedom (batches minus one); a
 # handful of batches needs a wider margin than the normal 1.96.
 T_95 = {
@@ -109,15 +116,20 @@ def load(folder: str, module_name: str) -> types.ModuleType:
     """
     if module_name in sys.modules:
         return sys.modules[module_name]
-    sys.path.insert(0, os.path.join(ROOT, folder))
+    sys.path.insert(0, os.path.join(tools.ROOT, folder))
     spec = importlib.util.spec_from_file_location(
-        module_name, os.path.join(ROOT, folder, module_name + ".py")
+        module_name, os.path.join(tools.ROOT, folder, module_name + ".py")
     )
     if spec is None or spec.loader is None:
         raise ImportError(f"no sim at {folder}/{module_name}.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        # A half-run module would be handed to every later batch.
+        del sys.modules[module_name]
+        raise
     return module
 
 
@@ -559,9 +571,9 @@ def run_all(
     batches = max(1, min(batches, games))
     batch_games = games // batches
     if until_sure:
-        # Small batches, so a clear answer can stop after a few thousand.
-        batches = max(2, min(8, games // 100))
-        batch_games = max(100, games // 40)
+        fewest, most = SURE_ROUND
+        batches = max(fewest, min(most, games // SURE_MIN_BATCH))
+        batch_games = max(SURE_MIN_BATCH, games // SURE_SHARE)
     # Land ramp (Rampant Growth, Cultivate) takes a random land from the
     # library, not the next one down: random_search=True in every sim that
     # has it. The videos' published numbers used the old "next land" search

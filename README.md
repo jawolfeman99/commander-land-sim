@@ -73,10 +73,10 @@ Each deck's results go in its own folder: `results/<deck>/` for decks from the `
 next to a file you name. Each holds `report.html` to open in your browser (the same
 report as `report.txt`, with the answers in a table). The sorting uses the cards' rules text, so check
 `classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
-text file and add `--overrides thatfile.txt`.
+text file and add `--overrides thatfile.txt` (it's used for every deck in the run).
 
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
-- `--commander "Name"` if it doesn't find your commander, `--classify-only` to check the sorting first
+- `--commander "Name"` if it doesn't find your commander (one deck at a time), `--classify-only` to check the sorting first
 - `--until-sure` stops each sim once its answer is clear, often after a few thousand games
 
 Every answer comes with a margin of error: `1.36 ± 0.36` means the true number is very likely (95%) between 1.00

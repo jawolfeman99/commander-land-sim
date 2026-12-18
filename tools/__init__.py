@@ -10,3 +10,8 @@ Modules, in the order a deck passes through them:
 
 analyze.py at the project root ties them together.
 """
+
+import os
+
+# The project folder: the episode folders, decks/ and results/ are in it.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

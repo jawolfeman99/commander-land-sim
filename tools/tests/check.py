@@ -23,17 +23,21 @@ test decks shows up here too.
 
 import argparse
 import collections
+import contextlib
 import datetime
 import gzip
+import io
 import json
 import os
 import sys
 import tempfile
 import time
+import urllib.request
 from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+import analyze  # noqa: E402
 from tools import (  # noqa: E402
     classify,
     deckfile,
@@ -547,7 +551,7 @@ def read_case(
             lists,
             [cards[name]["name"] for name in companion],
         ),
-        "profile": classify.fit_to(profile, 99),
+        "profile": classify.fit_to(profile),
         "cards": {
             entry["listed_as"]: " ".join(
                 [entry["kind"]]
@@ -919,6 +923,90 @@ FOLDER_CASES = [
 ]  # fmt: skip
 
 
+def check_failure_paths() -> int:
+    """Checks the ways a run fails cleanly. Returns how many failed.
+
+    A sim file that errors while loading isn't kept half-loaded; an
+    Archidekt reply of the wrong shape gives a message, not a traceback;
+    one deck that hits a bug is skipped and the next one still checked;
+    --commander is refused with several decks.
+    """
+    checks = []
+    with tempfile.TemporaryDirectory() as folder:
+        with open(os.path.join(folder, "broken_sim.py"), "w") as sim_file:
+            sim_file.write("raise RuntimeError('half-written sim')\n")
+        with contextlib.suppress(RuntimeError):
+            run_sims.load(folder, "broken_sim")
+        checks.append(("broken sim unloaded", "broken_sim" not in sys.modules))
+
+    def odd_reply(*_: Any, **__: Any) -> io.BytesIO:
+        """Stands in for Archidekt answering with a list, not a deck."""
+        return io.BytesIO(b"[1, 2]")
+
+    saved_urlopen = urllib.request.urlopen
+    urllib.request.urlopen = odd_reply
+    try:
+        decklinks.fetch("https://archidekt.com/decks/1/x")
+        message = ""
+    except ValueError as error:
+        message = str(error)
+    finally:
+        urllib.request.urlopen = saved_urlopen
+    checks.append(("odd Archidekt reply", "export the deck as text" in message))
+
+    checked: list[str] = []
+
+    def plan_decks(args: argparse.Namespace) -> list[analyze.Deck]:
+        """Gives two decks whatever was asked."""
+        del args
+        return [analyze.Deck("a.txt", "a"), analyze.Deck("b.txt", "b")]
+
+    def check_deck(deck: analyze.Deck, args: argparse.Namespace) -> None:
+        """Hits a bug on the first deck, checks the second."""
+        del args
+        if not checked:
+            checked.append(deck.source)
+            raise KeyError("a bug")
+        checked.append(deck.source)
+
+    saved = analyze.parse_args, analyze.plan_decks, analyze.check_deck
+    analyze.parse_args = argparse.Namespace
+    analyze.plan_decks = plan_decks
+    analyze.check_deck = check_deck
+    output = io.StringIO()
+    code: str | int | None = 0
+    try:
+        with contextlib.redirect_stdout(output):
+            analyze.main()
+    except SystemExit as error:
+        code = error.code
+    finally:
+        analyze.parse_args, analyze.plan_decks, analyze.check_deck = saved
+    checks.append(
+        (
+            "bug skips one deck",
+            checked == ["a.txt", "b.txt"]
+            and code == 1
+            and "Checked 1 of 2" in output.getvalue(),
+        )
+    )
+    options = argparse.Namespace(commander=["Atraxa"], overrides=None)
+    try:
+        analyze.check_options(options, 2)
+        refused = False
+    except SystemExit:
+        refused = True
+    analyze.check_options(options, 1)
+    checks.append(("--commander with two decks", refused))
+    failures = 0
+    for name, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL failure paths: {name}")
+    print(f"failure paths: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
 def check_staging() -> int:
     """Checks the staging folder, pastes and results folder names.
 
@@ -1118,6 +1206,7 @@ def main() -> None:
         check_reader()
         + check_links()
         + check_staging()
+        + check_failure_paths()
         + check_release_dates()
         + check_replay_guard()
         + check_rules()

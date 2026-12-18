@@ -110,7 +110,15 @@ def fetch(link: str) -> tuple[str, str]:
             f"Couldn't read Archidekt deck {deck_id} ({error}); check the "
             f"connection or export the deck as text."
         ) from error
-    return archidekt_text(deck), f"archidekt_{deck_id}"
+    try:
+        text = archidekt_text(deck)
+    except (AttributeError, TypeError) as error:
+        # The reply isn't shaped like a deck: Archidekt changed its API.
+        raise ValueError(
+            f"Archidekt's reply for deck {deck_id} isn't in the form this "
+            f"reader knows ({error}); export the deck as text instead."
+        ) from error
+    return text, f"archidekt_{deck_id}"
 
 
 def archidekt_text(deck: dict[str, Any]) -> str:

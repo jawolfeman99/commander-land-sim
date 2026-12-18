@@ -96,7 +96,6 @@ convention = "google"
 known-first-party = ["tools"]
 
 [tool.ruff.lint.per-file-ignores]
-# Tests: functions named for what they check, no Args sections needed.
 # Tests: functions named for what they check, no Args sections needed; plain
 # assert is how a test says what must hold.
 "tools/tests/*" = ["D103", "S101"]

@@ -1790,7 +1790,8 @@ def listed_first_or_last(
         for block in parsed["blocks"]
         for quantity, name in block
     ]
-    if sum(quantity for quantity, _ in entries) != 100 or len(entries) < 3:
+    total = sum(quantity for quantity, _ in entries)
+    if total != deckfile.STANDARD_DECK_SIZE or len(entries) < 3:
         return []
 
     def in_order(names: list[str]) -> bool:
@@ -2101,7 +2102,7 @@ def profile(entries: list[Entry], commanders: list[Card]) -> Profile:
 MIN_CARDS = 60  # fewer than this isn't a Commander deck to simulate
 
 
-def fit_to(deck: Profile, size: int = 99) -> Profile:
+def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     """Scales a deck to a number of cards, keeping each kind's share.
 
     Shrunk for decks bigger than the sims' 99-card library (Whtz, the

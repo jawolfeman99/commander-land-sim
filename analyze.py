@@ -65,6 +65,8 @@ from tools import (
     staging,
 )
 
+# Wider than the progress line ("Playing sims: 1234 of 1234 batches").
+PROGRESS_WIDTH = 60
 CLASSIFICATION_FIELDS = [
     "name",
     "listed_as",
@@ -87,8 +89,7 @@ class Tee:
 
     def __call__(self, line: str = "") -> None:
         """Prints a line and keeps it, clearing any progress line first."""
-        if sys.stderr.isatty():
-            sys.stderr.write("\r" + " " * 60 + "\r")
+        clear_progress()
         print(line, flush=True)
         self.lines.append(line)
 
@@ -115,9 +116,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--commander",
         action="append",
-        help="your commander's exact name (twice for partners)",
+        help="your commander's exact name (twice for partners; one deck only)",
     )
-    parser.add_argument("--overrides", help="file of 'Card Name = kind' lines")
+    parser.add_argument(
+        "--overrides",
+        help="file of 'Card Name = kind' lines (used for every deck checked)",
+    )
     parser.add_argument(
         "--sims",
         nargs="+",
@@ -335,8 +339,8 @@ def report_size(
         The profile the sims play: scaled to 99 cards if it needed to be.
     """
     cards = deck_profile["cards"]
-    expected = 100 - max(1, len(commander))
-    if not commander and cards == 100:
+    expected = deckfile.STANDARD_DECK_SIZE - max(1, len(commander))
+    if not commander and cards == deckfile.STANDARD_DECK_SIZE:
         log(
             "Note: 100 cards and no commander set apart. If your commander is "
             "one of them, name it with --commander so it isn't shuffled into "
@@ -348,7 +352,7 @@ def report_size(
         and not (rules["no_max_size"] and cards > expected)
     ):
         left_alone = (
-            classify.fit_to(deck_profile, 99) is deck_profile
+            classify.fit_to(deck_profile) is deck_profile
             and cards >= classify.MIN_CARDS
         )
         log(
@@ -367,10 +371,10 @@ def report_size(
             f"(the sims need at least {classify.MIN_CARDS}). The cards are "
             f"sorted below; the sims are skipped."
         )
-    fitted = classify.fit_to(deck_profile, 99)
+    fitted = classify.fit_to(deck_profile)
     if fitted is deck_profile:
         return deck_profile
-    direction = "down" if fitted["fitted_from"] > 99 else "up"
+    direction = "down" if fitted["fitted_from"] > deckfile.SIM_LIBRARY else "up"
     log(
         f"Note: the sims play a 99-card library, so your "
         f"{fitted['fitted_from']} cards are scaled {direction} to 99 with "
@@ -435,6 +439,12 @@ def _listing(entry: classify.Entry) -> str:
     if entry["kind"] == "land" and entry["fetch"]:
         text += " (tapped, fetch)" if entry["tapped"] else " (fetch)"
     return text
+
+
+def clear_progress() -> None:
+    """Blanks the progress line on a terminal, so the next line starts clean."""
+    if sys.stderr.isatty():
+        sys.stderr.write("\r" + " " * PROGRESS_WIDTH + "\r")
 
 
 def show_progress(played: int, total: int) -> None:
@@ -552,6 +562,7 @@ def plan_decks(args: argparse.Namespace) -> list[Deck]:
                 f"Checking {len(sources)} deck"
                 f"{'s' if len(sources) > 1 else ''} from {args.decks}\n"
             )
+    check_options(args, len(sources))
     pasted = ask_for_paste() if staging.PASTE in sources else ""
     names = staging.folder_names(sources)
     decks = []
@@ -577,6 +588,27 @@ def plan_decks(args: argparse.Namespace) -> list[Deck]:
             )
         )
     return decks
+
+
+def check_options(args: argparse.Namespace, deck_count: int) -> None:
+    """Stops before any deck is checked if an option can't be used.
+
+    Raises:
+        SystemExit: --commander with several decks (it names one deck's
+            commander), or an overrides file that isn't there.
+    """
+    if args.commander and deck_count > 1:
+        raise SystemExit(
+            f"--commander names one deck's commander, but {deck_count} decks "
+            f"are being checked. Mark the commander in each list instead (a "
+            f"'Commander' line above it, or *CMDR* after it), or check that "
+            f"deck on its own."
+        )
+    if args.overrides and not os.path.isfile(args.overrides):
+        raise SystemExit(
+            f"There's no overrides file '{args.overrides}' (looked in "
+            f"{os.getcwd()}). Give the file's full path."
+        )
 
 
 def read_decklist(deck: Deck) -> deckfile.ParsedList:
@@ -619,12 +651,14 @@ def main() -> None:
             print(f"=== Deck {number} of {len(decks)}: {deck.label} ===")
         try:
             check_deck(deck, args)
-        except SystemExit as error:
-            # One deck that can't be read shouldn't stop the others.
+        except (SystemExit, Exception) as error:
+            # One deck that can't be read, or that trips a bug, shouldn't
+            # stop the others. A single deck shows the full error.
             if len(decks) == 1:
                 raise
-            print(f"Skipped: {error}\n")
-            problems.append(f"{deck.label}: {error}")
+            reason = skip_reason(error)
+            print(f"Skipped: {reason}\n")
+            problems.append(f"{deck.label}: {reason}")
     if len(decks) > 1:
         print(
             f"Checked {len(decks) - len(problems)} of {len(decks)} decks."
@@ -632,6 +666,24 @@ def main() -> None:
         )
     if problems:
         sys.exit(1)
+
+
+def skip_reason(error: BaseException) -> str:
+    """Says why a deck was skipped, in one line.
+
+    Args:
+        error: A SystemExit (its message is written for the user) or any
+            other error (named, since it's likely a bug worth reporting).
+
+    Returns:
+        The reason.
+    """
+    if isinstance(error, SystemExit):
+        return str(error)
+    return (
+        f"{type(error).__name__}: {error} (check this deck on its own to see "
+        f"the full error)"
+    )
 
 
 def check_deck(deck: Deck, args: argparse.Namespace) -> None:
@@ -708,8 +760,7 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
             until_sure=args.until_sure,
             progress=show_progress if sys.stderr.isatty() else None,
         )
-        if sys.stderr.isatty():
-            sys.stderr.write("\r" + " " * 60 + "\r")
+        clear_progress()
         with open(
             os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
         ) as csv_file:

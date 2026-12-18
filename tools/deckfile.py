@@ -50,6 +50,12 @@ class ParsedList(TypedDict, total=False):
     commander_from: str
 
 
+# A Commander deck by the standard rules: the commander and 99 others. Some
+# commanders change it (classify.deck_rules reads those).
+STANDARD_DECK_SIZE = 100
+# The library every sim plays, whatever the deck's size: a bigger or smaller
+# deck is scaled to it (classify.fit_to).
+SIM_LIBRARY = STANDARD_DECK_SIZE - 1
 # Longer than any card line can be (the longest card name is 141
 # characters): a longer line is skipped, which also keeps every regex below
 # fast whatever text is pasted.
@@ -261,7 +267,9 @@ def one_copy_each(parsed: ParsedList) -> ParsedList:
         quantity for block in parsed["blocks"] for quantity, _ in block
     ]
     copies = math.gcd(*quantities) if quantities else 1
-    if copies < 2 or not 98 <= sum(quantities) // copies <= 101:
+    # A whole deck, with or without its commander, give or take a card.
+    one_deck = range(STANDARD_DECK_SIZE - 2, STANDARD_DECK_SIZE + 2)
+    if copies < 2 or sum(quantities) // copies not in one_deck:
         return parsed
     result = parsed.copy()
     result["copies"] = copies
