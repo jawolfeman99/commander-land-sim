@@ -1452,6 +1452,39 @@ def check_chosen_color() -> int:
     return 0
 
 
+def check_few_basics() -> int:
+    """Checks when a "two or more basic lands" land is counted tapped.
+
+    Prairie Stream with 7 basics of 36 lands is tapped; with 19 of 36 (more
+    than half) it isn't; an override keeps it untapped. Returns how many
+    failed.
+    """
+    with open(CARDS, encoding="utf-8") as cards_file:
+        saved = json.load(cards_file)
+    names = ("Prairie Stream", "Plains", "Island", "Command Tower")
+    cards = {name: saved[name] for name in names}
+    cases = [
+        ("7 basics of 36", 7, None, True),
+        ("19 basics of 36", 19, None, False),
+        ("7 basics, overridden", 7, "land", False),
+    ]
+    failures = 0
+    for label, basics, spec, expected in cases:
+        others = 35 - basics
+        text = (
+            f"1 Prairie Stream\n{basics - basics // 2} Plains\n"
+            f"{basics // 2} Island\n{others} Command Tower\n"
+        )
+        overrides = {"prairie stream": spec} if spec else None
+        entries, _ = classify.build(deckfile.parse(text), cards, [], overrides)
+        stream = next(e for e in entries if e["name"] == "Prairie Stream")
+        if stream["tapped"] != expected:
+            failures += 1
+            print(f"FAIL few basics, {label}: tapped {stream['tapped']}")
+    print(f"few basics: {len(cases) - failures} of {len(cases)} right")
+    return failures
+
+
 def made_up_card(
     name: str, type_line: str, mana_value: int, text: str
 ) -> scryfall.Card:
@@ -1608,6 +1641,7 @@ def main() -> None:
         + check_links()
         + check_staging()
         + check_paste_enter()
+        + check_few_basics()
         + check_failure_paths()
         + check_whole_deck()
         + check_same_everywhere()

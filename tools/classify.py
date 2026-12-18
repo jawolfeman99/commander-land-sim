@@ -533,6 +533,15 @@ def lasting_mana(text: str) -> bool:
     return False
 
 
+# "This land enters tapped unless you control two or more basic lands"
+# (Prairie Stream, the Eclipsed lands): how often that holds depends on the
+# deck, so build decides (see tap_for_few_basics).
+NEEDS_BASICS = re.compile(
+    r"enters (?:the battlefield )?tapped unless you control two or more "
+    r"basic lands"
+)
+
+
 def land_flags(card: Card) -> tuple[bool, bool, str]:
     """Reads whether a land enters tapped and whether it fetches.
 
@@ -2098,6 +2107,7 @@ def build(
     """
     overrides = overrides or {}
     entries = []
+    overridden: set[str] = set()
     companion = find_companion(parsed, cards, commander)
     for block in parsed["blocks"]:
         for quantity, name in block:
@@ -2117,13 +2127,55 @@ def build(
             )
             if spec:
                 apply_override(entry, spec)
+                overridden.add(name)
             entry["not_modeled"] = not_modeled(card, entry["kind"])
             if entry["kind"] == "land":
                 entry["makes"] = land_colors(card)
             entries.append(entry)
+    tap_for_few_basics(entries, cards, overridden)
     return entries, profile(
         entries, [cards[name] for name in commander if name in cards]
     )
+
+
+def tap_for_few_basics(
+    entries: list[Entry], cards: dict[str, Card], overridden: set[str]
+) -> None:
+    """Counts the lands that need two basic lands as tapped, if basics are few.
+
+    A land that "enters tapped unless you control two or more basic lands"
+    enters untapped more often than not on turns 2 to 6 only once more than
+    half a deck's lands are basics: about one time in ten with 7 basics in
+    36 lands, 45% with 18. So below that it's counted tapped, like a land
+    that always enters tapped. An override ("land" with --as) is left alone.
+
+    Args:
+        entries: The deck's entries, as build makes them; changed in place.
+        cards: {name as listed: card}.
+        overridden: Names as listed that an override sorted.
+    """
+    lands = [entry for entry in entries if entry["kind"] == "land"]
+    total = sum(entry["qty"] for entry in lands)
+    basics = sum(
+        entry["qty"]
+        for entry in lands
+        if "basic" in cards[entry["listed_as"]]["type_line"].lower()
+    )
+    if basics * 2 > total:
+        return
+    for entry in lands:
+        card = cards[entry["listed_as"]]
+        if (
+            entry["listed_as"] not in overridden
+            and not entry["tapped"]
+            and NEEDS_BASICS.search(text_of(playable_face(card)))
+        ):
+            entry["tapped"] = True
+            entry["why"] = (
+                "enters tapped unless you control two basic lands, and "
+                f"only {basics} of your {total} lands are basics "
+                "(counted tapped)"
+            )
 
 
 WUBRG = "WUBRG"
