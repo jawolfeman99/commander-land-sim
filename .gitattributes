@@ -1,0 +1,11 @@
+# Text files are stored and checked out with LF line endings on every
+# machine, so a test's --update on Windows doesn't rewrite files that haven't
+# changed, and Windows and Linux runs produce the same bytes.
+* text=auto eol=lf
+
+# The published data/*.csv files are kept byte for byte as each video's
+# run_experiments.py wrote them (Python's csv module ends rows with CRLF).
+*.csv -text
+
+*.png binary
+*.gz binary
