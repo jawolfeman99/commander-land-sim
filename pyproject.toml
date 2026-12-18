@@ -25,7 +25,9 @@ dependencies = []
 
 [project.optional-dependencies]
 charts = ["matplotlib"]
-dev = ["ruff", "mypy"]
+# Exact versions, so a new ruff or mypy release can't fail CI on its own.
+# Dependabot proposes each update as a pull request (.github/dependabot.yml).
+dev = ["ruff==0.17.8", "mypy==2.5.0"]
 
 # `python -m pip install -e .` (editable: the sims stay in this folder, which
 # analyze.py reads them from) adds a `commander-sim` command that runs
