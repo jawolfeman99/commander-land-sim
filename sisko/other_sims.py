@@ -159,7 +159,9 @@ def main() -> None:
         f"Your list as the earlier sims see it: "
         f"{run_sims.describe(deck_profile)} {args.games:,} games per run.\n"
     )
-    rows = run_sims.run_all(deck_profile, args.games)
+    # One batch: the single seed-1 run, so data/other_sims.csv can be
+    # reproduced exactly.
+    rows = run_sims.run_all(deck_profile, args.games, batches=1)
     row = sisko_question(deck_profile, args.games)
     rows.append(row)
     print(f"[bonus-01] {row['question']}\n    {row['answer']}")

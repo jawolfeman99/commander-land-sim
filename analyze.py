@@ -88,7 +88,32 @@ def parse_args() -> argparse.Namespace:
         choices=run_sims.SIMS,
         help="run only these (default: all)",
     )
-    parser.add_argument("--games", type=int, default=20000)
+    parser.add_argument(
+        "--games",
+        type=int,
+        default=20000,
+        help="games per sim (the most, with --until-sure)",
+    )
+    parser.add_argument(
+        "--batches",
+        type=int,
+        default=10,
+        help="split each sim's games into this many batches, played on "
+        "every core; their spread is the margin of error (1: the videos' "
+        "single run, no margin)",
+    )
+    parser.add_argument(
+        "--until-sure",
+        action="store_true",
+        help="stop each sim once its margin of error is under a tenth of its "
+        "answer (often a few thousand games)",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=None,
+        help="processes to play in (default: one per core)",
+    )
     parser.add_argument(
         "--out",
         help="output folder (default: next to the list, named after it)",
@@ -451,8 +476,21 @@ def main() -> None:
         entries,
     )
     if not args.classify_only and not too_few:
-        log(f"{args.games:,} games per run.\n")
-        rows = run_sims.run_all(deck_profile, args.games, args.sims, log=log)
+        log(
+            f"{args.games:,} games per sim"
+            + (" at most, stopping once sure" if args.until_sure else "")
+            + (f", in {args.batches} batches" if args.batches > 1 else "")
+            + ".\n"
+        )
+        rows = run_sims.run_all(
+            deck_profile,
+            args.games,
+            args.sims,
+            log=log,
+            batches=args.batches,
+            workers=args.workers,
+            until_sure=args.until_sure,
+        )
         with open(
             os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
         ) as csv_file:

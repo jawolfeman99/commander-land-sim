@@ -78,7 +78,13 @@ step by step), and a `README.md` with usage, model assumptions and findings.
 **`analyze.py` and `tools/` run any decklist through the earlier sims.** `tools/deckfile.py` parses list formats,
 `tools/scryfall.py` fetches card data into a gitignored cache (`tools/card_cache.json`), `tools/classify.py` sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
-`tools/run_sims.py` holds one runner per folder, each loaded from its own file by path. A new episode folder should
+`tools/run_sims.py` holds one runner per folder, each loaded from its own file by path. `run_all` splits each sim's
+games into batches (`--batches`, default 10, seeds 1, 2, ...) and plays every batch on its own core; each runner
+loads its sim with `run.load()`, a stand-in that records each batch's results so the runner can replay them,
+averaged for the answer and per batch for the 95% margin of error on its row's `value` (`value_label` says what
+it measures). `--batches 1` is the single seed-1 run and reproduces the earlier output exactly; `--until-sure`
+adds rounds of batches until a sim's margin is under a tenth of its value. Most time goes to `curve.play` and
+`missing-color/colorsim.py`'s payment search (profile with `python -m cProfile -s cumtime analyze.py ...`). A new episode folder should
 get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curve reaches the sims through a defaulted
 `curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
 as in the videos. The commander's own ability works the same way: `classify.commander_ability` sorts the commander

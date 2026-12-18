@@ -5,21 +5,39 @@ The deck comes as a profile: counts of lands, ramp, draw and a spell curve
 way it runs on its own, and has a runner here that turns the deck into that
 sim's settings and its answer into one row of the report.
 
+Batches and the margin of error: each sim's games are split into batches
+(10 by default) with their own seeds, 1, 2, 3 and so on, and every batch of
+every sim runs on its own processor core. The answer is worked out from the
+batches' averaged results; how much the batches disagree gives the margin
+of error (95%) on the row's value. One batch is the single run the videos
+made (seed 1). With until_sure, batches are added until the margin is under
+a tenth of the value, so a clear answer stops early.
+
+How a runner's games are split without changing the runner: run.load()
+hands it a stand-in for the sim module that plays each batch and records the
+results (_Plays). The runner then replays the recorded results, once
+averaged for the answer and once per batch for the margin, which costs
+nothing because no games are played again.
+
 Typical use:
 
     rows = run_sims.run_all(profile, games=20000)
-    rows[0]["question"], rows[0]["answer"]
+    rows[0]["question"], rows[0]["answer"], rows[0]["margin"]
 
-Adding a sim: write a runner (a function taking a SimRun), add it to RUNNERS
-and its folder to SIMS and QUESTIONS.
+Adding a sim: write a runner (a function taking a SimRun) that loads its sim
+with run.load(), add it to RUNNERS and its folder to SIMS and QUESTIONS.
 """
 
+import concurrent.futures
 import dataclasses
+import functools
 import importlib.util
+import math
 import os
+import statistics
 import sys
 import types
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
 from tools import classify, scryfall
@@ -54,6 +72,20 @@ QUESTIONS = {
     "bonus-04": "Do your land-fetching lands thin the deck enough to matter?",
     "missing-color": "Three lands of one color, none of your other: keep?",
 }
+# The sim functions that play games: their games are split into batches.
+PLAYS = {"simulate", "deck_test", "hand_test"}
+# With until_sure: stop once the margin is this share of the value or less.
+SURE = 0.1
+# Two-sided 95% t values by degrees of freedom (batches minus one); a
+# handful of batches needs a wider margin than the normal 1.96.
+T_95 = {
+    1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365,
+    8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 13: 2.160,
+    14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093,
+    20: 2.086, 25: 2.060, 30: 2.042, 40: 2.021, 60: 2.000, 120: 1.980,
+}  # fmt: skip
+# Anything run.load() returns: a sim module or its stand-in.
+SimModule = Any
 # The sample hand each hand sim deals: (lands, other cards) it takes from the
 # deck.
 HANDS = {
@@ -213,22 +245,57 @@ class SimRun:
     mix_ramp: int
     mix_draw: int
     rows: list[dict[str, Any]] = dataclasses.field(default_factory=list)
+    # Batch play (see the module docstring): the batch's games and seed (None
+    # for the single run), the results recorded, and the results to replay.
+    batch_games: int = 0
+    batch_seed: int | None = None
+    calls: list[Any] = dataclasses.field(default_factory=list)
+    replay: Iterator[Any] | None = None
+    # For the row being replayed: its margin of error and games played.
+    margin: float | None = None
+    games_played: int | None = None
+
+    def load(self, folder: str, module_name: str) -> SimModule:
+        """Loads a sim (see load) behind a stand-in that batches its games."""
+        return _Plays(load(folder, module_name), self)
 
     def add_row(
-        self, folder: str, question: str, answer: str, value: object = ""
+        self,
+        folder: str,
+        question: str,
+        answer: str,
+        value: object = "",
+        value_label: str = "",
     ) -> None:
-        """Adds one sim's answer to the report and logs it."""
+        """Adds one sim's answer to the report and logs it.
+
+        Args:
+            folder: The sim's folder (see SIMS).
+            question: The question it answers for this deck.
+            answer: The answer, in words and numbers.
+            value: The one number the answer turns on, for the CSV.
+            value_label: What value measures, in words.
+        """
+        margin = self.margin if value_label else None
         self.rows.append(
             {
                 "folder": folder,
                 "question": question,
                 "answer": answer,
                 "value": round(value, 4) if isinstance(value, float) else value,
+                "value_label": value_label,
+                "margin": "" if margin is None else round(margin, 4),
+                "games": (self.games_played or "") if value_label else "",
             }
         )
         self.log(f"[{folder}] {question}\n    {answer}")
+        if margin is not None and isinstance(value, (int, float)):
+            self.log(
+                f"    {value_label}: {value:.3g} \u00b1 {margin:.2g} (95% "
+                f"margin of error, {self.games_played:,} games)"
+            )
 
-    def ramp_counts(self, sim: types.ModuleType) -> dict[Any, int]:
+    def ramp_counts(self, sim: SimModule) -> dict[Any, int]:
         """Returns the deck's ramp in the sim's own card kinds."""
         deck = self.deck
         return {
@@ -239,7 +306,7 @@ class SimRun:
             sim.CULT: deck["cult"],
         }
 
-    def draw_counts(self, sim: types.ModuleType) -> dict[Any, int]:
+    def draw_counts(self, sim: SimModule) -> dict[Any, int]:
         """Returns the deck's draw in the sim's own card kinds."""
         deck = self.deck
         return {
@@ -263,27 +330,193 @@ class SimRun:
         }
 
 
+class _Plays:
+    """Stands in for a sim module: plays, records or replays its games.
+
+    Every attribute is the module's own, except the functions in PLAYS. A
+    call to one plays the run's batch (its games and seed) and records the
+    result, or, while the run replays, returns the next recorded result.
+    """
+
+    def __init__(self, module: types.ModuleType, run: SimRun) -> None:
+        """Wraps a sim module for one run."""
+        self._module, self._run = module, run
+
+    def __getattr__(self, name: str) -> Any:
+        """Returns the module's attribute, wrapping the game-playing ones."""
+        value = getattr(self._module, name)
+        if name in PLAYS and callable(value):
+            return functools.partial(self._play, value)
+        return value
+
+    def _play(
+        self, function: Callable[..., Any], *args: Any, **settings: Any
+    ) -> Any:
+        """Plays (or replays) one call of a game-playing function."""
+        run = self._run
+        if run.replay is not None:
+            return next(run.replay)
+        if run.batch_seed is not None:
+            settings.update(games=run.batch_games, seed=run.batch_seed)
+        result = function(*args, **settings)
+        run.calls.append(result)
+        return result
+
+
+def new_run(deck: classify.Profile, games: int, log: scryfall.Log) -> SimRun:
+    """Makes the SimRun every runner of this deck shares."""
+    curve = load("curve", "curve")
+    # A deck with more ramp or draw than the typical mix holds (Ovika's 32
+    # mana rocks) plays 24 there.
+    return SimRun(
+        deck=deck,
+        games=games,
+        log=log,
+        spell_curve=dict(deck["curve"]) or None,
+        cmdr_ability=deck.get("commander_ability") or None,
+        mix_ramp=min(deck["ramp"], len(curve.RAMP_ORDER)),
+        mix_draw=min(deck["draw"], len(curve.DRAW_ORDER)),
+    )
+
+
+def _play_batch(
+    job: tuple[str, classify.Profile, int, int, int | None],
+) -> list[Any] | str:
+    """Plays one batch of one sim (in a worker process).
+
+    Args:
+        job: (folder, deck, games, the batch's games, its seed or None for
+            the single run).
+
+    Returns:
+        The results of every game-playing call, in order, or the error that
+        stopped the runner.
+    """
+    folder, deck, games, batch_games, seed = job
+    run = new_run(deck, games, log=lambda _: None)
+    run.batch_games, run.batch_seed = batch_games, seed
+    try:
+        RUNNERS[folder](run)
+    except Exception as error:
+        # One odd deck shouldn't stop the other sims.
+        return f"{type(error).__name__}: {error}"
+    return run.calls
+
+
+def _average(results: list[Any]) -> Any:
+    """Averages the batches' results, number by number.
+
+    Dicts are averaged key by key and lists item by item; a value that isn't
+    a number (a name, None) is the first batch's.
+    """
+    first = results[0]
+    if isinstance(first, dict):
+        return {
+            key: _average([result[key] for result in results if key in result])
+            for key in first
+        }
+    if isinstance(first, (list, tuple)) and all(
+        isinstance(result, (list, tuple)) and len(result) == len(first)
+        for result in results
+    ):
+        return type(first)(
+            _average(list(items)) for items in zip(*results, strict=True)
+        )
+    numbers = [
+        result
+        for result in results
+        if isinstance(result, (int, float)) and not isinstance(result, bool)
+    ]
+    if not numbers or isinstance(first, (bool, str)):
+        return first
+    return sum(numbers) / len(numbers)
+
+
+def _replayed_value(run: SimRun, folder: str, calls: list[Any]) -> Any:
+    """Replays recorded results through a runner and returns its value."""
+    scratch = dataclasses.replace(
+        run, log=lambda _: None, rows=[], replay=iter(calls), calls=[]
+    )
+    RUNNERS[folder](scratch)
+    return scratch.rows[-1]["value"] if scratch.rows else ""
+
+
+def _margin(values: list[Any]) -> float | None:
+    """Returns the 95% margin of error of the batches' mean value."""
+    numbers = [value for value in values if isinstance(value, (int, float))]
+    if len(numbers) < 2 or len(numbers) != len(values):
+        return None
+    degrees = len(numbers) - 1
+    t_value = next((T_95[df] for df in sorted(T_95) if df >= degrees), 1.96)
+    return t_value * statistics.stdev(numbers) / math.sqrt(len(numbers))
+
+
+def _is_sure(run: SimRun, folder: str, batches: list[list[Any]]) -> bool:
+    """Says whether a sim's margin is already under SURE of its value."""
+    value = _replayed_value(run, folder, _combine(batches))
+    margin = _margin([_replayed_value(run, folder, b) for b in batches])
+    if margin is None or not isinstance(value, (int, float)):
+        return True
+    return margin <= SURE * abs(value)
+
+
+def _combine(batches: list[list[Any]]) -> list[Any]:
+    """Averages each game-playing call's results across the batches."""
+    if len(batches) == 1:
+        return batches[0]
+    return [
+        _average([batch[i] for batch in batches])
+        for i in range(len(batches[0]))
+    ]
+
+
+def _report(
+    run: SimRun, folder: str, batches: list[list[Any]], batch_games: int
+) -> None:
+    """Adds a sim's row: its answer from the averaged batches, and margin."""
+    run.margin = None
+    if len(batches) > 1:
+        run.margin = _margin(
+            [_replayed_value(run, folder, batch) for batch in batches]
+        )
+    run.games_played = batch_games * len(batches) if len(batches) > 1 else None
+    run.replay = iter(_combine(batches))
+    try:
+        RUNNERS[folder](run)
+    finally:
+        run.replay, run.margin, run.games_played = None, None, None
+
+
 def run_all(
     deck: classify.Profile,
     games: int = 20000,
     which: Iterable[str] | None = None,
     log: scryfall.Log = print,
+    batches: int = 10,
+    workers: int | None = None,
+    until_sure: bool = False,
 ) -> list[dict[str, Any]]:
     """Runs the deck through every sim (or the ones named).
 
     A sim the deck can't feed (no lands, too few for its sample hand) is
     skipped with a reason, and one that errors is reported on its row instead
-    of stopping the run.
+    of stopping the run. Rows are logged in SIMS order as they finish.
 
     Args:
         deck: A profile from classify.profile.
-        games: Games per sim run.
+        games: Games per sim (the most, with until_sure).
         which: Folders to run (see SIMS); all if not given.
         log: Where each answer is written as it comes.
+        batches: Batches each sim's games are split into; 1 is the single
+            seed-1 run the videos made, with no margin of error.
+        workers: Processes to play batches in; None for one per core, 1 to
+            play everything in this process.
+        until_sure: Play rounds of batches until each sim's margin is under
+            a tenth of its value (or games run out).
 
     Returns:
-        One {"folder", "question", "answer", "value"} row per sim, in SIMS
-        order.
+        One row per sim, in SIMS order: {"folder", "question", "answer",
+        "value", "value_label", "margin", "games"}.
 
     Raises:
         SystemExit: which names a sim that doesn't exist.
@@ -294,23 +527,19 @@ def run_all(
         raise SystemExit(
             f"Unknown sims {sorted(unknown)}. Choose from: {', '.join(SIMS)}"
         )
+    batches = max(1, min(batches, games))
+    batch_games = games // batches
+    if until_sure:
+        # Small batches, so a clear answer can stop after a few thousand.
+        batches = max(2, min(8, games // 100))
+        batch_games = max(100, games // 40)
     # Land ramp (Rampant Growth, Cultivate) takes a random land from the
     # library, not the next one down: random_search=True in every sim that
     # has it. The videos' published numbers used the old "next land" search
     # (see random_search_check.md); five-lands and bonus-04 search at random
     # already.
     curve = load("curve", "curve")
-    # A deck with more ramp or draw than the typical mix holds (Ovika's 32
-    # mana rocks) plays 24 there.
-    run = SimRun(
-        deck=deck,
-        games=games,
-        log=log,
-        spell_curve=dict(deck["curve"]) or None,
-        cmdr_ability=deck.get("commander_ability") or None,
-        mix_ramp=min(deck["ramp"], len(curve.RAMP_ORDER)),
-        mix_draw=min(deck["draw"], len(curve.DRAW_ORDER)),
-    )
+    run = new_run(deck, games, log)
     if (run.mix_ramp, run.mix_draw) != (deck["ramp"], deck["draw"]):
         log(
             f"Note: slow-hand, solring, tapped, five-lands and missing-color "
@@ -319,29 +548,92 @@ def run_all(
             f"{deck['ramp']} and {deck['draw']}, so they play {run.mix_ramp} "
             f"and {run.mix_draw}."
         )
-    for folder in SIMS:
-        if folder not in chosen:
-            continue
-        reason = cannot_run(folder, deck)
-        if reason:
-            run.add_row(folder, QUESTIONS[folder], f"skipped: {reason}")
-            continue
-        try:
-            RUNNERS[folder](run)
-        except Exception as error:
-            # One odd deck shouldn't stop the other sims.
-            run.add_row(
-                folder,
-                QUESTIONS[folder],
-                f"couldn't run on this deck ({type(error).__name__}: {error})",
-            )
+    order = [folder for folder in SIMS if folder in chosen]
+    playable = [folder for folder in order if not cannot_run(folder, deck)]
+    seed = None if batches == 1 and not until_sure else 1
+    results: dict[str, list[list[Any]]] = {folder: [] for folder in playable}
+    errors: dict[str, str] = {}
+    next_seed = dict.fromkeys(playable, 1)
+    waiting = dict.fromkeys(playable, 0)
+    reported = 0
+
+    def jobs_for(folder: str, count: int) -> list[Any]:
+        """Makes the next count batches of a sim, each with a new seed."""
+        jobs = []
+        for _ in range(count):
+            batch_seed = None if seed is None else next_seed[folder]
+            next_seed[folder] += 1
+            jobs.append((folder, deck, games, batch_games, batch_seed))
+        waiting[folder] += count
+        return jobs
+
+    def finished(folder: str) -> bool:
+        """Says whether a sim needs no more batches."""
+        played = len(results[folder]) * batch_games
+        return (
+            folder in errors
+            or not until_sure
+            or played + batch_games > games
+            or _is_sure(run, folder, results[folder])
+        )
+
+    def report_ready() -> None:
+        """Logs every finished sim whose turn it is, in SIMS order."""
+        nonlocal reported
+        while reported < len(order):
+            folder = order[reported]
+            reason = cannot_run(folder, deck)
+            if reason:
+                run.add_row(folder, QUESTIONS[folder], f"skipped: {reason}")
+            elif waiting[folder]:
+                return
+            elif folder in errors:
+                run.add_row(
+                    folder,
+                    QUESTIONS[folder],
+                    f"couldn't run on this deck ({errors[folder]})",
+                )
+            else:
+                _report(run, folder, results[folder], batch_games)
+            reported += 1
+
+    def take(folder: str, outcome: list[Any] | str) -> list[Any]:
+        """Stores one batch's outcome; returns any batches still to play."""
+        waiting[folder] -= 1
+        if isinstance(outcome, str):
+            errors.setdefault(folder, outcome)
+        else:
+            results[folder].append(outcome)
+        if waiting[folder] or finished(folder):
+            return []
+        return jobs_for(folder, batches)
+
+    pending = [job for folder in playable for job in jobs_for(folder, batches)]
+    if workers == 1 or len(pending) <= 1:
+        while pending:
+            job = pending.pop(0)
+            pending += take(job[0], _play_batch(job))
+            report_ready()
+    else:
+        with concurrent.futures.ProcessPoolExecutor(workers) as pool:
+            running = {pool.submit(_play_batch, job): job[0] for job in pending}
+            while running:
+                done, _ = concurrent.futures.wait(
+                    running, return_when=concurrent.futures.FIRST_COMPLETED
+                )
+                for future in done:
+                    folder = running.pop(future)
+                    for job in take(folder, future.result()):
+                        running[pool.submit(_play_batch, job)] = job[0]
+                report_ready()
+    report_ready()
     return run.rows
 
 
 def _run_landsim(run: SimRun) -> None:
     """Video 1: how often your mana keeps up with the turn number."""
     deck = run.deck
-    sim = load(".", "landsim")
+    sim = run.load(".", "landsim")
     # This sim's only ramp is a 2-mana rock that adds 1 mana. Sol Ring, dorks
     # and land ramp (Rampant Growth, Cultivate) all add mana that stays, so
     # they count as rocks here, as in the two-land-hand sim.
@@ -358,13 +650,14 @@ def _run_landsim(run: SimRun) -> None:
         "How often is your mana at least the turn number?",
         f"{on_curve}; every land drop through T4: {all_drops:.0%}",
         result["p_on_curve"][3],
+        value_label="chance your mana is at least the turn number on turn 4",
     )
 
 
 def _run_two_land_hand(run: SimRun) -> None:
     """Video 2: two lands and a rock, keep or mulligan."""
     deck = run.deck
-    sim = load("two-land-hand", "twoland")
+    sim = run.load("two-land-hand", "twoland")
     result = sim.hand_test(
         lands=2,
         rocks=1,
@@ -382,13 +675,14 @@ def _run_two_land_hand(run: SimRun) -> None:
         f"{mulligan['mana_spent_t1_t8']:.1f}, "
         f"{mulligan['p_stuck_on_2_t4']:.0%}",
         keep["mana_spent_t1_t8"] - mulligan["mana_spent_t1_t8"],
+        value_label="mana spent T1-8, keep minus mulligan",
     )
 
 
 def _run_ramp(run: SimRun) -> None:
     """Video 3: your ramp against half as much."""
     deck = run.deck
-    sim = load("ramp", "ramp")
+    sim = run.load("ramp", "ramp")
     ramp = run.ramp_counts(sim)
     settings = {
         "lands": deck["lands"],
@@ -413,13 +707,14 @@ def _run_ramp(run: SimRun) -> None:
         f"the ramp: {half['cmdr_turn']:.2f}, {half['p_5_mana_t4']:.0%}, "
         f"{half['spent_t1_t8']:.1f}, {half['spent_t1_t10']:.1f}",
         yours["spent_t1_t8"] - half["spent_t1_t8"],
+        value_label="mana spent T1-8, your ramp minus half of it",
     )
 
 
 def _run_card_draw(run: SimRun) -> None:
     """Video 4: your draw against none."""
     deck = run.deck
-    sim = load("card-draw", "draw")
+    sim = run.load("card-draw", "draw")
     draw = run.draw_counts(sim)
     settings = {
         "lands": deck["lands"],
@@ -440,13 +735,14 @@ def _run_card_draw(run: SimRun) -> None:
         f"{no_draw['empty_t8']:.0%}); mana spent T1-10 "
         f"{with_draw['spent_t1_t10']:.1f} vs {no_draw['spent_t1_t10']:.1f}",
         with_draw["empty_t8"],
+        value_label="chance of an empty hand by turn 8",
     )
 
 
 def _run_curve(run: SimRun) -> None:
     """Video 5: your land count against one more and one fewer."""
     deck = run.deck
-    sim = load("curve", "curve")
+    sim = run.load("curve", "curve")
     by_land_count = {}
     for land_count in (deck["lands"] - 1, deck["lands"], deck["lands"] + 1):
         curve = dict(deck["curve"]) or {3: 1}
@@ -478,12 +774,13 @@ def _run_curve(run: SimRun) -> None:
         ),
         by_land_count[deck["lands"] - 1]["spent_t1_t8"]
         - by_land_count[deck["lands"]]["spent_t1_t8"],
+        value_label="mana spent T1-8, one land fewer minus your count",
     )
 
 
 def _run_slow_hand(run: SimRun) -> None:
     """Video 6: three lands and nothing to cast before turn 4."""
-    sim = load("slow-hand", "slowhand")
+    sim = run.load("slow-hand", "slowhand")
     hand = [sim.parse_card(cost) for cost in ("4", "5", "6", "7")]
     result = sim.hand_test(
         lands=3, cards=hand, random_search=True, **run.mix_settings()
@@ -494,12 +791,13 @@ def _run_slow_hand(run: SimRun) -> None:
         f"keep: spent T1-8 {result['keep']['spent_t1_t8']:.1f}; mulligan: "
         f"{result['mulligan']['spent_t1_t8']:.1f}",
         result["keep"]["spent_t1_t8"] - result["mulligan"]["spent_t1_t8"],
+        value_label="mana spent T1-8, keep minus mulligan",
     )
 
 
 def _run_solring(run: SimRun) -> None:
     """Video 7: one land and Sol Ring."""
-    sim = load("solring", "solring")
+    sim = run.load("solring", "solring")
     result = sim.hand_test(
         lands=1,
         colors=True,
@@ -515,6 +813,7 @@ def _run_solring(run: SimRun) -> None:
         f"{keep['stuck_t4']:.0%}; mulligan: {mulligan['spent_t1_t8']:.1f}, "
         f"{mulligan['stuck_t4']:.0%}",
         keep["spent_t1_t8"] - mulligan["spent_t1_t8"],
+        value_label="mana spent T1-8, keep minus mulligan",
     )
 
 
@@ -528,7 +827,7 @@ def _run_tapped(run: SimRun) -> None:
             "none of your lands enter tapped: nothing to measure",
         )
         return
-    sim = load("tapped", "tapped")
+    sim = run.load("tapped", "tapped")
     settings = {
         "lands": deck["lands"],
         "ramp": run.mix_ramp,
@@ -551,12 +850,13 @@ def _run_tapped(run: SimRun) -> None:
         f"{all_untapped['spent_t1_t6']:.1f} all untapped; commander turn "
         f"{with_tapped['cmdr_turn']:.2f} vs {all_untapped['cmdr_turn']:.2f}",
         with_tapped["spent_t1_t6"] - all_untapped["spent_t1_t6"],
+        value_label="mana spent T1-6, your lands minus all untapped",
     )
 
 
 def _run_five_lands(run: SimRun) -> None:
     """Video 9: five lands and two spells."""
-    sim = load("five-lands", "fivelands")
+    sim = run.load("five-lands", "fivelands")
     result = sim.hand_test(lands=5, **run.mix_settings())
     run.add_row(
         "five-lands",
@@ -564,13 +864,14 @@ def _run_five_lands(run: SimRun) -> None:
         f"keep: spent T1-8 {result['keep']['spent_t1_t8']:.1f}; mulligan: "
         f"{result['mulligan']['spent_t1_t8']:.1f}",
         result["keep"]["spent_t1_t8"] - result["mulligan"]["spent_t1_t8"],
+        value_label="mana spent T1-8, keep minus mulligan",
     )
 
 
 def _run_bonus_01(run: SimRun) -> None:
     """Bonus 1: the turn your commander comes down, colors counted."""
     deck = run.deck
-    sim = load("bonus-01-turn3-commander", "t3cmdr")
+    sim = run.load("bonus-01-turn3-commander", "t3cmdr")
     ramp = sim.ramp_custom(
         sol=deck["sol"],
         dorks=deck["dorks"],
@@ -598,6 +899,7 @@ def _run_bonus_01(run: SimRun) -> None:
         f"(colors counted)?",
         f"{by_turn}; average turn {result['cmdr_turn']:.2f}",
         result["cmdr_turn"],
+        value_label="average turn your commander comes down",
     )
 
 
@@ -611,7 +913,7 @@ def _run_bonus_04(run: SimRun) -> None:
             "you have no lands that fetch a land: nothing to measure",
         )
         return
-    sim = load("bonus-04-deck-thinning", "thin")
+    sim = run.load("bonus-04-deck-thinning", "thin")
     ramp = sim.ramp_custom(
         sol=deck["sol"],
         rocks=deck["rocks"],
@@ -639,6 +941,7 @@ def _run_bonus_04(run: SimRun) -> None:
         f"spells drawn T1-8 {with_fetches['spell_draws_t1_t8']:.2f} vs "
         f"{no_fetches['spell_draws_t1_t8']:.2f} without them",
         with_fetches["spell_draws_t1_t8"] - no_fetches["spell_draws_t1_t8"],
+        value_label="spells drawn T1-8, with your fetch lands minus without",
     )
 
 
@@ -651,7 +954,7 @@ def _run_missing_color(run: SimRun) -> None:
     deck; your commander's ability isn't in it.
     """
     deck = run.deck
-    sim = load("missing-color", "missingcolor")
+    sim = run.load("missing-color", "missingcolor")
     setup = missing_color_deck(deck)
     colors, main = setup["colors"], setup["main"]
     missing = "".join(color for color in colors if color != main)
@@ -678,6 +981,7 @@ def _run_missing_color(run: SimRun) -> None:
         f"mulligan: {mulligan['colors_by_t4']:.0%}, "
         f"{mulligan['cmdr_turn']:.2f}, {mulligan['spent_t1_t8']:.1f}",
         keep["spent_t1_t8"] - mulligan["spent_t1_t8"],
+        value_label="mana spent T1-8, keep minus mulligan",
     )
 
 
