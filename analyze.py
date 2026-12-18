@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Checks any Commander deck with every sim in this project.
 
-Give it a decklist as text (a Moxfield, Archidekt, Arena or MTGO export).
-It looks up every card on Scryfall (once: after that the cards are cached),
-sorts them into lands, ramp, draw and other spells, and runs the list through
-every folder's sim, each asking the question from its video.
+Give it a decklist as text (a Moxfield, Archidekt, Arena or MTGO export),
+or the link to a public Archidekt deck. It looks up every card on Scryfall
+(once: after that the cards are cached), sorts them into lands, ramp, draw
+and other spells, and runs the list through every folder's sim, each asking
+the question from its video.
 
     python3 analyze.py mydeck.txt
     commander-sim mydeck.txt        # the same, from any folder, once
                                     # installed: python -m pip install -e .
+    python3 analyze.py https://archidekt.com/decks/123456   # from a link
     python3 analyze.py mydeck.txt --games 3000              # quick look
+    python3 analyze.py mydeck.txt --until-sure              # stop once sure
     python3 analyze.py mydeck.txt --sims ramp tapped curve  # just these
     python3 analyze.py mydeck.txt --commander "Atraxa, Praetors' Voice"
     python3 analyze.py mydeck.txt --overrides fixes.txt     # fix the sorting
@@ -21,11 +24,14 @@ Commander bracket they allow. Those two lists come from Scryfall and are
 re-fetched daily, so bans, unbans and Game Changer changes show up on their
 own.
 
-Writes a folder next to your list (mydeck/) with:
+Writes a folder next to your list (mydeck/; for a link, archidekt_<number>/
+in the folder you run it from) with:
+    decklist.txt        the list read from the link (links only)
     deck.json           every card's Scryfall data, its kind, the deck's counts
     classification.csv  each card's kind and the rule that picked it
     sims.csv            each sim's question and answer
     report.txt          what's printed on screen
+    report.html         the same report as a page to open in a browser
 
 The sorting is done by text rules, so check classification.csv. To fix a
 card, put a line like "Smothering Tithe = rock" in a text file and pass it
@@ -39,9 +45,18 @@ import argparse
 import csv
 import json
 import os
+import sys
 from typing import Any
 
-from tools import classify, deckfile, legality, run_sims, scryfall
+from tools import (
+    classify,
+    deckfile,
+    decklinks,
+    html_report,
+    legality,
+    run_sims,
+    scryfall,
+)
 
 CLASSIFICATION_FIELDS = [
     "name",
@@ -64,8 +79,10 @@ class Tee:
         self.lines: list[str] = []
 
     def __call__(self, line: str = "") -> None:
-        """Prints a line and keeps it."""
-        print(line)
+        """Prints a line and keeps it, clearing any progress line first."""
+        if sys.stderr.isatty():
+            sys.stderr.write("\r" + " " * 60 + "\r")
+        print(line, flush=True)
         self.lines.append(line)
 
 
@@ -75,7 +92,9 @@ def parse_args() -> argparse.Namespace:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("decklist")
+    parser.add_argument(
+        "decklist", help="a decklist file, or a public Archidekt deck's link"
+    )
     parser.add_argument(
         "--commander",
         action="append",
@@ -399,6 +418,15 @@ def _listing(entry: classify.Entry) -> str:
     return text
 
 
+def show_progress(played: int, total: int) -> None:
+    """Rewrites one line on the terminal: how many batches have been played.
+
+    Only on a terminal (not in report.txt or a redirected run).
+    """
+    sys.stderr.write(f"\rPlaying sims: {played} of {total} batches ")
+    sys.stderr.flush()
+
+
 def write_files(
     out_dir: str, deck_json: dict[str, Any], entries: list[classify.Entry]
 ) -> None:
@@ -420,11 +448,50 @@ def write_files(
         json.dump(deck_json, json_file, indent=1, ensure_ascii=False)
 
 
+def read_decklist(
+    source: str, out: str | None
+) -> tuple[deckfile.ParsedList, str]:
+    """Reads the decklist from a file or a link and picks the output folder.
+
+    A link's list is saved as decklist.txt in the output folder, so it can
+    be edited and run again as a file.
+
+    Args:
+        source: The decklist argument: a file name or a link.
+        out: The --out folder, if given.
+
+    Returns:
+        (the list as read, the output folder, which now exists).
+
+    Raises:
+        SystemExit: The link can't be read; the message says what to do.
+    """
+    if decklinks.is_link(source):
+        try:
+            listing, name = decklinks.fetch(source)
+        except ValueError as error:
+            raise SystemExit(str(error)) from error
+        out_dir = out or os.path.abspath(name)
+        os.makedirs(out_dir, exist_ok=True)
+        with open(
+            os.path.join(out_dir, "decklist.txt"), "w", encoding="utf-8"
+        ) as list_file:
+            list_file.write(listing)
+        return deckfile.one_copy_each(deckfile.parse(listing)), out_dir
+    stem = os.path.splitext(os.path.basename(source))[0]
+    out_dir = out or os.path.join(
+        os.path.dirname(os.path.abspath(source)), stem
+    )
+    parsed = deckfile.read(source)
+    os.makedirs(out_dir, exist_ok=True)
+    return parsed, out_dir
+
+
 def main() -> None:
     """Reads the list, reports on it, runs the sims and writes the files."""
     args = parse_args()
     log = Tee()
-    parsed = deckfile.read(args.decklist)
+    parsed, out_dir = read_decklist(args.decklist, args.out)
     if parsed.get("copies"):
         log(
             f"Note: every card in this list is there {parsed['copies']} times "
@@ -443,11 +510,6 @@ def main() -> None:
     entries, deck_profile = classify.build(
         parsed, cards, commander, classify.read_overrides(args.overrides)
     )
-    stem = os.path.splitext(os.path.basename(args.decklist))[0]
-    out_dir = args.out or os.path.join(
-        os.path.dirname(os.path.abspath(args.decklist)), stem
-    )
-    os.makedirs(out_dir, exist_ok=True)
 
     log(f"Deck: {args.decklist}")
     rules, legal = report_legality(
@@ -461,7 +523,9 @@ def main() -> None:
     write_files(
         out_dir,
         {
-            "decklist": os.path.abspath(args.decklist),
+            "decklist": args.decklist
+            if decklinks.is_link(args.decklist)
+            else os.path.abspath(args.decklist),
             "commander": commander,
             "profile": deck_profile,
             "legality": legal,
@@ -475,6 +539,7 @@ def main() -> None:
         },
         entries,
     )
+    rows = None
     if not args.classify_only and not too_few:
         log(
             f"{args.games:,} games per sim"
@@ -490,7 +555,10 @@ def main() -> None:
             batches=args.batches,
             workers=args.workers,
             until_sure=args.until_sure,
+            progress=show_progress if sys.stderr.isatty() else None,
         )
+        if sys.stderr.isatty():
+            sys.stderr.write("\r" + " " * 60 + "\r")
         with open(
             os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
         ) as csv_file:
@@ -501,6 +569,18 @@ def main() -> None:
         os.path.join(out_dir, "report.txt"), "w", encoding="utf-8"
     ) as report_file:
         report_file.write("\n".join(log.lines) + "\n")
+    with open(
+        os.path.join(out_dir, "report.html"), "w", encoding="utf-8"
+    ) as page_file:
+        page_file.write(
+            html_report.build(
+                os.path.basename(out_dir),
+                args.decklist,
+                log.lines,
+                rows,
+                entries,
+            )
+        )
     print(f"\nWrote {out_dir}{os.sep}")
 
 

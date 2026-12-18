@@ -27,6 +27,7 @@ cd curve && python curve.py deck --avg 3.6 --lands 37     # later sims: `deck` o
 python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine-readable output
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
 python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
+python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tools/tests/fuzz.py                                # junk decklists: the readers never crash or hang
@@ -76,6 +77,9 @@ between folders; some charts are saved as `name_a.png`, `name_b.png`, ... build 
 step by step), and a `README.md` with usage, model assumptions and findings.
 
 **`analyze.py` and `tools/` run any decklist through the earlier sims.** `tools/deckfile.py` parses list formats,
+`tools/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
+"premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest
+offer no API), `tools/html_report.py` writes `report.html` (one self-contained page, no scripts),
 `tools/scryfall.py` fetches card data into a gitignored cache (`tools/card_cache.json`), `tools/classify.py` sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
 `tools/run_sims.py` holds one runner per folder, each loaded from its own file by path. `run_all` splits each sim's
@@ -174,7 +178,7 @@ above must pass before a commit.
 - **Safety.** Files that later runs depend on (the card caches, the banned list, `sisko/cards.json`) are written
   with `tools/safe_write.py` (temporary file, then `os.replace`), and a broken one is set aside as `.broken`.
   Network calls go only to Scryfall's https API (`get_json` refuses any other address, since `next_page` comes from
-  a response). Decklist readers skip lines over 1,000 characters and cap counts at 999, so pasted text can't make
+  a response) and Archidekt's deck API (`decklinks.fetch` builds the address from the deck number alone). Decklist readers skip lines over 1,000 characters and cap counts at 999, so pasted text can't make
   a regex crawl or a count fill memory; `tools/tests/fuzz.py` checks this. ruff's `S` (Bandit) rules are on.
 - **Refactors keep the numbers.** A style change must not change any output. Record the scripts' output with
   fixed seeds before (check.py, analyze.py on test decks, `sisko.py deck --json`, `deckcheck.py --json`) and

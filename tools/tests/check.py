@@ -32,7 +32,7 @@ from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from tools import classify, deckfile, legality, scryfall  # noqa: E402
+from tools import classify, deckfile, decklinks, legality, scryfall  # noqa: E402
 
 DECKS = os.path.join(HERE, "decks")
 EXPECTED = os.path.join(HERE, "expected")
@@ -757,6 +757,74 @@ def check_reader() -> int:
     return failures
 
 
+# A made-up Archidekt deck (its API's JSON, cut down) with each case the
+# link reader handles, and the list it should become.
+ARCHIDEKT_DECK = {
+    "categories": [
+        {"name": "Turn 2 ramp", "includedInDeck": True, "isPremier": True},
+        {"name": "Maybeboard", "includedInDeck": False, "isPremier": False},
+        {"name": "Ramp", "includedInDeck": True, "isPremier": False},
+    ],
+    "cards": [
+        {"card": {"oracleCard": {"name": "Radha, Heir to Keld"}},
+         "categories": ["Turn 2 ramp"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Sol Ring"}},
+         "categories": ["Ramp"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Forest"}},
+         "categories": None, "quantity": 30},
+        {"card": {"oracleCard": {"name": "Cultivate"}},
+         "categories": ["Maybeboard", "Ramp"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Kodama's Reach"}},
+         "categories": ["Ramp", "Maybeboard"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Lutri, the Spellchaser"}},
+         "categories": ["Creature"], "companion": True, "quantity": 1},
+        {"card": {"oracleCard": {"name": "Llanowar Elves"}},
+         "categories": ["Ramp"], "deletedAt": "2024-01-01", "quantity": 1},
+        {"card": {"oracleCard": {"name": "Delver of Secrets // "
+                                         "Insectile Aberration"}},
+         "categories": ["Commander"], "quantity": "two"},
+        {"card": {"oracleCard": {"name": "Mountain\nCommander"}},
+         "quantity": 2},
+    ],
+}  # fmt: skip
+ARCHIDEKT_TEXT = (
+    "Commander\n1 Radha, Heir to Keld\n"
+    "1 Delver of Secrets // Insectile Aberration\n\n"
+    "Companion\n1 Lutri, the Spellchaser\n\n"
+    "Deck\n1 Sol Ring\n30 Forest\n1 Kodama's Reach\n2 Mountain Commander\n"
+)
+# Links: (link, the Archidekt deck number in it or None).
+LINK_CASES = [
+    ("https://archidekt.com/decks/6780851/radhas_explosive", 6780851),
+    ("http://www.archidekt.com/decks/42", 42),
+    ("https://archidekt.com/api/decks/42/", 42),
+    ("https://archidekt.com/decks/42?tab=stats", 42),
+    ("https://archidekt.com/decks/42abc", None),
+    ("https://archidekt.com.evil.example/decks/42", None),
+    ("https://www.moxfield.com/decks/abcDEF", None),
+    ("archidekt.com/decks/42", None),
+]
+
+
+def check_links() -> int:
+    """Checks the deck link reader offline. Returns how many failed."""
+    failures = 0
+    text = decklinks.archidekt_text(ARCHIDEKT_DECK)
+    if text != ARCHIDEKT_TEXT:
+        failures += 1
+        print(f"FAIL Archidekt deck:\n{text}\nexpected:\n{ARCHIDEKT_TEXT}")
+    for link, deck_id in LINK_CASES:
+        if decklinks.archidekt_id(link) != deck_id:
+            failures += 1
+            print(f"FAIL link {link}: expected deck {deck_id}")
+    if "More, then Export" not in decklinks.cannot_read(LINK_CASES[6][0]):
+        failures += 1
+        print("FAIL the Moxfield link doesn't say how to export")
+    total = len(LINK_CASES) + 2
+    print(f"links: {total - failures} of {total} read right")
+    return failures
+
+
 def check_rules() -> int:
     """Checks the made-up deck-building rules. Returns how many failed."""
     failures = 0
@@ -900,6 +968,7 @@ def main() -> None:
 
     failures = (
         check_reader()
+        + check_links()
         + check_rules()
         + check_made_up_cards()
         + check_brackets()

@@ -4,6 +4,25 @@ How many lands does your Commander deck need? This is the code behind our video.
 It plays out tens of thousands of goldfish games of a 99-card Commander library
 and tells you how often you hit your land drops and have mana on curve.
 
+## Quick start: check your deck in five minutes
+
+1. **Install Python** 3.10 or newer from [python.org](https://www.python.org/downloads/). On Windows, tick "Add
+   python.exe to PATH" in the installer. macOS and most Linux machines already have it.
+2. **Get this project:** the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
+3. **Open a terminal in that folder.** Windows: open the folder, right-click an empty spot and choose **Open in
+   Terminal**. macOS: right-click the folder and choose **New Terminal at Folder**.
+4. **Give it your deck**, either as a link to a public Archidekt deck or as a text file. From Moxfield, Arena,
+   EDHREC and most other sites, export the deck as text and save it as `mydeck.txt` in this folder.
+5. **Run it.** On Windows the command is `python`; on macOS and Linux it's `python3`.
+
+   ```
+   python analyze.py mydeck.txt
+   python analyze.py https://archidekt.com/decks/123456/my_deck
+   ```
+
+It takes a minute or two (a new deck's first run also looks up its cards). Open `report.html` in the folder it writes (`mydeck/`, or `archidekt_123456/` for
+a link) to see every sim's answer. No extra installs: the sims use only what comes with Python.
+
 ## No Python? Use the web page
 
 The [`web/`](web/) folder is a page that runs the same sim in your browser: type in your lands,
@@ -30,20 +49,28 @@ chance you hit every land drop, average mana, and spells seen so far.
 
 ## New: check your whole deck with every sim
 
-Export your list from Moxfield, Archidekt or Arena as text and run:
+Export your list from Moxfield, Archidekt or Arena as text and run (or give it a public Archidekt deck's link):
 
 ```
 python3 analyze.py mydeck.txt
+python3 analyze.py https://archidekt.com/decks/123456/my_deck
 ```
 
 It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
 draw and other spells, and runs the list through every sim in this project, each asking the question from its video.
-The results go in a `mydeck/` folder next to your list. The sorting uses the cards' rules text, so check
+The results go in a `mydeck/` folder next to your list, with `report.html` to open in your browser (the same
+report as `report.txt`, with the answers in a table). The sorting uses the cards' rules text, so check
 `mydeck/classification.csv`. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
 text file and add `--overrides thatfile.txt`.
 
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
 - `--commander "Name"` if it doesn't find your commander, `--classify-only` to check the sorting first
+- `--until-sure` stops each sim once its answer is clear, often after a few thousand games
+
+Every answer comes with a margin of error: `1.36 ± 0.36` means the true number is very likely (95%) between 1.00
+and 1.72. The games are played in 10 batches on all your computer's cores, and the margin comes from how much the
+batches disagree. A margin bigger than the number itself means the two choices are too close to call; play more
+games (`--games 100000`) to narrow it. `--batches 1` plays the single run the videos used, without a margin.
 
 The sims play your real spell curve, not the typical one from the videos, so a deck full of cheap spells runs out of
 things to cast sooner than the videos' decks would.

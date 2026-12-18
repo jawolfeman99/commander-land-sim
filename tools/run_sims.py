@@ -289,10 +289,13 @@ class SimRun:
             }
         )
         self.log(f"[{folder}] {question}\n    {answer}")
+        # The row's rounded numbers, so the report and the CSV agree.
+        row = self.rows[-1]
         if margin is not None and isinstance(value, (int, float)):
             self.log(
-                f"    {value_label}: {value:.3g} \u00b1 {margin:.2g} (95% "
-                f"margin of error, {self.games_played:,} games)"
+                f"    {value_label}: {row['value']:.3g} \u00b1 "
+                f"{row['margin']:.2g} (95% margin of error, "
+                f"{self.games_played:,} games)"
             )
 
     def ramp_counts(self, sim: SimModule) -> dict[Any, int]:
@@ -495,6 +498,7 @@ def run_all(
     batches: int = 10,
     workers: int | None = None,
     until_sure: bool = False,
+    progress: Callable[[int, int], object] | None = None,
 ) -> list[dict[str, Any]]:
     """Runs the deck through every sim (or the ones named).
 
@@ -513,6 +517,8 @@ def run_all(
             play everything in this process.
         until_sure: Play rounds of batches until each sim's margin is under
             a tenth of its value (or games run out).
+        progress: Called with (batches played, batches so far) after each
+            batch, for a progress line; with until_sure the total grows.
 
     Returns:
         One row per sim, in SIMS order: {"folder", "question", "answer",
@@ -597,16 +603,25 @@ def run_all(
                 _report(run, folder, results[folder], batch_games)
             reported += 1
 
+    played = 0
+
     def take(folder: str, outcome: list[Any] | str) -> list[Any]:
         """Stores one batch's outcome; returns any batches still to play."""
+        nonlocal played
+        played += 1
         waiting[folder] -= 1
         if isinstance(outcome, str):
             errors.setdefault(folder, outcome)
         else:
             results[folder].append(outcome)
-        if waiting[folder] or finished(folder):
-            return []
-        return jobs_for(folder, batches)
+        more = (
+            []
+            if waiting[folder] or finished(folder)
+            else jobs_for(folder, batches)
+        )
+        if progress:
+            progress(played, played + sum(waiting.values()))
+        return more
 
     pending = [job for folder in playable for job in jobs_for(folder, batches)]
     if workers == 1 or len(pending) <= 1:

@@ -12,7 +12,9 @@ and in under a second.
 
 What's read: tools/deckfile.py (parse, both text and .dek), the steps
 analyze.py runs on what it reads (one copy each, the card names, the
-commander guess) and deck-check/deckcheck.py's own reader. The same seed
+commander guess), the deck link reader (tools/decklinks.py: the link, and
+the text as an Archidekt deck's card names and categories) and
+deck-check/deckcheck.py's own reader. The same seed
 always makes the same inputs, so a failure can be replayed.
 """
 
@@ -30,7 +32,7 @@ from collections.abc import Callable
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
-from tools import classify, deckfile  # noqa: E402
+from tools import classify, deckfile, decklinks  # noqa: E402
 
 # Longer than any line a real list has, so a slow regex shows.
 LONG = 20_000
@@ -138,6 +140,21 @@ def read_all(text: str, deckcheck_read: Callable[[str], object]) -> None:
     classify.listed_first_or_last(parsed, {})
     deckfile.parse_dek(text)
     assert all(isinstance(name, str) and name for name in names)
+    decklinks.is_link(text)
+    decklinks.archidekt_id(text)
+    decklinks.cannot_read(text)
+    lines = text.splitlines() or [text]
+    listing = decklinks.archidekt_text(
+        {
+            "categories": [{"name": lines[0], "isPremier": True}],
+            "cards": [
+                {"card": {"oracleCard": {"name": line}}, "categories": [line]}
+                for line in lines[:50]
+            ],
+        }
+    )
+    commander = deckfile.parse(listing)["commander"] or []
+    assert len(commander) <= len(lines)
     with tempfile.NamedTemporaryFile(
         "w", suffix=".txt", encoding="utf-8", delete=False
     ) as list_file:
