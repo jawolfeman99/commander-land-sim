@@ -1,53 +1,100 @@
-"""
-Reads a Commander decklist in the usual text formats:
+"""Reads a Commander decklist in the usual text formats.
 
-    Moxfield               1 Sol Ring (FDC) 286 *F*
-    Archidekt              1x Sol Ring (FDC) 286 [Ramp] ^Have,#37d67a^
-    MTG Arena              About / Commander / Deck headers, 1 Sol Ring (FDC) 286
-    TappedOut              1x Sol Ring, the commander marked *CMDR*
-    Marked at the end      1 Kratos, God of War (SLD) 2207 (Commander)
-    MTGO / plain           1 Sol Ring, 1x Sol Ring, or just Sol Ring
-    MTGO .dek              XML: <Cards Quantity="1" Sideboard="false" Name="Sol Ring" />
+    Moxfield            1 Sol Ring (FDC) 286 *F*
+    Archidekt           1x Sol Ring (FDC) 286 [Ramp] ^Have,#37d67a^
+    MTG Arena           About / Commander / Deck headers, 1 Sol Ring (FDC) 286
+    TappedOut           1x Sol Ring, the commander marked *CMDR*
+    Marked at the end   1 Kratos, God of War (SLD) 2207 (Commander)
+    MTGO / plain        1 Sol Ring, 1x Sol Ring, or just Sol Ring
+    MTGO .dek           XML: <Cards Quantity="1" Sideboard="false" ... />
 
 Set codes, collector numbers and foil tags are dropped. The commander comes
 from a "Commander" header, an Archidekt [Commander] category, TappedOut's
-*CMDR*, a "(Commander)" at the end of the line, or from a block of one or two cards set apart by
-blank lines (Moxfield puts it first or last); classify.py checks that it's
-legendary once it has the card data. Sideboard and maybeboard sections are
-skipped up to the next blank line or header: Moxfield puts the commander in
-its own block right after the sideboard.
+*CMDR*, a "(Commander)" at the end of the line, or from a block of one or two
+cards set apart by blank lines (Moxfield puts it first or last); classify.py
+checks that it's legendary once it has the card data. Sideboard and
+maybeboard sections are skipped up to the next blank line or header: Moxfield
+puts the commander in its own block right after the sideboard.
+
+Typical use:
+
+    parsed = deckfile.read("mydeck.txt")
+    names = deckfile.all_names(parsed)
 """
+
 import html
 import math
 import re
+from typing import TypedDict
 
-LINE = re.compile(r"^\s*(?:(\d+)\s*x?\s+)?(.+?)\s*$", re.I)
-COUNT_ONLY = re.compile(r"^(\d+)\s*x?$", re.I)                  # "1" with the name on the next line
-SET_TAG = re.compile(r"\s+\([A-Za-z0-9]{2,6}\)(\s+\S+)?")      # (TRK) 6, (PLST) CMR-3
-FOIL = re.compile(r"(\s+\*[A-Za-z]+\*)+$")                     # *F*, *E*
-CMDR = re.compile(r"\s+\*CMDR\*", re.I)                          # TappedOut's commander mark
+
+class ParsedList(TypedDict, total=False):
+    """A decklist as read, before any card is looked up.
+
+    Attributes:
+        blocks: Runs of (quantity, name) between blank lines, in file order.
+        commander: The commander(s) the list marks, or None if it marks none.
+        companion: Cards listed under a "Companion" header.
+        arena: True for an MTG Arena export (it has an "About" header).
+        copies: Set only when the list held the whole deck several times
+            over; how many times (see one_copy_each).
+        commander_from: Set by classify.listed_first_or_last when it took the
+            first or last line as the commander: "first" or "last".
+    """
+
+    blocks: list[list[tuple[int, str]]]
+    commander: list[str] | None
+    companion: list[str]
+    arena: bool
+    copies: int
+    commander_from: str
+
+
+# "4 Island", "4x Island" or "Island".
+LINE = re.compile(r"^\s*(?:(\d+)\s*x?\s+)?(.+?)\s*$", re.IGNORECASE)
+# "1" on a line of its own, with the name on the next line.
+COUNT_ONLY = re.compile(r"^(\d+)\s*x?$", re.IGNORECASE)
+# A set code and collector number: (TRK) 6, (PLST) CMR-3.
+SET_TAG = re.compile(r"\s+\([A-Za-z0-9]{2,6}\)(\s+\S+)?")
+FOIL = re.compile(r"(\s+\*[A-Za-z]+\*)+$")  # *F*, *E*
+CMDR = re.compile(r"\s+\*CMDR\*", re.IGNORECASE)  # TappedOut's commander mark
 # "(Commander)" or "(Sideboard)" after the set and number. Only these words:
 # an Un-card's name can end in brackets ("Erase (Not the Urza's Legacy One)").
-ROLE_TAG = re.compile(r"\s+\((commander|cmdr|sideboard|maybeboard|considering)\)\s*$", re.I)
-CARET_TAG = re.compile(r"\s+\^[^^]*\^")                           # Archidekt: ^Have,#37d67a^
-CATEGORY = re.compile(r"\s+\[([^\]]*)\]\s*$")                     # Archidekt: [Ramp], [Commander{top}]
+ROLE_TAG = re.compile(
+    r"\s+\((commander|cmdr|sideboard|maybeboard|considering)\)\s*$",
+    re.IGNORECASE,
+)
+CARET_TAG = re.compile(r"\s+\^[^^]*\^")  # Archidekt: ^Have,#37d67a^
+CATEGORY = re.compile(r"\s+\[([^\]]*)\]\s*$")  # Archidekt: [Ramp]
 # Archidekt categories that keep a card out of the deck.
 OUT_OF_DECK = ("maybeboard", "sideboard", "considering", "{nodeck}")
-DEK_CARD = re.compile(r"<Cards\b([^>]*)/?>", re.I)
+DEK_CARD = re.compile(r"<Cards\b([^>]*)/?>", re.IGNORECASE)
 DEK_FIELD = re.compile(r'(\w+)="([^"]*)"')
-HEADERS = {"commander": "commander", "commanders": "commander", "deck": "deck",
-           "mainboard": "deck", "main": "deck", "companion": "companion", "sideboard": "skip",
-           "maybeboard": "skip", "considering": "skip", "tokens": "skip",
-           "about": "about"}       # MTG Arena: "About", then "Name My Deck"
+# Section headers and what they hold. MTG Arena starts with "About", then
+# "Name My Deck", which isn't a card.
+HEADERS = {
+    "commander": "commander",
+    "commanders": "commander",
+    "deck": "deck",
+    "mainboard": "deck",
+    "main": "deck",
+    "companion": "companion",
+    "sideboard": "skip",
+    "maybeboard": "skip",
+    "considering": "skip",
+    "tokens": "skip",
+    "about": "about",
+}
 
 
-def clean_name(text):
+def clean_name(text: str) -> str:
+    """Returns the card name in a line, without set code or foil marks."""
     text = FOIL.sub("", text)
     text = SET_TAG.sub("", text)
     text = re.sub(r"\s+\*[A-Za-z]+\*", "", text)
-    # Double spaces and a curly apostrophe (Praetors\u2019 Voice) from a word
+    # Double spaces and a curly apostrophe (Praetors’ Voice) from a word
     # processor or a web page.
-    text = re.sub(r"\s+", " ", text.replace("\u2019", "'")).strip()
+    text = re.sub(r"\s+", " ", text.replace("’", "'")).strip()
     # A CSV cell in quotes ("Sol Ring"), but not a name that ends in one
     # (Kongming, "Sleeping Dragon").
     if len(text) > 1 and text[0] == text[-1] == '"':
@@ -55,38 +102,60 @@ def clean_name(text):
     return text
 
 
-def parse_dek(text):
-    """MTGO's .dek XML. Its sideboard holds the commander (and a companion),
-    so it becomes a block of its own after the deck, as in MTGO's text export."""
-    deck, sideboard = [], []
+def parse_dek(text: str) -> ParsedList:
+    """Reads MTGO's .dek XML.
+
+    Its sideboard holds the commander (and a companion), so it becomes a
+    block of its own after the deck, as in MTGO's text export.
+
+    Args:
+        text: The whole .dek file.
+
+    Returns:
+        The list, with the deck and the sideboard as its blocks.
+    """
+    deck: list[tuple[int, str]] = []
+    sideboard: list[tuple[int, str]] = []
     for match in DEK_CARD.finditer(text):
         fields = dict(DEK_FIELD.findall(match.group(1)))
         name = html.unescape(fields.get("Name", "")).strip()
         if not name:
             continue
         quantity = int(fields.get("Quantity") or 1)
-        (sideboard if fields.get("Sideboard", "").lower() == "true" else deck).append(
-            (quantity, name))
-    return {"blocks": [block for block in (deck, sideboard) if block], "commander": None,
-            "companion": []}
+        in_sideboard = fields.get("Sideboard", "").lower() == "true"
+        (sideboard if in_sideboard else deck).append((quantity, name))
+    return {
+        "blocks": [block for block in (deck, sideboard) if block],
+        "commander": None,
+        "companion": [],
+    }
 
 
-def parse(text):
-    """Returns {"blocks": [[(quantity, name), ...], ...], "commander": [names] or None}.
-    blocks are runs of cards between blank lines, in file order."""
+def parse(text: str) -> ParsedList:
+    """Reads a decklist in any of the formats in this module's docstring.
+
+    Args:
+        text: The whole list, as pasted or exported.
+
+    Returns:
+        The list's blocks of cards and any commander or companion it marks.
+    """
     if text.lstrip().startswith(("<?xml", "<Deck")):
         return parse_dek(text)
-    blocks, current_block = [], []
+    blocks: list[list[tuple[int, str]]] = []
+    current_block: list[tuple[int, str]] = []
     section = "deck"
-    named_commanders, companions = [], []
-    arena = False                     # an MTG Arena export ("About" header)
-    count_waiting = None              # a count on a line of its own, for the next card
-    for raw_line in text.lstrip("\ufeff").splitlines():
+    named_commanders: list[str] = []
+    companions: list[str] = []
+    arena = False  # an MTG Arena export ("About" header)
+    count_waiting = None  # a count on a line of its own, for the next card
+    for raw_line in text.lstrip("﻿").splitlines():
         line = raw_line.strip()
         # A pasted bulleted list: "- 1 Sol Ring", "* Sol Ring", "• Sol Ring".
-        line = re.sub(r"^[-*\u2022]\s+(?=\S)", "", line)
-        if COUNT_ONLY.match(line):
-            count_waiting = int(COUNT_ONLY.match(line).group(1))
+        line = re.sub(r"^[-*•]\s+(?=\S)", "", line)
+        count_only = COUNT_ONLY.match(line)
+        if count_only:
+            count_waiting = int(count_only.group(1))
             continue
         if not line or line.startswith(("//", "#")):
             count_waiting = None
@@ -94,7 +163,8 @@ def parse(text):
                 blocks.append(current_block)
                 current_block = []
             if not line and section != "deck":
-                section = "deck"             # a blank line ends a Sideboard or Commander list
+                # A blank line ends a Sideboard or Commander list.
+                section = "deck"
             continue
         header = line.rstrip(":").strip().lower()
         if header in HEADERS:
@@ -104,28 +174,30 @@ def parse(text):
             section = HEADERS[header]
             arena = arena or section == "about"
             continue
-        if line.upper().startswith("SB:"):
-            continue
-        if section in ("skip", "about"):
+        if line.upper().startswith("SB:") or section in ("skip", "about"):
             continue
         line = CARET_TAG.sub("", line)
         marked_commander = bool(CMDR.search(line))
         line = CMDR.sub("", line)
         role = ROLE_TAG.search(line)
         if role:
-            line = line[:role.start()]
+            line = line[: role.start()]
             if role.group(1).lower() not in ("commander", "cmdr"):
                 continue
             marked_commander = True
         category = CATEGORY.search(line)
         if category:
-            line = line[:category.start()]
+            line = line[: category.start()]
             labels = category.group(1).lower()
             if any(word in labels for word in OUT_OF_DECK):
                 continue
             marked_commander = marked_commander or any(
-                label.split("{")[0].strip() == "commander" for label in labels.split(","))
+                label.split("{")[0].strip() == "commander"
+                for label in labels.split(",")
+            )
         match = LINE.match(line)
+        if match is None:  # LINE matches any line that has text
+            continue
         quantity = int(match.group(1) or count_waiting or 1)
         count_waiting = None
         name = clean_name(match.group(2))
@@ -139,32 +211,55 @@ def parse(text):
             current_block.append((quantity, name))
     if current_block:
         blocks.append(current_block)
-    return {"blocks": blocks, "commander": named_commanders or None, "companion": companions,
-            "arena": arena}
+    return {
+        "blocks": blocks,
+        "commander": named_commanders or None,
+        "companion": companions,
+        "arena": arena,
+    }
 
 
-def read(path):
+def read(path: str) -> ParsedList:
+    """Reads a decklist file (see parse), one copy of each card."""
     with open(path, encoding="utf-8-sig") as list_file:
         return one_copy_each(parse(list_file.read()))
 
 
-def one_copy_each(parsed):
-    """A list that holds the whole deck several times over, every card the
-    same number of times (some 2020 Moxfield decks: 6 Sol Ring, 6 Thrasios,
-    588 cards in all), read as one copy of each. parsed["copies"] says how
-    many it held. A real deck's basics (30 Island beside 1 Sol Ring) never
-    share a count with every other card, so it's left alone."""
-    quantities = [quantity for block in parsed["blocks"] for quantity, _ in block]
+def one_copy_each(parsed: ParsedList) -> ParsedList:
+    """Reads a list that holds the whole deck several times as one copy.
+
+    Some 2020 Moxfield decks list every card the same number of times (6 Sol
+    Ring, 6 Thrasios, 588 cards in all). A real deck's basics (30 Island
+    beside 1 Sol Ring) never share a count with every other card, so it's
+    left alone.
+
+    Args:
+        parsed: The list as parse() read it.
+
+    Returns:
+        The same list, or one copy of each card with "copies" saying how many
+        times the list held the deck.
+    """
+    quantities = [
+        quantity for block in parsed["blocks"] for quantity, _ in block
+    ]
     copies = math.gcd(*quantities) if quantities else 1
     if copies < 2 or not 98 <= sum(quantities) // copies <= 101:
         return parsed
-    return dict(parsed, copies=copies,
-                blocks=[[(quantity // copies, name) for quantity, name in block]
-                        for block in parsed["blocks"]])
+    result = parsed.copy()
+    result["copies"] = copies
+    result["blocks"] = [
+        [(quantity // copies, name) for quantity, name in block]
+        for block in parsed["blocks"]
+    ]
+    return result
 
 
-def all_names(parsed):
-    names = list(parsed["commander"] or []) + list(parsed.get("companion") or [])
+def all_names(parsed: ParsedList) -> list[str]:
+    """Returns every card name in the list: commanders, companions, deck."""
+    names = list(parsed["commander"] or []) + list(
+        parsed.get("companion") or []
+    )
     for block in parsed["blocks"]:
         names += [name for _, name in block]
     return names

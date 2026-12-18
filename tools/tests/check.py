@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""
-Checks that the decklist reader and the card sorter still read the test
-decks the way they did. Run it after any change to tools/deckfile.py or
-tools/classify.py:
+"""Checks that the decklist reader and the card sorter still work as they did.
 
-    python tools/tests/check.py              # compare with expected/
-    python tools/tests/check.py --update     # accept the new results
-    python tools/tests/check.py --save-cards # refresh cards.json from the cache
-    python tools/tests/check.py --save-all-cards  # refetch every card (a few minutes)
+Run it after any change to tools/deckfile.py, tools/classify.py or
+tools/legality.py:
+
+    python tools/tests/check.py                 # compare with expected/
+    python tools/tests/check.py --update        # accept the new results
+    python tools/tests/check.py --save-cards    # refresh cards.json
+    python tools/tests/check.py --save-all-cards  # refetch every card
 
 Needs no internet: tools/tests/cards.json holds the Scryfall data of every
 card in decks/ (just the fields the sorter reads). Each test deck was sent in
@@ -20,6 +20,7 @@ of the date inside) and compares with expected/all_cards.tsv, one line per
 card that isn't a plain spell: a rule change that re-sorts cards outside the
 test decks shows up here too.
 """
+
 import argparse
 import collections
 import gzip
@@ -27,7 +28,7 @@ import json
 import os
 import sys
 import time
-import urllib.parse
+from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
@@ -43,21 +44,45 @@ LISTS = os.path.join(HERE, "card_lists.json")
 # Every Commander-legal card, just what the sorter reads.
 ALL_CARDS = os.path.join(HERE, "all_cards.json.gz")
 ALL_EXPECTED = os.path.join(EXPECTED, "all_cards.tsv")
-ALL_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout", "power",
-              "produced_mana")
+ALL_FIELDS = (
+    "name",
+    "mana_cost",
+    "cmc",
+    "type_line",
+    "oracle_text",
+    "faces",
+    "layout",
+    "power",
+    "produced_mana",
+)
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
-CARD_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout", "power",
-               "color_identity", "commander_legal", "produced_mana", "released_at")
+CARD_FIELDS = (
+    "name",
+    "mana_cost",
+    "cmc",
+    "type_line",
+    "oracle_text",
+    "faces",
+    "layout",
+    "power",
+    "color_identity",
+    "commander_legal",
+    "produced_mana",
+    "released_at",
+)
 
 # case name: (decklist, options). Options: "commander" (like --commander),
 # "overrides" (an overrides file in decks/).
-CASES = {
+CASES: dict[str, tuple[str, dict[str, Any]]] = {
     # Arena format: Commander/Deck headers, set codes, foil tags.
     "atraxa_arena": ("atraxa_arena.txt", {}),
     # Moxfield export with the commander last, and an overrides file.
-    "sisko_moxfield": ("sisko_moxfield.txt", {"overrides": "sisko_overrides.txt"}),
+    "sisko_moxfield": (
+        "sisko_moxfield.txt",
+        {"overrides": "sisko_overrides.txt"},
+    ),
     # 84 lands: paid fetches (Urza's Cave), reminder text (Dredge, Transmute),
     # land swaps that aren't ramp (Crop Rotation), a 9-mana "ramp" spell.
     "lands_arixmethes": ("lands_arixmethes.txt", {}),
@@ -67,17 +92,22 @@ CASES = {
     # A count on its own line ("1" then "Counterspell"), no commander set apart.
     "jasper_no_commander": ("jasper_counterspell.txt", {}),
     # The same list with a commander named: Counterspell is off-color.
-    "jasper_off_color": ("jasper_counterspell.txt", {"commander": ["Prosper, Tome-Bound"]}),
+    "jasper_off_color": (
+        "jasper_counterspell.txt",
+        {"commander": ["Prosper, Tome-Bound"]},
+    ),
     # The real list: Laughing Jasper Flint found from the last block.
     "jasper_flint": ("jasper_flint.txt", {}),
-    # "Each player draws", Faerie Mastermind, Stock Up, Growth Spiral, 3-mana dorks.
+    # "Each player draws", Faerie Mastermind, Stock Up, Growth Spiral, 3-mana
+    # dorks.
     "bumbleflower": ("bumbleflower.txt", {}),
     # Alternate printed names (NOT A WOLF is Tovolar), a spell that grants a
     # draw (Unnatural Moonrise), "draw cards equal to".
     "tovolar_flavor_name": ("tovolar_flavor_name.txt", {}),
-    # Two partner commanders in the last block; mana that isn't ramp: sacrifice
-    # for mana (Generator Servant, Orcish Lumberjack), Elemental-only mana
-    # (Flamebraider), mana that can't cast spells from your hand (Heartwood Crafter).
+    # Two partner commanders in the last block; mana that isn't ramp:
+    # sacrifice for mana (Generator Servant, Orcish Lumberjack), Elemental-only
+    # mana (Flamebraider), mana that can't cast spells from your hand
+    # (Heartwood Crafter).
     "haldan_pako_partners": ("haldan_pako_partners.txt", {}),
     # A commander that changes the color rule (creatures of mana value 7+ and
     # basics of any color are legal); land-fetching permanents (Sakura-Tribe
@@ -85,17 +115,29 @@ CASES = {
     "maular_rulebreaker": ("maular_rulebreaker.txt", {}),
     # The other Rulebreakers. Each list has cards their rule makes legal and
     # one card that is still off-color (it must stay in "off_color").
-    "rulebreaker_grizzlegom": ("rulebreaker_grizzlegom.txt", {}),    # any lands
-    "rulebreaker_seluma": ("rulebreaker_seluma.txt", {}),            # Angels; not nonbasic lands
-    "rulebreaker_everforger": ("rulebreaker_everforger.txt", {}),    # artifact creatures, Equipment
-    "rulebreaker_unluckiest": ("rulebreaker_unluckiest.txt", {}),    # Auras; a planeswalker commander
+    "rulebreaker_grizzlegom": ("rulebreaker_grizzlegom.txt", {}),  # any lands
+    "rulebreaker_seluma": (
+        "rulebreaker_seluma.txt",
+        {},
+    ),  # Angels; not nonbasic lands
+    "rulebreaker_everforger": (
+        "rulebreaker_everforger.txt",
+        {},
+    ),  # artifact creatures, Equipment
+    "rulebreaker_unluckiest": (
+        "rulebreaker_unluckiest.txt",
+        {},
+    ),  # Auras; a planeswalker commander
     # One extra color (red here), as errata'd: Mystic Retrieval (blue, red
     # flashback) is legal, Ancient Grudge (red, green flashback) isn't.
     "rulebreaker_tolabow": ("rulebreaker_tolabow.txt", {}),
     # Phyrexian cards; also a banned card (Yawgmoth's Bargain) and one Scryfall
     # listed as both banned and a Game Changer on unban day (Griselbrand).
     "rulebreaker_valko": ("rulebreaker_valko.txt", {}),
-    "rulebreaker_whtz_250": ("rulebreaker_whtz_250.txt", {}),        # 250 cards, fitted to 99
+    "rulebreaker_whtz_250": (
+        "rulebreaker_whtz_250.txt",
+        {},
+    ),  # 250 cards, fitted to 99
     # Every banned card and Game Changer as of tests/card_lists.json (not a
     # real deck). Caught: Griselbrand's "Pay 7 life: Draw seven", Necropotence
     # and Ad Nauseam (top card into your hand), Mana Vault and Grim Monolith
@@ -125,10 +167,10 @@ CASES = {
     # Chalice, Walking Ballista), Treasure, Wastes; two off-color cards.
     "big_mana_eldrazi": ("big_mana_eldrazi.txt", {}),
     # The same Atraxa list in four export formats; all four must read alike.
-    "format_archidekt": ("format_archidekt.txt", {}),        # [Category] tags, ^tags^
-    "format_tappedout": ("format_tappedout.txt", {}),        # *CMDR*, *f*
-    "format_mtgo": ("format_mtgo.txt", {}),                  # commander in the sideboard
-    "format_mtgo_dek": ("format_mtgo.dek", {}),              # MTGO's XML .dek file
+    "format_archidekt": ("format_archidekt.txt", {}),  # [Category] tags, ^tags^
+    "format_tappedout": ("format_tappedout.txt", {}),  # *CMDR*, *f*
+    "format_mtgo": ("format_mtgo.txt", {}),  # commander in the sideboard
+    "format_mtgo_dek": ("format_mtgo.dek", {}),  # MTGO's XML .dek file
     # The one-copy rule: Sol Ring twice (spelled two ways), two Arcane Signets,
     # the commander again in the 99, eight Seven Dwarves (seven allowed);
     # Relentless Rats and basics exempt. Plus a misspelled card (Sol Rnig).
@@ -150,7 +192,10 @@ CASES = {
     # land), two commanders need a pairing ability, a Background needs a
     # creature that chooses one, and some cards are never legal (acorn,
     # Alchemy).
-    "commander_back_face": ("commander_back_face.txt", {"commander": ["Westvale Abbey"]}),
+    "commander_back_face": (
+        "commander_back_face.txt",
+        {"commander": ["Westvale Abbey"]},
+    ),
     "pairing_invalid": ("pairing_invalid.txt", {}),
     "pairing_partner_with": ("pairing_partner_with.txt", {}),
     "background_alone": ("background_alone.txt", {}),
@@ -178,7 +223,8 @@ CASES = {
     # gains no lands (Planar Engineering does), draws that go to an opponent or
     # replace a draw, "draw a card for each", impulse with a choice or "that
     # many", Junk tokens, untapping a Forest, extra land drops, Lander tokens,
-    # lands put onto the battlefield (Cavalier of Thorns; not Erode's, for them).
+    # lands put onto the battlefield (Cavalier of Thorns; not Erode's, for
+    # them).
     "all_cards_finds": ("all_cards_finds.txt", {}),
     # Command zone rules checked against Scryfall's is:commander for every
     # card: a legendary Vehicle with power and toughness can be a commander
@@ -214,69 +260,133 @@ CASES = {
 
 # Deck-building rules a future commander might print. Each: rules text, how
 # many rules it should read, whether it should be "unknown" (color and size
-# checks skipped). A new kind of rule should land in "unknown", never be misread.
+# checks skipped). A new kind of rule should land in "unknown", never be
+# misread.
 RULE_CASES = [
-    ("Rulebreaker — A deck with this commander can have Dragon cards of any color identity "
-     "and any basic land cards.", 2, False),
-    ("Rulebreaker — A deck with this commander can have creature cards with mana value 2 or "
-     "less of any color identity.", 1, False),
-    ("Rulebreaker — If Testcard is your commander, the color identity of artifact cards in your "
-     "deck can include two colors of your choice not in your commander's color identity.",
-     1, False),
-    ("Rulebreaker — A deck with this commander can have up to four copies of each nonland "
-     "card.", 0, True),
+    (
+        "Rulebreaker — A deck with this commander can have Dragon cards of any "
+        "color identity and any basic land cards.",
+        2,
+        False,
+    ),
+    (
+        "Rulebreaker — A deck with this commander can have creature cards with "
+        "mana value 2 or less of any color identity.",
+        1,
+        False,
+    ),
+    (
+        "Rulebreaker — If Testcard is your commander, the color identity of "
+        "artifact cards in your deck can include two colors of your choice not "
+        "in your commander's color identity.",
+        1,
+        False,
+    ),
+    (
+        "Rulebreaker — A deck with this commander can have up to four copies "
+        "of each nonland card.",
+        0,
+        True,
+    ),
     ("Rulebreaker — Your minimum deck size is reduced by ten.", 0, True),
-    ("Rulebreaker — A deck with this commander can have Dragon cards of any color identity "
-     "and any number of cards named Testcard.", 1, True),
+    (
+        "Rulebreaker — A deck with this commander can have Dragon cards of any "
+        "color identity and any number of cards named Testcard.",
+        1,
+        True,
+    ),
     ("Partner\nFlying\nTestcard can be your commander.", 0, False),
-    # Tolabow as printed, before its day-zero errata (Aug 3, 2026): a stale card
-    # cache could still have it. It must be skipped, not read as the new rule.
-    ("Rulebreaker — A deck with this commander can have instant and sorcery cards of one "
-     "additional color not in this commander's color identity and any basic land cards.",
-     1, True),
+    # Tolabow as printed, before its day-zero errata (Aug 3, 2026): a stale
+    # card cache could still have it. It must be skipped, not read as the new
+    # rule.
+    (
+        "Rulebreaker — A deck with this commander can have instant and sorcery "
+        "cards of one additional color not in this commander's color identity "
+        "and any basic land cards.",
+        1,
+        True,
+    ),
 ]
 
 # Reader-only cases: list text -> (blocks, commander header) it must give.
 PARSE_CASES = [
-    ("2\nForest\n1 Sol Ring\n3x\n\nIsland\n4x Swamp",
-     [[[2, "Forest"], [1, "Sol Ring"]], [[1, "Island"], [4, "Swamp"]]], None),
-    ("1 Sol Ring\n\nSIDEBOARD:\n1 Duress\n\n1 Atraxa, Praetors' Voice",
-     [[[1, "Sol Ring"]], [[1, "Atraxa, Praetors' Voice"]]], None),
-    ("Commander\n1 Atraxa, Praetors' Voice\n\nDeck\n1 Sol Ring (C21) 263 *F*\nSB: 1 Duress",
-     [[[1, "Sol Ring"]]], ["Atraxa, Praetors' Voice"]),
-    ("1x Sol Ring\nCommand Tower\n// comment\n1 Arcane Signet",
-     [[[1, "Sol Ring"], [1, "Command Tower"]], [[1, "Arcane Signet"]]], None),
+    (
+        "2\nForest\n1 Sol Ring\n3x\n\nIsland\n4x Swamp",
+        [[[2, "Forest"], [1, "Sol Ring"]], [[1, "Island"], [4, "Swamp"]]],
+        None,
+    ),
+    (
+        "1 Sol Ring\n\nSIDEBOARD:\n1 Duress\n\n1 Atraxa, Praetors' Voice",
+        [[[1, "Sol Ring"]], [[1, "Atraxa, Praetors' Voice"]]],
+        None,
+    ),
+    (
+        "Commander\n1 Atraxa, Praetors' Voice\n\n"
+        "Deck\n1 Sol Ring (C21) 263 *F*\nSB: 1 Duress",
+        [[[1, "Sol Ring"]]],
+        ["Atraxa, Praetors' Voice"],
+    ),
+    (
+        "1x Sol Ring\nCommand Tower\n// comment\n1 Arcane Signet",
+        [[[1, "Sol Ring"], [1, "Command Tower"]], [[1, "Arcane Signet"]]],
+        None,
+    ),
     # Pasted from a word processor or a web page: a byte-order mark, bullets,
     # doubled spaces, a curly apostrophe; a quoted CSV cell and a name that
     # ends in a quote (Kongming, "Sleeping Dragon").
-    ("\ufeffCommander\n\u2022 1 Atraxa, Praetors\u2019 Voice\n\nDeck\n- 1 Sol  Ring\n* 1x Arcane Signet\n"
-     '"Command Tower"\n1 Kongming, "Sleeping Dragon"',
-     [[[1, "Sol Ring"], [1, "Arcane Signet"], [1, "Command Tower"],
-       [1, 'Kongming, "Sleeping Dragon"']]], ["Atraxa, Praetors' Voice"]),
+    (
+        "\ufeffCommander\n\u2022 1 Atraxa, Praetors\u2019 Voice\n\n"
+        "Deck\n- 1 Sol  Ring\n* 1x Arcane Signet\n"
+        '"Command Tower"\n1 Kongming, "Sleeping Dragon"',
+        [
+            [
+                [1, "Sol Ring"],
+                [1, "Arcane Signet"],
+                [1, "Command Tower"],
+                [1, 'Kongming, "Sleeping Dragon"'],
+            ]
+        ],
+        ["Atraxa, Praetors' Voice"],
+    ),
     # The whole deck six times over (2020 Moxfield decks): one copy each.
-    ("Commander\n6 Thrasios, Triton Hero\n\nDeck\n"
-     + "".join(f"6 Card {number}\n" for number in range(98)),
-     [[[1, f"Card {number}"] for number in range(98)]], ["Thrasios, Triton Hero"]),
+    (
+        "Commander\n6 Thrasios, Triton Hero\n\nDeck\n"
+        + "".join(f"6 Card {number}\n" for number in range(98)),
+        [[[1, f"Card {number}"] for number in range(98)]],
+        ["Thrasios, Triton Hero"],
+    ),
     # Two of everything in a short list is left as written.
-    ("2 Sol Ring\n2 Arcane Signet", [[[2, "Sol Ring"], [2, "Arcane Signet"]]], None),
+    (
+        "2 Sol Ring\n2 Arcane Signet",
+        [[[2, "Sol Ring"], [2, "Arcane Signet"]]],
+        None,
+    ),
 ]
 
 
-def deck_names():
-    names = set()
+def deck_names() -> list[str]:
+    """Returns every card name in the test decks, sorted."""
+    names: set[str] = set()
     for list_file, options in CASES.values():
         parsed = deckfile.read(os.path.join(DECKS, list_file))
         names.update(deckfile.all_names(parsed), options.get("commander", []))
     return sorted(names)
 
 
-def save_cards():
-    """Copy every test deck's cards from the Scryfall cache (fetching any it lacks)."""
+def save_cards() -> None:
+    """Copies every test deck's cards from the card cache into cards.json.
+
+    Cards the cache lacks are fetched from Scryfall.
+    """
     found = scryfall.lookup(deck_names())
-    slim = {name: {field: card.get(field) for field in CARD_FIELDS}
-            for name, card in sorted(found.items())}
+    slim = {
+        name: {field: card.get(field) for field in CARD_FIELDS}
+        for name, card in sorted(found.items())
+    }
     with open(CARDS, "w", encoding="utf-8", newline="\n") as cards_file:
-        json.dump(slim, cards_file, indent=1, ensure_ascii=False, sort_keys=True)
+        json.dump(
+            slim, cards_file, indent=1, ensure_ascii=False, sort_keys=True
+        )
         cards_file.write("\n")
     print(f"wrote {len(slim)} cards to {os.path.relpath(CARDS)}")
 
@@ -286,21 +396,62 @@ def save_cards():
 CARD_CASES = [
     ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
     ("Word Draw", "Instant", 6, "Draw sixty-seven cards.", "draw3"),
-    ("Hundred", "Sorcery", 9, "Target player draws one hundred cards.", "draw3"),  # name in text
+    # The name is in the text ("one hundred").
+    (
+        "Hundred",
+        "Sorcery",
+        9,
+        "Target player draws one hundred cards.",
+        "draw3",
+    ),
     ("Up To", "Sorcery", 5, "You draw up to twenty cards.", "draw3"),
     ("Two", "Instant", 3, "Draw two cards.", "draw2"),
-    ("Upkeep Twelve", "Enchantment", 5, "At the beginning of your upkeep, draw twelve cards.",
-     "engine"),
-    ("Keep Five", "Sorcery", 4, "Look at the top ten cards of your library. Put five of them "
-     "into your hand and the rest on the bottom of your library in any order.", "draw3"),
-    ("Three Lands", "Sorcery", 4, "Search your library for up to three basic land cards, put "
-     "them onto the battlefield tapped, then shuffle.", "cultivate"),
-    ("Three Mana Rock", "Artifact", 1, "{T}: Add three mana of any one color.", "sol"),
-    ("Not A Count", "Sorcery", 1, "Exile the top two cards of your library. Draw those cards.",
-     "spell"),
-    ("Their Draw", "Instant", 2, "Counter target spell. Its controller may draw up to two "
-     "cards at the beginning of the next turn's upkeep. You draw a card at the beginning of "
-     "the next turn's upkeep.", "cantrip"),
+    (
+        "Upkeep Twelve",
+        "Enchantment",
+        5,
+        "At the beginning of your upkeep, draw twelve cards.",
+        "engine",
+    ),
+    (
+        "Keep Five",
+        "Sorcery",
+        4,
+        "Look at the top ten cards of your library. Put five of them into "
+        "your hand and the rest on the bottom of your library in any order.",
+        "draw3",
+    ),
+    (
+        "Three Lands",
+        "Sorcery",
+        4,
+        "Search your library for up to three basic land cards, put "
+        "them onto the battlefield tapped, then shuffle.",
+        "cultivate",
+    ),
+    (
+        "Three Mana Rock",
+        "Artifact",
+        1,
+        "{T}: Add three mana of any one color.",
+        "sol",
+    ),
+    (
+        "Not A Count",
+        "Sorcery",
+        1,
+        "Exile the top two cards of your library. Draw those cards.",
+        "spell",
+    ),
+    (
+        "Their Draw",
+        "Instant",
+        2,
+        "Counter target spell. Its controller may draw up to two cards at the "
+        "beginning of the next turn's upkeep. You draw a card at the "
+        "beginning of the next turn's upkeep.",
+        "cantrip",
+    ),
 ]
 
 # Bracket from Game Changers: (cards in the deck, lowest bracket, counted as
@@ -308,113 +459,197 @@ CARD_CASES = [
 # are Game Changers, Mana Vault and Mox Opal are also Permanent Fast Mana,
 # "Old Ban" is banned, and "Unbanned" is on both lists as Scryfall shows a
 # card on unban day.
-FAKE_LISTS = {"banned": ["Old Ban", "Unbanned"],
-              "game_changers": ["GC1", "GC2", "GC3", "GC4", "GC5", "GC6", "GC7",
-                                "Mana Vault", "Mox Opal", "Unbanned"]}
+FAKE_LISTS = {
+    "banned": ["Old Ban", "Unbanned"],
+    "game_changers": [
+        "GC1",
+        "GC2",
+        "GC3",
+        "GC4",
+        "GC5",
+        "GC6",
+        "GC7",
+        "Mana Vault",
+        "Mox Opal",
+        "Unbanned",
+    ],
+}
 BRACKET_CASES = [
     (["Sol Ring"], 1, 0, 0),
     (["GC1", "GC2", "GC3"], 3, 3, 0),
-    (["GC1", "Mana Vault"], 4, 2, 0),                  # fast mana: not Bracket 3
+    (["GC1", "Mana Vault"], 4, 2, 0),  # fast mana: not Bracket 3
     (["GC1", "GC2", "GC3", "GC4"], 4, 4, 0),
     (["GC1", "GC2", "GC3", "GC4", "GC5", "GC6", "GC7"], 5, 7, 0),
     (["GC1", "GC2", "GC3", "GC4", "Mana Vault", "Mox Opal"], 4, 6, 0),
     (["Old Ban", "Sol Ring"], 1, 0, 1),
-    (["Unbanned"], 3, 1, 0),                           # on both lists: a Game Changer
+    (["Unbanned"], 3, 1, 0),  # on both lists: a Game Changer
 ]
 
 
-def read_case(list_file, options, cards, lists):
-    """What analyze.py would make of this list, as plain data."""
+def read_case(
+    list_file: str,
+    options: dict[str, Any],
+    cards: dict[str, scryfall.Card],
+    lists: legality.Lists,
+) -> dict[str, Any]:
+    """Returns what analyze.py would make of a test deck, as plain data."""
     parsed = deckfile.read(os.path.join(DECKS, list_file))
     named = options.get("commander")
     commander = classify.find_commander(parsed, cards, named)
     overrides = classify.read_overrides(
-        os.path.join(DECKS, options["overrides"]) if "overrides" in options else None)
+        os.path.join(DECKS, options["overrides"])
+        if "overrides" in options
+        else None
+    )
     entries, profile = classify.build(parsed, cards, commander, overrides)
     names = deckfile.all_names(parsed) + list(named or [])
     companion = classify.find_companion(parsed, cards, commander)
     return {
         "commander": commander,
         "commander_problem": classify.commander_problem(
-            [cards[name] for name in commander if name in cards]),
+            [cards[name] for name in commander if name in cards]
+        ),
         "not_legal": classify.not_legal(names, cards, TEST_DAY),
         "unreleased": classify.unreleased(names, cards, TEST_DAY),
         "companion": companion,
         "not_found": sorted({name for name in names if name not in cards}),
-        "off_color": classify.outside_colors(entries, cards, commander) if commander else [],
-        "rules": classify.deck_rules([cards[name] for name in commander if name in cards])["said"],
-        "duplicates": [list(found)
-                       for found in classify.duplicates(entries, cards, commander, parsed)],
-        "not_modeled": {entry["listed_as"]: entry["not_modeled"]
-                        for entry in entries if entry["not_modeled"]},
-        "legality": {key: value for key, value in legality.check(
-            [cards[name]["name"] for name in names if name in cards and name not in companion],
-            lists, [cards[name]["name"] for name in companion]).items()},
+        "off_color": classify.outside_colors(entries, cards, commander)
+        if commander
+        else [],
+        "rules": classify.deck_rules(
+            [cards[name] for name in commander if name in cards]
+        )["said"],
+        "duplicates": [
+            list(found)
+            for found in classify.duplicates(entries, cards, commander, parsed)
+        ],
+        "not_modeled": {
+            entry["listed_as"]: entry["not_modeled"]
+            for entry in entries
+            if entry["not_modeled"]
+        },
+        "legality": legality.check(
+            [
+                cards[name]["name"]
+                for name in names
+                if name in cards and name not in companion
+            ],
+            lists,
+            [cards[name]["name"] for name in companion],
+        ),
         "profile": classify.fit_to(profile, 99),
-        "cards": {entry["listed_as"]: " ".join(
-            [entry["kind"]] + [flag for flag in ("tapped", "fetch") if entry[flag]])
-            + f" x{entry['qty']}" * (entry["qty"] > 1) for entry in entries},
+        "cards": {
+            entry["listed_as"]: " ".join(
+                [entry["kind"]]
+                + [flag for flag in ("tapped", "fetch") if entry[flag]]
+            )
+            + f" x{entry['qty']}" * (entry["qty"] > 1)
+            for entry in entries
+        },
     }
 
 
-def differences(expected, actual):
+def differences(expected: dict[str, Any], actual: dict[str, Any]) -> list[str]:
+    """Lists what changed in a test deck's results, one line per change."""
     lines = []
-    for key in ("commander", "commander_problem", "not_legal", "unreleased", "companion",
-                "not_found",
-                "off_color", "rules", "duplicates", "legality"):
-        if expected.get(key, type(actual[key])()) != actual[key]:
-            lines.append(f"{key}: {expected.get(key, type(actual[key])())!r} -> {actual[key]!r}")
+    for key in (
+        "commander",
+        "commander_problem",
+        "not_legal",
+        "unreleased",
+        "companion",
+        "not_found",
+        "off_color",
+        "rules",
+        "duplicates",
+        "legality",
+    ):
+        was = expected.get(key, type(actual[key])())
+        if was != actual[key]:
+            lines.append(f"{key}: {was!r} -> {actual[key]!r}")
     before, after = expected.get("not_modeled", {}), actual["not_modeled"]
-    for name in sorted(set(before) | set(after)):
-        if before.get(name) != after.get(name):
-            lines.append(f"{name} not modeled: {before.get(name) or '-'} -> "
-                         f"{after.get(name) or '-'}")
+    lines += [
+        f"{name} not modeled: {before.get(name) or '-'} -> "
+        f"{after.get(name) or '-'}"
+        for name in sorted(set(before) | set(after))
+        if before.get(name) != after.get(name)
+    ]
     for key in sorted(set(expected["profile"]) | set(actual["profile"])):
         before, after = expected["profile"].get(key), actual["profile"].get(key)
         if isinstance(before, float) or isinstance(after, float):
-            same = before is not None and after is not None and abs(before - after) < 1e-9
+            same = (
+                before is not None
+                and after is not None
+                and abs(before - after) < 1e-9
+            )
         else:
             same = before == after
         if not same:
-            if key == "curve" and isinstance(before, dict) and isinstance(after, dict):
-                before = {cost: before[cost] for cost in sorted(before, key=int)}
+            if (
+                key == "curve"
+                and isinstance(before, dict)
+                and isinstance(after, dict)
+            ):
+                before = {
+                    cost: before[cost] for cost in sorted(before, key=int)
+                }
                 after = {cost: after[cost] for cost in sorted(after, key=int)}
             lines.append(f"profile {key}: {before} -> {after}")
     for name in sorted(set(expected["cards"]) | set(actual["cards"])):
-        before, after = expected["cards"].get(name), actual["cards"].get(name)
-        if before != after:
-            lines.append(f"{name}: {before or 'not in deck'} -> {after or 'not in deck'}")
+        was, now = expected["cards"].get(name), actual["cards"].get(name)
+        if was != now:
+            lines.append(
+                f"{name}: {was or 'not in deck'} -> {now or 'not in deck'}"
+            )
     return lines
 
 
-def save_all_cards():
-    """Fetch every Commander-legal card from Scryfall (about 190 pages)."""
-    url = f"{scryfall.API}/cards/search?unique=cards&order=name&q=" + urllib.parse.quote("f:commander")
+def save_all_cards() -> None:
+    """Fetches every Commander-legal card into all_cards.json.gz.
+
+    About 190 pages from Scryfall, a few minutes.
+    """
     found = {}
-    while url:
-        page = scryfall._get(url)
-        for card in page["data"]:
-            card = scryfall.slim(card)
-            found[card["name"]] = {field: card.get(field) for field in ALL_FIELDS}
-        url = page.get("next_page")
-        time.sleep(0.1)                       # Scryfall asks for 50-100 ms between requests
-    data = json.dumps({"date": time.strftime("%Y-%m-%d"), "cards": found}, ensure_ascii=False,
-                      sort_keys=True, separators=(",", ":")).encode("utf-8")
-    with open(ALL_CARDS, "wb") as out, gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as packed:
+    for raw in scryfall.search("f:commander"):
+        card = scryfall.slim(raw)
+        found[card["name"]] = {field: card.get(field) for field in ALL_FIELDS}
+    data = json.dumps(
+        {"date": time.strftime("%Y-%m-%d"), "cards": found},
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    with (
+        open(ALL_CARDS, "wb") as out,
+        gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as packed,
+    ):
         packed.write(data)
     print(f"wrote {len(found)} cards to {os.path.relpath(ALL_CARDS)}")
 
 
-def command_zone(card):
-    """"commander", "background" or "", then how it pairs: "commander partner"."""
-    role = "commander" if classify.can_command(card) else \
-        "background" if classify.is_background(card) else ""
-    return " ".join([role] + [" ".join(how) for how in classify.pairings(card)]).strip()
+def command_zone(card: scryfall.Card) -> str:
+    """Describes a card's place in the command zone: "commander partner".
+
+    "commander", "background" or nothing, then every way it pairs.
+    """
+    role = ""
+    if classify.can_command(card):
+        role = "commander"
+    elif classify.is_background(card):
+        role = "background"
+    return " ".join(
+        [role] + [" ".join(how) for how in classify.pairings(card)]
+    ).strip()
 
 
-def sort_every_card():
-    """{name: "kind<TAB>note<TAB>command zone<TAB>land colors"} for every card
-    that isn't a plain spell that can't be a commander."""
+def sort_every_card() -> tuple[dict[str, str], int]:
+    """Sorts every card in all_cards.json.gz.
+
+    Returns:
+        ({name: "kind<TAB>note<TAB>command zone<TAB>land colors"} for every
+        card that isn't a plain spell that can't be a commander, how many
+        cards were sorted).
+    """
     with gzip.open(ALL_CARDS, "rt", encoding="utf-8") as packed:
         cards = json.load(packed)["cards"]
     result = {}
@@ -428,16 +663,32 @@ def sort_every_card():
     return result, len(cards)
 
 
-def check_every_card(update):
-    """Compare every card's sorting with expected/all_cards.tsv. Returns 1 if it changed."""
+def check_every_card(update: bool) -> int:
+    """Compares every card's sorting with expected/all_cards.tsv.
+
+    Args:
+        update: Save the current sorting as the expected one.
+
+    Returns:
+        1 if any card is sorted differently, else 0.
+    """
     if not os.path.exists(ALL_CARDS):
-        print("every card: skipped (no all_cards.json.gz; make it with --save-all-cards)")
+        print(
+            "every card: skipped (no all_cards.json.gz; make it with "
+            "--save-all-cards)"
+        )
         return 0
     actual, total = sort_every_card()
     if update or not os.path.exists(ALL_EXPECTED):
         with open(ALL_EXPECTED, "w", encoding="utf-8", newline="\n") as out:
-            out.write("".join(f"{name}\t{line}\n" for name, line in sorted(actual.items())))
-        print(f"saved  every card ({total} cards, {len(actual)} not plain spells)")
+            out.write(
+                "".join(
+                    f"{name}\t{line}\n" for name, line in sorted(actual.items())
+                )
+            )
+        print(
+            f"saved  every card ({total} cards, {len(actual)} not plain spells)"
+        )
         return 0
     expected = {}
     with open(ALL_EXPECTED, encoding="utf-8") as saved:
@@ -445,108 +696,162 @@ def check_every_card(update):
             name, _, rest = line.rstrip("\n").partition("\t")
             expected[name] = rest
     plain = "spell\t\t\t"
-    changed = sorted(name for name in set(expected) | set(actual)
-                     if expected.get(name, plain) != actual.get(name, plain))
+    changed = sorted(
+        name
+        for name in set(expected) | set(actual)
+        if expected.get(name, plain) != actual.get(name, plain)
+    )
     if not changed:
         print(f"every card: {total} sorted as before")
         return 0
-    def show(line):
-        kind, note, zone, colors = (line.split("\t") + ["", "", ""])[:4]
-        return kind + (f" {colors}" if colors else "") + (f" ({note})" if note else "") \
-            + (f" [{zone}]" if zone else "")
 
-    def move(name):
-        before, after = expected.get(name, plain).split("\t"), actual.get(name, plain).split("\t")
+    def show(line: str) -> str:
+        kind, note, zone, colors = [*line.split("\t"), "", "", ""][:4]
+        return (
+            kind
+            + (f" {colors}" if colors else "")
+            + (f" ({note})" if note else "")
+            + (f" [{zone}]" if zone else "")
+        )
+
+    def move(name: str) -> str:
+        before, after = (
+            expected.get(name, plain).split("\t"),
+            actual.get(name, plain).split("\t"),
+        )
         if before[0] != after[0]:
             return f"{before[0]} -> {after[0]}"
         if before[2:3] != after[2:3]:
             return "command zone"
         return "land colors" if before[3:] != after[3:] else "note"
+
     moves = collections.Counter(move(name) for name in changed)
-    print(f"FAIL   every card: {len(changed)} of {total} cards sorted differently: "
-          + ", ".join(f"{move} {count}" for move, count in moves.most_common()))
+    print(
+        f"FAIL   every card: {len(changed)} of {total} cards sorted "
+        f"differently: "
+        + ", ".join(f"{move} {count}" for move, count in moves.most_common())
+    )
     for name in changed[:40]:
-        print(f"    {name}: {show(expected.get(name, plain))} -> {show(actual.get(name, plain))}")
+        was, now = expected.get(name, plain), actual.get(name, plain)
+        print(f"    {name}: {show(was)} -> {show(now)}")
     if len(changed) > 40:
         print(f"    ... and {len(changed) - 40} more")
     return 1
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--update", action="store_true", help="accept the current results")
-    parser.add_argument("--save-cards", action="store_true",
-                        help="rebuild cards.json from the Scryfall cache")
-    parser.add_argument("--save-all-cards", action="store_true",
-                        help="refetch every Commander-legal card from Scryfall into "
-                             "all_cards.json.gz (a few minutes)")
-    args = parser.parse_args()
-    if args.save_cards:
-        save_cards()
-    if args.save_all_cards:
-        save_all_cards()
-    with open(CARDS, encoding="utf-8") as cards_file:
-        cards = json.load(cards_file)
-    with open(LISTS, encoding="utf-8") as lists_file:
-        lists = json.load(lists_file)
-
+def check_reader() -> int:
+    """Checks the reader-only cases. Returns how many failed."""
     failures = 0
     for text, blocks, commander in PARSE_CASES:
-        parsed = json.loads(json.dumps(deckfile.one_copy_each(deckfile.parse(text))))
+        parsed = json.loads(
+            json.dumps(deckfile.one_copy_each(deckfile.parse(text)))
+        )
         if parsed["blocks"] != blocks or parsed["commander"] != commander:
             failures += 1
-            print(f"FAIL reading {text!r}:\n    got {parsed}\n    expected blocks {blocks}, "
-                  f"commander {commander}")
-    print(f"reader: {len(PARSE_CASES) - failures} of {len(PARSE_CASES)} lists read right")
+            print(
+                f"FAIL reading {text!r}:\n    got {parsed}\n    expected "
+                f"blocks {blocks}, commander {commander}"
+            )
+    total = len(PARSE_CASES)
+    print(f"reader: {total - failures} of {total} lists read right")
+    return failures
 
-    rule_failures = 0
+
+def check_rules() -> int:
+    """Checks the made-up deck-building rules. Returns how many failed."""
+    failures = 0
     for text, read, unknown in RULE_CASES:
         rules = classify.deck_rules([{"name": "Testcard", "oracle_text": text}])
         if len(rules["said"]) != read or bool(rules["unknown"]) != unknown:
-            rule_failures += 1
-            print(f"FAIL deck rule {text!r}:\n    read {rules['said']}, unknown "
-                  f"{rules['unknown']}; expected {read} read, unknown {unknown}")
-    failures += rule_failures
-    print(f"deck rules: {len(RULE_CASES) - rule_failures} of {len(RULE_CASES)} read right")
+            failures += 1
+            print(
+                f"FAIL deck rule {text!r}:\n    read {rules['said']}, unknown "
+                f"{rules['unknown']}; expected {read} read, unknown {unknown}"
+            )
+    total = len(RULE_CASES)
+    print(f"deck rules: {total - failures} of {total} read right")
+    return failures
 
-    card_failures = 0
+
+def check_made_up_cards() -> int:
+    """Checks the made-up cards. Returns how many failed."""
+    failures = 0
     for name, type_line, mana_value, text, kind in CARD_CASES:
-        result = classify.classify_card({"name": name, "type_line": type_line, "cmc": mana_value,
-                                         "mana_cost": "", "oracle_text": text, "faces": [],
-                                         "layout": "normal"})
+        result = classify.classify_card(
+            {
+                "name": name,
+                "type_line": type_line,
+                "cmc": mana_value,
+                "mana_cost": "",
+                "oracle_text": text,
+                "faces": [],
+                "layout": "normal",
+            }
+        )
         if result["kind"] != kind:
-            card_failures += 1
-            print(f"FAIL card {name!r}: {result['kind']} ({result['why']}), expected {kind}")
-    failures += card_failures
-    print(f"made-up cards: {len(CARD_CASES) - card_failures} of {len(CARD_CASES)} sorted right")
+            failures += 1
+            print(
+                f"FAIL card {name!r}: {result['kind']} ({result['why']}), "
+                f"expected {kind}"
+            )
+    total = len(CARD_CASES)
+    print(f"made-up cards: {total - failures} of {total} sorted right")
+    return failures
 
-    bracket_failures = 0
+
+def check_brackets() -> int:
+    """Checks brackets from the made-up lists. Returns how many failed."""
+    failures = 0
     for deck, bracket, changers, banned in BRACKET_CASES:
         result = legality.check(deck, FAKE_LISTS)
-        if (result["bracket"], len(result["game_changers"]), len(result["banned"])) \
-                != (bracket, changers, banned):
-            bracket_failures += 1
-            print(f"FAIL bracket for {deck}: got {result}; expected Bracket {bracket}, "
-                  f"{changers} Game Changers, {banned} banned")
+        got = (
+            result["bracket"],
+            len(result["game_changers"]),
+            len(result["banned"]),
+        )
+        if got != (bracket, changers, banned):
+            failures += 1
+            print(
+                f"FAIL bracket for {deck}: got {result}; expected Bracket "
+                f"{bracket}, {changers} Game Changers, {banned} banned"
+            )
     # The report names the cards behind the bracket.
     reasons = legality.check(["GC1", "Mana Vault"], FAKE_LISTS)["reasons"]
-    if reasons != ["Not Bracket 3: Mana Vault is Permanent Fast Mana, which it doesn't allow.",
-                   "Not Brackets 1-2: they allow no Game Changers; you have 2 "
-                   "(GC1, Mana Vault)."]:
-        bracket_failures += 1
+    if reasons != [
+        "Not Bracket 3: Mana Vault is Permanent Fast Mana, which it doesn't "
+        "allow.",
+        "Not Brackets 1-2: they allow no Game Changers; you have 2 "
+        "(GC1, Mana Vault).",
+    ]:
+        failures += 1
         print(f"FAIL bracket reasons: got {reasons}")
-    failures += bracket_failures
-    print(f"brackets: {len(BRACKET_CASES) + 1 - bracket_failures} of {len(BRACKET_CASES) + 1} "
-          f"right")
+    total = len(BRACKET_CASES) + 1
+    print(f"brackets: {total - failures} of {total} right")
+    return failures
 
+
+def check_decks(
+    cards: dict[str, scryfall.Card], lists: legality.Lists, update: bool
+) -> int:
+    """Checks every test deck against expected/. Returns how many changed."""
+    failures = 0
     os.makedirs(EXPECTED, exist_ok=True)
     for case, (list_file, options) in CASES.items():
-        actual = json.loads(json.dumps(read_case(list_file, options, cards, lists)))
+        actual = json.loads(
+            json.dumps(read_case(list_file, options, cards, lists))
+        )
         path = os.path.join(EXPECTED, case + ".json")
-        if args.update or not os.path.exists(path):
-            with open(path, "w", encoding="utf-8", newline="\n") as expected_file:
-                json.dump(actual, expected_file, indent=1, ensure_ascii=False, sort_keys=True)
+        if update or not os.path.exists(path):
+            with open(
+                path, "w", encoding="utf-8", newline="\n"
+            ) as expected_file:
+                json.dump(
+                    actual,
+                    expected_file,
+                    indent=1,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                )
                 expected_file.write("\n")
             print(f"saved  {case}")
             continue
@@ -560,10 +865,52 @@ def main():
                 print("    " + line)
         else:
             print(f"ok     {case}")
+    return failures
+
+
+def main() -> None:
+    """Runs every check; exits with 1 if any failed."""
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--update", action="store_true", help="accept the current results"
+    )
+    parser.add_argument(
+        "--save-cards",
+        action="store_true",
+        help="rebuild cards.json from the Scryfall cache",
+    )
+    parser.add_argument(
+        "--save-all-cards",
+        action="store_true",
+        help="refetch every Commander-legal card from Scryfall into "
+        "all_cards.json.gz (a few minutes)",
+    )
+    args = parser.parse_args()
+    if args.save_cards:
+        save_cards()
+    if args.save_all_cards:
+        save_all_cards()
+    with open(CARDS, encoding="utf-8") as cards_file:
+        cards = json.load(cards_file)
+    with open(LISTS, encoding="utf-8") as lists_file:
+        lists = json.load(lists_file)
+
+    failures = (
+        check_reader()
+        + check_rules()
+        + check_made_up_cards()
+        + check_brackets()
+        + check_decks(cards, lists, args.update)
+    )
     failures += check_every_card(args.update)
     if failures:
-        print(f"\n{failures} failed. If the new results are right: "
-              f"python tools/tests/check.py --update")
+        print(
+            f"\n{failures} failed. If the new results are right: "
+            f"python tools/tests/check.py --update"
+        )
         sys.exit(1)
 
 

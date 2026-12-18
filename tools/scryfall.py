@@ -1,30 +1,64 @@
-"""
-Card data from Scryfall, cached in tools/card_cache.json so a deck only needs
-internet the first time. Only the Python standard library.
+"""Card data from Scryfall, cached so a deck needs internet only once.
 
-Cards are looked up by name 70 at a time (Scryfall's /cards/collection). A
-name Scryfall doesn't know is tried once more as a text search, which finds
-printings with another printed name (S.H.I.E.L.D. Spy Satellite is Fellwar
-Stone); those are cached under the name you used.
+The cache is tools/card_cache.json. Cards are looked up by name 70 at a time
+(Scryfall's /cards/collection). A name Scryfall doesn't know is tried once
+more as a text search, which finds printings with another printed name
+(S.H.I.E.L.D. Spy Satellite is Fellwar Stone); those are cached under the
+name you used. Only the Python standard library.
+
+Typical use:
+
+    cards = scryfall.lookup(["Sol Ring", "Command Tower"])
+    cards["Sol Ring"]["mana_cost"]          # "{1}"
 """
+
 import datetime
 import json
-import re
 import os
+import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable, Iterable, Iterator
+from typing import Any
+
+# One card's data as slim() keeps it: name, mana_cost, cmc, type_line,
+# oracle_text, faces, layout, power, colors, produced_mana and so on.
+Card = dict[str, Any]
+Log = Callable[[str], object]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "card_cache.json")
 API = "https://api.scryfall.com"
-HEADERS = {"Accept": "application/json", "User-Agent": "commander-land-sim/1.0"}
-
-
+HEADERS = {
+    "Accept": "application/json",
+    "User-Agent": "commander-land-sim/1.0",
+}
 RETRIES = 5
+BATCH = 70  # names per /cards/collection request (Scryfall allows 75)
 
 
-def _get(url, body=None):
+class UnreachableError(Exception):
+    """Scryfall couldn't be reached (no internet, or Scryfall is down)."""
+
+
+def get_json(url: str, body: object = None) -> Any:
+    """Fetches one Scryfall API page.
+
+    Waits and retries when Scryfall says too many requests (429) or the
+    connection drops, and waits 120 ms after every request, as Scryfall asks.
+
+    Args:
+        url: The full API address.
+        body: Sent as JSON with a POST if given.
+
+    Returns:
+        The decoded JSON, or None if Scryfall answers 404 (no such card).
+
+    Raises:
+        urllib.error.URLError: The connection still fails after the retries.
+    """
     headers = dict(HEADERS)
     data = None
     if body is not None:
@@ -43,30 +77,65 @@ def _get(url, body=None):
             if error.code != 429 or attempt == RETRIES:
                 raise
             wait = error.headers.get("Retry-After") if error.headers else None
-            time.sleep(float(wait) if wait and wait.replace(".", "", 1).isdigit()
-                       else 2 ** attempt)
-        except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
-            # A dropped or reset connection is usually gone a moment later; no
-            # internet at all still fails after the retries (lookup reports it).
+            if wait and wait.replace(".", "", 1).isdigit():
+                time.sleep(float(wait))
+            else:
+                time.sleep(2**attempt)
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            # A dropped or reset connection is usually gone a moment later;
+            # no internet at all still fails after the retries (lookup
+            # reports it).
             if attempt >= 2:
                 raise
             time.sleep(1 + 2 * attempt)
         finally:
-            time.sleep(0.12)    # Scryfall asks for 50-100 ms between requests
+            time.sleep(0.12)  # Scryfall asks for 50-100 ms between requests
+    raise AssertionError("unreachable: the last attempt returns or raises")
 
 
-def slim(card):
-    """The fields the classifier and sims use."""
+def search(query: str) -> Iterator[Card]:
+    """Yields every card a Scryfall search finds, page by page, in name order.
+
+    Args:
+        query: Scryfall search syntax, such as "banned:commander".
+
+    Yields:
+        Each card as Scryfall sends it (not slimmed).
+    """
+    url: str | None = (
+        f"{API}/cards/search?unique=cards&order=name&q="
+        + urllib.parse.quote(query)
+    )
+    while url:
+        page = get_json(url) or {}
+        yield from page.get("data", [])
+        url = page.get("next_page")
+
+
+def slim(card: Card) -> Card:
+    """Keeps the fields the classifier and sims use.
+
+    Args:
+        card: A card as Scryfall sends it.
+
+    Returns:
+        The card with only those fields. A Secret Lair reversible printing
+        (the same card on both sides) is read as its front face.
+    """
     faces = card.get("card_faces") or [card]
     if card.get("layout") == "reversible_card":
-        # A Secret Lair printing with the same card on both sides ("Okaun,
-        # Eye of Chaos // Okaun, Eye of Chaos"): read it as its front face,
-        # which holds the mana value, power and colors.
-        front = dict(faces[0], layout="normal",
-                     legalities=card.get("legalities"), released_at=card.get("released_at"),
-                     color_identity=card.get("color_identity", []),
-                     game_changer=card.get("game_changer", False),
-                     produced_mana=faces[0].get("produced_mana") or card.get("produced_mana", []))
+        # "Okaun, Eye of Chaos // Okaun, Eye of Chaos": the front face holds
+        # the mana value, power and colors.
+        front = dict(
+            faces[0],
+            layout="normal",
+            legalities=card.get("legalities"),
+            released_at=card.get("released_at"),
+            color_identity=card.get("color_identity", []),
+            game_changer=card.get("game_changer", False),
+            produced_mana=faces[0].get("produced_mana")
+            or card.get("produced_mana", []),
+        )
         front.pop("card_faces", None)
         return slim(front) | {"layout": "reversible_card"}
     return {
@@ -77,12 +146,18 @@ def slim(card):
         or " // ".join(face.get("type_line", "") for face in faces),
         "oracle_text": card.get("oracle_text")
         or " // ".join(face.get("oracle_text", "") for face in faces),
-        "faces": [{"type_line": face.get("type_line", ""),
-                   "oracle_text": face.get("oracle_text", ""),
-                   "mana_cost": face.get("mana_cost", ""),
-                   "power": face.get("power")} for face in faces],
+        "faces": [
+            {
+                "type_line": face.get("type_line", ""),
+                "oracle_text": face.get("oracle_text", ""),
+                "mana_cost": face.get("mana_cost", ""),
+                "power": face.get("power"),
+            }
+            for face in faces
+        ],
         "layout": card.get("layout"),
-        "power": card.get("power"), "toughness": card.get("toughness"),
+        "power": card.get("power"),
+        "toughness": card.get("toughness"),
         "colors": card.get("colors") or faces[0].get("colors", []),
         "color_identity": card.get("color_identity", []),
         "produced_mana": card.get("produced_mana", []),
@@ -93,59 +168,102 @@ def slim(card):
     }
 
 
-def load_cache():
+def load_cache() -> dict[str, Card]:
+    """Returns the card cache, {name as looked up: card}."""
     if os.path.exists(CACHE):
         with open(CACHE, encoding="utf-8") as cache_file:
             return json.load(cache_file)
     return {}
 
 
-def save_cache(cache):
+def save_cache(cache: dict[str, Card]) -> None:
+    """Writes the card cache back to tools/card_cache.json."""
     with open(CACHE, "w", encoding="utf-8") as cache_file:
-        json.dump(cache, cache_file, indent=1, ensure_ascii=False, sort_keys=True)
+        json.dump(
+            cache, cache_file, indent=1, ensure_ascii=False, sort_keys=True
+        )
 
 
-class Unreachable(Exception):
-    """Scryfall couldn't be reached (no internet, or Scryfall is down)."""
+def lookup(
+    names: Iterable[str], offline: bool = False, log: Log = print
+) -> dict[str, Card]:
+    """Returns the card data for every name, fetching what the cache lacks.
 
+    Args:
+        names: Card names as the decklist spells them.
+        offline: Use the cache only; names it lacks are reported and skipped.
+        log: Where progress and problems are written.
 
-def lookup(names, offline=False, log=print):
-    """{name: card} for every name. Fetches what the cache lacks. Raises
-    Unreachable, after saving whatever it did fetch, if Scryfall can't be
-    reached."""
+    Returns:
+        {name: card} for every name found.
+
+    Raises:
+        UnreachableError: Scryfall can't be reached. Whatever was fetched
+            before that is saved to the cache first.
+    """
+    names = list(names)
     cache = load_cache()
     try:
         return _lookup(names, cache, offline, log)
-    except OSError as error:                 # no internet, DNS failure, Scryfall 5xx
+    except OSError as error:  # no internet, DNS failure, Scryfall 5xx
         save_cache(cache)
         reason = getattr(error, "reason", error)
         missing = sorted({name for name in names if name not in cache})
-        raise Unreachable(f"Couldn't reach Scryfall ({reason}). {len(missing)} of "
-                          f"{len(set(names))} cards aren't in the card cache yet.") from None
+        raise UnreachableError(
+            f"Couldn't reach Scryfall ({reason}). {len(missing)} of "
+            f"{len(set(names))} cards aren't in the card cache yet."
+        ) from None
 
 
-def stale(card, today=None):
-    """A cached card that's "not legal" and not yet released (or cached before
-    release dates were kept): a previewed card is "not legal" until its set
-    comes out, then Scryfall makes it legal. Fetched again so it catches up.
-    Never-legal cards (acorn, Alchemy) were released long ago and stay put."""
+def stale(card: Card, today: str | None = None) -> bool:
+    """Tells whether a cached card should be fetched again.
+
+    A previewed card is "not legal" until its set comes out, then Scryfall
+    makes it legal, so a not-legal card released today or later (or cached
+    before release dates were kept) is fetched again to catch up. Never-legal
+    cards (acorn, Alchemy) were released long ago and stay put. So do
+    reversible printings cached before slim() read them as their front face.
+
+    Args:
+        card: A card from the cache.
+        today: The date as YYYY-MM-DD; today's date if not given.
+
+    Returns:
+        True if the card should be fetched again.
+    """
     today = today or datetime.date.today().isoformat()
     if card.get("layout") == "reversible_card" and " // " in card["name"]:
-        return True       # cached before reversible cards were read as their front face
-    return card.get("commander_legal") == "not_legal" and (card.get("released_at") or today) >= today
+        return True
+    return (
+        card.get("commander_legal") == "not_legal"
+        and (card.get("released_at") or today) >= today
+    )
 
 
-def _lookup(names, cache, offline, log):
-    to_fetch = sorted({name for name in names if name not in cache
-                       or (not offline and stale(cache[name]))})
+def _lookup(
+    names: list[str], cache: dict[str, Card], offline: bool, log: Log
+) -> dict[str, Card]:
+    """Does lookup()'s work; the cache is filled in place."""
+    to_fetch = sorted(
+        {
+            name
+            for name in names
+            if name not in cache or (not offline and stale(cache[name]))
+        }
+    )
     if to_fetch and offline:
-        log(f"  Not in the card cache, skipped (--offline): {', '.join(to_fetch)}")
+        log(
+            "  Not in the card cache, skipped (--offline): "
+            + ", ".join(to_fetch)
+        )
         to_fetch = []
     missing = []
-    for start in range(0, len(to_fetch), 70):
-        batch = to_fetch[start:start + 70]
-        response = _get(f"{API}/cards/collection",
-                        {"identifiers": [{"name": name} for name in batch]})
+    for start in range(0, len(to_fetch), BATCH):
+        batch = to_fetch[start : start + BATCH]
+        response = get_json(
+            f"{API}/cards/collection",
+            {"identifiers": [{"name": name} for name in batch]},
+        )
         by_name = {}
         for found in response.get("data", []):
             card = slim(found)
@@ -153,27 +271,38 @@ def _lookup(names, cache, offline, log):
             front_face = card["name"].split(" // ")[0].lower()
             by_name.setdefault(front_face, card)
         for name in batch:
-            card = by_name.get(name.lower()) or by_name.get(name.split(" // ")[0].lower())
-            if card:
-                cache[name] = card
+            match = by_name.get(name.lower()) or by_name.get(
+                name.split(" // ")[0].lower()
+            )
+            if match:
+                cache[name] = match
             else:
                 missing.append(name)
     for name in missing:
-        # MTGO writes split cards "Fire/Ice"; Scryfall names them "Fire // Ice".
-        exact = re.sub(r"\s*/\s*", " // ", name) if "/" in name and "//" not in name else name
-        query = urllib.parse.quote(f'"{exact}"')
-        response = _get(f"{API}/cards/search?q={query}&unique=cards")
-        if response and response.get("total_cards") == 1:
-            card = slim(response["data"][0])
-            if card["name"].lower() != name.lower():
-                log(f"  {name!r} is read as {card['name']!r}")
-            cache[name] = card
-        else:
-            guess = _get(f"{API}/cards/named?fuzzy={urllib.parse.quote(name)}")
-            hint = f" (did you mean {guess['name']!r}?)" if guess else ""
-            log(f"  Scryfall doesn't know {name!r}: check the spelling{hint}")
+        _search_one(name, cache, log)
     if to_fetch:
         save_cache(cache)
         still_missing = [name for name in missing if name not in cache]
-        log(f"Fetched {len(to_fetch) - len(still_missing)} cards from Scryfall.")
+        log(
+            f"Fetched {len(to_fetch) - len(still_missing)} cards from Scryfall."
+        )
     return {name: cache[name] for name in names if name in cache}
+
+
+def _search_one(name: str, cache: dict[str, Card], log: Log) -> None:
+    """Finds a name the collection lookup didn't by an exact-name search."""
+    # MTGO writes split cards "Fire/Ice"; Scryfall names them "Fire // Ice".
+    exact = name
+    if "/" in name and "//" not in name:
+        exact = re.sub(r"\s*/\s*", " // ", name)
+    query = urllib.parse.quote(f'"{exact}"')
+    response = get_json(f"{API}/cards/search?q={query}&unique=cards")
+    if response and response.get("total_cards") == 1:
+        card = slim(response["data"][0])
+        if card["name"].lower() != name.lower():
+            log(f"  {name!r} is read as {card['name']!r}")
+        cache[name] = card
+        return
+    guess = get_json(f"{API}/cards/named?fuzzy={urllib.parse.quote(name)}")
+    hint = f" (did you mean {guess['name']!r}?)" if guess else ""
+    log(f"  Scryfall doesn't know {name!r}: check the spelling{hint}")

@@ -9,9 +9,9 @@ YouTube video. Each video gets its own folder with the sim, the experiment runne
 used in the edit. The root folder is the original land-count video. "bonus-NN-*" folders are the "You asked, we
 answered" videos.
 
-Simulators use only the Python standard library. Charts need `matplotlib` (headless, `Agg` backend). There is no test
-suite, linter config or build step; verify sim changes by running the CLI with a small `--games`. The exception is
-`python tools/tests/check.py` for the decklist reader and card sorter (below).
+Simulators use only the Python standard library. Charts need `matplotlib` (headless, `Agg` backend). There is no
+build step. Verify sim changes by running the CLI with a small `--games`; `python tools/tests/check.py` tests the
+decklist reader and card sorter (below). Lint and type settings are in `pyproject.toml` (see "Code style").
 
 ## Commands
 
@@ -28,6 +28,7 @@ python tools/tests/check.py                               # did a tools/ change 
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 cd sisko && python sisko.py deck --games 2000             # the one-real-deck sim (`cards` shows its card rules)
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
+python -m ruff format . && python -m ruff check . && python -m mypy   # style and types (root folder)
 ```
 
 The root `run_experiments.py` writes both `data/` and `charts/`; episode folders split this into
@@ -126,6 +127,39 @@ and then does nothing, so adding a card means writing its rule. It borrows only 
 
 **Shared table rules** (all episodes): commander in the command zone, 99-card library, London mulligan with the first
 mulligan free, everyone draws on turn 1. Departures from these are opt-in flags.
+
+## Code style
+
+New code follows the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html), which builds on
+PEP 8. `pyproject.toml` holds the settings and says why each ignored rule is ignored. The checks are ruff (format and
+lint: pycodestyle, pyflakes, import order, naming, Google-convention docstrings, type-hint presence, bugbear,
+pylint and more) and mypy. Neither is needed to run the sims (`python -m pip install ruff mypy`). All three commands
+above must pass before a commit.
+
+- **Scope.** The checks cover `analyze.py`, `tools/`, `sisko/` and `deck-check/`. The episode folders (and the
+  root's `landsim.py`/`run_experiments.py`) are excluded: they are the code each video was made with, kept as
+  published. A new episode folder should follow the style; remove it from `extend-exclude` when it's added.
+  mypy reads `curve.py` for how it's called but doesn't report errors inside it (`[[tool.mypy.overrides]]`).
+- **Layout.** 80 columns, formatted by `ruff format`. Long strings and regexes are split into adjacent literals.
+  A comment goes on its own line above the code it explains, not at the end of a wrapped line.
+- **Docstrings.** Every module, class and function has one. A one-line summary in the third person ("Sorts a
+  card into the sims' kinds."), a blank line, then `Args:`, `Returns:`, `Raises:` (and `Attributes:` on classes)
+  where they add something. A module docstring says what it's for and shows typical use; script docstrings are the
+  `--help` text, written for viewers (plain language, card examples).
+- **Types.** Every function is annotated (`X | None`, built-in generics, Python 3.10). Card data from Scryfall
+  is a plain dict with named aliases: `scryfall.Card`, `classify.Profile`/`Entry`/`Sorted`, `deckfile.ParsedList`
+  (a TypedDict), `legality.Lists`, `sisko.Result`. `Any` is allowed for raw JSON.
+- **Imports.** Import modules, not names (`from tools import classify`, `import curve`; then `classify.build`,
+  `curve.keep_rule`), except `typing` and `collections.abc`. Scripts that put a folder on `sys.path` first mark
+  the import that follows with `# noqa: E402`.
+- **Structure.** A function does one step and is named for it; `main()` reads the arguments and calls the steps
+  (see `analyze.py`: look up cards, report legality, report size, report sorting, write files). No module-level
+  work besides constants and loading a data file; scripts end with `if __name__ == "__main__": main()`.
+  Behavior lives in one place: the Scryfall client is `tools/scryfall.py` (`get_json`, `search`, `lookup`), not
+  a copy per script (`deck-check/` keeps its own, as the standalone earlier tool).
+- **Refactors keep the numbers.** A style change must not change any output. Record the scripts' output with
+  fixed seeds before (check.py, analyze.py on test decks, `sisko.py deck --json`, `deckcheck.py --json`) and
+  compare after; a sim's results only change in a commit that says so.
 
 ## Conventions
 

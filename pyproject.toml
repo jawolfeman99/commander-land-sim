@@ -1,0 +1,93 @@
+# Code style for this project: the Google Python Style Guide
+# (https://google.github.io/styleguide/pyguide.html), which builds on PEP 8,
+# checked with ruff (lint and format) and mypy (type hints). Neither is needed
+# to run the sims, which use only the Python standard library.
+#
+#     python -m pip install ruff mypy
+#     python -m ruff format .          # layout: line length, quotes, wrapping
+#     python -m ruff check .           # the style rules below
+#     python -m mypy                   # type hints
+#
+# The episode folders hold the code each video was made with. They are left
+# as they were published, so they are excluded; new code follows these rules.
+
+[project]
+name = "commander-land-sim"
+version = "1.0.0"
+description = "Monte Carlo goldfish sims for Magic: The Gathering Commander decks"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.ruff]
+line-length = 80                 # Google: 80 characters
+target-version = "py310"
+extend-exclude = [
+    "./landsim.py",
+    "./run_experiments.py",
+    "two-land-hand",
+    "ramp",
+    "card-draw",
+    "curve",
+    "slow-hand",
+    "solring",
+    "tapped",
+    "five-lands",
+    "bonus-01-turn3-commander",
+    "bonus-04-deck-thinning",
+    "missing-color",
+    "web",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",      # pycodestyle: PEP 8 layout
+    "F",           # pyflakes: unused names, undefined names
+    "I",           # import order: standard library, third party, this project
+    "N",           # PEP 8 naming
+    "D",           # docstrings, Google convention
+    "ANN",         # type hints on every function
+    "UP",          # modern syntax for Python 3.10
+    "B",           # likely bugs (mutable defaults, loop variables)
+    "SIM",         # simpler equivalents
+    "C4",          # comprehensions
+    "RET",         # return statements
+    "PIE", "PERF", # needless code, slow patterns
+    "PL",          # pylint
+    "RUF",         # ruff's own checks
+]
+ignore = [
+    # Complexity limits: the card sorter is a long list of Magic rules, one
+    # branch per rule; splitting it to meet a count would hide the order the
+    # rules are tried in.
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917",
+    "PLR2004",     # numbers like 99 cards and 7-card hands read best inline
+    "PLW0603",     # `global` for the card cache in sisko.py
+    "ANN401",      # JSON from Scryfall is typed Any: its shape varies by card
+    "RUF001", "RUF002", "RUF003",  # Magic text uses the em dash on purpose
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["tools"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: functions named for what they check, no Args sections needed.
+"tools/tests/*" = ["D103"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["analyze.py", "tools", "sisko", "deck-check"]
+mypy_path = ["curve", "sisko", "deck-check"]
+explicit_package_bases = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+
+# The episode engines (curve.py) are imported but kept as the videos
+# published them: check how they're called, not their own code.
+[[tool.mypy.overrides]]
+module = ["curve"]
+ignore_errors = true
