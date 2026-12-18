@@ -56,6 +56,7 @@ from typing import Any
 
 from tools import (
     classify,
+    console,
     deckfile,
     decklinks,
     html_report,
@@ -706,6 +707,7 @@ def read_decklist(deck: Deck) -> deckfile.ParsedList:
 
 def main() -> None:
     """Checks every deck asked for, one after another."""
+    console.utf8_output()
     args = parse_args()
     decks = plan_decks(args)
     problems: list[str] = []

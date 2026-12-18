@@ -42,6 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import analyze  # noqa: E402
 from tools import (  # noqa: E402
     classify,
+    console,
     deckfile,
     decklinks,
     legality,
@@ -858,6 +859,34 @@ def check_release_dates() -> int:
     return failures
 
 
+def check_console() -> int:
+    """Checks a card name prints on a Windows code page. Returns 1 if not.
+
+    Windows sends output that isn't going to a console window (a file, a
+    pipe, an IDE) through cp1252, which has no star: "46\u2605" in a
+    Moxfield line used to stop a whole run.
+    """
+    raw = io.BytesIO()
+    stream = io.TextIOWrapper(raw, encoding="cp1252")
+    saved = sys.stdout
+    sys.stdout = stream
+    try:
+        console.utf8_output()
+        print("Welcoming Vampire (PVOW) 46\u2605")
+        stream.flush()
+    except UnicodeEncodeError as error:
+        sys.stdout = saved
+        print(f"FAIL console: {error}")
+        return 1
+    finally:
+        sys.stdout = saved
+    if "\u2605" not in raw.getvalue().decode("utf-8"):
+        print("FAIL console: the star didn't come out as UTF-8")
+        return 1
+    print("console: a star prints on a cp1252 stream")
+    return 0
+
+
 def check_replay_guard() -> int:
     """Checks a runner that fails on averaged results gets its own row.
 
@@ -1273,6 +1302,7 @@ def check_decks(
 
 def main() -> None:
     """Runs every check; exits with 1 if any failed."""
+    console.utf8_output()
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -1309,6 +1339,7 @@ def main() -> None:
         + check_same_everywhere()
         + check_overrides()
         + check_release_dates()
+        + check_console()
         + check_replay_guard()
         + check_rules()
         + check_made_up_cards()

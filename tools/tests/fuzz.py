@@ -33,7 +33,13 @@ import traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
-from tools import classify, deckfile, decklinks, staging  # noqa: E402
+from tools import (  # noqa: E402
+    classify,
+    console,
+    deckfile,
+    decklinks,
+    staging,
+)
 
 # Longer than any line a real list has, so a slow regex shows.
 LONG = 20_000
@@ -164,6 +170,7 @@ def read_all(text: str) -> None:
 
 def main() -> None:
     """Reads every input; exits with 1 if one fails or is too slow."""
+    console.utf8_output()
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,

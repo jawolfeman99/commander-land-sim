@@ -8,7 +8,9 @@ Modules, in the order a deck passes through them:
     legality   flags banned cards and Game Changers, and the bracket
     run_sims   runs the deck through every episode folder's sim
 
-analyze.py at the project root ties them together.
+analyze.py at the project root ties them together. Alongside them:
+safe_write writes files that later runs depend on, and console makes every
+script's output UTF-8 so card names print on any console.
 """
 
 import os

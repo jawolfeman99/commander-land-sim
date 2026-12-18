@@ -19,7 +19,7 @@ from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from tools import safe_write, scryfall  # noqa: E402
+from tools import console, safe_write, scryfall  # noqa: E402
 
 PATH = os.path.join(HERE, "cards.json")
 
@@ -74,6 +74,7 @@ def list_names(path: str) -> list[str]:
 
 def main() -> None:
     """Fetches the named cards that cards.json doesn't have yet."""
+    console.utf8_output()
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,

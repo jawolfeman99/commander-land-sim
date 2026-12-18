@@ -18,8 +18,9 @@ and Windows, Python 3.10 and 3.13. Lint and type settings are in `pyproject.toml
 
 ## Commands
 
-Run everything from inside the folder in question (scripts import their siblings by plain module name). On this
-Windows machine use `python` where the docs say `python3`.
+Run everything from inside the folder in question (scripts import their siblings by plain module name). On
+Windows use `py` (the Python launcher) where the docs say `python3`: `python` can be the Microsoft
+Store's stand-in, which only offers to install Python.
 
 ```
 python landsim.py --lands 36 --rocks 6 --draw 3          # root sim (flags, no subcommand)

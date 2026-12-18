@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 import sisko  # noqa: E402
-from tools import classify, run_sims  # noqa: E402
+from tools import classify, console, run_sims  # noqa: E402
 
 # How the earlier sims' card kinds map onto this list.
 SOL = ["Sol Ring"]
@@ -147,6 +147,7 @@ def sisko_question(
 
 def main() -> None:
     """Runs every sim on the list and writes data/other_sims.csv."""
+    console.utf8_output()
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,

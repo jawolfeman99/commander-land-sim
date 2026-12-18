@@ -47,7 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "curve"))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import curve  # noqa: E402
-from tools import classify, deckfile, scryfall  # noqa: E402
+from tools import classify, console, deckfile, scryfall  # noqa: E402
 
 # A deck in the sim's terms: lands, tapped, fetches, ramp, draw, curve.
 Parts = tuple[
@@ -384,6 +384,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> None:
     """Reads the list, sorts it, plays it and prints the report."""
+    console.utf8_output()
     args = parse_args(argv)
     parsed = read_deck(args.deck)
     names = deckfile.all_names(parsed)

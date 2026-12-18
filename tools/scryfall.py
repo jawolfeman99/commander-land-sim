@@ -44,6 +44,9 @@ RETRIES = 5
 CONNECTION_RETRIES = 2
 # Seconds to wait for an answer.
 TIMEOUT = 30
+# Longest wait, in seconds, that a "too many requests" answer can ask for: a
+# broken Retry-After header mustn't stall a run for hours.
+MAX_RETRY_WAIT = 60
 # Seconds between requests: Scryfall asks for 50-100 ms.
 PAUSE = 0.12
 BATCH = 70  # names per /cards/collection request (Scryfall allows 75)
@@ -98,7 +101,7 @@ def get_json(url: str, body: object = None) -> Any:
                 raise
             wait = error.headers.get("Retry-After") if error.headers else None
             if wait and wait.replace(".", "", 1).isdigit():
-                time.sleep(float(wait))
+                time.sleep(min(float(wait), MAX_RETRY_WAIT))
             else:
                 time.sleep(2**attempt)
         except (urllib.error.URLError, ConnectionError, TimeoutError):

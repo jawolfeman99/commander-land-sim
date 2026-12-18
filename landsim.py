@@ -37,9 +37,9 @@ def build_deck(lands, rocks=0, draw=0):
 
 def keep_hand(hand, cards_to_bottom):
     """Mulligan policy. Looser the more cards you'd go down.
-    Counts the hand after the cards you'll bottom are chosen, roughly:
+    Counts the seven cards you see, before you choose what to bottom:
     7 cards kept: 3-5 lands, or 2 lands plus a rock.
-    6 cards kept: 2-5 lands.
+    6 cards kept: 2-6 lands (a sixth land goes to the bottom).
     5 or fewer:   keep anything with at least 1 land.
     """
     lands = hand.count(LAND)

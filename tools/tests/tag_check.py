@@ -29,7 +29,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from tools import classify, scryfall  # noqa: E402
+from tools import classify, console, scryfall  # noqa: E402
 
 OUT = os.path.join(HERE, "tag_check")
 TAGS = [
@@ -58,6 +58,7 @@ def tagged(tag: str) -> set[str]:
 
 def main() -> None:
     """Sorts every card, fetches the tags and writes the four lists."""
+    console.utf8_output()
     with gzip.open(
         os.path.join(HERE, "all_cards.json.gz"), "rt", encoding="utf-8"
     ) as packed:
