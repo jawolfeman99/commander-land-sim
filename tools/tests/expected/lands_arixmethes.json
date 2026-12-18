@@ -112,8 +112,12 @@
  "not_found": [],
  "not_legal": [],
  "not_modeled": {
+  "Aesi, Tyrant of Gyre Strait": "plays extra lands, which the sims don't, played as card draw only",
+  "Azusa, Lost but Seeking": "plays extra lands, which the sims don't, played as a plain spell",
   "Baldur's Gate": "land that makes more mana as the game goes on, played as 1 mana",
+  "Burgeoning": "plays extra lands, which the sims don't, played as a plain spell",
   "Crop Rotation": "finds lands in a way the sims don't play, played as a plain spell",
+  "Exploration": "plays extra lands, which the sims don't, played as a plain spell",
   "Reshape the Earth": "finds lands in a way the sims don't play, played as a plain spell",
   "Simic Growth Chamber": "land that makes 2 or more mana, played as 1 mana",
   "Temple of the False God": "land that makes 2 or more mana, played as 1 mana"

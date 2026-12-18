@@ -98,6 +98,7 @@
  "not_legal": [],
  "not_modeled": {
   "Cavern-Hoard Dragon": "makes Treasure, played as a plain spell",
+  "Dryad of the Ilysian Grove": "plays extra lands, which the sims don't, played as a plain spell",
   "Emrakul, the Exigent Doom": "makes mana by untapping lands, played as a plain spell",
   "Fanatic of Rhonas": "costs 2 and adds 4, played as a 1-mana creature that adds 1",
   "Goreclaw, Terror of Qal Sisma": "makes spells cheaper, played as a plain spell",

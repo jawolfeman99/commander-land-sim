@@ -7,17 +7,27 @@ tools/classify.py:
     python tools/tests/check.py              # compare with expected/
     python tools/tests/check.py --update     # accept the new results
     python tools/tests/check.py --save-cards # refresh cards.json from the cache
+    python tools/tests/check.py --save-all-cards  # refetch every card (a few minutes)
 
 Needs no internet: tools/tests/cards.json holds the Scryfall data of every
 card in decks/ (just the fields the sorter reads). Each test deck was sent in
 to catch a bug: the comments in CASES say which. When a check fails, read the
 diff: if the new sorting is right, run --update and commit expected/ with the
 code change.
+
+It also sorts every Commander-legal card (all_cards.json.gz, Scryfall data
+of the date inside) and compares with expected/all_cards.tsv, one line per
+card that isn't a plain spell: a rule change that re-sorts cards outside the
+test decks shows up here too.
 """
 import argparse
+import collections
+import gzip
 import json
 import os
 import sys
+import time
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
@@ -30,6 +40,10 @@ CARDS = os.path.join(HERE, "cards.json")
 # change when Wizards updates them. To test a newer list, copy
 # tools/card_lists.json here and --update.
 LISTS = os.path.join(HERE, "card_lists.json")
+# Every Commander-legal card, just what the sorter reads.
+ALL_CARDS = os.path.join(HERE, "all_cards.json.gz")
+ALL_EXPECTED = os.path.join(EXPECTED, "all_cards.tsv")
+ALL_FIELDS = ("name", "mana_cost", "cmc", "type_line", "oracle_text", "faces", "layout")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
@@ -158,6 +172,13 @@ CASES = {
     # Archmage's "look at the top two, put one into your hand" draws; Garruk
     # Wildspeaker's "untap two target lands" is mana the sims don't play.
     "planeswalkers": ("planeswalkers.txt", {}),
+    # Found by sorting every Commander card against Scryfall's tags: mana
+    # filters and land-color granters aren't ramp, Ether is one-shot, Scapeshift
+    # gains no lands (Planar Engineering does), draws that go to an opponent or
+    # replace a draw, "draw a card for each", impulse with a choice or "that
+    # many", Junk tokens, untapping a Forest, extra land drops, Lander tokens,
+    # lands put onto the battlefield (Cavalier of Thorns; not Erode's, for them).
+    "all_cards_finds": ("all_cards_finds.txt", {}),
     # A list that marks the commander with "(Commander)" after the set and
     # number; Universes Beyond names (Black Panther's Claws is Hammer of
     # Nazahn, Donnie's Bo is Shadowspear, Volcano of Roku's Island is
@@ -341,15 +362,87 @@ def differences(expected, actual):
     return lines
 
 
+def save_all_cards():
+    """Fetch every Commander-legal card from Scryfall (about 190 pages)."""
+    url = f"{scryfall.API}/cards/search?unique=cards&order=name&q=" + urllib.parse.quote("f:commander")
+    found = {}
+    while url:
+        page = scryfall._get(url)
+        for card in page["data"]:
+            card = scryfall.slim(card)
+            found[card["name"]] = {field: card.get(field) for field in ALL_FIELDS}
+        url = page.get("next_page")
+        time.sleep(0.1)                       # Scryfall asks for 50-100 ms between requests
+    data = json.dumps({"date": time.strftime("%Y-%m-%d"), "cards": found}, ensure_ascii=False,
+                      sort_keys=True, separators=(",", ":")).encode("utf-8")
+    with open(ALL_CARDS, "wb") as out, gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as packed:
+        packed.write(data)
+    print(f"wrote {len(found)} cards to {os.path.relpath(ALL_CARDS)}")
+
+
+def sort_every_card():
+    """{name: "kind<TAB>note"} for every card that isn't a plain spell."""
+    with gzip.open(ALL_CARDS, "rt", encoding="utf-8") as packed:
+        cards = json.load(packed)["cards"]
+    result = {}
+    for name, card in cards.items():
+        kind = classify.classify_card(card)["kind"]
+        note = classify.not_modeled(card, kind)
+        if kind != "spell" or note:
+            result[name] = f"{kind}\t{note}"
+    return result, len(cards)
+
+
+def check_every_card(update):
+    """Compare every card's sorting with expected/all_cards.tsv. Returns 1 if it changed."""
+    if not os.path.exists(ALL_CARDS):
+        print("every card: skipped (no all_cards.json.gz; make it with --save-all-cards)")
+        return 0
+    actual, total = sort_every_card()
+    if update or not os.path.exists(ALL_EXPECTED):
+        with open(ALL_EXPECTED, "w", encoding="utf-8", newline="\n") as out:
+            out.write("".join(f"{name}\t{line}\n" for name, line in sorted(actual.items())))
+        print(f"saved  every card ({total} cards, {len(actual)} not plain spells)")
+        return 0
+    expected = {}
+    with open(ALL_EXPECTED, encoding="utf-8") as saved:
+        for line in saved:
+            name, _, rest = line.rstrip("\n").partition("\t")
+            expected[name] = rest
+    plain = "spell\t"
+    changed = sorted(name for name in set(expected) | set(actual)
+                     if expected.get(name, plain) != actual.get(name, plain))
+    if not changed:
+        print(f"every card: {total} sorted as before")
+        return 0
+    def show(line):
+        kind, _, note = line.partition("\t")
+        return kind + (f" ({note})" if note else "")
+    moves = collections.Counter(f"{expected.get(name, plain).split(chr(9))[0]} -> "
+                                f"{actual.get(name, plain).split(chr(9))[0]}" for name in changed)
+    print(f"FAIL   every card: {len(changed)} of {total} cards sorted differently: "
+          + ", ".join(f"{move} {count}" for move, count in moves.most_common()))
+    for name in changed[:40]:
+        print(f"    {name}: {show(expected.get(name, plain))} -> {show(actual.get(name, plain))}")
+    if len(changed) > 40:
+        print(f"    ... and {len(changed) - 40} more")
+    return 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--update", action="store_true", help="accept the current results")
     parser.add_argument("--save-cards", action="store_true",
                         help="rebuild cards.json from the Scryfall cache")
+    parser.add_argument("--save-all-cards", action="store_true",
+                        help="refetch every Commander-legal card from Scryfall into "
+                             "all_cards.json.gz (a few minutes)")
     args = parser.parse_args()
     if args.save_cards:
         save_cards()
+    if args.save_all_cards:
+        save_all_cards()
     with open(CARDS, encoding="utf-8") as cards_file:
         cards = json.load(cards_file)
     with open(LISTS, encoding="utf-8") as lists_file:
@@ -424,6 +517,7 @@ def main():
                 print("    " + line)
         else:
             print(f"ok     {case}")
+    failures += check_every_card(args.update)
     if failures:
         print(f"\n{failures} failed. If the new results are right: "
               f"python tools/tests/check.py --update")

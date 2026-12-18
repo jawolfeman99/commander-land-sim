@@ -122,6 +122,7 @@
  "not_legal": [],
  "not_modeled": {
   "Black Market Connections": "makes Treasure, played as card draw only",
+  "Captain Kathryn Janeway": "plays extra lands, which the sims don't, played as a plain spell",
   "Chromatic Lantern": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Commander's Sphere": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Cryptolith Rite": "makes mana in a way the sims don't play, played as a plain spell",

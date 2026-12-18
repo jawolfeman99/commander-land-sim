@@ -777,6 +777,27 @@
   "released_at": null,
   "type_line": "Legendary Artifact Creature — Toy"
  },
+ "Arbor Elf": {
+  "cmc": 1.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{G}",
+    "oracle_text": "{T}: Untap target Forest.",
+    "type_line": "Creature — Elf Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "name": "Arbor Elf",
+  "oracle_text": "{T}: Untap target Forest.",
+  "produced_mana": [],
+  "released_at": null,
+  "type_line": "Creature — Elf Druid"
+ },
  "Arcane Denial": {
   "cmc": 2.0,
   "color_identity": [
@@ -1745,6 +1766,27 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Land"
+ },
+ "Beamsaw Prospector": {
+  "cmc": 2.0,
+  "color_identity": [
+   "B"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{B}",
+    "oracle_text": "When this creature dies, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+    "type_line": "Creature — Human Artificer"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{B}",
+  "name": "Beamsaw Prospector",
+  "oracle_text": "When this creature dies, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\")",
+  "produced_mana": [],
+  "released_at": "2025-08-01",
+  "type_line": "Creature — Human Artificer"
  },
  "Bear Umbra": {
   "cmc": 4.0,
@@ -3334,6 +3376,27 @@
   "released_at": null,
   "type_line": "Enchantment"
  },
+ "Cavalier of Thorns": {
+  "cmc": 5.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}{G}{G}",
+    "oracle_text": "Reach\nWhen this creature enters, reveal the top five cards of your library. Put a land card from among them onto the battlefield and the rest into your graveyard.\nWhen this creature dies, you may exile it. If you do, put another target card from your graveyard on top of your library.",
+    "type_line": "Creature — Elemental Knight"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}{G}",
+  "name": "Cavalier of Thorns",
+  "oracle_text": "Reach\nWhen this creature enters, reveal the top five cards of your library. Put a land card from among them onto the battlefield and the rest into your graveyard.\nWhen this creature dies, you may exile it. If you do, put another target card from your graveyard on top of your library.",
+  "produced_mana": [],
+  "released_at": "2026-01-23",
+  "type_line": "Creature — Elemental Knight"
+ },
  "Cavern of Souls": {
   "cmc": 0.0,
   "color_identity": [],
@@ -3429,6 +3492,31 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Legendary Creature — Human Wizard"
+ },
+ "Celestial Prism": {
+  "cmc": 3.0,
+  "color_identity": [],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}",
+    "oracle_text": "{2}, {T}: Add one mana of any color.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}",
+  "name": "Celestial Prism",
+  "oracle_text": "{2}, {T}: Add one mana of any color.",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "released_at": "1995-04-01",
+  "type_line": "Artifact"
  },
  "Cemetery Prowler": {
   "cmc": 3.0,
@@ -3994,6 +4082,27 @@
   "released_at": null,
   "type_line": "Instant"
  },
+ "Collective Unconscious": {
+  "cmc": 6.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{4}{G}{G}",
+    "oracle_text": "Draw a card for each creature you control.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}",
+  "name": "Collective Unconscious",
+  "oracle_text": "Draw a card for each creature you control.",
+  "produced_mana": [],
+  "released_at": "2017-06-09",
+  "type_line": "Sorcery"
+ },
  "Collective Voyage": {
   "cmc": 1.0,
   "color_identity": [
@@ -4440,6 +4549,27 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Sorcery"
+ },
+ "Crimson Caravaneer": {
+  "cmc": 3.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Double strike, trample\nWhenever this creature deals combat damage to a player, create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+    "type_line": "Creature — Human Scout"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Crimson Caravaneer",
+  "oracle_text": "Double strike, trample\nWhenever this creature deals combat damage to a player, create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")",
+  "produced_mana": [],
+  "released_at": "2024-03-08",
+  "type_line": "Creature — Human Scout"
  },
  "Crop Rotation": {
   "cmc": 1.0,
@@ -5850,6 +5980,27 @@
   "released_at": null,
   "type_line": "Creature — Human Wizard"
  },
+ "Dream Pillager": {
+  "cmc": 7.0,
+  "color_identity": [
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{5}{R}{R}",
+    "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, exile that many cards from the top of your library. Until end of turn, you may cast spells from among those exiled cards.",
+    "type_line": "Creature — Dragon"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{R}{R}",
+  "name": "Dream Pillager",
+  "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, exile that many cards from the top of your library. Until end of turn, you may cast spells from among those exiled cards.",
+  "produced_mana": [],
+  "released_at": "2022-06-10",
+  "type_line": "Creature — Dragon"
+ },
  "Dreamroot Cascade": {
   "cmc": 0.0,
   "color_identity": [
@@ -6719,6 +6870,27 @@
   "released_at": null,
   "type_line": "Legendary Creature — Moonfolk Monk // Legendary Enchantment"
  },
+ "Erode": {
+  "cmc": 1.0,
+  "color_identity": [
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{W}",
+    "oracle_text": "Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{W}",
+  "name": "Erode",
+  "oracle_text": "Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "produced_mana": [],
+  "released_at": "2026-04-24",
+  "type_line": "Instant"
+ },
  "Esika's Chariot": {
   "cmc": 4.0,
   "color_identity": [
@@ -6808,6 +6980,29 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Creature — Human Shaman"
+ },
+ "Ether": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "{T}, Exile this artifact: Add {U}. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Ether",
+  "oracle_text": "{T}, Exile this artifact: Add {U}. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+  "produced_mana": [
+   "U"
+  ],
+  "released_at": "2025-06-13",
+  "type_line": "Artifact"
  },
  "Ethereal Armor": {
   "cmc": 1.0,
@@ -7585,6 +7780,30 @@
   "released_at": null,
   "type_line": "Instant // Instant"
  },
+ "Fire Sprites": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G",
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "Flying\n{G}, {T}: Add {R}.",
+    "type_line": "Creature — Faerie"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Fire Sprites",
+  "oracle_text": "Flying\n{G}, {T}: Add {R}.",
+  "produced_mana": [
+   "R"
+  ],
+  "released_at": "2009-09-07",
+  "type_line": "Creature — Faerie"
+ },
  "Fire/Ice": {
   "cmc": 4.0,
   "color_identity": [
@@ -7611,6 +7830,28 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Instant // Instant"
+ },
+ "Fireglass Mentor": {
+  "cmc": 2.0,
+  "color_identity": [
+   "B",
+   "R"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{B}{R}",
+    "oracle_text": "At the beginning of your second main phase, if an opponent lost life this turn, exile the top two cards of your library. Choose one of them. Until end of turn, you may play that card.",
+    "type_line": "Creature — Lizard Warlock"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{B}{R}",
+  "name": "Fireglass Mentor",
+  "oracle_text": "At the beginning of your second main phase, if an opponent lost life this turn, exile the top two cards of your library. Choose one of them. Until end of turn, you may play that card.",
+  "produced_mana": [],
+  "released_at": "2024-08-02",
+  "type_line": "Creature — Lizard Warlock"
  },
  "Flamebraider": {
   "cmc": 2.0,
@@ -9670,6 +9911,28 @@
   "released_at": null,
   "type_line": "Artifact Creature — Construct"
  },
+ "Harbor Guardian": {
+  "cmc": 4.0,
+  "color_identity": [
+   "U",
+   "W"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{W}{U}",
+    "oracle_text": "Reach (This creature can block creatures with flying.)\nWhenever this creature attacks, defending player may draw a card.",
+    "type_line": "Creature — Gargoyle"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{W}{U}",
+  "name": "Harbor Guardian",
+  "oracle_text": "Reach (This creature can block creatures with flying.)\nWhenever this creature attacks, defending player may draw a card.",
+  "produced_mana": [],
+  "released_at": "1996-10-08",
+  "type_line": "Creature — Gargoyle"
+ },
  "Hardened Scales": {
   "cmc": 1.0,
   "color_identity": [
@@ -10639,6 +10902,27 @@
   "released_at": null,
   "type_line": "Land — Plains Swamp Forest"
  },
+ "Indentured Djinn": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{U}{U}",
+    "oracle_text": "Flying\nWhen this creature enters, each other player may draw up to three cards.",
+    "type_line": "Creature — Djinn"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}{U}",
+  "name": "Indentured Djinn",
+  "oracle_text": "Flying\nWhen this creature enters, each other player may draw up to three cards.",
+  "produced_mana": [],
+  "released_at": "1999-10-04",
+  "type_line": "Creature — Djinn"
+ },
  "Inexorable Tide": {
   "cmc": 5.0,
   "color_identity": [
@@ -11262,6 +11546,33 @@
   "released_at": null,
   "type_line": "Legendary Creature — Human Wizard"
  },
+ "Joiner Adept": {
+  "cmc": 2.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{G}",
+    "oracle_text": "Lands you control have \"{T}: Add one mana of any color.\"",
+    "type_line": "Creature — Elf Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{G}",
+  "name": "Joiner Adept",
+  "oracle_text": "Lands you control have \"{T}: Add one mana of any color.\"",
+  "produced_mana": [
+   "B",
+   "G",
+   "R",
+   "U",
+   "W"
+  ],
+  "released_at": "2007-07-13",
+  "type_line": "Creature — Elf Druid"
+ },
  "Jolrael, Mwonvuli Recluse": {
   "cmc": 2.0,
   "color_identity": [
@@ -11472,6 +11783,29 @@
   ],
   "released_at": null,
   "type_line": "Legendary Land"
+ },
+ "Karametra's Acolyte": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{3}{G}",
+    "oracle_text": "{T}: Add an amount of {G} equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+    "type_line": "Creature — Human Druid"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{G}",
+  "name": "Karametra's Acolyte",
+  "oracle_text": "{T}: Add an amount of {G} equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+  "produced_mana": [
+   "G"
+  ],
+  "released_at": "2013-09-27",
+  "type_line": "Creature — Human Druid"
  },
  "Kardur, Doomscourge": {
   "cmc": 4.0,
@@ -12510,6 +12844,27 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Legendary Creature — Human Artificer"
+ },
+ "Lost Legacy": {
+  "cmc": 3.0,
+  "color_identity": [
+   "B"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{1}{B}{B}",
+    "oracle_text": "Choose a nonartifact, nonland card name. Search target player's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{B}{B}",
+  "name": "Lost Legacy",
+  "oracle_text": "Choose a nonartifact, nonland card name. Search target player's graveyard, hand, and library for any number of cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.",
+  "produced_mana": [],
+  "released_at": "2016-09-30",
+  "type_line": "Sorcery"
  },
  "Lost in the Maze": {
   "cmc": 2.0,
@@ -17891,6 +18246,27 @@
   "released_at": null,
   "type_line": "Creature — Snake Shaman"
  },
+ "Sakura-Tribe Scout": {
+  "cmc": 1.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{G}",
+    "oracle_text": "{T}: You may put a land card from your hand onto the battlefield.",
+    "type_line": "Creature — Snake Shaman Scout"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "name": "Sakura-Tribe Scout",
+  "oracle_text": "{T}: You may put a land card from your hand onto the battlefield.",
+  "produced_mana": [],
+  "released_at": null,
+  "type_line": "Creature — Snake Shaman Scout"
+ },
  "Sapphire Medallion": {
   "cmc": 2.0,
   "color_identity": [],
@@ -18000,6 +18376,27 @@
   "produced_mana": [],
   "released_at": null,
   "type_line": "Land"
+ },
+ "Scapeshift": {
+  "cmc": 4.0,
+  "color_identity": [
+   "G"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{G}{G}",
+    "oracle_text": "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{G}{G}",
+  "name": "Scapeshift",
+  "oracle_text": "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
+  "produced_mana": [],
+  "released_at": null,
+  "type_line": "Sorcery"
  },
  "Scattered Groves": {
   "cmc": 0.0,
@@ -24950,6 +25347,27 @@
   ],
   "released_at": null,
   "type_line": "Land"
+ },
+ "Words of Wind": {
+  "cmc": 3.0,
+  "color_identity": [
+   "U"
+  ],
+  "commander_legal": "legal",
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "{1}: The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.",
+    "type_line": "Enchantment"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Words of Wind",
+  "oracle_text": "{1}: The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.",
+  "produced_mana": [],
+  "released_at": "2002-10-07",
+  "type_line": "Enchantment"
  },
  "World War Hulk": {
   "cmc": 5.0,

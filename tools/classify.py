@@ -82,8 +82,10 @@ def number(words):
 
 # Who draws, when it isn't you: "its controller may draw up to two cards"
 # (Arcane Denial), "each opponent draws a card".
-SOMEONE_ELSE = re.compile(r"\b(?:opponents?|controller|owner|that player|they|those players)"
-                          r"(?: may)? *$")
+SOMEONE_ELSE = re.compile(r"\b(?:opponents?|controller|owner|that player|they|those players|"
+                          r"defending player|each other player)(?: may)?"
+                          # Lost Legacy: "that player shuffles, then draws"
+                          r"(?: [a-z]+,? then)? *$")
 
 
 def counts(pattern, text, yours=False):
@@ -103,6 +105,16 @@ def cards_drawn(text):
 def cards_kept(text):
     """The most cards one "put N of them into your hand" keeps (0 if none)."""
     return max(counts(rf"\bput ({COUNT}) of them into your hand", text), default=0)
+
+
+def lands_sacrificed(text):
+    """Lands a spell sacrifices to find lands: Crop Rotation 1, Planar
+    Engineering 2 (for four: still ramp), Scapeshift "any number" (counted as
+    all it finds: no gain)."""
+    found = re.search(rf"sacrifice (an?|any number of|{COUNT}) (?:\w+ )?lands?\b", text)
+    if not found:
+        return 0
+    return 99 if found.group(1) == "any number of" else (number(found.group(1)) or 1)
 
 
 def lands_searched(text):
@@ -172,6 +184,9 @@ def text_of(card):
 # Tracker's investigate) is a card for {2}; the monarch draws each end step.
 SPELLED_OUT = [
     (r"\binvestigates?\b", "draw a card"),
+    # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
+    # library. You may play that card this turn", impulse draw for later.
+    (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
     (r"\byou become the monarch\b",
      "you become the monarch. at the beginning of your end step, draw a card"),
 ]
@@ -181,15 +196,20 @@ SPELLED_OUT = [
 # Until the end of your next turn, you may play those cards" (Light Up the
 # Stage, Outpost Siege, Laelia). A goldfish plays them like drawn cards. Only
 # your own library: "each opponent's library" is stealing, not drawing.
-IMPULSE = re.compile(r"\bexile the top (card|(" + COUNT + r") cards) of your library"
-                     r"(?: face down)?\.\s*[^.]*?\byou may (?:play|cast) "
+# Also with a choice in between (Jaya, Fiery Negotiator: "Exile the top two
+# cards of your library. Choose one of them. You may play that card this
+# turn") or a count from the game (Dream Pillager: "exile that many cards").
+IMPULSE = re.compile(r"\bexile the top (card|(that many|" + COUNT + r") cards) of your library"
+                     r"(?: face down)?\.\s*(choose one of them\.\s*)?[^.]*?\byou may (?:play|cast) "
                      r"(one of (?:them|those cards)|that card|those cards|them|it|"
                      r"cards exiled this way)[^.]*")
 
 
 def impulse_as_draw(match):
-    if match.group(1) == "card" or match.group(3).startswith("one of"):
+    if match.group(1) == "card" or match.group(3) or match.group(4).startswith("one of"):
         return "draw a card"
+    if match.group(2) == "that many":
+        return "draw that many cards"
     return f"draw {match.group(2)} cards"
 
 
@@ -238,6 +258,26 @@ def abilities(text):
     return result
 
 
+def mana_in(cost):
+    """Mana symbols in a cost: "{2}{g}, {t}" is 3."""
+    return sum(int(symbol) if symbol.isdigit() else 1
+               for symbol in re.findall(r"\{([0-9]+|[wubrgcs](?:/[wubrgp2])?)\}", cost))
+
+
+def is_filter(ability):
+    """A mana ability that spends as much as it makes ("{2}, {T}: Add one mana
+    of any color": Celestial Prism) or gives lands another color (Joiner Adept)."""
+    cost, _, effect = ability.partition(":")
+    made = mana_made(effect)
+    return bool(made and mana_in(cost) >= made) or bool(re.search(r'\blands\b[^"]*\bhave "', ability))
+
+
+def only_fixes_colors(text):
+    """Every ability that adds mana is a filter."""
+    adding = [ability for ability in abilities(text) if re.search(r"\badd\b", ability)]
+    return bool(adding) and all(is_filter(ability) for ability in adding)
+
+
 def lasting_mana(text):
     """True when a {T} mana ability can be used every turn on most spells.
     Not: sacrificing something for it (Generator Servant, Orcish Lumberjack:
@@ -248,7 +288,13 @@ def lasting_mana(text):
         if not MANA_ABILITY.search(ability):
             continue
         cost = ability.split(":")[0]
-        if "sacrifice" in cost:
+        if "sacrifice" in cost or "exile this" in cost:     # Ether: one burst
+            continue
+        # A filter: "{2}, {T}: Add one mana" (Celestial Prism, Mana Cylix,
+        # Fire Sprites) spends as much as it makes; lands that tap for any color
+        # (Joiner Adept, Toxicrene) make no more mana than before. Mana that
+        # can't be counted ("add {G} for each", Nyx Lotus) isn't a filter.
+        if is_filter(ability):
             continue
         if "doesn't untap during your untap step" in text:
             continue                         # Mana Vault, Grim Monolith: one burst
@@ -374,7 +420,8 @@ def classify_card(card):
     # Land ramp: cheap, and not a swap (Crop Rotation sacrifices a land to cast).
     if is_instant_or_sorcery and LAND_SEARCH.search(text) and "onto the battlefield" in text \
             and mana_value <= 4 \
-            and not re.search(r"sacrifice an? (?:\w+ )?land|return [^.]*lands? you control", text):
+            and lands_searched(text) > lands_sacrificed(text) \
+            and not re.search(r"return [^.]*lands? you control", text):
         if lands_searched(text) >= 2:
             return dict(result, kind="cultivate", why="land ramp, two lands or more")
         return dict(result, kind="growth", why="land ramp")
@@ -401,7 +448,9 @@ def classify_card(card):
     # card, each opponent mills two": Psychic Corrosion).
     # The trigger word stays: Faerie Mastermind's "Whenever an opponent draws
     # their second card each turn, you draw a card" still draws every turn.
-    text = re.sub(r"\b(whenever|when|if|each time)\b([^,.\n]*),",
+    # "The next time you would draw a card this turn, ... instead" (Words of
+    # Wind, Mangara's Tome) replaces a draw; it doesn't add one.
+    text = re.sub(r"\b(whenever|when|if|each time|the next time)\b([^,.\n]*),",
                   lambda clause: clause.group(1) + re.sub(r"\bdraws?\b", "[draw]", clause.group(2))
                   + ",", text)
     # Drawing more than you discard is still card draw: Focus the Mind's
@@ -424,7 +473,11 @@ def classify_card(card):
         # A draw inside quotes is an ability the spell hands to a creature for
         # a turn (Unnatural Moonrise), not a draw from casting it.
         text = re.sub(r'"[^"]*"', "", text)
-        if cards_drawn(text) >= 3 or re.search(r"\bdraws? cards equal to", text) \
+        # "Draw a card for each creature you control" (Collective Unconscious)
+        # is counted like "draw X cards".
+        if cards_drawn(text) >= 3 or any(
+                not SOMEONE_ELSE.search(text[max(0, match.start() - 30):match.start()])
+                for match in re.finditer(r"\bdraws? (?:cards equal to|a card for each)", text)) \
                 or (TOP_TO_HAND.search(text) and "repeat this process any number of times" in text):
             return dict(result, kind="draw3", why="draws three or more")
         if cards_drawn(text) == 2:
@@ -742,12 +795,24 @@ def not_modeled(card, kind):
             r"search your library for [^.]*\bland cards?\b[^.]*onto the battlefield", text):
         return f"finds lands in a way the sims don't play, played as {played_as}"
     # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
-    if re.search(r"\buntap (?:up to )?(?:" + COUNT + r" )?target lands?\b|\buntap all lands you "
-                 r"control\b", text):
+    if re.search(r"\buntap (?:up to )?(?:" + COUNT + r" )?target (?:basic )?(?:lands?|forests?|plains|"
+                 r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b", text):
         return f"makes mana by untapping lands, played as {played_as}"
+    # More land drops (Azusa, Burgeoning, Sakura-Tribe Scout) and Lander
+    # tokens (a basic land later, for {2}).
+    if re.search(r"\bplay an additional land|\bplay (?:two|three|any number of) additional lands|"
+                 r"put a land card from your hand onto the battlefield", text):
+        return f"plays extra lands, which the sims don't, played as {played_as}"
+    if re.search(r"\bcreate (?:a|an|one|two|\w+) lander tokens?", text):
+        return f"makes Lander tokens (a land later), played as {played_as}"
+    if kind not in ("growth", "cultivate") and any(
+            re.search(r"\bput (?:a|that|those|all|up to \w+|\w+) land cards?[^.]* onto the battlefield", s)
+            and not SOMEONE_ELSE.search(s.split("put")[0][-30:]) for s in re.split(r"[.\n]", text)):
+        return f"finds lands in a way the sims don't play, played as {played_as}"
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
-    # Guide from your hand) or a trigger (Carpet of Flowers).
-    if re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional)", text):
+    # Guide from your hand) or a trigger (Carpet of Flowers). Not a filter
+    # or a land that taps for another color: no more mana than before.
+    if not only_fixes_colors(text) and re.search(r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional)", text):
         return f"makes mana in a way the sims don't play, played as {played_as}"
     return ""
 

@@ -25,6 +25,7 @@ python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
 python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
+python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 cd sisko && python sisko.py deck --games 2000             # the one-real-deck sim (`cards` shows its card rules)
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
 ```
@@ -81,7 +82,10 @@ into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=..
 the video's duals-and-basics split. The classifier's rules are heuristics, and a fix for one card has broken others:
 `tools/tests/check.py` replays the test decks in `tools/tests/decks/` offline (card data in `tools/tests/cards.json`)
 against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
-new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`.
+new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`. It also
+sorts every Commander-legal card (`tools/tests/all_cards.json.gz`, refetched only with `--save-all-cards`) against
+`expected/all_cards.tsv`, so a rule fix that moves cards outside the test decks shows up. `tag_check.py` lists where
+the sorter and Scryfall's community tags disagree; the tags count looting and opponents' draws, so read, don't obey.
 Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
 fully read is reported as unknown and the color/size checks are skipped rather than guessed; `RULE_CASES` in
