@@ -18,6 +18,7 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py mydeck.txt --sims ramp tapped curve  # just these
     python3 analyze.py mydeck.txt --commander "Atraxa, Praetors' Voice"
     python3 analyze.py mydeck.txt --overrides fixes.txt     # fix the sorting
+    python3 analyze.py mydeck.txt --as "Exsanguinate=spell 6"  # ...one card
     python3 analyze.py mydeck.txt --classify-only           # sorting only
     python3 analyze.py mydeck.txt --refresh-lists           # re-fetch bans
 
@@ -38,9 +39,14 @@ inside it. Each folder holds:
     report.txt          what's printed on screen
     report.html         the same report as a page to open in a browser
 
+The first two answers play your whole deck: next to the videos' typical
+deck (36 lands, 8 ramp, 10 draw), then with 3 fewer to 3 more lands. The
+rest ask each video's question with your deck's numbers.
+
 The sorting is done by text rules, so check classification.csv. To fix a
 card, put a line like "Smothering Tithe = rock" in a text file and pass it
-with --overrides (see tools/classify.py for the kinds).
+with --overrides, or give it as --as "Smothering Tithe=rock" (see
+tools/classify.py for the kinds).
 
 Only the first run of a new deck needs internet. Python standard library
 only.
@@ -122,6 +128,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--overrides",
         help="file of 'Card Name = kind' lines (used for every deck checked)",
+    )
+    parser.add_argument(
+        "--as",
+        dest="as_",
+        action="append",
+        default=[],
+        metavar="NAME=KIND",
+        help='sort one card yourself, e.g. --as "Welcoming Vampire=value" or '
+        '--as "Exsanguinate=spell 6" (repeat as needed; one deck only)',
     )
     parser.add_argument(
         "--sims",
@@ -658,8 +673,8 @@ def check_options(args: argparse.Namespace, deck_count: int) -> None:
     """Stops before any deck is checked if an option can't be used.
 
     Raises:
-        SystemExit: --commander with several decks (it names one deck's
-            commander), or an overrides file that isn't there.
+        SystemExit: --commander or --as with several decks (they name one
+            deck's cards), or an overrides file that isn't there.
     """
     if args.commander and deck_count > 1:
         raise SystemExit(
@@ -667,6 +682,12 @@ def check_options(args: argparse.Namespace, deck_count: int) -> None:
             f"are being checked. Mark the commander in each list instead (a "
             f"'Commander' line above it, or *CMDR* after it), or check that "
             f"deck on its own."
+        )
+    if args.as_ and deck_count > 1:
+        raise SystemExit(
+            f"--as names one deck's cards, but {deck_count} decks are being "
+            f"checked. Put the fixes in a file for --overrides instead, or "
+            f"check that deck on its own."
         )
     if args.overrides and not os.path.isfile(args.overrides):
         raise SystemExit(
@@ -751,6 +772,38 @@ def skip_reason(error: BaseException) -> str:
     )
 
 
+def as_overrides(lines: list[str], names: list[str]) -> dict[str, str]:
+    """Reads --as "Name=kind" fixes into classify's overrides.
+
+    Args:
+        lines: "Name=kind" or "Name=spell 6", as given.
+        names: The deck's card names, to catch a misspelled name.
+
+    Returns:
+        {lowercase card name: "kind flags"}, as classify.build takes them.
+
+    Raises:
+        SystemExit: A line without "=", a name not in the deck, or a kind
+            the sims don't have.
+    """
+    overrides = {}
+    in_deck = {name.lower() for name in names}
+    for line in lines:
+        name, equals, spec = (part.strip() for part in line.rpartition("="))
+        if not equals or not name:
+            raise SystemExit(f"--as needs Name=kind, got '{line}'")
+        if name.lower() not in in_deck:
+            raise SystemExit(f"--as names '{name}', which isn't in the deck")
+        kind = (spec.lower().split() or [""])[0]
+        if kind not in classify.KINDS:
+            raise SystemExit(
+                f"--as {line}: the kind must be one of "
+                f"{', '.join(classify.KINDS)}"
+            )
+        overrides[name.lower()] = spec
+    return overrides
+
+
 def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     """Reads one deck, reports on it, runs the sims and writes the files."""
     log = Tee()
@@ -770,9 +823,9 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
             f"{parsed['commander_from']} line (it's out of A-Z order and every "
             f"card fits its colors). If that's wrong, use --commander."
         )
-    entries, deck_profile = classify.build(
-        parsed, cards, commander, classify.read_overrides(args.overrides)
-    )
+    overrides = classify.read_overrides(args.overrides)
+    overrides.update(as_overrides(args.as_, names))
+    entries, deck_profile = classify.build(parsed, cards, commander, overrides)
 
     log(f"Deck: {deck.label}")
     rules, legal = report_legality(

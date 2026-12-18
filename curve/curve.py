@@ -582,19 +582,22 @@ HAND_FILTERS = {
 
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
               seed=1, turns=TURNS, engine_early=True, hand=None, avg=None,
-              curve=None, random_search=False, cmdr_ability=None):
+              curve=None, random_search=False, cmdr_ability=None, tapped=0,
+              fetches=0):
     """Whole games with the mulligan rule. avg: target nonland average mana
     value (builds the spell curve). curve: give the spell curve yourself
     instead. engine_early=False holds draw engines until your other spells
     are cast. hand: optional name from HAND_FILTERS; only games whose kept
     hand passes it count. random_search: land searches take a random basic,
     not the next one (own random stream, so the shuffles don't change).
-    cmdr_ability: what your commander does once cast (see play)."""
+    cmdr_ability: what your commander does once cast (see play). tapped,
+    fetches: how many of the lands enter tapped or are fetchlands (see
+    build_deck; added for analyze.py's whole-deck check, default none)."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
     if avg is not None:
         curve = curve_for(avg, lands, ramp, draw)
-    deck = build_deck(lands, ramp, draw, curve)
+    deck = build_deck(lands, ramp, draw, curve, tapped=tapped, fetches=fetches)
     t = Tally(turns, commander)
     keep = HAND_FILTERS[hand] if hand else None
     while t.n < games:

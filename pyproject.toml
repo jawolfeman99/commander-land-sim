@@ -112,8 +112,8 @@ python_version = "3.10"
 # keep their published, unannotated code, are allowed.
 strict = true
 untyped_calls_exclude = ["curve"]
-files = ["analyze.py", "tools", "sisko", "deck-check"]
-mypy_path = ["curve", "sisko", "deck-check"]
+files = ["analyze.py", "tools", "sisko"]
+mypy_path = ["curve", "sisko"]
 explicit_package_bases = true
 check_untyped_defs = true
 warn_unused_ignores = true

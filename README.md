@@ -68,12 +68,30 @@ python3 analyze.py -                                            # paste a list
 ```
 
 It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
-draw and other spells, and runs the list through every sim in this project, each asking the question from its video.
+draw and other spells, and plays your whole deck: first next to the videos' typical deck (36 lands, 8 ramp, 10 draw,
+same shuffles), then with 3 fewer to 3 more lands. Then it runs the list through every sim in this project, each
+asking the question from its video.
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
 next to a file you name. Each holds `report.html` to open in your browser (the same
 report as `report.txt`, with the answers in a table). The sorting uses the cards' rules text, so check
 `classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
-text file and add `--overrides thatfile.txt` (it's used for every deck in the run).
+text file and add `--overrides thatfile.txt` (it's used for every deck in the run), or fix one card on the command
+line: `--as "Exsanguinate=spell 6"` (one deck at a time).
+
+How cards are sorted (the sims only know these kinds):
+
+| Kind | What the sim does with it | Sorted here when the card... |
+|---|---|---|
+| `land` (`land tapped`, `land fetch`) | one land drop a turn; tapped ones give no mana that turn | is a land that makes mana |
+| `sol` | costs 1, taps for 2 | is a 1-mana rock that taps for two or more (Sol Ring) |
+| `rock` | costs 2, taps for 1 right away | is an artifact that taps for mana and costs 4 or less, or a 3-4 mana creature that does |
+| `dork` | costs 1, taps for 1 from next turn | is a creature that taps for mana and costs 2 or less |
+| `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
+| `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |
+| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less) |
+| `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing |
+| `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
+| `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3; `spell 6` sets it) |
 
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
 - `--commander "Name"` if it doesn't find your commander (one deck at a time), `--classify-only` to check the sorting first
@@ -109,17 +127,6 @@ The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
 the numbers show.
-
-## New: check your own deck list
-
-The [`deck-check/`](deck-check/) folder reads the deck list you export from Moxfield or Archidekt, sorts every
-card into the sim's card kinds (looking cards up on Scryfall), and plays your deck next to the videos'
-typical deck:
-
-```
-cd deck-check
-python3 deckcheck.py mydeck.txt --sweep
-```
 
 ## New: should you keep a two-land hand?
 

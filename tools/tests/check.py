@@ -956,13 +956,93 @@ FOLDER_CASES = [
 ]  # fmt: skip
 
 
+def whole_deck_profile(**changes: Any) -> dict[str, Any]:
+    """Returns a made-up deck profile for the whole-deck rows."""
+    profile: dict[str, Any] = {
+        "lands": 36, "tapped": 4, "fetches": 2, "cards": 99, "ramp": 8,
+        "draw": 6, "sol": 1, "rocks": 4, "dorks": 1, "growth": 2, "cult": 0,
+        "engine": 2, "draw2": 2, "draw3": 1, "cantrip": 1, "value": 0,
+        "curve": {2: 15, 3: 20, 4: 10}, "avg": 3.0, "commander": 4,
+        "commander_ability": {},
+    }  # fmt: skip
+    profile.update(changes)
+    return profile
+
+
+def check_whole_deck() -> int:
+    """Checks the your-deck and land-sweep rows and --as. Returns failures.
+
+    The sweep plays 3 fewer to 3 more lands and always the deck itself, even
+    when every land enters tapped; a deck with no other spells skips it.
+    """
+    checks = []
+    sims = ["your-deck", "land-sweep"]
+    rows = {
+        row["folder"]: row
+        for row in run_sims.run_all(
+            whole_deck_profile(), 200, sims, lambda _: None, batches=1
+        )
+    }
+    checks.append(
+        (
+            "your deck and the typical deck",
+            "/ typical" in rows["your-deck"]["answer"],
+        )
+    )
+    sweep = rows["land-sweep"]["answer"]
+    checks.append(
+        (
+            "33 to 39 lands, yours marked",
+            all(f"{lands} lands" in sweep for lands in (33, 34, 35, 37, 38, 39))
+            and "36* lands" in sweep,
+        )
+    )
+    tapped = run_sims.run_all(
+        whole_deck_profile(lands=12, tapped=10, fetches=2, cards=99),
+        200,
+        ["land-sweep"],
+        lambda _: None,
+        batches=1,
+    )[0]["answer"]
+    checks.append(
+        ("every land tapped: the deck still plays", "12* lands" in tapped)
+    )
+    no_spells = run_sims.run_all(
+        whole_deck_profile(curve={}), 200, ["land-sweep"], lambda _: None,
+        batches=1,
+    )[0]["answer"]  # fmt: skip
+    checks.append(("no other spells: skipped", no_spells.startswith("skipped")))
+    names = ["Sol Ring", "Exsanguinate"]
+    checks.append(
+        (
+            "--as read",
+            analyze.as_overrides(["exsanguinate = spell 6"], names)
+            == {"exsanguinate": "spell 6"},
+        )
+    )
+    for bad in ("Nope=rock", "Sol Ring=wizard", "Sol Ring"):
+        try:
+            analyze.as_overrides([bad], names)
+            refused = False
+        except SystemExit:
+            refused = True
+        checks.append((f"--as {bad!r} refused", refused))
+    failures = 0
+    for name, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL whole deck: {name}")
+    print(f"whole deck: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
 def check_failure_paths() -> int:
     """Checks the ways a run fails cleanly. Returns how many failed.
 
     A sim file that errors while loading isn't kept half-loaded; an
     Archidekt reply of the wrong shape gives a message, not a traceback;
     one deck that hits a bug is skipped and the next one still checked;
-    --commander is refused with several decks.
+    --commander and --as are refused with several decks.
     """
     checks = []
     with tempfile.TemporaryDirectory() as folder:
@@ -1023,14 +1103,18 @@ def check_failure_paths() -> int:
             and "Checked 1 of 2" in output.getvalue(),
         )
     )
-    options = argparse.Namespace(commander=["Atraxa"], overrides=None)
-    try:
-        analyze.check_options(options, 2)
-        refused = False
-    except SystemExit:
-        refused = True
-    analyze.check_options(options, 1)
-    checks.append(("--commander with two decks", refused))
+    for option, settings in (
+        ("--commander", {"commander": ["Atraxa"], "as_": []}),
+        ("--as", {"commander": None, "as_": ["Sol Ring=rock"]}),
+    ):
+        options = argparse.Namespace(overrides=None, **settings)
+        try:
+            analyze.check_options(options, 2)
+            refused = False
+        except SystemExit:
+            refused = True
+        analyze.check_options(options, 1)
+        checks.append((f"{option} with two decks", refused))
     failures = 0
     for name, passed in checks:
         if not passed:
@@ -1362,6 +1446,7 @@ def main() -> None:
         + check_links()
         + check_staging()
         + check_failure_paths()
+        + check_whole_deck()
         + check_same_everywhere()
         + check_overrides()
         + check_release_dates()

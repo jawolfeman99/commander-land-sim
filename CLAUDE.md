@@ -55,8 +55,8 @@ rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw
 from `slow-hand/slowhand.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
-`deck-check/` plays a deck on the curve engine alone, next to the videos' typical deck, with a 3-fewer-to-3-more
-land sweep; it reads, looks up and sorts cards through `tools/`, like `analyze.py`.
+`analyze.py`'s first two rows (`your-deck` and `land-sweep` in `tools/run_sims.py`) play the deck itself on the curve
+engine (`deck_test(tapped=, fetches=)`), next to the videos' typical deck and with 3 fewer to 3 more lands.
 
 **Changing `curve.py` affects every later episode's published numbers.** `tools/tests/engines.py` catches it: it
 replays each episode's default command (500 games, seed 1) against `tools/tests/expected/engines/`; run `--update`
@@ -164,7 +164,7 @@ lint: pycodestyle, pyflakes, import order, naming, Google-convention docstrings,
 pylint and more) and mypy. Neither is needed to run the sims (`python -m pip install ruff mypy`). All three commands
 above must pass before a commit.
 
-- **Scope.** The checks cover `analyze.py`, `tools/`, `sisko/` and `deck-check/`. The episode folders (and the
+- **Scope.** The checks cover `analyze.py`, `tools/` and `sisko/`. The episode folders (and the
   root's `landsim.py`/`run_experiments.py`) are excluded: they are the code each video was made with, kept as
   published. A new episode folder should follow the style; remove it from `extend-exclude` when it's added.
   mypy reads `curve.py` for how it's called but doesn't report errors inside it (`[[tool.mypy.overrides]]`).
@@ -192,7 +192,7 @@ above must pass before a commit.
   a response) and Archidekt's deck API (`decklinks.fetch` builds the address from the deck number alone). Decklist readers skip lines over 1,000 characters and cap counts at 999, so pasted text can't make
   a regex crawl or a count fill memory; `tools/tests/fuzz.py` checks this. ruff's `S` (Bandit) rules are on.
 - **Refactors keep the numbers.** A style change must not change any output. Record the scripts' output with
-  fixed seeds before (check.py, analyze.py on test decks, `sisko.py deck --json`, `deckcheck.py --json`) and
+  fixed seeds before (check.py, analyze.py on test decks, `sisko.py deck --json`) and
   compare after; a sim's results only change in a commit that says so.
 
 ## Conventions

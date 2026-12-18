@@ -44,6 +44,8 @@ import tools
 from tools import classify, scryfall
 
 SIMS = [
+    "your-deck",
+    "land-sweep",
     "landsim",
     "two-land-hand",
     "ramp",
@@ -59,6 +61,8 @@ SIMS = [
 ]
 # Each sim's question, for rows that are skipped or fail.
 QUESTIONS = {
+    "your-deck": "Your whole deck, next to the videos' typical deck",
+    "land-sweep": "Your deck with 3 fewer to 3 more lands",
     "landsim": "How often is your mana at least the turn number?",
     "two-land-hand": "Two lands and a rock: keep or mulligan?",
     "ramp": "Is your ramp right for your commander?",
@@ -93,6 +97,11 @@ T_95 = {
 }  # fmt: skip
 # Anything run.load() returns: a sim module or its stand-in.
 SimModule = Any
+# The videos' typical deck that your-deck plays yours against: lands, ramp
+# and draw (the videos' mix of each, and their curve).
+TYPICAL_LANDS, TYPICAL_RAMP, TYPICAL_DRAW = 36, 8, 10
+# land-sweep tries this many lands fewer and more than the deck has.
+SWEEP = 3
 # The sample hand each hand sim deals: (lands, other cards) it takes from the
 # deck.
 HANDS = {
@@ -190,6 +199,8 @@ def cannot_run(folder: str, deck: classify.Profile) -> str:
                 f"the hand needs {hand_spells} nonland cards and your deck "
                 f"has {spells}"
             )
+    if folder == "land-sweep" and not deck["curve"]:
+        return "your deck has no spells besides ramp and draw to swap for lands"
     if folder == "two-land-hand" and not deck["ramp"]:
         return "the hand needs a mana rock and your deck has no ramp"
     if folder == "missing-color":
@@ -964,6 +975,118 @@ def _run_curve(run: SimRun) -> None:
     )
 
 
+def _whole_deck(run: SimRun, sim: SimModule, **settings: Any) -> Any:
+    """Plays the deck itself on the curve engine, tapped lands and all.
+
+    Args:
+        run: The run.
+        sim: The curve engine (run.load("curve", "curve")).
+        **settings: Changes to the deck: lands, curve.
+
+    Returns:
+        curve.deck_test's averages.
+    """
+    deck = run.deck
+    options: dict[str, Any] = {
+        "lands": deck["lands"],
+        "ramp": run.ramp_counts(sim),
+        "draw": run.draw_counts(sim),
+        "curve": run.spell_curve,
+        "commander": deck["commander"],
+        "games": run.games,
+        "tapped": deck["tapped"],
+        "fetches": deck["fetches"],
+        "random_search": True,
+        "cmdr_ability": run.cmdr_ability,
+    }
+    options.update(settings)
+    return sim.deck_test(**options)
+
+
+def _run_your_deck(run: SimRun) -> None:
+    """Your whole deck against the videos' typical deck, same shuffles."""
+    sim = run.load("curve", "curve")
+    yours = _whole_deck(run, sim)
+    typical = sim.deck_test(
+        lands=TYPICAL_LANDS,
+        ramp=sim.ramp_mix(TYPICAL_RAMP),
+        draw=sim.draw_mix(TYPICAL_DRAW),
+        commander=run.deck["commander"],
+        games=run.games,
+        random_search=True,
+        cmdr_ability=run.cmdr_ability,
+    )
+    stats = [
+        ("commander on turn", "cmdr_turn", "{:.2f}"),
+        ("no spell T1-4", "no_spell_t1_t4", "{:.0%}"),
+        ("on 2 lands T4", "stuck_t4", "{:.0%}"),
+        ("missed land drops T1-6", "missed_t1_t6", "{:.2f}"),
+        ("mana spent T1-8", "spent_t1_t8", "{:.1f}"),
+        ("T1-12", "spent_t1_t12", "{:.1f}"),
+        ("mana unused T1-8", "wasted_t1_t8", "{:.1f}"),
+        ("empty hand T8", "empty_t8", "{:.0%}"),
+        ("mulligans", "mulls", "{:.2f}"),
+    ]
+    run.add_row(
+        "your-deck",
+        f"Your whole deck, next to the videos' typical deck "
+        f"({TYPICAL_LANDS} lands, {TYPICAL_RAMP} ramp, {TYPICAL_DRAW} draw)",
+        "yours / typical: "
+        + "; ".join(
+            f"{label} {spec.format(yours[key])} / {spec.format(typical[key])}"
+            for label, key, spec in stats
+        ),
+        yours["spent_t1_t8"] - typical["spent_t1_t8"],
+        value_label="mana spent T1-8, your deck minus the typical deck",
+    )
+
+
+def _run_land_sweep(run: SimRun) -> None:
+    """Your deck with 3 fewer to 3 more lands, swapped for spells.
+
+    Lands are swapped for spells of the deck's most common cost (the
+    cheapest, on a tie). A change that would leave fewer spells of that cost
+    than none, or fewer lands than its tapped lands and fetches, is skipped.
+    """
+    deck = run.deck
+    sim = run.load("curve", "curve")
+    spells = dict(run.spell_curve or {})
+    cost = max(spells, key=lambda mv: (spells[mv], -mv))
+    by_land_count = {}
+    for change in range(-SWEEP, SWEEP + 1):
+        changed = dict(spells)
+        changed[cost] -= change
+        too_few_lands = deck["lands"] + change <= (
+            deck["tapped"] + deck["fetches"]
+        )
+        # The deck as it is always plays, whatever its lands.
+        if changed[cost] < 0 or (change and too_few_lands):
+            continue
+        by_land_count[deck["lands"] + change] = _whole_deck(
+            run, sim, lands=deck["lands"] + change, curve=changed
+        )
+    best = max(
+        by_land_count, key=lambda lands: by_land_count[lands]["spent_t1_t8"]
+    )
+    run.add_row(
+        "land-sweep",
+        f"Your deck with {SWEEP} fewer to {SWEEP} more lands (swapped for "
+        f"{cost}-drops)",
+        "  ".join(
+            f"{lands}{'*' if lands == deck['lands'] else ''} lands: spent "
+            f"T1-8 {result['spent_t1_t8']:.1f}, T1-12 "
+            f"{result['spent_t1_t12']:.1f}, on 2 lands T4 "
+            f"{result['stuck_t4']:.0%}, missed drops T1-6 "
+            f"{result['missed_t1_t6']:.2f};"
+            for lands, result in sorted(by_land_count.items())
+        )
+        + f" (* your deck; most mana by turn 8: {best} lands)",
+        by_land_count[best]["spent_t1_t8"]
+        - by_land_count[deck["lands"]]["spent_t1_t8"],
+        value_label="mana spent T1-8, the best land count minus yours",
+    )
+
+
 def _run_slow_hand(run: SimRun) -> None:
     """Video 6: three lands and nothing to cast before turn 4."""
     sim = run.load("slow-hand", "slowhand")
@@ -1172,6 +1295,8 @@ def _run_missing_color(run: SimRun) -> None:
 
 
 RUNNERS: dict[str, Callable[[SimRun], None]] = {
+    "your-deck": _run_your_deck,
+    "land-sweep": _run_land_sweep,
     "landsim": _run_landsim,
     "two-land-hand": _run_two_land_hand,
     "ramp": _run_ramp,
