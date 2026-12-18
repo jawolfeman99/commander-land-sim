@@ -32,7 +32,14 @@ from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from tools import classify, deckfile, decklinks, legality, scryfall  # noqa: E402
+from tools import (  # noqa: E402
+    classify,
+    deckfile,
+    decklinks,
+    legality,
+    run_sims,
+    scryfall,
+)
 
 DECKS = os.path.join(HERE, "decks")
 EXPECTED = os.path.join(HERE, "expected")
@@ -806,6 +813,83 @@ LINK_CASES = [
 ]
 
 
+# Cards as the card cache holds them, for the release date rule: (name,
+# commander legality, printing's release date, whether it's unreleased on
+# TEST_DAY).
+RELEASE_CASES = [
+    # Scryfall sends a basic's newest printing, here from a set not out yet.
+    ("Forest", "legal", "2027-04-09", False),
+    # A previewed card: not legal until its set comes out.
+    ("The Darkhold", "not_legal", "2027-04-09", True),
+    ("Sol Ring", "legal", "2026-10-02", False),
+    # An Alchemy card: never legal, released long ago.
+    ("A-Lantern Bearer", "not_legal", "2022-06-02", False),
+    # Banned cards are legal-or-not in the banned list, not here.
+    ("Mana Crypt", "banned", "2027-01-01", False),
+]
+
+
+def check_release_dates() -> int:
+    """Checks which cards count as unreleased. Returns how many failed."""
+    cards = {
+        name: {"name": name, "commander_legal": legal, "released_at": day}
+        for name, legal, day, _ in RELEASE_CASES
+    }
+    found = {name for name, _ in classify.unreleased(cards, cards, TEST_DAY)}
+    failures = 0
+    for name, _, _, expected in RELEASE_CASES:
+        if (name in found) != expected:
+            failures += 1
+            print(
+                f"FAIL {name}: unreleased {name in found}, expected {expected}"
+            )
+    total = len(RELEASE_CASES)
+    print(f"release dates: {total - failures} of {total} right")
+    return failures
+
+
+def check_replay_guard() -> int:
+    """Checks a runner that fails on averaged results gets its own row.
+
+    The averaged results of several batches are replayed through each sim's
+    runner in this process; a runner failing there must leave a "couldn't
+    run" row, not stop the run. Returns how many failed.
+    """
+    deck = {
+        "lands": 36,
+        "cards": 99,
+        "ramp": 0,
+        "draw": 0,
+        "curve": {},
+        "avg": 3.0,
+        "commander": 4,
+    }
+
+    def fails_on_replay(run: run_sims.SimRun) -> None:
+        """Plays like a sim but can't read averaged results."""
+        if run.replay is not None:
+            raise KeyError("a key averaging dropped")
+        run.calls.append({"value": 1.0})
+
+    saved = run_sims.RUNNERS["landsim"]
+    run_sims.RUNNERS["landsim"] = fails_on_replay
+    try:
+        rows = run_sims.run_all(
+            deck, games=200, which=["landsim"], log=lambda _: None,
+            batches=2, workers=1,
+        )  # fmt: skip
+    except Exception as error:
+        print(f"FAIL replay guard: the run stopped ({error!r})")
+        return 1
+    finally:
+        run_sims.RUNNERS["landsim"] = saved
+    if len(rows) != 1 or not rows[0]["answer"].startswith("couldn't run"):
+        print(f"FAIL replay guard: got {rows}")
+        return 1
+    print("replay guard: 1 of 1 right")
+    return 0
+
+
 def check_links() -> int:
     """Checks the deck link reader offline. Returns how many failed."""
     failures = 0
@@ -969,6 +1053,8 @@ def main() -> None:
     failures = (
         check_reader()
         + check_links()
+        + check_release_dates()
+        + check_replay_guard()
         + check_rules()
         + check_made_up_cards()
         + check_brackets()

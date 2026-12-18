@@ -170,7 +170,8 @@ if __name__ == "__main__":
     own = any(getattr(a, k) is not None for k in ("dorks", "rocks", "growth", "cult"))
     ramp = (ramp_custom(0 if a.no_sol else 1, a.dorks or 0, a.rocks or 0, a.growth or 0,
                         a.cult or 0) if own else a.ramp)
-    r = deck_test(a.lands, ramp, a.draw, a.commander, a.games, a.seed, a.hunt, a.pips)
+    r = deck_test(a.lands, ramp, a.draw, a.commander, a.games, a.seed, a.hunt, a.pips,
+                  random_search=a.random_search)
     if a.json:
         print(json.dumps(r, indent=2))
         sys.exit()

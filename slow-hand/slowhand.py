@@ -169,7 +169,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     cards = [parse_card(t) for t in a.cards] if a.cards else None
     r = hand_test(a.lands, cards, a.any, a.deck_lands, a.ramp, a.draw, a.avg,
-                  a.commander, a.games, a.seed, a.already_mulled)
+                  a.commander, a.games, a.seed, a.already_mulled,
+                  random_search=a.random_search)
     if a.json:
         print(json.dumps(r, indent=2))
         sys.exit()

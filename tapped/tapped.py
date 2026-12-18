@@ -114,7 +114,7 @@ if __name__ == "__main__":
                    help="land searches take a random basic (off by default to match the video)")
     a = ap.parse_args()
     kw = dict(lands=a.lands, ramp=a.ramp, draw=a.draw, avg=a.avg, commander=a.commander,
-              games=a.games, seed=a.seed, policy=a.play)
+              games=a.games, seed=a.seed, policy=a.play, random_search=a.random_search)
     r = deck_test(a.tapped, **kw)
     base = deck_test(0, **kw) if a.compare else None
     if a.json:

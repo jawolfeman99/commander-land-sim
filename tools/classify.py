@@ -1551,7 +1551,9 @@ def unreleased(
     """Finds previewed cards whose set isn't out yet.
 
     Such a card (The Darkhold before April 9, 2027) is not legal until its
-    release day.
+    release day. A card that's legal already is never one, even when the
+    printing Scryfall sends is a reprint from an unreleased set (Forest in
+    a set coming out next year).
 
     Args:
         names: Card names as listed.
@@ -1565,7 +1567,9 @@ def unreleased(
     found = {
         cards[name]["name"]: cards[name]["released_at"]
         for name in names
-        if name in cards and (cards[name].get("released_at") or "") > today
+        if name in cards
+        and cards[name].get("commander_legal") == "not_legal"
+        and (cards[name].get("released_at") or "") > today
     }
     return [[name, found[name]] for name in sorted(found)]
 

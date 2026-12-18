@@ -455,9 +455,16 @@ def _margin(values: list[Any]) -> float | None:
 
 
 def _is_sure(run: SimRun, folder: str, batches: list[list[Any]]) -> bool:
-    """Says whether a sim's margin is already under SURE of its value."""
-    value = _replayed_value(run, folder, _combine(batches))
-    margin = _margin([_replayed_value(run, folder, b) for b in batches])
+    """Says whether a sim's margin is already under SURE of its value.
+
+    A runner that can't read the averaged results counts as sure: playing
+    more won't help, and _report says what went wrong.
+    """
+    try:
+        value = _replayed_value(run, folder, _combine(batches))
+        margin = _margin([_replayed_value(run, folder, b) for b in batches])
+    except Exception:
+        return True
     if margin is None or not isinstance(value, (int, float)):
         return True
     return margin <= SURE * abs(value)
@@ -476,16 +483,32 @@ def _combine(batches: list[list[Any]]) -> list[Any]:
 def _report(
     run: SimRun, folder: str, batches: list[list[Any]], batch_games: int
 ) -> None:
-    """Adds a sim's row: its answer from the averaged batches, and margin."""
-    run.margin = None
-    if len(batches) > 1:
-        run.margin = _margin(
-            [_replayed_value(run, folder, batch) for batch in batches]
-        )
-    run.games_played = batch_games * len(batches) if len(batches) > 1 else None
-    run.replay = iter(_combine(batches))
+    """Adds a sim's row: its answer from the averaged batches, and margin.
+
+    The runner reads the averaged results, which no batch produced itself; if
+    it fails on them, the sim gets a "couldn't run" row like any other error,
+    and the other sims are still reported.
+    """
+    rows_before = len(run.rows)
     try:
+        run.margin = None
+        if len(batches) > 1:
+            run.margin = _margin(
+                [_replayed_value(run, folder, batch) for batch in batches]
+            )
+        run.games_played = (
+            batch_games * len(batches) if len(batches) > 1 else None
+        )
+        run.replay = iter(_combine(batches))
         RUNNERS[folder](run)
+    except Exception as error:
+        # One odd deck shouldn't stop the other sims.
+        del run.rows[rows_before:]
+        run.add_row(
+            folder,
+            QUESTIONS[folder],
+            f"couldn't run on this deck ({type(error).__name__}: {error})",
+        )
     finally:
         run.replay, run.margin, run.games_played = None, None, None
 

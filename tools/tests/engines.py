@@ -49,6 +49,21 @@ RUNS = {
     "missing_color": ("missing-color", ["missingcolor.py", "hand"]),
     "sisko": ("sisko", ["sisko.py", "deck"]),
 }
+# The same commands with --random-search (land searches take a random land):
+# each must match its own saved numbers and differ from the run without it,
+# so a command line that drops the flag shows up.
+RANDOM_SEARCH = {
+    "card_draw": "card_draw_random_search",
+    "curve": "curve_random_search",
+    "slow_hand": "slow_hand_random_search",
+    "solring": "solring_random_search",
+    "tapped": "tapped_random_search",
+    "turn3_commander": "turn3_commander_random_search",
+}
+RUNS |= {
+    random_search: (RUNS[plain][0], [*RUNS[plain][1], "--random-search"])
+    for plain, random_search in RANDOM_SEARCH.items()
+}
 
 
 def run(name: str) -> tuple[str, object]:
@@ -117,6 +132,10 @@ def main() -> None:
                 print("    " + line)
         else:
             print(f"ok     {name}")
+    for plain, random_search in RANDOM_SEARCH.items():
+        if results[plain] == results[random_search]:
+            failures += 1
+            print(f"FAIL   {random_search}: --random-search changed nothing")
     if failures:
         print(
             f"\n{failures} sims play differently. If that's meant: "
