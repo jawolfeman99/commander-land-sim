@@ -1360,6 +1360,15 @@ ANY_COLOR_CARDS = re.compile(
     r"can have ((?:[\w-]+ )+?)cards"
     r"(?: with mana value (\d+) or (greater|less))? of any color identity"
 )
+# Clara Oswald, Faceless One, The Prismatic Piper: "If ~ is your commander,
+# choose a color before the game begins": the chosen color joins the
+# commander's color identity (Comprehensive Rules 903.4f), so every card may
+# have one more color of your choice.
+CHOSEN_COLOR = re.compile(r"choose a color before the game begins")
+# A keyword or ability word before a dash: "Impossible Girl — If ..." The
+# rule after it is read; "Companion — ..." is Yorion's or Lurrus's condition
+# for being a companion, which says nothing about a commander's deck.
+ABILITY_WORD = re.compile(r"^\s*((?:[\w']+ ){0,3}[\w']+) \u2014 ")
 EXTRA_COLOR = re.compile(
     r"the color identity of ((?:[\w-]+ )+?)cards in your deck can include "
     rf"({COUNT}) colors? of your choice not in your commander's color identity"
@@ -1450,6 +1459,9 @@ def deck_rules(commander_cards: Iterable[Card]) -> dict[str, Any]:
         for sentence in DECK_RULE_SENTENCE.findall(text):
             if "can be your commander" in sentence and "deck" not in sentence:
                 continue
+            ability_word = ABILITY_WORD.match(sentence)
+            if ability_word and ability_word.group(1) == "companion":
+                continue
             _read_rule(card["name"], sentence, rules)
     return rules
 
@@ -1460,9 +1472,18 @@ def _read_rule(name: str, sentence: str, rules: dict[str, Any]) -> None:
     Each part read is cut from the sentence; words left over that aren't
     FILLER make the sentence unknown.
     """
-    rest = _read_land_rules(name, sentence, rules)
+    rest = ABILITY_WORD.sub(" ", sentence)
+    rest = _read_land_rules(name, rest, rules)
     rest = _read_any_color(name, rest, rules)
     rest = _read_extra_color(name, rest, rules)
+    if CHOSEN_COLOR.search(rest):
+        # Every card fits the empty group of kinds (see fits).
+        rules["extra_color"].append(([[]], 1))
+        rules["said"].append(
+            f"{name}: you choose a color before the game, and it joins your "
+            f"commander's colors"
+        )
+        rest = CHOSEN_COLOR.sub(" ", rest)
     if "has no maximum deck size" in rest:
         rules["no_max_size"] = True
         rules["said"].append(f"{name}: no maximum deck size")

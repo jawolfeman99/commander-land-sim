@@ -268,6 +268,28 @@ CASES: dict[str, tuple[str, dict[str, Any]]] = {
 # checks skipped). A new kind of rule should land in "unknown", never be
 # misread.
 RULE_CASES = [
+    # Clara Oswald's wording, behind an ability word: one color of your
+    # choice joins the commander's colors.
+    (
+        "Impossible Girl — If Testcard is your commander, choose a color "
+        "before the game begins. Testcard is the chosen color.",
+        1,
+        False,
+    ),
+    # Yorion's companion condition says nothing about a commander's deck.
+    (
+        "Companion — Your starting deck contains at least twenty cards more "
+        "than the minimum deck size.",
+        0,
+        False,
+    ),
+    # An ability word doesn't make an unreadable rule readable.
+    (
+        "Strange Pact — If Testcard is your commander, your deck can't have "
+        "cards named Island.",
+        0,
+        True,
+    ),
     (
         "Rulebreaker — A deck with this commander can have Dragon cards of any "
         "color identity and any basic land cards.",
@@ -1314,9 +1336,40 @@ def check_rules() -> int:
                 f"FAIL deck rule {text!r}:\n    read {rules['said']}, unknown "
                 f"{rules['unknown']}; expected {read} read, unknown {unknown}"
             )
-    total = len(RULE_CASES)
+    failures += check_chosen_color()
+    total = len(RULE_CASES) + 1
     print(f"deck rules: {total - failures} of {total} read right")
     return failures
+
+
+def check_chosen_color() -> int:
+    """Checks that a chosen color allows one more color, not two.
+
+    A colorless commander that chooses a color, with two green cards and a
+    red one: green is chosen (most cards need it), so only the red card is
+    outside the colors. Returns 1 if that's wrong, else 0.
+    """
+    cards = {
+        "Testcard": {
+            "name": "Testcard",
+            "type_line": "Legendary Creature \u2014 Shapeshifter",
+            "oracle_text": "If Testcard is your commander, choose a color "
+            "before the game begins. Testcard is the chosen color.",
+            "color_identity": [],
+        },
+    }
+    entries = []
+    for name, color in (("Elf A", "G"), ("Elf B", "G"), ("Goblin", "R")):
+        cards[name] = {"name": name, "type_line": "Creature", "oracle_text": ""}
+        entries.append(
+            {"listed_as": name, "name": name, "card_colors": [color], "qty": 1,
+             "mv": 1}
+        )  # fmt: skip
+    outside = classify.outside_colors(entries, cards, ["Testcard"])
+    if outside != ["Goblin"]:
+        print(f"FAIL chosen color: outside {outside}, expected ['Goblin']")
+        return 1
+    return 0
 
 
 def made_up_card(
