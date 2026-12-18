@@ -63,7 +63,7 @@ Row = dict[str, Any]
 Override = tuple[str, str, int | None]
 # A deck in the sim's terms: lands, tapped, fetches, ramp, draw, curve.
 Parts = tuple[
-    int, int, int, dict[str, int], dict[str, int], collections.Counter
+    int, int, int, dict[str, int], dict[str, int], collections.Counter[int]
 ]
 
 CACHE = os.path.join(HERE, "card_cache.json")
@@ -529,7 +529,7 @@ def play_games(
     fetches: int,
     ramp: dict[str, int],
     draw: dict[str, int],
-    spells: collections.Counter,
+    spells: collections.Counter[int],
     commander: int,
     games: int = 20000,
     seed: int = 1,
@@ -561,7 +561,8 @@ def _play(
             curve.play(hand, library, commander, turns, search_rng=search_rng),
             mulligans,
         )
-    return tally.result()
+    result: dict[str, Any] = tally.result()
+    return result
 
 
 # The game results to print: (key, label, format).

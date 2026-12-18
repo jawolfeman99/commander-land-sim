@@ -10,8 +10,11 @@ used in the edit. The root folder is the original land-count video. "bonus-NN-*"
 answered" videos.
 
 Simulators use only the Python standard library. Charts need `matplotlib` (headless, `Agg` backend). There is no
-build step. Verify sim changes by running the CLI with a small `--games`; `python tools/tests/check.py` tests the
-decklist reader and card sorter (below). Lint and type settings are in `pyproject.toml` (see "Code style").
+build step; `python -m pip install -e .` (editable only: analyze.py reads the episode folders in place) adds a
+`commander-sim` command for analyze.py. Tests: `tools/tests/check.py` (decklist reader and card sorter),
+`tools/tests/engines.py` (every episode's exact numbers), `tools/tests/fuzz.py` (junk input). GitHub Actions
+(`.github/workflows/checks.yml`) runs them with the style checks and the web port's check on every push, on Linux
+and Windows, Python 3.10 and 3.13. Lint and type settings are in `pyproject.toml` (see "Code style").
 
 ## Commands
 
@@ -27,6 +30,7 @@ python analyze.py mydeck.txt --games 3000                # any decklist through 
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tools/tests/fuzz.py                                # junk decklists: the readers never crash or hang
+python tools/tests/engines.py                             # every episode sim still plays the same games?
 cd sisko && python sisko.py deck --games 2000             # the one-real-deck sim (`cards` shows its card rules)
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
 python -m ruff format . && python -m ruff check . && python -m mypy   # style and types (root folder)
@@ -48,7 +52,9 @@ real colored mana (`check_same.py` proves it plays the same games with colors of
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
 `deck-check/` is an earlier standalone deck reader (curve engine only); `analyze.py` and `tools/` supersede it.
 
-**Changing `curve.py` affects every later episode's published numbers.** New behavior is added as opt-in parameters
+**Changing `curve.py` affects every later episode's published numbers.** `tools/tests/engines.py` catches it: it
+replays each episode's default command (500 games, seed 1) against `tools/tests/expected/engines/`; run `--update`
+only for a change meant to alter results, and say so in the commit. New behavior is added as opt-in parameters
 whose defaults reproduce the old results exactly (e.g. `tapped=`/`fetches=` in `build_deck`; `colors`, `tap_policy`,
 `ramp_thins`, `search_rng` in `play`). Keep that pattern: a new episode extends `curve.py` with a defaulted option, or
 subclasses `Tally` (e.g. `FloodTally`, `SlowTally`) for new stats, rather than changing existing behavior.
@@ -141,6 +147,7 @@ above must pass before a commit.
   root's `landsim.py`/`run_experiments.py`) are excluded: they are the code each video was made with, kept as
   published. A new episode folder should follow the style; remove it from `extend-exclude` when it's added.
   mypy reads `curve.py` for how it's called but doesn't report errors inside it (`[[tool.mypy.overrides]]`).
+  mypy runs in `strict` mode; calls into `curve.py`'s unannotated functions are allowed (`untyped_calls_exclude`).
 - **Layout.** 80 columns, formatted by `ruff format`. Long strings and regexes are split into adjacent literals.
   A comment goes on its own line above the code it explains, not at the end of a wrapped line.
 - **Docstrings.** Every module, class and function has one. A one-line summary in the third person ("Sorts a

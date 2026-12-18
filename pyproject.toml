@@ -11,12 +11,31 @@
 # The episode folders hold the code each video was made with. They are left
 # as they were published, so they are excluded; new code follows these rules.
 
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "commander-land-sim"
 version = "1.0.0"
 description = "Monte Carlo goldfish sims for Magic: The Gathering Commander decks"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
+
+[project.optional-dependencies]
+charts = ["matplotlib"]
+dev = ["ruff", "mypy"]
+
+# `python -m pip install -e .` (editable: the sims stay in this folder, which
+# analyze.py reads them from) adds a `commander-sim` command that runs
+# analyze.py from any folder.
+[project.scripts]
+commander-sim = "analyze:main"
+
+[tool.setuptools]
+py-modules = ["analyze"]
+packages = ["tools"]
 
 [tool.ruff]
 line-length = 80                 # Google: 80 characters
@@ -84,6 +103,11 @@ known-first-party = ["tools"]
 
 [tool.mypy]
 python_version = "3.10"
+# Every flag in --strict: annotated functions, no untyped generics, no Any
+# returned where a type is promised. Calls into the episode engines, which
+# keep their published, unannotated code, are allowed.
+strict = true
+untyped_calls_exclude = ["curve"]
 files = ["analyze.py", "tools", "sisko", "deck-check"]
 mypy_path = ["curve", "sisko", "deck-check"]
 explicit_package_bases = true

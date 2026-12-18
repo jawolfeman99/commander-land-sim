@@ -1,0 +1,36 @@
+{
+ "already_mulled": false,
+ "deck": {
+  "draw": 3,
+  "lands": 36,
+  "rocks": 6
+ },
+ "hand": {
+  "cheap": null,
+  "draw": null,
+  "lands": 2,
+  "rocks": null
+ },
+ "keep": {
+  "avg_mulligans": 0.0,
+  "games": 500,
+  "mana_spent_t1_t6": 16.134,
+  "mana_spent_t1_t8": 24.522,
+  "p_3_lands_t3": 0.796,
+  "p_4_lands_t4": 0.576,
+  "p_4_mana_t4": 0.768,
+  "p_stuck_on_2_t4": 0.108,
+  "spells_seen_t6": 9.32
+ },
+ "mulligan": {
+  "avg_mulligans": 1.454,
+  "games": 500,
+  "mana_spent_t1_t6": 15.934,
+  "mana_spent_t1_t8": 23.97,
+  "p_3_lands_t3": 0.954,
+  "p_4_lands_t4": 0.854,
+  "p_4_mana_t4": 0.924,
+  "p_stuck_on_2_t4": 0.032,
+  "spells_seen_t6": 7.726
+ }
+}

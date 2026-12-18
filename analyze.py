@@ -7,6 +7,8 @@ sorts them into lands, ramp, draw and other spells, and runs the list through
 every folder's sim, each asking the question from its video.
 
     python3 analyze.py mydeck.txt
+    commander-sim mydeck.txt        # the same, from any folder, once
+                                    # installed: python -m pip install -e .
     python3 analyze.py mydeck.txt --games 3000              # quick look
     python3 analyze.py mydeck.txt --sims ramp tapped curve  # just these
     python3 analyze.py mydeck.txt --commander "Atraxa, Praetors' Voice"
@@ -37,12 +39,9 @@ import argparse
 import csv
 import json
 import os
-import sys
 from typing import Any
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from tools import classify, deckfile, legality, run_sims, scryfall  # noqa: E402
+from tools import classify, deckfile, legality, run_sims, scryfall
 
 CLASSIFICATION_FIELDS = [
     "name",
@@ -368,7 +367,8 @@ def report_sorting(
 
 def _listing(entry: classify.Entry) -> str:
     """Returns one card as the report lists it: "Evolving Wilds (fetch)"."""
-    text = entry["name"] + (f" x{entry['qty']}" if entry["qty"] > 1 else "")
+    text: str = entry["name"]
+    text += f" x{entry['qty']}" if entry["qty"] > 1 else ""
     if entry["kind"] == "land" and entry["fetch"]:
         text += " (tapped, fetch)" if entry["tapped"] else " (fetch)"
     return text

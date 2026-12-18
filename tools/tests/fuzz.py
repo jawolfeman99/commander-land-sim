@@ -98,7 +98,8 @@ def load_deckcheck() -> Callable[[str], object]:
     module = importlib.util.module_from_spec(spec)
     sys.path.insert(0, os.path.join(ROOT, "curve"))
     spec.loader.exec_module(module)
-    return module.read_list
+    read_list: Callable[[str], object] = module.read_list
+    return read_list
 
 
 def random_text(rng: random.Random) -> str:

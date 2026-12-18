@@ -183,7 +183,8 @@ def load_cache() -> dict[str, Card]:
     A cache broken by a crash is set aside (card_cache.json.broken) and the
     cards are fetched again.
     """
-    return safe_write.read_json(CACHE, default={})
+    cache: dict[str, Card] = safe_write.read_json(CACHE, default={})
+    return cache
 
 
 def save_cache(cache: dict[str, Card]) -> None:

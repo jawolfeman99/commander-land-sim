@@ -108,7 +108,7 @@ def load_lists(
         {"fetched": ISO time, "banned": [...], "game_changers": [...]}, or
         None when there is no saved copy and no internet.
     """
-    saved = safe_write.read_json(LISTS, default=None)
+    saved: Lists | None = safe_write.read_json(LISTS, default=None)
     now = datetime.datetime.now(datetime.timezone.utc)
     if saved and not refresh:
         age = now - datetime.datetime.fromisoformat(saved["fetched"])

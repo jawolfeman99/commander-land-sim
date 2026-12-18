@@ -1,0 +1,64 @@
+# Runs every check on each push and pull request: style and types, the
+# decklist reader and card sorter, the episode engines' exact numbers, the
+# fuzz test, and the web page's sim against the Python one.
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Read-only: the checks change nothing in the repository.
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff mypy
+      - run: python -m ruff format --check .
+      - run: python -m ruff check .
+      - run: python -m mypy
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Decklist reader and card sorter
+        run: python tools/tests/check.py
+      - name: Episode engines play the same games
+        run: python tools/tests/engines.py
+      - name: Junk decklists never crash or hang
+        run: python tools/tests/fuzz.py --inputs 1000
+      - name: Installs and runs as a command
+        run: |
+          python -m pip install -e .
+          commander-sim --help
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Web page sim matches curve.py
+        run: node web/check_against_python.js

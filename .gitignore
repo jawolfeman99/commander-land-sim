@@ -7,3 +7,5 @@ deck-check/card_cache.json
 tools/tests/tag_check/
 *.broken
 *.tmp
+*.egg-info/
+build/
