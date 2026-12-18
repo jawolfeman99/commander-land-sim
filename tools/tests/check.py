@@ -7,7 +7,6 @@ tools/legality.py:
     python tools/tests/check.py                 # compare with expected/
     python tools/tests/check.py --update        # accept the new results
     python tools/tests/check.py --save-cards    # refresh cards.json
-    python tools/tests/check.py --save-all-cards  # refetch every card
 
 Needs no internet: tools/tests/cards.json holds the Scryfall data of every
 card in decks/ (just the fields the sorter reads). Each test deck was sent in
@@ -15,24 +14,22 @@ to catch a bug: the comments in CASES say which. When a check fails, read the
 diff: if the new sorting is right, run --update and commit expected/ with the
 code change.
 
-It also sorts every Commander-legal card (all_cards.json.gz, Scryfall data
-of the date inside) and compares with expected/all_cards.tsv, one line per
-card that isn't a plain spell: a rule change that re-sorts cards outside the
-test decks shows up here too.
+It also sorts the coverage cards (coverage_cards.json: a few cards for each
+way the sorter files a card, chosen by every_card.py --pick-coverage) and
+compares with expected/coverage.tsv, one line per card that isn't a plain
+spell, so a rule change that re-sorts cards outside the test decks shows up
+here too. To check every card in the game, use every_card.py.
 """
 
 import argparse
-import collections
 import contextlib
 import datetime
-import gzip
 import io
 import json
 import os
 import sys
 import tempfile
 import threading
-import time
 import types
 import urllib.request
 from typing import Any
@@ -51,6 +48,7 @@ from tools import (  # noqa: E402
     scryfall,
     staging,
 )
+from tools.tests import card_rows  # noqa: E402
 
 DECKS = os.path.join(HERE, "decks")
 EXPECTED = os.path.join(HERE, "expected")
@@ -59,20 +57,9 @@ CARDS = os.path.join(HERE, "cards.json")
 # change when Wizards updates them. To test a newer list, copy
 # tools/card_lists.json here and --update.
 LISTS = os.path.join(HERE, "card_lists.json")
-# Every Commander-legal card, just what the sorter reads.
-ALL_CARDS = os.path.join(HERE, "all_cards.json.gz")
-ALL_EXPECTED = os.path.join(EXPECTED, "all_cards.tsv")
-ALL_FIELDS = (
-    "name",
-    "mana_cost",
-    "cmc",
-    "type_line",
-    "oracle_text",
-    "faces",
-    "layout",
-    "power",
-    "produced_mana",
-)
+# A few cards for each way the sorter files a card, and their sorting.
+COVERAGE = os.path.join(HERE, "coverage_cards.json")
+COVERAGE_EXPECTED = os.path.join(EXPECTED, "coverage.tsv")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
@@ -622,67 +609,8 @@ def differences(expected: dict[str, Any], actual: dict[str, Any]) -> list[str]:
     return lines
 
 
-def save_all_cards() -> None:
-    """Fetches every Commander-legal card into all_cards.json.gz.
-
-    About 190 pages from Scryfall, a few minutes.
-    """
-    found = {}
-    for raw in scryfall.search("f:commander"):
-        card = scryfall.slim(raw)
-        found[card["name"]] = {field: card.get(field) for field in ALL_FIELDS}
-    data = json.dumps(
-        {"date": time.strftime("%Y-%m-%d"), "cards": found},
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
-    with (
-        open(ALL_CARDS, "wb") as out,
-        gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as packed,
-    ):
-        packed.write(data)
-    print(f"wrote {len(found)} cards to {os.path.relpath(ALL_CARDS)}")
-
-
-def command_zone(card: scryfall.Card) -> str:
-    """Describes a card's place in the command zone: "commander partner".
-
-    "commander", "background" or nothing, then every way it pairs.
-    """
-    role = ""
-    if classify.can_command(card):
-        role = "commander"
-    elif classify.is_background(card):
-        role = "background"
-    return " ".join(
-        [role] + [" ".join(how) for how in classify.pairings(card)]
-    ).strip()
-
-
-def sort_every_card() -> tuple[dict[str, str], int]:
-    """Sorts every card in all_cards.json.gz.
-
-    Returns:
-        ({name: "kind<TAB>note<TAB>command zone<TAB>land colors"} for every
-        card that isn't a plain spell that can't be a commander, how many
-        cards were sorted).
-    """
-    with gzip.open(ALL_CARDS, "rt", encoding="utf-8") as packed:
-        cards = json.load(packed)["cards"]
-    result = {}
-    for name, card in cards.items():
-        kind = classify.classify_card(card)["kind"]
-        note = classify.not_modeled(card, kind)
-        zone = command_zone(card)
-        colors = (classify.land_colors(card) or "C") if kind == "land" else ""
-        if kind != "spell" or note or zone:
-            result[name] = f"{kind}\t{note}\t{zone}\t{colors}"
-    return result, len(cards)
-
-
-def check_every_card(update: bool) -> int:
-    """Compares every card's sorting with expected/all_cards.tsv.
+def check_coverage(update: bool) -> int:
+    """Compares the coverage cards' sorting with expected/coverage.tsv.
 
     Args:
         update: Save the current sorting as the expected one.
@@ -690,70 +618,25 @@ def check_every_card(update: bool) -> int:
     Returns:
         1 if any card is sorted differently, else 0.
     """
-    if not os.path.exists(ALL_CARDS):
-        print(
-            "every card: skipped (no all_cards.json.gz; make it with "
-            "--save-all-cards)"
-        )
+    with open(COVERAGE, encoding="utf-8") as coverage_file:
+        cards = json.load(coverage_file)
+    actual = card_rows.sort_cards(cards)
+    if update or not os.path.exists(COVERAGE_EXPECTED):
+        card_rows.write_rows(COVERAGE_EXPECTED, actual)
+        print(f"saved  coverage ({len(cards)} cards)")
         return 0
-    actual, total = sort_every_card()
-    if update or not os.path.exists(ALL_EXPECTED):
-        with open(ALL_EXPECTED, "w", encoding="utf-8", newline="\n") as out:
-            out.write(
-                "".join(
-                    f"{name}\t{line}\n" for name, line in sorted(actual.items())
-                )
-            )
-        print(
-            f"saved  every card ({total} cards, {len(actual)} not plain spells)"
-        )
+    expected = card_rows.read_rows(COVERAGE_EXPECTED)
+    lines = card_rows.compare(expected, actual, "coverage", len(cards))
+    if not lines:
+        print(f"ok     coverage: {len(cards)} cards sorted as before")
         return 0
-    expected = {}
-    with open(ALL_EXPECTED, encoding="utf-8") as saved:
-        for line in saved:
-            name, _, rest = line.rstrip("\n").partition("\t")
-            expected[name] = rest
-    plain = "spell\t\t\t"
-    changed = sorted(
-        name
-        for name in set(expected) | set(actual)
-        if expected.get(name, plain) != actual.get(name, plain)
-    )
-    if not changed:
-        print(f"every card: {total} sorted as before")
-        return 0
-
-    def show(line: str) -> str:
-        kind, note, zone, colors = [*line.split("\t"), "", "", ""][:4]
-        return (
-            kind
-            + (f" {colors}" if colors else "")
-            + (f" ({note})" if note else "")
-            + (f" [{zone}]" if zone else "")
-        )
-
-    def move(name: str) -> str:
-        before, after = (
-            expected.get(name, plain).split("\t"),
-            actual.get(name, plain).split("\t"),
-        )
-        if before[0] != after[0]:
-            return f"{before[0]} -> {after[0]}"
-        if before[2:3] != after[2:3]:
-            return "command zone"
-        return "land colors" if before[3:] != after[3:] else "note"
-
-    moves = collections.Counter(move(name) for name in changed)
+    print("FAIL   " + lines[0])
+    for line in lines[1:]:
+        print(line)
     print(
-        f"FAIL   every card: {len(changed)} of {total} cards sorted "
-        f"differently: "
-        + ", ".join(f"{move} {count}" for move, count in moves.most_common())
+        "    (every_card.py shows what the change does to every card in "
+        "the game)"
     )
-    for name in changed[:40]:
-        was, now = expected.get(name, plain), actual.get(name, plain)
-        print(f"    {name}: {show(was)} -> {show(now)}")
-    if len(changed) > 40:
-        print(f"    ... and {len(changed) - 40} more")
     return 1
 
 
@@ -1315,17 +1198,9 @@ def main() -> None:
         action="store_true",
         help="rebuild cards.json from the Scryfall cache",
     )
-    parser.add_argument(
-        "--save-all-cards",
-        action="store_true",
-        help="refetch every Commander-legal card from Scryfall into "
-        "all_cards.json.gz (a few minutes)",
-    )
     args = parser.parse_args()
     if args.save_cards:
         save_cards()
-    if args.save_all_cards:
-        save_all_cards()
     with open(CARDS, encoding="utf-8") as cards_file:
         cards = json.load(cards_file)
     with open(LISTS, encoding="utf-8") as lists_file:
@@ -1346,7 +1221,7 @@ def main() -> None:
         + check_brackets()
         + check_decks(cards, lists, args.update)
     )
-    failures += check_every_card(args.update)
+    failures += check_coverage(args.update)
     if failures:
         print(
             f"\n{failures} failed. If the new results are right: "

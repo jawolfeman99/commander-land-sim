@@ -5,9 +5,9 @@ It finds cards the sorter gets wrong without reading 30,000 cards by hand:
 
     python tools/tests/tag_check.py    # writes tools/tests/tag_check/*.txt
 
-It sorts every card in all_cards.json.gz (see check.py --save-all-cards),
-fetches the names under each tag (needs internet, about a minute), and writes
-four lists, one card per entry with its text:
+It sorts every Commander-legal card (every_card.py's download, fetched the
+first time), fetches the names under each tag (needs internet, about a
+minute), and writes four lists, one card per entry with its text:
 
     ramp_missed.txt  tagged mana rock, mana dork or land ramp; sorted as
                      neither ramp nor "mana the sims don't play"
@@ -19,17 +19,17 @@ four lists, one card per entry with its text:
 The tags aren't an answer key: they count looting, wheels and an opponent's
 draws as draw, and stealing a land as ramp, which the sims don't. Read the
 lists for wordings the sorter misses, fix the rule (not one card), and run
-check.py, whose every-card check shows what else the fix moved.
+every_card.py (with a baseline saved before the fix) to see what else
+the fix moved.
 """
 
-import gzip
-import json
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from tools import classify, console, scryfall  # noqa: E402
+from tools.tests import every_card  # noqa: E402
 
 OUT = os.path.join(HERE, "tag_check")
 TAGS = [
@@ -59,10 +59,7 @@ def tagged(tag: str) -> set[str]:
 def main() -> None:
     """Sorts every card, fetches the tags and writes the four lists."""
     console.utf8_output()
-    with gzip.open(
-        os.path.join(HERE, "all_cards.json.gz"), "rt", encoding="utf-8"
-    ) as packed:
-        cards = json.load(packed)["cards"]
+    cards = every_card.load_cards()
     tags = {tag: tagged(tag) for tag in TAGS}
     ours = {}
     for name, card in cards.items():

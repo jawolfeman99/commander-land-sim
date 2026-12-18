@@ -4,6 +4,8 @@ __pycache__/
 tools/card_cache.json
 tools/card_lists.json
 tools/tests/tag_check/
+# every_card.py's download of every card and its baseline.
+tools/tests/every_card/
 *.broken
 *.tmp
 *.egg-info/

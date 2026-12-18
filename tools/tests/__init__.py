@@ -1,0 +1,11 @@
+"""Tests for the deck tools and the episode engines.
+
+    check.py      the decklist reader and the card sorter (offline)
+    engines.py    every episode sim still plays the same games
+    fuzz.py       junk decklists never crash or hang the readers
+    every_card.py every Commander-legal card, downloaded on request
+    tag_check.py  the sorter against Scryfall's community tags (online)
+
+card_rows.py holds the one-line-per-card sorting that check.py's coverage
+check and every_card.py both compare.
+"""

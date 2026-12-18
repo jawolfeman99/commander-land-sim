@@ -11,7 +11,7 @@ answered" videos.
 
 Simulators use only the Python standard library. Charts need `matplotlib` (headless, `Agg` backend). There is no
 build step; `python -m pip install -e .` (editable only: analyze.py reads the episode folders in place) adds a
-`commander-sim` command for analyze.py. Tests: `tools/tests/check.py` (decklist reader and card sorter),
+`commander-sim` command for analyze.py. Tests: `tools/tests/check.py` (decklist reader and card sorter; `every_card.py` for every card, online),
 `tools/tests/engines.py` (every episode's exact numbers), `tools/tests/fuzz.py` (junk input). GitHub Actions
 (`.github/workflows/checks.yml`) runs them with the style checks and the web port's check on every push, on Linux
 and Windows, Python 3.10 and 3.13. Lint and type settings are in `pyproject.toml` (see "Code style").
@@ -32,6 +32,7 @@ python analyze.py mydeck.txt --games 3000                # given files (results 
 python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
 python analyze.py -                                       # a pasted list (ends at two blank lines)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
+python tools/tests/every_card.py --baseline               # before a sorter change; then without, after (online)
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tools/tests/fuzz.py                                # junk decklists: the readers never crash or hang
 python tools/tests/engines.py                             # every episode sim still plays the same games?
@@ -108,10 +109,13 @@ the video's duals-and-basics split. The classifier's rules are heuristics, and a
 `tools/tests/check.py` replays the test decks in `tools/tests/decks/` offline (card data in `tools/tests/cards.json`)
 against `tools/tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`. It also
-sorts every Commander-legal card (`tools/tests/all_cards.json.gz`, refetched only with `--save-all-cards`) against
-`expected/all_cards.tsv` (kind, note, whether it can be a commander and how it pairs, a land's colors), so a rule
-fix that moves cards outside the test decks shows up; commander eligibility there matches Scryfall's `is:commander`
-(legendary Vehicles and Spacecraft count since 2025; meld results don't). `tag_check.py` lists where
+sorts the coverage cards (`tools/tests/coverage_cards.json`, a few cards for each way the sorter files a card) against
+`expected/coverage.tsv` (kind, note, whether it can be a commander and how it pairs, a land's colors), so a rule
+fix that moves cards outside the test decks shows up. No copy of every card is committed (new sets keep coming):
+`tools/tests/every_card.py` downloads them into gitignored `tools/tests/every_card/`; run it with `--baseline`
+before a `classify.py` change and plain after to see every card it moved, and `--pick-coverage` (then
+`check.py --update`) when a new set brings a new kind of card. Commander eligibility matches Scryfall's
+`is:commander` (legendary Vehicles and Spacecraft count since 2025; meld results don't). `tag_check.py` lists where
 the sorter and Scryfall's community tags disagree; the tags count looting and opponents' draws, so read, don't obey.
 Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
