@@ -34,7 +34,7 @@ Other ways to give it a deck, without the `decks` folder:
 ```
 py analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
 py analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-py analyze.py -                                            # paste the list, then press Enter twice
+py analyze.py -                                            # paste the list, then press Enter
 ```
 
 (On a Mac or Linux, `python3` in place of `py`. `check-decks` takes the same options.)

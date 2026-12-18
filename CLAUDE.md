@@ -32,7 +32,7 @@ python analyze.py                                         # every decklist in de
 check-decks.bat / ./check-decks.command                   # double-click launchers: find Python 3.10+, run analyze --open
 python analyze.py mydeck.txt --games 3000                # given files (results next to each file)
 python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
-python analyze.py -                                       # a pasted list (ends at two blank lines)
+python analyze.py -                                       # a pasted list (ends when lines stop coming, or two blank lines)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python tools/tests/every_card.py --baseline               # before a sorter change; then without, after (online)
 python tools/tests/every_card.py --crash-check            # every card read without a crash (CI: weekly, online)

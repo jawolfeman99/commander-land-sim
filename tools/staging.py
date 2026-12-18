@@ -7,14 +7,17 @@ or from a list pasted into the terminal.
 Typical use:
 
     paths = staging.staged(staging.DECKS)
-    text = staging.read_paste(sys.stdin)
+    text = staging.read_paste(staging.until_quiet(sys.stdin))
     names = staging.folder_names(["decks/Atraxa.txt", "-"])
 """
 
 import datetime
 import os
+import queue
 import re
-from collections.abc import Iterable
+import threading
+from collections.abc import Iterable, Iterator
+from typing import TextIO
 
 import tools
 from tools import decklinks
@@ -32,6 +35,12 @@ PASTE = "-"
 MAX_PASTE_LINES = 5000
 # Blank lines in a row that end a paste (one can sit between sections).
 PASTE_END = 2
+# A list pasted into a terminal arrives as a burst of lines. Once this many
+# seconds pass with no new line, the paste is over, so pasting and pressing
+# Enter (which sends the last line) is enough. Someone typing a list by hand
+# is slower, so the quiet ending waits for this many card lines first.
+PASTE_QUIET = 1.0
+QUIET_MIN_LINES = 5
 # The longest results folder name: long enough for any deck name, short
 # enough to stay well inside Windows' 260-character path limit.
 MAX_NAME = 80
@@ -61,14 +70,52 @@ def staged(folder: str) -> list[str]:
     return sorted(paths, key=lambda path: os.path.basename(path).lower())
 
 
+def until_quiet(
+    stream: TextIO,
+    quiet: float = PASTE_QUIET,
+    min_lines: int = QUIET_MIN_LINES,
+) -> Iterator[str]:
+    """Yields a stream's lines until it ends or goes quiet.
+
+    A thread reads the lines (a console can't be waited on with a time limit
+    on Windows); once min_lines lines with text have come, a wait of more
+    than quiet seconds for the next one ends it. The thread is left waiting
+    on the stream, which nothing reads afterwards.
+
+    Args:
+        stream: A terminal's input, such as sys.stdin.
+        quiet: Seconds without a new line that end the paste.
+        min_lines: Lines with text before quiet can end it.
+    """
+    lines: queue.Queue[str | None] = queue.Queue()
+
+    def read() -> None:
+        """Passes each line on, then None at the end of the stream."""
+        for line in iter(stream.readline, ""):
+            lines.put(line)
+        lines.put(None)
+
+    threading.Thread(target=read, daemon=True).start()
+    seen = 0
+    while True:
+        try:
+            line = lines.get(timeout=quiet if seen >= min_lines else None)
+        except queue.Empty:
+            return
+        if line is None:
+            return
+        seen += bool(line.strip())
+        yield line
+
+
 def read_paste(lines: Iterable[str]) -> str:
     """Reads a pasted decklist, line by line, until it ends.
 
-    It ends at two blank lines in a row (pressing Enter twice after the
-    paste), at the end of the input (Ctrl+Z then Enter on Windows, Ctrl+D on
-    a Mac or Linux, or the end of a piped file), or after MAX_PASTE_LINES
-    lines. One blank line doesn't end it: decklists use them between the
-    commander and the deck.
+    It ends at two blank lines in a row, when lines stop coming (see
+    until_quiet, for a terminal), at the end of the input (Ctrl+Z then
+    Enter on Windows, Ctrl+D on a Mac or Linux, or the end of a piped
+    file), or after MAX_PASTE_LINES lines. One blank line doesn't end it:
+    decklists use them between the commander and the deck.
 
     Args:
         lines: The input, such as sys.stdin.

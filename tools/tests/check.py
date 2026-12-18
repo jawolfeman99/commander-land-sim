@@ -30,6 +30,7 @@ import os
 import sys
 import tempfile
 import threading
+import time
 import types
 import urllib.request
 from typing import Any
@@ -1271,6 +1272,64 @@ def check_same_everywhere() -> int:
     return failures
 
 
+def timed_paste(bursts: list[tuple[float, str]], quiet: float) -> list[str]:
+    """Feeds text into until_quiet through a pipe, as a terminal would.
+
+    Args:
+        bursts: (seconds to wait first, text to send), in order; the pipe
+            closes after the last.
+        quiet: until_quiet's quiet time.
+
+    Returns:
+        The lines until_quiet gave.
+    """
+    read_end, write_end = os.pipe()
+
+    def write() -> None:
+        """Sends each burst after its wait, then closes the pipe."""
+        with os.fdopen(write_end, "w", encoding="utf-8") as pipe:
+            for wait, text in bursts:
+                time.sleep(wait)
+                pipe.write(text)
+                pipe.flush()
+
+    writer = threading.Thread(target=write)
+    writer.start()
+    with os.fdopen(read_end, encoding="utf-8") as stream:
+        got = list(staging.until_quiet(stream, quiet=quiet, min_lines=5))
+        writer.join()
+    return got
+
+
+def check_quiet_paste() -> int:
+    """Checks that a terminal paste ends when its lines stop coming.
+
+    A burst of a deck (a blank line before its commander included) ends a
+    moment after it stops, and later input isn't read; a few lines typed
+    slowly don't end early. Returns how many failed.
+    """
+    deck = "".join(f"1 Card {n}\n" for n in range(6)) + "\n1 Commander\n"
+    checks = [
+        (
+            "a paste ends when it stops",
+            timed_paste([(0, deck), (0.6, "1 Too Late\n")], 0.2)
+            == deck.splitlines(keepends=True),
+        ),
+        (
+            "slow typing doesn't end early",
+            timed_paste([(0, "1 A\n"), (0.4, "1 B\n"), (0.4, "1 C\n")], 0.2)
+            == ["1 A\n", "1 B\n", "1 C\n"],
+        ),
+    ]
+    failures = 0
+    for name, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL quiet paste: {name}")
+    print(f"quiet paste: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
 def check_staging() -> int:
     """Checks the staging folder, pastes and results folder names.
 
@@ -1527,6 +1586,7 @@ def main() -> None:
         check_reader()
         + check_links()
         + check_staging()
+        + check_quiet_paste()
         + check_failure_paths()
         + check_whole_deck()
         + check_same_everywhere()

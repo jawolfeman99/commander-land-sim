@@ -10,7 +10,7 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py              # every decklist in the decks/ folder
     python3 analyze.py mydeck.txt   # one file (or several, or a full path)
     python3 analyze.py https://archidekt.com/decks/123456   # from a link
-    python3 analyze.py -            # paste a list, then press Enter twice
+    python3 analyze.py -            # paste a list, then press Enter
     commander-sim                   # the same, from any folder, once
                                     # installed: python -m pip install -e .
     python3 analyze.py mydeck.txt --games 3000              # quick look
@@ -599,12 +599,15 @@ def ask_for_paste() -> str:
     # Always shown (PyCharm's Run window isn't a terminal unless set to
     # emulate one), on stderr so a piped list's output stays clean.
     print(
-        "Paste your decklist, then press Enter twice (or Ctrl+Z and Enter on "
-        "Windows, Ctrl+D on a Mac):",
+        "Paste your decklist and press Enter. (Typing it in by hand? End it "
+        "with two empty lines.)",
         file=sys.stderr,
         flush=True,
     )
-    text = staging.read_paste(sys.stdin)
+    # A terminal's paste ends when the lines stop coming; a piped list at
+    # its end.
+    lines = staging.until_quiet(sys.stdin) if sys.stdin.isatty() else sys.stdin
+    text = staging.read_paste(lines)
     if not text:
         raise SystemExit("Nothing was pasted, so there's no deck to check.")
     return text
