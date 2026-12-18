@@ -1142,9 +1142,7 @@ def pairings(card: Card) -> list[tuple[str, ...]]:
             found.append(("chooses background",))
     if is_background(card):
         found.append(("background",))
-    if "Time Lord Doctor" in type_line or re.search(
-        r"\bTime Lord\b.*\bDoctor\b", type_line
-    ):
+    if re.search(r"\bTime Lord\b.*\bDoctor\b", type_line):
         found.append(("doctor",))
     return found
 

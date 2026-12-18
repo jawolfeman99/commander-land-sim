@@ -457,6 +457,33 @@ CARD_CASES = [
         "beginning of the next turn's upkeep.",
         "cantrip",
     ),
+    # A land search that returns one of your lands is a swap, not ramp (no
+    # real instant or sorcery says this yet).
+    (
+        "Land Swap",
+        "Sorcery",
+        2,
+        "Search your library for a basic land card, put it onto the "
+        "battlefield tapped, then shuffle. Return a land you control to its "
+        "owner's hand.",
+        "spell",
+    ),
+]
+
+# Made-up cards for the "played as" notes: (name, type line, mana value,
+# rules text, how the note starts).
+NOTE_CASES = [
+    # Each sentence is read on its own: the opponent's land in the first
+    # doesn't hide yours in the second.
+    (
+        "Shared Lands",
+        "Sorcery",
+        3,
+        "Each opponent may put a land card from their hand onto the "
+        "battlefield. Then you may put up to two land cards from your hand "
+        "onto the battlefield.",
+        "finds lands in a way the sims don't play",
+    ),
 ]
 
 # Bracket from Game Changers: (cards in the deck, lowest bracket, counted as
@@ -1088,20 +1115,27 @@ def check_rules() -> int:
     return failures
 
 
+def made_up_card(
+    name: str, type_line: str, mana_value: int, text: str
+) -> scryfall.Card:
+    """Returns a made-up card as Scryfall would send it."""
+    return {
+        "name": name,
+        "type_line": type_line,
+        "cmc": mana_value,
+        "mana_cost": "",
+        "oracle_text": text,
+        "faces": [],
+        "layout": "normal",
+    }
+
+
 def check_made_up_cards() -> int:
     """Checks the made-up cards. Returns how many failed."""
     failures = 0
     for name, type_line, mana_value, text, kind in CARD_CASES:
         result = classify.classify_card(
-            {
-                "name": name,
-                "type_line": type_line,
-                "cmc": mana_value,
-                "mana_cost": "",
-                "oracle_text": text,
-                "faces": [],
-                "layout": "normal",
-            }
+            made_up_card(name, type_line, mana_value, text)
         )
         if result["kind"] != kind:
             failures += 1
@@ -1109,7 +1143,13 @@ def check_made_up_cards() -> int:
                 f"FAIL card {name!r}: {result['kind']} ({result['why']}), "
                 f"expected {kind}"
             )
-    total = len(CARD_CASES)
+    for name, type_line, mana_value, text, note in NOTE_CASES:
+        card = made_up_card(name, type_line, mana_value, text)
+        got = classify.not_modeled(card, classify.classify_card(card)["kind"])
+        if not got.startswith(note):
+            failures += 1
+            print(f"FAIL note for {name!r}: {got!r}, expected {note!r}...")
+    total = len(CARD_CASES) + len(NOTE_CASES)
     print(f"made-up cards: {total - failures} of {total} sorted right")
     return failures
 
