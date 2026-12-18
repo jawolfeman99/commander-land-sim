@@ -31,7 +31,9 @@ import json
 import os
 import sys
 import tempfile
+import threading
 import time
+import types
 import urllib.request
 from typing import Any
 
@@ -44,6 +46,7 @@ from tools import (  # noqa: E402
     decklinks,
     legality,
     run_sims,
+    safe_write,
     scryfall,
     staging,
 )
@@ -1007,6 +1010,70 @@ def check_failure_paths() -> int:
     return failures
 
 
+def check_same_everywhere() -> int:
+    """Checks what could differ between machines. Returns how many failed.
+
+    A save waits out a file another program has open (Windows refuses to
+    replace it; an antivirus scan or a second run can hold it); batches are
+    averaged in seed order whichever finishes first; a sim is only taken
+    from sys.modules if it's the right file.
+    """
+    checks = []
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "cache.json")
+        safe_write.json_file(path, {"old": 1})
+        with open(path, encoding="utf-8") as held:
+            threading.Timer(0.3, held.close).start()
+            with contextlib.suppress(PermissionError):
+                safe_write.json_file(path, {"new": 1})
+        checks.append(
+            (
+                "save waits out an open file",
+                safe_write.read_json(path, {}) == {"new": 1},
+            )
+        )
+    deck = {"lands": 36, "cards": 99, "ramp": 0, "draw": 0, "curve": {},
+            "avg": 3.0, "commander": 4}  # fmt: skip
+    run = run_sims.new_run(deck, 300, lambda _: None)
+    schedule = run_sims._Schedule(
+        run, ["landsim"], (3, 100), seeded=True, until_sure=False,
+        progress=None,
+    )  # fmt: skip
+    jobs = schedule.first_jobs()
+    for job in reversed(jobs):
+        schedule.take(job, [job[4]])
+    checks.append(
+        (
+            "batches in seed order",
+            schedule.in_seed_order("landsim") == [[1], [2], [3]],
+        )
+    )
+    curve = run_sims.load("curve", "curve")
+    checks.append(("same sim twice", run_sims.load("curve", "curve") is curve))
+    sys.modules["landsim"], saved = (
+        types.ModuleType("landsim"),
+        sys.modules.get("landsim"),
+    )
+    try:
+        run_sims.load(".", "landsim")
+        refused = False
+    except ImportError:
+        refused = True
+    finally:
+        if saved is None:
+            del sys.modules["landsim"]
+        else:
+            sys.modules["landsim"] = saved
+    checks.append(("a different module of the name refused", refused))
+    failures = 0
+    for name, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL same everywhere: {name}")
+    print(f"same everywhere: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
 def check_staging() -> int:
     """Checks the staging folder, pastes and results folder names.
 
@@ -1207,6 +1274,7 @@ def main() -> None:
         + check_links()
         + check_staging()
         + check_failure_paths()
+        + check_same_everywhere()
         + check_release_dates()
         + check_replay_guard()
         + check_rules()

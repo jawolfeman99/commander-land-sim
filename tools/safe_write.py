@@ -5,6 +5,10 @@ replaces the real file in one step (os.replace). Whoever reads the file sees
 the old copy or the new one, never a mix. The card cache and the banned list
 are written this way: a broken cache would stop every later run.
 
+Windows refuses to replace a file another program has open (a second run
+reading the card cache, or an antivirus scan), so the replace is tried again
+for a few seconds before giving up. Mac and Linux allow it at once.
+
 Typical use:
 
     safe_write.json_file(path, {"Sol Ring": {...}}, indent=1)
@@ -15,7 +19,12 @@ import contextlib
 import json
 import os
 import tempfile
+import time
 from typing import Any
+
+# Waits, in seconds, before each retry of a replace Windows refused: about
+# 3 seconds in all, longer than any read of the card cache takes.
+REPLACE_WAITS = (0.05, 0.1, 0.2, 0.4, 0.8, 1.6)
 
 
 def text_file(path: str, text: str) -> None:
@@ -34,11 +43,25 @@ def text_file(path: str, text: str) -> None:
             out.write(text)
             out.flush()
             os.fsync(out.fileno())
-        os.replace(temporary, path)
+        _replace(temporary, path)
     except BaseException:
         with contextlib.suppress(OSError):
             os.remove(temporary)
         raise
+
+
+def _replace(source: str, path: str) -> None:
+    """Moves source over path, waiting out a file another program has open.
+
+    Raises:
+        PermissionError: path is still in use after the last wait.
+    """
+    for wait in REPLACE_WAITS:
+        with contextlib.suppress(PermissionError):
+            os.replace(source, path)
+            return
+        time.sleep(wait)
+    os.replace(source, path)
 
 
 def json_file(path: str, data: object, **dump_options: Any) -> None:

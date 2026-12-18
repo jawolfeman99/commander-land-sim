@@ -113,13 +113,25 @@ def load(folder: str, module_name: str) -> types.ModuleType:
 
     Returns:
         The module.
+
+    Raises:
+        ImportError: There's no such file, or a different module of that
+            name is already loaded (such as the curve/ folder itself, which
+            a plain "import curve" from the project folder finds).
     """
-    if module_name in sys.modules:
-        return sys.modules[module_name]
+    path = os.path.join(tools.ROOT, folder, module_name + ".py")
+    loaded = sys.modules.get(module_name)
+    if loaded is not None:
+        where = getattr(loaded, "__file__", None)
+        if where and _same_file(where, path):
+            return loaded
+        raise ImportError(
+            f"a different '{module_name}' is already loaded "
+            f"({where or 'a folder, not a file'}), not {folder}/"
+            f"{module_name}.py"
+        )
     sys.path.insert(0, os.path.join(tools.ROOT, folder))
-    spec = importlib.util.spec_from_file_location(
-        module_name, os.path.join(tools.ROOT, folder, module_name + ".py")
-    )
+    spec = importlib.util.spec_from_file_location(module_name, path)
     if spec is None or spec.loader is None:
         raise ImportError(f"no sim at {folder}/{module_name}.py")
     module = importlib.util.module_from_spec(spec)
@@ -131,6 +143,13 @@ def load(folder: str, module_name: str) -> types.ModuleType:
         del sys.modules[module_name]
         raise
     return module
+
+
+def _same_file(first: str, second: str) -> bool:
+    """Says whether two paths name the same file, however they're written."""
+    return os.path.normcase(os.path.realpath(first)) == os.path.normcase(
+        os.path.realpath(second)
+    )
 
 
 def describe(deck: classify.Profile) -> str:
@@ -525,6 +544,196 @@ def _report(
         run.replay, run.margin, run.games_played = None, None, None
 
 
+# A batch to play: (folder, deck, games, the batch's games, its seed or None).
+Job = tuple[str, classify.Profile, int, int, int | None]
+
+
+class _Schedule:
+    """Hands out each sim's batches and reports each sim once it's done.
+
+    Batches finish in any order (on several cores); results wait here until
+    every sim before them in SIMS order is reported, so rows come out in
+    order. With until_sure, a sim whose answer isn't clear yet gets another
+    round of batches.
+
+    Attributes:
+        run: The run rows are added to.
+        order: The sims asked for, in SIMS order.
+        results: Each playable sim's batch results so far, by seed.
+        errors: The first error each failing sim hit.
+        waiting: Batches handed out and not yet back, per sim.
+        played: Batches back so far, from every sim.
+    """
+
+    def __init__(
+        self,
+        run: SimRun,
+        order: list[str],
+        sizes: tuple[int, int],
+        seeded: bool,
+        until_sure: bool,
+        progress: Callable[[int, int], object] | None,
+    ) -> None:
+        """Starts with no batch handed out.
+
+        Args:
+            run: The run rows are added to.
+            order: The sims asked for, in SIMS order.
+            sizes: (batches per round, games per batch).
+            seeded: Whether each batch gets its own seed (1, 2, ...); if
+                not, the one batch is the single seed-1 run.
+            until_sure: Whether to add rounds until each sim is sure.
+            progress: Called with (batches played, batches so far).
+        """
+        self.run = run
+        self.order = order
+        self.batches, self.batch_games = sizes
+        self.seeded = seeded
+        self.until_sure = until_sure
+        self.progress = progress
+        playable = [f for f in order if not cannot_run(f, run.deck)]
+        self.results: dict[str, dict[int, list[Any]]] = {
+            f: {} for f in playable
+        }
+        self.errors: dict[str, str] = {}
+        self.next_seed = dict.fromkeys(playable, 1)
+        self.waiting = dict.fromkeys(playable, 0)
+        self.reported = 0
+        self.played = 0
+
+    def first_jobs(self) -> list[Job]:
+        """Makes every playable sim's first round of batches."""
+        return [
+            job
+            for folder in self.results
+            for job in self._jobs_for(folder, self.batches)
+        ]
+
+    def _jobs_for(self, folder: str, count: int) -> list[Job]:
+        """Makes the next count batches of a sim, each with a new seed."""
+        jobs: list[Job] = []
+        for _ in range(count):
+            seed = self.next_seed[folder] if self.seeded else None
+            self.next_seed[folder] += 1
+            jobs.append(
+                (folder, self.run.deck, self.run.games, self.batch_games, seed)
+            )
+        self.waiting[folder] += count
+        return jobs
+
+    def _finished(self, folder: str) -> bool:
+        """Says whether a sim needs no more batches."""
+        played = len(self.results[folder]) * self.batch_games
+        return (
+            folder in self.errors
+            or not self.until_sure
+            or played + self.batch_games > self.run.games
+            or _is_sure(self.run, folder, self.in_seed_order(folder))
+        )
+
+    def in_seed_order(self, folder: str) -> list[list[Any]]:
+        """Returns a sim's batch results by seed, not by when they finished.
+
+        Batches finish in a different order on every machine, and adding
+        decimals in another order can change the last digit (on Python
+        before 3.12), so averages always take them in seed order.
+        """
+        return [self.results[folder][s] for s in sorted(self.results[folder])]
+
+    def take(self, job: Job, outcome: list[Any] | str) -> list[Job]:
+        """Stores one batch's outcome.
+
+        Args:
+            job: The batch played.
+            outcome: Its results, or the error that stopped it.
+
+        Returns:
+            The sim's next round of batches, if it needs one.
+        """
+        folder, seed = job[0], job[4]
+        self.played += 1
+        self.waiting[folder] -= 1
+        if isinstance(outcome, str):
+            self.errors.setdefault(folder, outcome)
+        else:
+            # A single unseeded batch is the only one, so 0 is free.
+            self.results[folder][seed or 0] = outcome
+        more = (
+            []
+            if self.waiting[folder] or self._finished(folder)
+            else self._jobs_for(folder, self.batches)
+        )
+        if self.progress:
+            self.progress(self.played, self.played + sum(self.waiting.values()))
+        return more
+
+    def report_ready(self) -> None:
+        """Adds the row of every finished sim whose turn it is."""
+        while self.reported < len(self.order):
+            folder = self.order[self.reported]
+            reason = cannot_run(folder, self.run.deck)
+            if reason:
+                self.run.add_row(
+                    folder, QUESTIONS[folder], f"skipped: {reason}"
+                )
+            elif self.waiting[folder]:
+                return
+            elif folder in self.errors:
+                self.run.add_row(
+                    folder,
+                    QUESTIONS[folder],
+                    f"couldn't run on this deck ({self.errors[folder]})",
+                )
+            else:
+                _report(
+                    self.run,
+                    folder,
+                    self.in_seed_order(folder),
+                    self.batch_games,
+                )
+            self.reported += 1
+
+
+def _batch_sizes(games: int, batches: int, until_sure: bool) -> tuple[int, int]:
+    """Works out (batches per round, games per batch)."""
+    if until_sure:
+        fewest, most = SURE_ROUND
+        return (
+            max(fewest, min(most, games // SURE_MIN_BATCH)),
+            max(SURE_MIN_BATCH, games // SURE_SHARE),
+        )
+    batches = max(1, min(batches, games))
+    return batches, games // batches
+
+
+def _play_all(schedule: _Schedule, workers: int | None) -> None:
+    """Plays every batch the schedule hands out, until none are left.
+
+    Args:
+        schedule: Hands out the batches and takes their results.
+        workers: Processes to play in; 1 (or a single batch) plays in this
+            process.
+    """
+    pending = schedule.first_jobs()
+    if workers == 1 or len(pending) <= 1:
+        while pending:
+            job = pending.pop(0)
+            pending += schedule.take(job, _play_batch(job))
+            schedule.report_ready()
+        return
+    with concurrent.futures.ProcessPoolExecutor(workers) as pool:
+        running = {pool.submit(_play_batch, job): job for job in pending}
+        while running:
+            done, _ = concurrent.futures.wait(
+                running, return_when=concurrent.futures.FIRST_COMPLETED
+            )
+            for future in done:
+                played = running.pop(future)
+                for job in schedule.take(played, future.result()):
+                    running[pool.submit(_play_batch, job)] = job
+            schedule.report_ready()
+
+
 def run_all(
     deck: classify.Profile,
     games: int = 20000,
@@ -568,116 +777,42 @@ def run_all(
         raise SystemExit(
             f"Unknown sims {sorted(unknown)}. Choose from: {', '.join(SIMS)}"
         )
-    batches = max(1, min(batches, games))
-    batch_games = games // batches
-    if until_sure:
-        fewest, most = SURE_ROUND
-        batches = max(fewest, min(most, games // SURE_MIN_BATCH))
-        batch_games = max(SURE_MIN_BATCH, games // SURE_SHARE)
-    # Land ramp (Rampant Growth, Cultivate) takes a random land from the
-    # library, not the next one down: random_search=True in every sim that
-    # has it. The videos' published numbers used the old "next land" search
-    # (see random_search_check.md); five-lands and bonus-04 search at random
-    # already.
-    curve = load("curve", "curve")
+    sizes = _batch_sizes(games, batches, until_sure)
     run = new_run(deck, games, log)
-    if (run.mix_ramp, run.mix_draw) != (deck["ramp"], deck["draw"]):
-        log(
-            f"Note: slow-hand, solring, tapped, five-lands and missing-color "
-            f"play at most {len(curve.RAMP_ORDER)} ramp and "
-            f"{len(curve.DRAW_ORDER)} draw cards; your deck has "
-            f"{deck['ramp']} and {deck['draw']}, so they play {run.mix_ramp} "
-            f"and {run.mix_draw}."
-        )
-    order = [folder for folder in SIMS if folder in chosen]
-    playable = [folder for folder in order if not cannot_run(folder, deck)]
-    seed = None if batches == 1 and not until_sure else 1
-    results: dict[str, list[list[Any]]] = {folder: [] for folder in playable}
-    errors: dict[str, str] = {}
-    next_seed = dict.fromkeys(playable, 1)
-    waiting = dict.fromkeys(playable, 0)
-    reported = 0
-
-    def jobs_for(folder: str, count: int) -> list[Any]:
-        """Makes the next count batches of a sim, each with a new seed."""
-        jobs = []
-        for _ in range(count):
-            batch_seed = None if seed is None else next_seed[folder]
-            next_seed[folder] += 1
-            jobs.append((folder, deck, games, batch_games, batch_seed))
-        waiting[folder] += count
-        return jobs
-
-    def finished(folder: str) -> bool:
-        """Says whether a sim needs no more batches."""
-        played = len(results[folder]) * batch_games
-        return (
-            folder in errors
-            or not until_sure
-            or played + batch_games > games
-            or _is_sure(run, folder, results[folder])
-        )
-
-    def report_ready() -> None:
-        """Logs every finished sim whose turn it is, in SIMS order."""
-        nonlocal reported
-        while reported < len(order):
-            folder = order[reported]
-            reason = cannot_run(folder, deck)
-            if reason:
-                run.add_row(folder, QUESTIONS[folder], f"skipped: {reason}")
-            elif waiting[folder]:
-                return
-            elif folder in errors:
-                run.add_row(
-                    folder,
-                    QUESTIONS[folder],
-                    f"couldn't run on this deck ({errors[folder]})",
-                )
-            else:
-                _report(run, folder, results[folder], batch_games)
-            reported += 1
-
-    played = 0
-
-    def take(folder: str, outcome: list[Any] | str) -> list[Any]:
-        """Stores one batch's outcome; returns any batches still to play."""
-        nonlocal played
-        played += 1
-        waiting[folder] -= 1
-        if isinstance(outcome, str):
-            errors.setdefault(folder, outcome)
-        else:
-            results[folder].append(outcome)
-        more = (
-            []
-            if waiting[folder] or finished(folder)
-            else jobs_for(folder, batches)
-        )
-        if progress:
-            progress(played, played + sum(waiting.values()))
-        return more
-
-    pending = [job for folder in playable for job in jobs_for(folder, batches)]
-    if workers == 1 or len(pending) <= 1:
-        while pending:
-            job = pending.pop(0)
-            pending += take(job[0], _play_batch(job))
-            report_ready()
-    else:
-        with concurrent.futures.ProcessPoolExecutor(workers) as pool:
-            running = {pool.submit(_play_batch, job): job[0] for job in pending}
-            while running:
-                done, _ = concurrent.futures.wait(
-                    running, return_when=concurrent.futures.FIRST_COMPLETED
-                )
-                for future in done:
-                    folder = running.pop(future)
-                    for job in take(folder, future.result()):
-                        running[pool.submit(_play_batch, job)] = job[0]
-                report_ready()
-    report_ready()
+    _note_mix(run)
+    schedule = _Schedule(
+        run,
+        [folder for folder in SIMS if folder in chosen],
+        sizes,
+        seeded=sizes[0] > 1 or until_sure,
+        until_sure=until_sure,
+        progress=progress,
+    )
+    _play_all(schedule, workers)
+    schedule.report_ready()
     return run.rows
+
+
+def _note_mix(run: SimRun) -> None:
+    """Notes when the mix sims play less ramp or draw than the deck has."""
+    deck = run.deck
+    if (run.mix_ramp, run.mix_draw) == (deck["ramp"], deck["draw"]):
+        return
+    curve = load("curve", "curve")
+    run.log(
+        f"Note: slow-hand, solring, tapped, five-lands and missing-color "
+        f"play at most {len(curve.RAMP_ORDER)} ramp and "
+        f"{len(curve.DRAW_ORDER)} draw cards; your deck has "
+        f"{deck['ramp']} and {deck['draw']}, so they play {run.mix_ramp} "
+        f"and {run.mix_draw}."
+    )
+
+
+# The runners, one per episode folder. Land ramp (Rampant Growth, Cultivate)
+# takes a random land from the library, not the next one down:
+# random_search=True in every sim that has it. The videos' published numbers
+# used the old "next land" search (see random_search_check.md); five-lands
+# and bonus-04 search at random already.
 
 
 def _run_landsim(run: SimRun) -> None:

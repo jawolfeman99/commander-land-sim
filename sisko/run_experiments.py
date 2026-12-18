@@ -75,7 +75,9 @@ def run(settings: dict[str, Any]) -> dict[str, Any]:
 
 def write(name: str, rows: list[dict[str, Any]]) -> None:
     """Writes rows to data/<name>."""
-    with open(os.path.join(DATA, name), "w", newline="") as csv_file:
+    with open(
+        os.path.join(DATA, name), "w", newline="", encoding="utf-8"
+    ) as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)

@@ -167,7 +167,10 @@ def main() -> None:
     print(f"[bonus-01] {row['question']}\n    {row['answer']}")
     os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
     with open(
-        os.path.join(HERE, "data", "other_sims.csv"), "w", newline=""
+        os.path.join(HERE, "data", "other_sims.csv"),
+        "w",
+        newline="",
+        encoding="utf-8",
     ) as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
         writer.writeheader()
