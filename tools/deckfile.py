@@ -50,6 +50,12 @@ class ParsedList(TypedDict, total=False):
     commander_from: str
 
 
+# Longer than any card line can be (the longest card name is 141
+# characters): a longer line is skipped, which also keeps every regex below
+# fast whatever text is pasted.
+MAX_LINE = 1000
+# More copies than a deck can hold; a bigger count is read as this.
+MAX_COPIES = 999
 # "4 Island", "4x Island" or "Island".
 LINE = re.compile(r"^\s*(?:(\d+)\s*x?\s+)?(.+?)\s*$", re.IGNORECASE)
 # "1" on a line of its own, with the name on the next line.
@@ -121,7 +127,8 @@ def parse_dek(text: str) -> ParsedList:
         name = html.unescape(fields.get("Name", "")).strip()
         if not name:
             continue
-        quantity = int(fields.get("Quantity") or 1)
+        quantity_text = fields.get("Quantity", "")
+        quantity = read_count(quantity_text) if quantity_text.isdecimal() else 1
         in_sideboard = fields.get("Sideboard", "").lower() == "true"
         (sideboard if in_sideboard else deck).append((quantity, name))
     return {
@@ -129,6 +136,11 @@ def parse_dek(text: str) -> ParsedList:
         "commander": None,
         "companion": [],
     }
+
+
+def read_count(digits: str) -> int:
+    """Reads a card count, capped at MAX_COPIES ("10000000000" is 999)."""
+    return MAX_COPIES if len(digits) > 3 else min(int(digits), MAX_COPIES)
 
 
 def parse(text: str) -> ParsedList:
@@ -151,11 +163,13 @@ def parse(text: str) -> ParsedList:
     count_waiting = None  # a count on a line of its own, for the next card
     for raw_line in text.lstrip("﻿").splitlines():
         line = raw_line.strip()
+        if len(line) > MAX_LINE:
+            continue
         # A pasted bulleted list: "- 1 Sol Ring", "* Sol Ring", "• Sol Ring".
         line = re.sub(r"^[-*•]\s+(?=\S)", "", line)
         count_only = COUNT_ONLY.match(line)
         if count_only:
-            count_waiting = int(count_only.group(1))
+            count_waiting = read_count(count_only.group(1))
             continue
         if not line or line.startswith(("//", "#")):
             count_waiting = None
@@ -198,7 +212,10 @@ def parse(text: str) -> ParsedList:
         match = LINE.match(line)
         if match is None:  # LINE matches any line that has text
             continue
-        quantity = int(match.group(1) or count_waiting or 1)
+        if match.group(1) is not None:
+            quantity = read_count(match.group(1))
+        else:
+            quantity = count_waiting or 1
         count_waiting = None
         name = clean_name(match.group(2))
         if not name:

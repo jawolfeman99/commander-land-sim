@@ -23,6 +23,8 @@ import urllib.request
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
+from tools import safe_write
+
 # One card's data as slim() keeps it: name, mana_cost, cmc, type_line,
 # oracle_text, faces, layout, power, colors, produced_mana and so on.
 Card = dict[str, Any]
@@ -57,17 +59,24 @@ def get_json(url: str, body: object = None) -> Any:
         The decoded JSON, or None if Scryfall answers 404 (no such card).
 
     Raises:
+        ValueError: url isn't on Scryfall's https API.
         urllib.error.URLError: The connection still fails after the retries.
     """
+    # Only Scryfall's API: a next_page address from a response is followed,
+    # so never let one point at a local file or another site.
+    if not url.startswith(API + "/"):
+        raise ValueError(f"not a Scryfall API address: {url!r}")
     headers = dict(HEADERS)
     data = None
     if body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
     for attempt in range(RETRIES + 1):
-        request = urllib.request.Request(url, data, headers)
+        request = urllib.request.Request(url, data, headers)  # noqa: S310
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with urllib.request.urlopen(  # noqa: S310 (checked above)
+                request, timeout=30
+            ) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
             if error.code == 404:
@@ -169,19 +178,17 @@ def slim(card: Card) -> Card:
 
 
 def load_cache() -> dict[str, Card]:
-    """Returns the card cache, {name as looked up: card}."""
-    if os.path.exists(CACHE):
-        with open(CACHE, encoding="utf-8") as cache_file:
-            return json.load(cache_file)
-    return {}
+    """Returns the card cache, {name as looked up: card}.
+
+    A cache broken by a crash is set aside (card_cache.json.broken) and the
+    cards are fetched again.
+    """
+    return safe_write.read_json(CACHE, default={})
 
 
 def save_cache(cache: dict[str, Card]) -> None:
-    """Writes the card cache back to tools/card_cache.json."""
-    with open(CACHE, "w", encoding="utf-8") as cache_file:
-        json.dump(
-            cache, cache_file, indent=1, ensure_ascii=False, sort_keys=True
-        )
+    """Writes the card cache back to tools/card_cache.json, all at once."""
+    safe_write.json_file(CACHE, cache, indent=1, sort_keys=True)
 
 
 def lookup(

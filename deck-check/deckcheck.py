@@ -36,11 +36,13 @@ first time each card is looked up).
 
 import argparse
 import collections
+import contextlib
 import json
 import os
 import random
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -78,6 +80,10 @@ SECTIONS_SKIP = ("sideboard", "maybeboard", "considering", "tokens")
 
 # ------------------------------------------------------------ reading the list
 
+# Longer than any card line can be: skipped, which keeps LINE fast.
+MAX_LINE = 1000
+# More copies than a deck can hold; a bigger count is read as this.
+MAX_COPIES = 999
 # "2x Sol Ring (TRC) 499 *F*": count, name, then an optional set code,
 # collector number and foil tags.
 LINE = re.compile(
@@ -103,6 +109,8 @@ def read_list(path: str) -> tuple[list[Listed], list[Listed]]:
     with open(path, encoding="utf-8-sig") as list_file:
         for raw_line in list_file:
             line = raw_line.strip()
+            if len(line) > MAX_LINE:
+                continue
             if not line or line.startswith(("//", "#")):
                 if block:
                     blocks.append(block)
@@ -118,7 +126,8 @@ def read_list(path: str) -> tuple[list[Listed], list[Listed]]:
                 continue
             if section.startswith(SECTIONS_SKIP):
                 continue
-            count, name = int(match.group(1)), match.group(2).strip()
+            digits, name = match.group(1), match.group(2).strip()
+            count = MAX_COPIES if len(digits) > 3 else int(digits)
             set_code, number = match.group(3), match.group(4)
             entry = [(name, set_code.lower() if set_code else None, number)]
             if section.startswith("commander"):
@@ -141,15 +150,20 @@ def get_json(url: str, body: object = None) -> Any:
     """Fetches one Scryfall API page (a POST with JSON if body is given).
 
     Raises:
+        ValueError: url isn't on Scryfall's https API.
         urllib.error.HTTPError: Scryfall answers with an error (404: no such
             card).
     """
+    if not url.startswith(API + "/"):
+        raise ValueError(f"not a Scryfall API address: {url!r}")
     data = json.dumps(body).encode() if body is not None else None
     headers = dict(HEADERS)
     if data:
         headers["Content-Type"] = "application/json"
-    request = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(request, timeout=30) as response:
+    request = urllib.request.Request(url, data=data, headers=headers)  # noqa: S310
+    with urllib.request.urlopen(  # noqa: S310 (checked above)
+        request, timeout=30
+    ) as response:
         page = json.load(response)
     time.sleep(0.1)  # Scryfall asks for 50-100 ms between requests
     return page
@@ -181,8 +195,12 @@ def lookup(entries: list[Listed], offline: bool = False) -> dict[str, Card]:
     """
     cache = {}
     if os.path.exists(CACHE):
-        with open(CACHE, encoding="utf-8") as cache_file:
-            cache = json.load(cache_file)
+        try:
+            with open(CACHE, encoding="utf-8") as cache_file:
+                cache = json.load(cache_file)
+        except json.JSONDecodeError:
+            # Cut short by a crash in an older version: set it aside.
+            os.replace(CACHE, CACHE + ".broken")
     wanted: dict[str, tuple[str | None, str | None]] = {}
     for name, set_code, number in entries:
         wanted.setdefault(name, (set_code, number))
@@ -226,9 +244,25 @@ def lookup(entries: list[Listed], offline: bool = False) -> dict[str, Card]:
             )
         cache[name.lower()] = dict(slim(card), listed_as=name)
     if missing:
-        with open(CACHE, "w", encoding="utf-8") as cache_file:
-            json.dump(cache, cache_file, indent=1, sort_keys=True)
+        save_cache(cache)
     return {name: cache[name.lower()] for name in wanted}
+
+
+def save_cache(cache: dict[str, Card]) -> None:
+    """Writes card_cache.json all at once, so a crash can't leave it broken.
+
+    The cache goes to a temporary file first, which then replaces the old
+    one in a single step.
+    """
+    handle, temporary = tempfile.mkstemp(dir=HERE, suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as cache_file:
+            json.dump(cache, cache_file, indent=1, sort_keys=True)
+        os.replace(temporary, CACHE)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.remove(temporary)
+        raise
 
 
 # ------------------------------------------------------------ sorting

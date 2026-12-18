@@ -23,12 +23,11 @@ Typical use:
 """
 
 import datetime
-import json
 import os
 from collections.abc import Iterable
 from typing import Any
 
-from tools import scryfall
+from tools import safe_write, scryfall
 
 # {"fetched": ISO time, "banned": [names], "game_changers": [names]}
 Lists = dict[str, Any]
@@ -109,10 +108,7 @@ def load_lists(
         {"fetched": ISO time, "banned": [...], "game_changers": [...]}, or
         None when there is no saved copy and no internet.
     """
-    saved = None
-    if os.path.exists(LISTS):
-        with open(LISTS, encoding="utf-8") as lists_file:
-            saved = json.load(lists_file)
+    saved = safe_write.read_json(LISTS, default=None)
     now = datetime.datetime.now(datetime.timezone.utc)
     if saved and not refresh:
         age = now - datetime.datetime.fromisoformat(saved["fetched"])
@@ -136,9 +132,7 @@ def load_lists(
         )
         return saved
     fresh["fetched"] = now.isoformat(timespec="seconds")
-    with open(LISTS, "w", encoding="utf-8", newline="\n") as lists_file:
-        json.dump(fresh, lists_file, indent=1, ensure_ascii=False)
-        lists_file.write("\n")
+    safe_write.json_file(LISTS, fresh, indent=1)
     if saved:
         _log_changes(saved, fresh, log)
     return fresh

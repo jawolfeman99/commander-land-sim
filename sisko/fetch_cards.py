@@ -19,7 +19,7 @@ from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from tools import scryfall  # noqa: E402
+from tools import safe_write, scryfall  # noqa: E402
 
 PATH = os.path.join(HERE, "cards.json")
 
@@ -92,14 +92,11 @@ def main() -> None:
         return
     fetched, missing = fetch(new_names)
     known_cards.update(fetched)
-    with open(PATH, "w", encoding="utf-8") as cards_file:
-        json.dump(
-            known_cards,
-            cards_file,
-            indent=1,
-            ensure_ascii=False,
-            sort_keys=True,
-        )
+    # All at once, so a Ctrl-C can't leave cards.json half written.
+    safe_write.text_file(
+        PATH,
+        json.dumps(known_cards, indent=1, ensure_ascii=False, sort_keys=True),
+    )
     print(f"added {len(fetched)}: {', '.join(sorted(fetched))}")
     if missing:
         print(

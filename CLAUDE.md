@@ -26,6 +26,7 @@ python run_experiments.py --games 5000                    # quick draft of data/
 python analyze.py mydeck.txt --games 3000                # any decklist through every sim (root folder)
 python tools/tests/check.py                               # did a tools/ change re-sort the test decks?
 python tools/tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
+python tools/tests/fuzz.py                                # junk decklists: the readers never crash or hang
 cd sisko && python sisko.py deck --games 2000             # the one-real-deck sim (`cards` shows its card rules)
 python make_charts.py                                     # data/*.csv -> charts/*.png (--out DIR to redirect)
 python -m ruff format . && python -m ruff check . && python -m mypy   # style and types (root folder)
@@ -157,6 +158,11 @@ above must pass before a commit.
   work besides constants and loading a data file; scripts end with `if __name__ == "__main__": main()`.
   Behavior lives in one place: the Scryfall client is `tools/scryfall.py` (`get_json`, `search`, `lookup`), not
   a copy per script (`deck-check/` keeps its own, as the standalone earlier tool).
+- **Safety.** Files that later runs depend on (the card caches, the banned list, `sisko/cards.json`) are written
+  with `tools/safe_write.py` (temporary file, then `os.replace`), and a broken one is set aside as `.broken`.
+  Network calls go only to Scryfall's https API (`get_json` refuses any other address, since `next_page` comes from
+  a response). Decklist readers skip lines over 1,000 characters and cap counts at 999, so pasted text can't make
+  a regex crawl or a count fill memory; `tools/tests/fuzz.py` checks this. ruff's `S` (Bandit) rules are on.
 - **Refactors keep the numbers.** A style change must not change any output. Record the scripts' output with
   fixed seeds before (check.py, analyze.py on test decks, `sisko.py deck --json`, `deckcheck.py --json`) and
   compare after; a sim's results only change in a commit that says so.
