@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Checks that colorsim.play with no colors plays exactly the same games as
-../curve/curve.py's play (same shuffles, same land searches, same results).
+../curve/curve.py's play (same shuffles, same land searches, same results),
+with and without tapped lands and fetchlands.
 
     python3 check_same.py            # 20,000 games per deck
 """
@@ -21,7 +22,8 @@ def check(games=20000, **deck_kw):
     rm, dm = curve.ramp_mix(deck_kw.get("ramp", 8)), curve.draw_mix(deck_kw.get("draw", 10))
     base = curve.build_deck(deck_kw.get("lands", 36), rm, dm,
                             curve.curve_for(deck_kw["avg"], deck_kw.get("lands", 36), rm, dm)
-                            if "avg" in deck_kw else None)
+                            if "avg" in deck_kw else None,
+                            tapped=deck_kw.get("tapped", 0), fetches=deck_kw.get("fetches", 0))
     plain = colorsim.plain_deck(base)
     cmdr = deck_kw.get("commander", 4)
     r1, r2 = random.Random(5), random.Random(5)
@@ -41,3 +43,8 @@ if __name__ == "__main__":
     check()
     check(ramp=16, draw=20, commander=6)
     check(lands=32, avg=2.6, ramp=4, draw=4, commander=2)
+    # Tapped lands and fetchlands (added for the website): same games as
+    # curve.py's smart tapped land rule and fetchlands.
+    check(tapped=10)
+    check(fetches=8, ramp=12)
+    check(tapped=6, fetches=6, lands=38, commander=5)

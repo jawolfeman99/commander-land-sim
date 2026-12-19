@@ -1,12 +1,12 @@
 /* Runs the sim off the page's main thread so the page stays responsive. */
-importScripts("sim.js");
+importScripts("sim.js?v=4");   // same version as index.html
 
 self.onmessage = function (e) {
-  var decks = e.data.decks, results = [];
+  var jobs = e.data.jobs, results = [];
   try {
-    decks.forEach(function (d, i) {
-      results.push(CommanderSim.deckTest(d, function (done, games) {
-        self.postMessage({ progress: (i + done / games) / decks.length });
+    jobs.forEach(function (job, i) {
+      results.push(CommanderSim.run(job, function (done, games) {
+        self.postMessage({ progress: (i + done / games) / jobs.length });
       }));
     });
     self.postMessage({ results: results });

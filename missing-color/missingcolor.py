@@ -56,7 +56,9 @@ class ColorTally(Tally):
         for T in (1, 2, 3, 4, 5, 6, 8):
             a(f"colors_by_t{T}", r["colors_turn"] <= T)
         for T in (2, 3, 4, 6):
-            a(f"stuck_t{T}", r["stuck"][T - 1])
+            # "color_stuck", not "stuck": curve.Tally already uses stuck_t4 for
+            # "2 lands or fewer on turn 4", and the two used to add up.
+            a(f"color_stuck_t{T}", r["stuck"][T - 1])
         a("idle_t2_t8", sum(r["idle"][1:8]))
         for T in (3, 4, 5):
             a(f"spent_t1_t{T}", r["spent"][T - 1])
@@ -141,7 +143,7 @@ ROWS = [("Commander cast on turn", "cmdr_turn", "{:.2f}"),
         ("Both colors by turn 3", "colors_by_t3", "{:.1%}"),
         ("Both colors by turn 4", "colors_by_t4", "{:.1%}"),
         ("Both colors by turn 6", "colors_by_t6", "{:.1%}"),
-        ("Cards stuck (wrong color), T4", "stuck_t4", "{:.2f}"),
+        ("Cards stuck (wrong color), T4", "color_stuck_t4", "{:.2f}"),
         ("Mana on spells, turns 1-4", "spent_t1_t4", "{:.1f}"),
         ("Mana on spells, turns 1-6", "spent_t1_t6", "{:.1f}"),
         ("Mana on spells, turns 1-8", "spent_t1_t8", "{:.1f}"),
@@ -156,7 +158,7 @@ if __name__ == "__main__":
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="mode", required=True)
     h = sub.add_parser("hand", help="keep or mulligan one opening seven")
-    h.add_argument("--lands", nargs="+", default=["G", "G", "G"],
+    h.add_argument("--lands", nargs="*", default=["G", "G", "G"],
                    help="the lands in your hand by color: G G G is three Forests, "
                         "GU a land that makes both (default G G G)")
     h.add_argument("--cards", nargs="*", default=None,

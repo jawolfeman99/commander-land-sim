@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 KEYS = ["cmdr_turn", "cmdr_by_t4", "cmdr_by_t5", "cmdr_by_t6", "colors_turn", "colors_by_t1",
         "colors_by_t2", "colors_by_t3", "colors_by_t4", "colors_by_t5", "colors_by_t6",
-        "colors_by_t8", "stuck_t2", "stuck_t3", "stuck_t4", "stuck_t6", "spent_t1_t4",
+        "colors_by_t8", "color_stuck_t2", "color_stuck_t3", "color_stuck_t4", "color_stuck_t6", "spent_t1_t4",
         "spent_t1_t6", "spent_t1_t8", "spent_t1_t10", "spent_t1_t12", "cast_t1_t8",
         "idle_t2_t8", "empty_t8", "missed_t1_t6", "mulls"]
 PER_TURN = [f"spent_t{t}" for t in range(1, TURNS + 1)]

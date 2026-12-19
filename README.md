@@ -236,6 +236,17 @@ cd bonus-01-turn3-commander
 python3 t3cmdr.py deck --dorks 10 --rocks 3 --hunt
 ```
 
+## Bonus: do MDFCs count as a land?
+
+The [`bonus-03-mdfc/`](bonus-03-mdfc/) folder answers whether spell/land modal double-faced cards (Turntimber
+Symbiosis, Bala Ged Recovery) count as lands. Swap some basics for MDFCs and it plays your deck next to the same
+deck with basics, and with plain spells:
+
+```
+cd bonus-03-mdfc
+python3 mdfc.py deck --lands 32 --mdfcs 4 --compare
+```
+
 ## Bonus: do fetchlands thin your deck?
 
 The [`bonus-04-deck-thinning/`](bonus-04-deck-thinning/) folder answers a question we got twice: how much does a

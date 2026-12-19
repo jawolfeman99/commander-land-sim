@@ -58,6 +58,11 @@ This folder adds real colors to the sim, written so later videos can reuse it wi
   plentiful color next, so the sim doesn't waste your only blue source.
 - You play the land that lets you cast the most cards in hand.
 - With no colors (every pip removed) it plays exactly the same games as `curve.py`. `check_same.py` checks that.
+- Added after the video, for the web page: tapped lands and fetchlands (`color_deck(..., tapped=, fetches=)`).
+  Tapped lands are duals first, then basics taking turns between colors; you play one on a turn it costs you
+  nothing. Fetchlands come out of the basics and find a basic of the color you're shortest on. With colors off,
+  these play the same games as `curve.py`'s tapped lands and fetchlands (`check_same.py` checks that too).
+  The episode's numbers don't change: no deck in it has tapped lands or fetchlands.
 
 ### What this model assumes
 

@@ -17,6 +17,13 @@ ignores color. This file plays the same games with real colors:
     make any of your colors (Arcane Signet, Talismans).
   - Land search (Rampant Growth, Cultivate) takes a random basic of the color
     you're shortest on.
+  - Tapped lands and fetchlands (added for the website, 2026-12-18; off by
+    default, so episode 10's numbers don't change). A tapped land makes its
+    colors from the next turn. Duals are made tapped first, then basics. A
+    fetchland finds a basic of the color you're shortest on, untapped. When
+    you hold both a tapped and an untapped land, the sim plays the turn both
+    ways and plays the tapped land unless that costs you mana this turn
+    (curve.py's "smart" rule).
 
 Everything else matches curve.py's play rules: one land a turn, commander as
 soon as you can pay for it, ramp and draw engines first on turns 1-4, then
@@ -39,21 +46,23 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "curve"))
 from curve import (CANTRIP, CARDS, COST, CULT, DORK, DRAW2, DRAW3,  # noqa: E402,F401
-                   DRAW_SPELLS, DRAWS, ENGINE, GROWTH, HAND_LIMIT, LAND, RAMP,
-                   RAMP_FIRST_UNTIL, ROCK, SOL, SPELL, TURNS, VALUE, build_deck,
+                   DRAW_SPELLS, DRAWS, ENGINE, FETCH, GROWTH, HAND_LIMIT, LAND, RAMP,
+                   RAMP_FIRST_UNTIL, ROCK, SOL, SPELL, TAPLAND, TURNS, VALUE, build_deck,
                    curve_for, draw_mix, ramp_mix)
+
+LANDS = (LAND, TAPLAND, FETCH)
 
 FIX_RAMP = (ROCK, GROWTH, CULT)      # ramp that can find or make your missing color
 
 
 def is_land(c):
-    return c[0] == LAND
+    return c[0] in LANDS
 
 
 def makes(c, deck_colors):
     """What a permanent adds to your mana: a list of sources, each a string
     of the colors it can make ("" is colorless)."""
-    if c[0] == LAND:
+    if c[0] in (LAND, TAPLAND):
         return [c[2]]
     if c[0] == SOL:
         return ["", ""]
@@ -67,7 +76,8 @@ def makes(c, deck_colors):
 # ---------------------------------------------------------------- the deck
 
 def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
-               ramp_color=None, draw_color=None, seed=0, land_list=None):
+               ramp_color=None, draw_color=None, seed=0, tapped=0, fetches=0,
+               land_list=None):
     """Give curve.build_deck's 99 cards colors.
 
     colors      the commander's colors, e.g. "GU"
@@ -80,9 +90,13 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                 pips of their color (Cultivate-style "GG" cards are rare)
     ramp_color  color of dorks, Rampant Growth and Cultivate (default: first)
     draw_color  color of the draw spells and engines (default: last)
+    tapped      lands that enter tapped: duals first, then basics, one color
+                after another
+    fetches     lands that are fetchlands (they find a basic of the color
+                you're shortest on). They come out of the basics.
     land_list   the colors each land makes, one string per land ("GU" for a
                 dual, "WG" in a four-color deck, "" for Rogue's Passage), in
-                place of duals and basics (added for analyze.py, which reads
+                place of duals, basics, tapped and fetches (added for analyze.py, which reads
                 them from a real deck). split still sets the spells' colors.
     """
     n = len(colors)
@@ -108,10 +122,24 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
             raise ValueError(f"land_list has {len(land_list)} lands, the deck {len(lands)}")
         out = [(LAND, 0, made) for made in land_list]
     else:
-        if duals > len(lands):
-            raise ValueError("more duals than lands")
+        if duals + fetches > len(lands):
+            raise ValueError("more duals and fetchlands than lands")
+        if tapped > len(lands) - fetches:
+            raise ValueError("more tapped lands than duals and basics")
         out = [(LAND, 0, colors)] * duals
-        out += [(LAND, 0, col) for col in deal_out(len(lands) - duals)]
+        basics = deal_out(len(lands) - duals - fetches)
+        out += [(LAND, 0, col) for col in basics]
+        if tapped:
+            # Duals first, then basics taking turns between the colors.
+            order = list(range(duals))
+            by_col = {col: [duals + i for i, b in enumerate(basics) if b == col] for col in colors}
+            while any(by_col.values()):
+                for col in colors:
+                    if by_col[col]:
+                        order.append(by_col[col].pop(0))
+            for i in order[:tapped]:
+                out[i] = (TAPLAND, 0, out[i][2])
+        out += [(FETCH, 0, "")] * fetches
     spells = [c for c in deck if c[0] == SPELL]
     ngold = round(gold * len(spells)) if n > 1 else 0
     labels = [colors] * ngold + deal_out(len(spells) - ngold)
@@ -135,11 +163,13 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
 
 
 def plain_deck(deck):
-    """curve.build_deck's cards with no colors: same games as curve.play."""
-    return [(c[0], c[1], "*" if c[0] == LAND else "") for c in deck]
+    """curve.build_deck's cards with no colors: same games as curve.play
+    (tapped lands and fetchlands too)."""
+    return [(c[0], c[1], "*" if c[0] in (LAND, TAPLAND) else "") for c in deck]
 
 
 def make_deck(lands=36, ramp=8, draw=10, avg=None, **color_kw):
+    """color_kw: colors, duals, split, tapped, fetches... (see color_deck)."""
     rm, dm = ramp_mix(ramp), draw_mix(draw)
     curve = curve_for(avg, lands, rm, dm) if avg is not None else None
     return color_deck(build_deck(lands, rm, dm, curve), **color_kw)
@@ -190,7 +220,7 @@ def pay_plan(pool, need, generic):
 # ---------------------------------------------------------------- one game
 
 def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS,
-         search_rng=None):
+         search_rng=None, tap_policy="smart"):
     """One goldfish game with colors. Same flow as curve.play. Returns the
     same per-turn lists as curve.play plus:
       all_colors   per turn: your mana could make every one of your colors
@@ -227,7 +257,8 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
     def fetch_land():
         """Take a basic from the library: the color you're shortest on
         (lands out plus lands in hand), a random one of that color."""
-        basics = [i for i in range(st["pos"], len(lib)) if is_land(lib[i]) and len(lib[i][2]) == 1]
+        basics = [i for i in range(st["pos"], len(lib))
+                  if lib[i][0] == LAND and len(lib[i][2]) == 1]
         if not basics:
             return None
         if len(deck_colors) > 1:
@@ -244,21 +275,35 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
     def colors_out():
         return set("".join(perm))
 
+    def land_colors(c):
+        # A fetchland can find any of your colors.
+        return deck_colors if c[0] == FETCH else c[2]
+
     def land_score(c):
         """How good a land is to play now: how many cards in hand (and your
         commander) it lets you pay the colors for, then duals, then the color
         you have least of."""
-        have = colors_out() | set(c[2])
+        cols = land_colors(c)
+        have = colors_out() | set(cols)
         wants = [x[2] for x in hand if not is_land(x)]
         if st["cmdr"] is None:
             wants.append(cmdr_need)
         ok = sum(all(p in have for p in w) for w in wants)
-        return (ok, len(c[2]), -min(color_count(col) for col in c[2]) if c[2] else 0)
+        return (ok, len(cols), -min(color_count(col) for col in cols) if cols else 0,
+                c[0] == FETCH)
 
-    def land_drop():
+    def land_drop(tapped=None):
+        """Play your best land. tapped=None: any land, but an untapped one if
+        you have one (mid-turn, or a hand with no tapped lands). True or
+        False: only that kind (the smart rule tries both)."""
         if st["played"]:
             return
         lands = [c for c in hand if is_land(c)]
+        if tapped is None:
+            untapped = [c for c in lands if c[0] != TAPLAND]
+            lands = untapped or lands
+        else:
+            lands = [c for c in lands if (c[0] == TAPLAND) == tapped]
         if not lands:
             return
         if len(set(lands)) == 1:
@@ -267,9 +312,15 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
             c = max(lands, key=land_score)
         hand.remove(c)
         st["played"] = True
+        if c[0] == FETCH:
+            got = fetch_land()
+            if got is None:
+                return                        # no basic left to find
+            c = got
         st["lands"] += 1
         perm.append(c[2])
-        pool.append(c[2])
+        if c[0] != TAPLAND:
+            pool.append(c[2])
 
     def can_pay(card):
         return pay_plan(pool, card[2], card[1] - len(card[2])) is not None
@@ -373,22 +424,46 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
         pool[:] = perm
         before = st["spent"] + st["other"]
         early = t <= RAMP_FIRST_UNTIL
-        land_drop()
-        st["mana_now"] = len(pool)
-        while True:
-            if try_commander():
-                continue
-            if early and (try_ramp() or try_engine()):
-                continue
-            if need_cards() and try_draw_spell():
-                continue
-            if try_spell():
-                continue
-            if try_draw_spell():
-                continue
-            if (not early and try_ramp()) or try_engine():
-                continue
-            break
+
+        def run_turn(tapped):
+            land_drop(tapped)
+            st["mana_now"] = len(pool)
+            while True:
+                if try_commander():
+                    continue
+                if early and (try_ramp() or try_engine()):
+                    continue
+                if need_cards() and try_draw_spell():
+                    continue
+                if try_spell():
+                    continue
+                if try_draw_spell():
+                    continue
+                if (not early and try_ramp()) or try_engine():
+                    continue
+                break
+            return st["spent"] + st["other"]
+
+        kinds = {c[0] for c in hand if is_land(c)}
+        both = TAPLAND in kinds and (LAND in kinds or FETCH in kinds)
+        if not both or tap_policy == "untapped_first":
+            run_turn(None)
+        elif tap_policy == "tapped_first":
+            run_turn(True)
+        else:
+            # Smart: try an untapped land, then a tapped one, and keep the
+            # tapped one unless it costs you mana this turn.
+            snap = (list(hand), list(lib), list(perm), list(pool), list(new_dorks), dict(st))
+
+            def restore():
+                hand[:], lib[:], perm[:], pool[:], new_dorks[:] = (list(x) for x in snap[:5])
+                st.clear()
+                st.update(snap[5])
+            got_untapped = run_turn(False)
+            restore()
+            if run_turn(True) < got_untapped:
+                restore()
+                run_turn(False)
         if not st["played"]:
             st["missed"] += 1
         mana_now = st["mana_now"]
@@ -407,9 +482,12 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
         while len(hand) > HAND_LIMIT:
             lands = [c for c in hand if is_land(c)]
             if len(lands) > 2:
-                # The land whose colors you have the most of.
-                hand.remove(max(lands, key=lambda c: (min(color_count(col) for col in c[2])
-                                                      if c[2] else 99, -len(c[2]))))
+                # A tapped land first, then the land whose colors you have
+                # the most of.
+                hand.remove(max(lands, key=lambda c: (
+                    c[0] == TAPLAND,
+                    min(color_count(col) for col in land_colors(c)) if land_colors(c) else 99,
+                    -len(land_colors(c)), c[0] != FETCH)))
             else:
                 nl = [c for c in hand if not is_land(c)]
                 hand.remove(max(nl, key=lambda c: c[1]) if nl else lands[0])
@@ -454,7 +532,11 @@ def bottom_cards(hand, k):
     for _ in range(k):
         lands = [c for c in hand if is_land(c)]
         if len(lands) > 4:
-            pick = min(lands, key=lambda c: (len(c[2]), -sum(c[2] == x[2] for x in lands)))
+            # A tapped land first, then a basic of your most common color,
+            # fetchlands last.
+            rank = {TAPLAND: 0, LAND: 1, FETCH: 2}
+            pick = min(lands, key=lambda c: (rank[c[0]], len(c[2]),
+                                             -sum(c[2] == x[2] for x in lands)))
         else:
             spells = [c for c in hand if c[0] == SPELL]
             others = [c for c in hand if not is_land(c)]
