@@ -72,7 +72,7 @@ def deck_test(tapped=0, lands=36, ramp=8, draw=10, avg=None, commander=4,
     for _ in range(games):
         h, lib, m = mulligan(deck, rng)
         t.game(play(h, lib, commander, turns, tap_policy=policy, search_rng=srng,
-                    cmdr_ability=cmdr_ability), m)
+                    cmdr_ability=cmdr_ability, exact_lookahead=True), m)
     r = t.result()
     r.update({"tapped": tapped, "lands": lands, "ramp": ramp, "draw": draw, "avg": avg,
               "commander": commander, "policy": policy,

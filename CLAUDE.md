@@ -54,7 +54,7 @@ The root `run_experiments.py` writes both `data/` and `charts/`; episode folders
 rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw/draw.py`. From the mana curve video on,
 `curve/curve.py` is the shared engine (`build_deck`, `keep_rule`, `mulligan`, `bottom_cards`, `play`, `Tally`,
 `deck_test`, `ramp_mix`/`draw_mix`/`curve_for`). Later folders (`slow-hand`, `solring`, `tapped`, `five-lands`,
-`bonus-01-*`, `bonus-04-*`, `missing-color`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports
+`bonus-01-*`, `bonus-03-*`, `bonus-04-*`, `missing-color`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports
 from `slow-hand/slowhand.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
@@ -70,7 +70,7 @@ find Python 3.10+ (on Windows `py` first, since `python` can be the Microsoft St
 replays each episode's default command (500 games, seed 1) against `tools/tests/expected/engines/`; run `--update`
 only for a change meant to alter results, and say so in the commit. New behavior is added as opt-in parameters
 whose defaults reproduce the old results exactly (e.g. `tapped=`/`fetches=` in `build_deck`; `colors`, `tap_policy`,
-`ramp_thins`, `search_rng` in `play`). Keep that pattern: a new episode extends `curve.py` with a defaulted option, or
+`ramp_thins`, `search_rng`, `mdfc_land_until`, `exact_lookahead` in `play`). Keep that pattern: a new episode extends `curve.py` with a defaulted option, or
 subclasses `Tally` (e.g. `FloodTally`, `SlowTally`) for new stats, rather than changing existing behavior.
 
 **Determinism and "same shuffles".** Every run seeds `random.Random(seed)` (default `seed=1`). Comparisons (keep vs
@@ -78,7 +78,9 @@ mulligan, with vs without fetches/tapped lands) replay the same seed on both sid
 alone. Land search uses a separate RNG (`seed + 7919`, or `seed + 1_000_003` in `ramp/`) so enabling it does not
 perturb the main shuffles. `ramp/` keeps the old "take the next land" search by default so its `data/` stays
 byte-identical to the video; `--random-search` writes the corrected run to `data_random_search/`
-(see `ramp/random_search_check.md`). `five-lands` and `bonus-04-deck-thinning` pass a `search_rng`; the older
+(see `ramp/random_search_check.md`). `five-lands`, `bonus-03-mdfc` and `bonus-04-deck-thinning` pass a
+`search_rng`; the smart tapped-land look-ahead restores that RNG only with `exact_lookahead=True` (bonus 3's data was
+made without it; `curve.deck_test` and `tapped.py` turn it on); the older
 `curve.py`-based folders (card-draw, curve, slow-hand, solring, tapped, bonus-01) take it only with `--random-search`
 (`random_search=True`), which writes to `data_random_search/` and leaves their published `data/` unchanged (see
 `random_search_check.md`).

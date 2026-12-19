@@ -54,6 +54,7 @@ extend-exclude = [
     "tapped",
     "five-lands",
     "bonus-01-turn3-commander",
+    "bonus-03-mdfc",
     "bonus-04-deck-thinning",
     "missing-color",
     "web",
