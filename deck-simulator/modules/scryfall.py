@@ -1,6 +1,6 @@
 """Card data from Scryfall, cached so a deck needs internet only once.
 
-The cache is tools/card_cache.json. Cards are looked up by name 70 at a time
+The cache is cache/card_cache.json. Cards are looked up by name 70 at a time
 (Scryfall's /cards/collection). A name Scryfall doesn't know is tried once
 more as a text search, which finds printings with another printed name
 (S.H.I.E.L.D. Spy Satellite is Fellwar Stone); those are cached under the
@@ -24,15 +24,15 @@ import urllib.request
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
-from tools import safe_write
+import modules
+from modules import safe_write
 
 # One card's data as slim() keeps it: name, mana_cost, cmc, type_line,
 # oracle_text, faces, layout, power, colors, produced_mana and so on.
 Card = dict[str, Any]
 Log = Callable[[str], object]
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, "card_cache.json")
+CACHE = os.path.join(modules.CACHE, "card_cache.json")
 API = "https://api.scryfall.com"
 HEADERS = {
     "Accept": "application/json",
@@ -202,7 +202,7 @@ def load_cache() -> dict[str, Card]:
 
 
 def save_cache(cache: dict[str, Card]) -> None:
-    """Writes the card cache back to tools/card_cache.json, all at once."""
+    """Writes the card cache back to cache/card_cache.json, all at once."""
     safe_write.json_file(CACHE, cache, indent=1, sort_keys=True)
 
 

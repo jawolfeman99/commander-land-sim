@@ -24,4 +24,5 @@ jobs:
         with:
           python-version: "3.13"
       - name: Read every card (downloads them, a few minutes)
-        run: python tools/tests/every_card.py --download --crash-check
+        working-directory: deck-simulator
+        run: python tests/every_card.py --download --crash-check

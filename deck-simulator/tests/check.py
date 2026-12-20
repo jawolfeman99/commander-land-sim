@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Checks that the decklist reader and the card sorter still work as they did.
 
-Run it after any change to tools/deckfile.py, tools/classify.py or
-tools/legality.py:
+Run it after any change to modules/deckfile.py, modules/classify.py or
+modules/legality.py:
 
-    python tools/tests/check.py                 # compare with expected/
-    python tools/tests/check.py --update        # accept the new results
-    python tools/tests/check.py --save-cards    # refresh cards.json
+    python tests/check.py                 # compare with expected/
+    python tests/check.py --update        # accept the new results
+    python tests/check.py --save-cards    # refresh cards.json
 
-Needs no internet: tools/tests/cards.json holds the Scryfall data of every
+Needs no internet: tests/cards.json holds the Scryfall data of every
 card in decks/ (just the fields the sorter reads). Each test deck was sent in
 to catch a bug: the comments in CASES say which. When a check fails, read the
 diff: if the new sorting is right, run --update and commit expected/ with the
@@ -36,9 +36,10 @@ import urllib.request
 from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+# The simulator's folder, so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(HERE))
 import analyze  # noqa: E402
-from tools import (  # noqa: E402
+from modules import (  # noqa: E402
     classify,
     console,
     deckfile,
@@ -49,14 +50,14 @@ from tools import (  # noqa: E402
     scryfall,
     staging,
 )
-from tools.tests import card_rows  # noqa: E402
+from tests import card_rows  # noqa: E402
 
 DECKS = os.path.join(HERE, "decks")
 EXPECTED = os.path.join(HERE, "expected")
 CARDS = os.path.join(HERE, "cards.json")
 # The banned and Game Changer lists as of the date inside, so results don't
 # change when Wizards updates them. To test a newer list, copy
-# tools/card_lists.json here and --update.
+# cache/card_lists.json here and --update.
 LISTS = os.path.join(HERE, "card_lists.json")
 # A few cards for each way the sorter files a card, and their sorting.
 COVERAGE = os.path.join(HERE, "coverage_cards.json")
@@ -1659,7 +1660,7 @@ def main() -> None:
     if failures:
         print(
             f"\n{failures} failed. If the new results are right: "
-            f"python tools/tests/check.py --update"
+            f"python tests/check.py --update"
         )
         sys.exit(1)
 

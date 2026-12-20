@@ -1,6 +1,6 @@
 # Staging folder for your decks
 
-Put your exported decklists here (`.txt`, `.dek` or `.csv` files), then run, from the project folder:
+Put your exported decklists here (`.txt`, `.dek` or `.csv` files), then run, from the `deck-simulator` folder:
 
 ```
 python analyze.py

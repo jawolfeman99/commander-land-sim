@@ -20,13 +20,13 @@ import time
 from collections.abc import Callable, Iterable, Iterator
 from typing import TextIO
 
-import tools
-from tools import decklinks
+import modules
+from modules import decklinks
 
 # Drop decklists here; python analyze.py with no deck checks them all.
-DECKS = os.path.join(tools.ROOT, "decks")
+DECKS = os.path.join(modules.SIM_ROOT, "decks")
 # Where results go for staged, linked and pasted decks.
-RESULTS = os.path.join(tools.ROOT, "results")
+RESULTS = os.path.join(modules.SIM_ROOT, "results")
 # Decklist files the staging folder holds: text exports, MTGO's .dek and
 # CSV exports.
 EXTENSIONS = (".txt", ".dek", ".csv")

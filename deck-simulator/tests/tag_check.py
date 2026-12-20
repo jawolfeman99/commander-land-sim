@@ -3,7 +3,7 @@
 
 It finds cards the sorter gets wrong without reading 30,000 cards by hand:
 
-    python tools/tests/tag_check.py    # writes tools/tests/tag_check/*.txt
+    python tests/tag_check.py    # writes tests/tag_check/*.txt
 
 It sorts every Commander-legal card (every_card.py's download, fetched the
 first time), fetches the names under each tag (needs internet, about a
@@ -27,9 +27,10 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from tools import classify, console, scryfall  # noqa: E402
-from tools.tests import every_card  # noqa: E402
+# The simulator's folder, so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(HERE))
+from modules import classify, console, scryfall  # noqa: E402
+from tests import every_card  # noqa: E402
 
 OUT = os.path.join(HERE, "tag_check")
 TAGS = [

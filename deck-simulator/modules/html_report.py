@@ -15,7 +15,7 @@ import html
 from collections.abc import Iterable
 from typing import Any
 
-from tools import classify
+from modules import classify
 
 STYLE = """
 :root { color-scheme: light dark; --line: #8884; --soft: #8881; }

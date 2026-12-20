@@ -38,7 +38,7 @@ import re
 from collections.abc import Iterable, Sequence
 from typing import Any
 
-from tools import deckfile, scryfall
+from modules import deckfile, scryfall
 
 Card = scryfall.Card
 # classify_card's answer: {"kind", "tapped", "fetch", "why"}.

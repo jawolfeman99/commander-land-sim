@@ -6,7 +6,7 @@ landfall. Run everything from this folder.
 
 `sisko.py` plays `decklist.txt` tens of thousands of times against three goldfish opponents at 40 life (no blockers,
 no removal) and tells you how often you kill all three, and by when. It uses the same table rules as every
-video, the mulligan rule included, from `../curve/curve.py`, so keep the folders side by side.
+video, the mulligan rule included, from `../../../curve/curve.py` (the project's `curve` folder), so keep the folders where they are.
 
 ```
 python3 sisko.py deck                                               # the list in decklist.txt
@@ -24,7 +24,7 @@ python3 sisko.py cards                                              # how the si
 
 `python3 other_sims.py` runs this list through every other folder's sim (land count, two-land hands, ramp, card
 draw, curve, slow hands, Sol Ring, tapped lands, five lands, a turn-3 commander, deck thinning), with this deck's
-numbers. It counts the deck by hand-checked lists of cards; `../analyze.py` does the same for any decklist,
+numbers. It counts the deck by hand-checked lists of cards; `../../analyze.py` does the same for any decklist,
 sorting the cards automatically.
 
 To swap in a card that isn't in `cards.json` yet, run `python3 fetch_cards.py --name "Card Name"` (needs internet)

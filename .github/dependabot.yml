@@ -1,5 +1,5 @@
 # Keeps the CI workflow's actions and the pinned style tools (ruff and mypy,
-# pyproject.toml's dev extra) up to date. The sims themselves have no Python
+# deck-simulator/pyproject.toml's dev extra) up to date. The sims themselves have no Python
 # dependencies.
 version: 2
 updates:
@@ -8,6 +8,6 @@ updates:
     schedule:
       interval: monthly
   - package-ecosystem: pip
-    directory: /
+    directory: /deck-simulator
     schedule:
       interval: monthly

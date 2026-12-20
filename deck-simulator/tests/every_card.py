@@ -4,18 +4,18 @@
 The everyday tests (check.py) sort a few hundred coverage cards, chosen to
 hit every way the sorter can file a card. A new rule can still match some
 wording no coverage card has, so before committing a change to
-tools/classify.py, run this on every card in the game:
+modules/classify.py, run this on every card in the game:
 
-    python tools/tests/every_card.py --baseline   # before the change
-    (change tools/classify.py)
-    python tools/tests/every_card.py              # what moved, card by card
+    python tests/every_card.py --baseline   # before the change
+    (change modules/classify.py)
+    python tests/every_card.py              # what moved, card by card
 
 The first run downloads every Commander-legal card from Scryfall (about 190
-pages, a few minutes) into tools/tests/every_card/, which git ignores;
+pages, a few minutes) into tests/every_card/, which git ignores;
 --download fetches them again (new sets come out all the time). Cards
 released after the baseline are listed apart, not as changes.
 
-    python tools/tests/every_card.py --crash-check
+    python tests/every_card.py --crash-check
 
 sorts every card and reads every commander's rules the way analyze.py does,
 and fails only if one of them makes the code crash; it also lists pairing
@@ -23,12 +23,12 @@ and deck-building wordings it can't read yet. CI runs it every week on a
 fresh download (.github/workflows/every-card.yml), so a new set that breaks
 the sorter shows up before someone's deck does.
 
-    python tools/tests/every_card.py --pick-coverage
+    python tests/every_card.py --pick-coverage
 
 rewrites coverage_cards.json: a few cards for each way the sorter files a
 card (its kind, note, command zone and land colors, the rule that decided,
 and the card's layout), plain spells whose text looks like draw or mana,
-and a card for every pattern in tools/classify.py: it breaks each pattern in
+and a card for every pattern in modules/classify.py: it breaks each pattern in
 turn and keeps a card that moves (a minute, on every core). Run it when a
 new set brings a new kind of card or the sorter gets a new rule, then
 check.py --update to save their sorting.
@@ -48,9 +48,10 @@ import traceback
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
-from tools import classify, console, safe_write, scryfall  # noqa: E402
-from tools.tests import card_rows  # noqa: E402
+# The simulator's folder, so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(HERE))
+from modules import classify, console, safe_write, scryfall  # noqa: E402
+from tests import card_rows  # noqa: E402
 
 # The download's format: 2 keeps all of scryfall.slim's fields (the crash
 # check reads what analyze.py reads); an older download is fetched again.
@@ -144,7 +145,7 @@ def how_many(size: int) -> int:
 
 
 def pattern_sites() -> list[tuple[int, int]]:
-    """Finds every pattern written into a re call in tools/classify.py.
+    """Finds every pattern written into a re call in modules/classify.py.
 
     Returns:
         (line, column) of each pattern's text.
@@ -165,7 +166,7 @@ def pattern_sites() -> list[tuple[int, int]]:
 
 
 def broken_sorter(site: tuple[int, int]) -> types.ModuleType:
-    """Returns a copy of tools/classify.py whose one pattern never matches."""
+    """Returns a copy of modules/classify.py whose one pattern never matches."""
     with open(classify.__file__, encoding="utf-8") as source:
         tree = ast.parse(source.read())
     for node in ast.walk(tree):

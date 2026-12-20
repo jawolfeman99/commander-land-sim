@@ -8,7 +8,7 @@ thousands of games to turn 10 against three goldfish opponents at 40 life
 (no blockers, no removal) and tells you how often you kill all three and
 when.
 
-Same table rules as every earlier video, taken from ../curve/curve.py:
+Same table rules as every earlier video, from the project's curve/curve.py:
 London mulligan, first mulligan free, everyone draws on turn 1, and the curve
 video's keep rule.
 
@@ -51,7 +51,8 @@ from collections.abc import Iterable
 from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "curve"))
+# The project's curve/ folder, three up: deck-simulator/tests/sisko/.
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "curve"))
 import curve  # noqa: E402
 
 # A mana cost: (generic mana, {color: pips}, has an X).

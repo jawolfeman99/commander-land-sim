@@ -4,10 +4,10 @@
 The published videos' numbers must never change by accident: a change to
 curve/curve.py, which most episodes share, could shift all of them. This
 runs each episode's default command with a small game count and the default
-seed, and compares the exact results with tools/tests/expected/engines/.
+seed, and compares the exact results with tests/expected/engines/.
 
-    python tools/tests/engines.py            # compare (about 30 seconds)
-    python tools/tests/engines.py --update   # accept new results
+    python tests/engines.py            # compare (about 30 seconds)
+    python tests/engines.py --update   # accept new results
 
 Use --update only for a change meant to alter results, and say so in the
 commit. A new episode folder gets a line in RUNS. Needs no internet.
@@ -21,6 +21,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The project folder, holding the episode folders.
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EXPECTED = os.path.join(HERE, "expected", "engines")
 GAMES = "500"
@@ -48,7 +49,7 @@ RUNS = {
     "mdfc": ("bonus-03-mdfc", ["mdfc.py", "deck"]),
     "deck_thinning": ("bonus-04-deck-thinning", ["thin.py", "deck"]),
     "missing_color": ("missing-color", ["missingcolor.py", "hand"]),
-    "sisko": ("sisko", ["sisko.py", "deck"]),
+    "sisko": (os.path.join(HERE, "sisko"), ["sisko.py", "deck"]),
 }
 # The same commands with --random-search (land searches take a random land):
 # each must match its own saved numbers and differ from the run without it,
@@ -140,7 +141,7 @@ def main() -> None:
     if failures:
         print(
             f"\n{failures} sims play differently. If that's meant: "
-            "python tools/tests/engines.py --update (and say so in the commit)"
+            "python tests/engines.py --update (and say so in the commit)"
         )
         sys.exit(1)
 

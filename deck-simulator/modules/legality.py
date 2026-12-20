@@ -2,7 +2,7 @@
 
 Both lists change a few times a year, so they aren't written into this code:
 they come from Scryfall searches (the same ones you'd type on scryfall.com),
-saved in tools/card_lists.json with the date they were fetched and fetched
+saved in cache/card_lists.json with the date they were fetched and fetched
 again once they are a day old. Without internet the saved copy is used and
 its date is shown.
 
@@ -27,13 +27,13 @@ import os
 from collections.abc import Iterable
 from typing import Any
 
-from tools import safe_write, scryfall
+import modules
+from modules import safe_write, scryfall
 
 # {"fetched": ISO time, "banned": [names], "game_changers": [names]}
 Lists = dict[str, Any]
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-LISTS = os.path.join(HERE, "card_lists.json")
+LISTS = os.path.join(modules.CACHE, "card_lists.json")
 QUERIES = {
     "banned": "banned:commander",
     "game_changers": "is:gamechanger f:commander",

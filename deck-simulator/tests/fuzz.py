@@ -7,13 +7,13 @@ or doubled, and lines built to make a regex backtrack (thousands of spaces,
 digits, brackets and asterisks). Each input must be read without an error
 and in under a second.
 
-    python tools/tests/fuzz.py              # 3,000 inputs (about a minute)
-    python tools/tests/fuzz.py --inputs 300 # quick look
+    python tests/fuzz.py              # 3,000 inputs (about a minute)
+    python tests/fuzz.py --inputs 300 # quick look
 
-What's read: tools/deckfile.py (parse, both text and .dek), the steps
+What's read: modules/deckfile.py (parse, both text and .dek), the steps
 analyze.py runs on what it reads (one copy each, the card names, the
 commander guess), the paste reader and results folder names
-(tools/staging.py), the deck link reader (tools/decklinks.py: the link, and
+(modules/staging.py), the deck link reader (modules/decklinks.py: the link, and
 the text as an Archidekt deck's card names and categories), reading the
 text as a file (deckfile.read) and as an overrides file, and an override's
 kind and mana value (classify.apply_override). The same seed
@@ -31,9 +31,9 @@ import time
 import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, ROOT)
-from tools import (  # noqa: E402
+# The simulator's folder, so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(HERE))
+from modules import (  # noqa: E402
     classify,
     console,
     deckfile,

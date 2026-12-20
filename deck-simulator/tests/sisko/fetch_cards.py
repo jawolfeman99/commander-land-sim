@@ -18,8 +18,9 @@ import sys
 from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
-from tools import console, safe_write, scryfall  # noqa: E402
+# The simulator's folder (two up), so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+from modules import console, safe_write, scryfall  # noqa: E402
 
 PATH = os.path.join(HERE, "cards.json")
 

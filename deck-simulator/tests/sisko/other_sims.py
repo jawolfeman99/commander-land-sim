@@ -4,7 +4,7 @@
 The earlier sims don't read card names: they play a deck made of lands,
 ramp, draw and a spell curve. This script counts those in decklist.txt with
 a hand-checked mapping (the cards below), then asks each folder the question
-it was built for. ../analyze.py does the same for any list, sorting the cards
+it was built for. ../../analyze.py does the same for any list, sorting the cards
 automatically.
 
     python3 other_sims.py                 # 20,000 games per run
@@ -21,9 +21,11 @@ from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.dirname(HERE))
+# The simulator's folder (two up), so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import sisko  # noqa: E402
-from tools import classify, console, run_sims  # noqa: E402
+
+from modules import classify, console, run_sims  # noqa: E402
 
 # How the earlier sims' card kinds map onto this list.
 SOL = ["Sol Ring"]

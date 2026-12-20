@@ -47,7 +47,7 @@ rest ask each video's question with your deck's numbers.
 The sorting is done by text rules, so check classification.csv. To fix a
 card, put a line like "Smothering Tithe = rock" in a text file and pass it
 with --overrides, or give it as --as "Smothering Tithe=rock" (see
-tools/classify.py for the kinds).
+modules/classify.py for the kinds).
 
 Only the first run of a new deck needs internet. Python standard library
 only.
@@ -63,7 +63,7 @@ import sys
 import webbrowser
 from typing import Any
 
-from tools import (
+from modules import (
     classify,
     console,
     deckfile,

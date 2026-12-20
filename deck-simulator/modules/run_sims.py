@@ -40,8 +40,8 @@ import types
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
-import tools
-from tools import classify, scryfall
+import modules
+from modules import classify, scryfall
 
 SIMS = [
     "your-deck",
@@ -134,7 +134,7 @@ def load(folder: str, module_name: str) -> types.ModuleType:
     """Imports <folder>/<module_name>.py once, with its folder on the path.
 
     Args:
-        folder: The episode folder, relative to the project root.
+        folder: The episode folder, relative to the project folder.
         module_name: The sim's file name without ".py".
 
     Returns:
@@ -145,7 +145,7 @@ def load(folder: str, module_name: str) -> types.ModuleType:
             name is already loaded (such as the curve/ folder itself, which
             a plain "import curve" from the project folder finds).
     """
-    path = os.path.join(tools.ROOT, folder, module_name + ".py")
+    path = os.path.join(modules.PROJECT_ROOT, folder, module_name + ".py")
     loaded = sys.modules.get(module_name)
     if loaded is not None:
         where = getattr(loaded, "__file__", None)
@@ -156,7 +156,7 @@ def load(folder: str, module_name: str) -> types.ModuleType:
             f"({where or 'a folder, not a file'}), not {folder}/"
             f"{module_name}.py"
         )
-    sys.path.insert(0, os.path.join(tools.ROOT, folder))
+    sys.path.insert(0, os.path.join(modules.PROJECT_ROOT, folder))
     spec = importlib.util.spec_from_file_location(module_name, path)
     if spec is None or spec.loader is None:
         raise ImportError(f"no sim at {folder}/{module_name}.py")

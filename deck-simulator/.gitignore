@@ -1,0 +1,15 @@
+# Your decklists (the staging folder) and their reports stay on your computer.
+/decks/*
+!/decks/README.md
+/results/
+# Card data and the banned list, fetched from Scryfall and saved between runs.
+/cache/
+# What the online tests download.
+/tests/every_card/
+/tests/tag_check/
+# Files set aside or half written by modules/safe_write.py.
+*.broken
+*.tmp
+# pip install -e .
+*.egg-info/
+build/

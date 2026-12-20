@@ -1,17 +1,20 @@
-# How this project fits together
+# How the deck simulator fits together
 
-A guide for people who want to read or change the code. For running it, see the [README](README.md).
+A guide for people who want to read or change the code. For running it, see the [README](README.md). The simulator
+lives in `deck-simulator/`; the episode sims it plays are in the project folder above it (`..`).
 
 ## What's here
 
 | Where | What it is |
 |---|---|
-| Root (`landsim.py`), `two-land-hand/`, `ramp/`, `card-draw/` | The first videos. Each folder is self-contained, with its own copy of the deck, mulligan and play rules. |
-| `curve/curve.py` | The shared engine every later video uses: build a 99-card library, mulligan, play a goldfish game, count what happened. |
-| `slow-hand/`, `solring/`, `tapped/`, `five-lands/`, `missing-color/`, `bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) and asks one question. |
-| `analyze.py` and `tools/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
-| `sisko/` | One real deck played card by card, with a rule written for each card. |
-| `web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
+| `../landsim.py`, `../two-land-hand/`, `../ramp/`, `../card-draw/` | The first videos. Each folder is self-contained, with its own copy of the deck, mulligan and play rules. |
+| `../curve/curve.py` | The shared engine every later video uses: build a 99-card library, mulligan, play a goldfish game, count what happened. |
+| `../slow-hand/`, `../solring/`, `../tapped/`, `../five-lands/`, `../missing-color/`, `../bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) and asks one question. |
+| `analyze.py` and `modules/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
+| `decks/`, `results/`, `cache/` | Your decklists, their reports, and the saved card data (`cache/card_cache.json`) and banned list. |
+| `tests/` | The tests, with their decks and expected results. |
+| `tests/sisko/` | One real deck played card by card, with a rule written for each card. |
+| `../web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
 | `check-decks.bat`, `check-decks.command` | Double-click launchers: find Python 3.10 or newer (or help install it), run `analyze.py` and open the reports. |
 
 Each video folder follows one pattern: `<sim>.py` (the sim, with a `deck` and a `hand` command), `run_experiments.py`
@@ -33,28 +36,28 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    classification.csv               on every core)      deck size)
 ```
 
-1. **Finding the decks** (`tools/staging.py`, `tools/decklinks.py`). With no arguments, every list in `decks/`.
+1. **Finding the decks** (`modules/staging.py`, `modules/decklinks.py`). With no arguments, every list in `decks/`.
    Otherwise files, a public Archidekt link (read through Archidekt's API; other sites only offer text exports) or
    `-` for a paste. Each deck gets a results folder.
-2. **Reading the list** (`tools/deckfile.py`). Moxfield, Archidekt, Arena, MTGO (`.dek` too), TappedOut and plain
+2. **Reading the list** (`modules/deckfile.py`). Moxfield, Archidekt, Arena, MTGO (`.dek` too), TappedOut and plain
    "1 Sol Ring" lists, with their commander, companion and sideboard sections. Lines over 1,000 characters are
    skipped and counts are capped at 999, so a pasted mess can't hang it (`fuzz.py` checks this).
-3. **Looking up cards** (`tools/scryfall.py`). Each card is fetched once from Scryfall and kept in
-   `tools/card_cache.json`; later runs work offline. This is the only code that talks to Scryfall, and it refuses any
+3. **Looking up cards** (`modules/scryfall.py`). Each card is fetched once from Scryfall and kept in
+   `cache/card_cache.json`; later runs work offline. This is the only code that talks to Scryfall, and it refuses any
    other address.
-4. **Legality** (`tools/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
+4. **Legality** (`modules/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
    daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date.
-5. **Sorting** (`tools/classify.py`). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
+5. **Sorting** (`modules/classify.py`). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
    `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
    rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. The same
    file finds the commander, checks the command zone (partners, Backgrounds, Doctors), reads deck-building
    rules (the Rulebreakers), names mana the sims don't play (Treasure, rituals), and scales odd-sized decks to 99.
    A rule it can't read is reported and its check skipped, never guessed.
-6. **Running the sims** (`tools/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's
+6. **Running the sims** (`modules/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's
    settings and its result into one report row. The first three rows play the deck itself on `curve.py`: next to the
    videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
    find the one that helps most. The rest ask each video's question.
-7. **Writing the report** (`tools/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
+7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
 
 ### Batches and the margin of error
 
@@ -80,12 +83,12 @@ from their own random stream (seed + 1,000,003), so turning them on doesn't move
 
 | Command | What it guards | When to run it |
 |---|---|---|
-| `python tools/tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards and made-up cards), legality, links, the report plumbing | After any change to `tools/` or `analyze.py` |
-| `python tools/tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
-| `python tools/tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
-| `python tools/tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to `classify.py` |
-| `python tools/tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
-| `python tools/tests/tag_check.py` | Where the sorter and Scryfall's community tags disagree | When hunting for misread cards |
+| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards and made-up cards), legality, links, the report plumbing | After any change to `modules/` or `analyze.py` |
+| `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
+| `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
+| `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to `classify.py` |
+| `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
+| `python tests/tag_check.py` | Where the sorter and Scryfall's community tags disagree | When hunting for misread cards |
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 
 CI (`.github/workflows/checks.yml`) runs the first three and the style checks on Linux and Windows, Python 3.10 and

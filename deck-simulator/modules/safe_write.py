@@ -31,10 +31,12 @@ def text_file(path: str, text: str) -> None:
     """Writes text to path (UTF-8, Unix line ends), all at once.
 
     Args:
-        path: The file to write; its folder must exist.
+        path: The file to write; its folder is made if it's missing (the
+            cache/ folder on a first run).
         text: The whole new contents.
     """
     folder = os.path.dirname(os.path.abspath(path))
+    os.makedirs(folder, exist_ok=True)
     handle, temporary = tempfile.mkstemp(
         dir=folder, prefix=os.path.basename(path) + ".", suffix=".tmp"
     )

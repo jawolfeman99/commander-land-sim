@@ -1,15 +1,15 @@
-# Code style for this project: the Google Python Style Guide
+# The deck simulator's package settings and code style: the Google Python Style Guide
 # (https://google.github.io/styleguide/pyguide.html), which builds on PEP 8,
 # checked with ruff (lint and format) and mypy (type hints). Neither is needed
 # to run the sims, which use only the Python standard library.
 #
-#     python -m pip install ruff mypy
+#     python -m pip install ruff mypy       # then, in deck-simulator/:
 #     python -m ruff format .          # layout: line length, quotes, wrapping
 #     python -m ruff check .           # the style rules below
 #     python -m mypy                   # type hints
 #
-# The episode folders hold the code each video was made with. They are left
-# as they were published, so they are excluded; new code follows these rules.
+# The checks cover this folder only. The episode folders beside it hold the
+# code each video was made with, kept as published.
 
 [build-system]
 requires = ["setuptools>=64"]
@@ -29,36 +29,19 @@ charts = ["matplotlib"]
 # Dependabot proposes each update as a pull request (.github/dependabot.yml).
 dev = ["ruff==0.17.8", "mypy==2.5.0"]
 
-# `python -m pip install -e .` (editable: the sims stay in this folder, which
-# analyze.py reads them from) adds a `commander-sim` command that runs
+# `python -m pip install -e .` in this folder (editable: analyze.py reads the
+# episode sims from the project folder above it, in place) adds a `commander-sim` command that runs
 # analyze.py from any folder.
 [project.scripts]
 commander-sim = "analyze:main"
 
 [tool.setuptools]
 py-modules = ["analyze"]
-packages = ["tools"]
+packages = ["modules"]
 
 [tool.ruff]
 line-length = 80                 # Google: 80 characters
 target-version = "py310"
-extend-exclude = [
-    "./landsim.py",
-    "./run_experiments.py",
-    "two-land-hand",
-    "ramp",
-    "card-draw",
-    "curve",
-    "slow-hand",
-    "solring",
-    "tapped",
-    "five-lands",
-    "bonus-01-turn3-commander",
-    "bonus-03-mdfc",
-    "bonus-04-deck-thinning",
-    "missing-color",
-    "web",
-]
 
 [tool.ruff.lint]
 select = [
@@ -99,12 +82,12 @@ ignore = [
 convention = "google"
 
 [tool.ruff.lint.isort]
-known-first-party = ["tools"]
+known-first-party = ["modules", "tests"]
 
 [tool.ruff.lint.per-file-ignores]
 # Tests: functions named for what they check, no Args sections needed; plain
 # assert is how a test says what must hold.
-"tools/tests/*" = ["D103", "S101"]
+"tests/*" = ["D103", "S101"]
 
 [tool.mypy]
 python_version = "3.10"
@@ -113,8 +96,8 @@ python_version = "3.10"
 # keep their published, unannotated code, are allowed.
 strict = true
 untyped_calls_exclude = ["curve"]
-files = ["analyze.py", "tools", "sisko"]
-mypy_path = ["curve", "sisko"]
+files = ["analyze.py", "modules", "tests"]
+mypy_path = ["../curve", "tests/sisko"]
 explicit_package_bases = true
 check_untyped_defs = true
 warn_unused_ignores = true

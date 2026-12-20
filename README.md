@@ -4,41 +4,6 @@ How many lands does your Commander deck need? This is the code behind our video.
 It plays out tens of thousands of goldfish games of a 99-card Commander library
 and tells you how often you hit your land drops and have mana on curve.
 
-## Quick start: check your deck in five minutes
-
-1. **Get this project:** the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
-2. **Put your decks in the `decks` folder.** From Moxfield, Arena, EDHREC and most other sites, export the deck as
-   text, paste it into Notepad (or TextEdit) and save it in `decks` as a `.txt` file named after the deck, like
-   `Atraxa.txt`. Put in as many decks as you like.
-3. **Double-click `check-decks`** (Windows: `check-decks.bat`; Mac: `check-decks.command`, and the first time
-   right-click it and choose **Open**, since it didn't come from the App Store).
-
-It checks every deck in `decks`, a minute or two each (a new deck's first run also looks up its cards), and opens
-each deck's report in your browser. The reports stay in `results/Atraxa/` (one folder per deck).
-
-**Python.** The sims need Python 3.10 or newer, and nothing else. `check-decks` finds it for you. If it isn't
-installed, on Windows it offers to install it (with your OK, using Windows' own `winget`); on a Mac it opens the
-download page. To install it yourself, get it from [python.org](https://www.python.org/downloads/) and, on Windows,
-tick **Add python.exe to PATH** in the installer. Macs come with an older Python (3.9) that's too old for this.
-
-**From a terminal** (open one in the project folder: on Windows right-click an empty spot and choose **Open in
-Terminal**; on a Mac right-click the folder and choose **New Terminal at Folder**):
-
-```
-py analyze.py          # Windows ("python" may only open the Microsoft Store)
-python3 analyze.py     # Mac and Linux
-```
-
-Other ways to give it a deck, without the `decks` folder:
-
-```
-py analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
-py analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-py analyze.py -                                            # paste the list, then press Enter
-```
-
-(On a Mac or Linux, `python3` in place of `py`. `check-decks` takes the same options.)
-
 ## No Python? Use the web page
 
 The [`web/`](web/) folder is a page that runs the same sim in your browser: type in your lands,
@@ -65,77 +30,14 @@ chance you hit every land drop, average mana, and spells seen so far.
 
 ## New: check your whole deck with every sim
 
-Export your lists from Moxfield, Archidekt or Arena as text, save them in the `decks` folder and run:
+The [`deck-simulator/`](deck-simulator/) folder reads your own decklist (Moxfield, Archidekt, Arena and more), looks
+up every card and plays your deck through every sim below. Put your lists in `deck-simulator/decks` and double-click
+`check-decks`, or:
 
 ```
-python3 analyze.py                                              # every deck in decks/
-python3 analyze.py mydeck.txt other.txt                         # these files
-python3 analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-python3 analyze.py -                                            # paste a list
+cd deck-simulator
+python3 analyze.py mydeck.txt
 ```
-
-It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
-draw and other spells, and plays your whole deck: first next to the videos' typical deck (36 lands, 8 ramp, 10 draw,
-same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
-spell or your most common cost for a land, a rock, a mana creature, land ramp, a draw-two or a draw engine) to find
-the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". Then it runs the list through every sim in this project, each
-asking the question from its video.
-Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
-next to a file you name. Each holds `report.html` to open in your browser (the same
-report as `report.txt`, with the answers in a table). The sorting uses the cards' rules text, so check
-`classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
-text file and add `--overrides thatfile.txt` (it's used for every deck in the run), or fix one card on the command
-line: `--as "Exsanguinate=spell 6"` (one deck at a time).
-
-How cards are sorted (the sims only know these kinds):
-
-| Kind | What the sim does with it | Sorted here when the card... |
-|---|---|---|
-| `land` (`land tapped`, `land fetch`) | one land drop a turn; tapped ones give no mana that turn | is a land that makes mana |
-| `sol` | costs 1, taps for 2 | is a 1-mana rock that taps for two or more (Sol Ring) |
-| `rock` | costs 2, taps for 1 right away | is an artifact that taps for mana and costs 4 or less, or a 3-4 mana creature that does |
-| `dork` | costs 1, taps for 1 from next turn | is a creature that taps for mana and costs 2 or less |
-| `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
-| `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |
-| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less) |
-| `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing |
-| `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
-| `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3; `spell 6` sets it) |
-
-- `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
-- `--commander "Name"` if it doesn't find your commander (one deck at a time), `--classify-only` to check the sorting first
-- `--until-sure` stops each sim once its answer is clear, often after a few thousand games
-
-Every answer comes with a margin of error: `1.36 ± 0.36` means the true number is very likely (95%) between 1.00
-and 1.72. The games are played in 10 batches on all your computer's cores, and the margin comes from how much the
-batches disagree. A margin bigger than the number itself means the two choices are too close to call; play more
-games (`--games 100000`) to narrow it. `--batches 1` plays the single run the videos used, without a margin.
-
-The sims play your real spell curve, not the typical one from the videos, so a deck full of cheap spells runs out of
-things to cast sooner than the videos' decks would.
-
-Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
-extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
-enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
-`--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
-
-For decks of two or more colors it also asks the missing color video's question with your real lands: three lands of
-your most common color and none of the others, keep or mulligan? Each land counts with the colors it makes (Command
-Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find).
-
-Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
-extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
-a new commander's rule isn't one it understands, it says so and skips the color check instead of guessing.
-
-It also warns about banned cards and lists your Game Changers with the lowest bracket they allow. Both lists are
-fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change
-(`--refresh-lists` fetches them right away). It flags a second copy of a card (basic lands and cards like Relentless Rats
-aside).
-
-The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
-(Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
-are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
-the numbers show.
 
 ## New: should you keep a two-land hand?
 
@@ -258,17 +160,6 @@ cd bonus-04-deck-thinning
 python3 thin.py deck --fetches 10 --compare
 ```
 
-## New: one real deck, card by card
-
-The other folders play a deck made of card types. The [`sisko/`](sisko/) folder plays one real 100-card list, a
-Captain Benjamin Sisko deck, card by card with each card's own rules, against three goldfish opponents at 40 life.
-It tells you how often you win and by when, and what swapping one card is worth, on the same shuffles:
-
-```
-cd sisko
-python3 sisko.py deck --swap "Suture Priest=Warleader's Call" --compare
-```
-
 ## Rebuild the video's charts
 
 ```
@@ -287,11 +178,6 @@ Writes `charts/*.png` and `data/*.csv`. Takes about 30 seconds on a laptop.
 - Goldfish: no opponents, no removal, no colors. Sol Ring, land ramp and mana creatures are in `ramp/`.
 
 Found a bug or want something modeled? Open an issue.
-
-## How the code fits together
-
-[ARCHITECTURE.md](ARCHITECTURE.md) follows one deck through the code and says what each test guards and how to make
-common changes.
 
 ## License
 

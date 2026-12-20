@@ -8,7 +8,7 @@ Modules, in the order a deck passes through them:
     legality   flags banned cards and Game Changers, and the bracket
     run_sims   runs the deck through every episode folder's sim
 
-analyze.py at the project root ties them together. Alongside them:
+analyze.py in the simulator's folder ties them together. Alongside them:
 safe_write writes files that later runs depend on, and console makes every
 script's output UTF-8 so card names print on any console.
 """
@@ -16,7 +16,7 @@ script's output UTF-8 so card names print on any console.
 import os
 import sys
 
-# The oldest Python the tools run on (pyproject.toml's requires-python).
+# The oldest Python the simulator runs on (pyproject.toml's requires-python).
 # Checked here, the first thing analyze.py imports, so an older Python (the
 # 3.9 that macOS's command line tools bring) gets this message instead of a
 # confusing error. Built with + and join: an f-string would be a syntax
@@ -34,5 +34,9 @@ if sys.version_info < MIN_PYTHON:
         "double-click check-decks, which finds or installs it)."
     )
 
-# The project folder: the episode folders, decks/ and results/ are in it.
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The simulator's folder (deck-simulator/): decks/, results/ and cache/.
+SIM_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The project folder above it, holding the episode folders whose sims it runs.
+PROJECT_ROOT = os.path.dirname(SIM_ROOT)
+# Card data and the banned list, saved between runs (git ignores it).
+CACHE = os.path.join(SIM_ROOT, "cache")
