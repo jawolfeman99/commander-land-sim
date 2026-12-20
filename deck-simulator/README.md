@@ -60,8 +60,10 @@ spell or your most common cost for a land, a rock, a mana creature, land ramp, a
 the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". Then it runs the list through every sim in the project folder above this one, each
 asking the question from its video.
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
-next to a file you name. Each holds `report.html` to open in your browser (the same
-report as `report.txt`, with the answers in a table). The sorting uses the cards' rules text, so check
+next to a file you name. Start with `report.html`, which opens in your browser: your deck's key numbers next to a
+typical deck's, a "What to try" list (each item marked Try this, Worth a look, Looks good or Too close to call),
+then charts for your mana curve, your games turn by turn, your land count, your commander, the best one-card swaps
+and which opening hands to keep, with a glossary at the end. `report.txt` holds the same answers as plain text. The sorting uses the cards' rules text, so check
 `classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
 text file and add `--overrides thatfile.txt` (it's used for every deck in the run), or fix one card on the command
 line: `--as "Exsanguinate=spell 6"` (one deck at a time).
@@ -123,7 +125,7 @@ the numbers show.
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
 | `results/` | One folder per deck, with `report.html`, `report.txt`, `classification.csv` and the sims' numbers. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
-| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims, `html_report` writes the report. |
+| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
 | `tests/` | The tests (see below), their decklists and expected results, and `sisko/`. |
 | `analyze.py` | The command: `python analyze.py --help` lists every option. |
 | `check-decks.bat`, `check-decks.command` | Double-click starters for Windows and Mac/Linux. |

@@ -58,6 +58,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
    find the one that helps most. The rest ask each video's question.
 7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
+   Each sim's row carries a `details` dict (its numbers for the charts; left out of `sims.csv`). `modules/advice.py`
+   turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
+   it beats its margin of error and half a mana), and `modules/charts.py` draws inline SVG charts from the details.
 
 ### Batches and the margin of error
 

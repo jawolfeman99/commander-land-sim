@@ -77,6 +77,16 @@ from modules import (
 
 # Wider than the progress line ("Playing sims: 1234 of 1234 batches").
 PROGRESS_WIDTH = 60
+# sims.csv's columns: each sim's row from run_sims.SimRun.add_row.
+SIMS_FIELDS = [
+    "folder",
+    "question",
+    "answer",
+    "value",
+    "value_label",
+    "margin",
+    "games",
+]
 CLASSIFICATION_FIELDS = [
     "name",
     "listed_as",
@@ -889,7 +899,7 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     rows = None
     if not args.classify_only and not too_few:
         rows = run_and_save_sims(deck_profile, args, deck.out_dir, log)
-    write_reports(deck, log.lines, rows, entries)
+    write_reports(deck, log.lines, rows, entries, deck_profile, legal)
     print(f"\nWrote {deck.out_dir}{os.sep}\n")
     if args.open:
         open_report(os.path.join(deck.out_dir, "report.html"))
@@ -926,7 +936,10 @@ def run_and_save_sims(
     with open(
         os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
     ) as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
+        # The chart data ("details") goes only to report.html.
+        writer = csv.DictWriter(
+            csv_file, fieldnames=SIMS_FIELDS, extrasaction="ignore"
+        )
         writer.writeheader()
         writer.writerows(rows)
     return rows
@@ -937,6 +950,8 @@ def write_reports(
     lines: list[str],
     rows: list[dict[str, Any]] | None,
     entries: list[classify.Entry],
+    deck_profile: classify.Profile | None = None,
+    legal: dict[str, Any] | None = None,
 ) -> None:
     """Writes report.txt and report.html into the deck's results folder."""
     with open(
@@ -953,6 +968,8 @@ def write_reports(
                 lines,
                 rows,
                 entries,
+                deck_profile,
+                legal,
             )
         )
 

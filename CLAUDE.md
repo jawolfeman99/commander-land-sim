@@ -104,7 +104,9 @@ links, or `-` for a paste) and names each one's results folder (`results/`, giti
 which go next to it); analyze.py checks them one after another, and one that fails is skipped, not fatal.
 `modules/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
 "premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest
-offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts),
+offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts: plain-language verdicts
+from `modules/advice.py` and inline SVG charts from `modules/charts.py`, both fed by each row's `details`, which
+`sims.csv` leaves out),
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), `modules/classify.py` sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
 `modules/run_sims.py` holds one runner per folder, each loaded from its own file by path. `run_all` splits each sim's

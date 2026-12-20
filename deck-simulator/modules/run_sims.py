@@ -326,6 +326,7 @@ class SimRun:
         answer: str,
         value: object = "",
         value_label: str = "",
+        details: dict[str, Any] | None = None,
     ) -> None:
         """Adds one sim's answer to the report and logs it.
 
@@ -335,6 +336,8 @@ class SimRun:
             answer: The answer, in words and numbers.
             value: The one number the answer turns on, for the CSV.
             value_label: What value measures, in words.
+            details: The numbers behind the answer, for report.html's
+                charts and advice (not written to sims.csv).
         """
         margin = self.margin if value_label else None
         self.rows.append(
@@ -346,6 +349,7 @@ class SimRun:
                 "value_label": value_label,
                 "margin": "" if margin is None else round(margin, 4),
                 "games": (self.games_played or "") if value_label else "",
+                "details": details or {},
             }
         )
         self.log(f"[{folder}] {question}\n    {answer}")
@@ -844,6 +848,47 @@ def _note_mix(run: SimRun) -> None:
 # and bonus-04 search at random already.
 
 
+# What report.html's charts read from a game summary (curve.Tally.result):
+# one number per game, and the per-turn ones.
+GAME_STATS = [
+    "cmdr_turn",
+    "no_spell_t1_t4",
+    "stuck_t4",
+    "missed_t1_t6",
+    "spent_t1_t6",
+    "spent_t1_t8",
+    "spent_t1_t10",
+    "spent_t1_t12",
+    "wasted_t1_t8",
+    "empty_t8",
+    "mulls",
+]
+SPENT_BY_TURN = [f"spent_t{turn}" for turn in range(1, 13)]
+EMPTY_BY_TURN = [f"empty_t{turn}" for turn in range(1, 13)]
+
+
+def _pick(result: dict[str, Any], keys: list[str]) -> dict[str, Any]:
+    """Returns the keys a game summary has, for a row's details."""
+    return {key: result[key] for key in keys if key in result}
+
+
+def _keep_or_mulligan(
+    keep: float, mulligan: float, stuck: tuple[float, float] | None = None
+) -> dict[str, Any]:
+    """Returns a hand sim's details: mana spent T1-8 each way, and more.
+
+    Args:
+        keep: Mana spent T1-8 keeping the hand.
+        mulligan: The same, after a mulligan.
+        stuck: The chance of being stuck on 2 lands on turn 4, keep and
+            mulligan, where the sim counts it.
+    """
+    details: dict[str, Any] = {"keep": keep, "mulligan": mulligan}
+    if stuck is not None:
+        details["stuck_t4"] = stuck
+    return details
+
+
 def _run_landsim(run: SimRun) -> None:
     """Video 1: how often your mana keeps up with the turn number."""
     deck = run.deck
@@ -865,6 +910,10 @@ def _run_landsim(run: SimRun) -> None:
         f"{on_curve}; every land drop through T4: {all_drops:.0%}",
         result["p_on_curve"][3],
         value_label="chance your mana is at least the turn number on turn 4",
+        details={
+            "on_curve": list(result["p_on_curve"]),
+            "all_drops": list(result["p_all_land_drops"]),
+        },
     )
 
 
@@ -890,6 +939,11 @@ def _run_two_land_hand(run: SimRun) -> None:
         f"{mulligan['p_stuck_on_2_t4']:.0%}",
         keep["mana_spent_t1_t8"] - mulligan["mana_spent_t1_t8"],
         value_label="mana spent T1-8, keep minus mulligan",
+        details=_keep_or_mulligan(
+            keep["mana_spent_t1_t8"],
+            mulligan["mana_spent_t1_t8"],
+            stuck=(keep["p_stuck_on_2_t4"], mulligan["p_stuck_on_2_t4"]),
+        ),
     )
 
 
@@ -922,6 +976,12 @@ def _run_ramp(run: SimRun) -> None:
         f"{half['spent_t1_t8']:.1f}, {half['spent_t1_t10']:.1f}",
         yours["spent_t1_t8"] - half["spent_t1_t8"],
         value_label="mana spent T1-8, your ramp minus half of it",
+        details={
+            "ramp": deck["ramp"],
+            "half": sum(count // 2 for count in ramp.values()),
+            "yours": _pick(yours, GAME_STATS),
+            "with_half": _pick(half, GAME_STATS),
+        },
     )
 
 
@@ -950,6 +1010,11 @@ def _run_card_draw(run: SimRun) -> None:
         f"{with_draw['spent_t1_t10']:.1f} vs {no_draw['spent_t1_t10']:.1f}",
         with_draw["empty_t8"],
         value_label="chance of an empty hand by turn 8",
+        details={
+            "draw": deck["draw"],
+            "with_draw": _pick(with_draw, GAME_STATS + EMPTY_BY_TURN),
+            "no_draw": _pick(no_draw, GAME_STATS + EMPTY_BY_TURN),
+        },
     )
 
 
@@ -989,6 +1054,13 @@ def _run_curve(run: SimRun) -> None:
         by_land_count[deck["lands"] - 1]["spent_t1_t8"]
         - by_land_count[deck["lands"]]["spent_t1_t8"],
         value_label="mana spent T1-8, one land fewer minus your count",
+        details={
+            "lands": deck["lands"],
+            "by_lands": {
+                land_count: _pick(result, GAME_STATS)
+                for land_count, result in by_land_count.items()
+            },
+        },
     )
 
 
@@ -1055,6 +1127,17 @@ def _run_your_deck(run: SimRun) -> None:
         ),
         yours["spent_t1_t8"] - typical["spent_t1_t8"],
         value_label="mana spent T1-8, your deck minus the typical deck",
+        details={
+            "yours": _pick(yours, GAME_STATS + SPENT_BY_TURN + EMPTY_BY_TURN),
+            "typical": _pick(
+                typical, GAME_STATS + SPENT_BY_TURN + EMPTY_BY_TURN
+            ),
+            "typical_deck": {
+                "lands": TYPICAL_LANDS,
+                "ramp": TYPICAL_RAMP,
+                "draw": TYPICAL_DRAW,
+            },
+        },
     )
 
 
@@ -1101,6 +1184,15 @@ def _run_land_sweep(run: SimRun) -> None:
         by_land_count[best]["spent_t1_t8"]
         - by_land_count[deck["lands"]]["spent_t1_t8"],
         value_label="mana spent T1-8, the best land count minus yours",
+        details={
+            "lands": deck["lands"],
+            "best": best,
+            "cost": cost,
+            "by_lands": {
+                lands: _pick(result, GAME_STATS)
+                for lands, result in by_land_count.items()
+            },
+        },
     )
 
 
@@ -1203,6 +1295,13 @@ def _run_best_change(run: SimRun) -> None:
         answer,
         gains[0][0] if gains else 0.0,
         value_label="mana spent T1-8, the best swap minus your deck",
+        details={
+            "yours": yours["spent_t1_t8"],
+            "smallest_gain": SMALLEST_GAIN,
+            "swaps": [
+                {"swap": swap, "t8": t8, "t12": t12} for t8, t12, swap in gains
+            ],
+        },
     )
 
 
@@ -1220,6 +1319,9 @@ def _run_slow_hand(run: SimRun) -> None:
         f"{result['mulligan']['spent_t1_t8']:.1f}",
         result["keep"]["spent_t1_t8"] - result["mulligan"]["spent_t1_t8"],
         value_label="mana spent T1-8, keep minus mulligan",
+        details=_keep_or_mulligan(
+            result["keep"]["spent_t1_t8"], result["mulligan"]["spent_t1_t8"]
+        ),
     )
 
 
@@ -1242,6 +1344,11 @@ def _run_solring(run: SimRun) -> None:
         f"{mulligan['stuck_t4']:.0%}",
         keep["spent_t1_t8"] - mulligan["spent_t1_t8"],
         value_label="mana spent T1-8, keep minus mulligan",
+        details=_keep_or_mulligan(
+            keep["spent_t1_t8"],
+            mulligan["spent_t1_t8"],
+            stuck=(keep["stuck_t4"], mulligan["stuck_t4"]),
+        ),
     )
 
 
@@ -1279,6 +1386,11 @@ def _run_tapped(run: SimRun) -> None:
         f"{with_tapped['cmdr_turn']:.2f} vs {all_untapped['cmdr_turn']:.2f}",
         with_tapped["spent_t1_t6"] - all_untapped["spent_t1_t6"],
         value_label="mana spent T1-6, your lands minus all untapped",
+        details={
+            "tapped": deck["tapped"],
+            "with_tapped": _pick(with_tapped, GAME_STATS),
+            "all_untapped": _pick(all_untapped, GAME_STATS),
+        },
     )
 
 
@@ -1293,6 +1405,9 @@ def _run_five_lands(run: SimRun) -> None:
         f"{result['mulligan']['spent_t1_t8']:.1f}",
         result["keep"]["spent_t1_t8"] - result["mulligan"]["spent_t1_t8"],
         value_label="mana spent T1-8, keep minus mulligan",
+        details=_keep_or_mulligan(
+            result["keep"]["spent_t1_t8"], result["mulligan"]["spent_t1_t8"]
+        ),
     )
 
 
@@ -1328,6 +1443,13 @@ def _run_bonus_01(run: SimRun) -> None:
         f"{by_turn}; average turn {result['cmdr_turn']:.2f}",
         result["cmdr_turn"],
         value_label="average turn your commander comes down",
+        details={
+            "commander": deck["commander"],
+            "turn": result["cmdr_turn"],
+            "by_turn": {
+                turn: result[f"cmdr_by_t{turn}"] for turn in (3, 4, 5, 6)
+            },
+        },
     )
 
 
@@ -1370,6 +1492,11 @@ def _run_bonus_04(run: SimRun) -> None:
         f"{no_fetches['spell_draws_t1_t8']:.2f} without them",
         with_fetches["spell_draws_t1_t8"] - no_fetches["spell_draws_t1_t8"],
         value_label="spells drawn T1-8, with your fetch lands minus without",
+        details={
+            "fetches": deck["fetches"],
+            "with": with_fetches["spell_draws_t1_t8"],
+            "without": no_fetches["spell_draws_t1_t8"],
+        },
     )
 
 
@@ -1410,6 +1537,12 @@ def _run_missing_color(run: SimRun) -> None:
         f"{mulligan['cmdr_turn']:.2f}, {mulligan['spent_t1_t8']:.1f}",
         keep["spent_t1_t8"] - mulligan["spent_t1_t8"],
         value_label="mana spent T1-8, keep minus mulligan",
+        details=dict(
+            _keep_or_mulligan(keep["spent_t1_t8"], mulligan["spent_t1_t8"]),
+            main=main,
+            missing=missing,
+            colors_by_t4=(keep["colors_by_t4"], mulligan["colors_by_t4"]),
+        ),
     )
 
 

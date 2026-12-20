@@ -40,10 +40,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import analyze  # noqa: E402
 from modules import (  # noqa: E402
+    advice,
     classify,
     console,
     deckfile,
     decklinks,
+    html_report,
     legality,
     run_sims,
     safe_write,
@@ -1576,6 +1578,82 @@ def check_brackets() -> int:
     return failures
 
 
+def sim_row(folder: str, details: dict[str, Any], **row: Any) -> dict[str, Any]:
+    """Returns a made-up sim row, as run_sims.run_all gives it."""
+    return {
+        "folder": folder,
+        "question": f"the {folder} question",
+        "answer": f"the {folder} answer",
+        "value": row.get("value", ""),
+        "value_label": row.get("value_label", ""),
+        "margin": row.get("margin", ""),
+        "games": row.get("games", ""),
+        "details": details,
+    }
+
+
+def check_report() -> int:
+    """Checks report.html builds from any rows, with the right verdicts.
+
+    The page must build with the sims skipped, with every sim's row empty
+    (it couldn't run), and with one --sims pick; a card name is escaped;
+    and a hand's verdict follows its numbers and margin.
+
+    Returns:
+        How many checks failed.
+    """
+    profile = whole_deck_profile(commander_names=["<Odd> Name"])
+    entries: list[classify.Entry] = [
+        {"name": "<Odd> Name", "qty": 1, "mv": 4, "kind": "other"}
+    ]
+    empty = [sim_row(folder, {}) for folder in run_sims.SIMS]
+    hand = sim_row(
+        "two-land-hand", {"keep": 30.0, "mulligan": 28.0}, margin=0.4
+    )
+    close = sim_row("two-land-hand", {"keep": 30.0, "mulligan": 29.9})
+    unsure = sim_row(
+        "two-land-hand", {"keep": 30.0, "mulligan": 29.0}, margin=1.5
+    )
+    checks: list[tuple[str, bool]] = []
+    for label, rows in [
+        ("sims skipped", None),
+        ("every sim empty", empty),
+        ("one hand sim", [hand]),
+    ]:
+        try:
+            page = html_report.build(
+                "deck", "deck.txt", ["a line"], rows, entries, profile, None
+            )
+        except Exception as error:
+            checks.append((f"builds with {label}: {error!r}", False))
+            continue
+        checks.append((f"builds with {label}", page.endswith("</html>\n")))
+        checks.append(
+            (
+                f"no script or raw name with {label}",
+                "<script" not in page and "<Odd>" not in page,
+            )
+        )
+    checks += [
+        ("a clear gain keeps", advice.keep_or_mulligan(hand) == "Keep"),
+        ("a tiny gain is close", advice.keep_or_mulligan(close) == "Either"),
+        (
+            "a gain inside its margin is too close",
+            advice.keep_or_mulligan(unsure) == "Either",
+        ),
+        ("no verdict for an empty row", advice.findings(
+            {row["folder"]: row for row in empty}, list(run_sims.SIMS)
+        ) == []),
+    ]  # fmt: skip
+    failures = 0
+    for label, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL report: {label}")
+    print(f"report: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
 def check_decks(
     cards: dict[str, scryfall.Card], lists: legality.Lists, update: bool
 ) -> int:
@@ -1654,6 +1732,7 @@ def main() -> None:
         + check_made_up_cards()
         + check_pairings()
         + check_brackets()
+        + check_report()
         + check_decks(cards, lists, args.update)
     )
     failures += check_coverage(args.update)

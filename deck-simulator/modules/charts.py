@@ -1,0 +1,427 @@
+"""Draws report.html's charts as inline SVG, with no scripts or libraries.
+
+Each function returns one chart as an SVG string that scales to the page's
+width. Colors come from CSS variables the page defines (html_report.STYLE),
+so the charts follow the page into dark mode: --series-1 (blue) is always
+your deck and --series-2 (orange) what it's compared with, --muted the other
+bars. Every mark has a tooltip (an SVG <title>, shown on hover), and every
+chart comes with a table of its numbers (number_table), so nothing is told
+by color alone.
+
+Typical use:
+
+    svg = charts.bars(
+        "Mana spent by turn 8", ["35", "36", "37"], [26.1, 26.3, 26.0],
+        fmt=lambda value: f"{value:.1f}", highlight=1,
+    )
+"""
+
+import html
+import math
+from collections.abc import Callable, Sequence
+
+# The drawing's size in SVG units; the page scales it to fit.
+WIDTH = 640
+HEIGHT = 280
+# Room for the axis labels around the plot.
+# LEFT holds the axis's label (turned on its side) and its numbers; TOP
+# holds the legend.
+LEFT, RIGHT, TOP, BOTTOM = 62, 16, 30, 44
+# Each bar's share of its slot, and the gap between a group's bars.
+BAR_SHARE = 0.62
+GROUP_GAP = 2
+# Gridlines on the value axis (about this many).
+TICKS = 4
+
+Format = Callable[[float], str]
+
+
+def _nice_step(top: float) -> float:
+    """Returns a round gridline step (1, 2, 2.5 or 5 times ten to a power)."""
+    if top <= 0:
+        return 1.0
+    rough = top / TICKS
+    power = 10.0 ** math.floor(math.log10(rough))
+    for multiple in (1, 2, 2.5, 5, 10):
+        if multiple * power >= rough:
+            return multiple * power
+    return 10 * power
+
+
+def _scale(low: float, high: float) -> tuple[float, float, float]:
+    """Returns the axis's (bottom, top, step), taking in zero and the data."""
+    low, high = min(low, 0.0), max(high, 0.0)
+    step = _nice_step(high - low or 1.0)
+    return (
+        math.floor(low / step) * step,
+        math.ceil(high / step) * step or step,
+        step,
+    )
+
+
+def _open(title: str, height: int = HEIGHT) -> list[str]:
+    """Returns the SVG's opening tags, with its title for screen readers."""
+    return [
+        f'<svg class="chart" viewBox="0 0 {WIDTH} {height}" role="img" '
+        f'aria-label="{html.escape(title)}">',
+        f"<title>{html.escape(title)}</title>",
+    ]
+
+
+def _y_axis(
+    bottom: float, top: float, step: float, fmt: Format, plot_height: float
+) -> tuple[list[str], Callable[[float], float]]:
+    """Returns the gridlines and labels, and a value-to-y function."""
+
+    def y_of(value: float) -> float:
+        return TOP + plot_height * (top - value) / (top - bottom)
+
+    parts = []
+    tick = bottom
+    while tick <= top + step / 2:
+        y = y_of(tick)
+        css = "axis" if abs(tick) < step / 1000 else "grid"
+        parts.append(
+            f'<line class="{css}" x1="{LEFT}" x2="{WIDTH - RIGHT}" '
+            f'y1="{y:.1f}" y2="{y:.1f}"/>'
+            f'<text class="tick" x="{LEFT - 6}" y="{y + 4:.1f}" '
+            f'text-anchor="end">{html.escape(fmt(tick))}</text>'
+        )
+        tick += step
+    return parts, y_of
+
+
+def _x_labels(
+    labels: Sequence[str], centers: Sequence[float], caption: str
+) -> list[str]:
+    """Returns the category labels under the plot, and its caption."""
+    parts = [
+        f'<text class="tick" x="{x:.1f}" y="{HEIGHT - BOTTOM + 16}" '
+        f'text-anchor="middle">{html.escape(label)}</text>'
+        for label, x in zip(labels, centers, strict=True)
+    ]
+    if caption:
+        middle = (LEFT + WIDTH - RIGHT) / 2
+        parts.append(
+            f'<text class="caption" x="{middle:.1f}" y="{HEIGHT - 6}" '
+            f'text-anchor="middle">{html.escape(caption)}</text>'
+        )
+    return parts
+
+
+def _bar(
+    x: float, width: float, y_value: float, y_zero: float, css: str, tip: str
+) -> str:
+    """Returns one bar, rounded at its data end, with its tooltip."""
+    top, bottom = sorted((y_value, y_zero))
+    height = max(bottom - top, 1.0)
+    radius = min(4.0, width / 2, height)
+    # A path, so only the data end is rounded.
+    if y_value <= y_zero:
+        shape = (
+            f"M{x:.1f},{bottom:.1f} V{top + radius:.1f} "
+            f"Q{x:.1f},{top:.1f} {x + radius:.1f},{top:.1f} "
+            f"H{x + width - radius:.1f} "
+            f"Q{x + width:.1f},{top:.1f} {x + width:.1f},{top + radius:.1f} "
+            f"V{bottom:.1f} Z"
+        )
+    else:
+        shape = (
+            f"M{x:.1f},{top:.1f} V{bottom - radius:.1f} "
+            f"Q{x:.1f},{bottom:.1f} {x + radius:.1f},{bottom:.1f} "
+            f"H{x + width - radius:.1f} "
+            f"Q{x + width:.1f},{bottom:.1f} {x + width:.1f},"
+            f"{bottom - radius:.1f} V{top:.1f} Z"
+        )
+    return (
+        f'<path class="{css}" d="{shape}"><title>{html.escape(tip)}</title>'
+        "</path>"
+    )
+
+
+def bars(
+    title: str,
+    labels: Sequence[str],
+    values: Sequence[float],
+    fmt: Format,
+    highlight: int | None = None,
+    caption: str = "",
+    tips: Sequence[str] | None = None,
+    tick_fmt: Format | None = None,
+    y_label: str = "",
+) -> str:
+    """Draws one bar per label, each with its value on top.
+
+    Args:
+        title: What the chart shows, for screen readers and the tooltip.
+        labels: Each bar's label, under it.
+        values: Each bar's height.
+        fmt: Formats a value for its label and the axis.
+        highlight: The bar that is your deck, drawn in --series-1; the
+            others are muted. None draws them all in --series-1.
+        caption: The axis caption under the labels.
+        tips: Each bar's tooltip (default: its label and value).
+        tick_fmt: Formats the axis's numbers (default: fmt).
+        y_label: What the numbers up the side measure, over the axis.
+
+    Returns:
+        The SVG.
+    """
+    bottom, top, step = _scale(min(values, default=0), max(values, default=0))
+    plot_height = HEIGHT - TOP - BOTTOM
+    parts = _open(title)
+    grid, y_of = _y_axis(bottom, top, step, tick_fmt or fmt, plot_height)
+    parts += grid + _y_title(y_label)
+    slot = (WIDTH - LEFT - RIGHT) / max(len(values), 1)
+    width = slot * BAR_SHARE
+    centers = []
+    for index, value in enumerate(values):
+        center = LEFT + slot * (index + 0.5)
+        centers.append(center)
+        mine = highlight is None or index == highlight
+        tip = tips[index] if tips else f"{labels[index]}: {fmt(value)}"
+        parts.append(
+            _bar(
+                center - width / 2,
+                width,
+                y_of(value),
+                y_of(0),
+                "s1" if mine else "muted",
+                tip,
+            )
+        )
+        label_y = y_of(value) - 6 if value >= 0 else y_of(value) + 14
+        parts.append(
+            f'<text class="{"value strong" if mine else "value"}" '
+            f'x="{center:.1f}" y="{label_y:.1f}" text-anchor="middle">'
+            f"{html.escape(fmt(value))}</text>"
+        )
+    parts += _x_labels(labels, centers, caption)
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def grouped_bars(
+    title: str,
+    labels: Sequence[str],
+    series: Sequence[tuple[str, Sequence[float]]],
+    fmt: Format,
+    caption: str = "",
+    tick_fmt: Format | None = None,
+    y_label: str = "",
+) -> str:
+    """Draws two series side by side for each label: yours, then the other.
+
+    Args:
+        title: What the chart shows.
+        labels: Each group's label.
+        series: (name, values) for --series-1, then --series-2.
+        fmt: Formats a value.
+        caption: The axis caption.
+        tick_fmt: Formats the axis's numbers (default: fmt).
+        y_label: What the numbers up the side measure, over the axis.
+
+    Returns:
+        The SVG, with a legend above the plot.
+    """
+    every = [value for _, values in series for value in values]
+    bottom, top, step = _scale(min(every, default=0), max(every, default=0))
+    plot_height = HEIGHT - TOP - BOTTOM
+    parts = _open(title)
+    grid, y_of = _y_axis(bottom, top, step, tick_fmt or fmt, plot_height)
+    parts += grid + _y_title(y_label) + _legend([name for name, _ in series])
+    slot = (WIDTH - LEFT - RIGHT) / max(len(labels), 1)
+    width = (slot * BAR_SHARE - GROUP_GAP) / len(series)
+    centers = []
+    for index, label in enumerate(labels):
+        center = LEFT + slot * (index + 0.5)
+        centers.append(center)
+        start = center - slot * BAR_SHARE / 2
+        for number, (name, values) in enumerate(series):
+            value = values[index]
+            x = start + number * (width + GROUP_GAP)
+            parts.append(
+                _bar(
+                    x,
+                    width,
+                    y_of(value),
+                    y_of(0),
+                    f"s{number + 1}",
+                    f"{name}, {label}: {fmt(value)}",
+                )
+            )
+            parts.append(
+                f'<text class="value" x="{x + width / 2:.1f}" '
+                f'y="{y_of(value) - 6:.1f}" text-anchor="middle">'
+                f"{html.escape(fmt(value))}</text>"
+            )
+    parts += _x_labels(labels, centers, caption)
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def lines(
+    title: str,
+    labels: Sequence[str],
+    series: Sequence[tuple[str, Sequence[float]]],
+    fmt: Format,
+    caption: str = "",
+    top: float | None = None,
+    tick_fmt: Format | None = None,
+    y_label: str = "",
+) -> str:
+    """Draws one line per series across the labels (turns, usually).
+
+    Each line is named at its right end; every point has a tooltip.
+
+    Args:
+        title: What the chart shows.
+        labels: The x-axis labels, one per point.
+        series: (name, values) for --series-1, then --series-2.
+        fmt: Formats a value.
+        caption: The axis caption.
+        top: The value axis's top (1.0 for a chance); default from the data.
+        tick_fmt: Formats the axis's numbers (default: fmt).
+        y_label: What the numbers up the side measure, over the axis.
+
+    Returns:
+        The SVG.
+    """
+    every = [value for _, values in series for value in values]
+    bottom, high, step = _scale(0.0, top or max(every, default=1.0))
+    plot_height = HEIGHT - TOP - BOTTOM
+    parts = _open(title)
+    grid, y_of = _y_axis(bottom, high, step, tick_fmt or fmt, plot_height)
+    parts += grid + _y_title(y_label)
+    if len(series) > 1:
+        parts += _legend([name for name, _ in series])
+    # Room at the right for the end labels (a rough width per character).
+    longest = max(
+        (len(f"{name} {fmt(values[-1])}") for name, values in series),
+        default=0,
+    )
+    right = WIDTH - RIGHT - 8 - 7 * longest
+    gap = (right - LEFT) / max(len(labels) - 1, 1)
+    centers = [LEFT + gap * index for index in range(len(labels))]
+    ends: list[tuple[float, str, str]] = []
+    for number, (name, values) in enumerate(series):
+        css = f"s{number + 1}"
+        points = " ".join(
+            f"{x:.1f},{y_of(value):.1f}"
+            for x, value in zip(centers, values, strict=True)
+        )
+        parts.append(f'<polyline class="line {css}" points="{points}"/>')
+        for x, value, label in zip(centers, values, labels, strict=True):
+            parts.append(
+                f'<circle class="dot {css}" cx="{x:.1f}" '
+                f'cy="{y_of(value):.1f}" r="3.5"><title>'
+                f"{html.escape(f'{name}, {label}: {fmt(value)}')}</title>"
+                "</circle>"
+            )
+        ends.append((y_of(values[-1]), name, fmt(values[-1])))
+    # Nudge end labels apart so they don't overlap.
+    placed: list[tuple[float, str, str]] = []
+    for end_y, end_name, end_text in sorted(ends):
+        lowest = max(end_y, placed[-1][0] + 15) if placed else end_y
+        placed.append((lowest, end_name, end_text))
+    for end_y, end_name, end_text in placed:
+        parts.append(
+            f'<text class="value" x="{right + 8:.1f}" y="{end_y + 4:.1f}">'
+            f"{html.escape(f'{end_name} {end_text}')}</text>"
+        )
+    parts += _x_labels(labels, centers, caption)
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def swaps(
+    title: str, labels: Sequence[str], values: Sequence[float], fmt: Format
+) -> str:
+    """Draws gains and losses as bars left and right of zero, one per row.
+
+    Args:
+        title: What the chart shows.
+        labels: Each row's label, on its left.
+        values: Each row's gain (right, --series-1) or loss (left, muted).
+        fmt: Formats a value (with its sign).
+
+    Returns:
+        The SVG, as tall as its rows need.
+    """
+    row_height, label_width = 26, 300
+    height = TOP + row_height * len(values) + 16
+    low = min(min(values, default=0.0), 0.0)
+    high = max(max(values, default=0.0), 0.0)
+    span = (high - low) or 1.0
+    plot_left, plot_right = label_width + 8, WIDTH - 60
+
+    def x_of(value: float) -> float:
+        return plot_left + (plot_right - plot_left) * (value - low) / span
+
+    parts = _open(title, height)
+    zero = x_of(0.0)
+    parts.append(
+        f'<line class="axis" x1="{zero:.1f}" x2="{zero:.1f}" y1="{TOP - 8}" '
+        f'y2="{height - 12}"/>'
+    )
+    for index, (label, value) in enumerate(zip(labels, values, strict=True)):
+        y = TOP + row_height * index
+        start, end = sorted((zero, x_of(value)))
+        css = "s1" if value > 0 else "muted"
+        parts.append(
+            f'<text class="tick" x="{label_width}" y="{y + 15}" '
+            f'text-anchor="end">{html.escape(label)}</text>'
+            f'<rect class="{css}" x="{start:.1f}" y="{y + 3}" '
+            f'width="{max(end - start, 1.0):.1f}" height="{row_height - 8}" '
+            f'rx="3"><title>{html.escape(f"{label}: {fmt(value)}")}</title>'
+            "</rect>"
+        )
+        # Every number sits right of its bar's end or of the zero line, clear
+        # of the row labels on the left.
+        parts.append(
+            f'<text class="value" x="{max(end, zero) + 6:.1f}" y="{y + 15}">'
+            f"{html.escape(fmt(value))}</text>"
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def _y_title(label: str) -> list[str]:
+    """Returns the axis's label, turned to read up the left side."""
+    if not label:
+        return []
+    middle = TOP + (HEIGHT - TOP - BOTTOM) / 2
+    return [
+        f'<text class="caption" x="14" y="{middle:.1f}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {middle:.1f})">{html.escape(label)}</text>'
+    ]
+
+
+def _legend(names: Sequence[str]) -> list[str]:
+    """Returns a legend in the top left: a swatch and a name per series."""
+    parts = []
+    x = LEFT
+    for number, name in enumerate(names):
+        parts.append(
+            f'<rect class="s{number + 1}" x="{x}" y="6" width="12" '
+            f'height="12" rx="3"/><text class="legend" x="{x + 18}" '
+            f'y="16">{html.escape(name)}</text>'
+        )
+        # Room for the name (a rough width per character).
+        x += 18 + 7 * len(name) + 22
+    return parts
+
+
+def number_table(headers: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
+    """Returns a chart's numbers as a table that folds out under it."""
+    head = "".join(f"<th>{html.escape(header)}</th>" for header in headers)
+    body = "".join(
+        "<tr>"
+        + "".join(f"<td>{html.escape(cell)}</td>" for cell in row)
+        + "</tr>"
+        for row in rows
+    )
+    return (
+        '<details class="numbers"><summary>Show the numbers</summary>'
+        f"<table><tr>{head}</tr>{body}</table></details>"
+    )
