@@ -427,6 +427,23 @@ def save_cards() -> None:
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
     ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
+    # A planeswalker's 0 ability repeats like its +1 (Vraska, Betrayal's
+    # Sting); naming a player the monarch names you (Eomer, King of Rohan).
+    (
+        "Zero Walker",
+        "Legendary Planeswalker \u2014 Zed",
+        4,
+        "0: You draw a card and lose 1 life.\n"
+        "\u22122: Destroy target creature.",
+        "engine",
+    ),
+    (
+        "Crowned",
+        "Creature \u2014 Human",
+        4,
+        "When this creature enters, target player becomes the monarch.",
+        "engine",
+    ),
     ("Word Draw", "Instant", 6, "Draw sixty-seven cards.", "draw3"),
     # The name is in the text ("one hundred").
     (
@@ -591,6 +608,22 @@ PAIRING_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Spells given affinity, and life paid for mana, are cheaper spells
+    # (Tezzeret, Master of the Bridge; K'rrik, Son of Yawgmoth).
+    (
+        "Affinity Giver",
+        "Creature \u2014 Human",
+        3,
+        "Creature spells you cast have affinity for artifacts.",
+        "makes spells cheaper",
+    ),
+    (
+        "Life for Mana",
+        "Creature \u2014 Horror",
+        7,
+        "For each {B} in a cost, you may pay 2 life rather than pay that mana.",
+        "makes spells cheaper",
+    ),
     # Each sentence is read on its own: the opponent's land in the first
     # doesn't hide yours in the second.
     (
@@ -1523,8 +1556,53 @@ def check_made_up_cards() -> int:
         if not got.startswith(note):
             failures += 1
             print(f"FAIL note for {name!r}: {got!r}, expected {note!r}...")
-    total = len(CARD_CASES) + len(NOTE_CASES)
+    failures += check_commander_notes()
+    total = len(CARD_CASES) + len(NOTE_CASES) + len(COMMANDER_CASES)
     print(f"made-up cards: {total - failures} of {total} sorted right")
+    return failures
+
+
+# Made-up commanders: (name, rules text, keywords, the ability read, how the
+# last note starts).
+COMMANDER_CASES = [
+    # Mana as big as its power starts at 1 (Helga, Skittish Seer).
+    (
+        "Growing Mana",
+        "{T}: Add X mana of any one color, where X is this creature's power.",
+        [],
+        {"mana": 1},
+        "Growing Mana adds 1 mana",
+    ),
+    # Its own affinity: the sims cast it at full cost (Witherbloom).
+    (
+        "Cheap Dragon",
+        "Affinity for creatures\nFlying",
+        ["Affinity", "Flying"],
+        {},
+        "Cheap Dragon can cost less than its mana value (affinity)",
+    ),
+    # Mana the sims have no card for (Vivi Ornitier, Kinnan).
+    (
+        "Odd Mana",
+        "{0}: Add X mana of any one color, where X is this creature's "
+        "power. Activate only during your turn.",
+        [],
+        {},
+        "Odd Mana makes mana in a way the sims don't play",
+    ),
+]
+
+
+def check_commander_notes() -> int:
+    """Checks the made-up commanders' abilities. Returns how many failed."""
+    failures = 0
+    for name, text, keywords, ability, note in COMMANDER_CASES:
+        card = made_up_card(name, "Legendary Creature \u2014 Elf", 4, text)
+        card["keywords"] = keywords
+        got, lines = classify.commander_ability([card])
+        if got != ability or not (lines and lines[-1].startswith(note)):
+            failures += 1
+            print(f"FAIL commander {name!r}: {got} {lines}")
     return failures
 
 

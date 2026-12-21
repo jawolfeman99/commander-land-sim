@@ -6,7 +6,7 @@
   "Commodore Guff": "spell",
   "Garruk Wildspeaker": "spell",
   "Jace, Multiverse Architect": "engine",
-  "Jace, the Mind Sculptor": "spell",
+  "Jace, the Mind Sculptor": "engine",
   "Teferi, Hero of Dominaria": "engine",
   "Teferi, Temporal Archmage": "engine",
   "Tevesh Szat, Doom of Fools": "engine",
@@ -60,13 +60,13 @@
   "cult": 0,
   "curve": {
    "3": 1,
-   "4": 4
+   "4": 3
   },
   "dorks": 0,
-  "draw": 6,
+  "draw": 7,
   "draw2": 0,
   "draw3": 0,
-  "engine": 5,
+  "engine": 6,
   "fetches": 0,
   "growth": 0,
   "land_colors": {},

@@ -125,7 +125,9 @@ get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curv
 as in the videos. The commander's own ability works the same way: `classify.commander_ability` sorts the commander
 like any card into `{"draws", "mana", "cast_draw"}`, and a defaulted `cmdr_ability=` on `play` (curve, card-draw,
 ramp) and every `deck_test`/`hand_test` that calls it applies it once the commander is cast (off = the videos'
-do-nothing commander; `analyze.py --no-commander-ability`). The missing-color sim gets the deck's real lands:
+do-nothing commander; `analyze.py --no-commander-ability`). What a commander does that the sims don't play (Treasure, extra
+lands, making spells cheaper, its own affinity) is named in the same notes, from `classify.not_modeled` and
+`classify.own_discount`, but changes no game. The missing-color sim gets the deck's real lands:
 `classify.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
 into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=...)` (opt-in) uses them in place of
 the video's duals-and-basics split. The classifier's rules are heuristics, and a fix for one card has broken others:

@@ -86,11 +86,12 @@ TOP_TO_HAND = re.compile(
 # An ability you can use again and again: "cost: effect", where the cost is
 # mana, tapping, life or the like (Griselbrand's "Pay 7 life: Draw seven
 # cards"), tapping your creatures (Kumena's "Tap three untapped Merfolk you
-# control:") or a planeswalker's plus ability (Ob Nixilis Reignited's "+1:
-# You draw a card").
+# control:") or a planeswalker's plus or zero ability (Ob Nixilis
+# Reignited's "+1: You draw a card", Vraska, Betrayal's Sting's "0: You draw
+# a card").
 ACTIVATED = re.compile(
     r"^[^:\n\"]*(?:\{[^}]+\}|\bpay\b|\bremove\b|\bexile\b|\bdiscard\b"
-    r"|\bsacrifice\b|\btap [^:\n\"]*\buntapped\b|^\+\d+)[^:\n\"]*:"
+    r"|\bsacrifice\b|\btap [^:\n\"]*\buntapped\b|^\+\d+|^0)[^:\n\"]*:"
 )
 LAND_SEARCH = re.compile(
     r"search your library for "
@@ -373,7 +374,8 @@ SPELLED_OUT = [
     # library. You may play that card this turn", impulse draw for later.
     (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
     (
-        r"\byou become the monarch\b",
+        # Éomer, King of Rohan's "target player becomes the monarch": you.
+        r"\b(?:you become|target player becomes) the monarch\b",
         "you become the monarch. "
         "at the beginning of your end step, draw a card",
     ),
@@ -1565,6 +1567,10 @@ def _read_extra_color(name: str, rest: str, rules: dict[str, Any]) -> str:
 COST_REDUCER = re.compile(
     r"\bspells?\b[^.]*\bcosts? (?:\{[^}]+\})+ less to cast"
 )
+GIVES_DISCOUNT = re.compile(
+    r"\bspells you cast have (?:affinity|convoke|improvise)\b"
+    r"|\bpay \w+ life rather than pay that mana\b"
+)
 TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
 MANA_TOKENS = re.compile(r"\bcreates? [^.]*\b(?:gold|powerstone) tokens?\b")
 LANDCYCLING = re.compile(
@@ -1637,10 +1643,17 @@ def not_modeled(card: Card, kind: str) -> str:
     if kind in RAMP:
         return _ramp_note(card, kind, text)
     played_as = PLAYED_AS.get(kind, "card draw only")
+    discount = own_discount(card)
     return (
         _one_shot_note(text, front_type, played_as)
         or _land_mana_note(text, kind, played_as)
         or _other_mana_note(text, played_as)
+        or (
+            f"can cost less than its mana value ({discount.lower()}), "
+            f"played at its full cost as {played_as}"
+            if discount
+            else ""
+        )
     )
 
 
@@ -1696,13 +1709,28 @@ def makes_cheaper(text: str) -> bool:
     """Says whether a card's text makes other spells cost less.
 
     "This spell costs {1} less" (Embercleave) is just its own cost, which
-    the sims already use.
+    the sims already use (see own_discount). Spells that gain affinity,
+    convoke or improvise (Witherbloom, the Balancer; Fallaji Wayfarer) and
+    life paid for mana (K'rrik, Son of Yawgmoth) count.
     """
-    return any(
+    return bool(GIVES_DISCOUNT.search(text)) or any(
         COST_REDUCER.search(sentence)
         for sentence in re.split(r"[.\n]", text)
         if not sentence.strip().startswith("this")
     )
+
+
+# Keywords that let a card cost less than its mana value, which the sims
+# always pay in full.
+DISCOUNTS = ("Affinity", "Convoke", "Improvise", "Delve")
+
+
+def own_discount(card: Card) -> str:
+    """Names the keyword that lets a card cost less than its mana value."""
+    keywords = set(
+        playable_face(card).get("keywords") or card.get("keywords") or []
+    )
+    return next((word for word in DISCOUNTS if word in keywords), "")
 
 
 def _land_mana_note(text: str, kind: str, played_as: str) -> str:
@@ -2285,7 +2313,9 @@ def commander_ability(
             )
         elif kind in ("sol", "rock", "dork"):
             most, grows = tap_mana(text_of(playable_face(card)))
-            mana = 2 if kind == "sol" else max(1, most)
+            # Mana that grows with the board (Helga's "X, where X is its
+            # power") starts at 1.
+            mana = 2 if kind == "sol" else 1 if grows else max(1, most)
             ability["mana"] = ability.get("mana", 0) + mana
             lines.append(
                 f"{name} adds {mana} mana each turn after it's cast"
@@ -2296,14 +2326,43 @@ def commander_ability(
                 f"{name}'s land ramp isn't counted (the sims have no land ramp "
                 f"for a commander)"
             )
-        if makes_cheaper(text_of(playable_face(card))):
-            # The Ur-Dragon's eminence: your spells cost less, which the sims
-            # don't play, so the deck is faster than they show.
+        note = _commander_note(card, kind)
+        if note:
+            lines.append(f"{name} {note}")
+        discount = own_discount(card)
+        if discount:
+            # Witherbloom, the Balancer's affinity: often far less than 8.
             lines.append(
-                f"{name} makes your spells cheaper, which the sims don't play "
-                "(your deck is faster than they show)"
+                f"{name} can cost less than its mana value "
+                f"({discount.lower()}), which the sims don't play: they cast "
+                "it at full cost, so it comes down later than in real games"
             )
     return ability, lines
+
+
+def _commander_note(card: Card, kind: str) -> str:
+    """Says what a commander does that the sims don't play, or "".
+
+    The Ur-Dragon's eminence makes your spells cheaper; Vivi Ornitier and
+    Kinnan make mana the sims have no card for. A rock's cost, the mana it
+    adds and its own discount (affinity) are said by commander_ability, so
+    those notes are left out.
+    """
+    text = text_of(playable_face(card))
+    if makes_cheaper(text):
+        return (
+            "makes your spells cheaper, which the sims don't play (your deck "
+            "is faster than they show)"
+        )
+    note = not_modeled(card, kind).split(", played ")[0]
+    if not note or note.startswith(("costs ", "makes more mana", "can cost")):
+        return ""
+    if "the sims" in note:
+        return f"{note} (your deck is faster than they show)"
+    return (
+        f"{note}, which the sims don't play (your deck is faster than they "
+        "show)"
+    )
 
 
 # Spells costing this or more share the curve's top bucket, as in the curve
