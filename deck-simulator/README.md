@@ -126,7 +126,8 @@ Lutri) isn't a commander: it waits outside the deck, so the sims leave it out.
 
 For decks of two or more colors it also asks the missing color video's question with your real lands: three lands of
 your most common color and none of the others, keep or mulligan? Each land counts with the colors it makes (Command
-Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find).
+Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find). Two commanders are cast one at
+a time here too, each needing one mana of each of its own colors (Pako red and green, Haldan blue).
 
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
@@ -149,7 +150,7 @@ the numbers show.
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
 | `results/` | One folder per deck, with `report.html`, `report.txt`, `classification.csv` and the sims' numbers. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
-| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
+| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
 | `tests/` | The tests (see below), their decklists and expected results, and `sisko/`. |
 | `analyze.py` | The command: `python analyze.py --help` lists every option. |
 | `check-decks.bat`, `check-decks.command` | Double-click starters for Windows and Mac/Linux. |

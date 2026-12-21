@@ -143,6 +143,9 @@
    "Prosper, Tome-Bound draws an extra card each turn after it's cast",
    "Prosper, Tome-Bound makes Treasure, which the sims don't play (your deck is faster than they show)"
   ],
+  "commander_colors": [
+   "BR"
+  ],
   "commander_costs": [
    4
   ],

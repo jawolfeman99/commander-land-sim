@@ -66,7 +66,7 @@ ignore = [
     # branch per rule; splitting it to meet a count would hide the order the
     # rules are tried in.
     "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917",
-    # Inline numbers: a tuning choice gets a named constant (classify's
+    # Inline numbers: a tuning choice gets a named constant (ramp_cards'
     # RAMP_COST, sisko's SAFE_LIFE); a number from a card's text ("power 2 or
     # less") or a shape ("two faces", "draws three") reads best inline.
     "PLR2004",

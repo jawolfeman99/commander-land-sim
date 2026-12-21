@@ -64,6 +64,9 @@
   "commander": 5,
   "commander_ability": {},
   "commander_ability_notes": [],
+  "commander_colors": [
+   "WUBRG"
+  ],
   "commander_costs": [
    5
   ],

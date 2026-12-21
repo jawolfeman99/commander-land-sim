@@ -56,6 +56,10 @@
    "Martha Jones draws a card when it's cast",
    "The Thirteenth Doctor and Martha Jones are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
   ],
+  "commander_colors": [
+   "UG",
+   "U"
+  ],
   "commander_costs": [
    3,
    3

@@ -16,7 +16,7 @@ commander guess), the paste reader and results folder names
 (modules/staging.py), the deck link reader (modules/decklinks.py: the link, and
 the text as an Archidekt deck's card names and categories), reading the
 text as a file (deckfile.read) and as an overrides file, and an override's
-kind and mana value (classify.apply_override). The same seed
+kind and mana value (cardsort.apply_override). The same seed
 always makes the same inputs, so a failure can be replayed.
 """
 
@@ -34,7 +34,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # The simulator's folder, so "from modules import ..." works.
 sys.path.insert(0, os.path.dirname(HERE))
 from modules import (  # noqa: E402
+    cardsort,
     classify,
+    commanders,
     console,
     deckfile,
     decklinks,
@@ -130,8 +132,8 @@ def read_all(text: str) -> None:
     """Runs every reader on one input; raises whatever they raise."""
     parsed = deckfile.one_copy_each(deckfile.parse(text))
     names = deckfile.all_names(parsed)
-    classify.find_commander(parsed, {}, None)
-    classify.listed_first_or_last(parsed, {})
+    commanders.find_commander(parsed, {}, None)
+    commanders.listed_first_or_last(parsed, {})
     deckfile.parse_dek(text)
     assert all(isinstance(name, str) and name for name in names)
     pasted = staging.read_paste(text.splitlines(keepends=True))
@@ -158,13 +160,13 @@ def read_all(text: str) -> None:
         list_file.write(text)
     try:
         deckfile.read(list_file.name)
-        classify.read_overrides(list_file.name)
+        cardsort.read_overrides(list_file.name)
     finally:
         os.remove(list_file.name)
     entry: classify.Sorted = {}
     # An unknown kind stops with a message, which is right.
     with contextlib.suppress(SystemExit):
-        classify.apply_override(entry, "spell " + text[:LONG])
+        cardsort.apply_override(entry, "spell " + text[:LONG])
     assert entry.get("mv") is None or 0 <= entry["mv"] < 100
 
 

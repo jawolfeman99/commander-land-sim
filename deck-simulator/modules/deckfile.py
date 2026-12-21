@@ -11,7 +11,7 @@
 Set codes, collector numbers and foil tags are dropped. The commander comes
 from a "Commander" header, an Archidekt [Commander] category, TappedOut's
 *CMDR*, a "(Commander)" at the end of the line, or from a block of one or two
-cards set apart by blank lines (Moxfield puts it first or last); classify.py
+cards set apart by blank lines (Moxfield puts it first or last); commanders.py
 checks that it's legendary once it has the card data. Sideboard and
 maybeboard sections are skipped up to the next blank line or header: Moxfield
 puts the commander in its own block right after the sideboard.
@@ -38,7 +38,7 @@ class ParsedList(TypedDict, total=False):
         arena: True for an MTG Arena export (it has an "About" header).
         copies: Set only when the list held the whole deck several times
             over; how many times (see one_copy_each).
-        commander_from: Set by classify.listed_first_or_last when it took the
+        commander_from: Set by commanders.listed_first_or_last when it took the
             first or last line as the commander: "first" or "last".
     """
 
@@ -51,7 +51,7 @@ class ParsedList(TypedDict, total=False):
 
 
 # A Commander deck by the standard rules: the commander and 99 others. Some
-# commanders change it (classify.deck_rules reads those).
+# commanders change it (deckbuilding.deck_rules reads those).
 STANDARD_DECK_SIZE = 100
 # The library every sim plays, whatever the deck's size: a bigger or smaller
 # deck is scaled to it (classify.fit_to).

@@ -1,0 +1,356 @@
+"""Reads a card's rules text the way every sorting rule needs it.
+
+The sorter's rules (land_cards, ramp_cards, draw_cards, notes and the rest)
+read a card's text in one form: lowercase, the card's own name as "this",
+reminder text dropped, and keyword actions whose draw lives only in their
+reminder text spelled out (investigate, the monarch; impulse draw is read as
+drawing). This module puts it in that form, and reads numbers ("three",
+X), counts ("draw two cards"), mana values and which face of a card is
+played.
+
+It also names the shapes the sorter passes around: Sorted (one card's
+sorting) and Entry (one line of the deck).
+
+Typical use:
+
+    text = cardtext.text_of(cardtext.playable_face(card))
+    cardtext.number("three")                  # 3
+"""
+
+import re
+from typing import Any
+
+from modules import scryfall
+
+Card = scryfall.Card
+
+
+# classify_card's answer: {"kind", "tapped", "fetch", "why"}.
+Sorted = dict[str, Any]
+
+
+# One line of the deck as build() sorts it: classify_card's answer plus
+# "name" (Scryfall's), "listed_as" (as in the list), "qty", "mv",
+# "card_colors", "not_modeled" and, for lands, "makes" (land_colors).
+Entry = dict[str, Any]
+
+
+PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
+
+
+# "{T}: Add ...", also after "Choose a color." (Selvala, Eager Trailblazer).
+# Not after other sentences: Selvala, Explorer Returned's mana depends on what
+# a reveal turns up, and she's sorted by her sure thing, the draw.
+# Also mana for a player you choose, yourself included: Victory Chimes' "{T}:
+# A player of your choice adds {C}", Spectral Searchlight's "{T}: Choose a
+# player. That player adds one mana".
+MANA_ABILITY = re.compile(
+    r"\{t\}(?:, [^:\n]*)?:(?: choose a (?:color|player)[^.\n]*\.)?[^\n.]*"
+    r"\b(?:add|(?:a player of your choice|that player) adds)\b"
+)
+
+
+LAND_SEARCH = re.compile(
+    r"search your library for "
+    r"[^.]*\b(lands?|forest|plains|island|swamp|mountain)\b"
+)
+
+
+# A count in rules text: "2", "x", "seven", "twenty-one", "one hundred". Any
+# such word is matched here and read by number(), so no list of counts to
+# keep up to date ("draw 67 cards" works as well as "draw seven cards").
+COUNT = (
+    r"(?:\d+|[a-z]+(?:-[a-z]+)?(?: hundred(?: and)?(?: [a-z]+(?:-[a-z]+)?)?)?)"
+)
+
+
+ONES = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+]
+
+
+TENS = [
+    "",
+    "",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninety",
+]
+
+
+WORD_VALUES = dict(
+    {word: value for value, word in enumerate(ONES)},
+    **{word: 10 * value for value, word in enumerate(TENS) if word},
+    a=1,
+    an=1,
+)
+
+
+# "Draw X cards": counted as a big draw, like the videos' draw-threes.
+X_COUNT = 3
+
+
+def number(words: str) -> int | None:
+    """Reads a count written in rules text.
+
+    Args:
+        words: "67", "sixty-seven", "one hundred and five" or "x".
+
+    Returns:
+        The number (X counts as X_COUNT), or None if the words aren't a count.
+    """
+    words = words.strip().lower()
+    if words.isdigit():
+        return int(words)
+    if words == "x":
+        return X_COUNT
+    if " hundred" in words:
+        hundreds, _, rest = words.partition(" hundred")
+        rest = rest.replace(" and ", " ").strip()
+        hundred_count = number(hundreds)
+        rest_count = number(rest) if rest else 0
+        if hundred_count is None or rest_count is None:
+            return None
+        return 100 * hundred_count + rest_count
+    total = 0
+    for part in words.split("-"):
+        if part not in WORD_VALUES:
+            return None
+        total += WORD_VALUES[part]
+    return total
+
+
+# Who draws, when it isn't you: "its controller may draw up to two cards"
+# (Arcane Denial), "each opponent draws a card".
+SOMEONE_ELSE = re.compile(
+    r"\b(?:opponents?|controller|owner|that player|they|those players|"
+    r"defending player|each other player)(?: may)?"
+    # Lost Legacy: "that player shuffles, then draws"
+    r"(?: [a-z]+,? then)? *$"
+)
+
+
+def counts(pattern: str, text: str, yours: bool = False) -> list[int]:
+    """Finds every count a pattern matches in rules text.
+
+    Args:
+        pattern: A regular expression with one COUNT group.
+        text: Rules text, as text_of gives it.
+        yours: Skip the counts someone else gets (an opponent draws).
+
+    Returns:
+        The counts, in the order found.
+    """
+    found = [
+        number(match.group(1))
+        for match in re.finditer(pattern, text)
+        if not (
+            yours
+            and SOMEONE_ELSE.search(
+                text[max(0, match.start() - 30) : match.start()]
+            )
+        )
+    ]
+    return [value for value in found if value is not None]
+
+
+def mana_made(text: str) -> int:
+    """The most mana one "add ..." makes: {C}{C} is 2, "add three mana" is 3."""
+    most = 0
+    for clause in re.findall(r"\badd ([^.]*)", text):
+        leading = re.match(r"(?:\{[wubrgc]\})+", clause)
+        symbols = (
+            len(re.findall(r"\{[wubrgc]\}", leading.group(0))) if leading else 0
+        )
+        amounts = counts(rf"^({COUNT}) mana\b", clause)
+        most = max(most, symbols, *amounts)
+    return most
+
+
+def text_of(card: Card) -> str:
+    """Returns a card's rules text as the sorting rules read it.
+
+    Lowercase, with the card's own name as "this", the reminder text in
+    parentheses dropped (Dredge's "if you would draw a card" isn't card draw)
+    and keyword actions spelled out (see spell_out).
+    """
+    text = re.sub(r"\s*\([^)]*\)", "", card["oracle_text"])
+    # Matched as written (capitalized, whole words) so a card named "Hundred"
+    # keeps the "one hundred" in its text.
+    for raw_part in [card["name"], *card["name"].split(" // ")]:
+        name_part = raw_part.strip()
+        if name_part:
+            text = re.sub(rf"\b{re.escape(name_part)}\b", "this", text)
+            # "Kaya" for "Kaya, Geist Hunter".
+            short_name = name_part.split(",")[0]
+            if len(short_name) > 3:
+                text = re.sub(rf"\b{re.escape(short_name)}\b", "this", text)
+    return spell_out(text.lower())
+
+
+# Keyword actions whose card draw is only in their reminder text, which
+# text_of drops: say it out loud so the draw rules see it. A Clue (Tireless
+# Tracker's investigate) is a card for {2}; the monarch draws each end step.
+SPELLED_OUT = [
+    (r"\binvestigates?\b", "draw a card"),
+    # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
+    # Tank), mana that lives only in the reminder text.
+    (
+        r"\bfirebending (\d+|x)\b",
+        r"whenever this creature attacks, add \1 mana",
+    ),
+    # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
+    # library. You may play that card this turn", impulse draw for later.
+    (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
+    (
+        # Éomer, King of Rohan's "target player becomes the monarch": you.
+        r"\b(?:you become|target player becomes) the monarch\b",
+        "you become the monarch. "
+        "at the beginning of your end step, draw a card",
+    ),
+]
+
+
+# Impulse draw, red's card draw: "Exile the top two cards of your library.
+# Until the end of your next turn, you may play those cards" (Light Up the
+# Stage, Outpost Siege, Laelia). A goldfish plays them like drawn cards. Only
+# your own library: "each opponent's library" is stealing, not drawing.
+# Also with a choice in between (Jaya, Fiery Negotiator: "Exile the top two
+# cards of your library. Choose one of them. You may play that card this
+# turn") or a count from the game (Dream Pillager: "exile that many cards").
+IMPULSE = re.compile(
+    r"\bexile the top (card|(that many|" + COUNT + r") cards) of your library"
+    r"(?: face down)?\.\s*(choose one of them\.\s*)?"
+    r"[^.]*?\byou may (?:play|cast) "
+    r"(one of (?:them|those cards)|that card|those cards|them|it|"
+    r"cards exiled this way)[^.]*"
+)
+
+
+def impulse_as_draw(match: re.Match[str]) -> str:
+    """Rewrites one IMPULSE match as the draw it amounts to."""
+    if (
+        match.group(1) == "card"
+        or match.group(3)
+        or match.group(4).startswith("one of")
+    ):
+        return "draw a card"
+    if match.group(2) == "that many":
+        return "draw that many cards"
+    return f"draw {match.group(2)} cards"
+
+
+def spell_out(text: str) -> str:
+    """Spells out keyword actions and impulse draw as plain card draw."""
+    for pattern, meaning in SPELLED_OUT:
+        text = re.sub(pattern, meaning, text)
+    text = IMPULSE.sub(impulse_as_draw, text)
+    # "At the beginning of each player's draw step, that player draws an
+    # additional card" (Howling Mine): "that player" is everyone, you included.
+    return re.sub(
+        r"(each player's [^.]*?)\bthat player draws\b",
+        r"\1each player draws",
+        text,
+    )
+
+
+def abilities(text: str) -> list[str]:
+    """Splits rules text into abilities, one per line.
+
+    A modal card's bullet choices stay with the line that offers them (Black
+    Market Connections).
+    """
+    result: list[str] = []
+    for raw_line in text.split("\n"):
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("\u2022") and result:
+            result[-1] += "\n" + line
+        else:
+            result.append(line)
+    return result
+
+
+def cost_value(mana_cost: str | None) -> int:
+    """Returns the mana value of a printed cost.
+
+    {2}{U}{U} is 4, {X} is 0, {W/U} is 1, {2/W} is 2.
+    """
+    total = 0
+    for symbol in re.findall(r"\{([^}]+)\}", mana_cost or ""):
+        first = symbol.split("/")[0]
+        if first.isdigit():
+            total += int(first)
+        elif first not in ("X", "Y", "Z"):
+            total += 1
+    return total
+
+
+# An X spell (Walking Ballista, Endless One) is cast for about 3 more.
+X_CAST = 3
+
+
+def card_mana_value(card: Card) -> int:
+    """Returns what you pay to cast a card.
+
+    A split card (Fire // Ice) is cast one half at a time, but Scryfall adds
+    both halves together (4): the cheaper half (2) is used. An X in the cost
+    counts as X_CAST in all: Scryfall counts it as 0, and the sims would cast
+    a Hangarback Walker for free.
+    """
+    if card.get("layout") == "split" and card.get("faces"):
+        halves = [
+            cost_value(face["mana_cost"])
+            for face in card["faces"]
+            if face["mana_cost"]
+        ]
+        if halves:
+            return min(halves)
+    front_cost = (
+        card["faces"][0]["mana_cost"]
+        if card.get("faces")
+        else card["mana_cost"]
+    )
+    if "{X}" in (front_cost or ""):
+        return int(card["cmc"]) + X_CAST
+    return int(card["cmc"])
+
+
+# Cards that turn into their back face during the game are played as the
+# front face: Treasure Map is a 1-mana artifact, not the land it becomes.
+FRONT_FACE_ONLY = ("transform", "flip", "meld")
+
+
+def playable_face(card: Card) -> Card:
+    """The card as it's cast: front face only for transforming cards."""
+    if card.get("layout") not in FRONT_FACE_ONLY or not card.get("faces"):
+        return card
+    front = card["faces"][0]
+    return dict(
+        card, type_line=front["type_line"], oracle_text=front["oracle_text"]
+    )

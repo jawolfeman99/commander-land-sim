@@ -43,6 +43,10 @@
    "Zndrsplt, Eye of Wisdom draws an extra card each turn after it's cast",
    "Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos are cast one at a time (5 and 5 mana); \"commander on turn\" is the turn both are out"
   ],
+  "commander_colors": [
+   "U",
+   "R"
+  ],
   "commander_costs": [
    5,
    5

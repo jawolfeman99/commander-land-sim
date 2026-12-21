@@ -5,6 +5,8 @@ Modules, in the order a deck passes through them:
     deckfile   reads a decklist file (Moxfield, Archidekt, Arena, MTGO, ...)
     scryfall   fetches each card's data from Scryfall, with a local cache
     classify   sorts the cards into the sims' kinds and checks deck rules
+               (its rules: cardtext, land_cards, ramp_cards, draw_cards,
+               cardsort, notes, commanders, abilities, deckbuilding)
     legality   flags banned cards and Game Changers, and the bracket
     run_sims   runs the deck through every episode folder's sim
 

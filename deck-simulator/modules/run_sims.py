@@ -42,7 +42,7 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
 import modules
-from modules import classify, health, scryfall
+from modules import abilities, classify, health, scryfall
 
 SIMS = [
     "your-deck",
@@ -257,7 +257,7 @@ def cannot_run(folder: str, deck: classify.Profile) -> str:
 def missing_color_deck(deck: classify.Profile) -> dict[str, Any]:
     """Describes the deck's lands in the missing color sim's terms.
 
-    One string per land of the colors it makes (classify.land_colors), scaled
+    One string per land of the colors it makes (land_cards.land_colors), scaled
     to the deck's land count (the sims play 99 cards). The main color is the
     one the most lands make; the spells' colors are split the same way.
 
@@ -305,7 +305,7 @@ class SimRun:
             build their library from it instead of their typical curve (they
             stretch or shrink it to fit); None if the deck has none.
         cmdr_ability: What the commander does once cast
-            (classify.commander_ability): a card a turn, mana a turn, a card
+            (abilities.commander_ability): a card a turn, mana a turn, a card
             when cast. Every sim with a commander that keeps playing after
             it's cast counts it; landsim and two-land-hand have no commander,
             and bonus-01 only asks when it's cast.
@@ -320,7 +320,7 @@ class SimRun:
     games: int
     log: scryfall.Log
     spell_curve: dict[int, int] | None
-    cmdr_ability: dict[str, int] | None
+    cmdr_ability: abilities.CommanderAbility | None
     mix_ramp: int
     mix_draw: int
     rows: list[dict[str, Any]] = dataclasses.field(default_factory=list)
@@ -1760,13 +1760,21 @@ def _run_missing_color(run: SimRun) -> None:
     Real colored mana, with your lands' real colors: three lands that make
     only your main color and four random spells. It plays the typical ramp
     and draw mix (as slow-hand does) and colored pips spread like the video's
-    deck; your commander's ability isn't in it.
+    deck; your commander's ability isn't in it. Two commanders are cast one
+    at a time, each paying one pip of each of its own colors.
     """
     deck = run.deck
     sim = run.load("missing-color", "missingcolor")
     setup = missing_color_deck(deck)
     colors, main = setup["colors"], setup["main"]
     missing = "".join(color for color in colors if color != main)
+    pair: dict[str, Any] = {}
+    if classify.is_pair(deck) and deck.get("commander_colors"):
+        first_colors, second_colors = deck["commander_colors"]
+        pair = {
+            "cmdr_colors": first_colors,
+            "partner": (min(deck["commander_costs"]), second_colors),
+        }
     result = sim.hand_test(
         lands=(main,) * 3,
         deck_lands=deck["lands"],
@@ -1779,14 +1787,15 @@ def _run_missing_color(run: SimRun) -> None:
         split=setup["split"],
         land_list=setup["land_list"],
         games=run.games,
+        **pair,
     )
     keep, mulligan = result["keep"], result["mulligan"]
     run.add_row(
         "missing-color",
         f"Three {main} lands, no {missing} ({setup['duals']} of your lands "
         f"make every color): keep?",
-        f"keep: all colors by T4 {keep['colors_by_t4']:.0%}, commander"
-        f"{' (the costlier one alone)' if classify.is_pair(deck) else ''} turn "
+        f"keep: all colors by T4 {keep['colors_by_t4']:.0%}, "
+        f"{'both commanders out' if pair else 'commander'} turn "
         f"{keep['cmdr_turn']:.2f}, spent T1-8 {keep['spent_t1_t8']:.1f}; "
         f"mulligan: {mulligan['colors_by_t4']:.0%}, "
         f"{mulligan['cmdr_turn']:.2f}, {mulligan['spent_t1_t8']:.1f}",

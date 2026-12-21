@@ -52,6 +52,9 @@
   "commander_ability_notes": [
    "Niv-Mizzet, Parun draws an extra card each turn after it's cast"
   ],
+  "commander_colors": [
+   "UR"
+  ],
   "commander_costs": [
    6
   ],

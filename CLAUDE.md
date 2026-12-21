@@ -113,9 +113,14 @@ offer no API), `modules/html_report.py` writes `report.html` (one self-contained
 the vital signs and the tested plan with real card names from `modules/health.py`, plain-language verdicts
 from `modules/advice.py` and inline SVG charts from `modules/charts.py`, all fed by each row's `details`, which
 `sims.csv` leaves out),
-`modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), `modules/classify.py` sorts
+`modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), the sorter sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
-`modules/run_sims.py` holds one runner per folder, each loaded from its own file by path. `run_all` splits each sim's
+`modules/run_sims.py` holds one runner per folder, each loaded from its own file by path. The sorter is split by
+what it reads, and each module uses only those before it: `cardtext` (a card's text in one form: no reminder text,
+its name as "this"; numbers, faces, mana values), `land_cards`, `ramp_cards` and `draw_cards` (the rules for each
+kind), `cardsort` (`classify_card`, kinds, overrides), `notes` (what the sims don't play), `commanders` (the command
+zone and pairings), `abilities` (what commanders do) and `deckbuilding` (colors, copies, legality); `classify.build`
+sorts a deck through them into the profile the sims read (`classify.SORTER` lists them). `run_all` splits each sim's
 games into batches (`--batches`, default 10, seeds 1, 2, ...) and plays every batch on its own core; each runner
 loads its sim with `run.load()`, a stand-in that records each batch's results so the runner can replay them,
 averaged for the answer and per batch for the 95% margin of error on its row's `value` (`value_label` says what
@@ -124,16 +129,21 @@ adds rounds of batches until a sim's margin is under a tenth of its value. Most 
 `missing-color/colorsim.py`'s payment search (profile with `python -m cProfile -s cumtime analyze.py ...`). A new episode folder should
 get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curve reaches the sims through a defaulted
 `curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
-as in the videos. The commander's own ability works the same way: `classify.commander_ability` sorts the commander
+as in the videos. The commander's own ability works the same way: `abilities.commander_ability` sorts the commander
 like any card into `{"draws", "mana", "cast_draw"}`, and a defaulted `cmdr_ability=` on `play` (curve, card-draw,
 ramp) and every `deck_test`/`hand_test` that calls it applies it once the commander is cast (off = the videos'
 do-nothing commander; `analyze.py --no-commander-ability`). Two commanders ride in the same dict: `commander` is the
 costlier one's cost, `cmdr_ability["partner"]` the other's `{"cost", ...}` and `cmdr_ability["together"]` what they do
-only together (a Background's granted ability, `classify.pair_ability`); the three engines (curve, card-draw, ramp) cast
-each on its own and `cmdr_turn` is the turn both are out, so no episode's signature changes. What a commander does that the sims don't play (Treasure, extra
-lands, making spells cheaper, its own affinity) is named in the same notes, from `classify.not_modeled` and
-`classify.own_discount`, but changes no game. The missing-color sim gets the deck's real lands:
-`classify.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
+only together (a Background's granted ability, `abilities.pair_ability`); the three engines (curve, card-draw, ramp) cast
+each on its own and `cmdr_turn` is the turn both are out, so no episode's signature changes. The dict's shape is
+`abilities.CommanderAbility` (a TypedDict: mypy checks every place that builds or reads it), and
+`abilities.cast_order` decides which commander is which (costlier first, a commander before its Background at the same
+cost). The missing-color sim casts a pair the same way through an opt-in `partner=(cost, colors)` on `colorsim.play`
+and `missingcolor.hand_test` (with `cmdr_colors=`), each paying one pip of each of its own colors from the profile's
+`commander_colors` (in cast order). What a commander does that the sims don't play (Treasure, extra
+lands, making spells cheaper, its own affinity) is named in the same notes, from `notes.not_modeled` and
+`notes.own_discount`, but changes no game. The missing-color sim gets the deck's real lands:
+`land_cards.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
 into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=...)` (opt-in) uses them in place of
 the video's duals-and-basics split. The classifier's rules are heuristics, and a fix for one card has broken others:
 `tests/check.py` replays the test decks in `tests/decks/` offline (card data in `tests/cards.json`)
@@ -145,33 +155,33 @@ fix that moves cards outside the test decks shows up, and the popular cards (`te
 1,500 most-played cards, the 1,202 lands and 355 mana artifacts it lists by kind, 2026-12-20, each checked by hand) against `expected/popular.tsv`;
 a change that moves a popular card is a fix to read or a bug. No copy of every card is committed (new sets keep coming):
 `tests/every_card.py` downloads them into gitignored `tests/every_card/`; run it with `--baseline`
-before a `classify.py` change and plain after to see every card it moved, and `--pick-coverage` (then
+before a sorter change and plain after to see every card it moved, and `--pick-coverage` (then
 `check.py --update`) when a new set brings a new kind of card. Cards sorted a certain way on purpose (a judgment
 call, not an obvious answer) go in `tests/judgments.tsv` with the reason: `check.py` fails with that reason if one
 moves, and `--update` never rewrites it (`every_card.py --save-judged` pins the data of one no other file holds, in
 `judged_cards.json`). Commander eligibility matches Scryfall's
 `is:commander` (legendary Vehicles and Spacecraft count since 2025; meld results don't). `tag_check.py` lists where
 the sorter and Scryfall's community tags disagree; the tags count looting and opponents' draws, so read, don't obey.
-Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule
+Commanders that change deck building (the Rulebreakers) go through `deckbuilding.deck_rules`, which reads the rule
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
 fully read is reported as unknown and the color/size checks are skipped rather than guessed; `RULE_CASES` in
-`check.py` holds made-up future rules. With no commander marked or set apart, `classify.listed_first_or_last` takes a first (or last) line that's out of
+`check.py` holds made-up future rules. With no commander marked or set apart, `commanders.listed_first_or_last` takes a first (or last) line that's out of
 A-Z order in an exactly-100-card list whose cards all fit its colors (Moxfield's export with set codes); analyze.py
 says so. Arena exports (`parsed["arena"]`) leave out cards not on Arena, and analyze.py notes it when the list is
 short. A list holding the whole deck several times over (every card the same count, some 2020 Moxfield decks) is read as
 one copy each by `deckfile.one_copy_each`. Decks over 100 or under 98 cards are scaled to 99 by `classify.fit_to`
 (under 60 cards, `analyze.py` sorts the cards and skips the sims). `run_sims.run_all` runs each sim on its own: a
 sim the deck can't feed (no lands, too few for its sample hand) is skipped with a reason, and one that errors is
-reported on its row instead of stopping the run. `classify.duplicates` checks the one-copy rule (basics and "a deck
-can have any number" cards aside), and `classify.not_modeled` names mana the sims have no card for (rituals,
-Treasure, cost reducers, lands that make 2+ mana). `classify.commander_problem` checks the command zone (front face
-only; two commanders need a pairing ability that matches: `classify.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `classify.not_legal` uses the cached per-card
+reported on its row instead of stopping the run. `deckbuilding.duplicates` checks the one-copy rule (basics and "a deck
+can have any number" cards aside), and `notes.not_modeled` names mana the sims have no card for (rituals,
+Treasure, cost reducers, lands that make 2+ mana). `commanders.commander_problem` checks the command zone (front face
+only; two commanders need a pairing ability that matches: `commanders.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `classify.not_legal` uses the cached per-card
 legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. A previewed
-card is also "not legal" until its set comes out, so `classify.unreleased` reports it apart by its `released_at`, and
+card is also "not legal" until its set comes out, so `deckbuilding.unreleased` reports it apart by its `released_at`, and
 the card cache re-fetches it until it's out. Reminder text
 is dropped before sorting, so keyword actions whose draw lives only there (investigate, the monarch) are spelled out
-in `classify.SPELLED_OUT`, and impulse draw ("exile the top card of your library ... you may play it") is read as
-drawing (`classify.IMPULSE`); a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.
+in `cardtext.SPELLED_OUT`, and impulse draw ("exile the top card of your library ... you may play it") is read as
+drawing (`cardtext.IMPULSE`); a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.
 `modules/legality.py` flags banned cards and Game Changers. Both lists come from Scryfall searches
 (`banned:commander`, `is:gamechanger f:commander`), saved in gitignored `cache/card_lists.json` and re-fetched once a
 day; don't use the per-card `game_changer`/`commander_legal` fields in the card cache, which go stale. What Scryfall

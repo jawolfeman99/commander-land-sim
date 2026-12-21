@@ -11,6 +11,7 @@ Typical use:
     names = staging.folder_names(["decks/Atraxa.txt", "-"])
 """
 
+import contextlib
 import datetime
 import os
 import queue
@@ -105,8 +106,11 @@ def until_enter(
 
     def read() -> None:
         """Passes each line on with its time, then None at the end."""
-        for line in iter(stream.readline, ""):
-            lines.put((line, time.monotonic()))
+        # A stream closed while this waits for more (check.py's pipe, once
+        # the paste has ended) ends it too.
+        with contextlib.suppress(ValueError, OSError):
+            for line in iter(stream.readline, ""):
+                lines.put((line, time.monotonic()))
         lines.put(None)
 
     threading.Thread(target=read, daemon=True).start()

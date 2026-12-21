@@ -136,6 +136,9 @@
   "commander_ability_notes": [
    "Ms. Bumbleflower draws an extra card each turn after it's cast"
   ],
+  "commander_colors": [
+   "WUG"
+  ],
   "commander_costs": [
    4
   ],

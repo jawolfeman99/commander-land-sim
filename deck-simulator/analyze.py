@@ -48,7 +48,7 @@ most. The rest ask each video's question with your deck's numbers.
 The sorting is done by text rules, so check classification.csv. To fix a
 card, put a line like "Smothering Tithe = rock" in a text file and pass it
 with --overrides, or give it as --as "Smothering Tithe=rock" (see
-modules/classify.py for the kinds).
+modules/cardsort.py for the kinds).
 
 Only the first run of a new deck needs internet. Python standard library
 only.
@@ -65,8 +65,11 @@ import webbrowser
 from typing import Any
 
 from modules import (
+    cardsort,
     classify,
+    commanders,
     console,
+    deckbuilding,
     deckfile,
     decklinks,
     explain,
@@ -312,7 +315,7 @@ def report_legality(
         None without lists).
     """
     commander_cards = [cards[name] for name in commander if name in cards]
-    companion = classify.find_companion(parsed, cards, commander)
+    companion = commanders.find_companion(parsed, cards, commander)
     report_card_problems(
         names, cards, commander_cards, companion, args.offline, log
     )
@@ -336,16 +339,16 @@ def report_card_problems(
 
     Odd cards: previewed, never legal, or not found.
     """
-    problem = classify.commander_problem(commander_cards)
+    problem = commanders.commander_problem(commander_cards)
     if problem:
         log(f"Warning: {problem}.")
-    for name, release in classify.unreleased(names, cards):
+    for name, release in deckbuilding.unreleased(names, cards):
         log(
             f"Note: {name} isn't out until {release}, so it isn't legal yet "
             f"(Scryfall lists previewed cards as not legal until their set "
             f"comes out)."
         )
-    never_legal = classify.not_legal(names, cards)
+    never_legal = deckbuilding.not_legal(names, cards)
     if never_legal:
         log(
             f"Warning: not Commander cards at all (Un-set acorn, Alchemy or "
@@ -376,9 +379,9 @@ def report_commander_rules(
     """Reports the commander's deck-building rules and off-color cards.
 
     Returns:
-        The rules, as classify.deck_rules reads them.
+        The rules, as deckbuilding.deck_rules reads them.
     """
-    rules = classify.deck_rules(commander_cards)
+    rules = deckbuilding.deck_rules(commander_cards)
     if not commander:
         log(
             'No commander found (use --commander "Name"); the sims assume a '
@@ -397,7 +400,9 @@ def report_commander_rules(
                 "checks are skipped: "
                 + "; ".join(f'"{line}"' for line in rules["unknown"])
             )
-        off_color = classify.outside_colors(entries, cards, commander, rules)
+        off_color = deckbuilding.outside_colors(
+            entries, cards, commander, rules
+        )
         if off_color:
             log(
                 f"Warning: not in your commander's colors, so not legal in "
@@ -414,7 +419,7 @@ def report_duplicates(
     log: Tee,
 ) -> None:
     """Reports cards past the one-copy rule (or the count a card allows)."""
-    for name, copies, allowed in classify.duplicates(
+    for name, copies, allowed in deckbuilding.duplicates(
         entries, cards, commander, parsed
     ):
         rule = (
@@ -556,7 +561,7 @@ def report_sorting(
         )
         for why, names in odd_mana.items():
             log(f"    {', '.join(names)}: {why}")
-    for kind in classify.KINDS:
+    for kind in cardsort.KINDS:
         if kind == "spell":
             continue
         group = [entry for entry in entries if entry["kind"] == kind]
@@ -897,7 +902,7 @@ def skip_reason(error: BaseException) -> str:
 
 
 def as_overrides(lines: list[str], names: list[str]) -> dict[str, str]:
-    """Reads --as "Name=kind" fixes into classify's overrides.
+    """Reads --as "Name=kind" fixes into the sorter's overrides.
 
     Args:
         lines: "Name=kind" or "Name=spell 6", as given.
@@ -919,10 +924,10 @@ def as_overrides(lines: list[str], names: list[str]) -> dict[str, str]:
         if name.lower() not in in_deck:
             raise SystemExit(f"--as names '{name}', which isn't in the deck")
         kind = (spec.lower().split() or [""])[0]
-        if kind not in classify.KINDS:
+        if kind not in cardsort.KINDS:
             raise SystemExit(
                 f"--as {line}: the kind must be one of "
-                f"{', '.join(classify.KINDS)}"
+                f"{', '.join(cardsort.KINDS)}"
             )
         overrides[name.lower()] = spec
     return overrides
@@ -946,14 +951,14 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         )
     names = deckfile.all_names(parsed) + list(args.commander or [])
     cards, _ = look_up_cards(names, args.offline, log)
-    commander = classify.find_commander(parsed, cards, args.commander)
+    commander = commanders.find_commander(parsed, cards, args.commander)
     if parsed.get("commander_from"):
         log(
             f"Commander: {commander[0]}, taken from the "
             f"{parsed['commander_from']} line (it's out of A-Z order and every "
             f"card fits its colors). If that's wrong, use --commander."
         )
-    overrides = classify.read_overrides(args.overrides)
+    overrides = cardsort.read_overrides(args.overrides)
     overrides.update(as_overrides(args.as_, names))
     entries, deck_profile = classify.build(parsed, cards, commander, overrides)
 

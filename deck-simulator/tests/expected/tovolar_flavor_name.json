@@ -124,6 +124,9 @@
   "commander_ability_notes": [
    "Tovolar, Dire Overlord // Tovolar, the Midnight Scourge draws an extra card each turn after it's cast"
   ],
+  "commander_colors": [
+   "RG"
+  ],
   "commander_costs": [
    3
   ],

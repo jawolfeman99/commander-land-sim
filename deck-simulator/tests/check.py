@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks that the decklist reader and the card sorter still work as they did.
 
-Run it after any change to modules/deckfile.py, modules/classify.py or
-modules/legality.py:
+Run it after any change to modules/deckfile.py, the sorter
+(classify.SORTER) or modules/legality.py:
 
     python tests/check.py                 # compare with expected/
     python tests/check.py --update        # accept the new results
@@ -33,6 +33,7 @@ import datetime
 import io
 import json
 import os
+import random
 import sys
 import tempfile
 import threading
@@ -46,15 +47,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import analyze  # noqa: E402
 from modules import (  # noqa: E402
+    abilities,
     advice,
+    cardsort,
     classify,
+    commanders,
     console,
+    deckbuilding,
     deckfile,
     decklinks,
     explain,
     health,
     html_report,
     legality,
+    notes,
     run_sims,
     safe_write,
     scryfall,
@@ -874,33 +880,35 @@ def read_case(
     """Returns what analyze.py would make of a test deck, as plain data."""
     parsed = deckfile.read(os.path.join(DECKS, list_file))
     named = options.get("commander")
-    commander = classify.find_commander(parsed, cards, named)
-    overrides = classify.read_overrides(
+    commander = commanders.find_commander(parsed, cards, named)
+    overrides = cardsort.read_overrides(
         os.path.join(DECKS, options["overrides"])
         if "overrides" in options
         else None
     )
     entries, profile = classify.build(parsed, cards, commander, overrides)
     names = deckfile.all_names(parsed) + list(named or [])
-    companion = classify.find_companion(parsed, cards, commander)
+    companion = commanders.find_companion(parsed, cards, commander)
     return {
         "commander": commander,
-        "commander_problem": classify.commander_problem(
+        "commander_problem": commanders.commander_problem(
             [cards[name] for name in commander if name in cards]
         ),
-        "not_legal": classify.not_legal(names, cards, TEST_DAY),
-        "unreleased": classify.unreleased(names, cards, TEST_DAY),
+        "not_legal": deckbuilding.not_legal(names, cards, TEST_DAY),
+        "unreleased": deckbuilding.unreleased(names, cards, TEST_DAY),
         "companion": companion,
         "not_found": sorted({name for name in names if name not in cards}),
-        "off_color": classify.outside_colors(entries, cards, commander)
+        "off_color": deckbuilding.outside_colors(entries, cards, commander)
         if commander
         else [],
-        "rules": classify.deck_rules(
+        "rules": deckbuilding.deck_rules(
             [cards[name] for name in commander if name in cards]
         )["said"],
         "duplicates": [
             list(found)
-            for found in classify.duplicates(entries, cards, commander, parsed)
+            for found in deckbuilding.duplicates(
+                entries, cards, commander, parsed
+            )
         ],
         "not_modeled": {
             entry["listed_as"]: entry["not_modeled"]
@@ -1108,7 +1116,9 @@ def check_release_dates() -> int:
         name: {"name": name, "commander_legal": legal, "released_at": day}
         for name, legal, day, _ in RELEASE_CASES
     }
-    found = {name for name, _ in classify.unreleased(cards, cards, TEST_DAY)}
+    found = {
+        name for name, _ in deckbuilding.unreleased(cards, cards, TEST_DAY)
+    }
     failures = 0
     for name, _, _, expected in RELEASE_CASES:
         if (name in found) != expected:
@@ -1434,7 +1444,7 @@ def check_overrides() -> int:
     for spec, kind, mana_value, tapped in OVERRIDE_CASES:
         entry: classify.Sorted = {"kind": "spell", "mv": 3, "tapped": False}
         try:
-            classify.apply_override(entry, spec)
+            cardsort.apply_override(entry, spec)
             got = (entry["kind"], entry["mv"], entry["tapped"])
         except SystemExit:
             got = (None, None, None)
@@ -1647,7 +1657,9 @@ def check_rules() -> int:
     """Checks the made-up deck-building rules. Returns how many failed."""
     failures = 0
     for text, read, unknown in RULE_CASES:
-        rules = classify.deck_rules([{"name": "Testcard", "oracle_text": text}])
+        rules = deckbuilding.deck_rules(
+            [{"name": "Testcard", "oracle_text": text}]
+        )
         if len(rules["said"]) != read or bool(rules["unknown"]) != unknown:
             failures += 1
             print(
@@ -1683,7 +1695,7 @@ def check_chosen_color() -> int:
             {"listed_as": name, "name": name, "card_colors": [color], "qty": 1,
              "mv": 1}
         )  # fmt: skip
-    outside = classify.outside_colors(entries, cards, ["Testcard"])
+    outside = deckbuilding.outside_colors(entries, cards, ["Testcard"])
     if outside != ["Goblin"]:
         print(f"FAIL chosen color: outside {outside}, expected ['Goblin']")
         return 1
@@ -1742,7 +1754,7 @@ def check_made_up_cards() -> int:
     """Checks the made-up cards. Returns how many failed."""
     failures = 0
     for name, type_line, mana_value, text, kind in CARD_CASES:
-        result = classify.classify_card(
+        result = cardsort.classify_card(
             made_up_card(name, type_line, mana_value, text)
         )
         # A land's kind names its flags too: "land tapped fetch"; "land" is
@@ -1759,7 +1771,7 @@ def check_made_up_cards() -> int:
             )
     for name, type_line, mana_value, text, note in NOTE_CASES:
         card = made_up_card(name, type_line, mana_value, text)
-        got = classify.not_modeled(card, classify.classify_card(card)["kind"])
+        got = notes.not_modeled(card, cardsort.classify_card(card)["kind"])
         if not got.startswith(note):
             failures += 1
             print(f"FAIL note for {name!r}: {got!r}, expected {note!r}...")
@@ -1806,7 +1818,7 @@ def check_commander_notes() -> int:
     for name, text, keywords, ability, note in COMMANDER_CASES:
         card = made_up_card(name, "Legendary Creature \u2014 Elf", 4, text)
         card["keywords"] = keywords
-        got, lines = classify.commander_ability([card])
+        got, lines = abilities.commander_ability([card])
         if got != ability or not (lines and lines[-1].startswith(note)):
             failures += 1
             print(f"FAIL commander {name!r}: {got} {lines}")
@@ -1852,6 +1864,23 @@ PAIR_ABILITY_CASES = [
         ),
         {"partner": {"cost": 2}, "together": {"draws": 1}},
     ),
+    # A Background costlier than its commander: the commander (and its own
+    # ability) is the cheaper one, cast at its own cost.
+    (
+        (
+            "Cheap Hero",
+            "Legendary Creature \u2014 Elf",
+            2,
+            "Choose a Background\n{T}: Add {G}.",
+        ),
+        (
+            "Pricey Past",
+            "Legendary Enchantment \u2014 Background",
+            3,
+            "Commander creatures you own get +1/+1.",
+        ),
+        {"partner": {"mana": 1, "cost": 2}},
+    ),
     # Plain partners keep their own: the costlier one's, then the other's.
     (
         (
@@ -1879,7 +1908,7 @@ def check_pair_abilities() -> int:
     """
     failures = 0
     for first, second, ability in PAIR_ABILITY_CASES:
-        got, lines = classify.commander_ability(
+        got, lines = abilities.commander_ability(
             [made_up_card(*first), made_up_card(*second)]
         )
         if got != ability:
@@ -1898,8 +1927,84 @@ def check_pair_abilities() -> int:
             f"FAIL pair in curve.play: turn {game['cmdr_turn']}, spent "
             f"{game['spent'][:5]}"
         )
-    total = len(PAIR_ABILITY_CASES) + 1
+    failures += check_pair_in_colorsim(curve)
+    total = len(PAIR_ABILITY_CASES) + 3
     print(f"commander pairs: {total - failures} of {total} right")
+    return failures
+
+
+# Games the missing color sim plays against curve.play with a partner.
+PAIR_GAMES = 500
+# The results colorsim.play and curve.play share (check_same.py's).
+SAME_KEYS = (
+    "lands",
+    "mana",
+    "spent",
+    "wasted",
+    "drawn",
+    "gas",
+    "discards",
+    "missed",
+    "empty",
+    "cast",
+    "idle",
+    "dead",
+    "land_draws",
+    "cmdr_turn",
+    "thinned",
+)
+
+
+def check_pair_in_colorsim(curve: types.ModuleType) -> int:
+    """Checks the missing color sim's two commanders.
+
+    With no colors it plays the same games as curve.play with the same
+    partner (as check_same.py does for one commander); with colors, a
+    partner whose color your lands can't make is never cast.
+
+    Args:
+        curve: The curve engine, loaded.
+
+    Returns:
+        How many failed (of 2).
+    """
+    colorsim = run_sims.load("missing-color", "colorsim")
+    failures = 0
+    base = curve.build_deck(36, curve.ramp_mix(8), curve.draw_mix(10))
+    plain = colorsim.plain_deck(base)
+    deal, deal_again = random.Random(5), random.Random(5)
+    search, search_again = random.Random(9), random.Random(9)
+    for number in range(PAIR_GAMES):
+        hand, library, _ = curve.mulligan(base, deal)
+        one = curve.play(
+            hand,
+            library,
+            5,
+            search_rng=search,
+            cmdr_ability={"partner": {"cost": 3}},
+        )
+        hand, library, _ = colorsim.mulligan(plain, deal_again, 0)
+        other = colorsim.play(
+            hand,
+            library,
+            5,
+            cmdr_colors="",
+            deck_colors="*",
+            search_rng=search_again,
+            partner=(3, ""),
+        )
+        different = [key for key in SAME_KEYS if one[key] != other[key]]
+        if different:
+            failures += 1
+            print(f"FAIL colorsim pair, game {number}: {different} differ")
+            break
+    forest = (colorsim.LAND, 0, "G")
+    game = colorsim.play(
+        [forest] * 7, [forest] * 30, 3, cmdr_colors="G", partner=(2, "U")
+    )
+    if game["cmdr_turn"] != colorsim.TURNS + 1:
+        failures += 1
+        print("FAIL colorsim pair: a blue partner cast with only Forests")
     return failures
 
 
@@ -2106,7 +2211,7 @@ def check_pairings() -> int:
             made_up_card(name, type_line, 3, text)
             for name, type_line, text in (first, second)
         ]
-        got = classify.commander_problem(cards)
+        got = commanders.commander_problem(cards)
         if not got.startswith(answer) or (not answer and got):
             failures += 1
             print(

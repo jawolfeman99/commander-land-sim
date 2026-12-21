@@ -132,6 +132,10 @@
    "Pako, Arcane Retriever and Haldan, Avid Arcanist are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out",
    "Pako, Arcane Retriever exiles cards that Haldan, Avid Arcanist lets you play: counted as an extra card each turn once both are out"
   ],
+  "commander_colors": [
+   "RG",
+   "U"
+  ],
   "commander_costs": [
    3,
    5

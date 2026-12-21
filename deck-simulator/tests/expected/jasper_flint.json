@@ -137,6 +137,9 @@
   "commander": 3,
   "commander_ability": {},
   "commander_ability_notes": [],
+  "commander_colors": [
+   "BR"
+  ],
   "commander_costs": [
    3
   ],

@@ -46,6 +46,9 @@
   "commander_ability_notes": [
    "Kenrith, the Returned King's draw costs mana each time, so it isn't counted"
   ],
+  "commander_colors": [
+   "WUBRG"
+  ],
   "commander_costs": [
    5
   ],

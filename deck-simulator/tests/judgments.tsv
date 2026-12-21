@@ -35,4 +35,4 @@ Branch of Vitu-Ghazi	land WUBRG	none	It taps for colorless and makes colors only
 Riftstone Portal	land WG	none	It gives your lands G or W only from the graveyard, but counts as making them: generous. (2026-12-21)
 Molten Slagheap	land BR	none	Storing costs {1} and a tap per counter, so it rarely makes more than a land does: no "more mana" note. (2026-12-21)
 Tarnation Vista	land tapped WUBRG	none	Its {1}, {T} mode can make more than one mana, but it pays {1} to start: no note. (2026-12-21)
-Pako, Arcane Retriever	spell	none	Alone it only exiles; with Haldan, Avid Arcanist the pair counts a card each turn (classify.pair_ability), one card though Pako exiles one per player. (2026-12-21)
+Pako, Arcane Retriever	spell	none	Alone it only exiles; with Haldan, Avid Arcanist the pair counts a card each turn (abilities.pair_ability), one card though Pako exiles one per player. (2026-12-21)

@@ -133,6 +133,9 @@
   "commander": 4,
   "commander_ability": {},
   "commander_ability_notes": [],
+  "commander_colors": [
+   "UBG"
+  ],
   "commander_costs": [
    4
   ],

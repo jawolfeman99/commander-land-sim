@@ -89,6 +89,9 @@
   "commander": 6,
   "commander_ability": {},
   "commander_ability_notes": [],
+  "commander_colors": [
+   ""
+  ],
   "commander_costs": [
    6
   ],

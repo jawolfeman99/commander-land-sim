@@ -3,11 +3,11 @@
 
 The everyday tests (check.py) sort a few hundred coverage cards, chosen to
 hit every way the sorter can file a card. A new rule can still match some
-wording no coverage card has, so before committing a change to
-modules/classify.py, run this on every card in the game:
+wording no coverage card has, so before committing a change to the
+sorter (classify.SORTER), run this on every card in the game:
 
     python tests/every_card.py --baseline   # before the change
-    (change modules/classify.py)
+    (change the sorter)
     python tests/every_card.py              # what moved, card by card
 
 The first run downloads every Commander-legal card from Scryfall (about 190
@@ -47,7 +47,7 @@ file holds, so check.py can check it offline.
 rewrites coverage_cards.json: a few cards for each way the sorter files a
 card (its kind, note, command zone and land colors, the rule that decided,
 and the card's layout), plain spells whose text looks like draw or mana,
-and a card for every pattern in modules/classify.py: it breaks each pattern in
+and a card for every pattern in the sorter's modules: it breaks each pattern in
 turn and keeps a card that moves (a minute, on every core). Run it when a
 new set brings a new kind of card or the sorter gets a new rule, then
 check.py --update to save their sorting.
@@ -56,6 +56,7 @@ check.py --update to save their sorting.
 import argparse
 import ast
 import collections
+import contextlib
 import gzip
 import json
 import multiprocessing
@@ -65,11 +66,22 @@ import sys
 import time
 import traceback
 import types
+from collections.abc import Iterator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The simulator's folder, so "from modules import ..." works.
 sys.path.insert(0, os.path.dirname(HERE))
-from modules import classify, console, safe_write, scryfall  # noqa: E402
+from modules import (  # noqa: E402
+    abilities,
+    cardsort,
+    cardtext,
+    classify,
+    commanders,
+    console,
+    deckbuilding,
+    safe_write,
+    scryfall,
+)
 from tests import card_rows  # noqa: E402
 
 # The download's format: 2 keeps all of scryfall.slim's fields (the crash
@@ -169,41 +181,72 @@ def how_many(size: int) -> int:
     return 2 if size < 50 else 3
 
 
-def pattern_sites() -> list[tuple[int, int]]:
-    """Finds every pattern written into a re call in modules/classify.py.
+# Where a pattern is written: (the sorter module's name, line, column).
+Site = tuple[str, int, int]
+
+
+def pattern_sites() -> list[Site]:
+    """Finds every pattern written into a re call in the sorter's modules.
 
     Returns:
-        (line, column) of each pattern's text.
+        Each pattern's module, line and column (classify.SORTER's order).
     """
-    with open(classify.__file__, encoding="utf-8") as source:
-        tree = ast.parse(source.read())
-    return [
-        (node.args[0].lineno, node.args[0].col_offset)
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Attribute)
-        and isinstance(node.func.value, ast.Name)
-        and node.func.value.id == "re"
-        and node.args
-        and isinstance(node.args[0], ast.Constant)
-        and isinstance(node.args[0].value, str)
-    ]
+    sites = []
+    for module in classify.SORTER:
+        with open(str(module.__file__), encoding="utf-8") as source:
+            tree = ast.parse(source.read())
+        sites += [
+            (module.__name__, node.args[0].lineno, node.args[0].col_offset)
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "re"
+            and node.args
+            and isinstance(node.args[0], ast.Constant)
+            and isinstance(node.args[0].value, str)
+        ]
+    return sites
 
 
-def broken_sorter(site: tuple[int, int]) -> types.ModuleType:
-    """Returns a copy of modules/classify.py whose one pattern never matches."""
-    with open(classify.__file__, encoding="utf-8") as source:
+@contextlib.contextmanager
+def broken_sorter(site: Site) -> Iterator[None]:
+    """Makes one pattern never match while the block runs.
+
+    The pattern's module is run again from its source with that pattern
+    replaced, and every sorter module (and card_rows) that names the module
+    uses the copy until the block ends.
+
+    Args:
+        site: Where the pattern is written, as pattern_sites gives it.
+    """
+    name, line, column = site
+    original = sys.modules[name]
+    path = str(original.__file__)
+    with open(path, encoding="utf-8") as source:
         tree = ast.parse(source.read())
     for node in ast.walk(tree):
-        if (
-            isinstance(node, ast.Constant)
-            and (node.lineno, node.col_offset) == site
-        ):
+        if isinstance(node, ast.Constant) and (
+            node.lineno,
+            node.col_offset,
+        ) == (line, column):
             node.value = "(?!)"
-    module = types.ModuleType(classify.__name__)
-    module.__file__ = classify.__file__
-    exec(compile(tree, classify.__file__, "exec"), module.__dict__)  # noqa: S102
-    return module
+    copy = types.ModuleType(name)
+    copy.__file__ = path
+    exec(compile(tree, path, "exec"), copy.__dict__)  # noqa: S102
+    users = [
+        (module, attribute)
+        for module in (*classify.SORTER, classify, card_rows)
+        for attribute, value in vars(module).items()
+        if value is original
+    ]
+    for module, attribute in users:
+        setattr(module, attribute, copy)
+    try:
+        yield
+    finally:
+        for module, attribute in users:
+            setattr(module, attribute, original)
 
 
 # Each worker's copy of every card and its line, set by start_worker.
@@ -217,19 +260,19 @@ def start_worker() -> None:
     _ROWS.update(card_rows.sort_cards(_CARDS))
 
 
-def moved_by(site: tuple[int, int]) -> list[str]:
+def moved_by(site: Site) -> list[str]:
     """Returns the cards sorted differently when one pattern never matches.
 
     A pattern whose replacement text uses its groups can't be broken this
     way; it moves nothing.
     """
-    sorter = broken_sorter(site)
     try:
-        return sorted(
-            name
-            for name, card in _CARDS.items()
-            if card_rows.card_row(card, sorter) != _ROWS[name]
-        )
+        with broken_sorter(site):
+            return sorted(
+                name
+                for name, card in _CARDS.items()
+                if card_rows.card_row(card) != _ROWS[name]
+            )
     except re.error:
         return []
 
@@ -270,7 +313,7 @@ def pick_coverage(cards: dict[str, scryfall.Card]) -> list[str]:
     plain_normal = []
     for name, card in cards.items():
         row = card_rows.card_row(card)
-        why = classify.classify_card(card)["why"]
+        why = cardsort.classify_card(card)["why"]
         layout = card.get("layout")
         if row == card_rows.PLAIN and layout == "normal":
             plain_normal.append(name)
@@ -285,7 +328,7 @@ def pick_coverage(cards: dict[str, scryfall.Card]) -> list[str]:
             for name in plain_normal
             if re.search(
                 pattern,
-                classify.text_of(classify.playable_face(cards[name])),
+                cardtext.text_of(cardtext.playable_face(cards[name])),
                 re.IGNORECASE,
             )
         ]
@@ -326,15 +369,15 @@ def read_card(card: scryfall.Card) -> list[str]:
     card_rows.card_row(card)
     unknown = [
         f"pairing: {ability[1]}"
-        for ability in classify.pairings(card)
-        if ability[0] == classify.UNKNOWN_PAIRING
+        for ability in commanders.pairings(card)
+        if ability[0] == commanders.UNKNOWN_PAIRING
     ]
-    if classify.can_command(card):
-        classify.commander_problem([card])
-        classify.commander_ability([card])
+    if commanders.can_command(card):
+        commanders.commander_problem([card])
+        abilities.commander_ability([card])
         unknown += [
             f"deck rule: {line}"
-            for line in classify.deck_rules([card])["unknown"]
+            for line in deckbuilding.deck_rules([card])["unknown"]
         ]
     return unknown
 

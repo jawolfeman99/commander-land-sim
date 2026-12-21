@@ -36,6 +36,10 @@
   "commander_ability_notes": [
    "Amy Pond and The Eleventh Doctor are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
   ],
+  "commander_colors": [
+   "R",
+   "WU"
+  ],
   "commander_costs": [
    3,
    3

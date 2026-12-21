@@ -220,13 +220,20 @@ def pay_plan(pool, need, generic):
 # ---------------------------------------------------------------- one game
 
 def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS,
-         search_rng=None, tap_policy="smart"):
+         search_rng=None, tap_policy="smart", partner=None):
     """One goldfish game with colors. Same flow as curve.play. Returns the
     same per-turn lists as curve.play plus:
       all_colors   per turn: your mana could make every one of your colors
       stuck        per turn: cards in hand you can't pay the colors for with
                    the mana you have out (even with enough mana)
-      colors_turn  the first turn your mana could make every color"""
+      colors_turn  the first turn your mana could make every color
+
+    partner (added for the deck simulator, 2026-12-21): a second commander,
+    (its mana value, its colors), as with partners or a Background. Each is
+    cast on its own and needs one pip of each of its own colors; commander
+    and cmdr_colors are the costlier one's, cast first when both fit, and
+    cmdr_turn is the turn both are out (curve.play's rule). Left out, one
+    commander, as in the video."""
     hand = list(hand)
     lib = list(lib)
     perm = []           # mana sources out (strings of colors)
@@ -239,6 +246,7 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
                            "discards", "missed", "empty", "cast", "idle", "dead",
                            "land_draws", "all_colors", "stuck")}
     cmdr_need = cmdr_colors
+    st["main"] = st["partner"] = None
 
     def draw(n):
         for _ in range(n):
@@ -286,7 +294,10 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
         cols = land_colors(c)
         have = colors_out() | set(cols)
         wants = [x[2] for x in hand if not is_land(x)]
-        if st["cmdr"] is None:
+        if partner:
+            wants += [need for key, need in (("main", cmdr_need), ("partner", partner[1]))
+                      if st[key] is None]
+        elif st["cmdr"] is None:
             wants.append(cmdr_need)
         ok = sum(all(p in have for p in w) for w in wants)
         return (ok, len(cols), -min(color_count(col) for col in cols) if cols else 0,
@@ -340,7 +351,22 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
                 return c
         return None
 
+    def try_pair():
+        # Two commanders: each is cast on its own, with its own colors.
+        for key, cost, need in (("main", commander, cmdr_need),
+                                ("partner", partner[0], partner[1])):
+            if st[key] is None and pay_plan(pool, need, cost - len(need)) is not None:
+                spend(cost, need)
+                st["spent"] += cost
+                st[key] = st["t"]
+                if st["main"] is not None and st["partner"] is not None:
+                    st["cmdr"] = st["t"]
+                return True
+        return False
+
     def try_commander():
+        if partner:
+            return try_pair()
         if st["cmdr"] is None and pay_plan(pool, cmdr_need, commander - len(cmdr_need)) is not None:
             spend(commander, cmdr_need)
             st["spent"] += commander

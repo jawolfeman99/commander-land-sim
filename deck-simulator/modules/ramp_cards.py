@@ -1,0 +1,260 @@
+"""Sorts ramp: Sol Ring, mana rocks, mana creatures and land ramp.
+
+classify_card (cardsort) asks these rules after the land rules. A card is
+ramp if it makes mana that lasts (not a ritual, and not a filter that only
+fixes colors) and costs at most RAMP_COST, or if it puts a land onto the
+battlefield (Rampant Growth, Cultivate). tap_mana reads the most mana a
+card's {T} abilities make, for the notes and a commander's own mana.
+
+Typical use:
+
+    ramp_cards.tap_mana(text)                 # (2, False) for Sol Ring
+"""
+
+import re
+
+from modules import cardtext
+
+
+def lands_sacrificed(text: str) -> int:
+    """Counts the lands a spell sacrifices to find lands.
+
+    Crop Rotation sacrifices 1, Planar Engineering 2 (for four: still ramp),
+    Scapeshift "any number" (counted as all it finds: no gain).
+
+    Args:
+        text: Rules text, as text_of gives it.
+
+    Returns:
+        How many lands it sacrifices (99 for "any number"), or 0.
+    """
+    found = re.search(
+        rf"sacrifice (an?|any number of|{cardtext.COUNT}) (?:\w+ )?lands?\b",
+        text,
+    )
+    if not found:
+        return 0
+    if found.group(1) == "any number of":
+        return 99
+    return cardtext.number(found.group(1)) or 1
+
+
+def lands_searched(text: str) -> int:
+    """Counts the lands one library search finds (Cultivate: 2)."""
+    return max(
+        cardtext.counts(
+            rf"search your library for (?:up to )?({cardtext.COUNT}) "
+            rf"(?:basic )?"
+            rf"(?:land|forest|plains|island|swamp|mountain)",
+            text,
+        ),
+        default=1,
+    )
+
+
+def mana_in(cost: str) -> int:
+    """Mana symbols in a cost: "{2}{g}, {t}" is 3."""
+    return sum(
+        int(symbol) if symbol.isdigit() else 1
+        for symbol in re.findall(r"\{([0-9]+|[wubrgcs](?:/[wubrgp2])?)\}", cost)
+    )
+
+
+def is_filter(ability: str) -> bool:
+    """Tells whether a mana ability only changes the mana's color.
+
+    It spends as much as it makes ("{2}, {T}: Add one mana of any color":
+    Celestial Prism) or gives lands another color (Joiner Adept).
+    """
+    cost, _, effect = ability.partition(":")
+    made = cardtext.mana_made(effect)
+    return bool(made and mana_in(cost) >= made) or bool(
+        re.search(r'\blands\b[^"]*\bhave "', ability)
+    )
+
+
+def only_fixes_colors(text: str) -> bool:
+    """Tells whether every ability that adds mana is a filter."""
+    adding = [
+        ability
+        for ability in cardtext.abilities(text)
+        if re.search(r"\badd\b", ability)
+    ]
+    return bool(adding) and all(is_filter(ability) for ability in adding)
+
+
+def lasting_mana(text: str) -> bool:
+    """Tells whether a {T} mana ability can be used every turn on most spells.
+
+    Not when it sacrifices something (Generator Servant, Orcish Lumberjack: a
+    one-shot burst; Mana Vault, which doesn't untap), or makes mana for one
+    kind of spell (Flamebraider: Elementals only; Heartwood Crafter: not from
+    your hand). Creature-only mana (Somberwald Sage) still counts: most of a
+    deck's spells can use it.
+    """
+    for ability in cardtext.abilities(text):
+        if not cardtext.MANA_ABILITY.search(ability):
+            continue
+        cost = ability.split(":")[0]
+        if "sacrifice" in cost or "exile this" in cost:  # Ether: one burst
+            continue
+        # A filter: "{2}, {T}: Add one mana" (Celestial Prism, Mana Cylix,
+        # Fire Sprites) spends as much as it makes; lands that tap for any
+        # color (Joiner Adept, Toxicrene) make no more mana than before. Mana
+        # that can't be counted ("add {G} for each", Nyx Lotus) isn't one.
+        if is_filter(ability):
+            continue
+        if "doesn't untap during your untap step" in text:
+            continue  # Mana Vault, Grim Monolith: one burst
+        if re.search(
+            r"spend this mana only to "
+            r"(?:cast (?!(?:a )?creature spells?)|activate)|"
+            r"can't be spent to cast spells from your hand",
+            ability,
+        ):
+            continue
+        return True
+    return False
+
+
+# The priciest card counted as each kind of ramp; dearer ones are plain
+# spells. "sol" is a rock this cheap that makes two or more mana; a mana
+# creature past DORK_COST (up to RAMP_COST) is counted as a rock.
+SOL_COST = 1
+
+
+DORK_COST = 2
+
+
+RAMP_COST = 4
+
+
+def sort_ramp(
+    text: str, front_type: str, mana_value: int, result: cardtext.Sorted
+) -> cardtext.Sorted | None:
+    """Sorts a mana rock, mana creature or land ramp; None if it isn't one."""
+    is_creature = "Creature" in front_type
+    is_artifact = "Artifact" in front_type
+    is_permanent = any(
+        card_type in front_type for card_type in cardtext.PERMANENT
+    )
+    taps_for_mana = lasting_mana(text)
+    is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
+
+    # Ramp. Not when it returns your lands as it enters (Khalni Gem: two
+    # lands back to your hand pay for its mana); a Borderpost's alternative
+    # cost or Sutina's attack trigger is a choice.
+    if re.search(
+        r"\bwhen this [^.]*\benters, return [^.]*\blands? you control to", text
+    ):
+        return None
+    # A Sol Ring makes its two mana from the start, not once a condition
+    # holds (Pyramid of the Pantheon: three paid activations first).
+    sure_mana = cardtext.mana_made(
+        re.sub(r"[^\n]*\bactivate only if[^\n]*", "", text)
+    )
+    if taps_for_mana and is_artifact and not is_creature:
+        if mana_value <= SOL_COST and sure_mana >= 2:
+            return dict(
+                result, kind="sol", why="1-mana rock that makes two or more"
+            )
+        if mana_value <= RAMP_COST:
+            return dict(result, kind="rock", why="mana rock")
+    if taps_for_mana and is_creature and mana_value <= DORK_COST:
+        return dict(result, kind="dork", why="mana creature")
+    if taps_for_mana and is_creature and mana_value <= RAMP_COST:
+        return dict(
+            result,
+            kind="rock",
+            why="3- or 4-mana mana creature (counted like a rock)",
+        )
+    if re.search(
+        r"enchant (land|forest|plains|island|swamp|mountain)", text
+    ) and re.search(r"adds? an additional|additional \{", text):
+        return dict(result, kind="dork", why="land aura that adds mana")
+    # Land ramp: cheap, and not a swap (Crop Rotation sacrifices a land to
+    # cast).
+    if (
+        is_instant_or_sorcery
+        and cardtext.LAND_SEARCH.search(text)
+        and "onto the battlefield" in text
+        and mana_value <= RAMP_COST
+        and lands_searched(text) > lands_sacrificed(text)
+        and not re.search(r"return [^.]*lands? you control", text)
+    ):
+        # Lands gained, not found: Harrow sacrifices one of its two.
+        if lands_searched(text) - lands_sacrificed(text) >= 2:
+            return dict(
+                result, kind="cultivate", why="land ramp, two lands or more"
+            )
+        return dict(result, kind="growth", why="land ramp")
+    if (
+        is_instant_or_sorcery
+        and mana_value <= RAMP_COST
+        and "put a land card from your hand onto the battlefield" in text
+    ):
+        return dict(
+            result,
+            kind="growth",
+            why="land ramp (an extra land from your hand)",
+        )
+    # A permanent that fetches a land when it enters, when you cast it, when
+    # you sacrifice it, or in a Saga's first chapter (Sakura-Tribe Elder, Wood
+    # Elves, Sowing Mycospawn, The Weatherseed Treaty); not a later trigger
+    # (Kodama of the West Tree).
+    fetching = [
+        ability
+        for ability in cardtext.abilities(text)
+        if cardtext.LAND_SEARCH.search(ability)
+        and "onto the battlefield" in ability
+        and (
+            re.match(r"when this (?:\w+ )?enters", ability)
+            or re.match(r"when you cast this", ability)
+            or re.match(r"i(?:, ii)? \u2014", ability)
+            or re.match(r"sacrifice this[^:]*:", ability)
+        )
+    ]
+    if is_permanent and mana_value <= RAMP_COST and fetching:
+        if lands_searched(fetching[0]) - lands_sacrificed(fetching[0]) >= 2:
+            return dict(
+                result,
+                kind="cultivate",
+                why="land ramp, two lands or more (a permanent)",
+            )
+        return dict(
+            result,
+            kind="growth",
+            why="land ramp (a permanent that fetches a land)",
+        )
+    return None
+
+
+def tap_mana(text: str) -> tuple[int, bool]:
+    """Reads how much mana a card's {T} abilities make.
+
+    A filter land's "{1}, {T}: Add {W}{U}" nets 1 mana, like any land, so it
+    doesn't count.
+
+    Returns:
+        (the most mana from one "{T}: Add" ability with no mana in its cost,
+        whether any "{T}: Add" ability adds "for each" something).
+    """
+    most, grows = 0, False
+    for line in text.split("\n"):
+        cost, colon, effect = line.partition(":")
+        if not colon or "{t}" not in cost:
+            continue
+        # "For each" counts even with a cost: Cabal Coffers' {2} buys far
+        # more.
+        # "For each", "equal to", "where X is": more mana as the board grows
+        # (Gaea's Cradle, Nykthos, Selvala, Heart of the Wilds).
+        grows = grows or bool(
+            re.search(
+                r"\badd [^.]*\b(?:for each|equal to|where x is)\b", effect
+            )
+        )
+        # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
+        # nets one mana, like any land.
+        if not re.search(r"\{[0-9wubrgcsx](?:/[wubrgp2])?\}", cost):
+            most = max(most, cardtext.mana_made(effect))
+    return most, grows

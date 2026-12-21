@@ -117,15 +117,21 @@ def deal(deck, rng, lands=("G", "G", "G"), cards=None, size=7):
 
 def hand_test(lands=("G", "G", "G"), cards=None, deck_lands=36, ramp=8, draw=10,
               avg=None, commander=4, colors="GU", duals=6, split=None,
-              games=20000, seed=1, already_mulled=False, turns=TURNS, **color_kw):
-    """Keep this hand, or mulligan it? Same seed, same deck, both ways."""
+              games=20000, seed=1, already_mulled=False, turns=TURNS,
+              cmdr_colors=None, partner=None, **color_kw):
+    """Keep this hand, or mulligan it? Same seed, same deck, both ways.
+
+    cmdr_colors and partner (added for the deck simulator): your
+    commander's own colors (left out: every deck color) and a second
+    commander, (its mana value, its colors); see colorsim.play."""
     rng = random.Random(seed)
     search = random.Random(seed + 7919)     # which basic a land search finds
     deck = make_deck(deck_lands, ramp, draw, avg, colors=colors, duals=duals,
                      split=split, **color_kw)
     keep, mull = ColorTally(turns, commander), ColorTally(turns, commander)
     start = 2 if already_mulled else 1
-    kw = dict(cmdr_colors=colors, deck_colors=colors, turns=turns, search_rng=search)
+    kw = dict(cmdr_colors=colors if cmdr_colors is None else cmdr_colors,
+              deck_colors=colors, turns=turns, search_rng=search, partner=partner)
     for _ in range(games):
         h, lib = deal(deck, rng, lands, cards)
         keep.game(play(h, lib, commander, **kw), 0)

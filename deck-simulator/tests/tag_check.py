@@ -29,7 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The simulator's folder, so "from modules import ..." works.
 sys.path.insert(0, os.path.dirname(HERE))
-from modules import classify, console, scryfall  # noqa: E402
+from modules import cardsort, cardtext, console, notes, scryfall  # noqa: E402
 from tests import every_card  # noqa: E402
 
 OUT = os.path.join(HERE, "tag_check")
@@ -64,8 +64,8 @@ def main() -> None:
     tags = {tag: tagged(tag) for tag in TAGS}
     ours = {}
     for name, card in cards.items():
-        kind = classify.classify_card(card)["kind"]
-        ours[name] = (kind, classify.not_modeled(card, kind))
+        kind = cardsort.classify_card(card)["kind"]
+        ours[name] = (kind, notes.not_modeled(card, kind))
     nonland = [
         name
         for name in cards
@@ -99,12 +99,12 @@ def main() -> None:
             n for n in nonland if ours[n][0] in RAMP_KINDS and n not in any_mana
         ],
         "draw_missed": [
-            n for n in nonland if n in draw and ours[n][0] not in classify.DRAW
+            n for n in nonland if n in draw and ours[n][0] not in cardsort.DRAW
         ],
         "draw_extra": [
             n
             for n in nonland
-            if ours[n][0] in classify.DRAW and n not in any_draw
+            if ours[n][0] in cardsort.DRAW and n not in any_draw
         ],
     }
     os.makedirs(OUT, exist_ok=True)
@@ -115,8 +115,8 @@ def main() -> None:
             for name in sorted(names):
                 kind, note = ours[name]
                 card_tags = " ".join(tag for tag in TAGS if name in tags[tag])
-                text = classify.text_of(
-                    classify.playable_face(cards[name])
+                text = cardtext.text_of(
+                    cardtext.playable_face(cards[name])
                 ).replace("\n", " / ")
                 sorted_as = kind + (f" [{note}]" if note else "")
                 out.write(

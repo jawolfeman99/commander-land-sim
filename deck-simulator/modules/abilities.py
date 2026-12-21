@@ -1,0 +1,336 @@
+"""Reads what your commanders do once they're cast, in the sims' terms.
+
+commander_ability sorts each commander like any card (a draw engine draws a
+card a turn, a mana creature adds its mana, a creature that draws when it
+enters draws once) and reads what two commanders do only together
+(pair_ability: a Background's gift, Pako and Haldan's exile-and-cast).
+curve.play and the engines built on it take the answer as cmdr_ability.
+
+Its answer has a named shape (CommanderAbility), so mypy checks every
+place that builds or reads it.
+
+Typical use:
+
+    ability, lines = abilities.commander_ability(commander_cards)
+    ability.get("draws", 0)                   # 1 for a draw engine
+"""
+
+import re
+from collections.abc import Iterable
+from typing import TypedDict, cast
+
+from modules import cardsort, cardtext, commanders, notes, ramp_cards, scryfall
+
+Card = scryfall.Card
+
+
+class Ability(TypedDict, total=False):
+    """What one commander adds once it's cast; only the keys that apply.
+
+    Attributes:
+        draws: Extra cards drawn each turn, from the next turn on (a draw
+            engine, Selvala, Explorer Returned's parley).
+        mana: Mana added each turn, from the next turn on (a mana creature).
+        cast_draw: Cards drawn once, when it's cast.
+    """
+
+    draws: int
+    mana: int
+    cast_draw: int
+
+
+class Partner(Ability):
+    """The cheaper of two commanders: its cost, and its own ability.
+
+    Attributes:
+        cost: Its mana value; it's cast on its own.
+    """
+
+    cost: int
+
+
+class CommanderAbility(Ability, total=False):
+    """What your commanders do, as the engines read it (cmdr_ability).
+
+    One commander's ability is the dict's own keys; with two, those are the
+    costlier one's (curve.play's commander= is its cost).
+
+    Attributes:
+        partner: The other commander of a pair.
+        together: What the two do only once both are out.
+    """
+
+    partner: Partner
+    together: Ability
+
+
+def commander_ability(
+    commander_cards: Iterable[Card],
+) -> tuple[CommanderAbility, list[str]]:
+    """Reads what your commander does once it's cast, in the sims' terms.
+
+    The commander is sorted like any card: a draw engine (Selvala, Explorer
+    Returned's parley) draws a card a turn, a mana creature (Selvala, Heart
+    of the Wilds) adds its mana from the next turn, a creature that draws
+    when it enters draws once. Anything else isn't counted.
+
+    Two commanders are cast one at a time. The costlier one's ability is
+    the dict's own; the other's is under "partner", with its "cost"; what
+    they do only together (a Background's gift to your commander, Pako and
+    Haldan's exile-and-cast) is under "together". curve.play reads it all.
+
+    Returns:
+        ({"draws": extra cards each turn, "mana": mana each turn,
+        "cast_draw": cards drawn when cast}, with only the keys that apply,
+        and for a pair "partner" and "together"; a line per commander saying
+        what was counted).
+    """
+    cards = cast_order(commander_cards)
+    if not cards:
+        return {}, []
+    if len(cards) < 2:
+        own, lines = card_ability(cards[0])
+        return as_answer(own), lines
+    costlier, cheaper = cards[0], cards[1]
+    # Said with the commander first and its Background second.
+    first, second = (
+        (cheaper, costlier)
+        if commanders.is_background(costlier)
+        else (costlier, cheaper)
+    )
+    first_own, lines = _own_ability(first)
+    together, together_lines = pair_ability(first, second)
+    second_own, second_lines = _own_ability(second)
+    lines += second_lines
+    costlier_own, cheaper_own = (
+        (first_own, second_own)
+        if first is costlier
+        else (second_own, first_own)
+    )
+    # The costlier one is cast at the deck's commander cost (curve.play's
+    # commander=), the other at its own.
+    ability = as_answer(dict(costlier_own))
+    partner: Partner = {**cheaper_own, "cost": int(cheaper["cmc"])}
+    ability["partner"] = partner
+    if together:
+        ability["together"] = together
+    lines.append(
+        f"{first['name']} and {second['name']} are cast one at a time "
+        f'({int(first["cmc"])} and {int(second["cmc"])} mana); "commander on '
+        'turn" is the turn both are out'
+    )
+    return ability, lines + together_lines
+
+
+def cast_order(commander_cards: Iterable[Card]) -> list[Card]:
+    """Puts commanders in the order the sims cast them: costlier first.
+
+    At the same cost a commander comes before its Background. The first is
+    cast at the deck's commander cost (curve.play's commander=), the second
+    is cmdr_ability["partner"].
+    """
+    return sorted(
+        commander_cards,
+        key=lambda card: (-int(card["cmc"]), commanders.is_background(card)),
+    )
+
+
+def _own_ability(card: Card) -> tuple[Ability, list[str]]:
+    """Reads one of two commanders' own ability; a Background has none.
+
+    A Background's text is what it gives your commander, which
+    pair_ability reads as the commander's.
+    """
+    if commanders.is_background(card):
+        return {}, []
+    return card_ability(card)
+
+
+def as_answer(own: Ability | dict[str, object]) -> CommanderAbility:
+    """Takes one commander's ability as the answer's own keys.
+
+    An Ability is a CommanderAbility without the pair's keys, but mypy
+    can't widen a TypedDict to one with more optional keys, so this says so
+    once, here.
+    """
+    return cast(CommanderAbility, own)
+
+
+def card_ability(card: Card) -> tuple[Ability, list[str]]:
+    """Reads what one commander does once it's cast (see commander_ability).
+
+    Returns:
+        (its ability, the lines saying what was counted).
+    """
+    ability: Ability = {}
+    lines: list[str] = []
+    kind = cardsort.classify_card(card)["kind"]
+    name = card["name"]
+    draw_lines = [
+        line
+        for line in cardtext.text_of(cardtext.playable_face(card)).split("\n")
+        if "draw" in line
+    ]
+    if (
+        kind in ("engine", "value")
+        and draw_lines
+        and all(
+            re.search(r"\{[0-9wubrgcx]\}", line.partition(":")[0])
+            and ":" in line
+            for line in draw_lines
+        )
+    ):
+        # Kenrith's "{4}{U}: Target player draws a card": the sims would
+        # have to spend mana on it, so it isn't a free card a turn.
+        lines.append(f"{name}'s draw costs mana each time, so it isn't counted")
+    elif kind == "engine":
+        ability["draws"] = ability.get("draws", 0) + 1
+        lines.append(f"{name} draws an extra card each turn after it's cast")
+    elif kind == "value":
+        ability["cast_draw"] = ability.get("cast_draw", 0) + 1
+        lines.append(f"{name} draws a card when it's cast")
+    elif kind in ("sol", "rock", "dork") and re.search(
+        r'\bha(?:ve|s) "\{t\}: add',
+        cardtext.text_of(cardtext.playable_face(card)),
+    ):
+        # Jaheira: 'Tokens you control have "{T}: Add {G}."'
+        lines.append(
+            f"{name} gives a mana ability to other permanents; not counted"
+        )
+    elif kind in ("sol", "rock", "dork"):
+        most, grows = ramp_cards.tap_mana(
+            cardtext.text_of(cardtext.playable_face(card))
+        )
+        # Mana that grows with the board (Helga's "X, where X is its
+        # power") starts at 1.
+        mana = 2 if kind == "sol" else 1 if grows else max(1, most)
+        ability["mana"] = ability.get("mana", 0) + mana
+        lines.append(
+            f"{name} adds {mana} mana each turn after it's cast"
+            + (" (it can make more as the game goes on)" if grows else "")
+        )
+    elif kind in ("growth", "cultivate"):
+        lines.append(
+            f"{name}'s land ramp isn't counted (the sims have no land ramp "
+            f"for a commander)"
+        )
+    note = _commander_note(card, kind)
+    if note:
+        lines.append(f"{name} {note}")
+    discount = notes.own_discount(card)
+    if discount:
+        # Witherbloom, the Balancer's affinity: often far less than 8.
+        lines.append(
+            f"{name} can cost less than its mana value "
+            f"({discount.lower()}), which the sims don't play: they cast "
+            "it at full cost, so it comes down later than in real games"
+        )
+    return ability, lines
+
+
+# What a Background gives your commander: 'Commander creatures you own have
+# "When this creature enters or leaves the battlefield, draw a card."'
+GRANTED = re.compile(r"\bcommander creatures you own (?:get|have)\b[^\n]*")
+
+
+# One partner exiles cards that the other lets you play (Pako, Arcane
+# Retriever and Haldan, Avid Arcanist).
+EXILES_TOP = re.compile(
+    r"\bexile the top (?:card|" + cardtext.COUNT + r" cards) of (?:your|each "
+    r"player's|each opponent's|target (?:player|opponent)'s) librar(?:y|ies)"
+)
+
+
+PLAYS_EXILED = re.compile(
+    r"\byou may (?:play|cast) [^.]*\bfrom among (?:the )?cards (?:you "
+    r"exiled|exiled with)"
+)
+
+
+def pair_ability(main: Card, other: Card) -> tuple[Ability, list[str]]:
+    """Reads what two commanders do only once both are out.
+
+    A Background gives its abilities to your commander (Candlekeep Sage's
+    card when it enters, Folk Hero's card a turn), read here as the
+    commander's own. A partner that exiles cards the other lets you play
+    (Pako's "whenever this attacks, exile the top card of each player's
+    library", Haldan's "you may ... cast noncreature spells from among cards
+    you exiled") draws a card each time.
+
+    Returns:
+        (the ability, the lines saying what was counted).
+    """
+    for background, commander in ((other, main), (main, other)):
+        granted = GRANTED.search(
+            cardtext.text_of(cardtext.playable_face(background))
+        )
+        if commanders.is_background(background) and granted:
+            gift = re.findall(r'"([^"]+)"', granted.group(0))
+            card: Card = dict(
+                commander,
+                name=background["name"],
+                oracle_text="\n".join(gift),
+                card_faces=None,
+                faces=None,
+                keywords=[],
+            )
+            ability, lines = card_ability(card)
+            lines = [
+                line.replace(
+                    background["name"],
+                    f"{background['name']} (given to {commander['name']})",
+                    1,
+                )
+                for line in lines
+            ]
+            return ability, lines
+    for exiler, player in ((main, other), (other, main)):
+        exile_line = next(
+            (
+                line
+                for line in cardtext.text_of(
+                    cardtext.playable_face(exiler)
+                ).split("\n")
+                if EXILES_TOP.search(line)
+            ),
+            "",
+        )
+        if exile_line and PLAYS_EXILED.search(
+            cardtext.text_of(cardtext.playable_face(player))
+        ):
+            each_turn = re.match(r"(?:whenever|at the beginning)", exile_line)
+            what = "an extra card each turn" if each_turn else "a card once"
+            counted: Ability = {"draws": 1} if each_turn else {"cast_draw": 1}
+            return (
+                counted,
+                [
+                    f"{exiler['name']} exiles cards that {player['name']} "
+                    f"lets you play: counted as {what} once both are out"
+                ],
+            )
+    return {}, []
+
+
+def _commander_note(card: Card, kind: str) -> str:
+    """Says what a commander does that the sims don't play, or "".
+
+    The Ur-Dragon's eminence makes your spells cheaper; Vivi Ornitier and
+    Kinnan make mana the sims have no card for. A rock's cost, the mana it
+    adds and its own discount (affinity) are said by commander_ability, so
+    those notes are left out.
+    """
+    text = cardtext.text_of(cardtext.playable_face(card))
+    if notes.makes_cheaper(text):
+        return (
+            "makes your spells cheaper, which the sims don't play (your deck "
+            "is faster than they show)"
+        )
+    note = notes.not_modeled(card, kind).split(", played ")[0]
+    if not note or note.startswith(("costs ", "makes more mana", "can cost")):
+        return ""
+    if "the sims" in note:
+        return f"{note} (your deck is faster than they show)"
+    return (
+        f"{note}, which the sims don't play (your deck is faster than they "
+        "show)"
+    )

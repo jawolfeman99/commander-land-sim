@@ -59,6 +59,10 @@
    "Jaheira, Friend of the Forest gives a mana ability to other permanents; not counted",
    "Jaheira, Friend of the Forest and Agent of the Iron Throne are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
   ],
+  "commander_colors": [
+   "G",
+   "B"
+  ],
   "commander_costs": [
    3,
    3

@@ -47,13 +47,17 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    other address.
 4. **Legality** (`modules/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
    daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date.
-5. **Sorting** (`modules/classify.py`). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
+5. **Sorting** (`modules/classify.py` and the modules it lists). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
    `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
-   rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. The same
-   file finds the commander, checks the command zone (partners, Backgrounds, Doctors) and reads what a pair does
-   together (a Background's gift, one partner exiling cards the other casts), reads deck-building
-   rules (the Rulebreakers), names mana the sims don't play (Treasure, rituals), and scales odd-sized decks to 99.
-   A rule it can't read is reported and its check skipped, never guessed.
+   rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. They're
+   split by what they read: `cardtext` puts a card's text in one form, `land_cards`, `ramp_cards` and `draw_cards`
+   hold each kind's rules, and `cardsort.classify_card` tries them in that order. `commanders` finds the commander
+   and checks the command zone (partners, Backgrounds, Doctors), `abilities` reads what a commander or a pair does
+   (a Background's gift, one partner exiling cards the other casts) into a typed `CommanderAbility`, `deckbuilding` reads deck-building rules (the
+   Rulebreakers), copies and legality, and `notes` names mana the sims don't play (Treasure, rituals).
+   `classify.build` puts it together and scales odd-sized decks to 99. Each module uses only those before it in that
+   order, so a fix to one kind of card stays in its file. A rule it can't read is reported and its check skipped,
+   never guessed.
 6. **Running the sims** (`modules/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's
    settings and its result into one report row. The first three rows play the deck itself on `curve.py`: next to the
    videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
@@ -81,7 +85,7 @@ ramp, draw, then the biggest spell that fits) and `Tally` (what the report count
 
 **Changing `curve.py` changes the numbers of every video after the mana curve one**, and the web page's too. So new
 behavior is always a new option whose default plays exactly as before: `tapped=`, `fetches=`, `colors=`,
-`search_rng=`, `cmdr_ability=`. A new episode adds an option or a `Tally` subclass; it never edits what's there.
+`search_rng=`, `cmdr_ability=` (and `partner=` in the missing color sim's `colorsim.play`). A new episode adds an option or a `Tally` subclass; it never edits what's there.
 
 Every run is seeded (`random.Random(seed)`, default 1), so the same command gives the same numbers on any machine.
 Comparisons replay the same seed on both sides, so the difference comes from the change alone. Land searches draw
@@ -94,7 +98,7 @@ from their own random stream (seed + 1,000,003), so turning them on doesn't move
 | `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards, 2,973 most-played cards, lands and mana rocks, and made-up cards), legality, links, the report plumbing | After any change to `modules/` or `analyze.py` |
 | `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
-| `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to `classify.py` |
+| `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to the sorter |
 | `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
 | `python tests/every_card.py --pinned-check` | Scryfall didn't reword a pinned test card so that it sorts differently (the tests would pass on the old copy) | CI runs it every Monday; `--refresh-pinned` then `check.py` to take the new wording |
 | `python analyze.py --explain "Card"` | Nothing: it shows how the sorter reads one card, the rule that decided and the patterns its text matches | When a card is sorted wrong |
@@ -110,7 +114,7 @@ files with the change that caused it.
 ## Common changes
 
 **A card is sorted wrong.** `analyze.py --explain "Card"` shows the text the rules read and which rule decided. Find
-the rule in `classify.py` and fix the rule, not the one card. Add the card to a test
+the rule in its module (`land_cards`, `ramp_cards`, `draw_cards`, `notes`, ...) and fix the rule, not the one card. Add the card to a test
 deck (or a made-up card to `CARD_CASES`), run `every_card.py` before and after to see what else moved, and
 `check.py --update`. The popular cards (`tests/popular_cards.json`, EDHREC's most-played) were each checked by hand:
 if a fix moves one, make sure the new sorting is right before you update. A card sorted a certain way on purpose

@@ -1,6 +1,6 @@
 """Explains how the sorter reads one card, to find why it's sorted wrong.
 
-The sorter reads a card's text with rules (modules/classify.py). When a deck
+The sorter reads a card's text with rules (classify.SORTER). When a deck
 shows a card in the wrong place, this prints everything that went into it:
 the text as the rules see it, the kind and the rule that decided, what the
 sims can't play, a land's colors, what a commander does, and the sorter's
@@ -16,7 +16,17 @@ Typical use:
 
 import re
 
-from modules import classify, scryfall
+from modules import (
+    abilities,
+    cardsort,
+    cardtext,
+    classify,
+    commanders,
+    deckbuilding,
+    land_cards,
+    notes,
+    scryfall,
+)
 
 # Words that look like what the sims count. A plain spell whose text has one
 # of them is where misreads hide, so the explanation points it out.
@@ -34,17 +44,18 @@ def patterns_matching(text: str) -> list[str]:
     """Names the sorter's named patterns that match a card's text.
 
     A pattern can match without deciding (a later rule can overrule it), so
-    this is a trail to follow in modules/classify.py, not the verdict.
+    this is a trail to follow in the sorter's modules, not the verdict.
 
     Args:
-        text: The card's text as classify.text_of gives it.
+        text: The card's text as cardtext.text_of gives it.
 
     Returns:
         The patterns' names (IMPULSE, MANA_ABILITY, ...), sorted.
     """
     return sorted(
         name
-        for name, value in vars(classify).items()
+        for module in classify.SORTER
+        for name, value in vars(module).items()
         if isinstance(value, re.Pattern) and value.search(text)
     )
 
@@ -64,13 +75,13 @@ def card_lines(card: scryfall.Card) -> list[str]:
     Returns:
         Lines for people, the first naming the card.
     """
-    face = classify.playable_face(card)
-    result = classify.classify_card(card)
+    face = cardtext.playable_face(card)
+    result = cardsort.classify_card(card)
     kind = result["kind"]
-    text = classify.text_of(face)
+    text = cardtext.text_of(face)
     lines = [
         f"{card['name']}: {card['type_line']}, mana value "
-        f"{classify.card_mana_value(face)}",
+        f"{cardtext.card_mana_value(face)}",
         "  Its text as the sorter reads it (lowercase, its own name as "
         '"this", reminder text dropped, keyword actions spelled out):',
         *(
@@ -79,10 +90,10 @@ def card_lines(card: scryfall.Card) -> list[str]:
         ),
         f"  Sorted as: {sorted_as(result)} ({result['why']})",
     ]
-    note = classify.not_modeled(card, kind)
+    note = notes.not_modeled(card, kind)
     lines.append(f"  What the sims don't play: {note or 'nothing'}")
     if kind == "land":
-        colors = classify.land_colors(card)
+        colors = land_cards.land_colors(card)
         lines.append(f"  Colors it makes: {colors or 'colorless only'}")
     lines += _hints(kind, text)
     lines += _commander_lines(card)
@@ -94,7 +105,7 @@ def card_lines(card: scryfall.Card) -> list[str]:
     )
     lines.append(
         "  If this is wrong, sort it yourself when you check your deck: "
-        f'--as "{card["name"]}=KIND" (kinds: {", ".join(classify.KINDS)})'
+        f'--as "{card["name"]}=KIND" (kinds: {", ".join(cardsort.KINDS)})'
     )
     return lines
 
@@ -113,21 +124,21 @@ def _hints(kind: str, text: str) -> list[str]:
 
 def _commander_lines(card: scryfall.Card) -> list[str]:
     """Says what a card does as a commander, if it can be one."""
-    if not classify.can_command(card):
+    if not commanders.can_command(card):
         return []
     lines = ["  As a commander:"]
-    problem = classify.commander_problem([card])
+    problem = commanders.commander_problem([card])
     lines.append(f"    command zone: {problem or 'fine on its own'}")
     pairs = [
         " ".join(part for part in ability if part)
-        for ability in classify.pairings(card)
+        for ability in commanders.pairings(card)
     ]
     if pairs:
         lines.append(f"    pairs with: {'; '.join(pairs)}")
-    ability, notes = classify.commander_ability([card])
+    ability, ability_lines = abilities.commander_ability([card])
     lines.append(f"    ability the sims play: {ability or 'none'}")
-    lines += [f"    {note}" for note in notes]
-    rules = classify.deck_rules([card])
+    lines += [f"    {line}" for line in ability_lines]
+    rules = deckbuilding.deck_rules([card])
     lines += [f"    deck-building rule: {said}" for said in rules["said"]]
     lines += [f"    rule it can't read: {line}" for line in rules["unknown"]]
     return lines
@@ -136,9 +147,9 @@ def _commander_lines(card: scryfall.Card) -> list[str]:
 def _legality_lines(card: scryfall.Card) -> list[str]:
     """Says if a card is never legal or not out yet (bans aren't checked)."""
     name = card["name"]
-    upcoming = classify.unreleased([name], {name: card})
+    upcoming = deckbuilding.unreleased([name], {name: card})
     if upcoming:
         return [f"  Not out yet: legal from {upcoming[0][1]}"]
-    if classify.not_legal([name], {name: card}):
+    if deckbuilding.not_legal([name], {name: card}):
         return ["  Never legal in Commander (Un-set, Alchemy or playtest)"]
     return []

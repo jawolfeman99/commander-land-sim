@@ -245,6 +245,9 @@
   "commander_ability_notes": [
    "Whtz, the Bibliophile's draw costs mana each time, so it isn't counted"
   ],
+  "commander_colors": [
+   "WU"
+  ],
   "commander_costs": [
    3
   ],
