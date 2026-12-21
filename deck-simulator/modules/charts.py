@@ -272,7 +272,8 @@ def lines(
 ) -> str:
     """Draws one line per series across the labels (turns, usually).
 
-    Each line is named at its right end; every point has a tooltip.
+    Each line ends with its last value; every point has a tooltip. Two or
+    more lines get a legend; a lone line also has its name at its end.
 
     Args:
         title: What the chart shows.
@@ -296,8 +297,13 @@ def lines(
     if len(series) > 1:
         parts += _legend([name for name, _ in series])
     # Room at the right for the end labels (a rough width per character).
+    # With a legend, the colors name the lines; the ends show just numbers.
+    named = len(series) == 1
     longest = max(
-        (len(f"{name} {fmt(values[-1])}") for name, values in series),
+        (
+            len(f"{name} {fmt(values[-1])}" if named else fmt(values[-1]))
+            for name, values in series
+        ),
         default=0,
     )
     right = WIDTH - RIGHT - 8 - 7 * longest
@@ -327,7 +333,8 @@ def lines(
     for end_y, end_name, end_text in placed:
         parts.append(
             f'<text class="value" x="{right + 8:.1f}" y="{end_y + 4:.1f}">'
-            f"{html.escape(f'{end_name} {end_text}')}</text>"
+            f"{html.escape(f'{end_name} {end_text}' if named else end_text)}"
+            "</text>"
         )
     parts += _x_labels(labels, centers, caption)
     parts.append("</svg>")
