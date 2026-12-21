@@ -62,16 +62,23 @@ def command_zone(
 def card_row(card: scryfall.Card, sorter: types.ModuleType = classify) -> str:
     """Returns a card's line: "kind<TAB>note<TAB>command zone<TAB>colors".
 
+    A land's kind says whether it enters tapped and whether it fetches:
+    "land tapped fetch" (Evolving Wilds).
+
     Args:
         card: The card's Scryfall data.
         sorter: The sorter module (every_card.py passes a copy with one rule
             broken, to find the cards that rule decides).
     """
-    kind = sorter.classify_card(card)["kind"]
+    result = sorter.classify_card(card)
+    kind = result["kind"]
     note = sorter.not_modeled(card, kind)
     zone = command_zone(card, sorter)
     colors = (sorter.land_colors(card) or "C") if kind == "land" else ""
-    return f"{kind}\t{note}\t{zone}\t{colors}"
+    shown = kind + "".join(
+        f" {flag}" for flag in ("tapped", "fetch") if result.get(flag)
+    )
+    return f"{shown}\t{note}\t{zone}\t{colors}"
 
 
 def sort_cards(cards: dict[str, scryfall.Card]) -> dict[str, str]:

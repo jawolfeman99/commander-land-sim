@@ -472,7 +472,11 @@ def free_land_search(text: str) -> bool:
             continue
         before = line[: search.start()]
         if ":" not in before:
-            return True  # a trigger: "When this land enters, ..."
+            # A trigger as it enters ("When this land enters, ..."), not
+            # when it's destroyed (Flagstones of Trokair: an untapped Plains).
+            if "enters" in before:
+                return True
+            continue
         cost = before[: before.index(":")]
         # Free unless the cost has a mana symbol other than {T}.
         return not re.search(r"\{(?!t\})[^}]+\}", cost)
@@ -587,10 +591,13 @@ def land_flags(card: Card) -> tuple[bool, bool, str]:
             or "enters the battlefield tapped" in sentence
             or "onto the battlefield tapped" in sentence
         ):
+            # "If you control two or more other lands, this land enters
+            # tapped" (Hall of Storm Giants) is a condition too.
             if (
                 "unless" in sentence
                 or "if you don't" in sentence
                 or "if you do not" in sentence
+                or sentence.startswith("if ")
             ):
                 why = "enters tapped only if a condition fails "
                 why += "(counted untapped)"
@@ -783,6 +790,8 @@ def _sort_land(
         )
         or "add" in text
         or "as a copy of" in text  # Vesuva copies a land
+        # Multiversal Passage becomes the basic land type you choose.
+        or "choose a basic land type" in text
     ):
         # The Tabernacle at Pendrell Vale, Glacial Chasm: a land that makes no
         # mana doesn't do a land's job, so it isn't counted as one.
@@ -1720,13 +1729,43 @@ def not_modeled(card: Card, kind: str) -> str:
     )
 
 
+# A land that costs you a land to play: the Lairs' "When this land enters,
+# sacrifice it unless you return a non-Lair land you control to its owner's
+# hand", Heart of Yavimaya's "If this land would enter, sacrifice a Forest
+# instead". (A bounce land's two mana pays for the land it returns.)
+COSTS_A_LAND = re.compile(
+    r"\bwhen this land enters, [^.]*\breturn [^.]*\blands? you control to"
+    r"|\bif this land would enter, sacrifice\b"
+)
+
+
 def _land_note(text: str) -> str:
-    """Says how a land makes more than the 1 mana the sims give it."""
+    """Says how a land differs from the 1 untapped mana the sims give it.
+
+    It makes more mana, takes back a land you have, or finds a land only for
+    mana (Bant Panorama's "{1}, {T}, Sacrifice this land: Search your
+    library", Thawing Glaciers), which free_land_search doesn't count as a
+    fetch.
+    """
     most, grows = tap_mana(text)
     if grows:
         return "land that makes more mana as the game goes on, played as 1 mana"
     if most >= 2:
         return "land that makes 2 or more mana, played as 1 mana"
+    if COSTS_A_LAND.search(text):
+        return (
+            "land that takes one of your lands back as it enters, played as "
+            "a land of its own"
+        )
+    if (
+        LAND_SEARCH.search(text)
+        and "onto the battlefield" in text
+        and not free_land_search(text)
+    ):
+        return (
+            "land that finds another land for mana, played as a land that "
+            "doesn't fetch"
+        )
     return ""
 
 

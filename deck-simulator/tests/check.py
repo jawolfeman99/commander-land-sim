@@ -18,8 +18,8 @@ It also sorts the coverage cards (coverage_cards.json: a few cards for each
 way the sorter files a card, chosen by every_card.py --pick-coverage) and
 compares with expected/coverage.tsv, one line per card that isn't a plain
 spell, so a rule change that re-sorts cards outside the test decks shows up
-here too. The popular cards (popular_cards.json: 2,095 cards, EDHREC's
-most-played cards and lands and every mana artifact it lists) are compared
+here too. The popular cards (popular_cards.json: 2,973 cards, EDHREC's
+most-played cards and every land and mana artifact it lists) are compared
 with expected/popular.tsv the same way; their sorting was checked by hand,
 so a change that moves one is either a fix or a new bug. To check every card
 in the game, use every_card.py.
@@ -70,8 +70,9 @@ LISTS = os.path.join(HERE, "card_lists.json")
 COVERAGE = os.path.join(HERE, "coverage_cards.json")
 COVERAGE_EXPECTED = os.path.join(EXPECTED, "coverage.tsv")
 # The cards most decks play, checked by hand once: EDHREC's 1,500 most-played
-# cards and 300 most-played lands of the past two years, and the mana
-# artifacts it lists (2026-12-20).
+# cards and 300 most-played lands of the past two years, and the lands and
+# mana artifacts it lists (2026-12-20). A land's line names its flags:
+# "land tapped fetch".
 POPULAR = os.path.join(HERE, "popular_cards.json")
 POPULAR_EXPECTED = os.path.join(EXPECTED, "popular.tsv")
 # "Today" for the tests, so a previewed card stays unreleased in them after
@@ -491,6 +492,37 @@ CARD_CASES = [
         "tapped.\n{T}: Add {W} or {U}.",
         "rock",
     ),
+    # "If you control two or more other lands, this land enters tapped" is
+    # a condition (Hall of Storm Giants), like "unless".
+    (
+        "Late Tower",
+        "Land",
+        0,
+        "If you control two or more other lands, this land enters tapped.\n"
+        "{T}: Add {U}.",
+        "land",
+    ),
+    # A land found as this one dies is no fetch (Flagstones of Trokair).
+    (
+        "Old Stones",
+        "Land \u2014 Plains",
+        0,
+        "When this land is put into a graveyard from the battlefield, you "
+        "may search your library for a Plains card, put it onto the "
+        "battlefield tapped, then shuffle.",
+        "land",
+    ),
+    # A land that becomes the basic land type you choose makes mana
+    # (Multiversal Passage).
+    (
+        "Any Passage",
+        "Land",
+        0,
+        "As this land enters, choose a basic land type. Then you may pay 2 "
+        "life. If you don't, it enters tapped.\nThis land is the chosen "
+        "type.",
+        "land",
+    ),
     # Sacrificing one land of the two found gains one (Harrow).
     (
         "Trade Up",
@@ -721,6 +753,25 @@ PAIRING_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A Lair takes back a land you have; a Panorama that costs {1} finds
+    # its land only for mana.
+    (
+        "Lair",
+        "Land",
+        0,
+        "When this land enters, sacrifice it unless you return a non-Lair "
+        "land you control to its owner's hand.\n{T}: Add {W}, {U}, or {B}.",
+        "land that takes one of your lands back",
+    ),
+    (
+        "Slow Panorama",
+        "Land",
+        0,
+        "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library "
+        "for a basic Forest card, put it onto the battlefield tapped, then "
+        "shuffle.",
+        "land that finds another land for mana",
+    ),
     # Mana a land "adds" (Gauntlet of Power), firebending's mana from its
     # reminder text (Tundra Tank) and Vibranium tokens are all mana.
     (
@@ -1687,11 +1738,17 @@ def check_made_up_cards() -> int:
         result = classify.classify_card(
             made_up_card(name, type_line, mana_value, text)
         )
-        if result["kind"] != kind:
+        # A land's kind names its flags too: "land tapped fetch"; "land" is
+        # untapped and finds nothing.
+        got = result["kind"]
+        if kind.split()[0] == "land":
+            got += "".join(
+                f" {flag}" for flag in ("tapped", "fetch") if result[flag]
+            )
+        if got != kind:
             failures += 1
             print(
-                f"FAIL card {name!r}: {result['kind']} ({result['why']}), "
-                f"expected {kind}"
+                f"FAIL card {name!r}: {got} ({result['why']}), expected {kind}"
             )
     for name, type_line, mana_value, text, note in NOTE_CASES:
         card = made_up_card(name, type_line, mana_value, text)
