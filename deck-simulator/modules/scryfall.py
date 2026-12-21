@@ -1,6 +1,8 @@
-"""Card data from Scryfall, cached so a deck needs internet only once.
+"""Card data from Scryfall, cached so most runs need no internet.
 
-The cache is cache/card_cache.json. Cards are looked up by name 70 at a time
+The cache is cache/card_cache.json. A card is fetched again after
+REFRESH_DAYS, since Wizards rewords old cards; without internet the saved
+copy is used. Cards are looked up by name 70 at a time
 (Scryfall's /cards/collection). A name Scryfall doesn't know is tried once
 more as a text search, which finds printings with another printed name
 (S.H.I.E.L.D. Spy Satellite is Fellwar Stone); those are cached under the
@@ -50,6 +52,9 @@ MAX_RETRY_WAIT = 60
 # Seconds between requests: Scryfall asks for 50-100 ms.
 PAUSE = 0.12
 BATCH = 70  # names per /cards/collection request (Scryfall allows 75)
+# Days a saved card is used before it's fetched again. A whole deck takes two
+# requests, so this can be short.
+REFRESH_DAYS = 30
 
 
 class UnreachableError(Exception):
@@ -211,6 +216,10 @@ def lookup(
 ) -> dict[str, Card]:
     """Returns the card data for every name, fetching what the cache lacks.
 
+    Saved cards that are due a refresh (stale) are fetched again too. If
+    Scryfall can't be reached and every name is saved, the saved copies are
+    used, with a line in the log.
+
     Args:
         names: Card names as the decklist spells them.
         offline: Use the cache only; names it lacks are reported and skipped.
@@ -220,8 +229,8 @@ def lookup(
         {name: card} for every name found.
 
     Raises:
-        UnreachableError: Scryfall can't be reached. Whatever was fetched
-            before that is saved to the cache first.
+        UnreachableError: Scryfall can't be reached and a name isn't saved.
+            Whatever was fetched before that is saved to the cache first.
     """
     names = list(names)
     cache = load_cache()
@@ -231,6 +240,12 @@ def lookup(
         save_cache(cache)
         reason = getattr(error, "reason", error)
         missing = sorted({name for name in names if name not in cache})
+        if not missing:
+            log(
+                f"  Couldn't reach Scryfall ({reason}) to refresh the saved "
+                f"cards: using the saved copies."
+            )
+            return {name: cache[name] for name in names}
         raise UnreachableError(
             f"Couldn't reach Scryfall ({reason}). {len(missing)} of "
             f"{len(set(names))} cards aren't in the card cache yet."
@@ -240,10 +255,13 @@ def lookup(
 def stale(card: Card, today: str | None = None) -> bool:
     """Tells whether a cached card should be fetched again.
 
+    A card saved over REFRESH_DAYS ago is, in case Wizards reworded it. So is
+    one with no saved date (cached before dates were kept) or a date still to
+    come (the computer's clock was wrong).
+
     A previewed card is "not legal" until its set comes out, then Scryfall
     makes it legal, so a not-legal card released today or later (or cached
-    before release dates were kept) is fetched again to catch up. Never-legal
-    cards (acorn, Alchemy) were released long ago and stay put. So do
+    before release dates were kept) is fetched again to catch up. So are
     reversible printings cached before slim() read them as their front face.
 
     Args:
@@ -254,6 +272,11 @@ def stale(card: Card, today: str | None = None) -> bool:
         True if the card should be fetched again.
     """
     today = today or datetime.date.today().isoformat()
+    oldest = datetime.date.fromisoformat(today) - datetime.timedelta(
+        days=REFRESH_DAYS
+    )
+    if not oldest.isoformat() <= card.get("fetched_at", "") <= today:
+        return True
     if card.get("layout") == "reversible_card" and " // " in card["name"]:
         return True
     return (
@@ -279,6 +302,8 @@ def _lookup(
             + ", ".join(to_fetch)
         )
         to_fetch = []
+    today = datetime.date.today().isoformat()
+    saved_before = sum(name in cache for name in to_fetch)
     missing = []
     for start in range(0, len(to_fetch), BATCH):
         batch = to_fetch[start : start + BATCH]
@@ -297,22 +322,29 @@ def _lookup(
                 name.split(" // ")[0].lower()
             )
             if match:
-                cache[name] = match
+                cache[name] = match | {"fetched_at": today}
             else:
                 missing.append(name)
     for name in missing:
-        _search_one(name, cache, log)
+        _search_one(name, cache, today, log)
     if to_fetch:
         save_cache(cache)
         still_missing = [name for name in missing if name not in cache]
-        log(
-            f"Fetched {len(to_fetch) - len(still_missing)} cards from Scryfall."
-        )
+        new = len(to_fetch) - len(still_missing) - saved_before
+        if new or not saved_before:
+            log(f"Fetched {new} cards from Scryfall.")
+        if saved_before:
+            log(f"Checked {saved_before} saved cards for new wording.")
     return {name: cache[name] for name in names if name in cache}
 
 
-def _search_one(name: str, cache: dict[str, Card], log: Log) -> None:
-    """Finds a name the collection lookup didn't by an exact-name search."""
+def _search_one(
+    name: str, cache: dict[str, Card], today: str, log: Log
+) -> None:
+    """Finds a name the collection lookup didn't by an exact-name search.
+
+    A saved card Scryfall no longer finds by that name keeps its saved copy.
+    """
     # MTGO writes split cards "Fire/Ice"; Scryfall names them "Fire // Ice".
     exact = name
     if "/" in name and "//" not in name:
@@ -323,7 +355,10 @@ def _search_one(name: str, cache: dict[str, Card], log: Log) -> None:
         card = slim(response["data"][0])
         if card["name"].lower() != name.lower():
             log(f"  {name!r} is read as {card['name']!r}")
-        cache[name] = card
+        cache[name] = card | {"fetched_at": today}
+        return
+    if name in cache:
+        log(f"  Scryfall no longer finds {name!r}: using the saved copy")
         return
     guess = get_json(f"{API}/cards/named?fuzzy={urllib.parse.quote(name)}")
     hint = f" (did you mean {guess['name']!r}?)" if guess else ""

@@ -3,7 +3,7 @@
 
 Give it decklists as text (Moxfield, Archidekt, Arena or MTGO exports),
 links to public Archidekt decks, or a list pasted into the terminal. It
-looks up every card on Scryfall (once: after that the cards are cached),
+looks up every card on Scryfall (and keeps it for 30 days),
 sorts them into lands, ramp, draw and other spells, and runs each deck
 through every folder's sim, each asking the question from its video.
 
@@ -50,8 +50,8 @@ card, put a line like "Smothering Tithe = rock" in a text file and pass it
 with --overrides, or give it as --as "Smothering Tithe=rock" (see
 modules/cardsort.py for the kinds).
 
-Only the first run of a new deck needs internet. Python standard library
-only.
+Only the first run of a new deck needs internet; later ones use it to catch
+reworded cards and new bans if it's there. Python standard library only.
 """
 
 import argparse

@@ -240,7 +240,7 @@ def cut_words(cut: dict[str, Any], count: int, entries: list[Any]) -> str:
     """Says which of the deck's cards a plan cuts.
 
     Args:
-        cut: The plan's cut (run_sims.plan_cuts): its "what" ("land",
+        cut: The plan's cut (run_sims._plan_moves): its "what" ("land",
             "tapped", "spell" or "ramp") and "cost" or "kind".
         count: How many cards are cut.
         entries: Every card's sorting (classify.build), for the names.
@@ -310,7 +310,7 @@ def add_words(add: str, count: int, colors: str, have: set[str]) -> str:
     """Says what a plan adds, with example cards in the deck's colors.
 
     Args:
-        add: The kind added (run_sims.PLAN_ADDS).
+        add: The kind added (run_sims._plan_moves).
         count: How many.
         colors: The deck's colors, such as "WUG".
         have: The deck's card names, lowercased, so examples are new.

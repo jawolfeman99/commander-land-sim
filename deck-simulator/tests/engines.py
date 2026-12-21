@@ -49,6 +49,11 @@ RUNS = {
     "mdfc": ("bonus-03-mdfc", ["mdfc.py", "deck"]),
     "deck_thinning": ("bonus-04-deck-thinning", ["thin.py", "deck"]),
     "missing_color": ("missing-color", ["missingcolor.py", "hand"]),
+    "colors": ("colors", ["fixing.py", "deck", "--colors", "GUR"]),
+    "colors_duals": (
+        "colors",
+        ["fixing.py", "deck", "--colors", "WUBRG", "--duals", "9"],
+    ),
     "sisko": (os.path.join(HERE, "sisko"), ["sisko.py", "deck"]),
 }
 # The same commands with --random-search (land searches take a random land):

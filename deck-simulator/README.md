@@ -65,7 +65,7 @@ python3 analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archi
 python3 analyze.py --paste                                      # paste a list
 ```
 
-It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
+It looks up every card on Scryfall (then keeps them for 30 days, so a reworded card catches up), sorts them into lands, ramp,
 draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw,
 your commander, same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
 spell or your most common cost for a land, a rock, a mana creature, land ramp, a draw-two or a draw engine) to find

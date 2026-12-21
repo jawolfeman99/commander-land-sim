@@ -39,6 +39,7 @@ import tempfile
 import threading
 import time
 import types
+import urllib.error
 import urllib.request
 from typing import Any
 
@@ -1336,6 +1337,126 @@ def check_whole_deck() -> int:
     return failures
 
 
+# When a saved card is fetched again: (what it is, what differs from a legal
+# card released long ago and saved on TEST_DAY, whether it's due).
+STALE_CASES: list[tuple[str, dict[str, Any], bool]] = [
+    ("saved today", {}, False),
+    ("saved 30 days ago", {"fetched_at": "2026-11-17"}, False),
+    ("saved 31 days ago", {"fetched_at": "2026-11-16"}, True),
+    ("saved before dates were kept", {"fetched_at": ""}, True),
+    ("saved with the clock ahead", {"fetched_at": "2031-01-01"}, True),
+    (
+        "previewed",
+        {"commander_legal": "not_legal", "released_at": "2027-02-05"},
+        True,
+    ),
+    (
+        "never legal",
+        {"commander_legal": "not_legal", "released_at": "2017-12-08"},
+        False,
+    ),
+]
+
+
+def check_card_cache() -> int:
+    """Checks saved cards are refreshed when due. Returns how many failed.
+
+    An old card gets its new wording, once; without internet, or with
+    --offline, the saved copy is used; only a name that was never saved
+    stops the run. Plays Scryfall with made-up answers and a cache in a
+    temporary folder.
+    """
+    fresh = {
+        "name": "Old Card",
+        "commander_legal": "legal",
+        "released_at": "2010-01-01",
+        "fetched_at": TEST_DAY,
+    }
+    checks = [
+        (label, scryfall.stale(fresh | changes, TEST_DAY) == due)
+        for label, changes, due in STALE_CASES
+    ]
+    asked: list[str] = []
+    known = {"Old Card"}
+    online = True
+
+    def answer(url: str, body: Any = None) -> Any:
+        """Answers as Scryfall would: the known cards, reworded."""
+        asked.append(url)
+        if not online:
+            raise urllib.error.URLError("no internet")
+        if body is None:
+            return None
+        names = [wanted["name"] for wanted in body["identifiers"]]
+        return {
+            "data": [
+                {"name": name, "oracle_text": "New wording."}
+                for name in names
+                if name in known
+            ]
+        }
+
+    def look_up(*names: str, offline: bool = False) -> tuple[str, int]:
+        """Returns (Old Card's text, how many requests that took)."""
+        asked.clear()
+        found = scryfall.lookup(names, offline=offline, log=lines.append)
+        return found["Old Card"]["oracle_text"], len(asked)
+
+    lines: list[str] = []
+    old = fresh | {"oracle_text": "Old wording.", "fetched_at": "2020-01-01"}
+    saved = scryfall.CACHE, scryfall.get_json
+    with tempfile.TemporaryDirectory() as folder:
+        scryfall.CACHE = os.path.join(folder, "card_cache.json")
+        scryfall.get_json = answer
+        try:
+            scryfall.save_cache({"Old Card": old})
+            checks.append(
+                (
+                    "--offline keeps the saved copy",
+                    look_up("Old Card", offline=True) == ("Old wording.", 0),
+                )
+            )
+            online = False
+            checks.append(
+                (
+                    "no internet: the saved copy, and it says so",
+                    look_up("Old Card")[0] == "Old wording."
+                    and "using the saved copies" in lines[-1],
+                )
+            )
+            try:
+                look_up("Old Card", "New Card")
+                stopped = False
+            except scryfall.UnreachableError:
+                stopped = True
+            checks.append(("no internet and a card never saved", stopped))
+            online = True
+            known.clear()
+            checks.append(
+                (
+                    "a name Scryfall dropped keeps its copy",
+                    look_up("Old Card")[0] == "Old wording.",
+                )
+            )
+            known.add("Old Card")
+            checks.append(
+                ("an old card is reworded", look_up("Old Card")
+                 == ("New wording.", 1)),
+            )  # fmt: skip
+            checks.append(
+                ("and then kept", look_up("Old Card") == ("New wording.", 0))
+            )
+        finally:
+            scryfall.CACHE, scryfall.get_json = saved
+    failures = 0
+    for name, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL card cache: {name}")
+    print(f"card cache: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
 def check_failure_paths() -> int:
     """Checks the ways a run fails cleanly. Returns how many failed.
 
@@ -2550,6 +2671,7 @@ def main() -> None:
         + check_same_everywhere()
         + check_overrides()
         + check_release_dates()
+        + check_card_cache()
         + check_console()
         + check_replay_guard()
         + check_rules()

@@ -9,7 +9,7 @@ lives in `deck-simulator/`; the episode sims it plays are in the project folder 
 |---|---|
 | `../landsim.py`, `../two-land-hand/`, `../ramp/`, `../card-draw/` | The first videos. Each folder is self-contained, with its own copy of the deck, mulligan and play rules. |
 | `../curve/curve.py` | The shared engine every later video uses: build a 99-card library, mulligan, play a goldfish game, count what happened. |
-| `../slow-hand/`, `../solring/`, `../tapped/`, `../five-lands/`, `../missing-color/`, `../bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) and asks one question. |
+| `../slow-hand/`, `../solring/`, `../tapped/`, `../five-lands/`, `../missing-color/`, `../colors/`, `../bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) and asks one question. |
 | `analyze.py` and `modules/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
 | `decks/`, `results/`, `cache/` | Your decklists, their reports, and the saved card data (`cache/card_cache.json`) and banned list. |
 | `tests/` | The tests, with their decks and expected results. |
@@ -42,8 +42,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 2. **Reading the list** (`modules/deckfile.py`). Moxfield, Archidekt, Arena, MTGO (`.dek` too), TappedOut and plain
    "1 Sol Ring" lists, with their commander, companion and sideboard sections. Lines over 1,000 characters are
    skipped and counts are capped at 999, so a pasted mess can't hang it (`fuzz.py` checks this).
-3. **Looking up cards** (`modules/scryfall.py`). Each card is fetched once from Scryfall and kept in
-   `cache/card_cache.json`; later runs work offline. This is the only code that talks to Scryfall, and it refuses any
+3. **Looking up cards** (`modules/scryfall.py`). Each card is fetched from Scryfall and kept in
+   `cache/card_cache.json`, then fetched again after 30 days in case Wizards reworded it. Without internet the saved
+   copies are used. This is the only code that talks to Scryfall, and it refuses any
    other address.
 4. **Legality** (`modules/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
    daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date.

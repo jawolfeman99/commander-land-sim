@@ -61,8 +61,9 @@ The root `run_experiments.py` writes both `data/` and `charts/`; episode folders
 rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw/draw.py`. From the mana curve video on,
 `curve/curve.py` is the shared engine (`build_deck`, `keep_rule`, `mulligan`, `bottom_cards`, `play`, `Tally`,
 `deck_test`, `ramp_mix`/`draw_mix`/`curve_for`). Later folders (`slow-hand`, `solring`, `tapped`, `five-lands`,
-`bonus-01-*`, `bonus-03-*`, `bonus-04-*`, `missing-color`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports
-from `slow-hand/slowhand.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
+`bonus-01-*`, `bonus-03-*`, `bonus-04-*`, `missing-color`, `colors`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports
+from `slow-hand/slowhand.py`, and `colors/fixing.py` (episode 11, no row in `analyze.py` yet) plays its games with
+`missing-color/colorsim.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
 `analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `modules/run_sims.py`) play the deck
@@ -175,10 +176,12 @@ sim the deck can't feed (no lands, too few for its sample hand) is skipped with 
 reported on its row instead of stopping the run. `deckbuilding.duplicates` checks the one-copy rule (basics and "a deck
 can have any number" cards aside), and `notes.not_modeled` names mana the sims have no card for (rituals,
 Treasure, cost reducers, lands that make 2+ mana). `commanders.commander_problem` checks the command zone (front face
-only; two commanders need a pairing ability that matches: `commanders.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `classify.not_legal` uses the cached per-card
+only; two commanders need a pairing ability that matches: `commanders.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `deckbuilding.not_legal` uses the cached per-card
 legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. A previewed
 card is also "not legal" until its set comes out, so `deckbuilding.unreleased` reports it apart by its `released_at`, and
-the card cache re-fetches it until it's out. Reminder text
+the card cache re-fetches it until it's out. Every saved card is fetched again after `scryfall.REFRESH_DAYS` (30;
+`scryfall.stale` reads its `fetched_at`), since Wizards rewords old cards; with Scryfall out of reach the saved copies
+are used, and `--offline` never refreshes. Reminder text
 is dropped before sorting, so keyword actions whose draw lives only there (investigate, the monarch) are spelled out
 in `cardtext.SPELLED_OUT`, and impulse draw ("exile the top card of your library ... you may play it") is read as
 drawing (`cardtext.IMPULSE`); a sweep of every Scryfall keyword and ability word is the `mechanics_sweep` test deck.
