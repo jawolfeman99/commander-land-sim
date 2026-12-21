@@ -66,7 +66,10 @@ of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change th
 `analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `modules/run_sims.py`) play the deck
 itself on the curve engine (`deck_test(tapped=, fetches=)`): next to the videos' typical deck, with 3 fewer to 3 more
 lands, and with every one-card swap in `run_sims.ADDS` (the best swap's gain is its value; picking the best of many
-adds a little luck). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
+adds a little luck). The `plan` row plays every plan of up to 4 card changes (`_plans`) and keeps the one with the
+least `health.shortfall`: how far the five vital signs in `modules/health.py` are past healthy, next to the typical
+deck with the same commander. A runner's calls must not depend on its results (batches are replayed), so the
+plan plays every candidate and picks at the end; it plays a quarter of the games (`run_sims.SHARES`). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
 CRLF, `.gitattributes`) and `check-decks.command` (Mac/Linux, executable) are the README's double-click start: they
 find Python 3.10+ (on Windows `py` first, since `python` can be the Microsoft Store stand-in; the Windows one offers a
 `winget` install after asking), and `modules/__init__.py` stops an older Python with a plain message (`MIN_PYTHON`).
@@ -104,8 +107,9 @@ links, or `-` for a paste) and names each one's results folder (`results/`, giti
 which go next to it); analyze.py checks them one after another, and one that fails is skipped, not fatal.
 `modules/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
 "premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest
-offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts: plain-language verdicts
-from `modules/advice.py` and inline SVG charts from `modules/charts.py`, both fed by each row's `details`, which
+offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts: a short answer,
+the vital signs and the tested plan with real card names from `modules/health.py`, plain-language verdicts
+from `modules/advice.py` and inline SVG charts from `modules/charts.py`, all fed by each row's `details`, which
 `sims.csv` leaves out),
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), `modules/classify.py` sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and

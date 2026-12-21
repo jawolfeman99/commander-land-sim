@@ -39,6 +39,9 @@ SOONER = 0.05
 # Your commander on curve: cast by the turn its cost says in at least this
 # share of games looks good.
 ON_CURVE = 0.6
+# A commander costing more than the sim tracks is late when its average
+# turn is this much past its cost.
+LATE_TURNS = 0.5
 COLOR_NAMES = {
     "W": "white",
     "U": "blue",
@@ -304,14 +307,27 @@ def _commander(row: dict[str, Any], rows: Rows) -> Finding:
     """When your commander comes down."""
     details = row["details"]
     cost, by_turn = details["commander"], details["by_turn"]
-    on_time = by_turn.get(cost)
     text = (
         f"Your {cost}-mana commander comes down on turn "
         f"{details['turn']:.1f} on average"
     )
-    if on_time is None:
-        return _finding(GOOD, "When your commander comes down", text + ".")
-    text += f", and by turn {cost} in {on_time:.0%} of games."
+    # The sim tracks a few turns (3 to 6); a cheaper commander is judged by
+    # the first of them, a pricier one by its average turn.
+    turn = min((turn for turn in by_turn if turn >= cost), default=None)
+    if turn is None:
+        late = details["turn"] > cost + LATE_TURNS
+        if late:
+            return _finding(
+                LOOK,
+                "Your commander often comes down late",
+                text + f", later than turn {cost}. More ramp gets it out "
+                "sooner.",
+            )
+        return _finding(
+            GOOD, "Your commander usually comes down on time", text + "."
+        )
+    on_time = by_turn[turn]
+    text += f", and by turn {turn} in {on_time:.0%} of games."
     if on_time >= ON_CURVE:
         return _finding(GOOD, "Your commander usually comes down on time", text)
     return _finding(

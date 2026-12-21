@@ -393,6 +393,66 @@ def swaps(
     return "".join(parts)
 
 
+def meter(
+    title: str,
+    zones: Sequence[tuple[float, float, str]],
+    yours: float,
+    benchmark: float,
+    fmt: Format,
+) -> str:
+    """Draws one vital sign: a track of zones, your deck and the benchmark.
+
+    Args:
+        title: What the meter shows.
+        zones: (from, to, CSS class) for each stretch of the track, left to
+            right; the classes are the page's z-good, z-look and z-work.
+        yours: Your deck's value: a dot, labeled above the track.
+        benchmark: The benchmark deck's: a tick, labeled below it.
+        fmt: Formats a value.
+
+    Returns:
+        The SVG.
+    """
+    height, track_y, track_h, pad = 64, 26, 12, 70
+    low, high = zones[0][0], zones[-1][1]
+    span = (high - low) or 1.0
+
+    def x_of(value: float) -> float:
+        share = min(max((value - low) / span, 0.0), 1.0)
+        return pad + (WIDTH - 2 * pad) * share
+
+    def label(x: float, y: int, text: str, css: str) -> str:
+        return (
+            f'<text class="{css}" x="{x:.1f}" y="{y}" text-anchor="middle">'
+            f"{html.escape(text)}</text>"
+        )
+
+    parts = _open(title, height)
+    for start, end, css in zones:
+        left, right = x_of(start), x_of(end)
+        parts.append(
+            f'<rect class="{css}" x="{left:.1f}" y="{track_y}" '
+            f'width="{max(right - left - 2, 1.0):.1f}" height="{track_h}" '
+            'rx="4"/>'
+        )
+    bench_x, your_x = x_of(benchmark), x_of(yours)
+    parts.append(
+        f'<line class="axis" x1="{bench_x:.1f}" x2="{bench_x:.1f}" '
+        f'y1="{track_y - 4}" y2="{track_y + track_h + 4}">'
+        f"<title>{html.escape(f'Benchmark deck: {fmt(benchmark)}')}</title>"
+        "</line>",
+    )
+    parts.append(label(bench_x, height - 4, f"benchmark {fmt(benchmark)}", ""))
+    parts.append(
+        f'<circle class="s1 dot" cx="{your_x:.1f}" '
+        f'cy="{track_y + track_h / 2}" r="8">'
+        f"<title>{html.escape(f'Your deck: {fmt(yours)}')}</title></circle>"
+    )
+    parts.append(label(your_x, 16, f"you {fmt(yours)}", "value strong"))
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def _y_title(label: str) -> list[str]:
     """Returns the axis's label, turned to read up the left side."""
     if not label:

@@ -32,6 +32,7 @@ import concurrent.futures
 import dataclasses
 import functools
 import importlib.util
+import itertools
 import math
 import os
 import statistics
@@ -41,12 +42,13 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
 import modules
-from modules import classify, scryfall
+from modules import classify, health, scryfall
 
 SIMS = [
     "your-deck",
     "land-sweep",
     "best-change",
+    "plan",
     "landsim",
     "two-land-hand",
     "ramp",
@@ -65,6 +67,7 @@ QUESTIONS = {
     "your-deck": "Your whole deck, next to the videos' typical deck",
     "land-sweep": "Your deck with 3 fewer to 3 more lands",
     "best-change": "What one card swap helps your deck most?",
+    "plan": "What few changes make your deck healthiest?",
     "landsim": "How often is your mana at least the turn number?",
     "two-land-hand": "Two lands and a rock: keep or mulligan?",
     "ramp": "Is your ramp right for your commander?",
@@ -119,6 +122,16 @@ ADDS = [
 # much mana by turn 8 (less shows as +0.0).
 SHOWN_CHANGES = 3
 SMALLEST_GAIN = 0.05
+# The plan tries each change with this many cards, and two changes of
+# PLAN_PAIR cards each together; it lists this many plans, and calls one
+# worth making when it closes this much of the shortfall (health.shortfall).
+PLAN_SIZES = (2, 4)
+PLAN_PAIR = 2
+SHOWN_PLANS = 3
+PLAN_WORTH = 0.3
+# Sims that play a share of the games: the plan plays dozens of whole decks,
+# and plans that close to each other count as a tie anyway.
+SHARES = {"plan": 4}
 # The sample hand each hand sim deals: (lands, other cards) it takes from the
 # deck.
 HANDS = {
@@ -460,8 +473,9 @@ def _play_batch(
         stopped the runner.
     """
     folder, deck, games, batch_games, seed = job
-    run = new_run(deck, games, log=lambda _: None)
-    run.batch_games, run.batch_seed = batch_games, seed
+    share = SHARES.get(folder, 1)
+    run = new_run(deck, max(1, games // share), log=lambda _: None)
+    run.batch_games, run.batch_seed = max(1, batch_games // share), seed
     try:
         RUNNERS[folder](run)
     except Exception as error:
@@ -560,8 +574,11 @@ def _report(
             run.margin = _margin(
                 [_replayed_value(run, folder, batch) for batch in batches]
             )
+        share = SHARES.get(folder, 1)
         run.games_played = (
-            batch_games * len(batches) if len(batches) > 1 else None
+            max(1, batch_games // share) * len(batches)
+            if len(batches) > 1
+            else None
         )
         run.replay = iter(_combine(batches))
         RUNNERS[folder](run)
@@ -852,6 +869,7 @@ def _note_mix(run: SimRun) -> None:
 # one number per game, and the per-turn ones.
 GAME_STATS = [
     "cmdr_turn",
+    "idle_t2_t4",
     "no_spell_t1_t4",
     "stuck_t4",
     "missed_t1_t6",
@@ -1089,22 +1107,39 @@ def _whole_deck(run: SimRun, sim: SimModule, **settings: Any) -> Any:
         "cmdr_ability": run.cmdr_ability,
     }
     options.update(settings)
-    return sim.deck_test(**options)
+    return _with_idle(sim.deck_test(**options))
+
+
+def _with_idle(result: dict[str, Any]) -> dict[str, Any]:
+    """Adds idle_t2_t4: the share of turns 2-4 in which nothing is cast.
+
+    Ramp, card draw and the commander count, unlike no_spell_t1_t4, which
+    counts only the deck's other spells.
+    """
+    turns = [result[f"idle_t{turn}"] for turn in (2, 3, 4)]
+    return {**result, "idle_t2_t4": sum(turns) / len(turns)}
+
+
+def _standard(run: SimRun, sim: SimModule) -> dict[str, Any]:
+    """Plays the videos' typical deck with your commander, same shuffles."""
+    return _with_idle(
+        sim.deck_test(
+            lands=TYPICAL_LANDS,
+            ramp=sim.ramp_mix(TYPICAL_RAMP),
+            draw=sim.draw_mix(TYPICAL_DRAW),
+            commander=run.deck["commander"],
+            games=run.games,
+            random_search=True,
+            cmdr_ability=run.cmdr_ability,
+        )
+    )
 
 
 def _run_your_deck(run: SimRun) -> None:
     """Your whole deck against the videos' typical deck, same shuffles."""
     sim = run.load("curve", "curve")
     yours = _whole_deck(run, sim)
-    typical = sim.deck_test(
-        lands=TYPICAL_LANDS,
-        ramp=sim.ramp_mix(TYPICAL_RAMP),
-        draw=sim.draw_mix(TYPICAL_DRAW),
-        commander=run.deck["commander"],
-        games=run.games,
-        random_search=True,
-        cmdr_ability=run.cmdr_ability,
-    )
+    typical = _standard(run, sim)
     stats = [
         ("commander on turn", "cmdr_turn", "{:.2f}"),
         ("no spell T1-4", "no_spell_t1_t4", "{:.0%}"),
@@ -1303,6 +1338,202 @@ def _run_best_change(run: SimRun) -> None:
             ],
         },
     )
+
+
+def _plan_moves(run: SimRun, sim: SimModule) -> list[dict[str, Any]]:
+    """Returns the changes the plan may make, each one card at a time.
+
+    Each is {"cut": what goes (see health.cut_words), "add": the kind that
+    comes in: "lands", "spell" (a 2-mana spell) or a ramp or draw kind}.
+    Only changes the deck can make are listed: a cut the deck has cards
+    for, green ramp in a green deck.
+    """
+    deck = run.deck
+    spells = {cost: n for cost, n in (run.spell_curve or {}).items() if n}
+    ramp = {kind: n for kind, n in run.ramp_counts(sim).items() if n}
+    ramp.pop(sim.SOL, None)
+    cuts: dict[str, dict[str, Any]] = {}
+    if deck["lands"] > deck["tapped"]:
+        cuts["land"] = {"what": "land"}
+    if deck["tapped"] - deck["fetches"] >= PLAN_PAIR:
+        cuts["tapped"] = {"what": "tapped"}
+    if ramp:
+        kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))
+        cuts["ramp"] = {"what": "ramp", "kind": kind}
+    if spells:
+        common = max(spells, key=lambda mv: (spells[mv], -mv))
+        cuts["common"] = {"what": "spell", "cost": common}
+        priciest = max(spells)
+        if priciest >= 5:
+            cuts["priciest"] = {"what": "spell", "cost": priciest}
+    green = "G" in (deck.get("colors") or "")
+    pairs = [
+        ("land", "draw2"),
+        ("land", "engine"),
+        ("ramp", "engine"),
+        ("common", "engine"),
+        ("priciest", "spell"),
+        ("tapped", "lands"),
+        ("common", "lands"),
+        ("common", "rock"),
+        ("common", "dork" if green else ""),
+    ]
+    return [
+        {"cut": cuts[cut], "add": add}
+        for cut, add in pairs
+        if cut in cuts and add
+    ]
+
+
+def _planned(
+    run: SimRun, sim: SimModule, steps: list[tuple[dict[str, Any], int]]
+) -> dict[str, Any] | None:
+    """Returns _whole_deck's changes for a plan, or None if it can't be made.
+
+    Args:
+        run: The run.
+        sim: The curve engine.
+        steps: (move from _plan_moves, how many cards) pairs.
+    """
+    deck = run.deck
+    lands, tapped = deck["lands"], deck["tapped"]
+    curve = dict(run.spell_curve or {})
+    ramp, draw = run.ramp_counts(sim), run.draw_counts(sim)
+    for move, count in steps:
+        cut, add = move["cut"], move["add"]
+        if cut["what"] == "tapped":
+            # A tapped land swapped for an untapped one.
+            tapped -= count
+            continue
+        if cut["what"] == "land":
+            lands -= count
+        elif cut["what"] == "ramp":
+            ramp[cut["kind"]] -= count
+        else:
+            curve[cut["cost"]] = curve.get(cut["cost"], 0) - count
+        if add == "lands":
+            lands += count
+        elif add == "spell":
+            curve[2] = curve.get(2, 0) + count
+        elif add in ramp:
+            ramp[add] += count
+        else:
+            draw[add] += count
+    too_few = (
+        min([*curve.values(), *ramp.values(), 0]) < 0
+        or tapped < deck["fetches"]
+        or lands < tapped
+    )
+    if too_few:
+        return None
+    return {
+        "lands": lands,
+        "tapped": tapped,
+        "curve": curve,
+        "ramp": ramp,
+        "draw": draw,
+    }
+
+
+def _plans(
+    moves: list[dict[str, Any]],
+) -> list[list[tuple[dict[str, Any], int]]]:
+    """Returns every plan to try: each move alone, and every two together."""
+    plans = [[(move, size)] for move in moves for size in PLAN_SIZES]
+    for first, second in itertools.combinations(moves, 2):
+        # Cutting a land to add a land undoes itself.
+        undoes = (
+            first["add"] == "lands" and second["cut"]["what"] == "land"
+        ) or (second["add"] == "lands" and first["cut"]["what"] == "land")
+        if not undoes:
+            plans.append([(first, PLAN_PAIR), (second, PLAN_PAIR)])
+    return plans
+
+
+def _run_plan(run: SimRun) -> None:
+    """The few changes that bring the deck's vital signs closest to healthy.
+
+    Every plan from _plans is played whole, same shuffles as your deck, and
+    judged by health.shortfall against the videos' typical deck with your
+    commander. The value is how much of the shortfall the best plan closes;
+    like best-change, picking the best of many adds a little luck to it.
+    """
+    sim = run.load("curve", "curve")
+    standard = _standard(run, sim)
+    yours = _whole_deck(run, sim)
+    shortfall = health.shortfall(yours, standard)
+    tried: list[dict[str, Any]] = []
+    for plan in _plans(_plan_moves(run, sim)):
+        changes = _planned(run, sim, plan)
+        if changes is None:
+            continue
+        result = _whole_deck(run, sim, **changes)
+        tried.append(
+            {
+                "steps": [
+                    {"cut": move["cut"], "add": move["add"], "count": count}
+                    for move, count in plan
+                ],
+                "cards": sum(count for _, count in plan),
+                "shortfall": health.shortfall(result, standard),
+                "result": _pick(result, GAME_STATS),
+            }
+        )
+    # The healthiest plan; of plans about as healthy, the fewest cards.
+    tried.sort(
+        key=lambda plan: (
+            round(plan["shortfall"], 1),
+            plan["cards"],
+            -plan["result"]["spent_t1_t8"],
+        )
+    )
+    best = tried[:SHOWN_PLANS]
+    gain = shortfall - best[0]["shortfall"] if best else 0.0
+    healthy = sum(
+        health.status(sign, yours[sign.key], standard[sign.key])
+        == health.HEALTHY
+        for sign in health.SIGNS
+    )
+    answer = (
+        f"your deck: {healthy} of {len(health.SIGNS)} vital signs healthy "
+        f"(shortfall {shortfall:.2f}); "
+        + "; ".join(
+            " and ".join(
+                f"cut {step['count']} {_cut_name(step['cut'])} for "
+                f"{step['add']}"
+                for step in plan["steps"]
+            )
+            + f": shortfall {plan['shortfall']:.2f}"
+            for plan in best
+        )
+        + f" ({len(tried)} plans tried)"
+    )
+    run.add_row(
+        "plan",
+        "What few changes make your deck healthiest (its vital signs next "
+        "to the videos' typical deck)?",
+        answer,
+        gain,
+        value_label="shortfall from healthy, your deck minus the best plan",
+        details={
+            "standard": _pick(standard, GAME_STATS),
+            "yours": _pick(yours, GAME_STATS),
+            "shortfall": shortfall,
+            "worth": PLAN_WORTH,
+            "most_cards": max(*PLAN_SIZES, 2 * PLAN_PAIR),
+            "plans": best,
+            "tried": len(tried),
+        },
+    )
+
+
+def _cut_name(cut: dict[str, Any]) -> str:
+    """Names a plan's cut in the text report: "land", "rock", "3-drop"."""
+    if cut["what"] == "spell":
+        return f"{cut['cost']}-drop"
+    if cut["what"] == "ramp":
+        return str(cut["kind"])
+    return "tapped land" if cut["what"] == "tapped" else "land"
 
 
 def _run_slow_hand(run: SimRun) -> None:
@@ -1550,6 +1781,7 @@ RUNNERS: dict[str, Callable[[SimRun], None]] = {
     "your-deck": _run_your_deck,
     "land-sweep": _run_land_sweep,
     "best-change": _run_best_change,
+    "plan": _run_plan,
     "landsim": _run_landsim,
     "two-land-hand": _run_two_land_hand,
     "ramp": _run_ramp,

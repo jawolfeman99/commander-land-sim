@@ -45,6 +45,7 @@ from modules import (  # noqa: E402
     console,
     deckfile,
     decklinks,
+    health,
     html_report,
     legality,
     run_sims,
@@ -1592,6 +1593,135 @@ def sim_row(folder: str, details: dict[str, Any], **row: Any) -> dict[str, Any]:
     }
 
 
+def plan_cards(changes: dict[str, Any]) -> int:
+    """Returns how many cards a plan's deck has, lands to spells."""
+    return int(
+        changes["lands"]
+        + sum(changes["ramp"].values())
+        + sum(changes["draw"].values())
+        + sum(changes["curve"].values())
+    )
+
+
+def check_plan() -> int:
+    """Checks the plan sim and the vital signs. Returns how many failed.
+
+    Every plan keeps the deck's size and never cuts more of a kind than the
+    deck has; green ramp is tried only in a green deck; the plan's row
+    survives batches; and the vital signs' verdicts and the plan's card
+    names follow the rules in health.py.
+    """
+    checks: list[tuple[str, bool]] = []
+    for colors in ("G", "WU"):
+        deck = whole_deck_profile(colors=colors)
+        run = run_sims.new_run(deck, 100, lambda _: None)
+        sim = run.load("curve", "curve")
+        moves = run_sims._plan_moves(run, sim)
+        size = plan_cards(
+            {
+                "lands": deck["lands"],
+                "ramp": run.ramp_counts(sim),
+                "draw": run.draw_counts(sim),
+                "curve": run.spell_curve or {},
+            }
+        )
+        made = [
+            changes
+            for plan in run_sims._plans(moves)
+            if (changes := run_sims._planned(run, sim, plan)) is not None
+        ]
+        checks += [
+            (
+                f"{colors}: every plan keeps {size} cards",
+                bool(made)
+                and all(plan_cards(changes) == size for changes in made),
+            ),
+            (
+                f"{colors}: green ramp only in a green deck",
+                any(move["add"] == "dork" for move in moves) == (colors == "G"),
+            ),
+        ]
+    rows = run_sims.run_all(
+        whole_deck_profile(colors="G"),
+        games=400,
+        which=["plan"],
+        log=lambda _: None,
+        batches=2,
+        workers=1,
+    )
+    details = rows[0]["details"]
+    checks.append(
+        (
+            "the plan row survives batches",
+            bool(details.get("plans"))
+            and "idle_t2_t4" in details["yours"]
+            and isinstance(rows[0]["value"], float),
+        )
+    )
+    empty_hand = health.SIGNS[[s.key for s in health.SIGNS].index("empty_t8")]
+    entries: list[classify.Entry] = [
+        {"name": "Forest", "kind": "land", "mv": 0},
+        {"name": "Temple of Plenty", "kind": "land", "mv": 0, "tapped": True},
+        {"name": "Chromatic Lantern", "kind": "rock", "mv": 3},
+        {"name": "Arcane Signet", "kind": "rock", "mv": 2},
+    ]
+    benchmark = dict.fromkeys(health.SIGN_KEYS, 0.3)
+    checks += [
+        ("same as the benchmark is healthy",
+         health.status(empty_hand, 0.3, 0.3) == health.HEALTHY),
+        ("a little worse is worth a look",
+         health.status(empty_hand, 0.4, 0.3) == health.WATCH),
+        ("much worse needs work",
+         health.status(empty_hand, 0.6, 0.3) == health.WORK),
+        ("no shortfall at the benchmark",
+         health.shortfall(benchmark, benchmark) == 0.0),
+        ("a land cut names the basic",
+         health.cut_words({"what": "land"}, 2, entries)
+         == "2 basic lands (Forest)"),
+        ("a ramp cut names the priciest",
+         health.cut_words({"what": "ramp", "kind": "rock"}, 1, entries)
+         == "Chromatic Lantern (your priciest mana rock)"),
+        ("a ramp cut of the whole kind says so",
+         health.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
+         == "Arcane Signet and Chromatic Lantern (all your mana rocks)"),
+        ("examples leave out cards in the deck",
+         "Arcane Signet" not in health.add_words(
+             "rock", 2, "G", {"arcane signet"})),
+    ]  # fmt: skip
+    failures = 0
+    for label, passed in checks:
+        if not passed:
+            failures += 1
+            print(f"FAIL plan: {label}")
+    print(f"plan: {len(checks) - failures} of {len(checks)} right")
+    return failures
+
+
+def plan_row(worth: float) -> dict[str, Any]:
+    """Returns a made-up plan row: a deck that runs out of cards."""
+    benchmark = dict.fromkeys(run_sims.GAME_STATS, 0.2)
+    yours = {**benchmark, "empty_t8": 0.7}
+    after = {**benchmark, "empty_t8": 0.3}
+    steps = [
+        {"cut": {"what": "land"}, "add": "draw2", "count": 2},
+        {"cut": {"what": "tapped"}, "add": "lands", "count": 2},
+    ]
+    return sim_row(
+        "plan",
+        {
+            "standard": benchmark,
+            "yours": yours,
+            "shortfall": 4.0,
+            "worth": worth,
+            "most_cards": 4,
+            "tried": 10,
+            "plans": [
+                {"steps": steps, "cards": 4, "shortfall": 1.0, "result": after}
+            ],
+        },
+    )
+
+
 def check_report() -> int:
     """Checks report.html builds from any rows, with the right verdicts.
 
@@ -1634,6 +1764,24 @@ def check_report() -> int:
                 "<script" not in page and "<Odd>" not in page,
             )
         )
+    plan_page, no_plan_page = (
+        html_report.build(
+            "deck",
+            "deck.txt",
+            ["a line"],
+            [plan_row(worth)],
+            [*entries, {"name": "Forest", "kind": "land", "mv": 0}],
+            profile,
+            None,
+        )
+        for worth in (0.3, 9.0)
+    )
+    checks += [
+        ("the plan names a basic land", "basic lands (Forest)" in plan_page),
+        ("a sign that's off needs work", "Needs work" in plan_page),
+        ("a plan that helps little isn't made",
+         'id="plan"' in no_plan_page and "Forest)" not in no_plan_page),
+    ]  # fmt: skip
     checks += [
         ("a clear gain keeps", advice.keep_or_mulligan(hand) == "Keep"),
         ("a tiny gain is close", advice.keep_or_mulligan(close) == "Either"),
@@ -1732,6 +1880,7 @@ def main() -> None:
         + check_made_up_cards()
         + check_pairings()
         + check_brackets()
+        + check_plan()
         + check_report()
         + check_decks(cards, lists, args.update)
     )

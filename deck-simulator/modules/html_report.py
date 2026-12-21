@@ -1,9 +1,11 @@
 """Writes analyze.py's report as one web page, to open in any browser.
 
-The page is written for someone new to Commander: what the deck is made of,
-how its games go next to the benchmark deck, a short "What to try" list, each
-question the sims answer with a chart and a verdict in plain words, a
-glossary, and every card's kind. The sims' exact answers and the whole text
+The page is written for someone new to Commander. It opens with a short
+answer, the deck's five vital signs (modules/health.py) next to the
+benchmark deck, and a plan of card changes the sims tested; then what the
+sims can't judge, a one-line finding per topic, each question the sims
+answer with a chart and a verdict in plain words, a glossary, and every
+card's kind. The sims' exact answers and the whole text
 report are there too, folded away. It's a single file with no scripts and
 nothing fetched from the web, so it opens offline and can be sent to a
 friend; the charts (modules/charts.py) are drawn into it.
@@ -15,18 +17,20 @@ Typical use:
     )
 """
 
+import functools
 import html
 from collections.abc import Iterable
 from typing import Any
 
-from modules import advice, charts, classify
+from modules import advice, charts, classify, health
 
 STYLE = """
 /* Always dark (night mode), whatever the computer's setting. */
 :root { color-scheme: dark; --bg: #191919; --text: #efefef;
   --text-2: #9c9c9c; --line: #383838; --soft: #232323;
   --series-1: #338ced; --series-2: #e76624; --muted: #4c5157;
-  --good: #0aac23; --look: #fbb315; --try: #338ced; --close: #8a8a8a; }
+  --good: #0aac23; --look: #fbb315; --try: #338ced; --close: #8a8a8a;
+  --work: #ec5b5b; }
 html { background: var(--bg); }
 a { color: var(--series-1); }
 body { background: var(--bg); color: var(--text);
@@ -57,6 +61,18 @@ p { margin: 0.4rem 0 0.8rem; }
 .finding.try { border-color: var(--try); }
 .finding.look { border-color: var(--look); }
 .finding.good { border-color: var(--good); }
+.finding.work { border-color: var(--work); }
+.work .badge { color: var(--work); }
+.answer { border: 2px solid var(--line); border-radius: 8px;
+  font-size: 1.1rem; margin: 1rem 0; padding: 0.8rem 1rem; }
+.answer.good { border-color: var(--good); }
+.answer.look { border-color: var(--look); }
+.answer.work { border-color: var(--work); }
+.sign .question { color: var(--text-2); font-size: 0.92rem; }
+svg.chart .z-good { fill: var(--good); opacity: 0.35; }
+svg.chart .z-look { fill: var(--look); opacity: 0.35; }
+svg.chart .z-work { fill: var(--work); opacity: 0.35; }
+ol.plan li { margin: 0.45rem 0; }
 .finding p { margin: 0.2rem 0 0; }
 .finding.item { margin: 0.4rem 0; padding: 0.4rem 0.9rem; }
 .finding .more { margin-left: 0.6rem; white-space: nowrap; }
@@ -102,17 +118,17 @@ pre { background: var(--soft); border-radius: 6px; overflow-x: auto;
   padding: 1rem; white-space: pre-wrap; }
 """
 
-# The sims whose verdicts go in "What to try", in report order.
+# The sims whose verdicts go in "Findings by topic", in report order (the
+# health check covers how much your deck gets done).
 ADVICE_SIMS = [
     "land-sweep",
     "best-change",
-    "your-deck",
     "ramp",
     "card-draw",
     "bonus-01",
     "tapped",
 ]
-# Each verdict's topic in the "What to try" list, and the section that
+# Each verdict's topic in the "Findings by topic" list, and the section that
 # explains it.
 TOPICS = {
     "your-deck": ("how much your deck gets done", "How your games go"),
@@ -130,6 +146,12 @@ HAND_SIMS = [
     "five-lands",
     "missing-color",
 ]
+# A vital sign's status, as the page's CSS class for its color.
+SIGN_CLASS = {
+    health.HEALTHY: "good",
+    health.WATCH: "look",
+    health.WORK: "work",
+}
 # The swaps chart shows this many, best first.
 SHOWN_SWAPS = 8
 # Turns on the turn-by-turn charts.
@@ -263,10 +285,13 @@ def build(
     ]
     if profile:
         parts += _deck_line(profile)
+    parts += _short_answer(by_folder)
     parts += _intro(by_folder)
     if by_folder:
+        parts += _health_section(by_folder)
+        parts += _plan_section(by_folder, entries, profile)
+        parts += _limits_box()
         parts += _benchmark_box(by_folder)
-        parts += _tiles(by_folder)
         parts += _what_to_try(by_folder)
     parts += _card_checks(entries, profile, legality)
     if profile:
@@ -324,13 +349,299 @@ def _intro(rows: advice.Rows) -> list[str]:
     played = f"{games:,} times" if isinstance(games, int) else "many times"
     return [
         '<div class="intro"><p><strong>How to read this report.</strong> '
-        f"Each question below was answered by playing your deck {played} "
-        "on its own, with no opponents (a goldfish game), shuffled fresh "
-        "each time. The numbers are averages over those games. The main "
-        "measure is <em>mana spent by turn 8</em>: how much mana you used "
-        "casting spells in your first 8 turns. More means your deck got "
-        "more done. Words you might not know are in the "
+        f"The sims played your deck {played} on its own, with no opponents "
+        "(a goldfish game), shuffled fresh each time. That can't tell "
+        "whether your deck wins, but it can tell whether it runs smoothly: "
+        "whether you have lands, spells and cards to play when you need "
+        "them. Read it top down:</p><ul>"
+        '<li><a href="#health">Your deck\u2019s health</a>: five vital '
+        "signs, each checked against a plain, balanced deck.</li>"
+        '<li><a href="#plan">What to change</a>: the few card changes '
+        "that improve them most, tested by playing the changed deck.</li>"
+        "<li>Everything after that is the detail behind them, topic by "
+        "topic, with charts.</li></ul>"
+        "<p>Words you might not know are in the "
         '<a href="#glossary">glossary</a> at the end.</p></div>'
+    ]
+
+
+def _vitals(
+    rows: advice.Rows,
+) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """Returns (your deck's, the benchmark deck's) vital signs, if played."""
+    plan = rows.get("plan", {}).get("details")
+    if plan:
+        return plan["yours"], plan["standard"]
+    details = rows.get("your-deck", {}).get("details")
+    if details and all(sign.key in details["yours"] for sign in health.SIGNS):
+        return details["yours"], details["typical"]
+    return None
+
+
+def _statuses(
+    yours: dict[str, Any], benchmark: dict[str, Any]
+) -> list[tuple[health.Sign, str]]:
+    """Returns each vital sign with its status."""
+    return [
+        (sign, health.status(sign, yours[sign.key], benchmark[sign.key]))
+        for sign in health.SIGNS
+    ]
+
+
+def _names(words: list[str]) -> str:
+    """Joins words: "A", "A and B", "A, B and C"."""
+    if len(words) < 2:
+        return "".join(words)
+    return ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def _short_answer(rows: advice.Rows) -> list[str]:
+    """Returns the one-paragraph answer at the top of the page."""
+    vitals = _vitals(rows)
+    if vitals is None:
+        return []
+    statuses = _statuses(*vitals)
+    work = [sign.name.lower() for sign, s in statuses if s == health.WORK]
+    look = [sign.name.lower() for sign, s in statuses if s == health.WATCH]
+    healthy = len(statuses) - len(work) - len(look)
+    if not work and not look:
+        css = "good"
+        text = (
+            f"<strong>Your deck runs smoothly:</strong> all {len(statuses)} "
+            "vital signs are healthy. From here, changes are about your own "
+            "taste and plan for the game, which these sims can't judge."
+        )
+    else:
+        css = "work" if work else "look"
+        text = (
+            f"<strong>{healthy} of {len(statuses)} vital signs are "
+            "healthy.</strong>"
+        )
+        if work:
+            text += (
+                f" {_names(work).capitalize()} "
+                f"{'needs' if len(work) == 1 else 'need'} work."
+            )
+        if look:
+            text += f" {_names(look).capitalize()} could be better."
+        plan = _best_plan(rows)
+        if plan:
+            text += (
+                f" The plan below changes {plan['cards']} cards, and we "
+                "played it to check that it helps."
+            )
+    return [f'<div class="answer {css}">{text}</div>']
+
+
+def _health_section(rows: advice.Rows) -> list[str]:
+    """Returns "Your deck's health": each vital sign with its meter."""
+    vitals = _vitals(rows)
+    if vitals is None:
+        return []
+    yours, benchmark = vitals
+    parts = [
+        '<h2 id="health">Your deck\u2019s health</h2>',
+        '<p class="note">Five things that go wrong in real games. Each '
+        "meter shows your deck (the dot) next to the "
+        '<a href="#benchmark">benchmark deck</a> (the tick) with your '
+        "commander, on the same shuffles. Lower is better on every one. "
+        "Green is healthy, yellow worth a look, red needs work.</p>",
+    ]
+    for sign, status in _statuses(yours, benchmark):
+        icon, word = health.STATUS_LABELS[status]
+        mine, theirs = yours[sign.key], benchmark[sign.key]
+        healthy_to = theirs + sign.healthy
+        watch_to = theirs + sign.watch
+        # The track starts at zero (or near the benchmark for the
+        # commander's turn) and runs past both values.
+        start = 0.0 if sign.percent else max(0.0, theirs - 2 * sign.watch)
+        end = max(mine, watch_to) + (watch_to - start) * 0.35
+        if sign.percent:
+            end = min(end, 1.0)
+        zones = [
+            (start, healthy_to, "z-good"),
+            (healthy_to, watch_to, "z-look"),
+            (watch_to, max(end, watch_to + 0.01), "z-work"),
+        ]
+        text = (
+            f"Your deck: {health.show(sign, mine)}. Benchmark deck: "
+            f"{health.show(sign, theirs)}."
+        )
+        if status != health.HEALTHY:
+            text += f" What usually helps: {sign.fix}."
+        parts += [
+            f'<div class="finding sign {SIGN_CLASS[status]}">'
+            f'<span class="badge">{icon} {word}</span>'
+            f'<span class="title">{html.escape(sign.name)}</span>'
+            f'<div class="question">{html.escape(sign.question)}</div>',
+            charts.meter(
+                f"{sign.name}: your deck {health.show(sign, mine)}, "
+                f"benchmark deck {health.show(sign, theirs)}",
+                zones,
+                mine,
+                theirs,
+                functools.partial(health.show, sign),
+            ),
+            f"<p>{html.escape(text)}</p></div>",
+        ]
+    return parts
+
+
+def _best_plan(rows: advice.Rows) -> dict[str, Any] | None:
+    """Returns the plan worth making, or None if none helps enough."""
+    details = rows.get("plan", {}).get("details")
+    if not details or not details["plans"]:
+        return None
+    best: dict[str, Any] = details["plans"][0]
+    if details["shortfall"] - best["shortfall"] < details["worth"]:
+        return None
+    return best
+
+
+def _step_words(
+    step: dict[str, Any],
+    entries: list[classify.Entry],
+    profile: classify.Profile | None,
+) -> str:
+    """Says one step of a plan with real card names: what goes, what comes."""
+    count, cut, add = step["count"], step["cut"], step["add"]
+    gone = health.cut_words(cut, count, entries)
+    if cut["what"] == "tapped":
+        return f"Swap {gone} for lands that come in untapped, like basic lands."
+    have = {str(entry["name"]).lower() for entry in entries}
+    colors = str((profile or {}).get("colors") or "")
+    return (
+        f"Cut {gone}. Add {health.add_words(add, count, colors, have)} in "
+        f"{'its' if count == 1 else 'their'} place."
+    )
+
+
+def _short_step(step: dict[str, Any]) -> str:
+    """Says one step of a plan briefly: "2 lands for cards that draw 2"."""
+    count, cut, add = step["count"], step["cut"], step["add"]
+    if cut["what"] == "tapped":
+        return f"{count} tapped lands for untapped ones"
+    gone = {
+        "land": "lands",
+        "ramp": f"{cut.get('kind', 'ramp')}s",
+        "spell": f"{cut.get('cost')}-mana spells",
+    }[cut["what"]]
+    return f"{count} {gone} for {health.ADD_WORDS[add][1]}"
+
+
+def _plan_section(
+    rows: advice.Rows,
+    entries: list[classify.Entry],
+    profile: classify.Profile | None,
+) -> list[str]:
+    """Returns "What to change": the tested plan, step by step."""
+    details = rows.get("plan", {}).get("details")
+    vitals = _vitals(rows)
+    if not details or vitals is None:
+        return []
+    yours, benchmark = vitals
+    parts = ['<h2 id="plan">What to change</h2>']
+    best = _best_plan(rows)
+    if best is None:
+        if all(s == health.HEALTHY for _, s in _statuses(yours, benchmark)):
+            return [
+                *parts,
+                "<p>Nothing: every vital sign is healthy. Of "
+                f"{details['tried']} small changes the sims tried, none "
+                "made your deck clearly smoother.</p>",
+            ]
+        return [
+            *parts,
+            f"<p>The sims tried {details['tried']} changes of up to "
+            f"{details['most_cards']} cards, and none helped enough to "
+            "recommend. What's off may come from cards the sims can't see "
+            '(see <a href="#checks">Card checks</a>), or need a bigger '
+            "rebuild. The health section above says what usually helps "
+            "each vital sign.</p>",
+        ]
+    parts += [
+        "<p>The sims tried "
+        f"{details['tried']} small changes to your deck (up to "
+        f"{details['most_cards']} cards each) and played every one. This one "
+        "brought your vital signs closest to healthy:</p>",
+        '<ol class="plan">',
+        *(
+            f"<li>{html.escape(_step_words(step, entries, profile))}</li>"
+            for step in best["steps"]
+        ),
+        "</ol>",
+        '<p class="note">The sims see a card\u2019s cost and kind, not what '
+        "it does in your games, so pick the cards to cut yourself: keep "
+        "the ones your deck is built around. Make the change, then check "
+        "the deck again.</p>",
+        "<h3>What the plan does</h3>",
+    ]
+    after = best["result"]
+    table_rows = []
+    for sign in health.SIGNS:
+        cells = [sign.name]
+        for values in (yours, after):
+            status = health.status(sign, values[sign.key], benchmark[sign.key])
+            icon, word = health.STATUS_LABELS[status]
+            cells.append(
+                f"{health.show(sign, values[sign.key])} ({icon} {word})"
+            )
+        cells.append(health.show(sign, benchmark[sign.key]))
+        table_rows.append(cells)
+    table_rows.append(
+        [
+            "Mana spent by turn 8 (higher is better)",
+            f"{yours['spent_t1_t8']:.1f}",
+            f"{after['spent_t1_t8']:.1f}",
+            f"{benchmark['spent_t1_t8']:.1f}",
+        ]
+    )
+    head = "".join(
+        f"<th>{name}</th>"
+        for name in (
+            "Vital sign",
+            "Your deck now",
+            "With the plan",
+            "Benchmark",
+        )
+    )
+    body = "".join(
+        f"<tr><td>{html.escape(cells[0])}</td>"
+        + "".join(f'<td class="num">{html.escape(c)}</td>' for c in cells[1:])
+        + "</tr>"
+        for cells in table_rows
+    )
+    parts.append(f"<table><tr>{head}</tr>{body}</table>")
+    others = details["plans"][1:]
+    if others:
+        parts += [
+            '<p class="note">Other changes that work about as well: '
+            + "; ".join(
+                html.escape(" and ".join(_short_step(s) for s in p["steps"]))
+                for p in others
+            )
+            + ".</p>"
+        ]
+    return parts
+
+
+def _limits_box() -> list[str]:
+    """Returns the box on what these sims can't judge."""
+    return [
+        '<div class="intro"><p><strong>What this report can\u2019t tell '
+        "you.</strong> The sims play every card by its cost and kind (a "
+        "land, ramp, card draw or another spell), alone, with no "
+        "opponents. So they can't judge:</p><ul>"
+        "<li>whether your deck <em>wins</em>: its threats, removal, "
+        "combos and how they work together;</li>"
+        "<li>how strong your deck is next to the decks at your table, or "
+        "which bracket it really belongs in;</li>"
+        "<li>what a card does beyond its kind: a creature that draws a "
+        "card is just \u201ccard draw\u201d here.</li></ul>"
+        "<p>A healthy deck here is one that sets up smoothly, which every "
+        "good deck needs. Whether it does the right things once it's set "
+        "up is for you, your playgroup, or a guide like EDHREC to judge."
+        "</p></div>"
     ]
 
 
@@ -367,57 +678,12 @@ def _benchmark_box(rows: advice.Rows) -> list[str]:
     ]
 
 
-def _tile(what: str, big: str, versus: str) -> str:
-    """Returns one headline number."""
-    return (
-        f'<div class="tile"><div class="what">{html.escape(what)}</div>'
-        f'<div class="big">{html.escape(big)}</div>'
-        f'<div class="vs">{html.escape(versus)}</div></div>'
-    )
-
-
-def _tiles(rows: advice.Rows) -> list[str]:
-    """Returns the "At a glance" numbers: yours next to the benchmark deck."""
-    details = rows.get("your-deck", {}).get("details")
-    if not details:
-        return []
-    yours, typical = details["yours"], details["typical"]
-    return [
-        "<h2>At a glance</h2>",
-        '<div class="tiles">',
-        _tile(
-            "Commander comes down",
-            f"turn {yours['cmdr_turn']:.1f}",
-            f"benchmark: turn {typical['cmdr_turn']:.1f}",
-        ),
-        _tile(
-            "Mana spent by turn 8",
-            f"{yours['spent_t1_t8']:.1f}",
-            f"benchmark: {typical['spent_t1_t8']:.1f}",
-        ),
-        _tile(
-            "Stuck on 2 lands on turn 4",
-            f"{yours['stuck_t4']:.0%}",
-            f"of games; benchmark: {typical['stuck_t4']:.0%}",
-        ),
-        _tile(
-            "Empty hand by turn 8",
-            f"{yours['empty_t8']:.0%}",
-            f"of games; benchmark: {typical['empty_t8']:.0%}",
-        ),
-        "</div>",
-        '<p class="note">Averages over every game played. '
-        '"Benchmark" is the <a href="#benchmark">benchmark deck</a> '
-        "explained above.</p>",
-    ]
-
-
 def _finding(finding: advice.Finding, anchor: str = "") -> str:
     """Returns one verdict: its status (icon and word), title and text.
 
     Args:
         finding: The verdict.
-        anchor: The box's id, for the "What to try" list to link to.
+        anchor: The box's id, for the "Findings by topic" list to link to.
     """
     icon, word = advice.STATUS_LABELS[finding["status"]]
     id_ = f' id="{anchor}"' if anchor else ""
@@ -435,7 +701,7 @@ def _anchor(folder: str) -> str:
 
 
 def _what_to_try(rows: advice.Rows) -> list[str]:
-    """Returns the "What to try" checklist.
+    """Returns the "Findings by topic" checklist.
 
     Things to change come first, one line each, linked to the section that
     explains them; what looks good, or is too close to call, is one line
@@ -453,10 +719,9 @@ def _what_to_try(rows: advice.Rows) -> list[str]:
     ]
     act.sort(key=lambda item: advice.STATUS_ORDER.index(item[1]["status"]))
     parts = [
-        "<h2>What to try</h2>",
-        '<p class="note">The short list. Each links to its section, which '
-        "explains it with a chart. Change one thing at a time and check the "
-        "deck again.</p>",
+        "<h2>Findings by topic</h2>",
+        '<p class="note">What each sim found, in one line. Each links to '
+        "its section, which explains it with a chart.</p>",
     ]
     for folder, finding in act:
         icon, word = advice.STATUS_LABELS[finding["status"]]
@@ -519,7 +784,7 @@ def _card_checks(
             f"<li>Your commander: {html.escape(note)}</li>" for note in notes
         ]
         parts.append("</ul>")
-    return ["<h2>Card checks</h2>", *parts] if parts else []
+    return ['<h2 id="checks">Card checks</h2>', *parts] if parts else []
 
 
 def _legality(legal: dict[str, Any]) -> list[str]:

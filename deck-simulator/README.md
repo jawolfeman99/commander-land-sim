@@ -69,12 +69,16 @@ It looks up every card on Scryfall (only the first time; then the cards are cach
 draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw,
 your commander, same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
 spell or your most common cost for a land, a rock, a mana creature, land ramp, a draw-two or a draw engine) to find
-the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". Then it runs the list through every sim in the project folder above this one, each
-asking the question from its video.
+the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50
+small plans of up to 4 card changes (2 lands for draw spells, 2 tapped lands for untapped ones, and so on, alone or two
+together) and keeps the one that brings your deck's five vital signs closest to healthy. Then it runs the list through
+every sim in the project folder above this one, each asking the question from its video.
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
-next to a file you name. Start with `report.html`, which opens in your browser: your deck's key numbers next to a
-benchmark deck's, a "What to try" list (each item marked Try this, Worth a look, Looks good or Too close to call),
-then charts for your mana curve, your games turn by turn, your land count, your commander, the best one-card swaps
+next to a file you name. Start with `report.html`, which opens in your browser. It opens with a one-line answer and
+your deck's health: five vital signs (a fast start, enough lands, the commander on time, cards to play, mana put to
+use), each marked Healthy, Worth a look or Needs work next to the benchmark deck. Then comes "What to change", the
+tested plan with the real cards to cut and examples to add, and what the sims can't judge (whether the deck wins).
+After those: a one-line finding per topic, then charts for your mana curve, your games turn by turn, your land count, your commander, the best one-card swaps
 and which opening hands to keep, with a glossary at the end. `report.txt` holds the same answers as plain text. The sorting uses the cards' rules text, so check
 `classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
 text file and add `--overrides thatfile.txt` (it's used for every deck in the run), or fix one card on the command

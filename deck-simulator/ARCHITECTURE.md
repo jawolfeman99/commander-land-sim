@@ -56,11 +56,15 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 6. **Running the sims** (`modules/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's
    settings and its result into one report row. The first three rows play the deck itself on `curve.py`: next to the
    videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
-   find the one that helps most. The rest ask each video's question.
+   find the one that helps most. The fourth, `plan`, plays about 50 plans of up to 4 card changes and keeps the one
+   that brings the deck's vital signs (`modules/health.py`) closest to healthy; it plays a quarter of the games
+   (`SHARES`), since it plays so many decks. The rest ask each video's question.
 7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
    Each sim's row carries a `details` dict (its numbers for the charts; left out of `sims.csv`). `modules/advice.py`
    turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
    it beats its margin of error and half a mana), and `modules/charts.py` draws inline SVG charts from the details.
+   The page opens with the vital signs and the plan: `modules/health.py` says what each sign measures, when it's
+   healthy (next to the benchmark deck, by a set margin), and which real cards a plan cuts.
 
 ### Batches and the margin of error
 
