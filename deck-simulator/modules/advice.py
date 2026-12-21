@@ -34,6 +34,8 @@ SMALL_MANA = 0.5
 # Running out of cards: an empty hand by turn 8 in more games than the
 # benchmark deck by this much is worth a look.
 MORE_EMPTY = 0.05
+# Turns sooner the commander must come out for the ramp verdict to say so.
+SOONER = 0.05
 # Your commander on curve: cast by the turn its cost says in at least this
 # share of games looks good.
 ON_CURVE = 0.6
@@ -218,13 +220,29 @@ def _ramp(row: dict[str, Any], rows: Rows) -> Finding:
         )
     gain = yours["spent_t1_t8"] - half["spent_t1_t8"]
     sooner = half["cmdr_turn"] - yours["cmdr_turn"]
+    more = "more" if gain >= 0 else "less"
+    commander = (
+        f"bring your commander out {sooner:.1f} turns sooner"
+        if sooner >= SOONER
+        else "don't bring your commander out any sooner"
+    )
     text = (
         f"Next to half as many ({details['half']}), your {count} ramp cards "
-        f"add {gain:.1f} mana spent on spells by turn 8 and bring your "
-        f"commander out {sooner:.1f} turns sooner."
+        f"mean {abs(gain):.1f} {more} mana spent on spells by turn 8, and "
+        f"{commander}."
     )
-    if is_clear(gain, row.get("margin"), SMALL_MANA) and gain > 0:
+    clear = is_clear(gain, row.get("margin"), SMALL_MANA)
+    if clear and gain > 0:
         return _finding(GOOD, "Your ramp pulls its weight", text)
+    if clear:
+        return _finding(
+            LOOK,
+            "You may have more ramp than your deck can use",
+            text + " Each ramp card takes the place of a spell, and the "
+            "extra mana only helps if you have spells to spend it on. "
+            "Trying a few of your ramp cards as card draw or spells may "
+            "help, more so with a cheap commander.",
+        )
     return _finding(
         LOOK,
         "Your ramp makes little difference",

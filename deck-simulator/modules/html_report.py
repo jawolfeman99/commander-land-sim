@@ -58,6 +58,9 @@ p { margin: 0.4rem 0 0.8rem; }
 .finding.look { border-color: var(--look); }
 .finding.good { border-color: var(--good); }
 .finding p { margin: 0.2rem 0 0; }
+.finding.item { margin: 0.4rem 0; padding: 0.4rem 0.9rem; }
+.finding .more { margin-left: 0.6rem; white-space: nowrap; }
+.finding[id] { scroll-margin-top: 1rem; }
 .badge { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em;
   margin-right: 0.5rem; text-transform: uppercase; }
 .try .badge { color: var(--try); }
@@ -109,6 +112,17 @@ ADVICE_SIMS = [
     "bonus-01",
     "tapped",
 ]
+# Each verdict's topic in the "What to try" list, and the section that
+# explains it.
+TOPICS = {
+    "your-deck": ("how much your deck gets done", "How your games go"),
+    "land-sweep": ("land count", "Lands"),
+    "best-change": ("one-card swaps", "One-card swaps"),
+    "ramp": ("ramp", "Ramp and card draw"),
+    "card-draw": ("card draw", "Ramp and card draw"),
+    "bonus-01": ("commander timing", "Your commander"),
+    "tapped": ("tapped lands", "Ramp and card draw"),
+}
 HAND_SIMS = [
     "two-land-hand",
     "slow-hand",
@@ -398,29 +412,81 @@ def _tiles(rows: advice.Rows) -> list[str]:
     ]
 
 
-def _finding(finding: advice.Finding) -> str:
-    """Returns one verdict: its status (icon and word), title and text."""
+def _finding(finding: advice.Finding, anchor: str = "") -> str:
+    """Returns one verdict: its status (icon and word), title and text.
+
+    Args:
+        finding: The verdict.
+        anchor: The box's id, for the "What to try" list to link to.
+    """
     icon, word = advice.STATUS_LABELS[finding["status"]]
+    id_ = f' id="{anchor}"' if anchor else ""
     return (
-        f'<div class="finding {finding["status"]}">'
+        f'<div class="finding {finding["status"]}"{id_}>'
         f'<span class="badge">{icon} {word}</span>'
         f'<span class="title">{html.escape(finding["title"])}</span>'
         f"<p>{html.escape(finding['text'])}</p></div>"
     )
 
 
+def _anchor(folder: str) -> str:
+    """Returns the id of a sim's verdict box in its section."""
+    return f"verdict-{folder}"
+
+
 def _what_to_try(rows: advice.Rows) -> list[str]:
-    """Returns every verdict, things to try first."""
-    found = advice.findings(rows, ADVICE_SIMS)
+    """Returns the "What to try" checklist.
+
+    Things to change come first, one line each, linked to the section that
+    explains them; what looks good, or is too close to call, is one line
+    of linked topics each.
+    """
+    found = [
+        (folder, finding)
+        for folder in ADVICE_SIMS
+        if (finding := advice.verdict(folder, rows)) is not None
+    ]
     if not found:
         return []
-    return [
-        "<h2>What to try</h2>",
-        '<p class="note">Each comes from one of the questions below, '
-        "where the charts show the numbers. Change one thing at a time "
-        "and check the deck again.</p>",
-        *(_finding(finding) for finding in found),
+    act = [
+        item for item in found if item[1]["status"] in (advice.TRY, advice.LOOK)
     ]
+    act.sort(key=lambda item: advice.STATUS_ORDER.index(item[1]["status"]))
+    parts = [
+        "<h2>What to try</h2>",
+        '<p class="note">The short list. Each links to its section, which '
+        "explains it with a chart. Change one thing at a time and check the "
+        "deck again.</p>",
+    ]
+    for folder, finding in act:
+        icon, word = advice.STATUS_LABELS[finding["status"]]
+        section = TOPICS[folder][1]
+        parts.append(
+            f'<div class="finding item {finding["status"]}">'
+            f'<span class="badge">{icon} {word}</span>'
+            f'<span class="title">{html.escape(finding["title"])}</span>'
+            f'<a class="more" href="#{_anchor(folder)}">'
+            f"{html.escape(section)} \u2193</a></div>"
+        )
+    if not act:
+        parts.append(
+            "<p>Nothing stands out to change: your deck sets up about as "
+            "well as the benchmark deck or better.</p>"
+        )
+    for status in (advice.GOOD, advice.CLOSE):
+        topics = [
+            f'<a href="#{_anchor(folder)}">{html.escape(TOPICS[folder][0])}</a>'
+            for folder, finding in found
+            if finding["status"] == status
+        ]
+        if topics:
+            icon, word = advice.STATUS_LABELS[status]
+            parts.append(
+                f'<div class="finding item {status}">'
+                f'<span class="badge">{icon} {word}</span>'
+                f"{', '.join(topics)}</div>"
+            )
+    return parts
 
 
 def _card_checks(
@@ -498,7 +564,7 @@ def _verdict(folder: str, rows: advice.Rows) -> list[str]:
     if finding is None:
         return []
     sure = advice.how_sure(rows[folder])
-    return [_finding(finding)] + (
+    return [_finding(finding, _anchor(folder))] + (
         [f'<p class="sure">{html.escape(sure)}</p>'] if sure else []
     )
 
