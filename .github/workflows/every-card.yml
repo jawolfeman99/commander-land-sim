@@ -1,7 +1,10 @@
 # Once a week, downloads every Commander-legal card from Scryfall and reads
-# each one the way analyze.py does. It fails only if a card makes the code
-# crash, so a new set that breaks the sorter shows up here before it breaks
-# someone's deck. Wordings the code can't read yet are listed in the log.
+# each one the way analyze.py does. The crash check fails only if a card makes
+# the code crash, so a new set that breaks the sorter shows up here before it
+# breaks someone's deck. Wordings the code can't read yet are listed in the
+# log. The pinned check fails if Scryfall reworded a card the tests pin and the
+# new wording sorts differently (the tests would still pass on the old copy),
+# or a pinned card is gone; the run's summary page lists them.
 name: every card
 
 on:
@@ -26,3 +29,8 @@ jobs:
       - name: Read every card (downloads them, a few minutes)
         working-directory: deck-simulator
         run: python tests/every_card.py --download --crash-check
+      - name: Compare the pinned test cards with the new wording
+        # Runs even if the crash check failed: it reads the same download.
+        if: ${{ !cancelled() }}
+        working-directory: deck-simulator
+        run: python tests/every_card.py --pinned-check

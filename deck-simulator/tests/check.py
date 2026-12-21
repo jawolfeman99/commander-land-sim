@@ -21,8 +21,10 @@ spell, so a rule change that re-sorts cards outside the test decks shows up
 here too. The popular cards (popular_cards.json: 2,973 cards, EDHREC's
 most-played cards and every land and mana artifact it lists) are compared
 with expected/popular.tsv the same way; their sorting was checked by hand,
-so a change that moves one is either a fix or a new bug. To check every card
-in the game, use every_card.py.
+so a change that moves one is either a fix or a new bug. The cards in
+judgments.tsv were sorted a certain way on purpose: one that moves fails with
+the reason it was decided, and --update leaves that file alone. To check
+every card in the game, use every_card.py.
 """
 
 import argparse
@@ -49,6 +51,7 @@ from modules import (  # noqa: E402
     console,
     deckfile,
     decklinks,
+    explain,
     health,
     html_report,
     legality,
@@ -57,7 +60,7 @@ from modules import (  # noqa: E402
     scryfall,
     staging,
 )
-from tests import card_rows  # noqa: E402
+from tests import card_rows, every_card  # noqa: E402
 
 DECKS = os.path.join(HERE, "decks")
 EXPECTED = os.path.join(HERE, "expected")
@@ -74,6 +77,10 @@ COVERAGE_EXPECTED = os.path.join(EXPECTED, "coverage.tsv")
 # mana artifacts it lists (2026-12-20). A land's line names its flags:
 # "land tapped fetch".
 POPULAR = os.path.join(HERE, "popular_cards.json")
+# Cards sorted a certain way on purpose, with the reason (judgments.tsv), and
+# the data of those no other pinned file holds.
+JUDGMENTS = os.path.join(HERE, "judgments.tsv")
+JUDGED = os.path.join(HERE, "judged_cards.json")
 POPULAR_EXPECTED = os.path.join(EXPECTED, "popular.tsv")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
@@ -1366,7 +1373,7 @@ def check_failure_paths() -> int:
         checked.append(deck.source)
 
     saved = analyze.parse_args, analyze.plan_decks, analyze.check_deck
-    analyze.parse_args = argparse.Namespace
+    analyze.parse_args = lambda: argparse.Namespace(explain=[])
     analyze.plan_decks = plan_decks
     analyze.check_deck = check_deck
     output = io.StringIO()
@@ -1896,6 +1903,201 @@ def check_pair_abilities() -> int:
     return failures
 
 
+# Made-up cards and what analyze.py --explain must say about each:
+# (name, type line, mana value, rules text, colors it makes, lines it must
+# have, each the start of a line once stripped).
+EXPLAIN_CASES = [
+    (
+        "Draw Two",
+        "Instant",
+        2,
+        "Draw two cards.",
+        [],
+        ["Sorted as: draw2", "What the sims don't play: nothing"],
+    ),
+    # A one-shot draw in combat isn't counted, and --explain points at it.
+    (
+        "Combat Insight",
+        "Instant",
+        3,
+        "Whenever target creature deals combat damage to a player this turn, "
+        "draw that many cards.",
+        [],
+        ["Sorted as: spell", "Its text mentions card draw"],
+    ),
+    (
+        "Slow Grove",
+        "Land",
+        0,
+        "This land enters tapped.\n{T}: Add {G}.",
+        ["G"],
+        ["Sorted as: land tapped", "Colors it makes: G"],
+    ),
+    (
+        "Lone Partner",
+        "Legendary Creature \u2014 Elf",
+        3,
+        "Partner\nAt the beginning of your upkeep, draw a card.",
+        [],
+        ["As a commander:", "pairs with: partner", "ability the sims play:"],
+    ),
+]
+
+
+def check_explain() -> int:
+    """Checks what --explain says about made-up cards. Returns failures."""
+    failures = 0
+    for name, type_line, mana_value, text, colors, wanted in EXPLAIN_CASES:
+        card = made_up_card(name, type_line, mana_value, text)
+        card["produced_mana"] = colors
+        lines = [line.strip() for line in explain.card_lines(card)]
+        missing = [
+            want
+            for want in wanted
+            if not any(line.startswith(want) for line in lines)
+        ]
+        if missing:
+            failures += 1
+            print(f"FAIL explain {name!r}: no line starting {missing}")
+    print(
+        f"explain: {len(EXPLAIN_CASES) - failures} of {len(EXPLAIN_CASES)} "
+        "right"
+    )
+    return failures
+
+
+def check_pinned_check() -> int:
+    """Checks every_card.py's weekly rewording check on made-up cards.
+
+    A card reworded the same way passes, one whose new wording sorts
+    differently fails, and so does a pinned card that's gone.
+
+    Returns:
+        1 if the check got any of them wrong, else 0.
+    """
+    land = made_up_card(
+        "Grove", "Land", 0, "This land enters tapped.\n{T}: Add {G}."
+    )
+    land["produced_mana"] = ["G"]
+    value = made_up_card(
+        "Scout",
+        "Creature \u2014 Elf",
+        3,
+        "When this creature enters the battlefield, draw a card.",
+    )
+    gone = made_up_card("Old Name", "Instant", 1, "Draw a card.")
+    fresh = {
+        "Grove": dict(land, oracle_text="{T}: Add {G}."),
+        "Scout": dict(
+            value, oracle_text="When this creature enters, draw a card."
+        ),
+    }
+    pinned = {
+        name: every_card.pinned_copy(card)
+        for name, card in (
+            ("Grove", land),
+            ("Scout", value),
+            ("Old Name", gone),
+        )
+    }
+    saved_pinned = every_card.PINNED
+    summary = os.environ.pop("GITHUB_STEP_SUMMARY", None)
+    out = io.StringIO()
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "pinned.json")
+        with open(path, "w", encoding="utf-8") as saved:
+            json.dump(pinned, saved)
+        every_card.PINNED = (path,)
+        try:
+            with contextlib.redirect_stdout(out):
+                failed = every_card.pinned_check(
+                    {
+                        name: every_card.pinned_copy(card)
+                        for name, card in fresh.items()
+                    }
+                )
+        finally:
+            every_card.PINNED = saved_pinned
+            if summary is not None:
+                os.environ["GITHUB_STEP_SUMMARY"] = summary
+    report = out.getvalue()
+    expected = [
+        "Grove (pinned.json): land tapped G -> land G",
+        "Not in the download",
+        "Old Name (pinned.json)",
+        "sorted the same (1)",
+        "Scout (pinned.json)",
+        "1 sorted differently, 1 reworded the same way, 1 gone",
+    ]
+    missing = [part for part in expected if part not in report]
+    if failed != 1 or missing:
+        print(f"FAIL pinned check: exit {failed}, missing {missing}")
+        print(report)
+        return 1
+    print("pinned check: a rewording, a move and a gone card all caught")
+    return 0
+
+
+def read_judgments() -> list[list[str]]:
+    """Reads judgments.tsv: [card, how it sorts, note, why] for each line."""
+    with open(JUDGMENTS, encoding="utf-8") as judged:
+        return [
+            line.rstrip("\n").split("\t")
+            for line in judged
+            if line.strip() and not line.startswith("#")
+        ]
+
+
+def check_judgments() -> int:
+    """Checks the cards sorted a certain way on purpose (judgments.tsv).
+
+    A card that sorts differently fails with the reason it was decided, so
+    a rule fix can't quietly undo a judgment call.
+
+    Returns:
+        How many failed.
+    """
+    cards: dict[str, scryfall.Card] = {}
+    for path in (COVERAGE, POPULAR, JUDGED):
+        with open(path, encoding="utf-8") as saved:
+            cards.update(json.load(saved))
+    judgments = read_judgments()
+    failures = 0
+    for fields in judgments:
+        if len(fields) != 4:
+            failures += 1
+            print(f"FAIL judgments.tsv: not 4 tab-separated columns: {fields}")
+            continue
+        name, decided, note, why = fields
+        if name not in cards:
+            failures += 1
+            print(
+                f"FAIL judgment {name!r}: no card data; run python "
+                "tests/every_card.py --save-judged"
+            )
+            continue
+        row = card_rows.card_row(cards[name])
+        got_note = row.split("\t")[1]
+        wrong = []
+        if card_rows.short(row) != decided:
+            wrong.append(f"sorts as {card_rows.short(row)}, not {decided}")
+        if note == "none" and got_note:
+            wrong.append(f"has a note ({got_note})")
+        elif note not in ("", "none") and not got_note.startswith(note):
+            wrong.append(f"note is {got_note or 'none'!r}, not {note!r}...")
+        if wrong:
+            failures += 1
+            print(
+                f"FAIL judgment {name!r}: {'; '.join(wrong)}. Decided on "
+                f"purpose: {why}"
+            )
+    print(
+        f"judgments: {len(judgments) - failures} of {len(judgments)} sorted "
+        "as decided"
+    )
+    return failures
+
+
 def check_pairings() -> int:
     """Checks the made-up commander pairs. Returns how many failed."""
     failures = 0
@@ -2249,6 +2451,9 @@ def main() -> None:
         + check_made_up_cards()
         + check_pairings()
         + check_pair_abilities()
+        + check_explain()
+        + check_pinned_check()
+        + check_judgments()
         + check_brackets()
         + check_plan()
         + check_report()

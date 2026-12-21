@@ -127,6 +127,12 @@ def show(line: str) -> str:
     )
 
 
+def short(line: str) -> str:
+    """Shows how a card sorts, without its note: "land tapped WU"."""
+    kind, _, _, colors = [*line.split("\t"), "", "", ""][:4]
+    return kind + (f" {colors}" if colors else "")
+
+
 def what_moved(before: str, after: str) -> str:
     """Names what changed between two lines: "rock -> spell", "note", ..."""
     was, now = before.split("\t"), after.split("\t")

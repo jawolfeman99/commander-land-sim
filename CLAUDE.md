@@ -18,8 +18,8 @@ without it). `python -m pip install -e .` in `deck-simulator/` (editable only: a
 folders in place) adds a `commander-sim` command for analyze.py. Tests: `tests/check.py` (decklist reader and card sorter; `every_card.py` for every card, online),
 `tests/engines.py` (every episode's exact numbers), `tests/fuzz.py` (junk input). GitHub Actions
 (`.github/workflows/checks.yml`) runs them with the style checks and the web port's check on every push, on Linux
-and Windows, Python 3.10 and 3.13; `.github/workflows/every-card.yml` runs `every_card.py --crash-check` every
-Monday. Lint and type settings are in `deck-simulator/pyproject.toml` (see "Code style").
+and Windows, Python 3.10 and 3.13; `.github/workflows/every-card.yml` runs `every_card.py --crash-check` and
+`--pinned-check` (a pinned test card Scryfall reworded and now sorts differently, or that's gone) every Monday. Lint and type settings are in `deck-simulator/pyproject.toml` (see "Code style").
 
 ## Commands
 
@@ -41,6 +41,8 @@ python analyze.py --paste                                 # a pasted list (ends 
 python tests/check.py                                    # did a modules/ change re-sort the test decks?
 python tests/every_card.py --baseline               # before a sorter change; then without, after (online)
 python tests/every_card.py --crash-check            # every card read without a crash (CI: weekly, online)
+python tests/every_card.py --pinned-check           # did Scryfall reword a pinned card? (CI: weekly; --refresh-pinned)
+python analyze.py --explain "Card Name"              # how the sorter reads one card and why (modules/explain.py)
 python tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tests/fuzz.py                                # junk decklists: the readers never crash or hang
 python tests/engines.py                             # every episode sim still plays the same games?
@@ -144,7 +146,10 @@ fix that moves cards outside the test decks shows up, and the popular cards (`te
 a change that moves a popular card is a fix to read or a bug. No copy of every card is committed (new sets keep coming):
 `tests/every_card.py` downloads them into gitignored `tests/every_card/`; run it with `--baseline`
 before a `classify.py` change and plain after to see every card it moved, and `--pick-coverage` (then
-`check.py --update`) when a new set brings a new kind of card. Commander eligibility matches Scryfall's
+`check.py --update`) when a new set brings a new kind of card. Cards sorted a certain way on purpose (a judgment
+call, not an obvious answer) go in `tests/judgments.tsv` with the reason: `check.py` fails with that reason if one
+moves, and `--update` never rewrites it (`every_card.py --save-judged` pins the data of one no other file holds, in
+`judged_cards.json`). Commander eligibility matches Scryfall's
 `is:commander` (legendary Vehicles and Spacecraft count since 2025; meld results don't). `tag_check.py` lists where
 the sorter and Scryfall's community tags disagree; the tags count looting and opponents' draws, so read, don't obey.
 Commanders that change deck building (the Rulebreakers) go through `classify.deck_rules`, which reads the rule

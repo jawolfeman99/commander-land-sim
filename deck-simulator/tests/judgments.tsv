@@ -1,0 +1,38 @@
+# Cards sorted a certain way on purpose, and why.
+#
+# check.py fails if one of these sorts differently, and prints the reason, so
+# a later rule fix can't quietly undo a decision. If a fix moves one, rethink
+# the reason: change the line only if the reason no longer holds (check.py
+# --update doesn't touch this file).
+#
+# Columns, tab-separated: the card; how it sorts (its kind, then a land's
+# flags and colors, as check.py shows them: "land tapped WUBRG"); its note
+# ("none" for no note, or how the note starts; empty to not check it); why,
+# and the day it was decided. Each card's data is in coverage_cards.json,
+# popular_cards.json or judged_cards.json (python tests/every_card.py
+# --save-judged adds a new card's).
+Thrill of Possibility	draw2	none	A discard paid to draw counts at full value: the sims have no card worth less than a draw, and the card thrown away is often a spare land. (2026-12-20)
+Cathartic Reunion	draw3	none	Like Thrill of Possibility: discarding two to draw three counts as drawing three. (2026-12-20)
+Abandon Attachments	spell	none	"You may discard a card. If you do, draw two" is read as rummaging (trading a card for two), not draw; Thrill of Possibility's discard is a cost of the spell instead. (2026-12-20)
+Wheel of Fortune	spell	none	Wheels refill your hand after throwing it away, so they aren't counted as draw. (2026-12-20)
+Windfall	spell	none	Like Wheel of Fortune. (2026-12-20)
+Faithless Looting	spell	none	Looting draws, then discards as many or more: no cards ahead, so not draw. (2026-12-20)
+Atraxa, Grand Unifier	spell	none	Its one-time reveal of ten cards isn't counted: no kind the sims have fits a 7-mana creature that draws several cards once. (2026-12-20)
+Land Tax	spell	none	It finds lands only while an opponent has more lands than you, and the sims play without opponents. (2026-12-20)
+Razorverge Thicket	land WG	none	Fast lands enter tapped only from your fourth land on, when one tapped land costs little: counted untapped. (2026-12-20)
+Turbulent Wilderness	land UG	none	Your opponents control eight lands by about turn 3 of a four-player game, so it's counted untapped. (2026-12-20)
+Frostboil Snarl	land UR	none	Lands that enter untapped when a condition holds (Snarls, check lands, shock lands) are counted untapped: in most games it holds. (2026-12-21)
+Sol Talisman	sol	costs 0 and adds 2	Suspend 3 brings it in three turns late, but it's played as Sol Ring: generous, and the note says so. (2026-12-20)
+Flywheel Racer	rock	none	It taps for mana only while crewed into a creature; played as a rock: generous. (2026-12-20)
+Tablet of Compleation	rock	none	It makes mana only after two turns of oil counters; played as a rock: generous. (2026-12-20)
+Gilded Lotus	spell	makes mana in a way the sims don't play	A five-mana rock comes down after the turns where ramp matters, so it's a plain spell, with a note. (2026-12-20)
+Blitzball Stadium	engine	none	Its draw needs combat damage each turn, which goldfish games always give: a card a turn. A one-turn combat draw isn't counted (Hunter's Insight). (2026-12-21)
+Hunter's Insight	spell	none	A draw for one turn's combat damage isn't counted; a repeatable one is (Blitzball Stadium). (2026-12-21)
+Trash the Town	spell	none	Like Hunter's Insight: its draw-two mode needs combat damage that turn. (2026-12-21)
+Consuming Tide	draw3	none	It draws one card per opponent with more cards in hand than you: after bouncing everyone's board, about three. (2026-12-21)
+Spry and Mighty	draw3	none	It draws the power difference of two of your creatures: often three or more in a creature deck. (2026-12-21)
+Branch of Vitu-Ghazi	land WUBRG	none	It taps for colorless and makes colors only once, when turned face up, but counts as making every color: generous. (2026-12-21)
+Riftstone Portal	land WG	none	It gives your lands G or W only from the graveyard, but counts as making them: generous. (2026-12-21)
+Molten Slagheap	land BR	none	Storing costs {1} and a tap per counter, so it rarely makes more than a land does: no "more mana" note. (2026-12-21)
+Tarnation Vista	land tapped WUBRG	none	Its {1}, {T} mode can make more than one mana, but it pays {1} to start: no note. (2026-12-21)
+Pako, Arcane Retriever	spell	none	Alone it only exiles; with Haldan, Avid Arcanist the pair counts a card each turn (classify.pair_ability), one card though Pako exiles one per player. (2026-12-21)

@@ -96,6 +96,8 @@ from their own random stream (seed + 1,000,003), so turning them on doesn't move
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
 | `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to `classify.py` |
 | `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
+| `python tests/every_card.py --pinned-check` | Scryfall didn't reword a pinned test card so that it sorts differently (the tests would pass on the old copy) | CI runs it every Monday; `--refresh-pinned` then `check.py` to take the new wording |
+| `python analyze.py --explain "Card"` | Nothing: it shows how the sorter reads one card, the rule that decided and the patterns its text matches | When a card is sorted wrong |
 | `python tests/tag_check.py` | Where the sorter and Scryfall's community tags disagree | When hunting for misread cards |
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 
@@ -107,10 +109,13 @@ files with the change that caused it.
 
 ## Common changes
 
-**A card is sorted wrong.** Find the rule in `classify.py` and fix the rule, not the one card. Add the card to a test
+**A card is sorted wrong.** `analyze.py --explain "Card"` shows the text the rules read and which rule decided. Find
+the rule in `classify.py` and fix the rule, not the one card. Add the card to a test
 deck (or a made-up card to `CARD_CASES`), run `every_card.py` before and after to see what else moved, and
 `check.py --update`. The popular cards (`tests/popular_cards.json`, EDHREC's most-played) were each checked by hand:
-if a fix moves one, make sure the new sorting is right before you update.
+if a fix moves one, make sure the new sorting is right before you update. A card sorted a certain way on purpose
+goes in `tests/judgments.tsv` with the reason; if a fix moves one, `check.py` prints that reason, and the line changes
+only if the reason no longer holds.
 
 **A new set brings a new kind of card.** `every_card.py --pick-coverage`, then `check.py --update`, and read what
 changed.

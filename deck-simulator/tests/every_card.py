@@ -23,6 +23,25 @@ and deck-building wordings it can't read yet. CI runs it every week on a
 fresh download (.github/workflows/every-card.yml), so a new set that breaks
 the sorter shows up before someone's deck does.
 
+    python tests/every_card.py --pinned-check
+
+compares the cards the tests pin (coverage_cards.json, popular_cards.json,
+judged_cards.json) with the download: when Scryfall rewords a card (Wizards
+changed "enters the battlefield" to "enters" in 2024), the tests still
+pass on the old copy while real decks get the new wording. It fails if a
+reworded card sorts differently, or a pinned card is gone (renamed); CI runs
+it every week after the crash check. Then
+
+    python tests/every_card.py --refresh-pinned
+
+copies the new wording into the pinned files, and check.py shows what it
+moved (read it; check.py --update keeps it).
+
+    python tests/every_card.py --save-judged
+
+saves the card data for every card in judgments.tsv that no other pinned
+file holds, so check.py can check it offline.
+
     python tests/every_card.py --pick-coverage
 
 rewrites coverage_cards.json: a few cards for each way the sorter files a
@@ -62,6 +81,12 @@ CARDS = os.path.join(WORK, "cards.json.gz")
 BASELINE = os.path.join(WORK, "baseline.tsv")
 # The coverage cards check.py sorts (committed).
 COVERAGE = os.path.join(HERE, "coverage_cards.json")
+# The other pinned cards (committed): the most-played cards, and cards whose
+# sorting judgments.tsv explains that no other file holds.
+POPULAR = os.path.join(HERE, "popular_cards.json")
+JUDGED = os.path.join(HERE, "judged_cards.json")
+JUDGMENTS = os.path.join(HERE, "judgments.tsv")
+PINNED: tuple[str, ...] = (COVERAGE, POPULAR, JUDGED)
 # Plain spells kept as coverage because their text looks like what the
 # sorter counts: each pattern keeps a few, so a rule that starts matching
 # them shows up.
@@ -346,6 +371,149 @@ def crash_check(cards: dict[str, scryfall.Card]) -> int:
     return 1 if crashes else 0
 
 
+def read_pinned(path: str) -> dict[str, scryfall.Card]:
+    """Returns a pinned card file's cards ({} if it doesn't exist)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as saved:
+        cards: dict[str, scryfall.Card] = json.load(saved)
+    return cards
+
+
+def pinned_copy(card: scryfall.Card) -> scryfall.Card:
+    """Returns a card with only the fields the pinned files keep."""
+    return {field: card.get(field) for field in card_rows.FIELDS}
+
+
+def text_changes(old: scryfall.Card, new: scryfall.Card) -> list[str]:
+    """Describes how a card's fields changed, a line each."""
+    lines = []
+    for field in card_rows.FIELDS:
+        if old.get(field) == new.get(field):
+            continue
+        if field == "oracle_text":
+            was = (old.get(field) or "").split("\n")
+            now = (new.get(field) or "").split("\n")
+            lines += [f"        - {line}" for line in was if line not in now]
+            lines += [f"        + {line}" for line in now if line not in was]
+        else:
+            lines.append(
+                f"        {field}: {json.dumps(old.get(field))[:120]} -> "
+                f"{json.dumps(new.get(field))[:120]}"
+            )
+    return lines
+
+
+def pinned_check(cards: dict[str, scryfall.Card]) -> int:
+    """Compares the pinned test cards with the download.
+
+    Returns:
+        1 if a reworded card sorts differently or a pinned card is gone,
+        else 0. A rewording that sorts the same is listed but passes.
+    """
+    moved: list[str] = []
+    moved_cards = 0
+    same: list[str] = []
+    gone: list[str] = []
+    total = 0
+    for path in PINNED:
+        label = os.path.basename(path)
+        for name, old in read_pinned(path).items():
+            total += 1
+            if name not in cards:
+                gone.append(f"    {name} ({label})")
+                continue
+            new = pinned_copy(cards[name])
+            if new == old:
+                continue
+            was, now = card_rows.card_row(old), card_rows.card_row(new)
+            if was != now:
+                moved_cards += 1
+                moved.append(
+                    f"    {name} ({label}): {card_rows.show(was)} -> "
+                    f"{card_rows.show(now)}"
+                )
+                moved += text_changes(old, new)
+            else:
+                same.append(f"    {name} ({label})")
+    report = []
+    if moved:
+        report.append("Reworded on Scryfall, and now sorted differently:")
+        report += moved
+    if gone:
+        report.append("Not in the download (renamed, or no longer legal):")
+        report += gone
+    if same:
+        report.append(f"Reworded on Scryfall, sorted the same ({len(same)}):")
+        report += same[: card_rows.SHOWN]
+        if len(same) > card_rows.SHOWN:
+            report.append(f"    ... and {len(same) - card_rows.SHOWN} more")
+    if moved or same:
+        report.append(
+            "To test the new wording: python tests/every_card.py "
+            "--refresh-pinned, then python tests/check.py"
+        )
+    report.append(
+        f"pinned check: {total} pinned cards, {moved_cards} sorted "
+        f"differently, {len(same)} reworded the same way, "
+        f"{len(gone)} gone"
+    )
+    for line in report:
+        print(line)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write("```\n" + "\n".join(report) + "\n```\n")
+    return 1 if moved or gone else 0
+
+
+def refresh_pinned(cards: dict[str, scryfall.Card]) -> None:
+    """Copies the download's wording into the pinned card files."""
+    for path in PINNED:
+        pinned = read_pinned(path)
+        if not pinned:
+            continue
+        fresh = {
+            name: pinned_copy(cards[name]) if name in cards else card
+            for name, card in pinned.items()
+        }
+        changed = sum(1 for name in pinned if fresh[name] != pinned[name])
+        safe_write.json_file(
+            path, fresh, indent=1, ensure_ascii=False, sort_keys=True
+        )
+        print(f"{os.path.relpath(path)}: {changed} cards refreshed")
+    print("now run check.py and read what moved (check.py --update keeps it)")
+
+
+def judged_names() -> list[str]:
+    """Returns the card names in judgments.tsv."""
+    with open(JUDGMENTS, encoding="utf-8") as judged:
+        return [
+            line.split("\t", 1)[0]
+            for line in judged
+            if line.strip() and not line.startswith("#")
+        ]
+
+
+def save_judged(cards: dict[str, scryfall.Card]) -> None:
+    """Writes judged_cards.json: judged cards no other pinned file holds."""
+    elsewhere = set(read_pinned(COVERAGE)) | set(read_pinned(POPULAR))
+    names = [name for name in judged_names() if name not in elsewhere]
+    missing = [name for name in names if name not in cards]
+    safe_write.json_file(
+        JUDGED,
+        {name: pinned_copy(cards[name]) for name in names if name in cards},
+        indent=1,
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    print(
+        f"wrote {len(names) - len(missing)} judged cards to "
+        f"{os.path.relpath(JUDGED)}"
+        + (f"; not found: {', '.join(missing)}" if missing else "")
+    )
+
+
 def compare_with_baseline(rows: dict[str, str]) -> int:
     """Prints what moved since the baseline.
 
@@ -398,6 +566,21 @@ def main() -> None:
         help="read every card; fail only on a crash (CI runs this weekly)",
     )
     parser.add_argument(
+        "--pinned-check",
+        action="store_true",
+        help="did Scryfall reword a pinned test card? (CI runs this weekly)",
+    )
+    parser.add_argument(
+        "--refresh-pinned",
+        action="store_true",
+        help="copy the download's wording into the pinned card files",
+    )
+    parser.add_argument(
+        "--save-judged",
+        action="store_true",
+        help="save the judged cards' data to judged_cards.json",
+    )
+    parser.add_argument(
         "--pick-coverage",
         action="store_true",
         help="rewrite coverage_cards.json from every card",
@@ -409,6 +592,14 @@ def main() -> None:
         return
     if args.crash_check:
         sys.exit(crash_check(cards))
+    if args.pinned_check:
+        sys.exit(pinned_check(cards))
+    if args.refresh_pinned:
+        refresh_pinned(cards)
+        return
+    if args.save_judged:
+        save_judged(cards)
+        return
     rows = card_rows.sort_cards(cards)
     if args.baseline or not os.path.exists(BASELINE):
         card_rows.write_rows(BASELINE, rows, plain=True)

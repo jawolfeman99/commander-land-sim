@@ -1,0 +1,74 @@
+{
+ "Blitzball Stadium": {
+  "cmc": 1.0,
+  "faces": [
+   {
+    "mana_cost": "{X}{U}",
+    "oracle_text": "When this artifact enters, support X. (Put a +1/+1 counter on each of up to X target creatures.)\nGo for the Goal! — {3}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, draw a card for each kind of counter on it\" and it can't be blocked this turn.",
+    "power": null,
+    "type_line": "Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{X}{U}",
+  "name": "Blitzball Stadium",
+  "oracle_text": "When this artifact enters, support X. (Put a +1/+1 counter on each of up to X target creatures.)\nGo for the Goal! — {3}, {T}: Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, draw a card for each kind of counter on it\" and it can't be blocked this turn.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Artifact"
+ },
+ "Consuming Tide": {
+  "cmc": 4.0,
+  "faces": [
+   {
+    "mana_cost": "{2}{U}{U}",
+    "oracle_text": "Each player chooses a nonland permanent they control. Return all nonland permanents not chosen this way to their owners' hands. Then you draw a card for each opponent who has more cards in their hand than you.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}{U}",
+  "name": "Consuming Tide",
+  "oracle_text": "Each player chooses a nonland permanent they control. Return all nonland permanents not chosen this way to their owners' hands. Then you draw a card for each opponent who has more cards in their hand than you.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
+ "Spry and Mighty": {
+  "cmc": 5.0,
+  "faces": [
+   {
+    "mana_cost": "{4}{G}",
+    "oracle_text": "Choose exactly two creatures you control. You draw X cards and the chosen creatures get +X/+X and gain trample until end of turn, where X is the difference between the chosen creatures' powers.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}",
+  "name": "Spry and Mighty",
+  "oracle_text": "Choose exactly two creatures you control. You draw X cards and the chosen creatures get +X/+X and gain trample until end of turn, where X is the difference between the chosen creatures' powers.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
+ "Trash the Town": {
+  "cmc": 1.0,
+  "faces": [
+   {
+    "mana_cost": "{G}",
+    "oracle_text": "Spree (Choose one or more additional costs.)\n+ {2} — Put two +1/+1 counters on target creature.\n+ {1} — Target creature gains trample until end of turn.\n+ {1} — Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, draw two cards.\"",
+    "power": null,
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{G}",
+  "name": "Trash the Town",
+  "oracle_text": "Spree (Choose one or more additional costs.)\n+ {2} — Put two +1/+1 counters on target creature.\n+ {1} — Target creature gains trample until end of turn.\n+ {1} — Until end of turn, target creature gains \"Whenever this creature deals combat damage to a player, draw two cards.\"",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Instant"
+ }
+}

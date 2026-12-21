@@ -21,6 +21,7 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py mydeck.txt --as "Exsanguinate=spell 6"  # ...one card
     python3 analyze.py mydeck.txt --sort-only               # sorting only
     python3 analyze.py mydeck.txt --refresh-lists           # re-fetch bans
+    python3 analyze.py --explain "Thrill of Possibility"    # why that sort?
 
 It also flags banned cards and lists your Game Changers, with the lowest
 Commander bracket they allow. Those two lists come from Scryfall and are
@@ -68,6 +69,7 @@ from modules import (
     console,
     deckfile,
     decklinks,
+    explain,
     html_report,
     legality,
     run_sims,
@@ -212,6 +214,14 @@ def parse_args() -> argparse.Namespace:
         dest="classify_only",
         action="store_true",
         help="sort the cards into lands, ramp, draw and spells; run no sims",
+    )
+    parser.add_argument(
+        "--explain",
+        action="append",
+        default=[],
+        metavar="CARD",
+        help="show how the sorter reads a card and why, then stop (repeat "
+        "for more cards)",
     )
     parser.add_argument(
         "--offline",
@@ -819,6 +829,9 @@ def main() -> None:
     """Checks every deck asked for, one after another."""
     console.utf8_output()
     args = parse_args()
+    if args.explain:
+        explain_cards(args.explain, args.offline)
+        return
     decks = plan_decks(args)
     problems: list[str] = []
     for number, deck in enumerate(decks, start=1):
@@ -841,6 +854,28 @@ def main() -> None:
         )
     if problems:
         sys.exit(1)
+
+
+def explain_cards(names: list[str], offline: bool) -> None:
+    """Prints how the sorter reads each named card (--explain).
+
+    Args:
+        names: Card names, as a decklist would spell them.
+        offline: Use cached cards only.
+
+    Raises:
+        SystemExit: No card was found.
+    """
+    found = scryfall.lookup(names, offline=offline)
+    for number, name in enumerate(names):
+        if name not in found:
+            continue
+        if number:
+            print()
+        for line in explain.card_lines(found[name]):
+            print(line)
+    if not found:
+        raise SystemExit("No card found to explain: check the spelling.")
 
 
 def skip_reason(error: BaseException) -> str:

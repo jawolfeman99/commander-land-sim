@@ -101,6 +101,8 @@ How cards are sorted (the sims only know these kinds):
 
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
 - `--commander "Name"` if it doesn't find your commander (one deck at a time), `--sort-only` to check the sorting first
+- `--explain "Card Name"` shows how a card was read: the text the rules see, its kind and the rule that decided, what
+  the sims don't play, and a hint when the text looks like draw or mana that wasn't counted
 - `--until-sure` stops each sim once its answer is clear, often after a few thousand games
 
 Every answer comes with a margin of error: `1.36 ± 0.36` means the true number is very likely (95%) between 1.00
