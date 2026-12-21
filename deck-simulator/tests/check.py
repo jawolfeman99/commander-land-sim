@@ -1612,8 +1612,9 @@ def check_plan() -> int:
     names follow the rules in health.py.
     """
     checks: list[tuple[str, bool]] = []
-    for colors in ("G", "WU"):
-        deck = whole_deck_profile(colors=colors)
+    # The last deck has more fetches than tapped lands (Ur-Dragon's).
+    for colors, tapped, fetches in (("G", 4, 2), ("WU", 4, 2), ("G", 2, 10)):
+        deck = whole_deck_profile(colors=colors, tapped=tapped, fetches=fetches)
         run = run_sims.new_run(deck, 100, lambda _: None)
         sim = run.load("curve", "curve")
         moves = run_sims._plan_moves(run, sim)
@@ -1632,12 +1633,12 @@ def check_plan() -> int:
         ]
         checks += [
             (
-                f"{colors}: every plan keeps {size} cards",
+                f"{colors}, {fetches} fetches: every plan keeps {size} cards",
                 bool(made)
                 and all(plan_cards(changes) == size for changes in made),
             ),
             (
-                f"{colors}: green ramp only in a green deck",
+                f"{colors}, {fetches} fetches: green ramp only in green",
                 any(move["add"] == "dork" for move in moves) == (colors == "G"),
             ),
         ]

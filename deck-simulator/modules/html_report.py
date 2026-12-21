@@ -498,21 +498,42 @@ def _best_plan(rows: advice.Rows) -> dict[str, Any] | None:
     return best
 
 
+def _merged(steps: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """Groups a plan's steps by what they cut, so each cut is said once."""
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for step in steps:
+        key = repr(sorted(step["cut"].items()))
+        groups.setdefault(key, []).append(step)
+    return list(groups.values())
+
+
 def _step_words(
-    step: dict[str, Any],
+    steps: list[dict[str, Any]],
     entries: list[classify.Entry],
     profile: classify.Profile | None,
 ) -> str:
-    """Says one step of a plan with real card names: what goes, what comes."""
-    count, cut, add = step["count"], step["cut"], step["add"]
+    """Says one cut of a plan with real card names, and what replaces it.
+
+    Args:
+        steps: The plan's steps that cut the same cards (see _merged).
+        entries: Every card's sorting, for the names.
+        profile: The deck's counts, for its colors.
+    """
+    cut = steps[0]["cut"]
+    count = sum(step["count"] for step in steps)
     gone = health.cut_words(cut, count, entries)
     if cut["what"] == "tapped":
         return f"Swap {gone} for lands that come in untapped, like basic lands."
     have = {str(entry["name"]).lower() for entry in entries}
     colors = str((profile or {}).get("colors") or "")
+    added = [
+        health.add_words(step["add"], step["count"], colors, have)
+        for step in steps
+    ]
     return (
-        f"Cut {gone}. Add {health.add_words(add, count, colors, have)} in "
-        f"{'its' if count == 1 else 'their'} place."
+        f"Cut {gone}. In {'its' if count == 1 else 'their'} place, add "
+        + "; and ".join(added)
+        + "."
     )
 
 
@@ -542,6 +563,13 @@ def _plan_section(
     yours, benchmark = vitals
     parts = ['<h2 id="plan">What to change</h2>']
     best = _best_plan(rows)
+    if not details["tried"]:
+        return [
+            *parts,
+            "<p>The sims couldn't try any changes on this deck, so there's "
+            "no plan. The health section above says what usually helps each "
+            "vital sign.</p>",
+        ]
     if best is None:
         if all(s == health.HEALTHY for _, s in _statuses(yours, benchmark)):
             return [
@@ -566,8 +594,8 @@ def _plan_section(
         "brought your vital signs closest to healthy:</p>",
         '<ol class="plan">',
         *(
-            f"<li>{html.escape(_step_words(step, entries, profile))}</li>"
-            for step in best["steps"]
+            f"<li>{html.escape(_step_words(steps, entries, profile))}</li>"
+            for steps in _merged(best["steps"])
         ),
         "</ol>",
         '<p class="note">The sims see a card\u2019s cost and kind, not what '

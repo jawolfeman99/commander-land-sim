@@ -1353,9 +1353,11 @@ def _plan_moves(run: SimRun, sim: SimModule) -> list[dict[str, Any]]:
     ramp = {kind: n for kind, n in run.ramp_counts(sim).items() if n}
     ramp.pop(sim.SOL, None)
     cuts: dict[str, dict[str, Any]] = {}
-    if deck["lands"] > deck["tapped"]:
+    # The engine's tapped lands and fetches are separate groups; a land cut
+    # takes a plain untapped land.
+    if deck["lands"] > deck["tapped"] + deck["fetches"]:
         cuts["land"] = {"what": "land"}
-    if deck["tapped"] - deck["fetches"] >= PLAN_PAIR:
+    if deck["tapped"] >= PLAN_PAIR:
         cuts["tapped"] = {"what": "tapped"}
     if ramp:
         kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))
@@ -1421,8 +1423,8 @@ def _planned(
             draw[add] += count
     too_few = (
         min([*curve.values(), *ramp.values(), 0]) < 0
-        or tapped < deck["fetches"]
-        or lands < tapped
+        or tapped < 0
+        or lands < tapped + deck["fetches"]
     )
     if too_few:
         return None

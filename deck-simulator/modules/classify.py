@@ -1687,15 +1687,22 @@ def _one_shot_note(text: str, front_type: str, played_as: str) -> str:
         )
     if LANDCYCLING.search(text):
         return f"can be cycled for a land, played as {played_as}"
-    # Other spells made cheaper; "this spell costs {1} less" (Embercleave) is
-    # just its own cost, which the sims already use.
-    if any(
+    if makes_cheaper(text):
+        return f"makes spells cheaper, played as {played_as}"
+    return ""
+
+
+def makes_cheaper(text: str) -> bool:
+    """Says whether a card's text makes other spells cost less.
+
+    "This spell costs {1} less" (Embercleave) is just its own cost, which
+    the sims already use.
+    """
+    return any(
         COST_REDUCER.search(sentence)
         for sentence in re.split(r"[.\n]", text)
         if not sentence.strip().startswith("this")
-    ):
-        return f"makes spells cheaper, played as {played_as}"
-    return ""
+    )
 
 
 def _land_mana_note(text: str, kind: str, played_as: str) -> str:
@@ -2288,6 +2295,13 @@ def commander_ability(
             lines.append(
                 f"{name}'s land ramp isn't counted (the sims have no land ramp "
                 f"for a commander)"
+            )
+        if makes_cheaper(text_of(playable_face(card))):
+            # The Ur-Dragon's eminence: your spells cost less, which the sims
+            # don't play, so the deck is faster than they show.
+            lines.append(
+                f"{name} makes your spells cheaper, which the sims don't play "
+                "(your deck is faster than they show)"
             )
     return ability, lines
 

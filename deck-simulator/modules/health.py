@@ -259,7 +259,9 @@ def cut_words(cut: dict[str, Any], count: int, entries: list[Any]) -> str:
                 f"{'a basic land' if count == 1 else f'{count} basic lands'}"
                 f" ({kinds})"
             )
-        untapped = [e for e in lands if not e.get("tapped")]
+        untapped = [
+            e for e in lands if not e.get("tapped") and not e.get("fetch")
+        ] or [e for e in lands if not e.get("tapped")]
         return f"{count} of your untapped lands ({_names(untapped, count)})"
     if what == "tapped":
         tapped = [e for e in lands if e.get("tapped")]
