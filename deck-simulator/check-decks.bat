@@ -1,6 +1,8 @@
 @echo off
-rem Checks every deck in the decks folder and opens each report in your
-rem browser. Double-click this file, or run it with analyze.py's options:
+rem Checks your Commander decks and opens each report in your browser.
+rem Double-click this file for a menu: every deck in the decks folder, one
+rem deck file by its full path, a pasted decklist, or quit. In a command
+rem window, give it analyze.py's options to skip the menu:
 rem     check-decks.bat mydeck.txt --games 3000
 rem It finds Python 3.10 or newer (the "py" launcher first, then "python");
 rem if there's none, it offers to install it with winget, after asking.
@@ -13,7 +15,56 @@ if not defined PY call :try python
 if not defined PY call :try python3
 if not defined PY goto no_python
 
-%PY% analyze.py --open %*
+rem Options given: no menu, just run them.
+if not "%~1"=="" (
+    %PY% analyze.py --open %*
+    goto done
+)
+
+:menu
+echo.
+echo  Check your Commander decks
+echo  --------------------------
+echo   1. Check every deck in the decks folder
+echo   2. Check one deck file (type or drag in its full path)
+echo   3. Paste a decklist
+echo   4. Quit
+echo.
+choice /c 1234 /n /m "Pick 1, 2, 3 or 4: "
+if errorlevel 4 exit /b 0
+if errorlevel 3 goto paste
+if errorlevel 2 goto by_path
+echo.
+%PY% analyze.py --open --menu
+goto again
+
+:by_path
+echo.
+echo Type the deck file's full path, or drag the file into this window.
+echo (An Archidekt deck link works too.)
+set "DECK="
+set /p "DECK=Deck: "
+rem Dragging a file in adds quotes; take them off.
+if defined DECK set "DECK=%DECK:"=%"
+if not defined DECK (
+    echo No deck given.
+    goto menu
+)
+echo.
+%PY% analyze.py --open --menu "%DECK%"
+goto again
+
+:paste
+echo.
+%PY% analyze.py --open --menu --paste
+goto again
+
+:again
+echo.
+pause
+goto menu
+
+:done
 set "CODE=%ERRORLEVEL%"
 if not defined CI pause
 exit /b %CODE%

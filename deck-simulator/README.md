@@ -9,14 +9,25 @@ folder above this one, unchanged except for a few options this simulator turns o
 
 1. **Get this project:** the green **Code** button on GitHub, then **Download ZIP**, and unzip it. Everything
    below happens in its `deck-simulator` folder.
-2. **Put your decks in the `decks` folder.** From Moxfield, Arena, EDHREC and most other sites, export the deck as
-   text, paste it into Notepad (or TextEdit) and save it in `decks` as a `.txt` file named after the deck, like
-   `Atraxa.txt`. Put in as many decks as you like.
+2. **Export your deck as text.** From Moxfield, Arena, EDHREC and most other sites, export the deck as text. Either
+   copy it, or paste it into Notepad (or TextEdit) and save it as a `.txt` file named after the deck, like
+   `Atraxa.txt`, in the `decks` folder or anywhere you like.
 3. **Double-click `check-decks`** (Windows: `check-decks.bat`; Mac: `check-decks.command`, and the first time
-   right-click it and choose **Open**, since it didn't come from the App Store).
+   right-click it and choose **Open**, since it didn't come from the App Store). It shows a menu:
 
-It checks every deck in `decks`, a minute or two each (a new deck's first run also looks up its cards), and opens
-each deck's report in your browser. The reports stay in `results/Atraxa/` (one folder per deck).
+   ```
+    1. Check every deck in the decks folder
+    2. Check one deck file (type or drag in its full path)
+    3. Paste a decklist
+    4. Quit
+   ```
+
+   For 2, type the file's full path or drag the file into the window, then press Enter (a public Archidekt deck's
+   link works too). For 3, paste the list you copied and press Enter.
+
+Each deck takes a minute or two (a new deck's first run also looks up its cards), and its report opens in your
+browser. Then the menu comes back. The reports stay in `results/Atraxa/` (one folder per deck), or next to a file
+you named.
 
 **Python.** The sims need Python 3.10 or newer, and nothing else. `check-decks` finds it for you. If it isn't
 installed, on Windows it offers to install it (with your OK, using Windows' own `winget`); on a Mac it opens the
@@ -36,10 +47,11 @@ Other ways to give it a deck, without the `decks` folder:
 ```
 py analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
 py analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-py analyze.py -                                            # paste the list, then press Enter
+py analyze.py --paste                                      # paste the list, then press Enter
 ```
 
-(On a Mac or Linux, `python3` in place of `py`. `check-decks` takes the same options.)
+(On a Mac or Linux, `python3` in place of `py`. `check-decks` takes the same options, and skips its menu when given
+any.)
 
 ## What it does
 
@@ -50,18 +62,18 @@ this folder:
 python3 analyze.py                                              # every deck in decks/
 python3 analyze.py mydeck.txt other.txt                         # these files
 python3 analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-python3 analyze.py -                                            # paste a list
+python3 analyze.py --paste                                      # paste a list
 ```
 
 It looks up every card on Scryfall (only the first time; then the cards are cached), sorts them into lands, ramp,
-draw and other spells, and plays your whole deck: first next to the videos' typical deck (36 lands, 8 ramp, 10 draw,
-same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
+draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw,
+your commander, same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
 spell or your most common cost for a land, a rock, a mana creature, land ramp, a draw-two or a draw engine) to find
 the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". Then it runs the list through every sim in the project folder above this one, each
 asking the question from its video.
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
 next to a file you name. Start with `report.html`, which opens in your browser: your deck's key numbers next to a
-typical deck's, a "What to try" list (each item marked Try this, Worth a look, Looks good or Too close to call),
+benchmark deck's, a "What to try" list (each item marked Try this, Worth a look, Looks good or Too close to call),
 then charts for your mana curve, your games turn by turn, your land count, your commander, the best one-card swaps
 and which opening hands to keep, with a glossary at the end. `report.txt` holds the same answers as plain text. The sorting uses the cards' rules text, so check
 `classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
@@ -84,7 +96,7 @@ How cards are sorted (the sims only know these kinds):
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3; `spell 6` sets it) |
 
 - `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
-- `--commander "Name"` if it doesn't find your commander (one deck at a time), `--classify-only` to check the sorting first
+- `--commander "Name"` if it doesn't find your commander (one deck at a time), `--sort-only` to check the sorting first
 - `--until-sure` stops each sim once its answer is clear, often after a few thousand games
 
 Every answer comes with a margin of error: `1.36 ± 0.36` means the true number is very likely (95%) between 1.00

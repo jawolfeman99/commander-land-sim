@@ -34,10 +34,10 @@ python fivelands.py hand --cards 2 3 --games 2000 --json  # quick check, machine
 python run_experiments.py --games 5000                    # quick draft of data/*.csv (default 40,000/run)
 cd deck-simulator                                         # the simulator's commands run from here:
 python analyze.py                                         # every decklist in decks/ through every sim
-check-decks.bat / ./check-decks.command                   # double-click launchers: find Python 3.10+, run analyze --open
+check-decks.bat / ./check-decks.command                   # double-click launchers: find Python 3.10+, menu (decks folder / file path / paste / quit, run with analyze --menu); options skip the menu
 python analyze.py mydeck.txt --games 3000                # given files (results next to each file)
 python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
-python analyze.py -                                       # a pasted list (ends at the Enter after it, or two blank lines)
+python analyze.py --paste                                 # a pasted list (ends at the Enter after it, or two blank lines; "-" also works)
 python tests/check.py                                    # did a modules/ change re-sort the test decks?
 python tests/every_card.py --baseline               # before a sorter change; then without, after (online)
 python tests/every_card.py --crash-check            # every card read without a crash (CI: weekly, online)

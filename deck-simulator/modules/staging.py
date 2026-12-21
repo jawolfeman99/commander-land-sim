@@ -30,7 +30,7 @@ RESULTS = os.path.join(modules.SIM_ROOT, "results")
 # Decklist files the staging folder holds: text exports, MTGO's .dek and
 # CSV exports.
 EXTENSIONS = (".txt", ".dek", ".csv")
-# On the command line, "-" means "read a pasted list".
+# A pasted list's source: analyze.py --paste, or "-" on the command line.
 PASTE = "-"
 # More lines than any decklist has, so a runaway paste or pipe stops.
 MAX_PASTE_LINES = 5000

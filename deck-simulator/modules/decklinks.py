@@ -69,8 +69,9 @@ def cannot_read(link: str) -> str:
     )
     return (
         f"Can't read decks from {host or 'that address'} directly (only "
-        f"public Archidekt decks). Instead, {how}, paste it into a .txt file "
-        f"and give that file: python analyze.py mydeck.txt"
+        f"public Archidekt decks). Instead, {how}, and paste the list in "
+        f"(check-decks menu choice 3, or analyze.py --paste), or save it "
+        f"as a .txt file and check that file."
     )
 
 

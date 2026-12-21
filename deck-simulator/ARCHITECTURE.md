@@ -15,7 +15,7 @@ lives in `deck-simulator/`; the episode sims it plays are in the project folder 
 | `tests/` | The tests, with their decks and expected results. |
 | `tests/sisko/` | One real deck played card by card, with a rule written for each card. |
 | `../web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
-| `check-decks.bat`, `check-decks.command` | Double-click launchers: find Python 3.10 or newer (or help install it), run `analyze.py` and open the reports. |
+| `check-decks.bat`, `check-decks.command` | Double-click launchers: find Python 3.10 or newer (or help install it), then a menu (every deck in `decks/`, one file by its full path, a pasted list, or quit) runs `analyze.py --menu` (messages name the menu's choices, and an empty `decks/` doesn't ask for a paste) and opens the reports. Given options, they skip the menu. |
 
 Each video folder follows one pattern: `<sim>.py` (the sim, with a `deck` and a `hand` command), `run_experiments.py`
 (writes `data/*.csv`), `make_charts.py` (draws `charts/*.png`) and a `README.md`. `data/` and `charts/` are what the

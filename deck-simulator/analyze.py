@@ -10,7 +10,7 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py              # every decklist in the decks/ folder
     python3 analyze.py mydeck.txt   # one file (or several, or a full path)
     python3 analyze.py https://archidekt.com/decks/123456   # from a link
-    python3 analyze.py -            # paste a list, then press Enter
+    python3 analyze.py --paste      # paste a list, then press Enter
     commander-sim                   # the same, from any folder, once
                                     # installed: python -m pip install -e .
     python3 analyze.py mydeck.txt --games 3000              # quick look
@@ -19,7 +19,7 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py mydeck.txt --commander "Atraxa, Praetors' Voice"
     python3 analyze.py mydeck.txt --overrides fixes.txt     # fix the sorting
     python3 analyze.py mydeck.txt --as "Exsanguinate=spell 6"  # ...one card
-    python3 analyze.py mydeck.txt --classify-only           # sorting only
+    python3 analyze.py mydeck.txt --sort-only               # sorting only
     python3 analyze.py mydeck.txt --refresh-lists           # re-fetch bans
 
 It also flags banned cards and lists your Game Changers, with the lowest
@@ -39,10 +39,10 @@ inside it. Each folder holds:
     report.txt          what's printed on screen
     report.html         the same report as a page to open in a browser
 
-The first three answers play your whole deck: next to the videos' typical
-deck (36 lands, 8 ramp, 10 draw), with 3 fewer to 3 more lands, and with
-the one-card swap (a land, a rock, a draw spell...) that helps it most. The
-rest ask each video's question with your deck's numbers.
+The first three answers play your whole deck: next to a benchmark deck (36
+lands, 8 ramp, 10 draw, with your commander), with 3 fewer to 3 more lands,
+and with the one-card swap (a land, a rock, a draw spell...) that helps it
+most. The rest ask each video's question with your deck's numbers.
 
 The sorting is done by text rules, so check classification.csv. To fix a
 card, put a line like "Smothering Tithe = rock" in a text file and pass it
@@ -123,23 +123,35 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "decklists",
         nargs="*",
-        metavar="decklist",
-        help="decklist files, public Archidekt deck links, or - to paste a "
-        "list (default: every decklist in the decks folder)",
+        metavar="DECK",
+        help="decklist files (a full path works) or public Archidekt deck "
+        "links (default: every decklist in the decks folder)",
     )
     parser.add_argument(
+        "--paste",
+        action="store_true",
+        help="paste a decklist into this window and check it (ends at the "
+        "Enter after it, or two blank lines)",
+    )
+    # "--decks" is its older name.
+    parser.add_argument(
+        "--staging",
         "--decks",
+        dest="decks",
+        metavar="FOLDER",
         default=staging.DECKS,
-        help="the staging folder checked when no deck is given (default: "
-        "decks in this project)",
+        help="the folder checked when no deck is given (default: the decks "
+        "folder here)",
     )
     parser.add_argument(
         "--commander",
         action="append",
+        metavar="NAME",
         help="your commander's exact name (twice for partners; one deck only)",
     )
     parser.add_argument(
         "--overrides",
+        metavar="FILE",
         help="file of 'Card Name = kind' lines (used for every deck checked)",
     )
     parser.add_argument(
@@ -155,18 +167,21 @@ def parse_args() -> argparse.Namespace:
         "--sims",
         nargs="+",
         choices=run_sims.SIMS,
-        help="run only these (default: all)",
+        metavar="SIM",
+        help="run only these sims (default: all): " + ", ".join(run_sims.SIMS),
     )
     parser.add_argument(
         "--games",
         type=int,
         default=20000,
-        help="games per sim (the most, with --until-sure)",
+        metavar="N",
+        help="games per sim (the most, with --until-sure; default: 20000)",
     )
     parser.add_argument(
         "--batches",
         type=int,
         default=10,
+        metavar="N",
         help="split each sim's games into this many batches, played on "
         "every core; their spread is the margin of error (1: the videos' "
         "single run, no margin)",
@@ -181,18 +196,22 @@ def parse_args() -> argparse.Namespace:
         "--workers",
         type=int,
         default=None,
+        metavar="N",
         help="processes to play in (default: one per core)",
     )
     parser.add_argument(
         "--out",
+        metavar="FOLDER",
         help="output folder: one deck's results, or for several decks the "
         "folder their results folders go in (default: next to a file you "
         "name, or the results folder)",
     )
     parser.add_argument(
+        "--sort-only",
         "--classify-only",
+        dest="classify_only",
         action="store_true",
-        help="sort the cards, run no sims",
+        help="sort the cards into lands, ramp, draw and spells; run no sims",
     )
     parser.add_argument(
         "--offline",
@@ -209,6 +228,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="open each deck's report.html in your browser when it's done "
         "(the check-decks launchers do this)",
+    )
+    parser.add_argument(
+        "--menu",
+        action="store_true",
+        help="for the check-decks menu: messages point to its choices, and "
+        "an empty decks folder doesn't ask for a paste",
     )
     parser.add_argument(
         "--refresh-lists",
@@ -632,8 +657,20 @@ def ask_for_paste() -> str:
     return text
 
 
-def nothing_to_check(folder: str) -> str:
-    """Says how to give a deck when none was given and the folder is empty."""
+def nothing_to_check(folder: str, menu: bool = False) -> str:
+    """Says how to give a deck when none was given and the folder is empty.
+
+    Args:
+        folder: The staging folder, which holds no decklists.
+        menu: Run from the check-decks menu: name its choices, not commands.
+    """
+    if menu:
+        return (
+            f"There are no decklists (.txt, .dek or .csv) in the decks "
+            f"folder ({folder}).\nSave your deck's text export there and pick "
+            f"1 again, or pick 2 to check a file somewhere else, or 3 to "
+            f"paste a list."
+        )
     return (
         f"No deck to check: there are no decklists (.txt, .dek or .csv) in "
         f"{folder}.\nAny of these works:\n"
@@ -643,7 +680,7 @@ def nothing_to_check(folder: str) -> str:
         f'"C:\\path\\to\\mydeck.txt"\n'
         f"  give a link:   python analyze.py "
         f"https://archidekt.com/decks/123456\n"
-        f"  paste a list:  python analyze.py -"
+        f"  paste a list:  python analyze.py --paste"
     )
 
 
@@ -659,12 +696,15 @@ def plan_decks(args: argparse.Namespace) -> list[Deck]:
             one.
     """
     sources = list(args.decklists)
+    # "-" is the older way to ask for a paste; it still works.
+    if args.paste and staging.PASTE not in sources:
+        sources.append(staging.PASTE)
     from_staging = not sources
     if from_staging:
         sources = staging.staged(args.decks)
         if not sources:
-            if not sys.stdin.isatty():
-                raise SystemExit(nothing_to_check(args.decks))
+            if args.menu or not sys.stdin.isatty():
+                raise SystemExit(nothing_to_check(args.decks, args.menu))
             print(nothing_to_check(args.decks) + "\n")
             sources = [staging.PASTE]
         else:
@@ -727,11 +767,15 @@ def check_options(args: argparse.Namespace, deck_count: int) -> None:
         )
 
 
-def read_decklist(deck: Deck) -> deckfile.ParsedList:
+def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
     """Reads a deck's list from its file, link or paste.
 
     A link's list is kept in deck.listing, to be saved as decklist.txt with
     the results, so it can be edited and run again as a file.
+
+    Args:
+        deck: The deck to read.
+        menu: Run from the check-decks menu: name its choices, not commands.
 
     Returns:
         The list as read.
@@ -748,11 +792,17 @@ def read_decklist(deck: Deck) -> deckfile.ParsedList:
                 raise SystemExit(str(error)) from error
         return deckfile.one_copy_each(deckfile.parse(deck.listing))
     if not os.path.isfile(deck.source):
+        where = os.path.dirname(os.path.abspath(deck.source))
+        if menu:
+            raise SystemExit(
+                f"There's no file {deck.source!r} (looked in {where}). Pick "
+                f"2 again and drag the file into the window to get its path "
+                f"right, or pick 3 to paste the list."
+            )
         raise SystemExit(
-            f"There's no file {deck.source!r} (looked in "
-            f"{os.path.dirname(os.path.abspath(deck.source))}). Give the "
+            f"There's no file {deck.source!r} (looked in {where}). Give the "
             f"file's full path, put it in the decks folder, or paste the "
-            f"list: python analyze.py -"
+            f"list: python analyze.py --paste"
         )
     return deckfile.read(deck.source)
 
@@ -844,7 +894,7 @@ def open_report(path: str) -> None:
 def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     """Reads one deck, reports on it, runs the sims and writes the files."""
     log = Tee()
-    parsed = read_decklist(deck)
+    parsed = read_decklist(deck, args.menu)
     if parsed.get("copies"):
         log(
             f"Note: every card in this list is there {parsed['copies']} times "
