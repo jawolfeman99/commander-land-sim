@@ -120,8 +120,22 @@
   "cards": 98,
   "colors": "URG",
   "commander": 5,
-  "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability": {
+   "partner": {
+    "cost": 3
+   },
+   "together": {
+    "draws": 1
+   }
+  },
+  "commander_ability_notes": [
+   "Pako, Arcane Retriever and Haldan, Avid Arcanist are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out",
+   "Pako, Arcane Retriever exiles cards that Haldan, Avid Arcanist lets you play: counted as an extra card each turn once both are out"
+  ],
+  "commander_costs": [
+   3,
+   5
+  ],
   "commander_known": true,
   "commander_names": [
    "Haldan, Avid Arcanist",

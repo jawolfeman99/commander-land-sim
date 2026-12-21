@@ -182,12 +182,14 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, search_rng=None
     out, as a dict: "draws" extra cards each turn and "mana" each turn (both
     from your next turn on, like a draw engine or a mana creature), and
     "cast_draw" cards drawn when it's cast. Left out, the commander does
-    nothing once cast, as in the videos."""
+    nothing once cast, as in the videos. Two commanders: see curve.play."""
     hand = list(hand)
     lib = list(lib)
     st = dict(pos=0, lands=0, rocks=0, dorks_ready=0, dorks_new=0, engines=0,
               engines_new=0, cmdr=None, spent=0, other=0, wasted=0, drawn=0,
-              discards=0, missed=0, played=False, avail=0, t=0)
+              discards=0, missed=0, played=False, avail=0, t=0, main=None,
+              partner=None)
+    partner = (cmdr_ability or {}).get("partner")
     out = {k: [] for k in ("lands", "mana", "spent", "wasted", "drawn", "gas",
                            "discards", "missed", "empty")}
 
@@ -222,7 +224,33 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, search_rng=None
         hand.remove(card)
         st["avail"] -= card[1]
 
+    def use_ability(ability):
+        if ability:
+            st["engines_new"] += ability.get("draws", 0)
+            st["dorks_new"] += ability.get("mana", 0)
+            if ability.get("cast_draw"):
+                draw(ability["cast_draw"])
+                land_drop()
+
+    def try_pair():
+        # Two commanders (added for analyze.py; see curve.play): each is cast
+        # on its own, and the commander's turn is the turn both are out.
+        for key, cost, ability in (("main", commander, cmdr_ability),
+                                   ("partner", partner["cost"], partner)):
+            if st[key] is None and st["avail"] >= cost:
+                st["avail"] -= cost
+                st["spent"] += cost
+                st[key] = st["t"]
+                use_ability(ability)
+                if st["main"] is not None and st["partner"] is not None:
+                    st["cmdr"] = st["t"]
+                    use_ability(cmdr_ability.get("together"))
+                return True
+        return False
+
     def try_commander():
+        if partner:
+            return try_pair()
         if st["cmdr"] is None and st["avail"] >= commander:
             st["avail"] -= commander
             st["spent"] += commander

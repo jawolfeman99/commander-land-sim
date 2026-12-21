@@ -157,7 +157,9 @@ def play(hand, lib, commander=4, search_rng=None, cmdr_ability=None):
     out, as a dict: "draws" extra cards each turn and "mana" each turn (both
     from your next turn on, like a draw engine or a mana creature), and
     "cast_draw" cards drawn when it's cast. Left out, the commander does
-    nothing once cast, as in the videos."""
+    nothing once cast, as in the videos. Two commanders: see curve.play."""
+    partner = (cmdr_ability or {}).get("partner")
+    out_turn = {"main": None, "partner": None}
     hand = list(hand)
     lib = list(lib)
     pos = 0
@@ -216,8 +218,38 @@ def play(hand, lib, commander=4, search_rng=None, cmdr_ability=None):
         avail = lands + rocks + dorks_ready
         mana_now = avail
 
+        def use_ability(ability):
+            nonlocal avail, cmdr_draws, dorks_new, mana_now
+            if ability:
+                cmdr_draws += ability.get("draws", 0)
+                dorks_new += ability.get("mana", 0)
+                if ability.get("cast_draw"):
+                    draw(ability["cast_draw"])
+                    got = land_drop()
+                    avail += got
+                    mana_now += got
+
+        def cast_pair():
+            # Two commanders (added for analyze.py; see curve.play): each is
+            # cast on its own, and the commander's turn is the turn both are
+            # out.
+            nonlocal avail, spent, cmdr_turn
+            for key, cost, ability in (("main", commander, cmdr_ability),
+                                       ("partner", partner["cost"], partner)):
+                if out_turn[key] is None and avail >= cost:
+                    avail -= cost
+                    spent += cost
+                    out_turn[key] = t
+                    use_ability(ability)
+                    if None not in out_turn.values():
+                        cmdr_turn = t
+                        use_ability(cmdr_ability.get("together"))
+
         def cast_commander():
             nonlocal avail, spent, cmdr_turn, cmdr_draws, dorks_new, mana_now
+            if partner:
+                cast_pair()
+                return
             if cmdr_turn is None and avail >= commander:
                 avail -= commander
                 spent += commander

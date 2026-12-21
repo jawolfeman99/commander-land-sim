@@ -288,7 +288,9 @@ def build(
     parts += _short_answer(by_folder)
     parts += _intro(by_folder)
     if by_folder:
-        parts += _health_section(by_folder)
+        parts += _health_section(
+            by_folder, bool(profile and classify.is_pair(profile))
+        )
         parts += _plan_section(by_folder, entries, profile)
         parts += _limits_box()
         parts += _benchmark_box(by_folder)
@@ -337,7 +339,12 @@ def _deck_line(profile: classify.Profile) -> list[str]:
         f"{_plural(profile['lands'], 'land')}, {profile['ramp']} ramp, "
         f"{profile['draw']} card draw, {_plural(other, 'other spell')}"
         f"{'. Colors: ' + colors if colors else ''}. "
-        f"Commander costs {profile['commander']}.</p>"
+        + (
+            f"Commanders cost {classify.costs_text(profile)}, cast one at a "
+            "time.</p>"
+            if classify.is_pair(profile)
+            else f"Commander costs {profile['commander']}.</p>"
+        )
     ]
 
 
@@ -433,8 +440,14 @@ def _short_answer(rows: advice.Rows) -> list[str]:
     return [f'<div class="answer {css}">{text}</div>']
 
 
-def _health_section(rows: advice.Rows) -> list[str]:
-    """Returns "Your deck's health": each vital sign with its meter."""
+def _health_section(rows: advice.Rows, pair: bool = False) -> list[str]:
+    """Returns "Your deck's health": each vital sign with its meter.
+
+    Args:
+        rows: The sims' rows.
+        pair: Whether the deck has two commanders; its commander's turn is
+            the turn both are out.
+    """
     vitals = _vitals(rows)
     if vitals is None:
         return []
@@ -473,7 +486,8 @@ def _health_section(rows: advice.Rows) -> list[str]:
             f'<div class="finding sign {SIGN_CLASS[status]}">'
             f'<span class="badge">{icon} {word}</span>'
             f'<span class="title">{html.escape(sign.name)}</span>'
-            f'<div class="question">{html.escape(sign.question)}</div>',
+            f'<div class="question">'
+            f"{html.escape(_question(sign, pair))}</div>",
             charts.meter(
                 f"{sign.name}: your deck {health.show(sign, mine)}, "
                 f"benchmark deck {health.show(sign, theirs)}",
@@ -1352,3 +1366,10 @@ def _cards_table(entries: list[classify.Entry]) -> list[str]:
         )
     parts += ["</table>", "</details>"]
     return parts
+
+
+def _question(sign: health.Sign, pair: bool) -> str:
+    """Returns a vital sign's question, for two commanders where it counts."""
+    if pair and sign.key == "cmdr_turn":
+        return "On what turn are both your commanders out, on average?"
+    return sign.question

@@ -516,14 +516,22 @@ def report_sorting(
     """Reports the deck as the sims see it, and the cards behind each kind."""
     log(f"As the sims see it: {run_sims.describe(deck_profile)}")
     if no_commander_ability:
-        deck_profile["commander_ability"] = {}
+        # Two commanders are still cast one at a time.
+        partner = deck_profile["commander_ability"].get("partner")
+        deck_profile["commander_ability"] = (
+            {"partner": {"cost": partner["cost"]}} if partner else {}
+        )
         log(
             "  Your commander does nothing once it's cast "
             "(--no-commander-ability)."
         )
     elif deck_profile.get("commander_ability_notes"):
         log(
-            "  Your commander's own ability: "
+            (
+                "  Your commanders' abilities: "
+                if classify.is_pair(deck_profile)
+                else "  Your commander's own ability: "
+            )
             + "; ".join(deck_profile["commander_ability_notes"])
             + "."
         )

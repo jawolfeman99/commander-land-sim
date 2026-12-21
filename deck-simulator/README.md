@@ -116,6 +116,12 @@ extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it 
 enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
 `--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
 
+Two commanders (partners, a commander and its Background, a Doctor and companion) are cast one at a time, each when
+you can pay for it, and "commander on time" is the turn both are out. Each keeps its own ability, and what they do
+only together counts once both are out: a Background's gift to your commander (Candlekeep Sage's card, Folk Hero's
+card a turn), or Pako, Arcane Retriever exiling cards that Haldan, Avid Arcanist lets you cast. A companion (Lurrus,
+Lutri) isn't a commander: it waits outside the deck, so the sims leave it out.
+
 For decks of two or more colors it also asks the missing color video's question with your real lands: three lands of
 your most common color and none of the others, keep or mulligan? Each land counts with the colors it makes (Command
 Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find).

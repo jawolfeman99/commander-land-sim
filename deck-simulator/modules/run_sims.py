@@ -206,8 +206,14 @@ def describe(deck: classify.Profile) -> str:
         f"draw (cantrips {deck['cantrip']}, draw-twos {deck['draw2']}, "
         f"draw-threes {deck['draw3']}, engines {deck['engine']}, value "
         f"creatures {deck['value']}), {other_spells} other spells, nonland "
-        f"average mana value {deck['avg']:.2f}. Commander: {commander} "
-        f"(mana value {deck['commander']}{assumed})."
+        f"average mana value {deck['avg']:.2f}. "
+        + (
+            f"Commanders: {commander} (mana values {classify.costs_text(deck)}"
+            f", cast one at a time)."
+            if classify.is_pair(deck)
+            else f"Commander: {commander} (mana value {deck['commander']}"
+            f"{assumed})."
+        )
     )
 
 
@@ -985,8 +991,12 @@ def _run_ramp(run: SimRun) -> None:
     )
     run.add_row(
         "ramp",
-        f"Is {deck['ramp']} ramp right for a {deck['commander']}-mana "
-        f"commander?",
+        f"Is {deck['ramp']} ramp right for "
+        + (
+            f"commanders costing {classify.costs_text(deck)}?"
+            if classify.is_pair(deck)
+            else f"a {deck['commander']}-mana commander?"
+        ),
         f"{deck['ramp']} ramp: commander turn {yours['cmdr_turn']:.2f}, 5 "
         f"mana on T4 {yours['p_5_mana_t4']:.0%}, mana spent T1-8 "
         f"{yours['spent_t1_t8']:.1f}, T1-10 {yours['spent_t1_t10']:.1f}. Half "
@@ -1665,14 +1675,25 @@ def _run_bonus_01(run: SimRun) -> None:
         games=run.games,
         curve=run.spell_curve,
         random_search=True,
+        # Two commanders are cast one at a time; abilities aren't in it.
+        cmdr_ability=(
+            {"partner": run.cmdr_ability["partner"]}
+            if run.cmdr_ability and "partner" in run.cmdr_ability
+            else None
+        ),
     )
     by_turn = "  ".join(
         f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (3, 4, 5, 6)
     )
     run.add_row(
         "bonus-01",
-        f"When does your {deck['commander']}-mana commander come down "
-        f"(colors counted)?",
+        (
+            f"When are both your commanders ({classify.costs_text(deck)} "
+            "mana) out (colors counted)?"
+            if classify.is_pair(deck)
+            else f"When does your {deck['commander']}-mana commander come "
+            "down (colors counted)?"
+        ),
         f"{by_turn}; average turn {result['cmdr_turn']:.2f}",
         result["cmdr_turn"],
         value_label="average turn your commander comes down",
@@ -1764,7 +1785,8 @@ def _run_missing_color(run: SimRun) -> None:
         "missing-color",
         f"Three {main} lands, no {missing} ({setup['duals']} of your lands "
         f"make every color): keep?",
-        f"keep: all colors by T4 {keep['colors_by_t4']:.0%}, commander turn "
+        f"keep: all colors by T4 {keep['colors_by_t4']:.0%}, commander"
+        f"{' (the costlier one alone)' if classify.is_pair(deck) else ''} turn "
         f"{keep['cmdr_turn']:.2f}, spent T1-8 {keep['spent_t1_t8']:.1f}; "
         f"mulligan: {mulligan['colors_by_t4']:.0%}, "
         f"{mulligan['cmdr_turn']:.2f}, {mulligan['spent_t1_t8']:.1f}",

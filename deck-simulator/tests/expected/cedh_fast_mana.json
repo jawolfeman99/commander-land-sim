@@ -145,11 +145,20 @@
   "colors": "WUBR",
   "commander": 5,
   "commander_ability": {
-   "draws": 2
+   "draws": 1,
+   "partner": {
+    "cost": 3,
+    "draws": 1
+   }
   },
   "commander_ability_notes": [
+   "Kraum, Ludevic's Opus draws an extra card each turn after it's cast",
    "Tymna the Weaver draws an extra card each turn after it's cast",
-   "Kraum, Ludevic's Opus draws an extra card each turn after it's cast"
+   "Kraum, Ludevic's Opus and Tymna the Weaver are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   3,
+   5
   ],
   "commander_known": true,
   "commander_names": [

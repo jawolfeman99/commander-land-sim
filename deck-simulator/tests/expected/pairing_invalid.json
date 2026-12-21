@@ -36,10 +36,18 @@
   "colors": "WUBRG",
   "commander": 6,
   "commander_ability": {
-   "draws": 1
+   "draws": 1,
+   "partner": {
+    "cost": 4
+   }
   },
   "commander_ability_notes": [
-   "Niv-Mizzet, Parun draws an extra card each turn after it's cast"
+   "Niv-Mizzet, Parun draws an extra card each turn after it's cast",
+   "Niv-Mizzet, Parun and Atraxa, Praetors' Voice are cast one at a time (6 and 4 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   4,
+   6
   ],
   "commander_known": true,
   "commander_names": [

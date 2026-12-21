@@ -122,6 +122,9 @@
   "commander": 7,
   "commander_ability": {},
   "commander_ability_notes": [],
+  "commander_costs": [
+   7
+  ],
   "commander_known": true,
   "commander_names": [
    "Maular, the Next Evolution"

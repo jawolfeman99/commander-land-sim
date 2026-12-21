@@ -42,6 +42,9 @@
   "commander_ability_notes": [
    "The Unluckiest Planeswalker makes mana in a way the sims don't play (your deck is faster than they show)"
   ],
+  "commander_costs": [
+   3
+  ],
   "commander_known": true,
   "commander_names": [
    "The Unluckiest Planeswalker"

@@ -140,6 +140,9 @@
   "commander_ability_notes": [
    "Arixmethes, Slumbering Isle adds 2 mana each turn after it's cast"
   ],
+  "commander_costs": [
+   4
+  ],
   "commander_known": true,
   "commander_names": [
    "Arixmethes, Slumbering Isle"

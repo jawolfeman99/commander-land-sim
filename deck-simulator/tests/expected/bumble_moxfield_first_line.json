@@ -145,6 +145,9 @@
   "commander_ability_notes": [
    "Ms. Bumbleflower draws an extra card each turn after it's cast"
   ],
+  "commander_costs": [
+   4
+  ],
   "commander_known": true,
   "commander_names": [
    "Ms. Bumbleflower"

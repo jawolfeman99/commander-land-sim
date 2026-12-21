@@ -47,10 +47,18 @@
   "colors": "UG",
   "commander": 3,
   "commander_ability": {
-   "cast_draw": 1
+   "partner": {
+    "cast_draw": 1,
+    "cost": 3
+   }
   },
   "commander_ability_notes": [
-   "Martha Jones draws a card when it's cast"
+   "Martha Jones draws a card when it's cast",
+   "The Thirteenth Doctor and Martha Jones are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   3,
+   3
   ],
   "commander_known": true,
   "commander_names": [

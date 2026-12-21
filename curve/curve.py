@@ -302,7 +302,12 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
     out, as a dict: "draws" extra cards each turn and "mana" each turn (both
     from your next turn on, like a draw engine or a mana creature), and
     "cast_draw" cards drawn when it's cast. Left out, the commander does
-    nothing once cast, as in the videos.
+    nothing once cast, as in the videos. Two commanders (partners, or a
+    commander and its Background): commander is the costlier one and
+    cmdr_ability["partner"] the other, {"cost": its mana value, plus its own
+    "draws", "mana", "cast_draw"}; cmdr_ability["together"] is what they do
+    once both are out. Each is cast on its own, the costlier first when both
+    fit, and the commander's turn is the turn both are out.
 
     exact_lookahead (added with the random land search): the smart tapped
     land rule plays the turn both ways, and a random land search in the
@@ -319,6 +324,8 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
                            "discards", "missed", "empty", "cast", "idle", "dead",
                            "land_draws")}
     st["land_draws"] = 0
+    st["main"] = st["partner"] = None
+    partner = (cmdr_ability or {}).get("partner")
     st["thinned"] = 0
     st["mdfc_land"] = 0
     st["mdfc_spell"] = 0
@@ -413,8 +420,33 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
         hand.remove(card)
         spend(card[1], pips(card))
 
+    def use_ability(ability):
+        if ability:
+            st["engines_new"] += ability.get("draws", 0)
+            st["dorks_new"] += ability.get("mana", 0)
+            if ability.get("cast_draw"):
+                draw(ability["cast_draw"])
+                land_drop()
+
+    def try_pair(need):
+        # Two commanders (added for analyze.py): each is cast on its own.
+        for key, cost, ability in (("main", commander, cmdr_ability),
+                                   ("partner", partner["cost"], partner)):
+            if st[key] is None and can_pay(cost, need):
+                spend(cost, need)
+                st["spent"] += cost
+                st[key] = st["t"]
+                use_ability(ability)
+                if st["main"] is not None and st["partner"] is not None:
+                    st["cmdr"] = st["t"]
+                    use_ability(cmdr_ability.get("together"))
+                return True
+        return False
+
     def try_commander():
         need = cmdr_pips if colors else 0
+        if partner:
+            return try_pair(need)
         if st["cmdr"] is None and can_pay(commander, need):
             spend(commander, need)
             st["spent"] += commander

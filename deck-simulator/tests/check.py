@@ -1806,6 +1806,96 @@ def check_commander_notes() -> int:
     return failures
 
 
+# Made-up commander pairs and what they do: (first, second, the ability
+# read), each card (name, type line, mana value, rules text).
+PAIR_ABILITY_CASES = [
+    # One exiles cards the other lets you play (Pako and Haldan): a card a
+    # turn once both are out.
+    (
+        (
+            "Top Exiler",
+            "Legendary Creature \u2014 Dog",
+            5,
+            "Partner with Card Friend\nWhenever this creature attacks, "
+            "exile the top card of each player's library.",
+        ),
+        (
+            "Card Friend",
+            "Legendary Creature \u2014 Human",
+            3,
+            "Partner with Top Exiler\nYou may cast spells from among cards "
+            "exiled with Top Exiler.",
+        ),
+        {"partner": {"cost": 3}, "together": {"draws": 1}},
+    ),
+    # A Background's gift is the commander's (Folk Hero, Candlekeep Sage).
+    (
+        (
+            "Plain Hero",
+            "Legendary Creature \u2014 Human",
+            4,
+            "Choose a Background",
+        ),
+        (
+            "Bookish Past",
+            "Legendary Enchantment \u2014 Background",
+            2,
+            'Commander creatures you own have "Whenever this creature '
+            'attacks, draw a card."',
+        ),
+        {"partner": {"cost": 2}, "together": {"draws": 1}},
+    ),
+    # Plain partners keep their own: the costlier one's, then the other's.
+    (
+        (
+            "Draws A",
+            "Legendary Creature \u2014 Elf",
+            4,
+            "Partner\nAt the beginning of your upkeep, draw a card.",
+        ),
+        (
+            "Mana B",
+            "Legendary Creature \u2014 Elf",
+            2,
+            "Partner\n{T}: Add {G}.",
+        ),
+        {"draws": 1, "partner": {"cost": 2, "mana": 1}},
+    ),
+]
+
+
+def check_pair_abilities() -> int:
+    """Checks what made-up pairs do, and that the engine casts each.
+
+    Returns:
+        How many failed.
+    """
+    failures = 0
+    for first, second, ability in PAIR_ABILITY_CASES:
+        got, lines = classify.commander_ability(
+            [made_up_card(*first), made_up_card(*second)]
+        )
+        if got != ability:
+            failures += 1
+            print(f"FAIL pair {first[0]} + {second[0]}: {got} {lines}")
+    # Seven lands in hand, lands below: the 3-mana partner comes down on
+    # turn 3, the 5-mana one on turn 5, which is the pair's turn.
+    curve = run_sims.load("curve", "curve")
+    land = (curve.LAND, 0)
+    game = curve.play(
+        [land] * 7, [land] * 30, 5, cmdr_ability={"partner": {"cost": 3}}
+    )
+    if game["cmdr_turn"] != 5 or game["spent"][2] != 3:
+        failures += 1
+        print(
+            f"FAIL pair in curve.play: turn {game['cmdr_turn']}, spent "
+            f"{game['spent'][:5]}"
+        )
+    total = len(PAIR_ABILITY_CASES) + 1
+    print(f"commander pairs: {total - failures} of {total} right")
+    return failures
+
+
 def check_pairings() -> int:
     """Checks the made-up commander pairs. Returns how many failed."""
     failures = 0
@@ -2158,6 +2248,7 @@ def main() -> None:
         + check_rules()
         + check_made_up_cards()
         + check_pairings()
+        + check_pair_abilities()
         + check_brackets()
         + check_plan()
         + check_report()

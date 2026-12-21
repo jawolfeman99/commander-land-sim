@@ -61,6 +61,9 @@
   "commander": 4,
   "commander_ability": {},
   "commander_ability_notes": [],
+  "commander_costs": [
+   4
+  ],
   "commander_known": true,
   "commander_names": [
    "Kardur, Doomscourge"

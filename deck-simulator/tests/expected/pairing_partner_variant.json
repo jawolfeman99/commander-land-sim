@@ -44,8 +44,18 @@
   "cards": 36,
   "colors": "UR",
   "commander": 5,
-  "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability": {
+   "partner": {
+    "cost": 3
+   }
+  },
+  "commander_ability_notes": [
+   "Raphael, the Muscle and Donatello, the Brains are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   3,
+   5
+  ],
   "commander_known": true,
   "commander_names": [
    "Donatello, the Brains",

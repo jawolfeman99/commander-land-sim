@@ -35,8 +35,18 @@
   "cards": 33,
   "colors": "UG",
   "commander": 4,
-  "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability": {
+   "partner": {
+    "cost": 3
+   }
+  },
+  "commander_ability_notes": [
+   "Toothy, Imaginary Friend and Pir, Imaginative Rascal are cast one at a time (4 and 3 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   3,
+   4
+  ],
   "commander_known": true,
   "commander_names": [
    "Pir, Imaginative Rascal",

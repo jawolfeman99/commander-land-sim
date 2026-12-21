@@ -50,7 +50,8 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 5. **Sorting** (`modules/classify.py`). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
    `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
    rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. The same
-   file finds the commander, checks the command zone (partners, Backgrounds, Doctors), reads deck-building
+   file finds the commander, checks the command zone (partners, Backgrounds, Doctors) and reads what a pair does
+   together (a Background's gift, one partner exiling cards the other casts), reads deck-building
    rules (the Rulebreakers), names mana the sims don't play (Treasure, rituals), and scales odd-sized decks to 99.
    A rule it can't read is reported and its check skipped, never guessed.
 6. **Running the sims** (`modules/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's

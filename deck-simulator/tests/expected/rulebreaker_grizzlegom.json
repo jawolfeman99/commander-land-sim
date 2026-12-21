@@ -47,6 +47,9 @@
   "commander_ability_notes": [
    "Grizzlegom, Hurloon Hero draws an extra card each turn after it's cast"
   ],
+  "commander_costs": [
+   7
+  ],
   "commander_known": true,
   "commander_names": [
    "Grizzlegom, Hurloon Hero"

@@ -54,10 +54,18 @@
   "colors": "UBR",
   "commander": 4,
   "commander_ability": {
-   "draws": 1
+   "draws": 1,
+   "partner": {
+    "cost": 2
+   }
   },
   "commander_ability_notes": [
-   "Cecily, Haunted Mage draws an extra card each turn after it's cast"
+   "Cecily, Haunted Mage draws an extra card each turn after it's cast",
+   "Cecily, Haunted Mage and Bjorna, Nightfall Alchemist are cast one at a time (4 and 2 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   2,
+   4
   ],
   "commander_known": true,
   "commander_names": [

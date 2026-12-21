@@ -138,6 +138,9 @@
    "Selvala, Explorer Returned draws an extra card each turn after it's cast",
    "Selvala, Explorer Returned makes mana in a way the sims don't play (your deck is faster than they show)"
   ],
+  "commander_costs": [
+   3
+  ],
   "commander_known": true,
   "commander_names": [
    "Selvala, Explorer Returned"

@@ -28,8 +28,18 @@
   "cards": 1,
   "colors": "WUR",
   "commander": 3,
-  "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability": {
+   "partner": {
+    "cost": 3
+   }
+  },
+  "commander_ability_notes": [
+   "Amy Pond and The Eleventh Doctor are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
+  ],
+  "commander_costs": [
+   3,
+   3
+  ],
   "commander_known": true,
   "commander_names": [
    "Amy Pond",
