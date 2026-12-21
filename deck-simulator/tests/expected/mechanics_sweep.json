@@ -47,9 +47,9 @@
  "not_found": [],
  "not_legal": [],
  "not_modeled": {
-  "Cityscape Leveler": "makes one-shot mana tokens (Gold, Powerstone), played as a plain spell",
+  "Cityscape Leveler": "makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell",
   "Crypt Ghast": "makes mana in a way the sims don't play, played as a plain spell",
-  "King Macar, the Gold-Cursed": "makes one-shot mana tokens (Gold, Powerstone), played as a plain spell",
+  "King Macar, the Gold-Cursed": "makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell",
   "Lórien Revealed": "can be cycled for a land, played as card draw only",
   "Migratory Route": "can be cycled for a land, played as a plain spell",
   "Monstrosity of the Lake": "can be cycled for a land, played as a plain spell",

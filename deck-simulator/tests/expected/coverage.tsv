@@ -59,7 +59,7 @@ Ancient Tomb	land	land that makes 2 or more mana, played as 1 mana		C
 Animal Attendant	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Animar, Soul of Elements	spell	makes spells cheaper, played as a plain spell	commander	
 April O'Neil, Live on the Scene	engine		commander partner group character select	
-Arbalest Engineers	spell	makes one-shot mana tokens (Gold, Powerstone), played as a plain spell		
+Arbalest Engineers	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 Arbor Elf	spell	makes mana by untapping lands, played as a plain spell		
 Arboreal Grazer	spell	plays extra lands, which the sims don't, played as a plain spell		
 Arcane Sanctum	land			WUB
@@ -78,9 +78,9 @@ Arni Slays the Troll	spell	makes mana in a way the sims don't play, played as a 
 Artist's Talent	spell	makes spells cheaper, played as a plain spell		
 Ashling's Command	draw2	makes Treasure, played as card draw only		
 Ashling, Flame Dancer	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
-Ashnod, Flesh Mechanist	spell	makes one-shot mana tokens (Gold, Powerstone), played as a plain spell	commander	
+Ashnod, Flesh Mechanist	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell	commander	
 Astral Cornucopia	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
-Astrolabe	engine	makes mana in a way the sims don't play, played as card draw only		
+Astrolabe	spell	makes mana in a way the sims don't play, played as a plain spell		
 Atarka's Command	growth			
 Atreus, Impulsive Son	spell		commander partner group father & son	
 Auntie's Hovel	land			BR
@@ -295,7 +295,7 @@ Garruk, Curse Breaker	engine	makes mana by untapping lands, played as card draw 
 Gaseous Anomaly	land			WUBRG
 Gateway Sneak	engine			
 Gene Pollinator	dork			
-Geology Enthusiast	engine	makes one-shot mana tokens (Gold, Powerstone), played as card draw only		
+Geology Enthusiast	engine	makes mana tokens (Gold, Powerstone, Vibranium), played as card draw only		
 Geothermal Crevice	land	land that makes 2 or more mana, played as 1 mana		BRG
 Ghost Quarter	land			C
 Gilanra, Caller of Wirewood	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander partner	
@@ -396,7 +396,7 @@ Keskit, the Flesh Sculptor	spell		commander partner
 Kessig Naturalist // Lord of the Ulvenwald	spell	makes mana in a way the sims don't play, played as a plain spell		
 Khalni Ambush // Khalni Territory	land			G
 Khorvath Brightflame	spell		commander partner with Sylvia Brightspear	
-King Macar, the Gold-Cursed	spell	makes one-shot mana tokens (Gold, Powerstone), played as a plain spell	commander	
+King Macar, the Gold-Cursed	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell	commander	
 Kirol, History Buff // Pack a Punch	spell		commander	
 Kishla Village	land			G
 Knotvine Mystic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -446,7 +446,7 @@ Michelangelo, the Heart	spell		commander partner group character select
 Midgar, City of Mako // Reactor Raid	land			B
 Migratory Greathorn	spell	finds lands in a way the sims don't play, played as a plain spell		
 Mishra, Claimed by Gix	spell		commander	
-Mishra, Lost to Phyrexia	spell	makes one-shot mana tokens (Gold, Powerstone), played as a plain spell		
+Mishra, Lost to Phyrexia	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 Misty Rainforest	land			UG
 Moldering Gym // Weight Room	spell	finds lands in a way the sims don't play, played as a plain spell		
 Molten Man, Inferno Incarnate	growth		commander	
@@ -511,7 +511,7 @@ Pir, Imaginative Rascal	spell		commander partner with Toothy, Imaginary Friend
 Pirate's Pillage	draw2	makes Treasure, played as card draw only		
 Polluted Delta	land			UB
 Port Town	land			WU
-Powerstone Engineer	spell	makes one-shot mana tokens (Gold, Powerstone), played as a plain spell		
+Powerstone Engineer	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 Primal Beyond	land			WUBRG
 Princess Yue	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
 Prismari Campus	land			UR
@@ -522,7 +522,7 @@ Prowl, Stoic Strategist // Prowl, Pursuit Vehicle	engine		commander
 Public Thoroughfare	land			WUBRG
 Puppet Master, String Puller	spell	makes Treasure, played as a plain spell	commander	
 Pym Particles	cantrip			
-Pyramid of the Pantheon	sol	costs 1 and adds 3, played as Sol Ring		
+Pyramid of the Pantheon	rock	costs 1 and adds 3, played as a 2-mana rock that adds 1		
 Pyre Rhymer // Molten Tide	spell	makes mana in a way the sims don't play, played as a plain spell		
 Quandrix Campus	land			UG
 Quandrix Cultivator	growth			
@@ -630,7 +630,7 @@ Temple of the Dragon Queen	land			WUBRG
 Tevesh Szat, Doom of Fools	engine		commander partner	
 The Arkenstone // Seek the Heart	engine			
 The Bloodsky Massacre	engine	makes mana in a way the sims don't play, played as card draw only		
-The Brothers' War	spell	makes one-shot mana tokens (Gold, Powerstone), played as a plain spell		
+The Brothers' War	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 The Eighth Doctor	spell		commander doctor	
 The Emperor of Palamecia // The Lord Master of Hell	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 The Fourth Doctor	spell		commander doctor	

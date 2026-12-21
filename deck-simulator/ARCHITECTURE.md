@@ -90,7 +90,7 @@ from their own random stream (seed + 1,000,003), so turning them on doesn't move
 
 | Command | What it guards | When to run it |
 |---|---|---|
-| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards, the 1,800 most-played cards and made-up cards), legality, links, the report plumbing | After any change to `modules/` or `analyze.py` |
+| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards, 2,095 most-played cards and mana rocks, and made-up cards), legality, links, the report plumbing | After any change to `modules/` or `analyze.py` |
 | `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
 | `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to `classify.py` |

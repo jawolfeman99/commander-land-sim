@@ -71,8 +71,12 @@ PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
 # "{T}: Add ...", also after "Choose a color." (Selvala, Eager Trailblazer).
 # Not after other sentences: Selvala, Explorer Returned's mana depends on what
 # a reveal turns up, and she's sorted by her sure thing, the draw.
+# Also mana for a player you choose, yourself included: Victory Chimes' "{T}:
+# A player of your choice adds {C}", Spectral Searchlight's "{T}: Choose a
+# player. That player adds one mana".
 MANA_ABILITY = re.compile(
-    r"\{t\}(?:, [^:\n]*)?:(?: choose a color[^.\n]*\.)?[^\n.]*\badd\b"
+    r"\{t\}(?:, [^:\n]*)?:(?: choose a (?:color|player)[^.\n]*\.)?[^\n.]*"
+    r"\b(?:add|(?:a player of your choice|that player) adds)\b"
 )
 # The top card of your library put into your hand: a draw in all but name
 # (Necropotence, Ad Nauseam, Dark Confidant).
@@ -385,6 +389,12 @@ def text_of(card: Card) -> str:
 # Tracker's investigate) is a card for {2}; the monarch draws each end step.
 SPELLED_OUT = [
     (r"\binvestigates?\b", "draw a card"),
+    # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
+    # Tank), mana that lives only in the reminder text.
+    (
+        r"\bfirebending (\d+|x)\b",
+        r"whenever this creature attacks, add \1 mana",
+    ),
     # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
     # library. You may play that card this turn", impulse draw for later.
     (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
@@ -798,9 +808,18 @@ def _sort_ramp(
     taps_for_mana = lasting_mana(text)
     is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
 
-    # Ramp
+    # Ramp. Not when it returns your lands as it enters (Khalni Gem: two
+    # lands back to your hand pay for its mana); a Borderpost's alternative
+    # cost or Sutina's attack trigger is a choice.
+    if re.search(
+        r"\bwhen this [^.]*\benters, return [^.]*\blands? you control to", text
+    ):
+        return None
+    # A Sol Ring makes its two mana from the start, not once a condition
+    # holds (Pyramid of the Pantheon: three paid activations first).
+    sure_mana = mana_made(re.sub(r"[^\n]*\bactivate only if[^\n]*", "", text))
     if taps_for_mana and is_artifact and not is_creature:
-        if mana_value <= SOL_COST and mana_made(text) >= 2:
+        if mana_value <= SOL_COST and sure_mana >= 2:
             return dict(
                 result, kind="sol", why="1-mana rock that makes two or more"
             )
@@ -927,11 +946,20 @@ def _draw_text(text: str) -> str:
         lambda m: put_back(number(m.group(1)), number(m.group(2))),
         text,
     )
+    # A "sacrifice this: draw" ability is read whole, not by sentence:
+    # Chromatic Sphere's "{1}, {T}, Sacrifice this artifact: Add one mana of
+    # any color. Draw a card." draws once. Unless it makes you the monarch,
+    # a draw every turn (Denethor, Stone Seer).
+    text = re.sub(
+        r"[^\n]*\bsacrifice (?:this|it)\b[^:\n]*:(?![^\n]*\bthe monarch\b)"
+        r"[^\n]*\bdraw[^\n]*",
+        "",
+        text,
+    )
     return "".join(
         sentence
         for sentence in re.split(r"(?<=[.\n])", text)
         if not ("discard" in sentence and "draw" in sentence)
-        and not re.search(r"sacrifice (this|it)[^:\n]*:[^\n]*draw", sentence)
     )
 
 
@@ -1603,7 +1631,11 @@ GIVES_DISCOUNT = re.compile(
     r"|\bpay \w+ life rather than pay that mana\b"
 )
 TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
-MANA_TOKENS = re.compile(r"\bcreates? [^.]*\b(?:gold|powerstone) tokens?\b")
+# Gold is spent once; Powerstone and Vibranium (Vibranium Mining Mech) stay
+# but make mana only for artifacts.
+MANA_TOKENS = re.compile(
+    r"\bcreates? [^.]*\b(?:gold|powerstone|vibranium) tokens?\b"
+)
 LANDCYCLING = re.compile(
     r"\b(?:basic )?(?:land|plains|island|swamp|mountain|forest|desert)"
     r"cycling\b"
@@ -1726,7 +1758,7 @@ def _one_shot_note(text: str, front_type: str, played_as: str) -> str:
         return f"makes Treasure, played as {played_as}"
     if MANA_TOKENS.search(text):
         return (
-            "makes one-shot mana tokens (Gold, Powerstone), "
+            "makes mana tokens (Gold, Powerstone, Vibranium), "
             f"played as {played_as}"
         )
     if LANDCYCLING.search(text):
@@ -1818,7 +1850,10 @@ def _other_mana_note(text: str, played_as: str) -> str:
     # Guide from your hand) or a trigger (Carpet of Flowers). Not a filter
     # or a land that taps for another color: no more mana than before.
     if not only_fixes_colors(text) and re.search(
-        r"\badd (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional)",
+        # "Adds" too: Gauntlet of Power's "its controller adds an additional
+        # one mana", Tangleroot's "that player adds {G}".
+        r"\badds? (?:\{|(?:" + COUNT + r" )?mana\b|an amount of|an additional"
+        r"|one mana)",
         text,
     ):
         return f"makes mana in a way the sims don't play, played as {played_as}"

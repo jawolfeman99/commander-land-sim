@@ -18,10 +18,11 @@ It also sorts the coverage cards (coverage_cards.json: a few cards for each
 way the sorter files a card, chosen by every_card.py --pick-coverage) and
 compares with expected/coverage.tsv, one line per card that isn't a plain
 spell, so a rule change that re-sorts cards outside the test decks shows up
-here too. The popular cards (popular_cards.json: the 1,800 cards most decks
-play, from EDHREC's lists) are compared with expected/popular.tsv the same
-way; their sorting was checked by hand, so a change that moves one is either
-a fix or a new bug. To check every card in the game, use every_card.py.
+here too. The popular cards (popular_cards.json: 2,095 cards, EDHREC's
+most-played cards and lands and every mana artifact it lists) are compared
+with expected/popular.tsv the same way; their sorting was checked by hand,
+so a change that moves one is either a fix or a new bug. To check every card
+in the game, use every_card.py.
 """
 
 import argparse
@@ -69,7 +70,8 @@ LISTS = os.path.join(HERE, "card_lists.json")
 COVERAGE = os.path.join(HERE, "coverage_cards.json")
 COVERAGE_EXPECTED = os.path.join(EXPECTED, "coverage.tsv")
 # The cards most decks play, checked by hand once: EDHREC's 1,500 most-played
-# cards and 300 most-played lands of the past two years (2026-12-20).
+# cards and 300 most-played lands of the past two years, and the mana
+# artifacts it lists (2026-12-20).
 POPULAR = os.path.join(HERE, "popular_cards.json")
 POPULAR_EXPECTED = os.path.join(EXPECTED, "popular.tsv")
 # "Today" for the tests, so a previewed card stays unreleased in them after
@@ -434,6 +436,61 @@ def save_cards() -> None:
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
     ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
+    # Sacrificing itself to draw is once, even as its own sentence
+    # (Chromatic Sphere, the Eggs).
+    (
+        "Egg",
+        "Artifact",
+        1,
+        "{2}, {T}, Sacrifice this artifact: Add {W}{U}. Draw a card.",
+        "spell",
+    ),
+    # Unless it makes you the monarch (Denethor, Stone Seer).
+    (
+        "Crown Stone",
+        "Artifact",
+        2,
+        "{3}, {T}, Sacrifice this artifact: You become the monarch.",
+        "engine",
+    ),
+    # Mana for a player you choose is yours (Victory Chimes).
+    (
+        "Chimes",
+        "Artifact",
+        3,
+        "{T}: A player of your choice adds {C}.",
+        "rock",
+    ),
+    # Three mana only after three paid activations isn't a Sol Ring
+    # (Pyramid of the Pantheon).
+    (
+        "Slow Pyramid",
+        "Artifact",
+        1,
+        "{2}, {T}: Add one mana of any color. Put a brick counter on this "
+        "artifact.\n{T}: Add three mana of any one color. Activate only if "
+        "there are three or more brick counters on this artifact.",
+        "rock",
+    ),
+    # Two lands back to your hand pay for the mana (Khalni Gem); an
+    # alternative cost doesn't (the Borderposts).
+    (
+        "Land Gem",
+        "Artifact",
+        4,
+        "When this artifact enters, return two lands you control to their "
+        "owner's hand.\n{T}: Add two mana of any one color.",
+        "spell",
+    ),
+    (
+        "Borderpost",
+        "Artifact",
+        3,
+        "You may pay {1} and return a basic land you control to its owner's "
+        "hand rather than pay this spell's mana cost.\nThis artifact enters "
+        "tapped.\n{T}: Add {W} or {U}.",
+        "rock",
+    ),
     # Sacrificing one land of the two found gains one (Harrow).
     (
         "Trade Up",
@@ -664,6 +721,31 @@ PAIRING_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Mana a land "adds" (Gauntlet of Power), firebending's mana from its
+    # reminder text (Tundra Tank) and Vibranium tokens are all mana.
+    (
+        "More From Lands",
+        "Artifact",
+        5,
+        "Whenever a basic land is tapped for mana of the chosen color, its "
+        "controller adds an additional one mana of that color.",
+        "makes mana in a way the sims don't play",
+    ),
+    (
+        "Fire Tank",
+        "Artifact \u2014 Vehicle",
+        3,
+        "Firebending 1\nCrew 1",
+        "makes mana in a way the sims don't play",
+    ),
+    (
+        "Mining Mech",
+        "Artifact \u2014 Vehicle",
+        4,
+        "Whenever this Vehicle enters or attacks, create a tapped Vibranium "
+        "token.\nCrew 2",
+        "makes mana tokens",
+    ),
     # Spells given affinity, and life paid for mana, are cheaper spells
     # (Tezzeret, Master of the Bridge; K'rrik, Son of Yawgmoth).
     (
