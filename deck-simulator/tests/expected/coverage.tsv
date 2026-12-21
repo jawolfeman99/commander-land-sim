@@ -256,6 +256,7 @@ Everglades	land	land that makes 2 or more mana, played as 1 mana		B
 Evie Frye	spell		commander partner with Jacob Frye	
 Exdeath, Void Warlock // Neo Exdeath, Dimension's End	spell		commander	
 Expansion // Explosion	draw3			
+Experimental Synthesizer	cantrip			
 Explore	cantrip	plays extra lands, which the sims don't, played as card draw only		
 Eye of Ojer Taq // Apex Observatory	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Eye of Ugin	spell	makes spells cheaper, played as a plain spell		
@@ -410,7 +411,7 @@ Kyren Toy	rock	makes more mana as the game goes on, played as a 2-mana rock that
 Lake of the Dead	land	land that makes 2 or more mana, played as 1 mana		B
 Land Cap	land			WU
 Landscape Painter // Vibrant Idea	draw2			
-Larval Scoutlander	cultivate			
+Larval Scoutlander	growth			
 Laurine, the Diversion	spell		commander partner with Kamber, the Plunderer	
 Lava Tubes	land			BR
 Leechridden Swamp	land			B

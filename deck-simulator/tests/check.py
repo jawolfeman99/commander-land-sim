@@ -18,7 +18,10 @@ It also sorts the coverage cards (coverage_cards.json: a few cards for each
 way the sorter files a card, chosen by every_card.py --pick-coverage) and
 compares with expected/coverage.tsv, one line per card that isn't a plain
 spell, so a rule change that re-sorts cards outside the test decks shows up
-here too. To check every card in the game, use every_card.py.
+here too. The popular cards (popular_cards.json: the 1,800 cards most decks
+play, from EDHREC's lists) are compared with expected/popular.tsv the same
+way; their sorting was checked by hand, so a change that moves one is either
+a fix or a new bug. To check every card in the game, use every_card.py.
 """
 
 import argparse
@@ -65,6 +68,10 @@ LISTS = os.path.join(HERE, "card_lists.json")
 # A few cards for each way the sorter files a card, and their sorting.
 COVERAGE = os.path.join(HERE, "coverage_cards.json")
 COVERAGE_EXPECTED = os.path.join(EXPECTED, "coverage.tsv")
+# The cards most decks play, checked by hand once: EDHREC's 1,500 most-played
+# cards and 300 most-played lands of the past two years (2026-12-20).
+POPULAR = os.path.join(HERE, "popular_cards.json")
+POPULAR_EXPECTED = os.path.join(EXPECTED, "popular.tsv")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
@@ -427,6 +434,55 @@ def save_cards() -> None:
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
     ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
+    # Sacrificing one land of the two found gains one (Harrow).
+    (
+        "Trade Up",
+        "Instant",
+        3,
+        "As an additional cost to cast this spell, sacrifice a land.\n"
+        "Search your library for up to two basic land cards, put them onto "
+        "the battlefield, then shuffle.",
+        "growth",
+    ),
+    # Opponents discarding isn't looting (Syphon Mind).
+    (
+        "Their Loss",
+        "Sorcery",
+        4,
+        "Each other player discards a card. You draw a card for each card "
+        "discarded this way.",
+        "draw3",
+    ),
+    # A land goes onto the battlefield, anything else to your hand: a card
+    # either way (Coiling Oracle).
+    (
+        "Top Deck",
+        "Creature \u2014 Snake",
+        2,
+        "When this creature enters, reveal the top card of your library. If "
+        "it's a land card, put it onto the battlefield. Otherwise, put that "
+        "card into your hand.",
+        "value",
+    ),
+    # A cheap permanent that draws as it enters is a cantrip (Kenrith's
+    # Transformation, Spreading Seas).
+    (
+        "Drawing Aura",
+        "Enchantment \u2014 Aura",
+        2,
+        "Enchant creature\nWhen this Aura enters, draw a card.",
+        "cantrip",
+    ),
+    # One pile of five cards is about two (Fact or Fiction).
+    (
+        "Piles",
+        "Instant",
+        4,
+        "Reveal the top five cards of your library. An opponent separates "
+        "those cards into two piles. Put one pile into your hand and the "
+        "other into your graveyard.",
+        "draw2",
+    ),
     # A planeswalker's 0 ability repeats like its +1 (Vraska, Betrayal's
     # Sting); naming a player the monarch names you (Eomer, King of Rohan).
     (
@@ -787,26 +843,31 @@ def differences(expected: dict[str, Any], actual: dict[str, Any]) -> list[str]:
     return lines
 
 
-def check_coverage(update: bool) -> int:
-    """Compares the coverage cards' sorting with expected/coverage.tsv.
+def check_card_list(
+    label: str, cards_path: str, expected_path: str, update: bool
+) -> int:
+    """Compares a saved list of cards' sorting with its expected file.
 
     Args:
+        label: The list's name ("coverage", "popular").
+        cards_path: Its cards (coverage_cards.json, popular_cards.json).
+        expected_path: Its sorting (expected/coverage.tsv, ...).
         update: Save the current sorting as the expected one.
 
     Returns:
         1 if any card is sorted differently, else 0.
     """
-    with open(COVERAGE, encoding="utf-8") as coverage_file:
-        cards = json.load(coverage_file)
+    with open(cards_path, encoding="utf-8") as cards_file:
+        cards = json.load(cards_file)
     actual = card_rows.sort_cards(cards)
-    if update or not os.path.exists(COVERAGE_EXPECTED):
-        card_rows.write_rows(COVERAGE_EXPECTED, actual)
-        print(f"saved  coverage ({len(cards)} cards)")
+    if update or not os.path.exists(expected_path):
+        card_rows.write_rows(expected_path, actual)
+        print(f"saved  {label} ({len(cards)} cards)")
         return 0
-    expected = card_rows.read_rows(COVERAGE_EXPECTED)
-    lines = card_rows.compare(expected, actual, "coverage", len(cards))
+    expected = card_rows.read_rows(expected_path)
+    lines = card_rows.compare(expected, actual, label, len(cards))
     if not lines:
-        print(f"ok     coverage: {len(cards)} cards sorted as before")
+        print(f"ok     {label}: {len(cards)} cards sorted as before")
         return 0
     print("FAIL   " + lines[0])
     for line in lines[1:]:
@@ -1963,7 +2024,12 @@ def main() -> None:
         + check_report()
         + check_decks(cards, lists, args.update)
     )
-    failures += check_coverage(args.update)
+    failures += check_card_list(
+        "coverage", COVERAGE, COVERAGE_EXPECTED, args.update
+    )
+    failures += check_card_list(
+        "popular", POPULAR, POPULAR_EXPECTED, args.update
+    )
     if failures:
         print(
             f"\n{failures} failed. If the new results are right: "

@@ -82,6 +82,11 @@ TOP_TO_HAND = re.compile(
     # library. Put one of them into your hand and the other on the bottom"
     r"|top \w+ cards of your library\. "
     r"put (?:one|a card) of them into your hand"
+    # Coiling Oracle: "Reveal the top card of your library. If it's a land
+    # card, put it onto the battlefield. Otherwise, put that card into your
+    # hand." Either way you get a card.
+    r"|top card of your library\. if it's a land card,[^.]*\. [^.]*"
+    r"\binto your hand"
 )
 # An ability you can use again and again: "cost: effect", where the cost is
 # mana, tapping, life or the like (Griselbrand's "Pay 7 life: Draw seven
@@ -223,10 +228,20 @@ def cards_drawn(text: str) -> int:
     )
 
 
+# Cards a split into piles keeps: Fact or Fiction's five cards in two piles
+# give you about two.
+PILE_KEPT = 2
+
+
 def cards_kept(text: str) -> int:
-    """The most cards one "put N of them into your hand" keeps (0 if none)."""
+    """The most cards one "put N of them into your hand" keeps (0 if none).
+
+    A pile put into your hand (Fact or Fiction) keeps PILE_KEPT.
+    """
+    piles = [PILE_KEPT] if "put one pile into your hand" in text else []
     return max(
-        counts(rf"\bput ({COUNT}) of them into your hand", text), default=0
+        counts(rf"\bput ({COUNT}) of them into your hand", text) + piles,
+        default=0,
     )
 
 
@@ -813,7 +828,8 @@ def _sort_ramp(
         and lands_searched(text) > lands_sacrificed(text)
         and not re.search(r"return [^.]*lands? you control", text)
     ):
-        if lands_searched(text) >= 2:
+        # Lands gained, not found: Harrow sacrifices one of its two.
+        if lands_searched(text) - lands_sacrificed(text) >= 2:
             return dict(
                 result, kind="cultivate", why="land ramp, two lands or more"
             )
@@ -845,7 +861,7 @@ def _sort_ramp(
         )
     ]
     if is_permanent and mana_value <= RAMP_COST and fetching:
-        if lands_searched(fetching[0]) >= 2:
+        if lands_searched(fetching[0]) - lands_sacrificed(fetching[0]) >= 2:
             return dict(
                 result,
                 kind="cultivate",
@@ -887,6 +903,15 @@ def _draw_text(text: str) -> str:
     # card" (Artist's Talent, Veronica) is one sentence for the check below.
     text = re.sub(
         r"\b(discard [^.\n]*)\. (if you do, (?:you )?draw)", r"\1, \2", text
+    )
+    # Others discarding isn't looting: Syphon Mind's "Each other player
+    # discards a card. You draw a card for each card discarded this way"
+    # draws one for each opponent.
+    text = re.sub(
+        r"\b(each (?:other player|opponent) discards [^.\n]*\. "
+        r"you draw a card for each) card discarded this way",
+        r"\1 opponent",
+        text,
     )
     text = re.sub(
         rf"\bdraw ({COUNT}) cards?, then discard ({COUNT}) cards?",
@@ -996,6 +1021,12 @@ def _sort_draw(
             )
         if drawn == 2:
             return dict(result, kind="draw2", why="draws two as it enters")
+        if drawn == 1 and mana_value <= CANTRIP_COST:
+            return dict(
+                result,
+                kind="cantrip",
+                why="cheap permanent that draws a card as it enters",
+            )
     return None
 
 

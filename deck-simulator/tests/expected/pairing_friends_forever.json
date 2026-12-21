@@ -4,7 +4,7 @@
   "Command Tower": "land",
   "Crumbling Necropolis": "land tapped",
   "Dark Ritual": "spell",
-  "Fact or Fiction": "spell",
+  "Fact or Fiction": "draw2",
   "Fellwar Stone": "rock",
   "Island": "land x10",
   "Jeska's Will": "draw3",
@@ -66,12 +66,11 @@
   ],
   "cult": 0,
   "curve": {
-   "1": 2,
-   "4": 1
+   "1": 2
   },
   "dorks": 0,
-  "draw": 4,
-  "draw2": 0,
+  "draw": 5,
+  "draw2": 1,
   "draw3": 2,
   "engine": 0,
   "fetches": 0,

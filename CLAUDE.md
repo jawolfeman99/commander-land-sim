@@ -136,7 +136,9 @@ against `tests/expected/`. After a deliberate change, `--update` and commit the 
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`. It also
 sorts the coverage cards (`tests/coverage_cards.json`, a few cards for each way the sorter files a card) against
 `expected/coverage.tsv` (kind, note, whether it can be a commander and how it pairs, a land's colors), so a rule
-fix that moves cards outside the test decks shows up. No copy of every card is committed (new sets keep coming):
+fix that moves cards outside the test decks shows up, and the popular cards (`tests/popular_cards.json`: EDHREC's
+1,500 most-played cards and 300 most-played lands, 2026-12-20, each checked by hand) against `expected/popular.tsv`;
+a change that moves a popular card is a fix to read or a bug. No copy of every card is committed (new sets keep coming):
 `tests/every_card.py` downloads them into gitignored `tests/every_card/`; run it with `--baseline`
 before a `classify.py` change and plain after to see every card it moved, and `--pick-coverage` (then
 `check.py --update`) when a new set brings a new kind of card. Commander eligibility matches Scryfall's
