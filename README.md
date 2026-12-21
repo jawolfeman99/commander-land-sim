@@ -127,6 +127,16 @@ cd missing-color
 python3 missingcolor.py hand --lands G G G --cards on on off off
 ```
 
+## New: how many lands in three colors? (And five?)
+
+The [`colors/`](colors/) folder has the code behind our lands-in-2-to-5-colors video. Describe your mana base
+(basics, duals, tapped duals, lands that make every color) and it plays your deck in one to five colors:
+
+```
+cd colors
+python3 fixing.py deck --colors GUR --duals 12
+```
+
 ## Bonus: can you cast a 5-drop commander on turn 3?
 
 Our "You asked, we answered" videos take a deck question from the comments and simulate it. The

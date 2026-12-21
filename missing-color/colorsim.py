@@ -227,6 +227,9 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
       stuck        per turn: cards in hand you can't pay the colors for with
                    the mana you have out (even with enough mana)
       colors_turn  the first turn your mana could make every color
+      pool         per turn: your untapped mana sources after your land drop
+                   (added for episode 11, to ask "could you cast a 1G spell
+                   on turn 2?"; it doesn't change the games)
 
     partner (added for the deck simulator, 2026-12-21): a second commander,
     (its mana value, its colors), as with partners or a Background. Each is
@@ -244,7 +247,7 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
               land_draws=0, thinned=0, mana_now=0, lands=0, colors_turn=None)
     out = {k: [] for k in ("lands", "mana", "spent", "wasted", "drawn", "gas",
                            "discards", "missed", "empty", "cast", "idle", "dead",
-                           "land_draws", "all_colors", "stuck")}
+                           "land_draws", "all_colors", "stuck", "pool")}
     cmdr_need = cmdr_colors
     st["main"] = st["partner"] = None
 
@@ -454,6 +457,7 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
         def run_turn(tapped):
             land_drop(tapped)
             st["mana_now"] = len(pool)
+            st["pool_now"] = tuple(pool)
             while True:
                 if try_commander():
                     continue
@@ -493,6 +497,7 @@ def play(hand, lib, commander=4, cmdr_colors="GU", deck_colors="GU", turns=TURNS
         if not st["played"]:
             st["missed"] += 1
         mana_now = st["mana_now"]
+        out["pool"].append(st["pool_now"])
         have = colors_out()
         full = all(col in have for col in deck_colors)
         if full and st["colors_turn"] is None:
