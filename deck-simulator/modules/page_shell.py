@@ -52,6 +52,8 @@ p { margin: 0.4rem 0 0.8rem; }
 .answer.good { border-color: var(--good); }
 .answer.look { border-color: var(--look); }
 .answer.work { border-color: var(--work); }
+.problems ul { margin: 0.4rem 0 0; padding-left: 1.3rem; }
+.problems li { margin: 0.35rem 0; }
 .sign .question { color: var(--text-2); font-size: 0.92rem; }
 svg.chart .z-good { fill: var(--good); opacity: 0.35; }
 svg.chart .z-look { fill: var(--look); opacity: 0.35; }

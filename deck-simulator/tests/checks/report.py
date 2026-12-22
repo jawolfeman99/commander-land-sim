@@ -14,6 +14,7 @@ from modules import (
     html_report,
     legality,
     result_pages,
+    rule_check,
     run_sims,
     sim_rows,
     sim_tables,
@@ -419,6 +420,7 @@ def check_report() -> int:
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
     checks += _too_cheap(played)
+    checks += _problem_boxes(played)
     checks += _other_pages(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -457,6 +459,61 @@ def _tables_after_lines(source: str) -> bool:
         for section in sections
         if "<polyline" in section
     )
+
+
+def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks an illegal deck can't look legal at the top of the page."""
+    red, amber = "This deck isn't legal in Commander", "Check your list"
+    legal = legality.check([], {"banned": [], "game_changers": []})
+    rows = [plan_row(0.5) if row["folder"] == "plan" else row for row in played]
+
+    def page_of(checked: rule_check.RuleCheck, **changes: Any) -> Page:
+        """Builds the page of a deck with these problems."""
+        profile = support.deck_profile(
+            commander_names=["Name"], colors="GU", **changes
+        )
+        return Page(
+            html_report.build(
+                "deck", "deck.txt", rows, ENTRIES, profile, legal, "", checked
+            )
+        )
+
+    over = page_of(
+        rule_check.RuleCheck(
+            101, 1, 1,
+            [
+                rule_check.Problem(f"101 cards {ODD}", "Cut 1 card."),
+                rule_check.Problem("Not found: Typo.", "Check it.", False),
+            ],
+        ),
+        cards=99,
+    )  # fmt: skip
+    short = page_of(rule_check.RuleCheck(97, -3, 0, []))
+    fine = page_of(rule_check.RuleCheck(100, 0, 0, []))
+    scaled = page_of(rule_check.RuleCheck(121, 21, 0, []), fitted_from=120)
+    return [
+        (f"problem boxes: {over.problems}", not over.problems),
+        ("an illegal deck is said first",
+         -1 < over.text.find(red) < over.text.find("vital signs are")),
+        ("with what's wrong and the fix",
+         f"101 cards {ODD} Cut 1 card." in over.text),
+        ("a list to check has its own box",
+         over.text.find(red) < over.text.find(amber)),
+        ("the count has the commander and what wasn't found in it",
+         "101 cards: your commander, 36 lands" in over.text
+         and "1 not found" in over.text),
+        ("the plan starts with the cut",
+         "First, cut 1 card" in over.text
+         and "The changes below swap" in over.text),
+        ("or with what to add", "First, add 3 cards" in short.text),
+        ("a legal deck has neither box, and says it's legal",
+         red not in fine.text and amber not in fine.text
+         and "Legal in Commander" in fine.text
+         and "First, " not in fine.text),
+        ("a scaled deck says both counts",
+         "121 cards, your commander included. The sims play 99"
+         in scaled.text),
+    ]  # fmt: skip
 
 
 def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
@@ -567,7 +624,8 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ),
         (
             "a card links to Scryfall, its quotes left out",
-            "https://scryfall.com/search?q=%21%22Henzie+Toolbox%22" in links,
+            "https://scryfall.com/search?q=%21%22Henzie+Toolbox%22"
+            "+-is%3Aprepare" in links,
         ),
         (
             "a card links both by type and by kind, one not found doesn't",

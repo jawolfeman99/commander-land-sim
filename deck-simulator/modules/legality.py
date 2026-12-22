@@ -334,7 +334,9 @@ def describe(
     fetched: str | None = None,
     today: datetime.date | None = None,
 ) -> list[str]:
-    """Returns check()'s result as plain-language lines for analyze.py.
+    """Returns the Game Changers and bracket as lines for analyze.py.
+
+    Banned cards are listed with the deck's other problems (rule_check).
 
     Args:
         result: What check() found.
@@ -342,16 +344,6 @@ def describe(
         today: The date to go by (see rules_note).
     """
     lines = []
-    if result["banned"]:
-        lines.append(
-            f"Warning: banned in Commander: {', '.join(result['banned'])}."
-        )
-    lines += [
-        f"Warning: {name} is banned as a companion in Commander (since "
-        f"{COMPANION_BAN_DATE}). It's legal in your 99 or as your commander, "
-        f"just not as your companion."
-        for name in result["banned_companion"]
-    ]
     if result["both"]:
         lines.append(
             f"Note: Scryfall lists {', '.join(result['both'])} as both banned "

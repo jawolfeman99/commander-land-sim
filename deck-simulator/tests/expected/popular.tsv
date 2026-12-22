@@ -31,7 +31,7 @@ Akiri, Fearless Voyager	engine		commander
 Akoum Refuge	land tapped			BR
 Akoum Warrior // Akoum Teeth	land tapped			R
 Alchemist's Refuge	land			C
-Alesha, Who Laughs at Fate	spell		commander	
+Alesha, Who Laughs at Fate	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Alexios, Deimos of Kosmos	spell		commander	
 Alibou, Ancient Witness	spell		commander	
 All-Fates Scroll	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -58,6 +58,7 @@ Angel of the Ruins	spell	can be cycled for a land, played as a plain spell
 Anim Pakal, Thousandth Moon	spell		commander	
 Animal Sanctuary	land			C
 Animar, Soul of Elements	spell	makes spells cheaper, played as a plain spell	commander	
+Animate Dead	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Anzrag, the Quake-Mole	spell		commander	
 Aragorn, King of Gondor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
 Aragorn, the Uniter	spell		commander	
@@ -190,6 +191,7 @@ Blinkmoth Well	land			C
 Blitzball	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Blood Crypt	land			BR
 Bloodfell Caves	land tapped			BR
+Bloodline Bidding	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Bloodsoaked Insight // Sanguine Morass	land tapped			BR
 Bloodstained Mire	land fetch			BR
 Bloodstone Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -230,6 +232,7 @@ Branch of Vitu-Ghazi	land			WUBRG
 Branchloft Pathway // Boulderloft Pathway	land			WG
 Brass Infiniscope	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Brass's Bounty	spell	makes Treasure, played as a plain spell		
+Breach the Multiverse	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Bred for the Hunt	engine			
 Breeding Pool	land			UG
 Breena, the Demagogue	spell		commander	
@@ -246,6 +249,7 @@ Brushland	land			WG
 Bucolic Ranch	land			WUBRG
 Bumi, Unleashed	spell	makes mana by untapping lands, played as a plain spell	commander	
 Burgeoning	spell	plays extra lands, which the sims don't, played as a plain spell		
+Buried Alive	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell		
 Buried Ruin	land			C
 Buried Treasure	spell	makes mana in a way the sims don't play, played as a plain spell		
 Burnished Hart	spell	finds lands in a way the sims don't play, played as a plain spell		
@@ -271,7 +275,7 @@ Captivating Cave	land			WUBRG
 Cardassia Prime	land tapped			WB
 Caretaker's Talent	engine			
 Cargo Ship	spell	makes mana in a way the sims don't play, played as a plain spell		
-Carmen, Cruel Skymarcher	spell		commander	
+Carmen, Cruel Skymarcher	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Carnelian Orb of Dragonkind	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Carpet of Flowers	spell	makes mana in a way the sims don't play, played as a plain spell		
 Cascade Bluffs	land			UR
@@ -286,6 +290,7 @@ Castle Sengir	land			UBR
 Castle Vantress	land			U
 Cathartic Reunion	draw3			
 Cathedral of War	land tapped			C
+Cauldron of Essence	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Cave of Temptation	land			WUBRG
 Cave of the Frost Dragon	land			W
 Cavern of Souls	land			WUBRG
@@ -320,6 +325,7 @@ City of Shadows	land	land that makes more mana as the game goes on, played as 1 
 City of Traitors	land	land that makes 2 or more mana, played as 1 mana		C
 Class-F Shuttlecraft	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Clearwater Pathway // Murkwater Pathway	land			UB
+Cleric Class	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Cliffgate	land tapped			WUBRG
 Clifftop Retreat	land			WR
 Clive's Hideaway	land			C
@@ -481,6 +487,7 @@ Drake-Skull Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Drakuseth, Maw of Flames	spell		commander	
 Drana and Linvala	spell		commander	
 Drannith Ruins	land			C
+Dread Return	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Dread Statuary	land			C
 Dreadship Reef	land			UB
 Dreamroot Cascade	land			UG
@@ -512,6 +519,7 @@ Eclipsed Realms	land			WUBRG
 Eclipsed Steppe	land			WB
 Eden, Seat of the Sanctum	land			C
 Edgewall Inn	land tapped			WUBRG
+Eerie Ultimatum	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Eidolon of Blossoms	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Eiganjo Castle	land			W
 Eiganjo, Seat of the Empire	land			W
@@ -552,6 +560,7 @@ Energy Refractor	cantrip	costs 2, played as a 1-mana spell that draws a card
 Enter the Enigma	cantrip			
 Enthusiastic Mechanaut	spell	makes spells cheaper, played as a plain spell		
 Entish Restoration	cultivate			
+Entomb	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell		
 Eroded Canyon	land tapped			UR
 Escape Tunnel	land tapped fetch			WUBRG
 Escape to the Wilds	draw3	plays extra lands, which the sims don't, played as card draw only		
@@ -724,6 +733,7 @@ Gnottvold Slumbermound	land tapped			R
 Goblin Anarchomancer	spell	makes spells cheaper, played as a plain spell		
 Goblin Burrows	land			C
 Goblin Electromancer	spell	makes spells cheaper, played as a plain spell		
+Goblin Engineer	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell		
 Goblin-town	land tapped			BR
 Godless Shrine	land			WB
 Gods' Eye, Gate to the Reikai	land			C
@@ -747,6 +757,7 @@ Grand Arbiter Augustin IV	spell	makes spells cheaper, played as a plain spell	co
 Grand Coliseum	land tapped			WUBRG
 Grasping Dunes	land			C
 Grasslands	land tapped fetch			WG
+Grave Researcher // Reanimate	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Graven Cairns	land			BR
 Graypelt Refuge	land tapped			WG
 Great Arashin City	land			B
@@ -941,7 +952,7 @@ Jund Panorama	land	land that finds another land for mana, played as a land that 
 Jungle Basin	land tapped	land that makes 2 or more mana, played as 1 mana		G
 Jungle Hollow	land tapped			BG
 Jungle Shrine	land tapped			WRG
-Junji, the Midnight Sky	spell		commander	
+Junji, the Midnight Sky	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Junktown	land			C
 Jurati, Cordial Queen	spell		commander	
 Juri, Master of the Revue	spell		commander	
@@ -957,6 +968,7 @@ Kambal, Profiteering Mayor	spell		commander
 Kami of Whispered Hopes	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Kardur, Doomscourge	spell		commander	
 Karlach, Fury of Avernus	spell		commander chooses background	
+Karmic Guide	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Karn's Bastion	land			C
 Karoo	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Karplusan Forest	land			RG
@@ -971,7 +983,7 @@ Keldon Megaliths	land tapped			R
 Keldon Necropolis	land			C
 Kellogg, Dangerous Mind	spell	makes Treasure, played as a plain spell	commander	
 Kenrith's Transformation	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Kenrith, the Returned King	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Kenrith, the Returned King	engine	brings creatures back from the graveyard, which the sims don't play, played as card draw only	commander	
 Kess, Dissident Mage	spell		commander	
 Kessig Wolf Run	land			C
 Ketria Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1049,6 +1061,7 @@ Lindblum, Industrial Regency // Mage Siege	land tapped			R
 Lion's Eye Diamond	spell	makes mana in a way the sims don't play, played as a plain spell		
 Liquimetal Torque	rock			
 Littjara Mirrorlake	land tapped			U
+Living Death	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Llanowar Elves	dork			
 Llanowar Reborn	land tapped			G
 Llanowar Wastes	land			BG
@@ -1218,6 +1231,7 @@ Nature's Lore	growth
 Naya Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WRG
 Necklace of Girion	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Necroblossom Snarl	land			BG
+Necromancy	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Necropotence	engine			
 Needle Spires	land tapped			WR
 Needleverge Pathway // Pillarverge Pathway	land			WR
@@ -1321,6 +1335,7 @@ Pentad Prism	spell	makes mana in a way the sims don't play, played as a plain sp
 Perception Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Peregrin Took	engine		commander	
 Perilous Landscape	land tapped fetch			WUR
+Persist	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Petrified Field	land			C
 Petrified Hamlet	land			C
 Phial of Galadriel	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1361,10 +1376,12 @@ Powerstone Shard	rock	makes more mana as the game goes on, played as a 2-mana ro
 Prahv, Spires of Order	land			C
 Prairie Stream	land			WU
 Preordain	cantrip			
+Priest of Fell Rites	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Priest of Forgotten Gods	engine	makes mana in a way the sims don't play, played as card draw only		
 Priest of Titania	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Primal Beyond	land			WUBRG
 Prime Speaker Zegana	value	costs 6, played as a 2-mana creature that draws a card	commander	
+Primevals' Glorious Rebirth	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Prismari Campus	land tapped			UR
 Prismari Charm	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Prismari Command	spell	makes Treasure, played as a plain spell		
@@ -1438,6 +1455,7 @@ Razortrap Gorge	land			BR
 Razorverge Thicket	land			WG
 Read the Bones	draw2	costs 3, played as a 2-mana spell that draws two		
 Realm of Koh	land			B
+Reanimate	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Reconnaissance Mission	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Red Mana Battery	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Red XIII, Proud Warrior	spell		commander	
@@ -1473,6 +1491,8 @@ Rimewood Falls	land tapped			UG
 Ring of the Lucii	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Riptide Laboratory	land			C
 Risa	land tapped			WG
+Rise of the Dark Realms	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
+Rise of the Witch-king	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Risen Reef	engine			
 Rishadan Port	land			C
 Rishkar's Expertise	draw3	costs 6, played as a 4-mana spell that draws three		
@@ -1486,6 +1506,7 @@ River Delta	land			UB
 River of Tears	land			UB
 Riverglide Pathway // Lavaglide Pathway	land			UR
 Riverpyre Verge	land			UR
+Riveteers Ascendancy	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Riveteers Overlook	land tapped fetch			BRG
 Rix Maadi, Dungeon Palace	land			C
 Roadside Reliquary	land			C
@@ -1558,7 +1579,7 @@ Scavenger Grounds	land			C
 Scene of the Crime	land tapped			WUBRG
 Sceptre of Eternal Glory	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
 School of the Unseen	land			WUBRG
-Scion of the Ur-Dragon	spell		commander	
+Scion of the Ur-Dragon	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell	commander	
 Scorched Geyser	land			UR
 Scorched Ruins	land	land that makes 2 or more mana, played as 1 mana		C
 Scoured Barrens	land tapped			WB
@@ -1626,7 +1647,7 @@ Shelldock Isle	land tapped			U
 Sheltered Thicket	land tapped			RG
 Sheltered Valley	land			C
 Sheltering Landscape	land tapped fetch			WRG
-Sheoldred, Whispering One	spell		commander	
+Sheoldred, Whispering One	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Sheoldred, the Apocalypse	spell		commander	
 Shifting Woodland	land			G
 Shimmerdrift Vale	land tapped			WUBRG
@@ -1934,7 +1955,7 @@ The Locust God	spell		commander
 The Lonely Mountain	land			R
 The Lord of Pain	spell		commander	
 The Mana Rig	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
-The Master, Transcendent	spell		commander	
+The Master, Transcendent	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, played as card draw only		
 The Mind Stone	rock			
 The Monumental Facade	land			C
@@ -2179,6 +2200,7 @@ Weather Maker	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1
 Weatherseed Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Welcoming Vampire	engine			
 Westvale Abbey // Ormendahl, Profane Prince	land			C
+Whip of Erebos	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Whirlwind of Thought	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 White Auracite	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 White Lotus Hideout	land			WUBRG

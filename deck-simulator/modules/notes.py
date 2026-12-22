@@ -1,7 +1,8 @@
 """Names what a card does that the sims don't play.
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
-two or more mana, extra land drops or lands from the graveyard, and they
+two or more mana, extra land drops, or lands and creatures from the
+graveyard, and they
 charge every draw card the same few prices. not_modeled says what a card
 does and what it's played as instead, shown next to the card in decklist.html
 and the report, so you know where your deck is faster than the sims show, or
@@ -125,6 +126,7 @@ def not_modeled(card: Card, kind: str) -> str:
         _one_shot_note(text, front_type, played_as)
         or _land_mana_note(text, kind, played_as)
         or _other_mana_note(text, played_as)
+        or _graveyard_note(text, played_as)
         or (
             f"can cost less than its mana value ({discount.lower()}), "
             f"played at its full cost as {played_as}"
@@ -315,6 +317,56 @@ def _land_mana_note(text: str, kind: str, played_as: str) -> str:
         return (
             "gets lands back from your graveyard, which the sims don't play, "
             f"played as {played_as}"
+        )
+    return ""
+
+
+# "Return target creature card from your graveyard to the battlefield"
+# (Dread Return), "each player puts a creature card from their graveyard onto
+# the battlefield" (Exhume).
+CREATURE_BACK = re.compile(
+    r"\b(?:puts?|returns?)\b[^.]*\b(?:creature|permanent)\b[^.]*\bcards?\b"
+    r"[^.]*\bgraveyards?\b[^.]*\b(?:onto|to) the battlefield"
+)
+# The Auras that enchant a card in a graveyard (Animate Dead), and the spells
+# that name the cards first and put them into play after (Living Death,
+# Breach the Multiverse).
+CREATURE_BACK_LATER = re.compile(
+    r"\benchant creature card in a graveyard"
+    r"|\bcreature (?:or planeswalker )?cards? (?:from|in) [^.]*\bgraveyards?\b"
+    r"(?s:.)*\bputs? (?:all|those|that) cards?\b[^.]* onto the battlefield"
+)
+# What only brings back small creatures (Sun Titan) saves you little mana, and
+# Jailbreak's goes to an opponent.
+NOT_FOR_YOU = re.compile(
+    r"\b(?:mana value|power) [0-3] or less|\bnoncreature\b"
+    r"|\beach other player\b|\bunder their control\b"
+)
+# Entomb and Buried Alive set those up.
+TO_GRAVEYARD = re.compile(
+    r"\bsearch your library for [^.]*\bput (?:it|them|that card|those cards) "
+    r"into your graveyard"
+)
+BRINGS_BACK = "brings creatures back from the graveyard"
+
+
+def _graveyard_note(text: str, played_as: str) -> str:
+    """Names reanimation: Griselbrand for Animate Dead's 2 mana.
+
+    The sims pay full price for every creature.
+    """
+    sentences = re.split(r"[.\n]", text)
+    if CREATURE_BACK_LATER.search(text) or any(
+        CREATURE_BACK.search(sentence) and not NOT_FOR_YOU.search(sentence)
+        for sentence in sentences
+    ):
+        return (
+            f"{BRINGS_BACK}, which the sims don't play, played as {played_as}"
+        )
+    if TO_GRAVEYARD.search(text):
+        return (
+            "puts cards you choose into your graveyard, which the sims don't "
+            f"use, played as {played_as}"
         )
     return ""
 

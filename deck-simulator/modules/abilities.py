@@ -492,6 +492,9 @@ def _commander_note(card: Card, kind: str) -> str:
             "is faster than they show)"
         )
     note = notes.not_modeled(card, kind).split(", played ")[0]
+    if note.startswith(notes.BRINGS_BACK) and FROM_GRAVEYARD.search(text):
+        # card_ability says it already.
+        return ""
     if not note or note.startswith(("costs ", "makes more mana", "can cost")):
         return ""
     if "the sims" in note:

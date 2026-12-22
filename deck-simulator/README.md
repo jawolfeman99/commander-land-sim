@@ -163,19 +163,25 @@ green your ramp is all mana rocks.
 
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
-a new commander's rule isn't one it understands, it says so and skips the color check instead of guessing.
+a new commander's rule isn't one it understands, it says so and skips the color and size checks instead of guessing.
 
-It also warns about banned cards and lists your Game Changers with the lowest bracket they allow. Both lists are
+If your deck breaks a rule, the report starts with a red box that says what's wrong and how to fix it: the wrong number
+of cards (100 with your commander), a commander that can't be one, banned cards, cards outside your commander's
+colors, a second copy of a card (basic lands and cards like Relentless Rats aside), or cards never legal in Commander.
+A yellow box lists what it couldn't check, like a misspelled card or a list with no commander. The sims still play the
+deck, so you can compare a list you're cutting down.
+
+It also lists your Game Changers with the lowest bracket they allow. Both lists are
 fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change
 (`--refresh-lists` fetches them right away). How many Game Changers each bracket allows is written in the code, and the
-report says so once those rules are half a year old. It flags a second copy of a card (basic lands and cards like Relentless Rats
-aside).
+report says so once those rules are half a year old.
 
 The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
-the numbers show. Cards that bring lands back from your graveyard (Life from the Loam) are named too. Card draw goes
-the other way: the sims charge every card of a kind the same price (3 mana for any card that draws every turn, even
+the numbers show. Cards that bring lands (Life from the Loam) or creatures (Animate Dead) back from the
+graveyard are named too, and so are the ones that set that up (Entomb): the sims pay full price for every creature. A
+plan that cuts spells says to keep all of these. Card draw goes the other way: the sims charge every card of a kind the same price (3 mana for any card that draws every turn, even
 Archon of Cruelty), so the report lists the ones that cost more.
 
 ## What's in this folder

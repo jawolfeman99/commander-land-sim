@@ -229,6 +229,10 @@ def chosen_by_other(card: Card, commander_cards: Sequence[Card]) -> bool:
     )
 
 
+# How commander_problem's answer starts when it can't tell.
+CANT_CHECK = "can't check that"
+
+
 def commander_problem(commander_cards: Sequence[Card]) -> str:
     """Says why these can't be the commander(s) as listed, or "" if they can.
 
@@ -278,7 +282,7 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
         for ability in pairings(card):
             if ability[0] == UNKNOWN_PAIRING:
                 return (
-                    f"can't check that {first['name']} and {second['name']} "
+                    f"{CANT_CHECK} {first['name']} and {second['name']} "
                     f"can be commanders together: {card['name']}'s "
                     f'"{ability[1]}" pairs commanders in a way this code '
                     f"can't read"

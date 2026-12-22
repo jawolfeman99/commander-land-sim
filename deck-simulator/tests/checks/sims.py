@@ -422,7 +422,13 @@ def check_plan() -> int:
          health.cut_words({"what": "spell", "cost": 4}, 1, spells)
          == "one of your three spells that cost 4, the ones you like least "
             "(Notion Thief and Wonder); keep Hulking Raptor if you can, "
-            "since the sims miss mana or lands you get from it"),
+            "since it gets you mana, lands or creatures the sims don't "
+            "count"),
+        ("names with commas in them stay apart",
+         health.cut_words(
+             {"what": "spell", "cost": 4}, 2,
+             [spells[1], spells[2] | {"name": "Sidisi, Brood Tyrant"}])
+         == "Notion Thief and Sidisi, Brood Tyrant (your spells that cost 4)"),
         ("a spell cut with only such cards still names them",
          health.cut_words({"what": "spell", "cost": 4}, 1,
                           [spells[0], spells[0] | {"name": "Raptor B"}])

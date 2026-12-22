@@ -281,6 +281,73 @@ NOTE_CASES = [
         "Return target nonland card from your graveyard to your hand.",
         "",
     ),
+    # Reanimation: Dread Return, Exhume, Animate Dead and Living Death; and
+    # Entomb, which sets it up.
+    (
+        "Reanimator",
+        "Sorcery",
+        4,
+        "Return target creature card from your graveyard to the battlefield.",
+        "brings creatures back from the graveyard",
+    ),
+    (
+        "Shared Exhumation",
+        "Sorcery",
+        2,
+        "Each player puts a creature card from their graveyard onto the "
+        "battlefield.",
+        "brings creatures back from the graveyard",
+    ),
+    (
+        "Grave Aura",
+        "Enchantment \u2014 Aura",
+        2,
+        "Enchant creature card in a graveyard\nWhen this Aura enters, return "
+        "enchanted creature card to the battlefield under your control.",
+        "brings creatures back from the graveyard",
+    ),
+    (
+        "Mass Return",
+        "Sorcery",
+        5,
+        "Each player exiles all creature cards from their graveyard, then "
+        "sacrifices all creatures they control, then puts all cards they "
+        "exiled this way onto the battlefield.",
+        "brings creatures back from the graveyard",
+    ),
+    (
+        "Grave Tutor",
+        "Instant",
+        1,
+        "Search your library for a card, put that card into your graveyard, "
+        "then shuffle.",
+        "puts cards you choose into your graveyard",
+    ),
+    # Not reanimation: only small creatures (Sun Titan), a gift to an
+    # opponent (Jailbreak) or back to your hand (Raise Dead).
+    (
+        "Small Returner",
+        "Creature \u2014 Giant",
+        6,
+        "When this creature enters, return target permanent card with mana "
+        "value 3 or less from your graveyard to the battlefield.",
+        "",
+    ),
+    (
+        "Gift",
+        "Instant",
+        2,
+        "Return target permanent card in an opponent's graveyard to the "
+        "battlefield under their control.",
+        "",
+    ),
+    (
+        "To Hand",
+        "Sorcery",
+        1,
+        "Return target creature card from your graveyard to your hand.",
+        "",
+    ),
     # An 8-mana draw engine is a 3-mana one to the sims; a 3-mana one is
     # played as it is.
     (

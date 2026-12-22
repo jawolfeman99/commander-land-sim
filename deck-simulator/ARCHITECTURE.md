@@ -48,7 +48,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    other address.
 4. **Legality** (`modules/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
    daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date; once
-   that's 180 days old, every report says the bracket rules may have changed.
+   that's 180 days old, every report says the bracket rules may have changed. `modules/rule_check.py` puts every
+   problem in one list, each with its fix: size, commander, banned cards, colors, copies. The screen, `report.txt` and
+   the box at the top of `report.html` all show that list.
 5. **Sorting** (`modules/classify.py` and the modules it lists). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
    `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
    rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. They're
@@ -57,7 +59,7 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    and checks the command zone (partners, Backgrounds, Doctors), `abilities` reads what a commander or a pair does
    (a Background's gift, one partner exiling cards the other casts) into a typed `CommanderAbility`, with notes on what the sims miss (an
    expensive ability like Sisko's), which make the report warn that its plan may be off, `deckbuilding` reads deck-building rules (the
-   Rulebreakers), copies and legality, and `notes` names mana the sims don't play (Treasure, rituals, lands from the graveyard) and draw cards they charge too little for.
+   Rulebreakers), copies and legality, and `notes` names mana the sims don't play (Treasure, rituals, lands and creatures from the graveyard) and draw cards they charge too little for.
    `classify.build` puts it together and scales odd-sized decks to 99. Each module uses only those before it in that
    order, so a fix to one kind of card stays in its file. A rule it can't read is reported and its check skipped,
    never guessed.
@@ -106,7 +108,7 @@ from their own random stream (seed + 1,000,003), so turning them on doesn't move
 
 | Command | What it guards | When to run it |
 |---|---|---|
-| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards, 2,973 most-played cards, lands and mana rocks, and made-up cards), legality, links, every sim's numbers, the charts and the report page. The checks are in `tests/checks/`; `--list` names them, and `python tests/check.py report charts` runs only those two | After any change to `modules/` or `analyze.py` |
+| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 941 coverage cards, 2,973 most-played cards, lands and mana rocks, and made-up cards), legality, links, every sim's numbers, the charts and the report page. The checks are in `tests/checks/`; `--list` names them, and `python tests/check.py report charts` runs only those two | After any change to `modules/` or `analyze.py` |
 | `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
 | `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to the sorter |

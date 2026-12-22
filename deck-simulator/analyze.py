@@ -83,6 +83,7 @@ from modules import (
     legality,
     notes,
     result_pages,
+    rule_check,
     run_sims,
     scryfall,
     sim_rows,
@@ -320,210 +321,114 @@ def look_up_cards(
 
 def report_legality(
     args: argparse.Namespace,
-    names: list[str],
     cards: dict[str, scryfall.Card],
     commander: list[str],
     entries: list[classify.Entry],
     parsed: deckfile.ParsedList,
     log: Tee,
-) -> tuple[dict[str, Any], legality.Result | None]:
-    """Reports every way the deck breaks the rules.
-
-    The commander and companion, previewed and never-legal cards, colors,
-    duplicates, and the banned and Game Changer lists.
+) -> tuple[rule_check.RuleCheck, legality.Result | None]:
+    """Reports every way the deck breaks the rules, then its bracket.
 
     Returns:
-        (the commander's deck-building rules, legality.check's result or
-        None without lists).
+        (what's wrong with the deck, legality.check's result or None without
+        lists).
     """
     commander_cards = [cards[name] for name in commander if name in cards]
     companion = commanders.find_companion(parsed, cards, commander)
-    report_card_problems(
-        names, cards, commander_cards, companion, args.offline, log
+    rules = deckbuilding.deck_rules(commander_cards)
+    lists, legal = check_lists(
+        args, cards, commander_cards, entries, companion, log
     )
-    rules = report_commander_rules(
-        commander_cards, commander, entries, cards, log
+    checked = rule_check.check(
+        parsed, cards, commander, entries, rules, legal, args.offline
     )
-    report_duplicates(entries, cards, commander, parsed, log)
-    legal = report_lists(args, cards, commander_cards, entries, companion, log)
-    return rules, legal
-
-
-def report_card_problems(
-    names: list[str],
-    cards: dict[str, scryfall.Card],
-    commander_cards: list[scryfall.Card],
-    companion: list[str],
-    offline: bool,
-    log: Tee,
-) -> None:
-    """Reports the commander's and companion's problems, and odd cards.
-
-    Odd cards: previewed, never legal, or not found.
-    """
-    problem = commanders.commander_problem(commander_cards)
-    if problem:
-        log(f"Warning: {problem}.")
-    for name, release in deckbuilding.unreleased(names, cards):
-        log(
-            f"Note: {name} isn't out until {release}, so it isn't legal yet "
-            f"(Scryfall lists previewed cards as not legal until their set "
-            f"comes out)."
-        )
-    never_legal = deckbuilding.not_legal(names, cards)
-    if never_legal:
-        log(
-            f"Warning: not Commander cards at all (Un-set acorn, Alchemy or "
-            f"playtest cards): {', '.join(never_legal)}"
-        )
+    report_problems(checked, legal is not None, log)
+    for line in rules["said"]:
+        log(f"Deck-building rule from your commander: {line}.")
     if companion:
         log(
             f"Companion (outside the deck, not played by the sims): "
             f"{', '.join(companion)}"
         )
-    unknown = sorted({name for name in names if name not in cards})
-    if unknown:
-        where = (
-            "not in the card cache (--offline)"
-            if offline
-            else "not found on Scryfall"
-        )
-        log(f"Skipped, {where}: {', '.join(unknown)}")
-
-
-def report_commander_rules(
-    commander_cards: list[scryfall.Card],
-    commander: list[str],
-    entries: list[classify.Entry],
-    cards: dict[str, scryfall.Card],
-    log: Tee,
-) -> dict[str, Any]:
-    """Reports the commander's deck-building rules and off-color cards.
-
-    Returns:
-        The rules, as deckbuilding.deck_rules reads them.
-    """
-    rules = deckbuilding.deck_rules(commander_cards)
-    if not commander:
-        log(
-            'No commander found (use --commander "Name"); the sims assume a '
-            f"{classify.TYPICAL_COMMANDER}-mana commander."
-        )
+    if lists and legal:
+        for line in legality.describe(legal, lists["fetched"]):
+            log(line)
     else:
-        for line in rules["said"]:
-            log(f"Deck-building rule from your commander: {line}.")
-        if rules["unknown"]:
-            # A new Rulebreaker-style card this code can't read yet: say so
-            # and skip the checks it could change, rather than give wrong
-            # warnings.
-            log(
-                "Note: your commander changes the deck-building rules in a "
-                "way this tool doesn't read yet, so the color and deck-size "
-                "checks are skipped: "
-                + "; ".join(f'"{line}"' for line in rules["unknown"])
-            )
-        off_color = deckbuilding.outside_colors(
-            entries, cards, commander, rules
+        log(
+            "Note: no banned or Game Changer lists saved yet, and --offline: "
+            "skipped."
         )
-        if off_color:
-            log(
-                f"Warning: not in your commander's colors, so not legal in "
-                f"this deck: {', '.join(off_color)}"
-            )
-    return rules
+    return checked, legal
 
 
-def report_duplicates(
-    entries: list[classify.Entry],
-    cards: dict[str, scryfall.Card],
-    commander: list[str],
-    parsed: deckfile.ParsedList,
-    log: Tee,
+def report_problems(
+    checked: rule_check.RuleCheck, saw_lists: bool, log: Tee
 ) -> None:
-    """Reports cards past the one-copy rule (or the count a card allows)."""
-    for name, copies, allowed in deckbuilding.duplicates(
-        entries, cards, commander, parsed
-    ):
-        rule = (
-            "Commander decks allow one of each card (basic lands aside)."
-            if allowed == 1
-            else f"its text allows up to {allowed}."
-        )
-        log(f"Warning: {copies} copies of {name}; {rule}")
+    """Reports what's wrong with the deck and how to fix it.
+
+    Args:
+        checked: What rule_check.check found.
+        saw_lists: Whether banned cards could be checked.
+        log: The report.
+    """
+    if checked.illegal:
+        log("THIS DECK ISN'T LEGAL IN COMMANDER:")
+        for problem in checked.illegal:
+            log(f"  - {problem.text} {problem.fix}")
+    if checked.unsure:
+        log("CHECK YOUR LIST:")
+        for problem in checked.unsure:
+            log(f"  - {problem.text} {problem.fix}")
+    if checked.problems:
+        log()
+    elif saw_lists:
+        log(rule_check.PASSES.format(size=checked.size))
 
 
-def report_lists(
+def check_lists(
     args: argparse.Namespace,
     cards: dict[str, scryfall.Card],
     commander_cards: list[scryfall.Card],
     entries: list[classify.Entry],
     companion: list[str],
     log: Tee,
-) -> legality.Result | None:
-    """Reports banned cards, Game Changers and the bracket.
+) -> tuple[legality.Lists | None, legality.Result | None]:
+    """Looks for banned cards and Game Changers.
 
     Returns:
-        legality.check's result, or None without saved lists.
+        (the lists, legality.check's result), or two Nones without saved
+        lists.
     """
     lists = legality.load_lists(
         offline=args.offline, refresh=args.refresh_lists, log=log
     )
     if not lists:
-        log(
-            "Note: no banned or Game Changer lists saved yet, and --offline: "
-            "skipped."
-        )
-        return None
+        return None, None
     in_deck = [card["name"] for card in commander_cards] + [
         entry["name"] for entry in entries
     ]
-    legal = legality.check(
+    return lists, legality.check(
         in_deck, lists, [cards[name]["name"] for name in companion]
     )
-    for line in legality.describe(legal, lists["fetched"]):
-        log(line)
-    return legal
 
 
 def report_size(
     deck_profile: classify.Profile,
-    commander: list[str],
-    rules: dict[str, Any],
-    parsed: deckfile.ParsedList,
+    checked: rule_check.RuleCheck,
     classify_only: bool,
     log: Tee,
 ) -> classify.Profile:
-    """Reports a deck that isn't 99 cards and scales it for the sims.
+    """Scales a deck that isn't 99 cards for the sims, and says so.
 
     Returns:
         The profile the sims play: scaled to 99 cards if it needed to be.
     """
     cards = deck_profile["cards"]
-    expected = deckfile.STANDARD_DECK_SIZE - max(1, len(commander))
-    if not commander and cards == deckfile.STANDARD_DECK_SIZE:
+    fitted = classify.fit_to(deck_profile)
+    if checked.extra and fitted is deck_profile and cards >= classify.MIN_CARDS:
         log(
-            "Note: 100 cards and no commander set apart. If your commander is "
-            "one of them, name it with --commander so it isn't shuffled into "
-            "the library."
-        )
-    elif (
-        cards != expected
-        and not rules["unknown"]
-        and not (rules["no_max_size"] and cards > expected)
-    ):
-        left_alone = (
-            classify.fit_to(deck_profile) is deck_profile
-            and cards >= classify.MIN_CARDS
-        )
-        log(
-            f"Note: {cards} cards besides the commander (expected {expected})."
-            + (" The sims always play a 99-card library." if left_alone else "")
-        )
-    if parsed.get("arena") and cards < expected - 1:
-        log(
-            "Note: this is an MTG Arena export, which leaves out cards that "
-            "aren't on Arena (often the commander too). Export as text or "
-            "MTGO for the whole deck."
+            "Note: the sims always play a 99-card library, so being one card "
+            "off barely changes the numbers below."
         )
     if cards < classify.MIN_CARDS and not classify_only:
         log(
@@ -531,7 +436,6 @@ def report_size(
             f"(the sims need at least {classify.MIN_CARDS}). The cards are "
             f"sorted below; the sims are skipped."
         )
-    fitted = classify.fit_to(deck_profile)
     if fitted is deck_profile:
         return deck_profile
     direction = "down" if fitted["fitted_from"] > deckfile.SIM_LIBRARY else "up"
@@ -1116,13 +1020,11 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
 
     log(f"Deck: {deck.label}")
     log.section("Rules and bracket")
-    rules, legal = report_legality(
-        args, names, cards, commander, entries, parsed, log
+    checked, legal = report_legality(
+        args, cards, commander, entries, parsed, log
     )
     too_few = deck_profile["cards"] < classify.MIN_CARDS
-    deck_profile = report_size(
-        deck_profile, commander, rules, parsed, args.classify_only, log
-    )
+    deck_profile = report_size(deck_profile, checked, args.classify_only, log)
     report_sorting(deck_profile, entries, args.no_commander_ability, log)
     listing = decklist.build(
         parsed,
@@ -1138,6 +1040,7 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
             "url": listing.url,
             "commander": commander,
             "profile": deck_profile,
+            "problems": [problem._asdict() for problem in checked.problems],
             "legality": legal,
             "cards": [
                 dict(entry, card=cards.get(entry["listed_as"]))
@@ -1153,7 +1056,14 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     rows = None
     if not args.classify_only and not too_few:
         rows = run_and_save_sims(deck_profile, args, deck.out_dir, log)
-    write_reports(deck, log.lines, rows, entries, deck_profile, legal, listing)
+    write_reports(
+        deck, log.lines, rows, entries, deck_profile, checked, legal, listing
+    )
+    if checked.illegal:
+        print(
+            "\nThis deck isn't legal in Commander: the top of the report says "
+            "why, and how to fix it."
+        )
     print(f"\nWrote {deck.out_dir}{os.sep}\n")
     if args.open:
         open_report(os.path.join(deck.out_dir, "report.html"))
@@ -1209,6 +1119,7 @@ def write_reports(
     rows: list[sim_rows.Row] | None,
     entries: list[classify.Entry],
     deck_profile: classify.Profile,
+    checked: rule_check.RuleCheck,
     legal: legality.Result | None,
     listing: decklist.Decklist,
 ) -> None:
@@ -1228,7 +1139,14 @@ def write_reports(
             title, listing, sims=rows is not None
         ),
         result_pages.REPORT: html_report.build(
-            name, deck.label, rows, entries, deck_profile, legal, listing.url
+            name,
+            deck.label,
+            rows,
+            entries,
+            deck_profile,
+            legal,
+            listing.url,
+            checked,
         ),
     }
     if rows is not None:

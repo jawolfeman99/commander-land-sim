@@ -317,6 +317,25 @@ def not_legal(
     )
 
 
+def commander_copies(name: str, parsed: deckfile.ParsedList | None) -> int:
+    """Counts a commander's copies: itself, and any listed again in the 99.
+
+    Under a Commander header the commander isn't in the blocks; found from a
+    block of its own (or named with --commander), one listing is it.
+    """
+    if parsed is None:
+        return 1
+    listed = sum(
+        quantity
+        for block in parsed["blocks"]
+        for quantity, listed_name in block
+        if listed_name == name
+    )
+    if name in (parsed.get("commander") or []):
+        return listed + 1
+    return max(listed, 1)
+
+
 def duplicates(
     entries: Iterable[cardtext.Entry],
     cards: dict[str, Card],
@@ -346,20 +365,8 @@ def duplicates(
     for name in commander:
         if name not in cards:
             continue
-        listed = sum(
-            quantity
-            for block in (parsed["blocks"] if parsed else [])
-            for quantity, listed_name in block
-            if listed_name == name
-        )
-        # Under a Commander header the commander isn't in the blocks; found
-        # from a block of its own (or named with --commander), one listing is
-        # it.
-        from_header = bool(parsed and name in (parsed.get("commander") or []))
         real = cards[name]["name"]
-        totals[real] = totals.get(real, 0) + (
-            listed + 1 if from_header else max(listed, 1)
-        )
+        totals[real] = totals.get(real, 0) + commander_copies(name, parsed)
         card_of[real] = cards[name]
     found = []
     for name, copies in sorted(totals.items()):

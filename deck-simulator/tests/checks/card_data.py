@@ -155,7 +155,52 @@ def check_card_cache() -> int:
             )
         finally:
             scryfall.CACHE, scryfall.get_json = saved
-    return support.tally("card cache", checks)
+    return support.tally("card cache", checks + _shared_names())
+
+
+def _shared_names() -> list[tuple[str, bool]]:
+    """Checks a card whose name is also the second half of another.
+
+    With both in a deck, Scryfall's collection lookup answers Grave
+    Researcher // Reanimate for "Reanimate" too.
+    """
+    both = "Grave Researcher // Reanimate"
+
+    def answer(url: str, body: Any = None) -> Any:
+        """Answers as Scryfall does."""
+        if body is not None:
+            return {"data": [{"name": both} for _ in body["identifiers"]]}
+        if url.endswith("/cards/named?exact=Reanimate"):
+            return {"name": "Reanimate"}
+        # The search finds both cards, so it can't tell which.
+        return {"total_cards": 2, "data": []} if "search" in url else None
+
+    lines: list[str] = []
+    saved = scryfall.CACHE, scryfall.get_json
+    with tempfile.TemporaryDirectory() as folder:
+        scryfall.CACHE = os.path.join(folder, "card_cache.json")
+        scryfall.get_json = answer
+        try:
+            found = scryfall.lookup(
+                ["Grave Researcher", "Reanimate"], log=lines.append
+            )
+        finally:
+            scryfall.CACHE, scryfall.get_json = saved
+    return [
+        (
+            f"two cards that share a name are both found: {lines}",
+            {name: card["name"] for name, card in found.items()}
+            == {"Grave Researcher": both, "Reanimate": "Reanimate"},
+        ),
+        (
+            "a link leaves out cards with the name as their second half",
+            scryfall.card_page("Reanimate").endswith("%22+-is%3Aprepare"),
+        ),
+        (
+            "but not when that's the card",
+            "prepare" not in scryfall.card_page(both),
+        ),
+    ]
 
 
 # Bracket from Game Changers: (cards in the deck, lowest bracket, counted as

@@ -24,11 +24,13 @@ from modules import (
     advice,
     charts,
     classify,
+    deckfile,
     health,
     legality,
     notes,
     page_shell,
     result_pages,
+    rule_check,
     sim_rows,
 )
 
@@ -168,6 +170,7 @@ def build(
     profile: classify.Profile | None = None,
     legal: legality.Result | None = None,
     url: str = "",
+    checked: rule_check.RuleCheck | None = None,
 ) -> str:
     """Builds the report page.
 
@@ -179,9 +182,9 @@ def build(
         entries: Every card's sorting (classify.build).
         profile: The deck's counts (classify.profile), for the deck
             summary and charts.
-        legal: legality.check's result, for banned cards and the
-            bracket, or None.
+        legal: legality.check's result, for the bracket, or None.
         url: The deck's page on a deck site, or "".
+        checked: What rule_check.check found, or None.
 
     Returns:
         The whole page as HTML.
@@ -198,18 +201,19 @@ def build(
         result_pages.files_bar(result_pages.REPORT, url, rows is not None),
     ]
     if profile:
-        parts += _deck_line(profile)
+        parts += _deck_line(profile, checked)
+    parts += _problem_boxes(checked)
     parts += _short_answer(by_folder, profile)
     parts += _intro(by_folder)
     if by_folder:
         parts += _health_section(
             by_folder, bool(profile and classify.is_pair(profile))
         )
-        parts += _plan_section(by_folder, entries, profile)
+        parts += _plan_section(by_folder, entries, profile, checked)
         parts += _limits_box()
         parts += _benchmark_box(by_folder)
         parts += _what_to_try(by_folder)
-    parts += _card_checks(entries, profile, legal)
+    parts += _card_checks(entries, profile, legal, checked)
     if profile:
         parts += _deck_section(profile, by_folder)
     if by_folder:
@@ -234,8 +238,52 @@ def _plural(count: int, word: str) -> str:
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
-def _deck_line(profile: classify.Profile) -> list[str]:
-    """Returns one line on what the deck is made of."""
+def _problem_boxes(checked: rule_check.RuleCheck | None) -> list[str]:
+    """Returns the boxes at the top: an illegal deck, and a list to check."""
+    if not checked:
+        return []
+    parts = []
+    for css, title, problems in (
+        ("work", "\u2715 This deck isn't legal in Commander", checked.illegal),
+        ("look", "! Check your list", checked.unsure),
+    ):
+        if problems:
+            parts += [
+                f'<div class="answer {css} problems"><strong>{title}</strong>'
+                "<ul>",
+                *(
+                    f"<li>{html.escape(problem.text)} "
+                    f"<strong>{html.escape(problem.fix)}</strong></li>"
+                    for problem in problems
+                ),
+                "</ul></div>",
+            ]
+    return parts
+
+
+def _size_first(
+    checked: rule_check.RuleCheck | None, has_plan: bool
+) -> list[str]:
+    """Returns the step before the plan: get the deck to 100 cards."""
+    if not checked or not checked.extra:
+        return []
+    cards = rule_check.cards_word(abs(checked.extra))
+    step = f"cut {cards}" if checked.extra > 0 else f"add {cards}"
+    swaps = (
+        " The changes below swap one card for another, so they won't fix that."
+        if has_plan
+        else ""
+    )
+    return [
+        f"<p><strong>First, {step}</strong> to get to "
+        f"{rule_check.DECK_SIZE}: your list has {checked.size}.{swaps}</p>"
+    ]
+
+
+def _deck_line(
+    profile: classify.Profile, checked: rule_check.RuleCheck | None
+) -> list[str]:
+    """Returns one line on what the deck is made of, commander included."""
     other = profile["cards"] - profile["lands"] - profile["ramp"]
     other -= profile["draw"]
     names = [advice.COLOR_NAMES[color] for color in profile.get("colors", "")]
@@ -244,10 +292,29 @@ def _deck_line(profile: classify.Profile) -> list[str]:
         if len(names) > 1
         else "".join(names)
     )
+    leaders = len(profile.get("commander_names", []))
+    size = checked.size if checked else profile["cards"] + leaders
+    kinds = [
+        _plural(profile["lands"], "land"),
+        f"{profile['ramp']} ramp",
+        f"{profile['draw']} card draw",
+        _plural(other, "other spell"),
+    ]
+    if "fitted_from" in profile:
+        # Scaled for the sims: the kinds add up to their 99, not to the list.
+        makeup = (
+            f"{size} cards, your commander included. The sims play "
+            f"{profile['cards']} in the same mix: {_names(kinds)}"
+        )
+    else:
+        if leaders:
+            one = leaders == 1
+            kinds.insert(0, "your commander" if one else "your 2 commanders")
+        if checked and checked.not_found:
+            kinds.append(f"{checked.not_found} not found")
+        makeup = f"{size} cards: {_names(kinds)}"
     return [
-        f'<p class="sub">{profile["cards"]} cards: '
-        f"{_plural(profile['lands'], 'land')}, {profile['ramp']} ramp, "
-        f"{profile['draw']} card draw, {_plural(other, 'other spell')}"
+        f'<p class="sub">{makeup}'
         f"{'. Colors: ' + colors if colors else ''}. "
         + (
             f"Commanders cost {classify.costs_text(profile)}, cast one at a "
@@ -522,6 +589,7 @@ def _plan_section(
     rows: sim_rows.Rows,
     entries: list[classify.Entry],
     profile: classify.Profile | None,
+    checked: rule_check.RuleCheck | None = None,
 ) -> list[str]:
     """Returns "What to change": the tested plan, step by step."""
     details = sim_rows.details_of(rows).get("plan")
@@ -529,8 +597,11 @@ def _plan_section(
     if not details or vitals is None:
         return []
     yours, benchmark = vitals
-    parts = ['<h2 id="plan">What to change</h2>']
     best = _best_plan(rows)
+    parts = [
+        '<h2 id="plan">What to change</h2>',
+        *_size_first(checked, best is not None),
+    ]
     if not details["tried"]:
         return [
             *parts,
@@ -540,9 +611,11 @@ def _plan_section(
         ]
     if best is None:
         if all(s == health.HEALTHY for _, s in _statuses(yours, benchmark)):
+            nothing = "Nothing else" if checked and checked.extra else "Nothing"
             return [
                 *parts,
-                "<p>Nothing: every vital sign is healthy. Of "
+                f"<p>{nothing}"
+                ": every vital sign is healthy. Of "
                 f"{details['tried']} small changes the sims tried, none "
                 "made your deck clearly smoother.</p>",
             ]
@@ -768,9 +841,20 @@ def _card_checks(
     entries: list[classify.Entry],
     profile: classify.Profile | None,
     legal: legality.Result | None,
+    checked: rule_check.RuleCheck | None = None,
 ) -> list[str]:
-    """Returns banned cards, the bracket and what the sims can't play."""
+    """Returns the rules, the bracket and what the sims can't play."""
     parts = []
+    if checked and not checked.problems and legal:
+        parts.append(
+            page_shell.finding(
+                {
+                    "status": advice.GOOD,
+                    "title": "Legal in Commander",
+                    "text": rule_check.PASSES.format(size=checked.size),
+                }
+            )
+        )
     if legal:
         parts += _legality(legal)
     odd: dict[str, list[str]] = {}
@@ -807,20 +891,8 @@ def _card_checks(
 
 
 def _legality(legal: legality.Result) -> list[str]:
-    """Returns banned cards, Game Changers and the bracket in words."""
+    """Returns Game Changers and the bracket in words."""
     parts = []
-    banned = legal["banned"] + legal["banned_companion"]
-    if banned:
-        parts.append(
-            page_shell.finding(
-                {
-                    "status": advice.LOOK,
-                    "title": "Banned in Commander",
-                    "text": ", ".join(banned) + ". Take these out to play "
-                    "the deck in Commander games.",
-                }
-            )
-        )
     changers = legal["game_changers"]
     bracket = legal["bracket"]
     text = (
@@ -870,7 +942,7 @@ def _deck_section(profile: classify.Profile, rows: sim_rows.Rows) -> list[str]:
             typical["lands"],
             typical["ramp"],
             typical["draw"],
-            profile["cards"]
+            deckfile.SIM_LIBRARY
             - typical["lands"]
             - typical["ramp"]
             - typical["draw"],

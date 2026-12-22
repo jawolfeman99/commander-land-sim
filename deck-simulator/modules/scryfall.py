@@ -145,9 +145,14 @@ def card_page(name: str) -> str:
 
     It's a search for that exact name: with one card to show, Scryfall goes
     straight to its page. Quotes inside a name (Henzie "Toolbox" Torre) would
-    end the search early, and Scryfall finds the card without them.
+    end the search early, and Scryfall finds the card without them. A name
+    can also be the second half of another card (Reanimate, on Grave
+    Researcher // Reanimate): those are "prepare" cards, left out unless the
+    name is the whole card's.
     """
     exact = '!"' + name.replace('"', "") + '"'
+    if " // " not in name:
+        exact += " -is:prepare"
     return "https://scryfall.com/search?" + urllib.parse.urlencode({"q": exact})
 
 
@@ -352,10 +357,18 @@ def _lookup(
 def _search_one(
     name: str, cache: dict[str, Card], today: str, log: Log
 ) -> None:
-    """Finds a name the collection lookup didn't by an exact-name search.
+    """Finds a name the collection lookup didn't.
 
-    A saved card Scryfall no longer finds by that name keeps its saved copy.
+    First by its exact name: with both Grave Researcher and Reanimate in a
+    deck, the collection lookup answers Grave Researcher // Reanimate for
+    both. Then by a search, for a name printed on another card (Gromp is
+    Spore Frog). A saved card Scryfall no longer finds by that name keeps its
+    saved copy.
     """
+    same = get_json(f"{API}/cards/named?exact={urllib.parse.quote(name)}")
+    if same and slim(same)["name"].lower() == name.lower():
+        cache[name] = slim(same) | {"fetched_at": today}
+        return
     # MTGO writes split cards "Fire/Ice"; Scryfall names them "Fire // Ice".
     exact = name
     if "/" in name and "//" not in name:

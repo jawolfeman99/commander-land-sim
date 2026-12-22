@@ -237,17 +237,23 @@ def show(sign: Sign, value: float) -> str:
     return f"{value:.1f} {sign.unit}"
 
 
-def _names(entries: list[dict[str, Any]]) -> str:
-    """Joins card names: "A, B and C", with "and N more" past SHOWN_NAMES."""
+def _names(
+    entries: list[dict[str, Any]], most: int | None = SHOWN_NAMES
+) -> str:
+    """Joins card names: "A, B and C", with "and N more" past most."""
     names: list[str] = sorted({str(entry["name"]) for entry in entries})
     if not names:
         return ""
-    shown, rest = names[:SHOWN_NAMES], len(names) - SHOWN_NAMES
+    shown = names[:most]
+    rest = len(names) - len(shown)
+    # "Sidisi, Brood Tyrant" is one card, so names like it need more than a
+    # comma between them.
+    comma = "; " if any("," in name for name in names) else ", "
     if rest > 0:
-        return ", ".join(shown) + f" and {rest} more"
+        return comma.join(shown) + f" and {rest} more"
     if len(shown) == 1:
         return shown[0]
-    return ", ".join(shown[:-1]) + " and " + shown[-1]
+    return comma.join(shown[:-1]) + " and " + shown[-1]
 
 
 def _choose(count: int, of: list[dict[str, Any]]) -> str:
@@ -328,16 +334,17 @@ def cut_words(cut: sim_rows.Cut, count: int, entries: list[Any]) -> str:
             f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
             f"cost{'' if count > 1 else 's'} {cost})"
         )
-    # Kheru Goldkeeper's Treasure and Icetill Explorer's extra lands do what
-    # the plan is after, though the sims play them as plain spells.
+    # Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands and Animate
+    # Dead's 8-mana creature do what the plan is after, though the sims play
+    # them as plain spells.
     helpers = [entry for entry in spells if entry.get("not_modeled")]
     plain = [entry for entry in spells if not entry.get("not_modeled")]
     if not plain:
         plain, helpers = helpers, []
     keep = (
-        f"; keep {_names(helpers)} if you can, since the sims miss mana or "
-        "lands you get from "
-        f"{'them' if len(helpers) > 1 else 'it'}"
+        f"; keep {_names(helpers, None)} if you can, since "
+        f"{'they get' if len(helpers) > 1 else 'it gets'} you mana, lands or "
+        "creatures the sims don't count"
         if helpers
         else ""
     )

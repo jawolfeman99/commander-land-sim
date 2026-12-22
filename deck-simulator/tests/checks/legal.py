@@ -1,0 +1,182 @@
+"""Checks what's said of a deck that breaks Commander's rules."""
+
+from typing import Any
+
+from modules import (
+    classify,
+    commanders,
+    deckbuilding,
+    deckfile,
+    legality,
+    rule_check,
+    scryfall,
+)
+from tests.checks import support
+
+LISTS: legality.Lists = {
+    "fetched": "2026-12-22T00:00:00",
+    "banned": ["Banned Card"],
+    "game_changers": [],
+}
+ANY_SIZE = (
+    "Rulebreaker \u2014 A deck with this commander has no maximum deck size."
+)
+NEW_RULE = (
+    "Rulebreaker \u2014 If Odd Boss is your commander, your deck can't have "
+    "cards named Island."
+)
+
+
+def _cards() -> dict[str, scryfall.Card]:
+    """Returns the made-up cards the lists below hold."""
+    legend = "Legendary Creature \u2014 Elf"
+    made = [
+        support.made_up_card(name, type_line, 2, text)
+        for name, type_line, text in (
+            ("Boss", legend, "Trample"),
+            ("Big Boss", legend, ANY_SIZE),
+            ("Odd Boss", legend, NEW_RULE),
+            ("Helper", "Creature \u2014 Elf", "Trample"),
+            ("Red Card", "Sorcery", "Scry 1."),
+            ("Banned Card", "Sorcery", "Scry 1."),
+            ("Joke Card", "Sorcery", "Scry 1."),
+            ("Forest", "Basic Land \u2014 Forest", "{T}: Add {G}."),
+        )
+    ]
+    cards = {
+        card["name"]: card
+        | {"color_identity": ["G"], "commander_legal": "legal"}
+        for card in made
+    }
+    cards["Red Card"]["color_identity"] = ["R"]
+    cards["Joke Card"] |= {
+        "commander_legal": "not_legal",
+        "released_at": "2017-12-08",
+    }
+    return cards
+
+
+# Made-up decks: (the list, its size, cards too many or short, how each
+# problem that breaks a rule starts, how each other one does).
+DECK_CASES: list[tuple[str, int, int, list[str], list[str]]] = [
+    ("Commander\n1 Boss\n\nDeck\n99 Forest", 100, 0, [], []),
+    (
+        "Commander\n1 Boss\n\nDeck\n100 Forest",
+        101,
+        1,
+        ["101 cards, 1 too many"],
+        [],
+    ),
+    (
+        "Commander\n1 Boss\n\nDeck\n96 Forest",
+        97,
+        -3,
+        ["97 cards, 3 short"],
+        [],
+    ),
+    # A misspelled card still counts, so the size is right.
+    (
+        "Commander\n1 Boss\n\nDeck\n98 Forest\n1 Tpyo",
+        100,
+        0,
+        [],
+        ["Not found on Scryfall"],
+    ),
+    # Everything at once; the size comes first.
+    (
+        "Commander\n1 Helper\n\nDeck\n96 Forest\n1 Red Card\n1 Banned Card\n"
+        "1 Joke Card\n2 Boss\n1 Tpyo",
+        103,
+        3,
+        [
+            "103 cards, 3 too many",
+            "Helper can't be a commander",
+            "Banned in Commander: Banned Card.",
+            "Outside your commander's colors: Red Card.",
+            "2 copies of Boss.",
+            "Not Commander cards at all",
+        ],
+        ["Not found on Scryfall"],
+    ),
+    # The commander listed again in the 99 is a card too many.
+    (
+        "Commander\n1 Boss\n\nDeck\n99 Forest\n1 Boss",
+        101,
+        1,
+        ["101 cards, 1 too many", "2 copies of Boss."],
+        [],
+    ),
+    # No commander marked: 99 or 100 cards could both be right.
+    ("99 Forest", 99, 0, [], ["No commander found"]),
+    ("99 Forest\n1 Helper", 100, 0, [], ["No commander found"]),
+    (
+        "99 Forest\n2 Helper",
+        101,
+        1,
+        ["101 cards and no commander, 1 too many", "2 copies of Helper."],
+        ["No commander found"],
+    ),
+    (
+        "80 Forest",
+        80,
+        -19,
+        ["80 cards and no commander, 19 short"],
+        ["No commander found"],
+    ),
+    # A commander that allows any number of cards, but not too few.
+    ("Commander\n1 Big Boss\n\nDeck\n150 Forest", 151, 0, [], []),
+    (
+        "Commander\n1 Big Boss\n\nDeck\n90 Forest",
+        91,
+        -9,
+        ["91 cards, 9 short"],
+        [],
+    ),
+    # A rule this code can't read: no guess about colors or size.
+    (
+        "Commander\n1 Odd Boss\n\nDeck\n120 Forest\n1 Red Card",
+        122,
+        0,
+        [],
+        ["Your commander changes the deck-building rules"],
+    ),
+]
+
+
+def _check(text: str, cards: dict[str, scryfall.Card]) -> rule_check.RuleCheck:
+    """Checks a made-up list as analyze.py would."""
+    parsed = deckfile.parse(text)
+    commander = commanders.find_commander(parsed, cards, None)
+    entries, _ = classify.build(parsed, cards, commander)
+    leaders = [cards[name] for name in commander if name in cards]
+    return rule_check.check(
+        parsed,
+        cards,
+        commander,
+        entries,
+        deckbuilding.deck_rules(leaders),
+        legality.check([entry["name"] for entry in entries], LISTS),
+        today=support.TEST_DAY,
+    )
+
+
+def check_legal() -> int:
+    """Checks what's wrong with made-up decks, and how to fix it."""
+    results = support.Results("legal decks")
+    cards = _cards()
+    for text, size, extra, illegal, unsure in DECK_CASES:
+        got = _check(text, cards)
+        found: list[Any] = [got.size, got.extra]
+        for problems, starts in (
+            (got.illegal, illegal),
+            (got.unsure, unsure),
+        ):
+            found.append([problem.text for problem in problems])
+            if len(problems) != len(starts) or not all(
+                problem.text.startswith(start) and problem.fix
+                for problem, start in zip(problems, starts, strict=True)
+            ):
+                results.fail(f"{text!r}: {found[-1]}, expected {starts}")
+        if found[:2] != [size, extra]:
+            results.fail(f"{text!r}: {found[:2]}, expected {[size, extra]}")
+    return results.finish(len(DECK_CASES), "judged right")
