@@ -96,6 +96,11 @@ def files_bar(here: str, url: str = "", sims: bool = True) -> str:
     return f"<nav>{''.join(links)}</nav>"
 
 
+def _checked(when: str) -> list[str]:
+    """Returns the line that says when the deck was checked."""
+    return [f'<p class="sub">Checked {html.escape(when)}</p>'] if when else []
+
+
 def _cells(tag: str, line: list[str], numbers: int) -> str:
     """Returns one line's cells; from the one numbered numbers, numbers."""
     return "".join(
@@ -234,7 +239,7 @@ def _by_kind(deck: decklist.Decklist) -> list[str]:
 
 
 def decklist_page(
-    title: str, deck: decklist.Decklist, sims: bool = True
+    title: str, deck: decklist.Decklist, sims: bool = True, when: str = ""
 ) -> str:
     """Builds decklist.html.
 
@@ -242,6 +247,7 @@ def decklist_page(
         title: The deck's or its commander's name.
         deck: The deck in groups.
         sims: Whether there's a sims page to link to.
+        when: When the deck was checked, in words.
     """
     return "\n".join(
         [
@@ -249,6 +255,7 @@ def decklist_page(
             f"<h1>Decklist: {html.escape(title)}</h1>",
             f'<p class="sub">{deck.count} cards, by card type, cheapest '
             "first. Click a card to see it on Scryfall.</p>",
+            *_checked(when),
             files_bar(DECKLIST, deck.url, sims),
             *_by_type(deck),
             *_by_kind(deck),
@@ -281,18 +288,22 @@ def _sim(row: sim_rows.Row, rows: sim_rows.Rows) -> list[str]:
     return [*parts, "</div>"]
 
 
-def sims_page(title: str, rows: list[sim_rows.Row], url: str = "") -> str:
+def sims_page(
+    title: str, rows: list[sim_rows.Row], url: str = "", when: str = ""
+) -> str:
     """Builds sims.html.
 
     Args:
         title: The deck's or its commander's name.
         rows: The sims' rows from run_sims.run_all.
         url: The deck's page on a deck site, or "".
+        when: When the deck was checked, in words.
     """
     by_folder = {row["folder"]: row for row in rows}
     parts = [
         *page_shell.head(f"Every sim's numbers: {title}"),
         f"<h1>Every sim's numbers: {html.escape(title)}</h1>",
+        *_checked(when),
         files_bar(SIMS, url),
         "<p>Each box is one question the sims played your deck to answer: "
         "the short answer, then the numbers behind it. Your deck is always "

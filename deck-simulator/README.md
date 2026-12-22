@@ -76,7 +76,9 @@ every sim in the project folder above this one, each asking the question from it
 
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
 next to a file you name. A pasted list's folder starts with the deck's name if the list gives one (Arena exports do), or else its commander's,
-then the date and time: `results/Captain Benjamin Sisko_2026-12-21_2204/`. A link's ends with its Archidekt number.
+then the date and time: `results/Captain_Benjamin_Sisko__2026_12_21_2204/`. A link's ends with its Archidekt number.
+Folder names use only letters, digits and underscores, so they work in any path or command: a space or punctuation
+becomes one underscore, and two underscores set the deck's name apart from the date.
 
 Start with `report.html`, which opens in your browser. It opens with a one-line answer and
 your deck's health: five vital signs (a fast start, enough lands, the commander on time, cards to play, mana put to
@@ -170,6 +172,9 @@ of cards (100 with your commander), a commander that can't be one, banned cards,
 colors, a second copy of a card (basic lands and cards like Relentless Rats aside), or cards never legal in Commander.
 A yellow box lists what it couldn't check, like a misspelled card or a list with no commander. The sims still play the
 deck, so you can compare a list you're cutting down.
+
+The top of the report says when the deck was checked, whether it was legal then, and how old the banned list it used
+was. A ban or a rules change can make a legal deck illegal later (or the other way around), so check an old deck again.
 
 It also lists your Game Changers with the lowest bracket they allow. Both lists are
 fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change

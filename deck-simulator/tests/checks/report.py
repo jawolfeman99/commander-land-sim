@@ -1,5 +1,6 @@
 """Checks report.html and its charts, from made-up rows and played ones."""
 
+import datetime
 import html.parser
 import re
 from collections.abc import Callable
@@ -22,6 +23,11 @@ from modules import (
 )
 from tests.checks import sims, support
 
+# When the made-up decks were checked, and the banned list's date.
+CHECKED = (
+    datetime.datetime(2026, 12, 22, 10, 50),
+    datetime.date(2026, 12, 21),
+)
 # HTML tags with no closing tag.
 VOID = {"br", "hr", "img", "input", "link", "meta"}
 # Text that breaks a page if it isn't escaped.
@@ -485,12 +491,15 @@ def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 rule_check.Problem(f"101 cards {ODD}", "Cut 1 card."),
                 rule_check.Problem("Not found: Typo.", "Check it.", False),
             ],
+            *CHECKED,
         ),
         cards=99,
     )  # fmt: skip
-    short = page_of(rule_check.RuleCheck(97, -3, 0, []))
-    fine = page_of(rule_check.RuleCheck(100, 0, 0, []))
-    scaled = page_of(rule_check.RuleCheck(121, 21, 0, []), fitted_from=120)
+    short = page_of(rule_check.RuleCheck(97, -3, 0, [], *CHECKED))
+    fine = page_of(rule_check.RuleCheck(100, 0, 0, [], *CHECKED))
+    scaled = page_of(
+        rule_check.RuleCheck(121, 21, 0, [], *CHECKED), fitted_from=120
+    )
     return [
         (f"problem boxes: {over.problems}", not over.problems),
         ("an illegal deck is said first",
@@ -510,6 +519,13 @@ def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
          red not in fine.text and amber not in fine.text
          and "Legal in Commander" in fine.text
          and "First, " not in fine.text),
+        ("the page says when it was checked, against which banned list",
+         "Checked December 22, 2026 at 10:50 AM: legal in Commander (banned "
+         "list from December 21, 2026). Rules and bans change" in fine.text),
+        ("and that an illegal deck wasn't legal then",
+         "10:50 AM: not legal in Commander (banned" in over.text),
+        ("before anything else about the deck",
+         -1 < over.text.find("10:50 AM") < over.text.find(red)),
         ("a scaled deck says both counts",
          "121 cards, your commander included. The sims play 99"
          in scaled.text),
@@ -597,8 +613,8 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     )
     skipped = sim_row("missing-color", None)
     pages = {
-        "decklist": result_pages.decklist_page(ODD, deck),
-        "sims": result_pages.sims_page(ODD, played, ADDRESS),
+        "decklist": result_pages.decklist_page(ODD, deck, when="today"),
+        "sims": result_pages.sims_page(ODD, played, ADDRESS, "today"),
         "skipped sim": result_pages.sims_page(ODD, [skipped]),
     }
     checks = []
@@ -614,6 +630,13 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     unsafe = result_pages.files_bar("report.html", "javascript:alert(1)")
     return [
         *checks,
+        (
+            "both pages say when the deck was checked",
+            all(
+                "Checked today" in Page(pages[name]).text
+                for name in ("decklist", "sims")
+            ),
+        ),
         (
             "the decklist page says how a card counts",
             "costs 3" in Page(pages["decklist"]).text,

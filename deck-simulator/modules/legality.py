@@ -136,10 +136,14 @@ def rules_note(today: datetime.date | None = None) -> str:
     )
 
 
-def local_date(fetched: str) -> str:
+def fetched_day(fetched: str) -> datetime.date:
     """Returns the saved UTC time as your own calendar date."""
-    when = datetime.datetime.fromisoformat(fetched)
-    return when.astimezone().date().isoformat()
+    return datetime.datetime.fromisoformat(fetched).astimezone().date()
+
+
+def local_date(fetched: str) -> str:
+    """Returns the saved UTC time as your own date, such as 2026-12-14."""
+    return fetched_day(fetched).isoformat()
 
 
 def search_names(query: str) -> list[str]:

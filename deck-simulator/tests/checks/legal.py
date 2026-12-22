@@ -1,5 +1,6 @@
 """Checks what's said of a deck that breaks Commander's rules."""
 
+import datetime
 from typing import Any
 
 from modules import (
@@ -156,8 +157,43 @@ def _check(text: str, cards: dict[str, scryfall.Card]) -> rule_check.RuleCheck:
         entries,
         deckbuilding.deck_rules(leaders),
         legality.check([entry["name"] for entry in entries], LISTS),
-        today=support.TEST_DAY,
+        banned_list=datetime.date(2026, 12, 14),
+        when=datetime.datetime.fromisoformat(f"{support.TEST_DAY}T09:05"),
     )
+
+
+def _check_dates(results: support.Results) -> int:
+    """Checks a verdict says when it's from, and doesn't claim too much.
+
+    Returns:
+        How many cases it checked.
+    """
+    problem = rule_check.Problem("Off.", "Fix it.")
+    unsure = problem._replace(illegal=False)
+    noon = datetime.datetime(2026, 12, 22, 12, 0)
+    day = datetime.date(2026, 12, 21)
+    partly = "no broken rules found, but not everything could be checked"
+    cases: list[
+        tuple[list[rule_check.Problem], datetime.date | None, str, str]
+    ] = [
+        ([], day, "legal in Commander", "(banned list from December 21, 2026)"),
+        ([problem, unsure], day, "not legal in Commander", "December 21"),
+        ([unsure], day, partly, "December 21"),
+        # Without the banned list, a clean deck may still hold a banned card.
+        ([], None, partly, "bans weren't checked"),
+        ([problem], None, "not legal in Commander", "bans weren't checked"),
+    ]
+    for problems, banned_list, verdict, basis in cases:
+        checked = rule_check.RuleCheck(100, 0, 0, problems, noon, banned_list)
+        got = rule_check.verdict(checked), rule_check.basis(checked)
+        if got[0] != verdict or basis not in got[1]:
+            results.fail(f"{problems}, {banned_list}: {got}")
+    clocks = {0: "12:07 AM", 9: "9:07 AM", 12: "12:07 PM", 23: "11:07 PM"}
+    for hour, clock in clocks.items():
+        words = rule_check.time_words(noon.replace(hour=hour, minute=7))
+        if words != f"December 22, 2026 at {clock}":
+            results.fail(f"{hour}:07 is {words!r}")
+    return len(cases) + len(clocks)
 
 
 def check_legal() -> int:
@@ -179,4 +215,6 @@ def check_legal() -> int:
                 results.fail(f"{text!r}: {found[-1]}, expected {starts}")
         if found[:2] != [size, extra]:
             results.fail(f"{text!r}: {found[:2]}, expected {[size, extra]}")
-    return results.finish(len(DECK_CASES), "judged right")
+    return results.finish(
+        len(DECK_CASES) + _check_dates(results), "judged right"
+    )

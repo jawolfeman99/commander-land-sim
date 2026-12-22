@@ -108,7 +108,8 @@ step by step), and a `README.md` with usage, model assumptions and findings.
 folder and `modules.PROJECT_ROOT` the project folder the episode sims are loaded from. `modules/deckfile.py` parses list formats,
 `modules/staging.py` finds the decks to check (the gitignored `decks/` staging folder when none is given, files,
 links, or `-` for a paste) and names each one's results folder (a paste's or link's starts with the deck's own name, or
-its commander's, put there by `analyze.name_folder` once the list is read; in `results/`, gitignored, except a named file's,
+its commander's, put there by `analyze.name_folder` once the list is read; names hold only letters, digits and single
+underscores, with `staging.SEPARATOR`, two, before the date, deck number or a repeat's number; in `results/`, gitignored, except a named file's,
 which go next to it); analyze.py checks them one after another, and one that fails is skipped, not fatal.
 `modules/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
 "premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest
@@ -202,7 +203,8 @@ Treasure, cost reducers, lands and creatures back from the graveyard, lands that
 charge (`notes.SIM_DRAW`; `notes.flatters` tells those from the rest, so the report lists them apart). A plan's spell
 cut (`health.cut_words`) says to keep the cards with a note. `rule_check.check` puts every broken rule in one list, each with its fix
 (size, commander, banned, colors, copies), and what couldn't be checked (a misspelled card, no commander) as `unsure`; the
-screen, report.txt and the boxes at the top of report.html all show it. `commanders.commander_problem` checks the command zone (front face
+screen, report.txt and the boxes at the top of report.html all show it, dated: `RuleCheck.when` and `banned_list` make the
+"Checked ...: legal in Commander (banned list from ...)" line (`rule_check.verdict`, `basis`), since bans change. `commanders.commander_problem` checks the command zone (front face
 only; two commanders need a pairing ability that matches: `commanders.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `deckbuilding.not_legal` uses the cached per-card
 legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. A previewed
 card is also "not legal" until its set comes out, so `deckbuilding.unreleased` reports it apart by its `released_at`, and

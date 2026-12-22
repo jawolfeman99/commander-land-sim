@@ -25,6 +25,7 @@ import contextlib
 import glob
 import os
 import random
+import re
 import sys
 import tempfile
 import time
@@ -138,8 +139,12 @@ def read_all(text: str) -> None:
     assert all(isinstance(name, str) and name for name in names)
     pasted = staging.read_paste(text.splitlines(keepends=True))
     deckfile.parse(pasted)
-    assert all(staging.folder_names([text, text]))
-    assert len(staging.titled("pasted_1", text)) <= staging.MAX_NAME
+    folders = [
+        *staging.folder_names([text, text]),
+        staging.titled("pasted__1", text),
+    ]
+    assert all(re.fullmatch(r"[A-Za-z0-9_]+", name) for name in folders)
+    assert len(folders[-1]) <= staging.MAX_NAME
     decklinks.is_link(text)
     decklinks.archidekt_id(text)
     decklinks.cannot_read(text)

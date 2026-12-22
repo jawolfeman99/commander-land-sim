@@ -169,24 +169,39 @@ PASTE_CASES = [
 # Results folder names: (decks given, the folder each one's results go in).
 FOLDER_CASES = [
     (["decks/Atraxa.txt", "C:/lists/Atraxa.dek", "Kratos deck.txt"],
-     ["Atraxa", "Atraxa_2", "Kratos deck"]),
+     ["Atraxa", "Atraxa__2", "Kratos_deck"]),
     (["https://archidekt.com/decks/42/x", "https://moxfield.com/decks/a",
-      staging.PASTE], ["archidekt_42", "link", "pasted_2026-12-18_1405"]),
+      staging.PASTE],
+     ["archidekt_42", "link", "pasted__2026_12_18_1405"]),
     (["what?.txt", " .txt", "x" * 200 + ".txt"],
-     ["what_", "deck", "x" * staging.MAX_NAME]),
+     ["what", "deck", "x" * staging.MAX_NAME]),
+    # Only letters, digits and single underscores.
+    (["My Deck - v2 (final!).txt", "Lim-D\u00fbl.txt", "\u00c6ther.txt"],
+     ["My_Deck_v2_final", "Lim_Dul", "Aether"]),
+    # Two files can end up with one name, and a file's own number isn't
+    # taken for the second of two.
+    (["Deck.txt", "a/Deck.txt", "Deck 2.txt", "Deck_2.txt"],
+     ["Deck", "Deck__2", "Deck_2", "Deck_2__2"]),
+    # No letter from A to Z in the name.
+    (["\u30c7\u30c3\u30ad.txt"], ["deck"]),
 ]  # fmt: skip
 
 
-# Folder names once the deck is read: (the name before, the deck's or its
-# commander's name, the folder's name).
+# Folder names once the deck is read: (the name before, the deck's name or
+# its commander's, the folder's name).
 TITLE_CASES = [
-    ("pasted_2026-12-18_1405", "Captain Benjamin Sisko",
-     "Captain Benjamin Sisko_2026-12-18_1405"),
-    ("pasted_2026-12-18_1405_2", "Go: Fish?", "Go_ Fish__2026-12-18_1405_2"),
-    ("archidekt_42", " My Deck ", "My Deck_archidekt_42"),
-    ("pasted_2026-12-18_1405", "", "pasted_2026-12-18_1405"),
-    ("pasted_2026-12-18_1405", "..", "pasted_2026-12-18_1405"),
-    ("archidekt_42", "x" * 200, "x" * 67 + "_archidekt_42"),
+    ("pasted__2026_12_18_1405", "Songbird, Sonic Screamer",
+     "Songbird_Sonic_Screamer__2026_12_18_1405"),
+    ("pasted__2026_12_18_1405", "Atraxa, Praetors' Voice",
+     "Atraxa_Praetors_Voice__2026_12_18_1405"),
+    ("pasted__2026_12_18_1405__2", "Go: Fish?",
+     "Go_Fish__2026_12_18_1405__2"),
+    ("archidekt_42", " My Deck ", "My_Deck__archidekt_42"),
+    ("pasted__2026_12_18_1405", "", "pasted__2026_12_18_1405"),
+    ("pasted__2026_12_18_1405", "..", "pasted__2026_12_18_1405"),
+    ("archidekt_42", "x" * 200, "x" * 66 + "__archidekt_42"),
+    # The cut doesn't leave an underscore before the separator's two.
+    ("archidekt_42", "x" * 65 + " y", "x" * 65 + "__archidekt_42"),
 ]  # fmt: skip
 
 
@@ -238,19 +253,23 @@ def _check_titles(results: support.Results) -> int:
     }
     listed = deckfile.parse("1 Sol Ring")
     named = deckfile.parse("//NAME: My Deck\n1 Sol Ring")
+    unreadable = deckfile.parse("//NAME: \u30c7\u30c3\u30ad\n1 Sol Ring")
+    leaders = "Esika_God_of_the_Tree_and_Haldan_Avid_Arcanist__1405"
     for untitled, parsed, expected in (
-        (True, listed, " and ".join(pair) + "_1405"),
-        (True, named, "My Deck_1405"),
+        (True, listed, leaders),
+        (True, named, "My_Deck__1405"),
+        # A name with no letter from A to Z: the commander's is used.
+        (True, unreadable, leaders),
         # The folder --out names, or a file's, stays as it is.
-        (False, named, "pasted_1405"),
+        (False, named, "pasted__1405"),
     ):
         deck = analyze.Deck(
-            staging.PASTE, os.path.join("r", "pasted_1405"), untitled=untitled
+            staging.PASTE, os.path.join("r", "pasted__1405"), untitled=untitled
         )
         analyze.name_folder(deck, parsed, pair, cards)
         if deck.out_dir != os.path.join("r", expected):
             results.fail(f"folder {deck.out_dir}, expected {expected}")
-    return len(TITLE_CASES) + len(NAME_CASES) + len(ADDRESS_CASES) + 3
+    return len(TITLE_CASES) + len(NAME_CASES) + len(ADDRESS_CASES) + 4
 
 
 def check_staging() -> int:

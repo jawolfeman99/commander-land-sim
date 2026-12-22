@@ -30,9 +30,10 @@ own.
 
 Each deck gets a folder of results. Decks from the decks/ folder, links
 and pasted lists go in results/ (results/mydeck/,
-results/My Deck_archidekt_123456/, results/Atraxa_<date>_<time>/). A link's
-or paste's folder starts with the deck's name, or its commander's if the list
-doesn't say. A file you name goes next to the file. With --out, one deck's
+results/My_Deck__archidekt_123456/, results/Atraxa__<date>_<time>/). A
+link's or paste's folder starts with the deck's name, or its commander's if
+the list doesn't say. Folder names use only letters, digits and underscores.
+A file you name goes next to the file. With --out, one deck's
 results go in that folder, several decks' in folders inside it. Each folder
 holds:
     report.html         start here: the report, with links to the rest
@@ -340,9 +341,20 @@ def report_legality(
         args, cards, commander_cards, entries, companion, log
     )
     checked = rule_check.check(
-        parsed, cards, commander, entries, rules, legal, args.offline
+        parsed,
+        cards,
+        commander,
+        entries,
+        rules,
+        legal,
+        args.offline,
+        legality.fetched_day(lists["fetched"]) if lists else None,
     )
-    report_problems(checked, legal is not None, log)
+    log(
+        f"Checked {rule_check.time_words(checked.when)}: "
+        f"{rule_check.verdict(checked)} {rule_check.basis(checked)}\n"
+    )
+    report_problems(checked, log)
     for line in rules["said"]:
         log(f"Deck-building rule from your commander: {line}.")
     if companion:
@@ -351,7 +363,9 @@ def report_legality(
             f"{', '.join(companion)}"
         )
     if lists and legal:
-        for line in legality.describe(legal, lists["fetched"]):
+        for line in legality.describe(
+            legal, lists["fetched"], checked.when.date()
+        ):
             log(line)
     else:
         log(
@@ -361,14 +375,11 @@ def report_legality(
     return checked, legal
 
 
-def report_problems(
-    checked: rule_check.RuleCheck, saw_lists: bool, log: Tee
-) -> None:
+def report_problems(checked: rule_check.RuleCheck, log: Tee) -> None:
     """Reports what's wrong with the deck and how to fix it.
 
     Args:
         checked: What rule_check.check found.
-        saw_lists: Whether banned cards could be checked.
         log: The report.
     """
     if checked.illegal:
@@ -381,7 +392,7 @@ def report_problems(
             log(f"  - {problem.text} {problem.fix}")
     if checked.problems:
         log()
-    elif saw_lists:
+    elif checked.banned_list:
         log(rule_check.PASSES.format(size=checked.size))
 
 
@@ -647,6 +658,13 @@ class Deck:
             return self.source
         return os.path.abspath(self.source)
 
+    @property
+    def short_name(self) -> str:
+        """Names a deck that has no name or commander, for the page titles."""
+        if self.source == staging.PASTE or decklinks.is_link(self.source):
+            return self.label
+        return os.path.splitext(os.path.basename(self.source))[0]
+
 
 def write_decklists(deck: Deck, listing: decklist.Decklist) -> None:
     """Writes the deck by card type, and a paste or link as it came.
@@ -876,12 +894,14 @@ def name_folder(
     """
     if not deck.untitled:
         return
-    title = parsed.get("name") or " and ".join(
+    leaders = " and ".join(
         (cards[name]["name"] if name in cards else name).split(" // ")[0]
         for name in commander
     )
     folder, name = os.path.split(deck.out_dir)
-    deck.out_dir = os.path.join(folder, staging.titled(name, title))
+    deck.out_dir = os.path.join(
+        folder, staging.titled(name, parsed.get("name") or "", leaders)
+    )
     deck.untitled = False
 
 
@@ -1038,6 +1058,8 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         {
             "decklist": deck.label,
             "url": listing.url,
+            "checked": checked.when.isoformat(timespec="seconds"),
+            "banned_list": checked.banned_list and str(checked.banned_list),
             "commander": commander,
             "profile": deck_profile,
             "problems": [problem._asdict() for problem in checked.problems],
@@ -1124,22 +1146,22 @@ def write_reports(
     listing: decklist.Decklist,
 ) -> None:
     """Writes the pages and report.txt into the deck's results folder."""
-    name = os.path.basename(deck.out_dir)
     title = (
         listing.name
         or " and ".join(deck_profile.get("commander_names", []))
-        or name
+        or deck.short_name
     )
+    when = rule_check.time_words(checked.when)
     heading = f"DECK CHECK: {title}"
     pages = {
         result_pages.TEXT_FILE: "\n".join(
             [heading, "=" * len(heading), "", *lines, ""]
         ),
         result_pages.DECKLIST: result_pages.decklist_page(
-            title, listing, sims=rows is not None
+            title, listing, sims=rows is not None, when=when
         ),
         result_pages.REPORT: html_report.build(
-            name,
+            deck.short_name,
             deck.label,
             rows,
             entries,
@@ -1151,7 +1173,7 @@ def write_reports(
     }
     if rows is not None:
         pages[result_pages.SIMS] = result_pages.sims_page(
-            title, rows, listing.url
+            title, rows, listing.url, when
         )
     for file_name, text in pages.items():
         write_text(os.path.join(deck.out_dir, file_name), text)

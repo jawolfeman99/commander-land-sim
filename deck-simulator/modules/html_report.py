@@ -175,7 +175,7 @@ def build(
     """Builds the report page.
 
     Args:
-        name: The deck's short name (its output folder), for the title.
+        name: The deck's short name, for the title if it has no commander.
         source: The decklist file or link, for the heading.
         rows: The sims' rows from run_sims.run_all, or None if the sims
             were skipped.
@@ -198,6 +198,7 @@ def build(
         f"<h1>Deck check{': ' + html.escape(commander) if commander else ''}"
         "</h1>",
         f'<p class="sub">{html.escape(source)}</p>',
+        *_checked_line(checked),
         result_pages.files_bar(result_pages.REPORT, url, rows is not None),
     ]
     if profile:
@@ -236,6 +237,17 @@ def build(
 def _plural(count: int, word: str) -> str:
     """Returns "1 land" or "36 lands"."""
     return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def _checked_line(checked: rule_check.RuleCheck | None) -> list[str]:
+    """Says when the deck was checked, and whether it was legal then."""
+    if not checked:
+        return []
+    return [
+        f'<p class="sub">Checked {rule_check.time_words(checked.when)}: '
+        f"<strong>{rule_check.verdict(checked)}</strong> "
+        f"{html.escape(rule_check.basis(checked))}</p>"
+    ]
 
 
 def _problem_boxes(checked: rule_check.RuleCheck | None) -> list[str]:
@@ -850,7 +862,8 @@ def _card_checks(
             page_shell.finding(
                 {
                     "status": advice.GOOD,
-                    "title": "Legal in Commander",
+                    "title": "Legal in Commander on "
+                    + legality.long_date(checked.when.date()),
                     "text": rule_check.PASSES.format(size=checked.size),
                 }
             )

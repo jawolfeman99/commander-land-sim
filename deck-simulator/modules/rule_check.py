@@ -57,12 +57,17 @@ class RuleCheck(NamedTuple):
             size is right or your commander changes the rule.
         not_found: How many of the cards Scryfall doesn't know.
         problems: What's wrong, broken rules first.
+        when: When it was checked.
+        banned_list: The day the banned list is from, or None if there was
+            none to check against.
     """
 
     size: int
     extra: int
     not_found: int
     problems: list[Problem]
+    when: datetime.datetime
+    banned_list: datetime.date | None
 
     @property
     def illegal(self) -> list[Problem]:
@@ -73,6 +78,37 @@ class RuleCheck(NamedTuple):
     def unsure(self) -> list[Problem]:
         """The other problems."""
         return [problem for problem in self.problems if not problem.illegal]
+
+
+def time_words(when: datetime.datetime) -> str:
+    """Returns a time such as "December 22, 2026 at 10:50 AM"."""
+    half = "AM" if when.hour < 12 else "PM"
+    return (
+        f"{legality.long_date(when.date())} at "
+        f"{when.hour % 12 or 12}:{when:%M} {half}"
+    )
+
+
+def verdict(checked: RuleCheck) -> str:
+    """Says in a few words whether the deck was legal when it was checked."""
+    if checked.illegal:
+        return "not legal in Commander"
+    if checked.unsure or not checked.banned_list:
+        return "no broken rules found, but not everything could be checked"
+    return "legal in Commander"
+
+
+def basis(checked: RuleCheck) -> str:
+    """Says what the verdict goes by, and that it won't hold forever."""
+    source = (
+        f"banned list from {legality.long_date(checked.banned_list)}"
+        if checked.banned_list
+        else "no banned list saved yet, so bans weren't checked"
+    )
+    return (
+        f"({source}). Rules and bans change, so check the deck again before "
+        "you count on this."
+    )
 
 
 def cards_word(count: int) -> str:
@@ -88,7 +124,8 @@ def check(
     rules: dict[str, Any],
     legal: legality.Result | None,
     offline: bool = False,
-    today: str | None = None,
+    banned_list: datetime.date | None = None,
+    when: datetime.datetime | None = None,
 ) -> RuleCheck:
     """Checks a deck against the deck-building rules.
 
@@ -100,9 +137,10 @@ def check(
         rules: The commander's own rules (deckbuilding.deck_rules).
         legal: legality.check's result, or None without the lists.
         offline: Whether cards were looked up with --offline.
-        today: The date as YYYY-MM-DD; today's date if not given.
+        banned_list: The day the banned list is from, or None without one.
+        when: When the deck is checked; now if not given.
     """
-    today = today or datetime.date.today().isoformat()
+    when = when or datetime.datetime.now().astimezone()
     names = [*deckfile.all_names(parsed), *commander]
     companion = commanders.find_companion(parsed, cards, commander)
     others = [
@@ -125,7 +163,7 @@ def check(
         *_banned_problems(legal),
         *_color_problems(entries, cards, commander, rules),
         *_copy_problems(entries, cards, commander, parsed),
-        *_card_problems(names, cards, offline, today),
+        *_card_problems(names, cards, offline, when.date().isoformat()),
     ]
     return RuleCheck(
         size,
@@ -133,6 +171,8 @@ def check(
         sum(quantity for quantity, name in others if name not in cards),
         # Broken rules first; sorted() keeps the order otherwise.
         sorted(problems, key=lambda problem: not problem.illegal),
+        when,
+        banned_list,
     )
 
 

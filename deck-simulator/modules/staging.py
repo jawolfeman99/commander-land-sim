@@ -19,6 +19,7 @@ import queue
 import re
 import threading
 import time
+import unicodedata
 from collections.abc import Callable, Iterable, Iterator
 from typing import TextIO
 
@@ -54,6 +55,9 @@ PASTE_HINT = 1.0
 # The longest results folder name: long enough for any deck name, short
 # enough to stay well inside Windows' 260-character path limit.
 MAX_NAME = 80
+# Goes between a results folder's parts (the deck's name, the date and time).
+# A name never has two underscores in a row, so the parts can't run together.
+SEPARATOR = "__"
 
 
 def staged(folder: str) -> list[str]:
@@ -176,12 +180,24 @@ def read_paste(lines: Iterable[str]) -> str:
 
 
 def _safe(name: str, length: int) -> str:
-    """Keeps only what every system allows in a folder name, cut to length."""
-    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name[:length])
-    return name.strip(" .")
+    """Puts a name in letters, digits and single underscores, cut to length.
+
+    Spaces and punctuation become an underscore, and accents are dropped:
+    "Songbird, Sonic Screamer" is Songbird_Sonic_Screamer and "Lim-D\u00fbl"
+    is Lim_Dul. Such a name works in every system's paths and commands.
+    """
+    # No name is longer than this.
+    letters = name[:1000].replace("\u00c6", "Ae").replace("\u00e6", "ae")
+    letters = "".join(
+        letter
+        for letter in unicodedata.normalize("NFKD", letters)
+        if not unicodedata.combining(letter)
+    )
+    plain = re.sub(r"[^A-Za-z0-9]+", "_", letters).strip("_")
+    return plain[: max(length, 0)].rstrip("_")
 
 
-def titled(name: str, title: str) -> str:
+def titled(name: str, *titles: str) -> str:
     """Puts a deck's name at the start of its results folder's name.
 
     The time or deck number stays at the end, so two decks (or two checks of
@@ -189,15 +205,20 @@ def titled(name: str, title: str) -> str:
 
     Args:
         name: A paste's or link's name from folder_names.
-        title: The deck's name, or its commander's; "" if it has neither.
+        titles: The deck's name, then its commander's. The first with a
+            letter (A to Z) or digit in it is used.
 
     Returns:
-        "Captain Benjamin Sisko_2026-12-18_1405" for a paste, "My Deck
-        _archidekt_42" for a link, or the name as it was with no title.
+        "Captain_Benjamin_Sisko__2026_12_18_1405" for a paste,
+        "My_Deck__archidekt_42" for a link, or the name as it was with no
+        title.
     """
-    ending = name.removeprefix("pasted_")
-    start = _safe(title.strip(), MAX_NAME - len(ending) - 1)
-    return f"{start}_{ending}" if start else name
+    ending = name.removeprefix("pasted" + SEPARATOR)
+    for title in titles:
+        start = _safe(title, MAX_NAME - len(SEPARATOR + ending))
+        if start:
+            return start + SEPARATOR + ending
+    return name
 
 
 def folder_names(
@@ -207,10 +228,10 @@ def folder_names(
 
     A file's folder is named after the file (Atraxa.txt: Atraxa), an
     Archidekt link's after the deck number (archidekt_123456), and a pasted
-    list after the time it was pasted (pasted_2026-12-18_1405). Once a link
+    list after the time it was pasted (pasted__2026_12_18_1405). Once a link
     or paste has been read, titled() puts the deck's name first. A name used
-    twice in one run gets _2, _3, ... added. Names are cut to MAX_NAME
-    characters.
+    twice in one run gets __2, __3, ... added. Names hold only letters,
+    digits and underscores (see _safe), at most MAX_NAME before that number.
 
     Args:
         sources: Files, links, or PASTE for a pasted list.
@@ -224,16 +245,16 @@ def folder_names(
     seen: dict[str, int] = {}
     for source in sources:
         if source == PASTE:
-            name = "pasted_" + now.strftime("%Y-%m-%d_%H%M")
+            name = "pasted" + SEPARATOR + now.strftime("%Y_%m_%d_%H%M")
         elif decklinks.is_link(source):
             deck_id = decklinks.archidekt_id(source)
             name = f"archidekt_{deck_id}" if deck_id is not None else "link"
         else:
             # The file name is at the end; no path is longer than this.
             name = os.path.splitext(os.path.basename(source[-1000:]))[0]
-        name = _safe(name, MAX_NAME) or "deck"
+            name = _safe(name, MAX_NAME) or "deck"
         seen[name.lower()] = seen.get(name.lower(), 0) + 1
         if seen[name.lower()] > 1:
-            name += f"_{seen[name.lower()]}"
+            name += f"{SEPARATOR}{seen[name.lower()]}"
         names.append(name)
     return names

@@ -50,7 +50,8 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date; once
    that's 180 days old, every report says the bracket rules may have changed. `modules/rule_check.py` puts every
    problem in one list, each with its fix: size, commander, banned cards, colors, copies. The screen, `report.txt` and
-   the box at the top of `report.html` all show that list.
+   the box at the top of `report.html` all show that list, with when the deck was checked and the banned list's date
+   (bans change, so a verdict is only good for its day).
 5. **Sorting** (`modules/classify.py` and the modules it lists). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
    `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
    rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. They're
