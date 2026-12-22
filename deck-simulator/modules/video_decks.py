@@ -385,10 +385,8 @@ def _run_fixing(run: sim_run.SimRun) -> None:
     if not any(split):
         split = setup["split"]
     main = colors[split.index(max(split))]
-    # Without real costs, one mana of each color as in the video.
-    pips = deck.get("commander_pips") or [colors[: deck["commander"]]]
-    pair = classify.is_pair(deck) and len(pips) > 1
-    partner_cost = min(deck["commander_costs"]) if pair else 0
+    cost = video_hands.commander_cost(deck)
+    partner = cost["partner"]
     sol = min(1, deck["sol"], run.mix_ramp)
     # The video's rocks_for_lands takes them out of the lands it's given.
     rocks = 0 if "G" in colors else run.mix_ramp - sol
@@ -408,15 +406,14 @@ def _run_fixing(run: sim_run.SimRun) -> None:
         # The video's draw is blue; a deck without blue draws in its main
         # color.
         draw_color="U" if "U" in colors else main,
-        cmdr_colors=pips[0],
-        partner=(partner_cost, pips[1]) if pair else None,
+        **cost,
         **settings,
     )
     perfect = sim.deck_test(
         colors="G",
         land_list=_all_one_color(land_list),
-        cmdr_colors="G" * len(pips[0]),
-        partner=(partner_cost, "G" * len(pips[1])) if pair else None,
+        cmdr_colors="G" * len(cost["cmdr_colors"]),
+        partner=(partner[0], "G" * len(partner[1])) if partner else None,
         **settings,
     )
     lands_by_color = {
@@ -427,7 +424,7 @@ def _run_fixing(run: sim_run.SimRun) -> None:
         "Does your mana base fix your colors well enough?",
         f"mana spent T1-8 {yours['spent_t1_t8']:.1f} vs "
         f"{perfect['spent_t1_t8']:.1f} if every land made every color; "
-        f"{'both commanders out' if pair else 'commander'} turn "
+        f"{'both commanders out' if partner else 'commander'} turn "
         f"{yours['cmdr_turn']:.2f} vs {perfect['cmdr_turn']:.2f}; "
         f"{'both' if len(colors) == 2 else f'all {len(colors)}'} colors by T4 "
         f"{yours['colors_by_t4']:.0%}; lands that make each color: "
@@ -443,7 +440,7 @@ def _run_fixing(run: sim_run.SimRun) -> None:
             every=setup["duals"],
             lands_by_color=lands_by_color,
             cards_by_color={color: needs.get(color, 0) for color in colors},
-            pair=pair,
+            pair=partner is not None,
             yours=sim_rows.game_stats(yours),
             perfect=sim_rows.game_stats(perfect),
             stuck_t5=(yours["color_stuck_t5"], perfect["color_stuck_t5"]),

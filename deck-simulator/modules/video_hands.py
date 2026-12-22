@@ -8,7 +8,7 @@ Every sim here but two-land-hand plays the videos' typical mix of ramp and
 draw, as many cards of each as your deck has (sim_run.SimRun.mix_settings).
 """
 
-from typing import Any, TypedDict
+from typing import TypedDict
 
 from modules import classify, sim_rows, sim_run
 
@@ -207,27 +207,49 @@ def colored_lands(deck: classify.Profile) -> ColoredLands:
     }
 
 
+class CommanderCost(TypedDict):
+    """Your commanders' colored costs, as the sims with real colors take them.
+
+    Attributes:
+        cmdr_colors: The colored mana your commander's cost asks for (the
+            costlier one's, for two): "W" for Sisay, Weatherlight Captain.
+        partner: The other commander's mana value and its colored mana, or
+            None.
+    """
+
+    cmdr_colors: str
+    partner: tuple[int, str] | None
+
+
+def commander_cost(deck: classify.Profile) -> CommanderCost:
+    """Returns the colored mana your commanders' own costs ask for.
+
+    A profile without real costs pays one mana of each of the deck's colors,
+    as in the videos, or as many of them as its mana value covers.
+    """
+    pips = deck.get("commander_pips") or [deck["colors"][: deck["commander"]]]
+    partner = None
+    if classify.is_pair(deck) and len(pips) > 1:
+        partner = (min(deck["commander_costs"]), pips[1])
+    return {"cmdr_colors": pips[0], "partner": partner}
+
+
 def _run_missing_color(run: sim_run.SimRun) -> None:
     """Video 10: three lands of one color and none of your other.
 
     Real colored mana, with your lands' real colors: three lands that make
     only your main color and four random spells. It plays the typical ramp
     and draw mix (as slow-hand does) and colored pips spread like the video's
-    deck; your commander's ability isn't in it. Two commanders are cast one
-    at a time, each paying one pip of each of its own colors.
+    deck; your commander's ability isn't in it. Your commander pays its own
+    colored cost (Sisay's one white, not one mana of each of your colors),
+    and two are cast one at a time.
     """
     deck = run.deck
     sim = run.load("missing-color", "missingcolor")
     setup = colored_lands(deck)
     colors, main = setup["colors"], setup["main"]
     missing = "".join(color for color in colors if color != main)
-    pair: dict[str, Any] = {}
-    if classify.is_pair(deck) and deck.get("commander_colors"):
-        first_colors, second_colors = deck["commander_colors"]
-        pair = {
-            "cmdr_colors": first_colors,
-            "partner": (min(deck["commander_costs"]), second_colors),
-        }
+    cost = commander_cost(deck)
     result = sim.hand_test(
         lands=(main,) * MISSING_COLOR_HAND[0],
         deck_lands=deck["lands"],
@@ -240,7 +262,7 @@ def _run_missing_color(run: sim_run.SimRun) -> None:
         split=setup["split"],
         land_list=setup["land_list"],
         games=run.games,
-        **pair,
+        **cost,
     )
     keep, mulligan = result["keep"], result["mulligan"]
     run.add_row(
@@ -248,7 +270,7 @@ def _run_missing_color(run: sim_run.SimRun) -> None:
         f"Three {main} lands, no {missing} ({setup['duals']} of your lands "
         f"make every color): keep?",
         f"keep: all colors by T4 {keep['colors_by_t4']:.0%}, "
-        f"{'both commanders out' if pair else 'commander'} turn "
+        f"{'both commanders out' if cost['partner'] else 'commander'} turn "
         f"{keep['cmdr_turn']:.2f}, spent T1-8 {keep['spent_t1_t8']:.1f}; "
         f"mulligan: {mulligan['colors_by_t4']:.0%}, "
         f"{mulligan['cmdr_turn']:.2f}, {mulligan['spent_t1_t8']:.1f}",

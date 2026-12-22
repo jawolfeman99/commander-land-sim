@@ -117,11 +117,12 @@ class Profile(_Counts, total=False):
         commander_known: False if the cost is only assumed.
         commander_names: The commanders' names.
         commander_costs: Their mana values, cheapest first.
-        commander_colors: Their colors, in the order they're cast (costlier
-            first): the missing color sim pays one pip of each.
+        commander_colors: Their color identities, in the order they're cast
+            (costlier first).
         commander_pips: The colored mana each one's cost asks for, in the
             same order: ["WUBRG"] for The Ur-Dragon, ["W"] for Sisay,
-            Weatherlight Captain (see pay_with).
+            Weatherlight Captain (see pay_with). It's what they pay in the
+            sims with real colors (missing-color and colors).
         commander_ability: What they do once cast.
         commander_ability_notes: The same in words, for the report.
         colors: Your colors (the commanders' color identity), such as "GU".

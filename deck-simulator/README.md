@@ -126,8 +126,9 @@ Lutri) isn't a commander: it waits outside the deck, so the sims leave it out.
 
 For decks of two or more colors it also asks the missing color video's question with your real lands: three lands of
 your most common color and none of the others, keep or mulligan? Each land counts with the colors it makes (Command
-Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find). Two commanders are cast one at
-a time here too, each needing one mana of each of its own colors (Pako red and green, Haldan blue).
+Tower all of yours, Breeding Pool green and blue, Evolving Wilds whatever it can find). Your commander needs the
+colored mana in its own cost: one white for Sisay, Weatherlight Captain, though her deck has all five colors. Two
+commanders are cast one at a time here too, each paying its own cost (Pako red and green, Haldan blue).
 
 And it asks the lands-in-2-to-5-colors video's question: does your mana base fix your colors well enough? It plays
 your deck with your real lands, then with lands that all make every color, on the same shuffles. The gap is what your

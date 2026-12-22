@@ -146,8 +146,9 @@ each on its own and `cmdr_turn` is the turn both are out, so no episode's signat
 `abilities.CommanderAbility` (a TypedDict: mypy checks every place that builds or reads it), and
 `abilities.cast_order` decides which commander is which (costlier first, a commander before its Background at the same
 cost). The missing-color sim casts a pair the same way through an opt-in `partner=(cost, colors)` on `colorsim.play`
-and `missingcolor.hand_test` (with `cmdr_colors=`), each paying one pip of each of its own colors from the profile's
-`commander_colors` (in cast order). What a commander does that the sims don't play (Treasure, extra
+and `missingcolor.hand_test` (with `cmdr_colors=`). One commander or two, each pays its own colored cost, from the
+profile's `commander_pips` (in cast order; `video_hands.commander_cost` reads it for this sim and the `colors`
+question). What a commander does that the sims don't play (Treasure, extra
 lands, making spells cheaper, its own affinity) is named in the same notes, from `notes.not_modeled` and
 `notes.own_discount`, but changes no game. The missing-color sim gets the deck's real lands:
 `land_cards.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)

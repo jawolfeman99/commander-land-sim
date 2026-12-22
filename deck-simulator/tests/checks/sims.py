@@ -16,6 +16,7 @@ from modules import (
     run_sims,
     sim_rows,
     sim_run,
+    video_hands,
     whole_deck,
 )
 from tests.checks import support
@@ -248,6 +249,85 @@ def check_fixing() -> int:
         for mana_cost, needs in cards.items()
     ]
     return support.tally("fixing", checks)
+
+
+def check_missing_color() -> int:
+    """Checks the missing-color question charges a commander's own cost.
+
+    Sisay, Weatherlight Captain costs {2}{W} in a five-color deck: she needs
+    one white, not one mana of each color, which 3 mana can't pay. Two
+    commanders each pay their own cost too, not their color identity.
+    """
+
+    def turns(**changes: Any) -> tuple[float, float]:
+        """Returns the commander's turn, keeping and after a mulligan."""
+        answer = run_sims.run_all(
+            support.deck_profile(**changes),
+            400,
+            ["missing-color"],
+            lambda _: None,
+            batches=1,
+        )[0]["answer"]
+        found = re.search(r" turn ([\d.]+),.*mulligan: \d+%, ([\d.]+)", answer)
+        if not found:
+            raise ValueError(f"no commander turns in {answer!r}")
+        return float(found[1]), float(found[2])
+
+    five: dict[str, Any] = {
+        "colors": "WUBRG",
+        "commander_colors": ["WUBRG"],
+        "land_colors": dict.fromkeys("WUBRG", 7) | {"WUBRG": 1},
+    }
+    sisay = turns(commander=3, commander_pips=["W"], **five)
+    golos = turns(commander=5, commander_pips=[""], **five)
+    jodah = turns(commander=5, commander_pips=["WUBRG"], **five)
+    two: dict[str, Any] = {
+        "colors": "URG",
+        "commander": 5,
+        "commander_costs": [3, 5],
+        "commander_colors": ["RG", "UG"],
+        "land_colors": {"U": 12, "R": 12, "G": 12},
+    }
+    one_each = turns(commander_pips=["R", "U"], **two)
+    three_each = turns(commander_pips=["RRR", "UUU"], **two)
+    costs = {
+        "one commander": (
+            {"commander_pips": ["W"], **five},
+            {"cmdr_colors": "W", "partner": None},
+        ),
+        "two commanders": (
+            {"commander_pips": ["R", "U"], **two},
+            {"cmdr_colors": "R", "partner": (3, "U")},
+        ),
+        "no real cost, 4 mana": (
+            {"commander": 4, **five},
+            {"cmdr_colors": "WUBR", "partner": None},
+        ),
+    }
+    checks = [
+        (
+            f"a 3-mana five-color commander comes down on time: {sisay}",
+            sisay[0] < 6 and sisay[1] < 5,
+        ),
+        (
+            f"one that needs no colors beats one that needs all five: "
+            f"{golos}, {jodah}",
+            golos[0] < jodah[0] and golos[1] < jodah[1],
+        ),
+        (
+            f"two commanders with more colored mana in their costs come "
+            f"down later: {one_each}, {three_each}",
+            one_each[0] < three_each[0] and one_each[1] < three_each[1],
+        ),
+    ]
+    checks += [
+        (
+            f"{label}: pays {pays}",
+            video_hands.commander_cost(support.deck_profile(**changes)) == pays,
+        )
+        for label, (changes, pays) in costs.items()
+    ]
+    return support.tally("missing-color", checks)
 
 
 def plan_cards(changes: whole_deck.Changes) -> int:

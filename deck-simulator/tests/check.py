@@ -62,6 +62,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "rows": sims.check_rows,
     "whole-deck": sims.check_whole_deck,
     "fixing": sims.check_fixing,
+    "missing-color": sims.check_missing_color,
     "same": program.check_same_everywhere,
     "overrides": cards.check_overrides,
     "releases": card_data.check_release_dates,
@@ -120,7 +121,7 @@ def main() -> None:
         parser.error(f"no check named {', '.join(unknown)} (see --list)")
     if args.list:
         for name in names:
-            print(f"{name:<11} {_summary(CHECKS.get(name) or SAVED[name])}")
+            print(f"{name:<13} {_summary(CHECKS.get(name) or SAVED[name])}")
         return
     if args.save_cards:
         decks.save_cards()
