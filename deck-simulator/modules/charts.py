@@ -1,7 +1,7 @@
 """Draws report.html's charts as inline SVG, with no scripts or libraries.
 
 Each function returns one chart as an SVG string that scales to the page's
-width. Colors come from CSS variables the page defines (html_report.STYLE),
+width. Colors come from CSS variables the page defines (page_shell.STYLE),
 so the charts follow the page into dark mode: --series-1 (blue) is always
 your deck and --series-2 (orange) what it's compared with, --muted the other
 bars. Every mark has a tooltip (an SVG <title>, shown on hover), and each

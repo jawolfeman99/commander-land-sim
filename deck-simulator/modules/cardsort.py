@@ -11,7 +11,7 @@ The sort reads each card's Scryfall text:
 classify_card tries the land rules (land_cards), then ramp (ramp_cards),
 then card draw (draw_cards). These are plain text rules, so they get some
 cards wrong. Every card's kind and the rule that picked it go into
-classification.csv; to fix one, add a line to an overrides file:
+decklist.html; to fix one, add a line to an overrides file:
 
     Brokers Hideout = land tapped fetch
     Smothering Tithe = rock

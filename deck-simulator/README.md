@@ -83,8 +83,21 @@ your deck's health: five vital signs (a fast start, enough lands, the commander 
 use), each marked Healthy, Worth a look or Needs work next to the benchmark deck. Then comes "What to change", the
 tested plan with the real cards to cut and examples to add, and what the sims can't judge (whether the deck wins).
 After those: a one-line finding per topic, then charts for your mana curve, your games turn by turn, your land count, your colors, your commander, the best one-card swaps
-and which opening hands to keep, with a glossary at the end. `report.txt` holds the same answers as plain text. The sorting uses the cards' rules text, so check
-`classification.csv` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
+and which opening hands to keep, with a glossary at the end. Links at the top lead to the rest of the folder:
+
+| File | What's in it |
+|---|---|
+| `report.html` | Start here. |
+| `decklist.html` | Your deck by card type (commander, planeswalkers, creatures...), then how the sims count each card and why. Click a card to see it on Scryfall. |
+| `sims.html` | Every question the sims answered: the verdict, then its numbers in a table. |
+| `decklist.txt`, `report.txt` | The same deck and answers as plain text. `decklist.txt` can be checked again. |
+| `data/` | The raw numbers for spreadsheets and programs (`classification.csv`, `sims.csv`, `deck.json`), and a pasted or linked list as it came, with its printings and sideboard. |
+
+The report also links to the deck online if it knows where that is: an Archidekt link you gave, or a web address on a
+line of its own in the list (paste a Moxfield deck's address above its cards).
+
+The sorting uses the cards' rules text, so check
+`decklist.html` in the deck's folder. To fix a card, write `Card Name = rock` (or `land tapped`, `draw2`, `spell`...) in a
 text file and add `--overrides thatfile.txt` (it's used for every deck in the run), or fix one card on the command
 line: `--as "Exsanguinate=spell 6"` (one deck at a time).
 
@@ -168,7 +181,7 @@ the numbers show.
 | Folder or file | What it is |
 |---|---|
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
-| `results/` | One folder per deck, with `report.html`, `report.txt`, `classification.csv` and the sims' numbers. Made on the first run; git ignores it. |
+| `results/` | One folder per deck, with the report, the decklist and every sim's numbers as pages, and the raw data in `data/`. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
 | `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims (each question is in `whole_deck`, `plans`, `video_decks` or `video_hands`; `sim_run`, `sim_rows` and `batch_math` hold what they share), `health` judges the vital signs, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
 | `tests/` | The tests (see below), their decklists and expected results, and `sisko/`. |

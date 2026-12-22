@@ -4,124 +4,32 @@ The page is written for someone new to Commander. It opens with a short
 answer, the deck's five vital signs (modules/health.py) next to the
 benchmark deck, and a plan of card changes the sims tested; then what the
 sims can't judge, a one-line finding per topic, each question the sims
-answer with a chart and a verdict in plain words, a glossary, and every
-card's kind. The sims' exact answers and the whole text
-report are there too, folded away. It's a single file with no scripts and
-nothing fetched from the web, so it opens offline and can be sent to a
-friend; the charts (modules/charts.py) are drawn into it.
+answer with a chart and a verdict in plain words, and a glossary. It links
+to the rest of the folder: the decklist and every sim's numbers
+(modules/result_pages.py). It's a single file with no scripts and nothing
+fetched from the web, so it opens offline and can be sent to a friend; the
+charts (modules/charts.py) are drawn into it.
 
 Typical use:
 
     page = html_report.build(
-        "mydeck", "mydeck.txt", log.lines, rows, entries, profile, legal
+        "mydeck", "mydeck.txt", rows, entries, profile, legal
     )
 """
 
 import functools
 import html
-from collections.abc import Iterable
 
-from modules import advice, charts, classify, health, legality, sim_rows
-
-STYLE = """
-/* Always dark (night mode), whatever the computer's setting. */
-:root { color-scheme: dark; --bg: #191919; --text: #efefef;
-  --text-2: #9c9c9c; --line: #383838; --soft: #232323;
-  --series-1: #338ced; --series-2: #e76624; --muted: #4c5157;
-  --good: #0aac23; --look: #fbb315; --try: #338ced; --close: #8a8a8a;
-  --work: #ec5b5b; }
-html { background: var(--bg); }
-a { color: var(--series-1); }
-body { background: var(--bg); color: var(--text);
-  font: 16px/1.55 system-ui, sans-serif; margin: 0 auto;
-  max-width: 60rem; padding: 1.5rem; }
-h1 { font-size: 1.8rem; margin: 0.5rem 0 0.2rem; }
-h2 { font-size: 1.35rem; margin: 2.6rem 0 0.4rem;
-  border-bottom: 1px solid var(--line); padding-bottom: 0.3rem; }
-h3 { font-size: 1.05rem; margin: 1.6rem 0 0.3rem; }
-p { margin: 0.4rem 0 0.8rem; }
-.sub, .note, .sure { color: var(--text-2); }
-.sub { margin-top: 0; overflow-wrap: anywhere; }
-.note, .sure { font-size: 0.9rem; }
-.intro { background: var(--soft); border-radius: 8px; margin: 1rem 0;
-  padding: 0.8rem 1rem; }
-.intro ul { margin: 0.3rem 0 0.6rem; padding-left: 1.3rem; }
-.intro li { margin: 0.3rem 0; }
-.tiles { display: grid; gap: 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-.tile { border: 1px solid var(--line); border-radius: 8px;
-  padding: 0.7rem 0.9rem; }
-.tile .big { font-size: 1.9rem; font-weight: 650;
-  font-variant-numeric: tabular-nums; }
-.tile .what { font-weight: 600; }
-.tile .vs { color: var(--text-2); font-size: 0.9rem; }
-.finding { border-left: 4px solid var(--close); border-radius: 4px;
-  background: var(--soft); margin: 0.6rem 0; padding: 0.55rem 0.9rem; }
-.finding.try { border-color: var(--try); }
-.finding.look { border-color: var(--look); }
-.finding.good { border-color: var(--good); }
-.finding.work { border-color: var(--work); }
-.work .badge { color: var(--work); }
-.answer { border: 2px solid var(--line); border-radius: 8px;
-  font-size: 1.1rem; margin: 1rem 0; padding: 0.8rem 1rem; }
-.answer.good { border-color: var(--good); }
-.answer.look { border-color: var(--look); }
-.answer.work { border-color: var(--work); }
-.sign .question { color: var(--text-2); font-size: 0.92rem; }
-svg.chart .z-good { fill: var(--good); opacity: 0.35; }
-svg.chart .z-look { fill: var(--look); opacity: 0.35; }
-svg.chart .z-work { fill: var(--work); opacity: 0.35; }
-ol.plan li { margin: 0.45rem 0; }
-.finding p { margin: 0.2rem 0 0; }
-.finding.item { margin: 0.4rem 0; padding: 0.4rem 0.9rem; }
-.finding .more { margin-left: 0.6rem; white-space: nowrap; }
-.finding[id] { scroll-margin-top: 1rem; }
-.badge { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em;
-  margin-right: 0.5rem; text-transform: uppercase; }
-.try .badge { color: var(--try); }
-.look .badge { color: var(--look); }
-.good .badge { color: var(--good); }
-.close .badge { color: var(--close); }
-.title { font-weight: 650; }
-svg.chart { display: block; height: auto; margin: 0.6rem 0 0.2rem;
-  max-width: 100%; width: 100%; }
-svg.chart text { fill: var(--text-2); font: 12px system-ui, sans-serif; }
-svg.chart .value { fill: var(--text); }
-svg.chart .strong { font-weight: 700; }
-svg.chart .legend { fill: var(--text); font-size: 13px; }
-svg.chart .caption { font-size: 12.5px; }
-svg.chart .grid { stroke: var(--line); stroke-width: 1; }
-svg.chart .axis { stroke: var(--text-2); stroke-width: 1; }
-svg.chart .s1 { fill: var(--series-1); }
-svg.chart .s2 { fill: var(--series-2); }
-svg.chart .muted { fill: var(--muted); }
-svg.chart .line { fill: none; stroke-width: 2; }
-svg.chart .line.s1 { stroke: var(--series-1); }
-svg.chart .line.s2 { stroke: var(--series-2); }
-svg.chart .dot { stroke: var(--bg); stroke-width: 2; }
-.charts2 { display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
-.charts2 h3 { margin-top: 0.8rem; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.6rem;
-  text-align: left; vertical-align: top; }
-th { background: var(--soft); }
-td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* On a phone, a wide table scrolls by itself, not the whole page. */
-@media (max-width: 40rem) {
-  body { padding: 1rem; }
-  table { display: block; overflow-x: auto; }
-  td.num { white-space: normal; }
-}
-details { margin: 0.8rem 0; }
-details.numbers { font-size: 0.9rem; margin-top: 0; }
-summary { cursor: pointer; font-weight: 600; }
-details.numbers summary { color: var(--text-2); font-weight: 500; }
-dl.glossary dt { font-weight: 650; margin-top: 0.6rem; }
-dl.glossary dd { margin: 0 0 0 1.2rem; }
-pre { background: var(--soft); border-radius: 6px; overflow-x: auto;
-  padding: 1rem; white-space: pre-wrap; }
-"""
+from modules import (
+    advice,
+    charts,
+    classify,
+    health,
+    legality,
+    page_shell,
+    result_pages,
+    sim_rows,
+)
 
 # The sims whose verdicts go in "Findings by topic", in report order (the
 # health check covers how much your deck gets done).
@@ -254,18 +162,17 @@ GLOSSARY = [
 def build(
     name: str,
     source: str,
-    lines: Iterable[str],
     rows: list[sim_rows.Row] | None,
     entries: list[classify.Entry],
     profile: classify.Profile | None = None,
     legal: legality.Result | None = None,
+    url: str = "",
 ) -> str:
     """Builds the report page.
 
     Args:
         name: The deck's short name (its output folder), for the title.
         source: The decklist file or link, for the heading.
-        lines: The text report, line by line (what report.txt holds).
         rows: The sims' rows from run_sims.run_all, or None if the sims
             were skipped.
         entries: Every card's sorting (classify.build).
@@ -273,6 +180,7 @@ def build(
             summary and charts.
         legal: legality.check's result, for banned cards and the
             bracket, or None.
+        url: The deck's page on a deck site, or "".
 
     Returns:
         The whole page as HTML.
@@ -282,18 +190,11 @@ def build(
         profile.get("commander_names", []) if profile else []
     )
     parts = [
-        "<!DOCTYPE html>",
-        '<html lang="en">',
-        "<head>",
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f"<title>Deck check: {html.escape(commander or name)}</title>",
-        f"<style>{STYLE}</style>",
-        "</head>",
-        "<body>",
+        *page_shell.head(f"Deck check: {commander or name}"),
         f"<h1>Deck check{': ' + html.escape(commander) if commander else ''}"
         "</h1>",
         f'<p class="sub">{html.escape(source)}</p>',
+        result_pages.files_bar(result_pages.REPORT, url, rows is not None),
     ]
     if profile:
         parts += _deck_line(profile)
@@ -318,13 +219,8 @@ def build(
         parts += _swaps_section(by_folder)
         parts += _ramp_draw_section(by_folder, profile)
         parts += _hands_section(by_folder)
-        parts += _every_sim(rows or [])
     parts += _glossary()
     parts += [
-        *_cards_table(entries),
-        "<details><summary>The whole text report</summary>",
-        f"<pre>{html.escape(chr(10).join(lines))}</pre>",
-        "</details>",
         "</body>",
         "</html>",
         "",
@@ -604,35 +500,13 @@ def _missed(profile: classify.Profile | None) -> list[str]:
     return profile.get("commander_missed", []) if profile else []
 
 
-def _short_step(step: sim_rows.Step) -> str:
-    """Says one step of a plan briefly: "two lands for 2-mana rocks"."""
-    count, cut, add = step["count"], step["cut"], step["add"]
-    # Whether there's one card or several picks the word for it.
-    many = count > 1
-    if cut["what"] == "tapped":
-        gone, new = ("tapped land", "tapped lands"), health.ADD_WORDS["lands"]
-    else:
-        new = health.ADD_WORDS[add]
-        gone = {
-            "land": ("land", "lands"),
-            "ramp": health.RAMP_NAMES.get(
-                cut.get("kind", ""), ("ramp card", "ramp cards")
-            ),
-            "spell": (
-                f"{cut.get('cost')}-mana spell",
-                f"{cut.get('cost')}-mana spells",
-            ),
-        }[cut["what"]]
-    return f"{health.count_word(count)} {gone[many]} for {new[many]}"
-
-
 def _plan_warning(profile: classify.Profile | None) -> list[str]:
     """Returns the box saying the plan may be off, and why, or nothing."""
     missed = _missed(profile)
     if not missed:
         return []
     return [
-        _finding(
+        page_shell.finding(
             {
                 "status": advice.LOOK,
                 "title": "This plan may be off for your commander",
@@ -739,7 +613,9 @@ def _plan_section(
         parts += [
             '<p class="note">Other changes that work about as well: '
             + "; ".join(
-                html.escape(", and ".join(_short_step(s) for s in p["steps"]))
+                html.escape(
+                    ", and ".join(health.short_step(s) for s in p["steps"])
+                )
                 for p in others
             )
             + ".</p>"
@@ -798,23 +674,6 @@ def _benchmark_box(rows: sim_rows.Rows) -> list[str]:
         "spends less mana but casts as many), so read the verdicts, not "
         "just the numbers.</p></div>"
     ]
-
-
-def _finding(finding: advice.Finding, anchor: str = "") -> str:
-    """Returns one verdict: its status (icon and word), title and text.
-
-    Args:
-        finding: The verdict.
-        anchor: The box's id, for the "Findings by topic" list to link to.
-    """
-    icon, word = advice.STATUS_LABELS[finding["status"]]
-    id_ = f' id="{anchor}"' if anchor else ""
-    return (
-        f'<div class="finding {finding["status"]}"{id_}>'
-        f'<span class="badge">{icon} {word}</span>'
-        f'<span class="title">{html.escape(finding["title"])}</span>'
-        f"<p>{html.escape(finding['text'])}</p></div>"
-    )
 
 
 def _anchor(folder: str) -> str:
@@ -915,7 +774,7 @@ def _legality(legal: legality.Result) -> list[str]:
     banned = legal["banned"] + legal["banned_companion"]
     if banned:
         parts.append(
-            _finding(
+            page_shell.finding(
                 {
                     "status": advice.LOOK,
                     "title": "Banned in Commander",
@@ -934,7 +793,7 @@ def _legality(legal: legality.Result) -> list[str]:
         "bracket 1-2 (how fast it wins still matters)."
     )
     parts.append(
-        _finding(
+        page_shell.finding(
             {
                 "status": advice.GOOD,
                 "title": "Game Changers and bracket",
@@ -953,7 +812,7 @@ def _verdict(folder: str, rows: sim_rows.Rows) -> list[str]:
     if finding is None:
         return []
     sure = advice.how_sure(rows[folder])
-    return [_finding(finding, _anchor(folder))] + (
+    return [page_shell.finding(finding, _anchor(folder))] + (
         [f'<p class="sure">{html.escape(sure)}</p>'] if sure else []
     )
 
@@ -1458,42 +1317,6 @@ def _hands_section(rows: sim_rows.Rows) -> list[str]:
     ]
 
 
-def _every_sim(rows: list[sim_rows.Row]) -> list[str]:
-    """Returns every sim's question and exact answer, folded away."""
-    parts = [
-        "<details><summary>Every question's exact answer</summary>",
-        "<table><tr><th>Question</th><th>Answer</th><th>Key number</th></tr>",
-    ]
-    for row in rows:
-        value, margin = row["value"], row["margin"]
-        key = ""
-        if not isinstance(value, str):
-            key = f"{value:.3g}"
-            if not isinstance(margin, str):
-                key += f" \u00b1 {margin:.2g}"
-            if row["value_label"]:
-                key += f" ({row['value_label']})"
-        cells = [row["question"], row["answer"], key]
-        parts.append(
-            "<tr>"
-            + "".join(
-                f"<td>{html.escape(_benchmark(cell))}</td>" for cell in cells
-            )
-            + "</tr>"
-        )
-    parts += ["</table>", "</details>"]
-    return parts
-
-
-def _benchmark(text: str) -> str:
-    """Returns a sim's text with its "typical deck" called the benchmark."""
-    return (
-        text.replace("videos' typical deck", "benchmark deck")
-        .replace("typical deck", "benchmark deck")
-        .replace("yours / typical", "yours / benchmark")
-    )
-
-
 def _glossary() -> list[str]:
     """Returns the glossary of every term the page uses."""
     parts = ['<h2 id="glossary">Glossary</h2>', '<dl class="glossary">']
@@ -1502,33 +1325,6 @@ def _glossary() -> list[str]:
             f"<dt>{html.escape(term)}</dt><dd>{html.escape(meaning)}</dd>"
         )
     parts.append("</dl>")
-    return parts
-
-
-def _cards_table(entries: list[classify.Entry]) -> list[str]:
-    """Returns every card's kind and why, in a list that folds out."""
-    parts = [
-        "<details>",
-        f"<summary>Every card and how the sims count it ({len(entries)} "
-        "cards)</summary>",
-        "<table>",
-        "<tr><th>Card</th><th>Copies</th><th>Mana value</th><th>Counted as"
-        "</th><th>Why</th></tr>",
-    ]
-    for entry in entries:
-        cells = [
-            entry.get("name", ""),
-            entry.get("qty", ""),
-            entry.get("mv", ""),
-            entry.get("kind", ""),
-            entry.get("why", ""),
-        ]
-        parts.append(
-            "<tr>"
-            + "".join(f"<td>{html.escape(str(cell))}</td>" for cell in cells)
-            + "</tr>"
-        )
-    parts += ["</table>", "</details>"]
     return parts
 
 

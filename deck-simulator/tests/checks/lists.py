@@ -201,6 +201,15 @@ NAME_CASES = {
 }
 
 
+# A line of a list, and the web address it gives the deck.
+ADDRESS_CASES = {
+    "https://moxfield.com/decks/a": "https://moxfield.com/decks/a",
+    "// https://moxfield.com/decks/a": "https://moxfield.com/decks/a",
+    "// see https://moxfield.com/decks/a for more": None,
+    "1 Sol Ring": None,
+}
+
+
 def _check_titles(results: support.Results) -> int:
     """Checks where a results folder's name comes from.
 
@@ -214,6 +223,10 @@ def _check_titles(results: support.Results) -> int:
     for text, name in NAME_CASES.items():
         if deckfile.parse(text).get("name") != name:
             results.fail(f"deck name of {text!r}: {deckfile.parse(text)}")
+    for line, address in ADDRESS_CASES.items():
+        parsed = deckfile.parse(f"{line}\n1 Forest")
+        if parsed.get("url") != address or "http" in repr(parsed["blocks"]):
+            results.fail(f"web address of {line!r}: {parsed}")
     pair = ["Esika, God of the Tree", "Haldan, Avid Arcanist"]
     cards = {
         pair[0]: support.made_up_card(
@@ -237,7 +250,7 @@ def _check_titles(results: support.Results) -> int:
         analyze.name_folder(deck, parsed, pair, cards)
         if deck.out_dir != os.path.join("r", expected):
             results.fail(f"folder {deck.out_dir}, expected {expected}")
-    return len(TITLE_CASES) + len(NAME_CASES) + 3
+    return len(TITLE_CASES) + len(NAME_CASES) + len(ADDRESS_CASES) + 3
 
 
 def check_staging() -> int:

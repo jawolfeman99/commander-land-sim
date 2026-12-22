@@ -14,6 +14,7 @@ from modules import (
     commanders,
     deckbuilding,
     deckfile,
+    decklist,
     legality,
     scryfall,
 )
@@ -367,6 +368,69 @@ def differences(expected: dict[str, Any], actual: dict[str, Any]) -> list[str]:
                 f"{name}: {was or 'not in deck'} -> {now or 'not in deck'}"
             )
     return lines
+
+
+def check_decklists() -> int:
+    """Checks decklist.txt, grouped by card type, reads back as the same deck.
+
+    Every test deck is written out that way and read again: the commander,
+    the companion and every card's count must come back.
+    """
+    cards = support.read_json(support.CARDS)
+    results = support.Results("decklists by type")
+    for case, (list_file, options) in CASES.items():
+        parsed = deckfile.read(os.path.join(support.DECKS, list_file))
+        parsed["name"] = "My Deck"
+        parsed["url"] = "https://moxfield.com/decks/a"
+        commander = commanders.find_commander(
+            parsed, cards, options.get("commander")
+        )
+        companion = commanders.find_companion(parsed, cards, commander)
+        entries, _ = classify.build(parsed, cards, commander)
+        deck = decklist.build(parsed, cards, commander, companion, entries)
+        again = deckfile.parse(decklist.as_text(deck))
+        got = (
+            again.get("name"),
+            again.get("url"),
+            commanders.find_commander(again, cards),
+            sorted(set(again["companion"])),
+            _counts(again, set()),
+        )
+        wanted = (
+            parsed["name"],
+            parsed["url"],
+            commander,
+            sorted(set(companion)),
+            _counts(parsed, {*commander, *companion}),
+        )
+        for was, now in zip(wanted, got, strict=True):
+            if was != now:
+                results.fail(f"{case}: {was} came back as {now}")
+    titles = {
+        "Legendary Planeswalker \u2014 Grist": "Planeswalkers",
+        "Artifact Land": "Lands",
+        "Artifact Creature \u2014 Golem": "Creatures",
+        "Creature \u2014 Elf // Land": "Creatures",
+        "Tribal Instant \u2014 Goblin": "Instants",
+        "Stickers": decklist.OTHER,
+    }
+    for type_line, title in titles.items():
+        got_title = decklist.heading(
+            support.made_up_card("Card", type_line, 1, "")
+        )
+        if got_title != title:
+            results.fail(f"{type_line} is under {got_title}")
+    return results.finish(len(CASES) + len(titles))
+
+
+def _counts(parsed: deckfile.ParsedList, left_out: set[str]) -> dict[str, int]:
+    """Counts a list's copies of each card, but for the ones left out."""
+    counts: dict[str, int] = {}
+    for block in parsed["blocks"]:
+        for count, name in block:
+            if name not in left_out:
+                counts[name] = counts.get(name, 0) + count
+    return counts
 
 
 def check_decks(update: bool) -> int:

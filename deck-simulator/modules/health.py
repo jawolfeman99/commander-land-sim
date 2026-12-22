@@ -357,3 +357,25 @@ def add_words(
     if len(examples) == 1:
         return f"{words}, like {examples[0]}"
     return f"{words}, like {', '.join(examples[:-1])} or {examples[-1]}"
+
+
+def short_step(step: sim_rows.Step) -> str:
+    """Says one step of a plan briefly: "two lands for 2-mana rocks"."""
+    count, cut, add = step["count"], step["cut"], step["add"]
+    # Whether there's one card or several picks the word for it.
+    many = count > 1
+    if cut["what"] == "tapped":
+        gone, new = ("tapped land", "tapped lands"), ADD_WORDS["lands"]
+    else:
+        new = ADD_WORDS[add]
+        gone = {
+            "land": ("land", "lands"),
+            "ramp": RAMP_NAMES.get(
+                cut.get("kind", ""), ("ramp card", "ramp cards")
+            ),
+            "spell": (
+                f"{cut.get('cost')}-mana spell",
+                f"{cut.get('cost')}-mana spells",
+            ),
+        }[cut["what"]]
+    return f"{count_word(count)} {gone[many]} for {new[many]}"

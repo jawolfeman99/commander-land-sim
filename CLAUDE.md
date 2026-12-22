@@ -115,7 +115,12 @@ which go next to it); analyze.py checks them one after another, and one that fai
 offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts: a short answer,
 the vital signs and the tested plan with real card names from `modules/health.py`, plain-language verdicts
 from `modules/advice.py` and inline SVG charts from `modules/charts.py`, all fed by each row's `details`, which
-`sims.csv` leaves out; `modules/sim_rows.py` types every sim's),
+`sims.csv` leaves out; `modules/sim_rows.py` types every sim's), and `modules/result_pages.py` the pages it links to:
+`decklist.html` (the deck by card type from `modules/decklist.py`, which also writes `decklist.txt`: it must read back as
+the same deck, `check.py decklists`; then how the sims count each card; names link to `scryfall.card_page`, an exact-name search) and `sims.html` (each sim's verdict and
+`modules/sim_tables.py`'s tables, which the screen and `report.txt` show too). `modules/page_shell.py` holds the pages'
+style. Raw files go in the results folder's `data/`. A web address on a line of its own in a list is the deck's
+`url` (`deckfile.WEB_ADDRESS`), linked from every page,
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), the sorter sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
 `modules/run_sims.py` lists the questions (`QUESTIONS`, in the report's order) and plays them. A `sim_run.Question` is
@@ -134,7 +139,7 @@ averaged for the answer and per batch for the 95% margin of error on its row's `
 it measures). `--batches 1` is the single seed-1 run and reproduces the earlier output exactly; `--until-sure`
 adds rounds of batches until a sim's margin is under a tenth of its value. Most time goes to `curve.play` and
 `missing-color/colorsim.py`'s payment search (profile with `python -m cProfile -s cumtime analyze.py ...`). A new episode folder should
-get a runner and its `Question` in `video_decks.py` or `video_hands.py`, a details class in `sim_rows.py` and a line in
+get a runner and its `Question` in `video_decks.py` or `video_hands.py`, a details class in `sim_rows.py`, a table and topic in `sim_tables.py` and a line in
 `run_sims.QUESTIONS`; `check.py rows` checks it fills in what its class promises. The deck's own spell curve reaches the sims through a defaulted
 `curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
 as in the videos. The commander's own ability works the same way: `abilities.commander_ability` sorts the commander

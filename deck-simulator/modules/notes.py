@@ -2,7 +2,7 @@
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
 two or more mana or extra land drops. not_modeled says what a card does and
-what it's played as instead, shown next to the card in classification.csv
+what it's played as instead, shown next to the card in decklist.html
 and the report, so you know where your deck is faster than the sims show.
 
 Typical use:

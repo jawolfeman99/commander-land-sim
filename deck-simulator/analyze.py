@@ -35,19 +35,21 @@ or paste's folder starts with the deck's name, or its commander's if the list
 doesn't say. A file you name goes next to the file. With --out, one deck's
 results go in that folder, several decks' in folders inside it. Each folder
 holds:
-    decklist.txt        the list read from a link or a paste
-    deck.json           every card's Scryfall data, its kind, the deck's counts
-    classification.csv  each card's kind and the rule that picked it
-    sims.csv            each sim's question and answer
+    report.html         start here: the report, with links to the rest
+    decklist.html       the deck by card type, and how the sims count each card
+    sims.html           every sim's question, answer and numbers
+    decklist.txt        the deck by card type, as text
     report.txt          what's printed on screen
-    report.html         the same report as a page to open in a browser
+    data/               the raw numbers, for spreadsheets and programs:
+                        classification.csv, sims.csv, deck.json, and a pasted
+                        or linked list as it came
 
 The first three answers play your whole deck: next to a benchmark deck (36
 lands, 8 ramp, 10 draw, with your commander), with 3 fewer to 3 more lands,
 and with the one-card swap (a land, a rock, a draw spell...) that helps it
 most. The rest ask each video's question with your deck's numbers.
 
-The sorting is done by text rules, so check classification.csv. To fix a
+The sorting is done by text rules, so check decklist.html. To fix a
 card, put a line like "Smothering Tithe = rock" in a text file and pass it
 with --overrides, or give it as --as "Smothering Tithe=rock" (see
 modules/cardsort.py for the kinds).
@@ -63,6 +65,7 @@ import json
 import os
 import pathlib
 import sys
+import textwrap
 import webbrowser
 from typing import Any
 
@@ -74,17 +77,22 @@ from modules import (
     deckbuilding,
     deckfile,
     decklinks,
+    decklist,
     explain,
     html_report,
     legality,
+    result_pages,
     run_sims,
     scryfall,
     sim_rows,
+    sim_tables,
     staging,
 )
 
 # Wider than the progress line ("Playing sims: 1234 of 1234 batches").
 PROGRESS_WIDTH = 60
+# The raw numbers go in this folder inside the results.
+DATA = "data"
 CLASSIFICATION_FIELDS = [
     "name",
     "listed_as",
@@ -106,10 +114,30 @@ class Tee:
         self.lines: list[str] = []
 
     def __call__(self, line: str = "") -> None:
-        """Prints a line and keeps it, clearing any progress line first."""
+        """Prints text and keeps it, clearing any progress line first.
+
+        A line too long to read is wrapped, set in under its start.
+        """
         clear_progress()
-        print(line, flush=True)
-        self.lines.append(line)
+        for part in line.split("\n"):
+            indent = " " * (len(part) - len(part.lstrip()))
+            wrapped = [part]
+            if len(part) > sim_tables.WIDTH:
+                wrapped = textwrap.wrap(
+                    part.strip(),
+                    sim_tables.WIDTH,
+                    initial_indent=indent,
+                    subsequent_indent=indent + "  ",
+                    break_long_words=False,
+                    break_on_hyphens=False,
+                )
+            for piece in wrapped:
+                print(piece, flush=True)
+                self.lines.append(piece)
+
+    def section(self, title: str) -> None:
+        """Starts a part of the report with an underlined heading."""
+        self(f"\n{title.upper()}\n{'-' * len(title)}")
 
 
 def parse_args() -> argparse.Namespace:
@@ -522,7 +550,9 @@ def report_sorting(
     log: Tee,
 ) -> None:
     """Reports the deck as the sims see it, and the cards behind each kind."""
-    log(f"As the sims see it: {run_sims.describe(deck_profile)}")
+    log.section("How the sims count your deck")
+    for line in _counts(deck_profile):
+        log(line)
     if no_commander_ability:
         # Two commanders are still cast one at a time.
         partner = deck_profile["commander_ability"].get("partner")
@@ -558,22 +588,54 @@ def report_sorting(
             "than they show:"
         )
         for why, names in odd_mana.items():
-            log(f"    {', '.join(names)}: {why}")
-    for kind in cardsort.KINDS:
+            log(f"    {'; '.join(names)}: {why}")
+    log()
+    for kind, (label, _, _) in result_pages.KINDS.items():
+        title = label
         if kind == "spell":
             continue
         group = [entry for entry in entries if entry["kind"] == kind]
         if kind == "land":
+            title = "Lands that enter tapped or find another land"
             group = [
                 entry for entry in group if entry["tapped"] or entry["fetch"]
             ]
-        if not group:
-            continue
-        label = {"land": "Lands that enter tapped or fetch"}.get(
-            kind, kind.capitalize()
-        )
-        log(f"  {label}: " + ", ".join(_listing(entry) for entry in group))
-    log()
+        if group:
+            count = sum(entry["qty"] for entry in group)
+            log(
+                f"  {title} ({count}): "
+                + "; ".join(_listing(entry) for entry in group)
+            )
+
+
+def _counts(deck: classify.Profile) -> list[str]:
+    """Returns the deck's makeup, a line for each part of it."""
+    other = deck["cards"] - deck["lands"] - deck["ramp"] - deck["draw"]
+    parts = [
+        (
+            "Lands",
+            deck["lands"],
+            f"{deck['tapped']} enter tapped, {deck['fetches']} find another "
+            "land",
+        ),
+        ("Ramp", deck["ramp"], "mana rocks, mana creatures and land ramp"),
+        ("Card draw", deck["draw"], "draw spells and draw engines"),
+        (
+            "Other spells",
+            other,
+            f"all nonland cards cost {deck['avg']:.2f} mana on average",
+        ),
+    ]
+    names = " and ".join(deck.get("commander_names") or []) or "none found"
+    cost = (
+        f"mana values {classify.costs_text(deck)}, cast one at a time"
+        if classify.is_pair(deck)
+        else f"mana value {deck['commander']}"
+        + ("" if deck.get("commander_known", True) else ", assumed")
+    )
+    return [
+        f"  {part:<13}{count:>3}   {what}" for part, count, what in parts
+    ] + [f"  {'Commander':<13}      {names} ({cost})"]
 
 
 def _listing(entry: classify.Entry) -> str:
@@ -603,9 +665,23 @@ def show_progress(played: int, total: int) -> None:
 def write_files(
     out_dir: str, deck_json: dict[str, Any], entries: list[classify.Entry]
 ) -> None:
-    """Writes classification.csv and deck.json."""
+    """Writes the raw numbers: data/classification.csv and data/deck.json."""
+    data = os.path.join(out_dir, DATA)
+    os.makedirs(data, exist_ok=True)
+    # Before the data folder, these lay beside the report. An older check's
+    # copies would now be out of date.
+    for name in ("classification.csv", "deck.json", "sims.csv"):
+        if os.path.isfile(os.path.join(out_dir, name)):
+            os.remove(os.path.join(out_dir, name))
+    # A check without the sims must not leave the last one's numbers.
+    for path in (
+        os.path.join(data, "sims.csv"),
+        os.path.join(out_dir, result_pages.SIMS),
+    ):
+        if os.path.isfile(path):
+            os.remove(path)
     with open(
-        os.path.join(out_dir, "classification.csv"),
+        os.path.join(data, "classification.csv"),
         "w",
         newline="",
         encoding="utf-8",
@@ -615,10 +691,16 @@ def write_files(
         )
         writer.writeheader()
         writer.writerows(entries)
-    with open(
-        os.path.join(out_dir, "deck.json"), "w", encoding="utf-8"
-    ) as json_file:
-        json.dump(deck_json, json_file, indent=1, ensure_ascii=False)
+    write_text(
+        os.path.join(data, "deck.json"),
+        json.dumps(deck_json, indent=1, ensure_ascii=False),
+    )
+
+
+def write_text(path: str, text: str) -> None:
+    """Writes one of the results folder's files."""
+    with open(path, "w", encoding="utf-8") as text_file:
+        text_file.write(text)
 
 
 @dataclasses.dataclass
@@ -649,6 +731,28 @@ class Deck:
         return os.path.abspath(self.source)
 
 
+def write_decklists(deck: Deck, listing: decklist.Decklist) -> None:
+    """Writes the deck by card type, and a paste or link as it came.
+
+    The list as it came also keeps what the tidy one leaves out: which
+    printing each card is, and its sideboard.
+    """
+    if deck.listing:
+        write_text(
+            os.path.join(deck.out_dir, DATA, "decklist-as-given.txt"),
+            deck.listing,
+        )
+    path = os.path.join(deck.out_dir, result_pages.LIST_FILE)
+    # With --out, the results can go in the folder the list itself is in.
+    if (
+        os.path.isfile(path)
+        and os.path.isfile(deck.source)
+        and os.path.samefile(path, deck.source)
+    ):
+        return
+    write_text(path, decklist.as_text(listing))
+
+
 def remind_enter() -> None:
     """Says to press Enter when a paste has come and nothing since."""
     print("Press Enter to check the deck.", file=sys.stderr, flush=True)
@@ -664,7 +768,9 @@ def ask_for_paste() -> str:
     # emulate one), on stderr so a piped list's output stays clean.
     print(
         "Paste your decklist and press Enter. (Typing it in by hand? End it "
-        "with two empty lines.)",
+        "with two empty lines.)\n"
+        "To have the report link to the deck online, put its web address on a "
+        "line of its own above the cards.",
         file=sys.stderr,
         flush=True,
     )
@@ -820,6 +926,8 @@ def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
         parsed = deckfile.one_copy_each(deckfile.parse(deck.listing))
         if name:
             parsed["name"] = name
+        if deck.source != staging.PASTE:
+            parsed["url"] = deck.source.strip()
         return parsed
     if not os.path.isfile(deck.source):
         where = os.path.dirname(os.path.abspath(deck.source))
@@ -994,6 +1102,7 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     entries, deck_profile = classify.build(parsed, cards, commander, overrides)
 
     log(f"Deck: {deck.label}")
+    log.section("Rules and bracket")
     rules, legal = report_legality(
         args, names, cards, commander, entries, parsed, log
     )
@@ -1002,16 +1111,18 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         deck_profile, commander, rules, parsed, args.classify_only, log
     )
     report_sorting(deck_profile, entries, args.no_commander_ability, log)
-    os.makedirs(deck.out_dir, exist_ok=True)
-    if deck.listing:
-        with open(
-            os.path.join(deck.out_dir, "decklist.txt"), "w", encoding="utf-8"
-        ) as list_file:
-            list_file.write(deck.listing)
+    listing = decklist.build(
+        parsed,
+        cards,
+        commander,
+        commanders.find_companion(parsed, cards, commander),
+        entries,
+    )
     write_files(
         deck.out_dir,
         {
             "decklist": deck.label,
+            "url": listing.url,
             "commander": commander,
             "profile": deck_profile,
             "legality": legal,
@@ -1025,10 +1136,11 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         },
         entries,
     )
+    write_decklists(deck, listing)
     rows = None
     if not args.classify_only and not too_few:
         rows = run_and_save_sims(deck_profile, args, deck.out_dir, log)
-    write_reports(deck, log.lines, rows, entries, deck_profile, legal)
+    write_reports(deck, log.lines, rows, entries, deck_profile, legal, listing)
     print(f"\nWrote {deck.out_dir}{os.sep}\n")
     if args.open:
         open_report(os.path.join(deck.out_dir, "report.html"))
@@ -1045,6 +1157,7 @@ def run_and_save_sims(
     Returns:
         One row per sim (see run_sims.run_all).
     """
+    log.section("What each sim found")
     log(
         f"{args.games:,} games per sim"
         + (" at most, stopping once sure" if args.until_sure else "")
@@ -1063,7 +1176,10 @@ def run_and_save_sims(
     )
     clear_progress()
     with open(
-        os.path.join(out_dir, "sims.csv"), "w", newline="", encoding="utf-8"
+        os.path.join(out_dir, DATA, "sims.csv"),
+        "w",
+        newline="",
+        encoding="utf-8",
     ) as csv_file:
         # The chart data ("details") goes only to report.html.
         writer = csv.DictWriter(
@@ -1079,28 +1195,35 @@ def write_reports(
     lines: list[str],
     rows: list[sim_rows.Row] | None,
     entries: list[classify.Entry],
-    deck_profile: classify.Profile | None = None,
-    legal: legality.Result | None = None,
+    deck_profile: classify.Profile,
+    legal: legality.Result | None,
+    listing: decklist.Decklist,
 ) -> None:
-    """Writes report.txt and report.html into the deck's results folder."""
-    with open(
-        os.path.join(deck.out_dir, "report.txt"), "w", encoding="utf-8"
-    ) as report_file:
-        report_file.write("\n".join(lines) + "\n")
-    with open(
-        os.path.join(deck.out_dir, "report.html"), "w", encoding="utf-8"
-    ) as page_file:
-        page_file.write(
-            html_report.build(
-                os.path.basename(deck.out_dir),
-                deck.label,
-                lines,
-                rows,
-                entries,
-                deck_profile,
-                legal,
-            )
+    """Writes the pages and report.txt into the deck's results folder."""
+    name = os.path.basename(deck.out_dir)
+    title = (
+        listing.name
+        or " and ".join(deck_profile.get("commander_names", []))
+        or name
+    )
+    heading = f"DECK CHECK: {title}"
+    pages = {
+        result_pages.TEXT_FILE: "\n".join(
+            [heading, "=" * len(heading), "", *lines, ""]
+        ),
+        result_pages.DECKLIST: result_pages.decklist_page(
+            title, listing, sims=rows is not None
+        ),
+        result_pages.REPORT: html_report.build(
+            name, deck.label, rows, entries, deck_profile, legal, listing.url
+        ),
+    }
+    if rows is not None:
+        pages[result_pages.SIMS] = result_pages.sims_page(
+            title, rows, listing.url
         )
+    for file_name, text in pages.items():
+        write_text(os.path.join(deck.out_dir, file_name), text)
 
 
 if __name__ == "__main__":

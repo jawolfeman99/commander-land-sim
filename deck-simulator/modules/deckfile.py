@@ -42,6 +42,8 @@ class ParsedList(TypedDict, total=False):
             first or last line as the commander: "first" or "last".
         name: The deck's own name, only there if the list gives one (see
             DECK_NAME).
+        url: The deck's page on a deck site, only there if a line of the list
+            is a web address.
     """
 
     blocks: list[list[tuple[int, str]]]
@@ -51,6 +53,7 @@ class ParsedList(TypedDict, total=False):
     copies: int
     commander_from: str
     name: str
+    url: str
 
 
 # A Commander deck by the standard rules: the commander and 99 others. Some
@@ -153,6 +156,10 @@ DECK_NAME = re.compile(r"^name\s+(.+)$", re.IGNORECASE)
 NAME_COMMENT = re.compile(r"^//\s*(?:deck\s*)?name\s*:\s*(.+)$", re.IGNORECASE)
 
 
+# A web address on a line of its own, maybe as a comment.
+WEB_ADDRESS = re.compile(r"^(?://|#)?\s*(https?://[^\s/]+/\S*)$", re.I)
+
+
 def read_count(digits: str) -> int:
     """Reads a card count, capped at MAX_COPIES ("10000000000" is 999)."""
     return MAX_COPIES if len(digits) > 3 else min(int(digits), MAX_COPIES)
@@ -209,7 +216,7 @@ def parse(text: str) -> ParsedList:
     named_commanders: list[str] = []
     companions: list[str] = []
     arena = False  # an MTG Arena export ("About" header)
-    deck_name = ""
+    deck_name = url = ""
     count_waiting = None  # a count on a line of its own, for the next card
     for raw_line in text.lstrip("﻿").splitlines():
         line = raw_line.strip()
@@ -224,7 +231,10 @@ def parse(text: str) -> ParsedList:
         named = (DECK_NAME if section == "about" else NAME_COMMENT).match(line)
         if named:
             deck_name = deck_name or named.group(1)
-        if not line or line.startswith(("//", "#")):
+        address = WEB_ADDRESS.match(line)
+        if address:
+            url = url or address.group(1)
+        if not line or address or line.startswith(("//", "#")):
             count_waiting = None
             if current_block:
                 blocks.append(current_block)
@@ -274,6 +284,8 @@ def parse(text: str) -> ParsedList:
     }
     if deck_name:
         parsed["name"] = deck_name
+    if url:
+        parsed["url"] = url
     return parsed
 
 

@@ -9,11 +9,14 @@ from modules import (
     advice,
     charts,
     classify,
+    decklist,
     health,
     html_report,
     legality,
+    result_pages,
     run_sims,
     sim_rows,
+    sim_tables,
     whole_deck,
 )
 from tests.checks import sims, support
@@ -364,9 +367,7 @@ def build(rows: list[sim_rows.Row] | None, **changes: Any) -> str:
         commander_names=[f"{ODD} Name"], colors="GU", **changes
     )
     legal = legality.check([ODD], {"banned": [ODD], "game_changers": []})
-    return html_report.build(
-        "deck", "deck.txt", ["a line"], rows, ENTRIES, profile, legal
-    )
+    return html_report.build("deck", "deck.txt", rows, ENTRIES, profile, legal)
 
 
 def check_report() -> int:
@@ -417,6 +418,7 @@ def check_report() -> int:
         ]
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
+    checks += _other_pages(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
         ("the plan names a basic land", "basic lands (Forest)" in plan_page),
@@ -483,6 +485,97 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     ]  # fmt: skip
 
 
+# A web address with a quote in it, to escape.
+ADDRESS = 'https://www.moxfield.com/decks/a"b'
+
+
+def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the decklist and sims pages, and the links between them."""
+    entry: classify.Entry = {
+        "kind": "rock", "why": f"makes {ODD}", "qty": 1,
+        "not_modeled": "costs 3",
+    }  # fmt: skip
+    deck = decklist.Decklist(
+        [
+            decklist.Group(
+                "Artifacts", [decklist.Line(1, ODD, f"{ODD} Name", 2, entry)]
+            ),
+            decklist.Group(
+                "Creatures", [decklist.Line(1, "Henzie", 'Henzie "Toolbox"')]
+            ),
+            decklist.Group(
+                decklist.NOT_FOUND,
+                [decklist.Line(1, "Typo", "Typo", found=False)],
+            ),
+        ],
+        url=ADDRESS,
+    )
+    skipped = sim_row("missing-color", None)
+    pages = {
+        "decklist": result_pages.decklist_page(ODD, deck),
+        "sims": result_pages.sims_page(ODD, played, ADDRESS),
+        "skipped sim": result_pages.sims_page(ODD, [skipped]),
+    }
+    checks = []
+    for label, source in pages.items():
+        page = Page(source)
+        checks += [
+            (f"{label} page: {page.problems}", not page.problems),
+            (f"{label} page escapes names", ODD not in source),
+        ]
+    sims_text = Page(pages["sims"]).text
+    links = {values.get("href") for _, values in Page(pages["decklist"]).tags}
+    topics = [name for group in sim_tables.TOPICS.values() for name in group]
+    unsafe = result_pages.files_bar("report.html", "javascript:alert(1)")
+    return [
+        *checks,
+        (
+            "the decklist page says how a card counts",
+            "costs 3" in Page(pages["decklist"]).text,
+        ),
+        (
+            f"links to the other files: {links}",
+            {"report.html", "sims.html", "decklist.txt", ADDRESS} <= links,
+        ),
+        (
+            "a card links to Scryfall, its quotes left out",
+            "https://scryfall.com/search?q=%21%22Henzie+Toolbox%22" in links,
+        ),
+        (
+            "a card links both by type and by kind, one not found doesn't",
+            Page(pages["decklist"]).count("a", "card") == 3,
+        ),
+        ("only web addresses are links", "javascript" not in unsafe),
+        (
+            "no link to sims that weren't played",
+            "sims.html" not in result_pages.files_bar("x", sims=False),
+        ),
+        ("every sim has a topic", sorted(topics) == sorted(run_sims.SIMS)),
+        (
+            "every sim's question is on the sims page",
+            all(
+                sim_tables.plain(row["question"]) in sims_text for row in played
+            ),
+        ),
+        (
+            "every played sim has a table that fits",
+            all(
+                sim_tables.tables(row)
+                and all(
+                    len(line) <= sim_tables.WIDTH
+                    for table in sim_tables.tables(row)
+                    for line in sim_tables.table_text(table)
+                )
+                for row in played
+            ),
+        ),
+        (
+            "a skipped sim says why",
+            "missing-color answer" in sim_tables.row_text(skipped, {}),
+        ),
+    ]
+
+
 def _played_page(
     source: str, rows: list[sim_rows.Row]
 ) -> list[tuple[str, bool]]:
@@ -502,14 +595,6 @@ def _played_page(
         )
     ] + [
         (f"a meter for each vital sign: {meters}", meters == len(health.SIGNS)),
-        (
-            "every sim's question and answer",
-            all(
-                html_report._benchmark(row[part]) in page.text
-                for row in rows
-                for part in ("question", "answer")
-            ),
-        ),
         (
             "every line chart has a table of its numbers",
             _tables_after_lines(source),

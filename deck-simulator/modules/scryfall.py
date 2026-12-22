@@ -140,6 +140,17 @@ def search(query: str) -> Iterator[Card]:
         url = page.get("next_page")
 
 
+def card_page(name: str) -> str:
+    """Returns the web address that opens a card's page on scryfall.com.
+
+    It's a search for that exact name: with one card to show, Scryfall goes
+    straight to its page. Quotes inside a name (Henzie "Toolbox" Torre) would
+    end the search early, and Scryfall finds the card without them.
+    """
+    exact = '!"' + name.replace('"', "") + '"'
+    return "https://scryfall.com/search?" + urllib.parse.urlencode({"q": exact})
+
+
 def slim(card: Card) -> Card:
     """Keeps the fields the classifier and sims use.
 

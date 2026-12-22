@@ -34,7 +34,7 @@ from collections.abc import Callable, Iterator
 from typing import Any
 
 import modules
-from modules import abilities, classify, scryfall, sim_rows
+from modules import abilities, classify, scryfall, sim_rows, sim_tables
 
 # The sim functions that play games: their games are split into batches.
 PLAYS = {"simulate", "deck_test", "hand_test"}
@@ -168,15 +168,8 @@ class SimRun:
                 "details": details,
             }
         )
-        self.log(f"[{folder}] {question}\n    {answer}")
-        # The row's rounded numbers, so the report and the CSV agree.
-        row = self.rows[-1]
-        if margin is not None and isinstance(value, (int, float)):
-            self.log(
-                f"    {value_label}: {row['value']:.3g} \u00b1 "
-                f"{row['margin']:.2g} (95% margin of error, "
-                f"{self.games_played:,} games)"
-            )
+        so_far = {row["folder"]: row for row in self.rows}
+        self.log(sim_tables.row_text(self.rows[-1], so_far))
 
     def ramp_counts(self, sim: SimModule) -> dict[Any, int]:
         """Returns the deck's ramp in the sim's own card kinds."""

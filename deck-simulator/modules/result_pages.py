@@ -1,0 +1,311 @@
+"""Writes the pages beside report.html: the decklist and every sim's numbers.
+
+decklist.html shows the deck by card type, like a deck site, then how the
+sims count each card and why. sims.html has each question the sims answered,
+with its verdict and its numbers in a table. Both link to the rest of the
+folder.
+
+Typical use:
+
+    page = result_pages.decklist_page("Atraxa", deck)
+    page = result_pages.sims_page("Atraxa", rows)
+"""
+
+import html
+
+from modules import (
+    advice,
+    classify,
+    decklist,
+    page_shell,
+    scryfall,
+    sim_rows,
+    sim_tables,
+)
+
+REPORT, DECKLIST, SIMS = "report.html", "decklist.html", "sims.html"
+LIST_FILE, TEXT_FILE = "decklist.txt", "report.txt"
+# Each kind the sims know, in words: (its name, what a card of it does in the
+# sims, the color of its tag).
+KINDS = {
+    "sol": ("Sol Ring", "Costs 1 and makes 2 mana a turn.", "ramp"),
+    "rock": ("Mana rocks", "Cost 2 and make 1 mana right away.", "ramp"),
+    "dork": (
+        "Mana creatures",
+        "Cost 1 and make 1 mana from the next turn.",
+        "ramp",
+    ),
+    "growth": (
+        "Land ramp",
+        "Costs 2 and puts a land from your deck onto the battlefield tapped.",
+        "ramp",
+    ),
+    "cultivate": (
+        "Cultivate-style ramp",
+        "Costs 3: one land onto the battlefield, one into your hand.",
+        "ramp",
+    ),
+    "cantrip": ("Cantrips", "Cheap spells that draw a card.", "draw"),
+    "draw2": ("Draw two", "Spells that draw 2 cards.", "draw"),
+    "draw3": ("Draw three or more", "Spells that draw 3 cards.", "draw"),
+    "engine": ("Draw engines", "Draw an extra card every turn.", "draw"),
+    "value": (
+        "Creatures that draw",
+        "Draw a card when they come in.",
+        "draw",
+    ),
+    "land": (
+        "Lands",
+        "One a turn. Tapped ones make no mana that turn.",
+        "land",
+    ),
+    "spell": (
+        "Other spells",
+        "Cast for their mana value. The sims don't play what they do.",
+        "",
+    ),
+}
+
+
+def files_bar(here: str, url: str = "", sims: bool = True) -> str:
+    """Returns the links to the folder's other files.
+
+    Args:
+        here: The page they're on, which isn't linked.
+        url: The deck's page on a deck site, or "".
+        sims: Whether the sims were played, so there's a page for them.
+    """
+    files = [
+        (REPORT, "Report"),
+        (DECKLIST, "Decklist"),
+        (SIMS, "Every sim's numbers"),
+        (LIST_FILE, "Decklist as text"),
+        (TEXT_FILE, "Report as text"),
+    ]
+    links = [
+        f'<a href="{file}">{html.escape(label)}</a>'
+        for file, label in files
+        if file != here and (sims or file != SIMS)
+    ]
+    # Only a web address: a list can say anything.
+    if url.lower().startswith(("https://", "http://")):
+        site = url.split("/")[2].removeprefix("www.")
+        links.append(
+            f'<a href="{html.escape(url)}">This deck on {html.escape(site)}</a>'
+        )
+    return f"<nav>{''.join(links)}</nav>"
+
+
+def _cells(tag: str, line: list[str], numbers: int) -> str:
+    """Returns one line's cells; from the one numbered numbers, numbers."""
+    return "".join(
+        (f'<{tag} class="num">' if i >= numbers else f"<{tag}>")
+        + f"{cell}</{tag}>"
+        for i, cell in enumerate(line)
+    )
+
+
+def _table(
+    head: list[str],
+    lines: list[list[str]],
+    numbers: int,
+    first: list[str] | None = None,
+) -> list[str]:
+    """Returns a table.
+
+    Args:
+        head: The column names.
+        lines: The cells, as text.
+        numbers: The first column that holds numbers.
+        first: Each line's first cell as HTML, such as a link, in place of
+            its text.
+    """
+    rows = []
+    for number, line in enumerate(lines):
+        cells = [html.escape(cell) for cell in line]
+        if first:
+            cells[0] = first[number]
+        yours = ' class="yours"' if "(yours)" in line[0] else ""
+        rows.append(f"<tr{yours}>{_cells('td', cells, numbers)}</tr>")
+    names = [html.escape(name) for name in head]
+    return [
+        f"<table><tr>{_cells('th', names, numbers)}</tr>",
+        *rows,
+        "</table>",
+    ]
+
+
+def _card(line: decklist.Line) -> str:
+    """Returns a card's name, linked to its page on Scryfall."""
+    name = html.escape(line.name)
+    if not line.found:
+        return name
+    page = html.escape(scryfall.card_page(line.name))
+    return (
+        f'<a class="card" href="{page}" target="_blank" '
+        f'rel="noopener noreferrer">{name}</a>'
+    )
+
+
+def _by_type(deck: decklist.Decklist) -> list[str]:
+    """Returns the deck in columns, a list for each card type."""
+    sections = [
+        f"<section><h3>{group.title} ({group.count})</h3><ul>"
+        + "".join(
+            f'<li><span class="n">{line.count}</span> {_card(line)}</li>'
+            for line in group.lines
+        )
+        + "</ul></section>"
+        for group in deck.groups
+    ]
+    return ['<div class="types">', *sections, "</div>"]
+
+
+def _notes(entry: classify.Entry) -> str:
+    """Says what a card's reason leaves out about how it's counted."""
+    notes = []
+    why = str(entry.get("why", ""))
+    if entry.get("tapped") and "tapped" not in why:
+        notes.append("enters tapped")
+    if entry.get("fetch") and "fetch" not in why:
+        notes.append("finds another land")
+    if entry.get("not_modeled"):
+        notes.append(entry["not_modeled"])
+    return "; ".join(notes)
+
+
+def _by_kind(deck: decklist.Decklist) -> list[str]:
+    """Returns how the sims count each card: a table for each kind."""
+    held: dict[str, list[decklist.Line]] = {}
+    for group in deck.groups:
+        for line in group.lines:
+            if line.entry:
+                held.setdefault(line.entry["kind"], []).append(line)
+    parts = [
+        '<h2 id="kinds">How the sims count each card</h2>',
+        "<p>The sims don't read cards. They know the few kinds below, and "
+        "every card in your deck is played as one of them. If a card is in "
+        "the wrong place, check the deck again with "
+        "<code>--as &quot;Card Name=rock&quot;</code> (or another kind, the "
+        "word in the box).</p>",
+    ]
+    for kind, (title, does, css) in KINDS.items():
+        lines = held.get(kind)
+        if not lines:
+            continue
+        count = sum(line.count for line in lines)
+        lines.sort(key=lambda line: (line.mana_value, line.name.lower()))
+        copies = [f" x{line.count}" * (line.count > 1) for line in lines]
+        rows = [
+            [
+                line.name,
+                str(line.mana_value),
+                str((line.entry or {}).get("why", "")),
+                _notes(line.entry or {}),
+            ]
+            for line in lines
+        ]
+        head = ["Card", "Mana value", "Why it's here", "Worth knowing"]
+        # Lands have no mana value, most kinds nothing more to say, and a
+        # reason every card shares is only the heading again.
+        same = len(rows) > 1 and len({row[2] for row in rows}) == 1
+        keep = [
+            i
+            for i in range(len(head))
+            if (i != 1 or kind != "land")
+            and (i != 2 or not same)
+            and any(row[i] for row in rows)
+        ]
+        parts += [
+            f'<h3>{title} ({count}) <span class="kind {css}">{kind}</span>'
+            "</h3>",
+            f'<p class="note">{html.escape(does)}</p>',
+            *_table(
+                [head[i] for i in keep],
+                [[row[i] for i in keep] for row in rows],
+                len(head),
+                [
+                    _card(line) + extra
+                    for line, extra in zip(lines, copies, strict=True)
+                ],
+            ),
+        ]
+    return parts
+
+
+def decklist_page(
+    title: str, deck: decklist.Decklist, sims: bool = True
+) -> str:
+    """Builds decklist.html.
+
+    Args:
+        title: The deck's or its commander's name.
+        deck: The deck in groups.
+        sims: Whether there's a sims page to link to.
+    """
+    return "\n".join(
+        [
+            *page_shell.head(f"Decklist: {title}"),
+            f"<h1>Decklist: {html.escape(title)}</h1>",
+            f'<p class="sub">{deck.count} cards, by card type, cheapest '
+            "first. Click a card to see it on Scryfall.</p>",
+            files_bar(DECKLIST, deck.url, sims),
+            *_by_type(deck),
+            *_by_kind(deck),
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+
+
+def _sim(row: sim_rows.Row, rows: sim_rows.Rows) -> list[str]:
+    """Returns one sim's question, verdict and numbers."""
+    parts = [
+        f'<div class="sim"><h3>{html.escape(sim_tables.plain(row["question"]))}'
+        "</h3>"
+    ]
+    finding = advice.verdict(row["folder"], rows)
+    if finding:
+        parts.append(page_shell.finding(finding))
+    tables = sim_tables.tables(row)
+    if not tables:
+        answer = sim_tables.plain(row["answer"])
+        parts.append(f"<p>{html.escape(answer[:1].upper() + answer[1:])}</p>")
+    for table in tables:
+        numbers = 1 if table.head[0] != "Plan" else len(table.head)
+        parts += _table(table.head, table.lines, numbers)
+    key = sim_tables.key_number(row)
+    if key:
+        parts.append(f'<p class="note">{html.escape(key)}</p>')
+    return [*parts, "</div>"]
+
+
+def sims_page(title: str, rows: list[sim_rows.Row], url: str = "") -> str:
+    """Builds sims.html.
+
+    Args:
+        title: The deck's or its commander's name.
+        rows: The sims' rows from run_sims.run_all.
+        url: The deck's page on a deck site, or "".
+    """
+    by_folder = {row["folder"]: row for row in rows}
+    parts = [
+        *page_shell.head(f"Every sim's numbers: {title}"),
+        f"<h1>Every sim's numbers: {html.escape(title)}</h1>",
+        files_bar(SIMS, url),
+        "<p>Each box is one question the sims played your deck to answer: "
+        "the short answer, then the numbers behind it. Your deck is always "
+        "next to something: the benchmark deck (the videos' standard "
+        "build), or your own deck with one thing changed.</p>",
+        '<p class="note">&quot;Give or take&quot; is the margin of error: '
+        "the games are random, so the real number is very likely within "
+        "that much of the one shown.</p>",
+    ]
+    for topic, folders in sim_tables.TOPICS.items():
+        found = [by_folder[name] for name in folders if name in by_folder]
+        if found:
+            parts.append(f"<h2>{html.escape(topic)}</h2>")
+        for row in found:
+            parts += _sim(row, by_folder)
+    return "\n".join([*parts, "</body>", "</html>", ""])

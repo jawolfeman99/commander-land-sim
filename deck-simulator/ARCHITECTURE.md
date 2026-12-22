@@ -31,9 +31,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
               results go)                                  │
                                                            ▼
    report.html ◄── html_report ◄── run_sims ◄──────── classify
-   report.txt                      (every sim,         (each card's kind,
-   sims.csv                         in batches,         commander rules,
-   classification.csv               on every core)      deck size)
+   decklist.html    result_pages   (every sim,         (each card's kind,
+   sims.html                        in batches,         commander rules,
+   report.txt, data/                on every core)      deck size)
 ```
 
 1. **Finding the decks** (`modules/staging.py`, `modules/decklinks.py`). With no arguments, every list in `decks/`.
@@ -71,7 +71,10 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    games, `modules/video_hands.py` the opening hands. The colors question plays your real lands next to the same
    deck whose lands all make every color; since any land then pays for anything, that second deck is played as a
    one-color deck, with the same basics for Rampant Growth to find.
-7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
+7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, that links to
+   the folder's other pages (`modules/result_pages.py`): the decklist, grouped by card type by `modules/decklist.py`, and
+   every sim's numbers, laid out as tables by `modules/sim_tables.py` (`report.txt` shows the same tables).
+   `modules/page_shell.py` is their shared look. The CSV and JSON files go in the folder's `data/`.
    Each sim's row carries its `details` (its numbers for the charts; left out of `sims.csv`). `modules/sim_rows.py` says
    what each sim's are, so a misspelled name fails the type check instead of a report. `modules/advice.py`
    turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
