@@ -3,6 +3,7 @@
 import html.parser
 import re
 from collections.abc import Callable
+from typing import Any
 
 from modules import (
     advice,
@@ -352,9 +353,16 @@ ENTRIES: list[classify.Entry] = [
 ]
 
 
-def build(rows: list[sim_rows.Row] | None) -> str:
-    """Builds the report of a made-up deck whose sims gave these rows."""
-    profile = support.deck_profile(commander_names=[f"{ODD} Name"], colors="GU")
+def build(rows: list[sim_rows.Row] | None, **changes: Any) -> str:
+    """Builds the report of a made-up deck whose sims gave these rows.
+
+    Args:
+        rows: The sims' rows.
+        **changes: The deck's profile entries to change.
+    """
+    profile = support.deck_profile(
+        commander_names=[f"{ODD} Name"], colors="GU", **changes
+    )
     legal = legality.check([ODD], {"banned": [ODD], "game_changers": []})
     return html_report.build(
         "deck", "deck.txt", ["a line"], rows, ENTRIES, profile, legal
@@ -408,6 +416,7 @@ def check_report() -> int:
             ),
         ]
     checks += _played_page(build(played), played)
+    checks += _plan_warnings(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
         ("the plan names a basic land", "basic lands (Forest)" in plan_page),
@@ -445,6 +454,33 @@ def _tables_after_lines(source: str) -> bool:
         for section in sections
         if "<polyline" in section
     )
+
+
+def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the plan's warning about what the sims miss of a commander."""
+    rows = [plan_row(0.5) if row["folder"] == "plan" else row for row in played]
+    note = f"{ODD} Name has an ability that costs 7 mana"
+    warned = build(
+        rows, commander_missed=[note], commander_ability_notes=[note]
+    )
+    page = Page(warned)
+    title = "This plan may be off for your commander"
+    healthy = [
+        plan_row(100.0) if row["folder"] == "plan" else row for row in played
+    ]
+    return [
+        ("no warning for a commander the sims play", title not in build(rows)),
+        (f"a warning when they miss some of it: {page.problems}",
+         title in page.text and not page.problems),
+        ("it says why", note in page.text and note not in warned),
+        ("it comes before the plan's steps",
+         warned.index(title) < warned.index('<ol class="plan">')),
+        ("the short answer and the ramp section say it too",
+         "It may be off, though" in page.text
+         and "so this may be off too" in page.text),
+        ("no warning without a plan",
+         title not in build(healthy, commander_missed=[note])),
+    ]  # fmt: skip
 
 
 def _played_page(

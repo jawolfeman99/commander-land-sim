@@ -5,19 +5,21 @@ card a turn, a mana creature adds its mana, a creature that draws when it
 enters draws once) and reads what two commanders do only together
 (pair_ability: a Background's gift, Pako and Haldan's exile-and-cast).
 curve.play and the engines built on it take the answer as cmdr_ability.
+What a commander does that the sims don't play is said in the notes that come
+with it, so the report can warn that its plan may be off.
 
 Its answer has a named shape (CommanderAbility), so mypy checks every
 place that builds or reads it.
 
 Typical use:
 
-    ability, lines = abilities.commander_ability(commander_cards)
+    ability, found = abilities.commander_ability(commander_cards)
     ability.get("draws", 0)                   # 1 for a draw engine
 """
 
 import re
 from collections.abc import Iterable
-from typing import TypedDict, cast
+from typing import NamedTuple, TypedDict, cast
 
 from modules import cardsort, cardtext, commanders, notes, ramp_cards, scryfall
 
@@ -64,9 +66,22 @@ class CommanderAbility(Ability, total=False):
     together: Ability
 
 
+class Note(NamedTuple):
+    """A line about what a commander does, for the report.
+
+    Attributes:
+        text: What it says, starting with the commander's name.
+        missed: Whether it's about mana or cards the sims miss, so what they
+            say about your lands, ramp and draw may be off.
+    """
+
+    text: str
+    missed: bool = False
+
+
 def commander_ability(
     commander_cards: Iterable[Card],
-) -> tuple[CommanderAbility, list[str]]:
+) -> tuple[CommanderAbility, list[Note]]:
     """Reads what your commander does once it's cast, in the sims' terms.
 
     The commander is sorted like any card: a draw engine (Selvala, Explorer
@@ -82,15 +97,15 @@ def commander_ability(
     Returns:
         ({"draws": extra cards each turn, "mana": mana each turn,
         "cast_draw": cards drawn when cast}, with only the keys that apply,
-        and for a pair "partner" and "together"; a line per commander saying
-        what was counted).
+        and for a pair "partner" and "together"; notes saying what was
+        counted and what wasn't).
     """
     cards = cast_order(commander_cards)
     if not cards:
         return {}, []
     if len(cards) < 2:
-        own, lines = card_ability(cards[0])
-        return as_answer(own), lines
+        own, found = card_ability(cards[0])
+        return as_answer(own), found + _unplayed(cards, found)
     costlier, cheaper = cards[0], cards[1]
     # Said with the commander first and its Background second.
     first, second = (
@@ -98,10 +113,10 @@ def commander_ability(
         if commanders.is_background(costlier)
         else (costlier, cheaper)
     )
-    first_own, lines = _own_ability(first)
-    together, together_lines = pair_ability(first, second)
-    second_own, second_lines = _own_ability(second)
-    lines += second_lines
+    first_own, found = _own_ability(first)
+    together, together_notes = pair_ability(first, second)
+    second_own, second_notes = _own_ability(second)
+    found += second_notes
     costlier_own, cheaper_own = (
         (first_own, second_own)
         if first is costlier
@@ -114,12 +129,45 @@ def commander_ability(
     ability["partner"] = partner
     if together:
         ability["together"] = together
-    lines.append(
-        f"{first['name']} and {second['name']} are cast one at a time "
-        f'({int(first["cmc"])} and {int(second["cmc"])} mana); "commander on '
-        'turn" is the turn both are out'
+    unplayed = _unplayed([first, second], found + together_notes)
+    found.append(
+        Note(
+            f"{first['name']} and {second['name']} are cast one at a time "
+            f'({int(first["cmc"])} and {int(second["cmc"])} mana); "commander '
+            'on turn" is the turn both are out'
+        )
     )
-    return ability, lines + together_lines
+    return ability, found + together_notes + unplayed
+
+
+# Lines of rules text that are only keywords, however they're punctuated:
+# "Ward\u2014Pay 3 life."
+KEYWORD_LINE = re.compile(r"(?:ward|partner|companion|protection)\b")
+
+
+def _unplayed(cards: list[Card], found: list[Note]) -> list[Note]:
+    """Says which commanders have an ability that none of the notes is about.
+
+    Krenko, Mob Boss's Goblins and Purphoros's damage change no mana or
+    cards, so the sims cast them and that's all.
+    """
+    return [
+        Note(
+            f"{card['name']}'s ability isn't played: once it's cast, it does "
+            "nothing in the sims"
+        )
+        for card in cards
+        if not any(
+            card["name"] in note.text.replace(f"(given to {card['name']})", "")
+            for note in found
+        )
+        and any(
+            ("." in line or ":" in line) and not KEYWORD_LINE.match(line)
+            for line in cardtext.text_of(cardtext.playable_face(card)).split(
+                "\n"
+            )
+        )
+    ]
 
 
 def cast_order(commander_cards: Iterable[Card]) -> list[Card]:
@@ -135,7 +183,7 @@ def cast_order(commander_cards: Iterable[Card]) -> list[Card]:
     )
 
 
-def _own_ability(card: Card) -> tuple[Ability, list[str]]:
+def _own_ability(card: Card) -> tuple[Ability, list[Note]]:
     """Reads one of two commanders' own ability; a Background has none.
 
     A Background's text is what it gives your commander, which
@@ -156,14 +204,14 @@ def as_answer(own: Ability | dict[str, object]) -> CommanderAbility:
     return cast(CommanderAbility, own)
 
 
-def card_ability(card: Card) -> tuple[Ability, list[str]]:
+def card_ability(card: Card) -> tuple[Ability, list[Note]]:
     """Reads what one commander does once it's cast (see commander_ability).
 
     Returns:
-        (its ability, the lines saying what was counted).
+        (its ability, the notes saying what was counted and what wasn't).
     """
     ability: Ability = {}
-    lines: list[str] = []
+    found: list[Note] = []
     kind = cardsort.classify_card(card)["kind"]
     name = card["name"]
     draw_lines = [
@@ -182,20 +230,30 @@ def card_ability(card: Card) -> tuple[Ability, list[str]]:
     ):
         # Kenrith's "{4}{U}: Target player draws a card": the sims would
         # have to spend mana on it, so it isn't a free card a turn.
-        lines.append(f"{name}'s draw costs mana each time, so it isn't counted")
+        found.append(
+            Note(
+                f"{name}'s draw costs mana each time, so it isn't counted",
+                missed=True,
+            )
+        )
     elif kind == "engine":
         ability["draws"] = ability.get("draws", 0) + 1
-        lines.append(f"{name} draws an extra card each turn after it's cast")
+        found.append(
+            Note(f"{name} draws an extra card each turn after it's cast")
+        )
     elif kind == "value":
         ability["cast_draw"] = ability.get("cast_draw", 0) + 1
-        lines.append(f"{name} draws a card when it's cast")
+        found.append(Note(f"{name} draws a card when it's cast"))
     elif kind in ("sol", "rock", "dork") and re.search(
         r'\bha(?:ve|s) "\{t\}: add',
         cardtext.text_of(cardtext.playable_face(card)),
     ):
         # Jaheira: 'Tokens you control have "{T}: Add {G}."'
-        lines.append(
-            f"{name} gives a mana ability to other permanents; not counted"
+        found.append(
+            Note(
+                f"{name} gives a mana ability to other permanents; not counted",
+                missed=True,
+            )
         )
     elif kind in ("sol", "rock", "dork"):
         most, grows = ramp_cards.tap_mana(
@@ -205,27 +263,111 @@ def card_ability(card: Card) -> tuple[Ability, list[str]]:
         # power") starts at 1.
         mana = 2 if kind == "sol" else 1 if grows else max(1, most)
         ability["mana"] = ability.get("mana", 0) + mana
-        lines.append(
-            f"{name} adds {mana} mana each turn after it's cast"
-            + (" (it can make more as the game goes on)" if grows else "")
+        found.append(
+            Note(
+                f"{name} adds {mana} mana each turn after it's cast"
+                + (" (it can make more as the game goes on)" if grows else "")
+            )
         )
     elif kind in ("growth", "cultivate"):
-        lines.append(
-            f"{name}'s land ramp isn't counted (the sims have no land ramp "
-            f"for a commander)"
+        found.append(
+            Note(
+                f"{name}'s land ramp isn't counted (the sims have no land "
+                f"ramp for a commander)",
+                missed=True,
+            )
         )
     note = _commander_note(card, kind)
     if note:
-        lines.append(f"{name} {note}")
+        found.append(Note(f"{name} {note}", missed=True))
+    sink = mana_sink(card)
+    if sink:
+        found.append(
+            Note(
+                f"{name} has {sink}, which the sims never use: they count "
+                "mana you'd spend on it as unused, so a plan that cuts lands "
+                "or ramp may be wrong for your deck",
+                missed=True,
+            )
+        )
     discount = notes.own_discount(card)
     if discount:
         # Witherbloom, the Balancer's affinity: often far less than 8.
-        lines.append(
-            f"{name} can cost less than its mana value "
-            f"({discount.lower()}), which the sims don't play: they cast "
-            "it at full cost, so it comes down later than in real games"
+        found.append(
+            Note(
+                f"{name} can cost less than its mana value "
+                f"({discount.lower()}), which the sims don't play: they cast "
+                "it at full cost, so it comes down later than in real games",
+                missed=True,
+            )
         )
-    return ability, lines
+    return ability, found
+
+
+# An ability you pay for: its cost (before the colon, with a mana symbol in
+# it) and what it does. Also one inside quotes, given to other permanents.
+PAID_ABILITY = re.compile(r'(?:^|")([^:"\n]*): ([^"\n]*)', re.M)
+
+
+# "Whenever this attacks, you may pay {8}. If you do, ..." (Lorthos).
+MAY_PAY = re.compile(r"\byou may pay ((?:\{[^}]+\})+)([^\n]*)")
+
+
+# One mana symbol of a cost, lowercase: not {t} (tap) or {e} (energy).
+MANA_SYMBOL = re.compile(r"\{(?:\d+|[wubrgcsx])(?:/[wubrgcp])*\}")
+
+
+# Abilities you use before the commander is out, or after it's gone: Derevi's
+# "Put this onto the battlefield from the command zone".
+ELSEWHERE = re.compile(
+    r"\bthis(?: card)?\b[^.]*\bfrom (?:your |the )?"
+    r"(?:graveyard|hand|command zone|exile)\b|\bdiscard this\b"
+)
+
+
+# Mana made with mana ("{1}, {t}: add {w}{u}") is no way to spend it.
+MAKES_MANA = re.compile(
+    r"\badds? (?:\{|" + cardtext.COUNT + r" mana\b|an amount of)"
+)
+
+
+# How much mana an ability has to cost to count as somewhere to spend it. A
+# Dragon's "{B}: +1/+0" changes little about how many lands you want.
+SINK_COST = 3
+
+
+def mana_sink(card: Card) -> str:
+    """Names a commander's abilities that use up a lot of mana, or "".
+
+    Captain Benjamin Sisko's "{2}{W}{U}{B}{R}{G}, {T}: Exile the top five
+    cards" is where his deck's late mana goes. The sims never pay for it, so
+    they see mana with nothing to spend it on.
+
+    Returns:
+        Words such as "an ability that costs 7 mana", "abilities that cost up
+        to 5 mana" (Kenrith) or, with {X} in the cost, "an ability that costs
+        as much mana as you like".
+    """
+    text = cardtext.text_of(cardtext.playable_face(card))
+    costs = [
+        cost
+        for cost, effect in PAID_ABILITY.findall(text) + MAY_PAY.findall(text)
+        if not MAKES_MANA.search(effect)
+        and not ELSEWHERE.search(f"{cost}: {effect}")
+    ]
+    symbols = ["".join(MANA_SYMBOL.findall(cost)).upper() for cost in costs]
+    if any("{X}" in cost for cost in symbols):
+        return "an ability that costs as much mana as you like"
+    big = [
+        value
+        for value in map(cardtext.cost_value, symbols)
+        if value >= SINK_COST
+    ]
+    if not big:
+        return ""
+    if len(big) == 1:
+        return f"an ability that costs {big[0]} mana"
+    return f"abilities that cost up to {max(big)} mana"
 
 
 # What a Background gives your commander: 'Commander creatures you own have
@@ -247,7 +389,7 @@ PLAYS_EXILED = re.compile(
 )
 
 
-def pair_ability(main: Card, other: Card) -> tuple[Ability, list[str]]:
+def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
     """Reads what two commanders do only once both are out.
 
     A Background gives its abilities to your commander (Candlekeep Sage's
@@ -258,7 +400,7 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[str]]:
     you exiled") draws a card each time.
 
     Returns:
-        (the ability, the lines saying what was counted).
+        (the ability, the notes saying what was counted and what wasn't).
     """
     for background, commander in ((other, main), (main, other)):
         granted = GRANTED.search(
@@ -274,16 +416,14 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[str]]:
                 faces=None,
                 keywords=[],
             )
-            ability, lines = card_ability(card)
-            lines = [
-                line.replace(
-                    background["name"],
-                    f"{background['name']} (given to {commander['name']})",
-                    1,
+            ability, found = card_ability(card)
+            giver = f"{background['name']} (given to {commander['name']})"
+            return ability, [
+                note._replace(
+                    text=note.text.replace(background["name"], giver, 1)
                 )
-                for line in lines
+                for note in found
             ]
-            return ability, lines
     for exiler, player in ((main, other), (other, main)):
         exile_line = next(
             (
@@ -304,8 +444,10 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[str]]:
             return (
                 counted,
                 [
-                    f"{exiler['name']} exiles cards that {player['name']} "
-                    f"lets you play: counted as {what} once both are out"
+                    Note(
+                        f"{exiler['name']} exiles cards that {player['name']} "
+                        f"lets you play: counted as {what} once both are out"
+                    )
                 ],
             )
     return {}, []

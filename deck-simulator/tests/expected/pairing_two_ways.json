@@ -34,7 +34,9 @@
    }
   },
   "commander_ability_notes": [
-   "Amy Pond and The Eleventh Doctor are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
+   "Amy Pond and The Eleventh Doctor are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out",
+   "Amy Pond's ability isn't played: once it's cast, it does nothing in the sims",
+   "The Eleventh Doctor's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "R",

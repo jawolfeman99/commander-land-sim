@@ -297,7 +297,7 @@ def build(
     ]
     if profile:
         parts += _deck_line(profile)
-    parts += _short_answer(by_folder)
+    parts += _short_answer(by_folder, profile)
     parts += _intro(by_folder)
     if by_folder:
         parts += _health_section(
@@ -316,7 +316,7 @@ def build(
         parts += _colors_section(by_folder)
         parts += _commander_section(by_folder)
         parts += _swaps_section(by_folder)
-        parts += _ramp_draw_section(by_folder)
+        parts += _ramp_draw_section(by_folder, profile)
         parts += _hands_section(by_folder)
         parts += _every_sim(rows or [])
     parts += _glossary()
@@ -437,7 +437,9 @@ def _names(words: list[str]) -> str:
     return ", ".join(words[:-1]) + " and " + words[-1]
 
 
-def _short_answer(rows: sim_rows.Rows) -> list[str]:
+def _short_answer(
+    rows: sim_rows.Rows, profile: classify.Profile | None
+) -> list[str]:
     """Returns the one-paragraph answer at the top of the page."""
     vitals = _vitals(rows)
     if vitals is None:
@@ -472,6 +474,11 @@ def _short_answer(rows: sim_rows.Rows) -> list[str]:
                 f" The plan below changes {plan['cards']} cards, and we "
                 "played it to check that it helps."
             )
+            if _missed(profile):
+                text += (
+                    " It may be off, though: the sims don't play everything "
+                    "your commander does."
+                )
     return [f'<div class="answer {css}">{text}</div>']
 
 
@@ -592,6 +599,11 @@ def _step_words(
     )
 
 
+def _missed(profile: classify.Profile | None) -> list[str]:
+    """Returns what your commander does that can put the plan off."""
+    return profile.get("commander_missed", []) if profile else []
+
+
 def _short_step(step: sim_rows.Step) -> str:
     """Says one step of a plan briefly: "two lands for 2-mana rocks"."""
     count, cut, add = step["count"], step["cut"], step["add"]
@@ -612,6 +624,23 @@ def _short_step(step: sim_rows.Step) -> str:
             ),
         }[cut["what"]]
     return f"{health.count_word(count)} {gone[many]} for {new[many]}"
+
+
+def _plan_warning(profile: classify.Profile | None) -> list[str]:
+    """Returns the box saying the plan may be off, and why, or nothing."""
+    missed = _missed(profile)
+    if not missed:
+        return []
+    return [
+        _finding(
+            {
+                "status": advice.LOOK,
+                "title": "This plan may be off for your commander",
+                "text": ". ".join(missed) + ". Weigh the plan against how "
+                "your games really go.",
+            }
+        )
+    ]
 
 
 def _plan_section(
@@ -656,6 +685,7 @@ def _plan_section(
         f"{details['tried']} small changes to your deck (up to "
         f"{details['most_cards']} cards each) and played every one. This one "
         "brought your vital signs closest to healthy:</p>",
+        *_plan_warning(profile),
         '<ol class="plan">',
         *(
             f"<li>{html.escape(_step_words(steps, entries, profile))}</li>"
@@ -1309,12 +1339,20 @@ def _swaps_section(rows: sim_rows.Rows) -> list[str]:
     ]
 
 
-def _ramp_draw_section(rows: sim_rows.Rows) -> list[str]:
+def _ramp_draw_section(
+    rows: sim_rows.Rows, profile: classify.Profile | None
+) -> list[str]:
     """Returns what your ramp, card draw and tapped lands are worth."""
     parts = []
     every = sim_rows.details_of(rows)
     if "ramp" in every:
         parts += ["<h3>Ramp</h3>", *_verdict("ramp", rows)]
+        if _missed(profile):
+            parts.append(
+                '<p class="note">Your commander does things the sims don\'t '
+                'play (see <a href="#checks">Card checks</a>), so this may '
+                "be off too.</p>"
+            )
     draw = every.get("card-draw")
     if draw:
         turns = [str(turn) for turn in range(1, sim_rows.TURNS + 1)]

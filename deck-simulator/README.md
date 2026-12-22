@@ -118,6 +118,11 @@ extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it 
 enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
 `--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
 
+The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot
+of mana, like Captain Benjamin Sisko's 7: the sims never use it, so they see mana with nothing to spend it on and may
+tell you to cut mana rocks you need. Then the plan comes with a warning that it may be off for your commander. The same
+goes for a commander that makes your spells cheaper (The Ur-Dragon) or makes mana the sims can't play (Kinnan).
+
 Two commanders (partners, a commander and its Background, a Doctor and companion) are cast one at a time, each when
 you can pay for it, and "commander on time" is the turn both are out. Each keeps its own ability, and what they do
 only together counts once both are out: a Background's gift to your commander (Candlekeep Sage's card, Folk Hero's

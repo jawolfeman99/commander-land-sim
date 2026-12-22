@@ -124,7 +124,10 @@ class Profile(_Counts, total=False):
             Weatherlight Captain (see pay_with). It's what they pay in the
             sims with real colors (missing-color and colors).
         commander_ability: What they do once cast.
-        commander_ability_notes: The same in words, for the report.
+        commander_ability_notes: The same in words, for the report, with
+            what they do that the sims don't play.
+        commander_missed: The notes about mana or cards the sims miss, which
+            can put their plan off. Only there if there are any.
         colors: Your colors (the commanders' color identity), such as "GU".
         land_colors: How many lands make which of them:
             {"GU": 6, "G": 15, "U": 14, "": 1}.
@@ -140,6 +143,7 @@ class Profile(_Counts, total=False):
     commander_pips: list[str]
     commander_ability: abilities.CommanderAbility
     commander_ability_notes: list[str]
+    commander_missed: list[str]
     colors: str
     land_colors: dict[str, int]
     spell_colors: dict[str, int]
@@ -352,13 +356,16 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         ],
         "pips": max(1, colored_pips),
         "commander_ability": ability,
-        "commander_ability_notes": ability_notes,
+        "commander_ability_notes": [note.text for note in ability_notes],
         "colors": colors,
         "land_colors": land_colors,
         "spell_colors": spells_by_color(spells, colors, land_colors),
         "ramp": 0,
         "draw": 0,
     }
+    missed = [note.text for note in ability_notes if note.missed]
+    if missed:
+        deck["commander_missed"] = missed
     count_totals(deck)
     return deck
 

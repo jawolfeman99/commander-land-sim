@@ -262,6 +262,14 @@ COMMANDER_CASES = [
         {},
         "Odd Mana makes mana in a way the sims don't play",
     ),
+    # Tokens change no mana or cards (Krenko, Mob Boss).
+    (
+        "Token Maker",
+        "{T}: Create a 1/1 red Goblin creature token.",
+        [],
+        {},
+        "Token Maker's ability isn't played",
+    ),
 ]
 
 
@@ -273,10 +281,73 @@ def check_commander_notes() -> int:
             name, "Legendary Creature \u2014 Elf", 4, text
         )
         card["keywords"] = keywords
-        got, lines = abilities.commander_ability([card])
-        if got != ability or not (lines and lines[-1].startswith(note)):
-            results.fail(f"{name!r}: {got} {lines}")
-    return results.finish(len(COMMANDER_CASES), "read right")
+        got, found = abilities.commander_ability([card])
+        if got != ability or not (found and found[-1].text.startswith(note)):
+            results.fail(f"{name!r}: {got} {found}")
+    return results.finish(
+        len(COMMANDER_CASES) + _check_sinks(results), "read right"
+    )
+
+
+# Made-up commanders' rules text, and the ability that uses up their deck's
+# mana as mana_sink says it ("" for none).
+SINK_CASES = {
+    # Captain Benjamin Sisko: seven mana, five of them colored.
+    "{2}{W}{U}{B}{R}{G}, {T}: Exile the top five cards of your library.": (
+        "an ability that costs 7 mana"
+    ),
+    # Several abilities say the priciest (Kenrith).
+    "{R}: This creature gains haste.\n{2}{W}: Gain 5 life.\n"
+    "{4}{B}: Return target creature.": "abilities that cost up to 5 mana",
+    # Any amount (Marath).
+    "{X}, Remove X +1/+1 counters from this creature: It deals X damage.": (
+        "an ability that costs as much mana as you like"
+    ),
+    # Paid as a trigger resolves (Lorthos).
+    "Whenever this creature attacks, you may pay {8}. If you do, tap eight.": (
+        "an ability that costs 8 mana"
+    ),
+    # Given to your other cards.
+    'Creatures you control have "{3}, {T}: Draw a card."': (
+        "an ability that costs 3 mana"
+    ),
+    # Hybrid and Phyrexian mana, and energy that isn't mana.
+    "{2/W}{G/U}{B/P}, {E}{E}: Untap this creature.": (
+        "an ability that costs 4 mana"
+    ),
+    # Too cheap to matter, no mana at all, or mana for mana.
+    "{B}: This creature gets +1/+0 until end of turn.": "",
+    "{T}, Sacrifice a creature: Draw a card.": "",
+    "{3}, {T}: Add {W}{U}{B}{R}{G}.": "",
+    # Used from the command zone or the graveyard, not once it's out.
+    "{1}{G}{W}{U}: Put this creature onto the battlefield from the command "
+    "zone.": "",
+    "{4}{B}: Return this card from your graveyard to your hand.": "",
+    "Whenever you attack, you may pay {3}. If you do, return this card from "
+    "your graveyard to your hand.": "",
+}
+
+
+def _check_sinks(results: support.Results) -> int:
+    """Checks which abilities count as somewhere to spend mana.
+
+    Returns:
+        How many cases it checked.
+    """
+    for text, sink in SINK_CASES.items():
+        card = support.made_up_card(
+            "Sink", "Legendary Creature \u2014 Elf", 4, text
+        )
+        got = abilities.mana_sink(card)
+        # Only what changes your mana or cards puts the plan off.
+        missed = [
+            note
+            for note in abilities.commander_ability([card])[1]
+            if note.missed
+        ]
+        if got != sink or bool(missed) != bool(sink):
+            results.fail(f"{text!r}: {got!r}, {missed}")
+    return len(SINK_CASES)
 
 
 # Made-up commander pairs and what they do: (first, second, the ability
@@ -362,11 +433,11 @@ def check_pair_abilities() -> int:
     """
     results = support.Results("commander pairs")
     for first, second, ability in PAIR_ABILITY_CASES:
-        got, lines = abilities.commander_ability(
+        got, found = abilities.commander_ability(
             [support.made_up_card(*first), support.made_up_card(*second)]
         )
         if got != ability:
-            results.fail(f"{first[0]} + {second[0]}: {got} {lines}")
+            results.fail(f"{first[0]} + {second[0]}: {got} {found}")
     # Seven lands in hand, lands below: the 3-mana partner comes down on
     # turn 3, the 5-mana one on turn 5, which is the pair's turn.
     curve = sim_run.load("curve", "curve")

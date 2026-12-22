@@ -43,7 +43,8 @@
   },
   "commander_ability_notes": [
    "Niv-Mizzet, Parun draws an extra card each turn after it's cast",
-   "Niv-Mizzet, Parun and Atraxa, Praetors' Voice are cast one at a time (6 and 4 mana); \"commander on turn\" is the turn both are out"
+   "Niv-Mizzet, Parun and Atraxa, Praetors' Voice are cast one at a time (6 and 4 mana); \"commander on turn\" is the turn both are out",
+   "Atraxa, Praetors' Voice's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "UR",

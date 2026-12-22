@@ -41,7 +41,9 @@
   "colors": "W",
   "commander": 5,
   "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability_notes": [
+   "Seluma, Light of Aysen's ability isn't played: once it's cast, it does nothing in the sims"
+  ],
   "commander_colors": [
    "W"
   ],

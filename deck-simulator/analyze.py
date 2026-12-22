@@ -541,6 +541,11 @@ def report_sorting(
             + "; ".join(deck_profile["commander_ability_notes"])
             + "."
         )
+        if deck_profile.get("commander_missed"):
+            log(
+                "  So a plan the sims suggest may be off: weigh it against how "
+                "your games really go."
+            )
     odd_mana: dict[str, list[str]] = {}
     for entry in entries:
         if entry["not_modeled"]:

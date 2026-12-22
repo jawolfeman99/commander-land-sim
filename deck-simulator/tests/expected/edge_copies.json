@@ -60,7 +60,9 @@
   "colors": "BR",
   "commander": 4,
   "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability_notes": [
+   "Kardur, Doomscourge's ability isn't played: once it's cast, it does nothing in the sims"
+  ],
   "commander_colors": [
    "BR"
   ],

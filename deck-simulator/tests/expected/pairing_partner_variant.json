@@ -50,7 +50,9 @@
    }
   },
   "commander_ability_notes": [
-   "Raphael, the Muscle and Donatello, the Brains are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out"
+   "Raphael, the Muscle and Donatello, the Brains are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out",
+   "Raphael, the Muscle's ability isn't played: once it's cast, it does nothing in the sims",
+   "Donatello, the Brains's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "R",

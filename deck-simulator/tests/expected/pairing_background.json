@@ -57,7 +57,8 @@
   },
   "commander_ability_notes": [
    "Jaheira, Friend of the Forest gives a mana ability to other permanents; not counted",
-   "Jaheira, Friend of the Forest and Agent of the Iron Throne are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
+   "Jaheira, Friend of the Forest and Agent of the Iron Throne are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out",
+   "Agent of the Iron Throne's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "G",
@@ -68,6 +69,9 @@
    3
   ],
   "commander_known": true,
+  "commander_missed": [
+   "Jaheira, Friend of the Forest gives a mana ability to other permanents; not counted"
+  ],
   "commander_names": [
    "Jaheira, Friend of the Forest",
    "Agent of the Iron Throne"

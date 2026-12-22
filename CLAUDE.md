@@ -149,8 +149,11 @@ cost). The missing-color sim casts a pair the same way through an opt-in `partne
 and `missingcolor.hand_test` (with `cmdr_colors=`). One commander or two, each pays its own colored cost, from the
 profile's `commander_pips` (in cast order; `video_hands.commander_cost` reads it for this sim and the `colors`
 question). What a commander does that the sims don't play (Treasure, extra
-lands, making spells cheaper, its own affinity) is named in the same notes, from `notes.not_modeled` and
-`notes.own_discount`, but changes no game. The missing-color sim gets the deck's real lands:
+lands, making spells cheaper, its own affinity, an ability that costs `abilities.SINK_COST` or more mana, from
+`abilities.mana_sink`) is named in the same notes, from `notes.not_modeled` and
+`notes.own_discount`, but changes no game. A `Note` about mana or cards the sims miss is marked `missed`; those go in the
+profile's `commander_missed`, and the report then warns that the plan may be off. A commander none of the notes is about
+gets "ability isn't played". The missing-color sim gets the deck's real lands:
 `land_cards.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
 into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=...)` (opt-in) uses them in place of
 the video's duals-and-basics split. The `colors` question (`video_decks.FIXING`) asks whether those lands fix the deck's

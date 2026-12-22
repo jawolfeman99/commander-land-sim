@@ -41,7 +41,9 @@
    }
   },
   "commander_ability_notes": [
-   "Toothy, Imaginary Friend and Pir, Imaginative Rascal are cast one at a time (4 and 3 mana); \"commander on turn\" is the turn both are out"
+   "Toothy, Imaginary Friend and Pir, Imaginative Rascal are cast one at a time (4 and 3 mana); \"commander on turn\" is the turn both are out",
+   "Toothy, Imaginary Friend's ability isn't played: once it's cast, it does nothing in the sims",
+   "Pir, Imaginative Rascal's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "U",

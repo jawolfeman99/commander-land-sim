@@ -33,7 +33,9 @@
   "colors": "B",
   "commander": 0,
   "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability_notes": [
+   "Westvale Abbey // Ormendahl, Profane Prince has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+  ],
   "commander_colors": [
    "B"
   ],
@@ -41,6 +43,9 @@
    0
   ],
   "commander_known": true,
+  "commander_missed": [
+   "Westvale Abbey // Ormendahl, Profane Prince has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+  ],
   "commander_names": [
    "Westvale Abbey // Ormendahl, Profane Prince"
   ],

@@ -54,7 +54,8 @@
   },
   "commander_ability_notes": [
    "Martha Jones draws a card when it's cast",
-   "The Thirteenth Doctor and Martha Jones are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out"
+   "The Thirteenth Doctor and Martha Jones are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out",
+   "The Thirteenth Doctor's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "UG",

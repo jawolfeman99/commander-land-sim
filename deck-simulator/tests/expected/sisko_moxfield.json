@@ -143,7 +143,9 @@
   "colors": "WUBRG",
   "commander": 2,
   "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability_notes": [
+   "Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+  ],
   "commander_colors": [
    "WUBRG"
   ],
@@ -151,6 +153,9 @@
    2
   ],
   "commander_known": true,
+  "commander_missed": [
+   "Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+  ],
   "commander_names": [
    "Captain Benjamin Sisko"
   ],

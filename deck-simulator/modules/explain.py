@@ -135,9 +135,9 @@ def _commander_lines(card: scryfall.Card) -> list[str]:
     ]
     if pairs:
         lines.append(f"    pairs with: {'; '.join(pairs)}")
-    ability, ability_lines = abilities.commander_ability([card])
+    ability, found = abilities.commander_ability([card])
     lines.append(f"    ability the sims play: {ability or 'none'}")
-    lines += [f"    {line}" for line in ability_lines]
+    lines += [f"    {note.text}" for note in found]
     rules = deckbuilding.deck_rules([card])
     lines += [f"    deck-building rule: {said}" for said in rules["said"]]
     lines += [f"    rule it can't read: {line}" for line in rules["unknown"]]

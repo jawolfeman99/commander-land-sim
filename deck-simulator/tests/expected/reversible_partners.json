@@ -41,7 +41,8 @@
   },
   "commander_ability_notes": [
    "Zndrsplt, Eye of Wisdom draws an extra card each turn after it's cast",
-   "Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos are cast one at a time (5 and 5 mana); \"commander on turn\" is the turn both are out"
+   "Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos are cast one at a time (5 and 5 mana); \"commander on turn\" is the turn both are out",
+   "Okaun, Eye of Chaos's ability isn't played: once it's cast, it does nothing in the sims"
   ],
   "commander_colors": [
    "U",

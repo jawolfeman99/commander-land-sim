@@ -52,7 +52,9 @@
   "colors": "BG",
   "commander": 3,
   "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability_notes": [
+   "Grist, the Hunger Tide's ability isn't played: once it's cast, it does nothing in the sims"
+  ],
   "commander_colors": [
    "BG"
   ],

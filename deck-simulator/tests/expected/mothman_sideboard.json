@@ -132,7 +132,9 @@
   "colors": "UBG",
   "commander": 4,
   "commander_ability": {},
-  "commander_ability_notes": [],
+  "commander_ability_notes": [
+   "The Wise Mothman's ability isn't played: once it's cast, it does nothing in the sims"
+  ],
   "commander_colors": [
    "UBG"
   ],

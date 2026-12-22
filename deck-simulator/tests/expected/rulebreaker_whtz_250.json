@@ -243,7 +243,8 @@
   "commander": 3,
   "commander_ability": {},
   "commander_ability_notes": [
-   "Whtz, the Bibliophile's draw costs mana each time, so it isn't counted"
+   "Whtz, the Bibliophile's draw costs mana each time, so it isn't counted",
+   "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
   ],
   "commander_colors": [
    "WU"
@@ -252,6 +253,10 @@
    3
   ],
   "commander_known": true,
+  "commander_missed": [
+   "Whtz, the Bibliophile's draw costs mana each time, so it isn't counted",
+   "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+  ],
   "commander_names": [
    "Whtz, the Bibliophile"
   ],
