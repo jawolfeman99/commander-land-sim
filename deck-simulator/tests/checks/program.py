@@ -153,7 +153,7 @@ def check_run() -> int:
             ("a deck that isn't legal is told", "isn't legal in" in said),
         ]
         said = _run(deck, *quick, "--until-sure")
-        sure = "60 games per sim at most, stopping once sure" in said
+        sure = "60 games per sim at most, stopping once sure.\n" in said
         checks.append(("--until-sure", sure and _has_margin(results.load(out))))
         said = _run("--explain", "Sol Ring", "--offline")
         checks.append(("--explain explains", "Sol Ring" in said))

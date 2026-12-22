@@ -322,12 +322,13 @@ def play_sims(
         One row per sim (see run_sims.run_all).
     """
     log.section("What each sim found")
-    log(
-        f"{args.games:,} games per sim"
-        + (" at most, stopping once sure" if args.until_sure else "")
-        + (f", in {args.batches} batches" if args.batches > 1 else "")
-        + ".\n"
-    )
+    how = ""
+    if args.until_sure:
+        # It picks its own batches, whatever --batches says.
+        how = " at most, stopping once sure"
+    elif args.batches > 1:
+        how = f", in {args.batches} batches"
+    log(f"{args.games:,} games per sim{how}.\n")
     rows = run_sims.run_all(
         deck_profile,
         args.games,
