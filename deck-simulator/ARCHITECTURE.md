@@ -68,9 +68,10 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    (`sim_run.Question`) has a small "runner" that turns the deck's counts into that sim's settings and its result into
    one report row. The first three rows (`modules/whole_deck.py`) play the deck itself on `curve.py`: next to the
    videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
-   find the one that helps most. The fourth, `plan` (`modules/plans.py`), plays about 50 plans of up to 4 card changes and keeps the one
+   find the one that helps most. The fourth, `plan` (`modules/plans.py`), plays about 50 to 70 plans of up to 4 card changes and keeps the one
    that brings the deck's vital signs (`modules/health.py`) closest to healthy; it plays a quarter of the games,
-   since it plays so many decks. The rest ask each video's question: `modules/video_decks.py` has the ones about whole
+   since it plays so many decks. The fifth, `trade-offs` (`modules/trade_offs.py`), swaps four cards three ways (bigger
+   spells, cheaper ones, more lands) on the same games as the plan, for the page's "Room to play with". The rest ask each video's question: `modules/video_decks.py` has the ones about whole
    games, `modules/video_hands.py` the opening hands. The colors question plays your real lands next to the same
    deck whose lands all make every color; since any land then pays for anything, that second deck is played as a
    one-color deck, with the same basics for Rampant Growth to find.
@@ -83,7 +84,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
    it beats its margin of error and half a mana), and `modules/charts.py` draws inline SVG charts from the details.
    The page opens with the vital signs and the plan: `modules/health.py` says what each sign measures, when it's
-   healthy (next to the benchmark deck, by a set margin), and which real cards a plan cuts.
+   healthy (next to the benchmark deck, by a set margin), which real cards a plan cuts, and what a trade gains and gives up.
+   `modules/mana_budget.py` says whether the deck is fast (its mana covers its cards, so it runs out of them) or big (it runs
+   out of mana), from what the cards it drew cost and all the mana it had, which `curve.py` adds up when asked.
 
 ### Batches and the margin of error
 

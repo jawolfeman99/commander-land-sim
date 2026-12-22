@@ -322,10 +322,14 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
               sol=0, cavail=0, tapped=0)
     out = {k: [] for k in ("lands", "mana", "spent", "wasted", "drawn", "gas",
                            "discards", "missed", "empty", "cast", "idle", "dead",
-                           "land_draws")}
+                           "land_draws", "need", "had")}
     st["land_draws"] = 0
     st["main"] = st["partner"] = None
     partner = (cmdr_ability or {}).get("partner")
+    # What your commander and every card you've drawn cost (added for
+    # analyze.py's mana budget).
+    st["need"] = (sum(c[1] for c in hand) + commander
+                  + (partner["cost"] if partner else 0))
     st["thinned"] = 0
     st["mdfc_land"] = 0
     st["mdfc_spell"] = 0
@@ -335,6 +339,7 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
             if st["pos"] < len(lib):
                 hand.append(lib[st["pos"]])
                 st["land_draws"] += lib[st["pos"]][0] in LANDS
+                st["need"] += lib[st["pos"]][1]
                 st["pos"] += 1
                 st["drawn"] += 1
 
@@ -617,6 +622,8 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
         out["mana"].append(mana_now)
         out["spent"].append(st["spent"])
         out["wasted"].append(st["wasted"])
+        out["need"].append(st["need"])
+        out["had"].append(st["spent"] + st["other"] + st["wasted"])
         out["drawn"].append(st["drawn"])
         out["gas"].append(len([c for c in hand if c[0] not in LANDS]))
         out["discards"].append(st["discards"])
@@ -666,6 +673,12 @@ class Tally:
             a(f"dead_t{t + 1}", r["dead"][t])
             a(f"wasted_t{t + 1}", r["wasted"][t] - (r["wasted"][t - 1] if t else 0))
 
+    def budget(self, r):
+        """Adds one game's mana budget (deck_test's mana_budget)."""
+        for t in range(self.turns):
+            self.add(f"need_t{t + 1}", r["need"][t])
+            self.add(f"had_t{t + 1}", r["had"][t])
+
     def result(self):
         n = float(self.n)
         return {"games": self.n, **{k: v / n for k, v in self.s.items()}}
@@ -679,7 +692,7 @@ HAND_FILTERS = {
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
               seed=1, turns=TURNS, engine_early=True, hand=None, avg=None,
               curve=None, random_search=False, cmdr_ability=None, tapped=0,
-              fetches=0):
+              fetches=0, mana_budget=False):
     """Whole games with the mulligan rule. avg: target nonland average mana
     value (builds the spell curve). curve: give the spell curve yourself
     instead. engine_early=False holds draw engines until your other spells
@@ -688,7 +701,10 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
     not the next one (own random stream, so the shuffles don't change).
     cmdr_ability: what your commander does once cast (see play). tapped,
     fetches: how many of the lands enter tapped or are fetchlands (see
-    build_deck; added for analyze.py's whole-deck check, default none)."""
+    build_deck; added for analyze.py's whole-deck check, default none).
+    mana_budget (added for analyze.py): also count, by each turn, what your
+    commander and the cards you've drawn cost (need_t1, ...) and all the mana
+    you've had, spent or not (had_t1, ...). The games don't change."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
     if avg is not None:
@@ -700,8 +716,11 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
         h, lib, m = mulligan(deck, rng)
         if keep and not keep(h):
             continue
-        t.game(play(h, lib, commander, turns, engine_early, search_rng=srng,
-                    cmdr_ability=cmdr_ability, exact_lookahead=True), m)
+        r = play(h, lib, commander, turns, engine_early, search_rng=srng,
+                 cmdr_ability=cmdr_ability, exact_lookahead=True)
+        t.game(r, m)
+        if mana_budget:
+            t.budget(r)
     r = t.result()
     r.update({"lands": lands, "commander": commander, "turns": turns,
               "avg": round(avg_mv(deck), 3), "target": avg})

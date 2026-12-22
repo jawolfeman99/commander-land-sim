@@ -406,10 +406,13 @@ def meter(
 ) -> str:
     """Draws one vital sign: a track of zones, your deck and the benchmark.
 
+    Under the track, words say where green ends and where red starts.
+
     Args:
         title: What the meter shows.
-        zones: (from, to, CSS class) for each stretch of the track, left to
-            right; the classes are the page's z-good, z-look and z-work.
+        zones: (from, to, CSS class) for the green, yellow and red stretches
+            of the track, left to right; the classes are the page's z-good,
+            z-look and z-work.
         yours: Your deck's value: a dot, labeled above the track.
         benchmark: The benchmark deck's: a tick, labeled below it.
         fmt: Formats a value.
@@ -417,7 +420,7 @@ def meter(
     Returns:
         The SVG.
     """
-    height, track_y, track_h, pad = 64, 26, 12, 70
+    height, track_y, track_h, pad = 80, 26, 12, 70
     low, high = zones[0][0], zones[-1][1]
     span = (high - low) or 1.0
 
@@ -425,9 +428,11 @@ def meter(
         share = min(max((value - low) / span, 0.0), 1.0)
         return pad + (WIDTH - 2 * pad) * share
 
-    def label(x: float, y: int, text: str, css: str) -> str:
+    def label(
+        x: float, y: int, text: str, css: str, anchor: str = "middle"
+    ) -> str:
         return (
-            f'<text class="{css}" x="{x:.1f}" y="{y}" text-anchor="middle">'
+            f'<text class="{css}" x="{x:.1f}" y="{y}" text-anchor="{anchor}">'
             f"{html.escape(text)}</text>"
         )
 
@@ -439,6 +444,15 @@ def meter(
             f'width="{max(right - left - 2, 1.0):.1f}" height="{track_h}" '
             'rx="4"/>'
         )
+    # One ends at its limit and the other starts there, so they can't overlap.
+    green_to, red_from = zones[0][1], zones[-1][0]
+    limits_y = track_y + track_h + 16
+    parts += [
+        label(x_of(green_to), limits_y, f"green to {fmt(green_to)}", "", "end"),
+        label(
+            x_of(red_from), limits_y, f"red past {fmt(red_from)}", "", "start"
+        ),
+    ]
     bench_x, your_x = x_of(benchmark), x_of(yours)
     parts.append(
         f'<line class="axis" x1="{bench_x:.1f}" x2="{bench_x:.1f}" '
@@ -453,6 +467,78 @@ def meter(
         f"<title>{html.escape(f'Your deck: {fmt(yours)}')}</title></circle>"
     )
     parts.append(label(your_x, 16, f"you {fmt(yours)}", "value strong"))
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def dots(
+    title: str,
+    rows: Sequence[tuple[str, float]],
+    fmt: Format,
+    ends: tuple[str, str],
+    span: tuple[float, float],
+) -> str:
+    """Draws one dot per row on a shared scale that has no good or bad end.
+
+    A line runs down from the second row's dot through the rest, to compare
+    them with.
+
+    Args:
+        title: What the chart shows.
+        rows: (name, value): your deck, highlighted, then the benchmark deck,
+            then any others.
+        fmt: Formats a value.
+        ends: What the scale's left and right ends mean.
+        span: The scale's ends; a value past one stretches it.
+
+    Returns:
+        The SVG, as tall as its rows need.
+    """
+    row_height, top = 26, 30
+    longest = max(len(name) for name, _ in rows)
+    left, right = 7 * longest + 16, WIDTH - 60
+    values = [value for _, value in rows]
+    low, high = min(span[0], *values), max(span[1], *values)
+    height = top + row_height * len(rows) + 8
+
+    def x_of(value: float) -> float:
+        return left + (right - left) * (value - low) / (high - low)
+
+    parts = _open(title, height)
+    parts += [
+        f'<text class="caption" x="{left}" y="14">{html.escape(ends[0])}'
+        "</text>",
+        f'<text class="caption" x="{right}" y="14" text-anchor="end">'
+        f"{html.escape(ends[1])}</text>",
+    ]
+    guide = x_of(rows[1][1]) if len(rows) > 1 else left
+    if len(rows) > 1:
+        parts.append(
+            f'<line class="axis" x1="{guide:.1f}" x2="{guide:.1f}" '
+            f'y1="{top - 6}" y2="{height - 6}"/>'
+        )
+    for index, (name, value) in enumerate(rows):
+        y = top + row_height * index + row_height / 2 - 4
+        x = x_of(value)
+        mine = index == 0
+        # The number goes right of its dot, or left where the line down from
+        # the second row would run through it.
+        crossed = x < guide < x + 18 + 8 * len(fmt(value))
+        side, anchor = (-13, "end") if crossed else (13, "start")
+        parts += [
+            f'<text class="{"value strong" if mine else "tick"}" '
+            f'x="{left - 12}" y="{y + 4:.1f}" text-anchor="end">'
+            f"{html.escape(name)}</text>",
+            f'<line class="grid" x1="{left}" x2="{right}" y1="{y:.1f}" '
+            f'y2="{y:.1f}"/>',
+            f'<circle class="dot {"s1" if mine else "mark"}" cx="{x:.1f}" '
+            f'cy="{y:.1f}" r="{8 if mine else 6}"><title>'
+            f"{html.escape(f'{name}: {fmt(value)}')}</title></circle>",
+            f'<text class="{"value strong" if mine else "value"}" '
+            f'x="{x + side:.1f}" y="{y + 4:.1f}" text-anchor="{anchor}">'
+            f"{html.escape(fmt(value))}"
+            "</text>",
+        ]
     parts.append("</svg>")
     return "".join(parts)
 

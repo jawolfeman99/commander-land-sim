@@ -81,6 +81,8 @@ CHECKS: dict[str, Callable[[], int]] = {
     "judgments": cards.check_judgments,
     "brackets": card_data.check_brackets,
     "plan": sims.check_plan,
+    "trade-offs": sims.check_trade_offs,
+    "budget": sims.check_mana_budget,
     "decklists": decks.check_decklists,
     "charts": report.check_charts,
     "report": report.check_report,

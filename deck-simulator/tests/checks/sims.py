@@ -7,16 +7,19 @@ import re
 from typing import Any
 
 import analyze
+import modules
 from modules import (
     cardsort,
     cardtext,
     classify,
     health,
+    mana_budget,
     notes,
     plans,
     run_sims,
     sim_rows,
     sim_run,
+    trade_offs,
     video_hands,
     whole_deck,
 )
@@ -380,6 +383,20 @@ def check_plan() -> int:
                 f"{colors}, {fetches} fetches: green ramp only in green",
                 any(add == "dork" for _, add in moves) == (colors == "G"),
             ),
+            (
+                f"{colors}, {fetches} fetches: big spells for cheap ones and "
+                "for rocks",
+                sorted(cut["what"] for cut, add in moves if add == "big")
+                == ["ramp", "spell"],
+            ),
+            (
+                f"{colors}, {fetches} fetches: no plan adds big spells and "
+                "cuts them for cheap ones",
+                all(
+                    not {"big", "spell"} <= {step["add"] for step in steps}
+                    for steps in plans.combinations(moves)
+                ),
+            ),
         ]
     empty_hand = next(sign for sign in health.SIGNS if sign.key == "empty_t8")
     entries: list[classify.Entry] = [
@@ -447,6 +464,233 @@ def check_plan() -> int:
              "rock", 2, "G", {"arcane signet"})),
     ]  # fmt: skip
     return support.tally("plan", checks + _examples() + _flatters())
+
+
+def check_trade_offs() -> int:
+    """Checks the ways trade-offs changes a deck, and what it says of them.
+
+    Every way keeps the deck's size, swaps up to four cards and is left out
+    of a deck that can't make it; a trade is put in plain words, small
+    changes left out; and the room a deck has is read from its signs.
+    """
+    curves = {
+        "a usual deck": ({2: 15, 3: 20, 4: 10, 6: 3}, "bigger cheaper lands"),
+        "few of each cost": ({1: 1, 2: 1, 3: 1, 5: 1, 8: 2}, "bigger cheaper "
+                             "lands"),
+        "no pricey spells": ({2: 15, 3: 20, 4: 10}, "bigger lands"),
+        "no cheap spells": ({4: 10, 7: 9}, "cheaper"),
+        "one pricey spell": ({4: 40, 7: 1}, ""),
+        "no spells": ({}, ""),
+    }  # fmt: skip
+    checks: list[tuple[str, bool]] = []
+    for label, (curve, wanted) in curves.items():
+        found = trade_offs.ways(curve)
+        deck = support.deck_profile(curve=curve)
+        run = sim_run.new_run(deck, 100, lambda _: None)
+        sim = run.load("curve", "curve")
+        size = (
+            deck["lands"]
+            + sum(run.ramp_counts(sim).values())
+            + sum(run.draw_counts(sim).values())
+            + sum(curve.values())
+        )
+        made = [plans.changes(run, sim, steps) for _, steps in found]
+        checks += [
+            (f"{label}: {wanted or 'none'}",
+             [way for way, _ in found] == wanted.split()),
+            (f"{label}: every way can be made and keeps {size} cards",
+             all(changes is not None and plan_cards(changes) == size
+                 for changes in made)),
+            (f"{label}: two to four cards each", all(
+                2 <= sum(step["count"] for step in steps) <= 4
+                for _, steps in found)),
+            (f"{label}: skipped only with no way to change it",
+             (trade_offs.TRADE_OFFS.cannot_run(deck) == "") == bool(found)),
+        ]  # fmt: skip
+    usual = dict(trade_offs.ways({2: 9, 3: 12, 7: 5, 8: 1}))
+    benchmark = support.game_stats(0.1)
+    before, after = benchmark.copy(), benchmark.copy()
+    before["idle_t2_t4"], after["idle_t2_t4"] = 0.11, 0.13
+    before["empty_t8"], after["empty_t8"] = 0.6, 0.5
+    before["stuck_t4"], after["stuck_t4"] = 0.05, 0.055
+    before["cmdr_turn"], after["cmdr_turn"] = 0.0, 0.05
+    before["spent_t1_t12"], after["spent_t1_t12"] = 40.0, 42.0
+    better, worse = health.trade_words(before, after, benchmark)
+    room = health.roomiest(before, benchmark)
+    tight = benchmark.copy()
+    for sign in health.SIGNS:
+        tight[sign.key] += sign.healthy
+    big: list[sim_rows.Step] = [
+        {"cut": {"what": "spell", "cost": 2}, "add": "big", "count": 4}
+    ]
+    checks += [
+        ("the priciest go first, and one kind of card is named once",
+         health.short_swaps(usual["cheaper"])
+         == "one 8-mana spell and three 7-mana spells for 2-mana spells"),
+        ("the most common cheap cost goes first",
+         health.short_swaps(usual["bigger"])
+         == "four 3-mana spells for bigger spells (about 6 mana each)"),
+        (f"what's better: {better}", better == [
+            "your hand runs out less often (60% to 50%)",
+            "more mana spent by turn 12 (40.0 to 42.0)"]),
+        (f"what's worse, with its color: {worse}", worse == [
+            "more early turns with nothing cast (11% to 13%, green to "
+            "yellow)"]),
+        ("the most room is in the sign furthest from yellow",
+         room is not None and room.key == "stuck_t4"),
+        ("no room at the edge of yellow",
+         health.roomiest(tight, benchmark) is None),
+        ("a small share has a decimal",
+         health.show(health.SIGNS[0], 0.028) == "2.8%"),
+        ("a bigger one doesn't", health.show(health.SIGNS[0], 0.0999) == "10%"),
+        ("a plan whose big spells sit in hand is dropped",
+         plans.gets_stuck(big, before, after | {"spent_t1_t8": 9.0})),
+        ("a plan that casts them isn't",
+         not plans.gets_stuck(big, after, before)),
+    ]  # fmt: skip
+    return support.tally("trade-offs", checks + _margins_in_readme())
+
+
+def budget_stats(need: float, had: float, empty: float) -> sim_rows.GameStats:
+    """Returns a made-up deck's averages with this mana budget.
+
+    Args:
+        need: What its cards cost by every turn.
+        had: The mana it's had by turn 8, growing evenly from turn 1.
+        empty: How often its hand is empty by turn 8.
+    """
+    stats = support.game_stats(5.0)
+    stats["need_by_turn"] = [need] * sim_rows.TURNS
+    stats["had_by_turn"] = [
+        had * turn / mana_budget.TURN for turn in range(1, sim_rows.TURNS + 1)
+    ]
+    stats["empty_t8"] = empty
+    return stats
+
+
+def check_mana_budget() -> int:
+    """Checks the mana budget: the engine's count, and what's said of it.
+
+    The engine must count what every card drawn costs and all the mana there
+    was, without changing the games; a deck is called fast, big or neither by
+    how it compares with the benchmark deck; and what makes it so is named
+    only when it pushes that way.
+    """
+    curve = sim_run.load("curve", "curve")
+    pair = {"draws": 1, "partner": {"cost": 3, "mana": 1}}
+    checks: list[tuple[str, bool]] = []
+    decks: dict[str, dict[str, Any]] = {
+        "one commander": {"tapped": 6, "fetches": 4, "random_search": True},
+        "two commanders": {"cmdr_ability": pair, "commander": 5},
+    }
+    for label, options in decks.items():
+        plain = curve.deck_test(games=200, **options)
+        counted = curve.deck_test(games=200, mana_budget=True, **options)
+        extra = counted.keys() - plain.keys()
+        checks += [
+            (
+                f"{label}: counting it doesn't change the games",
+                all(counted[key] == plain[key] for key in plain),
+            ),
+            (
+                f"{label}: and is only done when asked",
+                extra
+                == {
+                    f"{name}_t{turn}"
+                    for name in ("need", "had")
+                    for turn in range(1, sim_rows.TURNS + 1)
+                },
+            ),
+            (
+                f"{label}: mana spent and unused is part of the mana had",
+                counted["spent_t1_t8"] + counted["wasted_t1_t8"]
+                <= counted["had_t8"],
+            ),
+        ]
+    # A library in a known order: a Forest and a 3-mana spell, over and over.
+    forest, spell = (curve.LAND, 0), (curve.SPELL, 3)
+    game = curve.play([forest, spell] * 3 + [forest], [spell, forest] * 40, 4)
+    checks += [
+        ("a known deck: 3 spells in hand, 1 drawn, a 4-mana commander",
+         game["need"][:3] == [3 * 3 + 3 + 4, 3 * 3 + 3 + 4, 3 * 3 + 6 + 4]),
+        ("a known deck: a land a turn makes 1, then 3, then 6 mana in all",
+         game["had"][:3] == [1, 3, 6]),
+        ("the benchmark deck's average cost is what the engine deals it",
+         abs(whole_deck.TYPICAL["avg"] - curve.avg_mv(curve.build_deck(
+             whole_deck.TYPICAL["lands"],
+             curve.ramp_mix(whole_deck.TYPICAL["ramp"]),
+             curve.draw_mix(whole_deck.TYPICAL["draw"])))) < 0.01),
+    ]  # fmt: skip
+    middle = budget_stats(40, 40, 0.4)
+    for wanted, had, empty, words in (
+        ("fast", 50, 0.7, "runs out more often"),
+        ("bit fast", 44, 0.5, "runs out more often"),
+        ("even", 41, 0.4, "Your hand is empty"),
+        ("bit big", 36, 0.3, "runs out less often"),
+        ("big", 30, 0.1, "runs out less often"),
+        ("fast", 50, 0.4, "Your hand is empty"),
+        ("big", 30, 0.6, "Your hand is empty"),
+    ):
+        deck = budget_stats(40, had, empty)
+        said = mana_budget.hand_words(deck, middle)
+        checks += [
+            (f"{had} mana for 40: {wanted}",
+             mana_budget.lean(deck, middle) == wanted),
+            (f"{had} mana for 40, empty {empty:.0%}: {said}", words in said),
+        ]  # fmt: skip
+    typical = whole_deck.TYPICAL
+    cheap = support.deck_profile(avg=2.8, lands=36, ramp=11, draw=6)
+    pricey = support.deck_profile(avg=3.9, lands=34, ramp=4, draw=6)
+    checks += [
+        ("what makes a cheap deck fast",
+         mana_budget.causes(cheap, typical, faster=True) == [
+             "cheaper spells (2.8 mana on average, to 3.2)",
+             "more ramp (11 cards to 8)",
+             "less card draw (6 cards to 10)"]),
+        ("nothing makes it big",
+         mana_budget.causes(cheap, typical, faster=False) == []),
+        ("what makes a pricey deck big, not its few draw spells",
+         mana_budget.causes(pricey, typical, faster=False) == [
+             "pricier spells (3.9 mana on average, to 3.2)",
+             "fewer lands (34 to 36)",
+             "less ramp (4 cards to 8)"]),
+        ("the turn your mana catches up",
+         mana_budget.caught_up(middle) == mana_budget.TURN),
+        ("a deck whose mana never does",
+         mana_budget.caught_up(budget_stats(90, 40, 0.0)) is None),
+        ("a deck of free cards needs no mana",
+         mana_budget.covered(budget_stats(0, 40, 0.0)) == 1.0),
+    ]  # fmt: skip
+    split = middle | {"spent_t1_t8": 23.4, "wasted_t1_t8": 10.6}
+    split["had_by_turn"] = [39.4] * sim_rows.TURNS
+    checks.append(
+        (
+            "the parts of your mana add up, rounded",
+            mana_budget.spending(split) == (23, 5, 11),
+        )
+    )
+    return support.tally("mana budget", checks)
+
+
+def _margins_in_readme() -> list[tuple[str, bool]]:
+    """Checks the README's table says where each sign's colors change."""
+    path = os.path.join(modules.SIM_ROOT, "README.md")
+    with open(path, encoding="utf-8") as file:
+        rows = [
+            [cell.strip() for cell in line.strip(" |\n").split("|")]
+            for line in file
+            if line.startswith("|")
+        ]
+    table = {row[0]: row[2:] for row in rows if len(row) == 4}
+    checks = []
+    for sign in health.SIGNS:
+        scale = 100 if sign.percent else 1
+        wanted = [f"{limit * scale:g}" for limit in (sign.healthy, sign.watch)]
+        found = [cell.split()[0] for cell in table.get(sign.name, [])]
+        checks.append(
+            (f"README: {sign.name} is {wanted}, not {found}", found == wanted)
+        )
+    return checks
 
 
 def _flatters() -> list[tuple[str, bool]]:

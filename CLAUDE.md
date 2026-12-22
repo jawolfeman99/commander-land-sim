@@ -73,7 +73,12 @@ lands, and with every one-card swap in `whole_deck.ADDS` (the best swap's gain i
 adds a little luck). The `plan` row (`modules/plans.py`) plays every plan of up to 4 card changes (`plans.combinations`) and keeps the one with the
 least `health.shortfall`: how far the five vital signs in `modules/health.py` are past healthy, next to the typical
 deck with the same commander. A runner's calls must not depend on its results (batches are replayed), so the
-plan plays every candidate and picks at the end; it plays a quarter of the games (`Question.share`). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
+plan plays every candidate and picks at the end; it plays a quarter of the games (`Question.share`). A plan that adds
+`plans.BIG`-mana spells is dropped if the deck then spends less mana by turn 8 (`plans.gets_stuck`): an empty-hand rate that
+falls because cards can't be cast isn't better. The `trade-offs` row (`modules/trade_offs.py`) judges nothing: it swaps 4 cards
+for bigger spells, cheaper ones or lands, and `health.trade_words` says what each gains and gives up (the page's "Room to play
+with"). `modules/mana_budget.py` (the page's "Fast or big?") reads `need_by_turn` and `had_by_turn`, which every whole-deck play
+asks `curve.deck_test(mana_budget=True)` for: what the commander and every card drawn cost, and all the mana there was. Each sign's margins and wording are in `health.SIGNS`; `check.py trade-offs` checks the README's table of the margins against it. `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
 CRLF, `.gitattributes`) and `check-decks.command` (Mac/Linux, executable) are the README's double-click start: they
 find Python 3.10+ (on Windows `py` first, since `python` can be the Microsoft Store stand-in; the Windows one offers a
 `winget` install after asking), and `modules/__init__.py` stops an older Python with a plain message (`MIN_PYTHON`).
@@ -81,7 +86,7 @@ find Python 3.10+ (on Windows `py` first, since `python` can be the Microsoft St
 **Changing `curve.py` affects every later episode's published numbers.** `tests/engines.py` catches it: it
 replays each episode's default command (500 games, seed 1) against `tests/expected/engines/`; run `--update`
 only for a change meant to alter results, and say so in the commit. New behavior is added as opt-in parameters
-whose defaults reproduce the old results exactly (e.g. `tapped=`/`fetches=` in `build_deck`; `colors`, `tap_policy`,
+whose defaults reproduce the old results exactly (e.g. `tapped=`/`fetches=` in `build_deck`; `mana_budget=` in `deck_test`; `colors`, `tap_policy`,
 `ramp_thins`, `search_rng`, `mdfc_land_until`, `exact_lookahead` in `play`). Keep that pattern: a new episode extends `curve.py` with a defaulted option, or
 subclasses `Tally` (e.g. `FloodTally`, `SlowTally`) for new stats, rather than changing existing behavior.
 
@@ -125,8 +130,8 @@ style. Raw files go in the results folder's `data/`. A web address on a line of 
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), the sorter sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
 `modules/run_sims.py` lists the questions (`QUESTIONS`, in the report's order) and plays them. A `sim_run.Question` is
-a folder, its question, the runner that plays it, and what it needs of a deck; the runners are in `whole_deck.py` and
-`plans.py` (your deck as it is), `video_decks.py` (the videos about whole games) and `video_hands.py` (the ones about an
+a folder, its question, the runner that plays it, and what it needs of a deck; the runners are in `whole_deck.py`,
+`plans.py` and `trade_offs.py` (your deck as it is), `video_decks.py` (the videos about whole games) and `video_hands.py` (the ones about an
 opening hand), and each loads its sim from its own file by path. `batch_math.py` has the averages and margins of error.
 The sorter is split by
 what it reads, and each module uses only those before it: `cardtext` (a card's text in one form: no reminder text,

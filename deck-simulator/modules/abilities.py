@@ -294,8 +294,8 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
         found.append(
             Note(
                 f"{name} has {sink}, which the sims never use: they count "
-                "mana you'd spend on it as unused, so a plan that cuts lands "
-                "or ramp may be wrong for your deck",
+                f"{SINK_UNUSED}, so a plan that cuts lands "
+                "or ramp, or adds bigger spells, may be wrong for your deck",
                 missed=True,
             )
         )
@@ -343,6 +343,9 @@ MAKES_MANA = re.compile(
 # How much mana an ability has to cost to count as somewhere to spend it. A
 # Dragon's "{B}: +1/+0" changes little about how many lands you want.
 SINK_COST = 3
+# What the sims make of that mana, in the note about it. The report looks for
+# these words to warn about bigger spells too.
+SINK_UNUSED = "mana you'd spend on it as unused"
 
 
 def mana_sink(card: Card) -> str:

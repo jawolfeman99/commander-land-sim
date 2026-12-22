@@ -16,7 +16,7 @@ import textwrap
 from collections.abc import Callable
 from typing import NamedTuple
 
-from modules import advice, health, sim_rows
+from modules import advice, health, mana_budget, sim_rows
 
 # The text report's width.
 WIDTH = 88
@@ -47,17 +47,9 @@ STATS: dict[sim_rows.StatKey, tuple[str, str]] = {
     "empty_t8": ("Hand empty by turn 8", ".0%"),
     "mulls": ("Mulligans per game", ".2f"),
 }
-# What each vital sign measures, for the plans' table.
-SIGN_LABELS: dict[health.SignKey, str] = {
-    "idle_t2_t4": "Turns 2-4 with nothing to cast",
-    "stuck_t4": STATS["stuck_t4"][0],
-    "cmdr_turn": "Commander cast (average)",
-    "empty_t8": STATS["empty_t8"][0],
-    "wasted_t1_t8": STATS["wasted_t1_t8"][0],
-}
 # The sims by topic, in the order they're shown.
 TOPICS = {
-    "Your whole deck": ("your-deck", "plan", "best-change"),
+    "Your whole deck": ("your-deck", "plan", "trade-offs", "best-change"),
     "Lands and colors": (
         "land-sweep",
         "curve",
@@ -145,7 +137,8 @@ def _your_deck(every: sim_rows.AllDetails) -> list[Table]:
             ["Your deck", "Benchmark deck"],
             [whole["yours"], whole["typical"]],
             tuple(STATS),
-        )
+        ),
+        Table(*mana_budget.table(whole["yours"], whole["typical"])),
     ]
 
 
@@ -190,16 +183,51 @@ def _plan(every: sim_rows.AllDetails) -> list[Table]:
     ]
     return [
         Table(["Plan", "What it changes"], changes),
+        _signs(decks),
+    ]
+
+
+def _signs(decks: list[tuple[str, sim_rows.GameStats]]) -> Table:
+    """Lays out the vital signs of some decks side by side."""
+    return Table(
+        ["Vital sign (lower is better)", *(name for name, _ in decks)],
+        [
+            [
+                sign.measure,
+                *(health.show(sign, deck[sign.key]) for _, deck in decks),
+            ]
+            for sign in health.SIGNS
+        ],
+    )
+
+
+def _trade_offs(every: sim_rows.AllDetails) -> list[Table]:
+    """Your deck changed each way: its vital signs, and its mana."""
+    trades = every["trade-offs"]
+    decks = [
+        ("Your deck now", trades["yours"]),
+        *(
+            (health.WAY_NAMES[trade["way"]], trade["result"])
+            for trade in trades["ways"]
+        ),
+    ]
+    spent = [
+        [name, *(f"{deck[key]:.1f}" for _, deck in decks)]
+        for key, name, _ in health.SPENT
+    ]
+    return [
         Table(
-            ["Vital sign (lower is better)", *(name for name, _ in decks)],
+            ["Version", "What it changes"],
             [
                 [
-                    SIGN_LABELS[sign.key],
-                    *(health.show(sign, deck[sign.key]) for _, deck in decks),
+                    health.WAY_NAMES[trade["way"]],
+                    "Swap " + health.short_swaps(trade["steps"]),
                 ]
-                for sign in health.SIGNS
+                for trade in trades["ways"]
             ],
         ),
+        _signs(decks),
+        Table(["Higher is better", *(name for name, _ in decks)], spent),
     ]
 
 
@@ -355,6 +383,7 @@ TABLES: dict[str, Callable[[sim_rows.AllDetails], list[Table]]] = {
     "land-sweep": _land_sweep,
     "best-change": _best_change,
     "plan": _plan,
+    "trade-offs": _trade_offs,
     "landsim": _landsim,
     "two-land-hand": _hand("two-land-hand"),
     "ramp": _ramp,

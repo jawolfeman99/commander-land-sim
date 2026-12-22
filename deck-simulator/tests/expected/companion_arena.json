@@ -46,7 +46,7 @@
   "commander_ability_notes": [
    "Kenrith, the Returned King's draw costs mana each time, so it isn't counted",
    "Kenrith, the Returned King brings creatures back from the graveyard, which the sims don't play (your deck is faster than they show)",
-   "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+   "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"
   ],
   "commander_colors": [
    "WUBRG"
@@ -58,7 +58,7 @@
   "commander_missed": [
    "Kenrith, the Returned King's draw costs mana each time, so it isn't counted",
    "Kenrith, the Returned King brings creatures back from the graveyard, which the sims don't play (your deck is faster than they show)",
-   "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp may be wrong for your deck"
+   "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"
   ],
   "commander_names": [
    "Kenrith, the Returned King"

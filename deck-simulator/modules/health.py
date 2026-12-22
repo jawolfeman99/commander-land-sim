@@ -16,6 +16,10 @@ keeps the one that closes the most of its shortfall (shortfall()); this
 module also names the real cards a plan cuts and gives examples of what to
 add.
 
+The margins are a judgment, not a rule of the game, so a sign a little past
+healthy can be a fair trade: trade_offs.py plays a few, and trade_words says
+what each one gains and gives up.
+
 Typical use:
 
     status = health.status(sign, yours[sign.key], benchmark[sign.key])
@@ -49,19 +53,30 @@ class Sign:
     Attributes:
         key: Which number (see sim_rows.GameStats).
         name: What it's called on the page.
-        question: What it measures, as a question a new player would ask.
+        measure: What its number counts, for a table.
+        says: Your deck's number as a sentence, with {} for the number.
         healthy: How much worse than the benchmark deck is still healthy.
         watch: How much worse needs a look; past this, it needs work.
+        notice: The least change in it that's worth naming.
         percent: Whether it's a share of games (shown as a percentage).
         unit: What it counts, when it isn't a share of games.
+        afford: What a deck with room to spare in it can afford, or "" where
+            no trade changes it much.
+        better: What it means for the number to go down, in a few words.
+        worse: What it means for the number to go up.
         fix: What usually helps when it's off.
     """
 
     key: SignKey
     name: str
-    question: str
+    measure: str
+    says: str
     healthy: float
     watch: float
+    notice: float
+    afford: str
+    better: str
+    worse: str
     percent: bool
     unit: str
     fix: str
@@ -73,59 +88,99 @@ class Sign:
 # points between a cheap curve and a pricey one.
 SIGNS = [
     Sign(
-        "idle_t2_t4",
-        "Fast start",
-        "In how many of your turns 2, 3 and 4 do you cast nothing at all "
-        "(no spell, ramp, card draw or commander)?",
-        0.02,
-        0.05,
-        True,
-        "",
-        "more cheap spells (1-2 mana), or fewer lands that enter tapped",
+        key="idle_t2_t4",
+        name="Fast start",
+        measure="Turns 2-4 with nothing cast",
+        says="You cast nothing at all (no spell, ramp, card draw or "
+        "commander) in {} of your turns 2, 3 and 4.",
+        healthy=0.02,
+        watch=0.05,
+        notice=0.01,
+        afford="a few bigger spells in place of cheap ones",
+        better="fewer early turns with nothing cast",
+        worse="more early turns with nothing cast",
+        percent=True,
+        unit="",
+        fix="more cheap spells (1-2 mana), or fewer lands that enter tapped",
     ),
     Sign(
-        "stuck_t4",
-        "Enough lands",
-        "How often are you stuck on 2 lands on turn 4?",
-        0.02,
-        0.05,
-        True,
-        "",
-        "a land or two more, or cheap ramp",
+        key="stuck_t4",
+        name="Enough lands",
+        measure="Stuck on 2 lands on turn 4",
+        says="You're stuck on 2 lands on turn 4 in {} of games.",
+        healthy=0.02,
+        watch=0.05,
+        notice=0.01,
+        afford="a land or two fewer",
+        better="you're stuck on 2 lands less often",
+        worse="you're stuck on 2 lands more often",
+        percent=True,
+        unit="",
+        fix="a land or two more, or cheap ramp",
     ),
     Sign(
-        "cmdr_turn",
-        "Commander on time",
-        "On what turn does your commander come down, on average?",
-        0.2,
-        0.5,
-        False,
-        "turn",
-        "more cheap ramp (Sol Ring, 2-mana rocks, Llanowar Elves)",
+        key="cmdr_turn",
+        name="Commander on time",
+        measure="Turn your commander is cast",
+        says="Your commander comes down on {}, on average.",
+        healthy=0.2,
+        watch=0.5,
+        notice=0.1,
+        afford="",
+        better="your commander comes down sooner",
+        worse="your commander comes down later",
+        percent=False,
+        unit="turn",
+        fix="more cheap ramp (Sol Ring, 2-mana rocks, Llanowar Elves)",
     ),
     Sign(
-        "empty_t8",
-        "Cards to play",
-        "How often is your hand empty by turn 8?",
-        0.05,
-        0.15,
-        True,
-        "",
-        "more card draw, or spells in place of a little ramp",
+        key="empty_t8",
+        name="Cards to play",
+        measure="Hand empty by turn 8",
+        says="Your hand is empty by turn 8 in {} of games.",
+        healthy=0.05,
+        watch=0.15,
+        notice=0.03,
+        afford="cheaper spells, more lands or more ramp",
+        better="your hand runs out less often",
+        worse="your hand runs out more often",
+        percent=True,
+        unit="",
+        fix="more card draw, or a few bigger spells in place of cheap ones "
+        "or ramp",
     ),
     Sign(
-        "wasted_t1_t8",
-        "Mana put to use",
-        "How much mana goes unused in your first 8 turns, with nothing to "
-        "spend it on?",
-        1.0,
-        2.5,
-        False,
-        "mana",
-        "more card draw, or fewer lands or ramp",
+        key="wasted_t1_t8",
+        name="Mana put to use",
+        measure="Mana left unused, turns 1-8",
+        says="You leave {} unused in your first 8 turns, with nothing to "
+        "spend it on.",
+        healthy=1.0,
+        watch=2.5,
+        notice=0.3,
+        afford="more lands or ramp",
+        better="less mana left unused",
+        worse="more mana left unused",
+        percent=False,
+        unit="mana",
+        fix="more card draw, a few bigger spells, or fewer lands or ramp",
     ),
 ]
 SIGN_KEYS = [sign.key for sign in SIGNS]
+# Mana spent, where more is better: (which number, what it's called, the
+# least change worth naming).
+SPENT: list[tuple[Literal["spent_t1_t8", "spent_t1_t12"], str, float]] = [
+    ("spent_t1_t8", "Mana spent by turn 8", 0.3),
+    ("spent_t1_t12", "Mana spent by turn 12", 0.5),
+]
+# What each way trade_offs.py changes a deck is called.
+WAY_NAMES: dict[sim_rows.Way, str] = {
+    "bigger": "Bigger spells",
+    "cheaper": "Cheaper spells",
+    "lands": "More lands",
+}
+# Each status as the color the page shows it in.
+COLORS = {HEALTHY: "green", WATCH: "yellow", WORK: "red"}
 
 # Lands counted as basic when a plan cuts a land.
 BASICS = {
@@ -181,6 +236,10 @@ ADD_WORDS: dict[sim_rows.AddKind, tuple[str, str]] = {
         "draw engines (cards that draw every turn)",
     ),
     "spell": ("a 2-mana spell", "2-mana spells"),
+    "big": (
+        "a bigger spell (about 6 mana)",
+        "bigger spells (about 6 mana each)",
+    ),
 }
 # Each ramp kind a plan may cut, for one card and for several.
 RAMP_NAMES = {
@@ -189,6 +248,9 @@ RAMP_NAMES = {
     "growth": ("land ramp spell", "land ramp spells"),
     "cultivate": ("Cultivate-style spell", "Cultivate-style spells"),
 }
+# A sign has room if it's at least this share of its healthy margin away from
+# turning yellow.
+ROOM = 0.5
 # The most card names listed for a cut.
 SHOWN_NAMES = 6
 # Small counts are written as words: "two 2-mana rocks", not "2 2-mana rocks".
@@ -229,12 +291,90 @@ def shortfall(
 
 
 def show(sign: Sign, value: float) -> str:
-    """Formats a vital sign's value: "71%", "turn 3.5" or "10.8 mana"."""
+    """Formats a vital sign's value: "71%", "turn 3.5" or "10.8 mana".
+
+    A small percentage has a decimal, since green can end at 2.7%.
+    """
     if sign.percent:
-        return f"{value:.0%}"
+        return f"{value:.0%}" if value >= 0.0995 else f"{value:.1%}"
     if sign.unit == "turn":
         return f"turn {value:.1f}"
     return f"{value:.1f} {sign.unit}"
+
+
+def trade_words(
+    before: sim_rows.GameStats,
+    after: sim_rows.GameStats,
+    benchmark: sim_rows.GameStats,
+) -> tuple[list[str], list[str]]:
+    """Says what a change to a deck makes better, and what it makes worse.
+
+    Small changes are left out, unless one changes a sign's color.
+
+    Args:
+        before: How the deck plays.
+        after: How the changed deck plays.
+        benchmark: How the benchmark deck plays, for the colors.
+
+    Returns:
+        (better, worse), such as "your hand runs out less often (71% to 61%,
+        red to yellow)".
+    """
+    better: list[str] = []
+    worse: list[str] = []
+    for sign in SIGNS:
+        old, new = before[sign.key], after[sign.key]
+        colors = [
+            COLORS[status(sign, value, benchmark[sign.key])]
+            for value in (old, new)
+        ]
+        turned = colors[0] != colors[1]
+        shown = show(sign, old), show(sign, new)
+        if shown[0] == shown[1]:
+            continue
+        if turned or abs(new - old) >= sign.notice:
+            # The unit once: "5.2 to 4.6 mana", "turn 6.0 to 5.7".
+            words = shown[0].removesuffix(f" {sign.unit}")
+            words += f" to {shown[1].removeprefix(f'{sign.unit} ')}"
+            if turned:
+                words += f", {colors[0]} to {colors[1]}"
+            if new < old:
+                better.append(f"{sign.better} ({words})")
+            else:
+                worse.append(f"{sign.worse} ({words})")
+    for key, name, notice in SPENT:
+        old, new = before[key], after[key]
+        if abs(new - old) >= notice:
+            words = f"{name[0].lower()}{name[1:]} ({old:.1f} to {new:.1f})"
+            if new > old:
+                better.append(f"more {words}")
+            else:
+                worse.append(f"less {words}")
+    return better, worse
+
+
+def roomiest(
+    yours: sim_rows.GameStats, benchmark: sim_rows.GameStats
+) -> Sign | None:
+    """Returns the sign that can get the most worse and stay healthy.
+
+    None if every sign is near its margin, or past it.
+    """
+
+    def room(sign: Sign) -> float:
+        """Returns how far the sign is from its margin, in margins."""
+        limit = benchmark[sign.key] + sign.healthy
+        return (limit - yours[sign.key]) / sign.healthy
+
+    best = max((sign for sign in SIGNS if sign.afford), key=room)
+    return best if room(best) >= ROOM else None
+
+
+def join_words(words: list[str]) -> str:
+    """Joins words: "A", "A and B", "A, B and C"."""
+    if len(words) < 2:
+        return "".join(words)
+    return ", ".join(words[:-1]) + " and " + words[-1]
 
 
 def _names(
@@ -389,6 +529,20 @@ def add_words(
     if len(examples) == 1:
         return f"{words}, like {examples[0]}"
     return f"{words}, like {', '.join(examples[:-1])} or {examples[-1]}"
+
+
+def short_swaps(steps: list[sim_rows.Step]) -> str:
+    """Says swaps for one kind of card briefly, naming that kind once.
+
+    Args:
+        steps: The swaps, which all add the same kind.
+
+    Returns:
+        Such as "one 8-mana spell and three 7-mana spells for 2-mana spells".
+    """
+    parts = [short_step(step).split(" for ")[0] for step in steps]
+    total = sum(step["count"] for step in steps)
+    return f"{join_words(parts)} for {ADD_WORDS[steps[0]['add']][total > 1]}"
 
 
 def short_step(step: sim_rows.Step) -> str:

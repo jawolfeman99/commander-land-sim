@@ -16,8 +16,14 @@ from typing import Any, TypedDict
 from modules import classify, sim_rows, sim_run
 
 # The videos' typical deck that your-deck plays yours against: lands, ramp
-# and draw (the videos' mix of each, and their curve).
-TYPICAL: sim_rows.TypicalDeck = {"lands": 36, "ramp": 8, "draw": 10}
+# and draw (the videos' mix of each, and their curve), and what that makes its
+# spells cost on average.
+TYPICAL: sim_rows.TypicalDeck = {
+    "lands": 36,
+    "ramp": 8,
+    "draw": 10,
+    "avg": 3.17,
+}
 # land-sweep tries this many lands fewer and more than the deck has.
 SWEEP = 3
 # best-change swaps one card out for one in. Cuts: a basic land, your
@@ -80,6 +86,7 @@ def play(
         "fetches": deck["fetches"],
         "random_search": True,
         "cmdr_ability": run.cmdr_ability,
+        "mana_budget": True,
     }
     options.update(changes or {})
     return _stats(sim.deck_test(**options))
@@ -111,6 +118,7 @@ def play_typical(
             games=run.games,
             random_search=True,
             cmdr_ability=run.cmdr_ability,
+            mana_budget=True,
         )
     )
 

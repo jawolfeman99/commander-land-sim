@@ -69,9 +69,10 @@ It looks up every card on Scryfall (then keeps them for 30 days, so a reworded c
 draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw,
 your commander, same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
 spell or your most common cost for a land, a rock, a mana creature, land ramp, a draw-two or a draw engine) to find
-the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50
-small plans of up to 4 card changes (2 lands for draw spells, 2 tapped lands for untapped ones, and so on, alone or two
-together) and keeps the one that brings your deck's five vital signs closest to healthy. Then it runs the list through
+the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50 to 70
+small plans of up to 4 card changes (2 lands for draw spells, 2 mana rocks for bigger spells, 2 tapped lands for untapped
+ones, and so on, alone or two together) and keeps the one that brings your deck's five vital signs closest to healthy.
+Next it swaps four cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up. Then it runs the list through
 every sim in the project folder above this one, each asking the question from its video.
 
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
@@ -83,7 +84,9 @@ becomes one underscore, and two underscores set the deck's name apart from the d
 Start with `report.html`, which opens in your browser. It opens with a one-line answer and
 your deck's health: five vital signs (a fast start, enough lands, the commander on time, cards to play, mana put to
 use), each marked Healthy, Worth a look or Needs work next to the benchmark deck. Then comes "What to change", the
-tested plan with the real cards to cut and examples to add, and what the sims can't judge (whether the deck wins).
+tested plan with the real cards to cut and examples to add, "Room to play with", what your deck would gain and give up
+with bigger spells, cheaper ones or more lands, "Fast or big?", whether your deck runs out of cards or out of mana, and what
+the sims can't judge (whether the deck wins).
 After those: a one-line finding per topic, then charts for your mana curve, your games turn by turn, your land count, your colors, your commander, the best one-card swaps
 and which opening hands to keep, with a glossary at the end. Links at the top lead to the rest of the folder:
 
@@ -189,6 +192,36 @@ graveyard are named too, and so are the ones that set that up (Entomb): the sims
 plan that cuts spells says to keep all of these. Card draw goes the other way: the sims charge every card of a kind the same price (3 mana for any card that draws every turn, even
 Archon of Cruelty), so the report lists the ones that cost more.
 
+### What green, yellow and red mean
+
+Each vital sign is compared with the benchmark deck, which has your commander and gets the same shuffles. Green means about as good as
+that deck or better, yellow a little worse, and red a lot worse. Each bar shows where its colors change:
+
+| Vital sign | What it counts | Green up to | Red past |
+|---|---|---|---|
+| Fast start | Turns 2-4 with nothing cast | 2 points over the benchmark | 5 points over |
+| Enough lands | Games stuck on 2 lands on turn 4 | 2 points over | 5 points over |
+| Commander on time | The turn your commander is cast, on average | 0.2 turns later | 0.5 turns later |
+| Cards to play | Games with an empty hand by turn 8 | 5 points over | 15 points over |
+| Mana put to use | Mana left unused in turns 1-8 | 1 mana more | 2.5 mana more |
+
+These limits are a judgment, not a rule of Magic. A little yellow is fine if you like what you get for it: bigger spells cost
+you some fast starts but give you more to do late. "Room to play with" shows that trade for your own deck, and which
+sign has the most room before it turns yellow.
+
+### Fast or big?
+
+A deck slows down in one of two ways: it runs out of cards, or it runs out of mana. Your mana budget shows which. It adds up what
+every card you've drawn costs, plus your commander, and compares that with all the mana you've had by turn 8.
+
+- A **fast** deck's mana covers most of its cards or more, so its hand runs out. Captain Benjamin Sisko's cheap spells need 31
+  mana and the deck has had 39.
+- A **big** deck draws more than it can cast, so it waits for mana. The Ur-Dragon's Dragons need 57 mana and the deck has had 44.
+
+Neither is better, so this scale has no green or red. The report also says what makes your deck fast or big (cheaper or pricier
+spells, lands, ramp, card draw) and how far a few bigger or cheaper spells would move it. "Fast" means cheap to cast, not
+attacking early, which the sims can't see.
+
 ## What's in this folder
 
 | Folder or file | What it is |
@@ -196,7 +229,7 @@ Archon of Cruelty), so the report lists the ones that cost more.
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
 | `results/` | One folder per deck, with the report, the decklist and every sim's numbers as pages, and the raw data in `data/`. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
-| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims (each question is in `whole_deck`, `plans`, `video_decks` or `video_hands`; `sim_run`, `sim_rows` and `batch_math` hold what they share), `health` judges the vital signs, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
+| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims (each question is in `whole_deck`, `plans`, `trade_offs`, `video_decks` or `video_hands`; `sim_run`, `sim_rows` and `batch_math` hold what they share), `health` judges the vital signs, `mana_budget` compares what your cards cost with the mana you've had, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
 | `tests/` | The tests (see below), their decklists and expected results, and `sisko/`. |
 | `analyze.py` | The command: `python analyze.py --help` lists every option. |
 | `check-decks.bat`, `check-decks.command` | Double-click starters for Windows and Mac/Linux. |

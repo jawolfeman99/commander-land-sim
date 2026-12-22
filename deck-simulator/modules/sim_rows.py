@@ -75,6 +75,9 @@ class GameStats(TypedDict, total=False):
         mulls: Mulligans taken.
         spent_by_turn: Mana spent up to turn 1, 2, 3 and so on.
         empty_by_turn: Chance your hand is empty on turn 1, 2, 3 and so on.
+        need_by_turn: What your commander and the cards you've drawn cost, by
+            turn 1, 2, 3 and so on.
+        had_by_turn: All the mana you've had by then, spent or not.
     """
 
     cmdr_turn: float
@@ -91,6 +94,8 @@ class GameStats(TypedDict, total=False):
     mulls: float
     spent_by_turn: list[float]
     empty_by_turn: list[float]
+    need_by_turn: list[float]
+    had_by_turn: list[float]
 
 
 def game_stats(result: Mapping[str, Any]) -> GameStats:
@@ -104,15 +109,26 @@ def game_stats(result: Mapping[str, Any]) -> GameStats:
         stats["spent_by_turn"] = [result[f"spent_t{turn}"] for turn in turns]
     if all(f"empty_t{turn}" in result for turn in turns):
         stats["empty_by_turn"] = [result[f"empty_t{turn}"] for turn in turns]
+    if all(f"need_t{turn}" in result for turn in turns):
+        stats["need_by_turn"] = [result[f"need_t{turn}"] for turn in turns]
+        stats["had_by_turn"] = [result[f"had_t{turn}"] for turn in turns]
     return stats
 
 
 class TypicalDeck(TypedDict):
-    """What the videos' typical deck (the benchmark deck) is made of."""
+    """What the videos' typical deck (the benchmark deck) is made of.
+
+    Attributes:
+        lands: How many lands.
+        ramp: How many ramp cards.
+        draw: How many card draw spells.
+        avg: What its cards that aren't lands cost on average.
+    """
 
     lands: int
     ramp: int
     draw: int
+    avg: float
 
 
 class YourDeckDetails(TypedDict):
@@ -180,9 +196,11 @@ class Cut(_CutWhat, total=False):
     kind: str
 
 
-# What a plan puts in: an untapped land, a 2-mana spell, or a ramp or draw
-# kind of curve.py.
-AddKind = Literal["lands", "spell", "rock", "dork", "growth", "draw2", "engine"]
+# What a plan puts in: an untapped land, a 2-mana spell, a big spell
+# (plans.BIG mana), or a ramp or draw kind of curve.py.
+AddKind = Literal[
+    "lands", "spell", "big", "rock", "dork", "growth", "draw2", "engine"
+]
 
 
 class Step(TypedDict):
@@ -230,6 +248,32 @@ class PlanDetails(TypedDict):
     most_cards: int
     plans: list[Plan]
     tried: int
+
+
+# The ways trade-offs changes the deck.
+Way = Literal["bigger", "cheaper", "lands"]
+
+
+class TradeOff(TypedDict):
+    """Your deck changed one way: the swaps, and how it then plays."""
+
+    way: Way
+    steps: list[Step]
+    result: GameStats
+
+
+class TradeOffsDetails(TypedDict):
+    """trade-offs: your deck with bigger spells, cheaper ones or more lands.
+
+    Attributes:
+        standard: How the typical deck plays.
+        yours: How your deck plays.
+        ways: Your deck changed each way it can be.
+    """
+
+    standard: GameStats
+    yours: GameStats
+    ways: list[TradeOff]
 
 
 class LandsimDetails(TypedDict):
@@ -372,6 +416,7 @@ Details = (
     | LandSweepDetails
     | BestChangeDetails
     | PlanDetails
+    | TradeOffsDetails
     | LandsimDetails
     | HandDetails
     | StuckHandDetails
@@ -397,6 +442,7 @@ AllDetails = TypedDict(
         "land-sweep": LandSweepDetails,
         "best-change": BestChangeDetails,
         "plan": PlanDetails,
+        "trade-offs": TradeOffsDetails,
         "landsim": LandsimDetails,
         "two-land-hand": StuckHandDetails,
         "ramp": RampDetails,

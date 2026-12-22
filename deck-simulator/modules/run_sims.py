@@ -3,8 +3,8 @@
 The deck comes as a profile: counts of lands, ramp, draw and a spell curve
 (see classify.profile). Each question turns it into its sim's settings and
 the sim's answer into one row of the report. This module lists the questions
-and plays them; they're written in whole_deck.py, plans.py, video_decks.py
-and video_hands.py (sim_run.py holds what they share).
+and plays them; they're written in whole_deck.py, plans.py, trade_offs.py,
+video_decks.py and video_hands.py (sim_run.py holds what they share).
 
 Batches and the margin of error: each sim's games are split into batches
 (10 by default) with their own seeds, 1, 2, 3 and so on, and every batch of
@@ -37,6 +37,7 @@ from modules import (
     scryfall,
     sim_rows,
     sim_run,
+    trade_offs,
     video_decks,
     video_hands,
     whole_deck,
@@ -50,6 +51,7 @@ QUESTIONS: dict[str, sim_run.Question] = {
         whole_deck.LAND_SWEEP,
         whole_deck.BEST_CHANGE,
         plans.PLAN,
+        trade_offs.TRADE_OFFS,
         video_decks.LANDSIM,
         video_hands.TWO_LAND_HAND,
         video_decks.RAMP,

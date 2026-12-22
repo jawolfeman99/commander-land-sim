@@ -21,12 +21,14 @@ import functools
 import html
 
 from modules import (
+    abilities,
     advice,
     charts,
     classify,
     deckfile,
     health,
     legality,
+    mana_budget,
     notes,
     page_shell,
     result_pages,
@@ -113,6 +115,12 @@ GLOSSARY = [
     (
         "Mana value",
         "A card's total mana cost: Cultivate ({2}{G}) has mana value 3.",
+    ),
+    (
+        "Mana budget",
+        "What every card you've drawn costs (plus your commander), next to "
+        "all the mana you've had. If your mana covers most of it, you run "
+        "out of cards; if it covers little, you wait for mana.",
     ),
     (
         "Curve",
@@ -202,7 +210,7 @@ def build(
         result_pages.files_bar(result_pages.REPORT, url, rows is not None),
     ]
     if profile:
-        parts += _deck_line(profile, checked)
+        parts += _deck_line(profile, checked, by_folder)
     parts += _problem_boxes(checked)
     parts += _short_answer(by_folder, profile)
     parts += _intro(by_folder)
@@ -211,6 +219,8 @@ def build(
             by_folder, bool(profile and classify.is_pair(profile))
         )
         parts += _plan_section(by_folder, entries, profile, checked)
+        parts += _room_section(by_folder, profile)
+        parts += _budget_section(by_folder, profile)
         parts += _limits_box()
         parts += _benchmark_box(by_folder)
         parts += _what_to_try(by_folder)
@@ -292,8 +302,30 @@ def _size_first(
     ]
 
 
+def _spells_line(profile: classify.Profile, rows: sim_rows.Rows) -> list[str]:
+    """Says how many cards aren't lands, and what they cost on average."""
+    spells = profile["cards"] - profile["lands"]
+    if spells <= 0:
+        return []
+    text = (
+        f"Your {_plural(spells, 'spell')} (every card that isn't a land) cost "
+        f"<strong>{profile['avg']:.1f} mana</strong> on average."
+    )
+    whole = sim_rows.details_of(rows).get("your-deck")
+    if whole:
+        benchmark = whole["typical_deck"]
+        text += (
+            f' The <a href="#benchmark">benchmark deck</a>\'s '
+            f"{deckfile.SIM_LIBRARY - benchmark['lands']} cost "
+            f"{benchmark['avg']:.1f}."
+        )
+    return [f'<p class="sub">{text}</p>']
+
+
 def _deck_line(
-    profile: classify.Profile, checked: rule_check.RuleCheck | None
+    profile: classify.Profile,
+    checked: rule_check.RuleCheck | None,
+    rows: sim_rows.Rows,
 ) -> list[str]:
     """Returns one line on what the deck is made of, commander included."""
     other = profile["cards"] - profile["lands"] - profile["ramp"]
@@ -316,7 +348,7 @@ def _deck_line(
         # Scaled for the sims: the kinds add up to their 99, not to the list.
         makeup = (
             f"{size} cards, your commander included. The sims play "
-            f"{profile['cards']} in the same mix: {_names(kinds)}"
+            f"{profile['cards']} in the same mix: {health.join_words(kinds)}"
         )
     else:
         if leaders:
@@ -324,7 +356,7 @@ def _deck_line(
             kinds.insert(0, "your commander" if one else "your 2 commanders")
         if checked and checked.not_found:
             kinds.append(f"{checked.not_found} not found")
-        makeup = f"{size} cards: {_names(kinds)}"
+        makeup = f"{size} cards: {health.join_words(kinds)}"
     return [
         f'<p class="sub">{makeup}'
         f"{'. Colors: ' + colors if colors else ''}. "
@@ -333,7 +365,8 @@ def _deck_line(
             "time.</p>"
             if classify.is_pair(profile)
             else f"Commander costs {profile['commander']}.</p>"
-        )
+        ),
+        *_spells_line(profile, rows),
     ]
 
 
@@ -360,6 +393,16 @@ def _intro(rows: sim_rows.Rows) -> list[str]:
         contents.append(
             '<li><a href="#plan">What to change</a>: the few card changes '
             "that improve them most, tested by playing the changed deck.</li>"
+        )
+    if "trade-offs" in details:
+        contents.append(
+            '<li><a href="#room">Room to play with</a>: what you\'d gain and '
+            "give up with bigger spells, cheaper ones or more lands.</li>"
+        )
+    if "your-deck" in details:
+        contents.append(
+            '<li><a href="#budget">Fast or big?</a>: whether your deck runs '
+            "out of cards or out of mana, and why.</li>"
         )
     contents.append(
         "<li>Everything after that is the detail behind them, topic by "
@@ -406,13 +449,6 @@ def _statuses(
     ]
 
 
-def _names(words: list[str]) -> str:
-    """Joins words: "A", "A and B", "A, B and C"."""
-    if len(words) < 2:
-        return "".join(words)
-    return ", ".join(words[:-1]) + " and " + words[-1]
-
-
 def _short_answer(
     rows: sim_rows.Rows, profile: classify.Profile | None
 ) -> list[str]:
@@ -439,11 +475,11 @@ def _short_answer(
         )
         if work:
             text += (
-                f" {_names(work).capitalize()} "
+                f" {health.join_words(work).capitalize()} "
                 f"{'needs' if len(work) == 1 else 'need'} work."
             )
         if look:
-            text += f" {_names(look).capitalize()} could be better."
+            text += f" {health.join_words(look).capitalize()} could be better."
         plan = _best_plan(rows)
         if plan:
             text += (
@@ -483,6 +519,16 @@ def _health_section(rows: sim_rows.Rows, pair: bool = False) -> list[str]:
         "your "
         "commander, on the same shuffles. Lower is better on every one. "
         "Green is healthy, yellow worth a look, red needs work.</p>",
+        '<p class="note">Where the colors change is set by how much worse '
+        "than the benchmark deck you are, and by how far a few card changes "
+        "move each number. That's a judgment, not a rule of the game: a "
+        "little yellow is fine if you like what you get for it"
+        + (
+            ' (see <a href="#room">Room to play with</a>)'
+            if "trade-offs" in sim_rows.details_of(rows)
+            else ""
+        )
+        + ".</p>",
     ]
     for sign, status in _statuses(yours, benchmark):
         icon, word = health.STATUS_LABELS[status]
@@ -500,18 +546,22 @@ def _health_section(rows: sim_rows.Rows, pair: bool = False) -> list[str]:
             (healthy_to, watch_to, "z-look"),
             (watch_to, max(end, watch_to + 0.01), "z-work"),
         ]
-        text = (
-            f"Your deck: {health.show(sign, mine)}. Benchmark deck: "
-            f"{health.show(sign, theirs)}."
+        text = f"<strong>{html.escape(_says(sign, mine, pair))}</strong> "
+        text += f"Benchmark deck: {health.show(sign, theirs)}."
+        # The bar's own words are too small to read on a phone.
+        text += (
+            f'<span class="phone"> Green up to {health.show(sign, healthy_to)}'
+            f", red past {health.show(sign, watch_to)}.</span>"
         )
         if status != health.HEALTHY:
             text += f" What usually helps: {sign.fix}."
+        if sign.key == "empty_t8" and "your-deck" in sim_rows.details_of(rows):
+            text += ' <a href="#budget">Why?</a>'
         parts += [
             f'<div class="finding sign {SIGN_CLASS[status]}">'
             f'<span class="badge">{icon} {word}</span>'
             f'<span class="title">{html.escape(sign.name)}</span>'
-            f'<div class="question">'
-            f"{html.escape(_question(sign, pair))}</div>",
+            f"<p>{text}</p>",
             charts.meter(
                 f"{sign.name}: your deck {health.show(sign, mine)}, "
                 f"benchmark deck {health.show(sign, theirs)}",
@@ -520,7 +570,7 @@ def _health_section(rows: sim_rows.Rows, pair: bool = False) -> list[str]:
                 theirs,
                 functools.partial(health.show, sign),
             ),
-            f"<p>{html.escape(text)}</p></div>",
+            "</div>",
         ]
     return parts
 
@@ -661,7 +711,7 @@ def _plan_section(
     after = best["result"]
     table_rows = []
     for sign in health.SIGNS:
-        cells = [sign.name]
+        cells = [_measure(sign)]
         for values in (yours, after):
             status = health.status(sign, values[sign.key], benchmark[sign.key])
             icon, word = health.STATUS_LABELS[status]
@@ -678,22 +728,10 @@ def _plan_section(
             f"{benchmark['spent_t1_t8']:.1f}",
         ]
     )
-    head = "".join(
-        f"<th>{name}</th>"
-        for name in (
-            "Vital sign",
-            "Your deck now",
-            "With the plan",
-            "Benchmark",
-        )
+    parts += _table(
+        ["Vital sign", "Your deck now", "With the plan", "Benchmark"],
+        table_rows,
     )
-    body = "".join(
-        f"<tr><td>{html.escape(cells[0])}</td>"
-        + "".join(f'<td class="num">{html.escape(c)}</td>' for c in cells[1:])
-        + "</tr>"
-        for cells in table_rows
-    )
-    parts.append(f"<table><tr>{head}</tr>{body}</table>")
     others = details["plans"][1:]
     if others:
         parts += [
@@ -707,6 +745,216 @@ def _plan_section(
             + ".</p>"
         ]
     return parts
+
+
+def _measure(sign: health.Sign) -> str:
+    """Names a vital sign with what its number counts, for a table."""
+    return f"{sign.name}: {sign.measure[0].lower()}{sign.measure[1:]}"
+
+
+# Why you'd change a deck each way, before what it gains and gives up.
+WAY_REASONS: dict[sim_rows.Way, str] = {
+    "bigger": "to do more in the late game",
+    "cheaper": "to get going faster",
+    "lands": "to make your land drops",
+}
+
+
+def _room_section(
+    rows: sim_rows.Rows, profile: classify.Profile | None
+) -> list[str]:
+    """Returns "Room to play with": what each way to push the deck costs."""
+    details = sim_rows.details_of(rows).get("trade-offs")
+    if not details:
+        return []
+    yours, benchmark = details["yours"], details["standard"]
+    parts = [
+        '<h2 id="room">Room to play with</h2>',
+        "<p>Yellow isn't wrong if you choose it: your deck gives up a little "
+        "there, and you may like what it gets. To show the trade, the sims "
+        "swapped a few of your cards each way and played every version on "
+        "the same shuffles.</p>",
+    ]
+    room = health.roomiest(yours, benchmark)
+    if room:
+        limit = health.show(room, benchmark[room.key] + room.healthy)
+        parts.append(
+            f"<p>Your deck has the most room in <strong>{room.name}</strong>. "
+            f"{html.escape(_says(room, yours[room.key], pair=False))} That "
+            f"stays green up to {limit}, so you can afford {room.afford}.</p>"
+        )
+    if any(abilities.SINK_UNUSED in note for note in _missed(profile)):
+        parts.append(
+            "<p>Your commander's own ability can use spare mana, which the "
+            "sims don't play, so you may want fewer bigger spells than this "
+            "suggests.</p>"
+        )
+    parts.append('<ul class="ways">')
+    for trade in details["ways"]:
+        better, worse = health.trade_words(yours, trade["result"], benchmark)
+        swaps = health.short_swaps(trade["steps"])
+        gains, costs = (
+            html.escape("; ".join(words) or "nothing much")
+            for words in (better, worse)
+        )
+        parts.append(
+            f"<li><strong>{health.WAY_NAMES[trade['way']]}</strong>, "
+            f"{WAY_REASONS[trade['way']]}: swap {html.escape(swaps)}.<br>"
+            f"<strong>Better:</strong> {gains}.<br>"
+            f"<strong>Worse:</strong> {costs}.</li>"
+        )
+    parts.append("</ul>")
+    decks = [yours, *(trade["result"] for trade in details["ways"])]
+    lines = []
+    for sign in health.SIGNS:
+        cells = [_measure(sign)]
+        for deck in decks:
+            status = health.status(sign, deck[sign.key], benchmark[sign.key])
+            icon = health.STATUS_LABELS[status][0]
+            cells.append(f"{icon} {health.show(sign, deck[sign.key])}")
+        lines.append(cells)
+    for key, name, _ in health.SPENT:
+        lines.append(
+            [
+                f"{name} (higher is better)",
+                *(f"{deck[key]:.1f}" for deck in decks),
+            ]
+        )
+    head = [
+        "",
+        "Your deck now",
+        *(health.WAY_NAMES[trade["way"]] for trade in details["ways"]),
+    ]
+    return [
+        *parts,
+        *_table(head, lines),
+        '<p class="note">\u2713 healthy, ! worth a look, \u2715 needs work. '
+        "The sims can't tell how strong a card is, only what it costs, so "
+        "which cards to swap is up to you.</p>",
+    ]
+
+
+def _budget_section(
+    rows: sim_rows.Rows, profile: classify.Profile | None
+) -> list[str]:
+    """Returns "Fast or big?": your mana budget, and which way it leans."""
+    every = sim_rows.details_of(rows)
+    details = every.get("your-deck")
+    if not details:
+        return []
+    yours, benchmark = details["yours"], details["typical"]
+    turn = mana_budget.TURN
+    need = yours["need_by_turn"][turn - 1]
+    had = yours["had_by_turn"][turn - 1]
+    side = mana_budget.lean(yours, benchmark)
+    parts = [
+        '<h2 id="budget">Fast or big?</h2>',
+        "<p>A deck slows down in one of two ways: it runs out of cards, or "
+        "it runs out of mana. Your <strong>mana budget</strong> shows which. "
+        "It adds up what every card you've drawn costs, plus your commander, "
+        "and compares that with all the mana you've had.</p>",
+        f"<p><strong>{mana_budget.LEAN_WORDS[side]}.</strong> By turn {turn} "
+        f"your cards need {need:.0f} mana and you've had {had:.0f}, which "
+        f"covers {mana_budget.covered(yours):.0%} of it. The benchmark deck's "
+        f"mana covers {mana_budget.covered(benchmark):.0%}. "
+        f"{mana_budget.hand_words(yours, benchmark)}</p>",
+    ]
+    if profile and side != "even":
+        faster = side in ("fast", "bit fast")
+        causes = mana_budget.causes(profile, details["typical_deck"], faster)
+        if causes:
+            parts.append(
+                f"<p>What makes it {'fast' if faster else 'big'}, next to the "
+                f"benchmark deck: {health.join_words(causes)}.</p>"
+            )
+    if any(abilities.SINK_UNUSED in note for note in _missed(profile)):
+        parts.append(
+            "<p>Your commander's own ability can use mana your cards don't "
+            "need. The sims don't play that, so in real games you're better "
+            "off than this shows.</p>"
+        )
+    trades = every.get("trade-offs")
+    decks = [
+        ("Your deck", mana_budget.covered(yours)),
+        ("Benchmark deck", mana_budget.covered(benchmark)),
+        *(
+            (
+                f"With {health.WAY_NAMES[trade['way']].lower()}",
+                mana_budget.covered(trade["result"]),
+            )
+            for trade in (trades["ways"] if trades else [])
+        ),
+    ]
+    spells, setup, unused = mana_budget.spending(yours)
+    head, lines = mana_budget.table(yours, benchmark)
+    parts += [
+        charts.dots(
+            f"How much of your cards' cost you can pay by turn {turn}",
+            decks,
+            lambda value: f"{value:.0%}",
+            ("Big: runs out of mana", "Fast: runs out of cards"),
+            mana_budget.SPAN,
+        ),
+        '<p class="note">How much of your cards\' cost you can pay by turn '
+        f"{turn}. Neither end is better: a fast deck gets going early, then "
+        "runs out of things to do; a big one has more to do late, but waits "
+        "for the mana. Fast means cheap to cast here, not attacking early, "
+        "which the sims can't see."
+        + (
+            " The last rows swap a few of your cards, as in "
+            '<a href="#room">Room to play with</a>.'
+            if trades
+            else ""
+        )
+        + "</p>",
+        "<h3>What your cards need, and the mana you've had</h3>",
+        charts.lines(
+            "Mana your cards need and mana you've had, by turn",
+            [str(number) for number in range(1, sim_rows.TURNS + 1)],
+            [
+                ("Your cards need", yours["need_by_turn"]),
+                ("Mana you've had", yours["had_by_turn"]),
+            ],
+            lambda value: f"{value:.0f}",
+            y_label="Mana so far",
+            caption="Turn",
+        ),
+        f"<p>Of your {had:.0f} mana by turn {turn}, {spells} went to "
+        f"spells and your commander, {setup} to ramp and card draw, and "
+        f"{unused} went unused. {_catch_up_words(yours)}</p>",
+        '<p class="note">Mana you don\'t spend is gone at the end of the '
+        "turn, so a hand can run out well before the lines meet. Mana from "
+        "rocks, mana creatures and your commander counts; one-time mana "
+        "(Treasure, Dark Ritual) doesn't, since the sims don't play it.</p>",
+        charts.number_table(head, lines),
+    ]
+    return parts
+
+
+def _catch_up_words(yours: sim_rows.GameStats) -> str:
+    """Says when your mana catches up with your cards."""
+    turn = mana_budget.caught_up(yours)
+    if turn is None:
+        return (
+            f"Even by turn {sim_rows.TURNS} your cards usually need more "
+            "mana than you've had, so you'll have something left to cast."
+        )
+    return (
+        f"By turn {turn} you've usually had enough to pay for every card "
+        "you've drawn. After that, you mostly cast what you draw each turn."
+    )
+
+
+def _table(head: list[str], lines: list[list[str]]) -> list[str]:
+    """Returns a table of words, then numbers."""
+    names = "".join(f"<th>{html.escape(name)}</th>" for name in head)
+    body = "".join(
+        f"<tr><td>{html.escape(cells[0])}</td>"
+        + "".join(f'<td class="num">{html.escape(c)}</td>' for c in cells[1:])
+        + "</tr>"
+        for cells in lines
+    )
+    return [f"<table><tr>{names}</tr>{body}</table>"]
 
 
 def _limits_box() -> list[str]:
@@ -1454,8 +1702,16 @@ def _glossary() -> list[str]:
     return parts
 
 
-def _question(sign: health.Sign, pair: bool) -> str:
-    """Returns a vital sign's question, for two commanders where it counts."""
+def _says(sign: health.Sign, value: float, pair: bool) -> str:
+    """Says your deck's number for a vital sign as a sentence.
+
+    Args:
+        sign: The vital sign.
+        value: Your deck's number.
+        pair: Whether the deck has two commanders; their turn is then the
+            turn both are out.
+    """
+    says = sign.says
     if pair and sign.key == "cmdr_turn":
-        return "On what turn are both your commanders out, on average?"
-    return sign.question
+        says = "Both your commanders are out by {}, on average."
+    return says.format(health.show(sign, value))

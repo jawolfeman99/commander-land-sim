@@ -54,7 +54,7 @@ p { margin: 0.4rem 0 0.8rem; }
 .answer.work { border-color: var(--work); }
 .problems ul { margin: 0.4rem 0 0; padding-left: 1.3rem; }
 .problems li { margin: 0.35rem 0; }
-.sign .question { color: var(--text-2); font-size: 0.92rem; }
+.ways li { margin: 0.6rem 0; }
 svg.chart .z-good { fill: var(--good); opacity: 0.35; }
 svg.chart .z-look { fill: var(--look); opacity: 0.35; }
 svg.chart .z-work { fill: var(--work); opacity: 0.35; }
@@ -82,6 +82,7 @@ svg.chart .axis { stroke: var(--text-2); stroke-width: 1; }
 svg.chart .s1 { fill: var(--series-1); }
 svg.chart .s2 { fill: var(--series-2); }
 svg.chart .muted { fill: var(--muted); }
+svg.chart .mark { fill: var(--text-2); }
 svg.chart .line { fill: none; stroke-width: 2; }
 svg.chart .line.s1 { stroke: var(--series-1); }
 svg.chart .line.s2 { stroke: var(--series-2); }
@@ -94,10 +95,12 @@ th, td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.6rem;
   text-align: left; vertical-align: top; }
 th { background: var(--soft); }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.phone { display: none; }
 /* On a phone, a wide table scrolls by itself, not the whole page. */
 @media (max-width: 40rem) {
   body { padding: 1rem; }
   table { display: block; overflow-x: auto; }
+  .phone { display: inline; }
   td.num { white-space: normal; }
 }
 details { margin: 0.8rem 0; }

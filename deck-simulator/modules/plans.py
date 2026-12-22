@@ -25,6 +25,10 @@ SHOWN_PLANS = 3
 PLAN_WORTH = 0.3
 # A spell this expensive or more is one the plan may cut for a cheap one.
 PRICEY = 5
+# A spell this cheap or less is one it may cut for a big one, played as a
+# spell that costs BIG mana.
+CHEAP = 3
+BIG = 6
 # The plan plays this share of the games (see sim_run.Question.share).
 SHARE = 4
 # A change the plan may make: what goes, and what comes in.
@@ -52,8 +56,11 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
         kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))
         cuts["ramp"] = {"what": "ramp", "kind": kind}
     if spells:
-        common = max(spells, key=lambda mv: (spells[mv], -mv))
-        cuts["common"] = {"what": "spell", "cost": common}
+        by_count = sorted(spells, key=lambda mv: (-spells[mv], mv))
+        cuts["common"] = {"what": "spell", "cost": by_count[0]}
+        cheap = [mv for mv in by_count if mv <= CHEAP]
+        if cheap:
+            cuts["cheap"] = {"what": "spell", "cost": cheap[0]}
         priciest = max(spells)
         if priciest >= PRICEY:
             cuts["priciest"] = {"what": "spell", "cost": priciest}
@@ -67,6 +74,8 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
         ("tapped", "lands"),
         ("common", "lands"),
         ("common", "rock"),
+        ("cheap", "big"),
+        ("ramp", "big"),
     ]
     if green:
         pairs.append(("common", "dork"))
@@ -101,8 +110,9 @@ def changes(
             curve[cut["cost"]] = curve.get(cut["cost"], 0) - count
         if add == "lands":
             lands += count
-        elif add == "spell":
-            curve[2] = curve.get(2, 0) + count
+        elif add in ("spell", "big"):
+            cost = BIG if add == "big" else 2
+            curve[cost] = curve.get(cost, 0) + count
         elif add in ramp:
             ramp[add] += count
         else:
@@ -127,9 +137,12 @@ def combinations(possible: list[Move]) -> list[list[sim_rows.Step]]:
     """Returns every plan to try: each move alone, and every two together."""
     plans = [[_step(move, size)] for move in possible for size in PLAN_SIZES]
     for first, second in itertools.combinations(possible, 2):
-        # Cutting a land to add a land undoes itself.
-        undoes = (first[1] == "lands" and second[0]["what"] == "land") or (
-            second[1] == "lands" and first[0]["what"] == "land"
+        # Cutting a land to add a land undoes itself, and so does cutting big
+        # spells to add big ones.
+        undoes = (
+            (first[1] == "lands" and second[0]["what"] == "land")
+            or (second[1] == "lands" and first[0]["what"] == "land")
+            or {first[1], second[1]} == {"spell", "big"}
         )
         if not undoes:
             plans.append([_step(first, PLAN_PAIR), _step(second, PLAN_PAIR)])
@@ -149,17 +162,25 @@ def _run_plan(run: sim_run.SimRun) -> None:
     with your commander. The value is how much of the shortfall the best
     plan closes; like best-change, picking the best of many adds a little
     luck to it.
+
+    A plan that adds big spells must also spend at least as much mana by
+    turn 8 as your deck does: a hand that's never empty because you can't
+    cast what's in it isn't an improvement.
     """
     sim = run.load("curve", "curve")
     standard = whole_deck.play_typical(run, sim)
     yours = whole_deck.play(run, sim)
     shortfall = health.shortfall(yours, standard)
     tried: list[sim_rows.Plan] = []
+    stuck = 0
     for steps in combinations(moves(run, sim)):
         changed = changes(run, sim, steps)
         if changed is None:
             continue
         result = whole_deck.play(run, sim, changed)
+        if gets_stuck(steps, result, yours):
+            stuck += 1
+            continue
         tried.append(
             {
                 "steps": steps,
@@ -188,14 +209,13 @@ def _run_plan(run: sim_run.SimRun) -> None:
         f"(shortfall {shortfall:.2f}); "
         + "; ".join(
             " and ".join(
-                f"cut {step['count']} {_cut_name(step['cut'])} for "
-                f"{step['add']}"
+                f"cut {step['count']} {cut_name(step['cut'])} for {step['add']}"
                 for step in plan["steps"]
             )
             + f": shortfall {plan['shortfall']:.2f}"
             for plan in best
         )
-        + f" ({len(tried)} plans tried)"
+        + f" ({len(tried) + stuck} plans tried)"
     )
     run.add_row(
         "plan",
@@ -211,12 +231,24 @@ def _run_plan(run: sim_run.SimRun) -> None:
             worth=PLAN_WORTH,
             most_cards=max(*PLAN_SIZES, 2 * PLAN_PAIR),
             plans=best,
-            tried=len(tried),
+            tried=len(tried) + stuck,
         ),
     )
 
 
-def _cut_name(cut: sim_rows.Cut) -> str:
+def gets_stuck(
+    steps: list[sim_rows.Step],
+    result: sim_rows.GameStats,
+    yours: sim_rows.GameStats,
+) -> bool:
+    """Says whether a plan's big spells sit in hand, too pricey to cast."""
+    return (
+        any(step["add"] == "big" for step in steps)
+        and result["spent_t1_t8"] < yours["spent_t1_t8"]
+    )
+
+
+def cut_name(cut: sim_rows.Cut) -> str:
     """Names a plan's cut in the text report: "land", "rock", "3-drop"."""
     if cut["what"] == "spell":
         return f"{cut['cost']}-drop"

@@ -7,6 +7,7 @@ from collections.abc import Callable
 from typing import Any
 
 from modules import (
+    abilities,
     advice,
     charts,
     classify,
@@ -254,6 +255,29 @@ def _chart_marks() -> list[tuple[str, bool]]:
         for tag, values in meter.tags
         if tag == "circle"
     ]
+    # Your deck, the benchmark, then others: one far off the scale.
+    scale = Page(
+        charts.dots(
+            "Scale",
+            [
+                ("Your deck", 1.2),
+                ("Benchmark deck", 1.0),
+                (ODD, 2.9),
+                ("Just left of it", 0.95),
+            ],
+            one_place,
+            ("Big: runs out of mana", "Fast: runs out of cards"),
+            (0.5, 1.5),
+        )
+    )
+    places = [
+        float(values["cx"]) for tag, values in scale.tags if tag == "circle"
+    ]
+    number_sides = [
+        values["text-anchor"]
+        for tag, values in scale.tags
+        if tag == "text" and values["class"].startswith("value")
+    ]
     table = Page(charts.number_table(["Turn", ODD], [["1", ODD], ["2", "x"]]))
     return [
         (
@@ -279,9 +303,30 @@ def _chart_marks() -> list[tuple[str, bool]]:
             (swaps.count("rect", "s1"), swaps.count("rect", "muted")) == (1, 1),
         ),
         (
+            "meter: says where green ends and red starts",
+            all(
+                "green to 1.0" in meter.text and "red past 2.0" in meter.text
+                for meter in meters
+            ),
+        ),
+        (
             "meter: worse is further right, and off the track is at its end",
             dots[3] < dots[0] < dots[1] < dots[2]
             and not any(meter.problems for meter in meters),
+        ),
+        (
+            f"scale: more is further right, all inside: {scale.problems}",
+            places[1] < places[0] < places[2] and not scale.problems,
+        ),
+        (
+            "scale: only your deck is highlighted",
+            (scale.count("circle", "s1"), scale.count("circle", "mark"))
+            == (1, 3),
+        ),
+        (
+            f"scale: the line crosses no number: {number_sides}",
+            # Your deck's name, then each row's number.
+            number_sides == ["end", "start", "start", "start", "end"],
         ),
         (
             "table: a cell for each number, escaped",
@@ -568,6 +613,9 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     )
     page = Page(warned)
     title = "This plan may be off for your commander"
+    sink = f"Sisko has an ability: {abilities.SINK_UNUSED}"
+    big = "you may want fewer bigger spells"
+    better = "you're better off than this shows"
     healthy = [
         plan_row(100.0) if row["folder"] == "plan" else row for row in played
     ]
@@ -583,6 +631,11 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
          and "so this may be off too" in page.text),
         ("no warning without a plan",
          title not in build(healthy, commander_missed=[note])),
+        ("a commander that uses spare mana wants fewer big spells",
+         big in build(rows, commander_missed=[sink]) and big not in warned),
+        ("and is better off than its mana budget shows",
+         better in build(rows, commander_missed=[sink])
+         and better not in warned),
     ]  # fmt: skip
 
 
@@ -694,6 +747,8 @@ def _played_page(
     return [
         (f"the section {heading!r}", f">{heading}</h2>" in source)
         for heading in (
+            "Room to play with",
+            "Fast or big?",
             "Your deck",
             "How your games go",
             "Lands",
@@ -704,6 +759,33 @@ def _played_page(
         )
     ] + [
         (f"a meter for each vital sign: {meters}", meters == len(health.SIGNS)),
+        (
+            "each vital sign says what its number counts",
+            all(
+                sign.says.split("{}")[0].strip() in page.text
+                for sign in health.SIGNS
+            ),
+        ),
+        (
+            "the average cost is near the top, before the sims",
+            0
+            < source.find("mana</strong> on average")
+            < source.index('id="health"'),
+        ),
+        (
+            "the empty hand's meter links to why",
+            source.count('<a href="#budget">Why?</a>') == 1,
+        ),
+        (
+            "each way to push the deck says what it gives up",
+            source.count("<strong>Worse:</strong>")
+            == source.count("<strong>Better:</strong>")
+            == len(
+                sim_rows.details_of({row["folder"]: row for row in rows})[
+                    "trade-offs"
+                ]["ways"]
+            ),
+        ),
         (
             "every line chart has a table of its numbers",
             _tables_after_lines(source),
