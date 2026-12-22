@@ -53,7 +53,8 @@ def played_rows() -> dict[str, sim_rows.Row]:
 def check_rows() -> int:
     """Checks every question is listed, and saves the numbers it promises.
 
-    A file in questions/ that isn't in its list would never be asked.
+    A file in questions/ that isn't in its list would never be asked. A table
+    of words has to say so, or the sims page lines them up like numbers.
     """
     rows = played_rows()
     here = os.listdir(os.path.dirname(questions.__file__))
@@ -85,6 +86,12 @@ def check_rows() -> int:
                 not asked.about
                 or (asked.verdict is not None and asked.heading != ""),
             ),
+        ]
+        checks += [
+            (f"{folder}: {table.head} is marked as words", table.words)
+            for table in asked.tables_in(rows)
+            # No number, with its unit, is this long ("turn 3.5").
+            if any(len(cell) > 16 for line in table.lines for cell in line[1:])
         ]
     wanted = sim_rows.GameStats.__annotations__.keys()
     for folder in ("your-deck", "plan"):

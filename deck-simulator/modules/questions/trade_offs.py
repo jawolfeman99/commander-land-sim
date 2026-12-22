@@ -198,6 +198,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
                 ]
                 for trade in details["ways"]
             ],
+            words=True,
         ),
         sim_tables.signs(decks),
         sim_tables.Table(
