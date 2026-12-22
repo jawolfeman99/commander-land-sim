@@ -79,10 +79,27 @@ def even_split(k, colors, weight=None):
     return out
 
 
+def weighted_split(k, colors, weights):
+    """k cards spread over colors by weight (largest remainder)."""
+    raw = [k * w / sum(weights) for w in weights]
+    got = [int(x) for x in raw]
+    for i in sorted(range(len(raw)), key=lambda i: got[i] - raw[i])[:k - sum(got)]:
+        got[i] += 1
+    return [col for col, g in zip(colors, got) for _ in range(g)]
+
+
 def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="normal",
-               gold=0.1, ramp_color=None, draw_color=None, seed=0):
+               gold=0.1, ramp_color=None, draw_color=None, seed=0,
+               land_list=None, split=None):
     """Give curve.build_deck's 99 cards a mana base and pips (see the top of
-    the file)."""
+    the file).
+
+    land_list and split (added for the deck simulator, off by default, as in
+    ../missing-color/colorsim.py) describe a real deck: land_list is the
+    colors each land makes, one string per land ("GU" for a dual, "" for
+    Rogue's Passage), in place of tower, duals, tapped_duals and basics;
+    split is the weight of each color among the one-color spells (default
+    even)."""
     n = len(colors)
     if pips not in PIPS:
         raise ValueError(f"pips must be one of {PIPS}")
@@ -110,10 +127,16 @@ def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="norma
             if c[2] != colors:
                 have[col] += 1
     out += [(LAND, 0, col) for col in even_split(len(lands) - len(out), colors, have)]
+    if land_list is not None:
+        if len(land_list) != len(lands):
+            raise ValueError(f"land_list has {len(land_list)} lands, the deck {len(lands)}")
+        out = [(LAND, 0, made) for made in land_list]
 
     spells = [c for c in deck if c[0] == SPELL]
     ngold = round(gold * len(spells)) if n > 1 else 0
     one = [colors[i % n] for i in range(len(spells) - ngold)]
+    if split is not None:
+        one = weighted_split(len(one), colors, split)
     labels = ["".join(sorted(rng.sample(colors, 2), key=colors.index))
               for _ in range(ngold)] + one
     rng.shuffle(labels)
@@ -189,9 +212,11 @@ class ColorTally(Tally):
 
 def deck_test(colors="GUR", lands=36, ramp=8, draw=10, avg=None, commander=5,
               cmdr_colors=None, games=20000, seed=1, turns=TURNS, rocks_for_lands=0,
-              **color_kw):
+              partner=None, **color_kw):
     """Whole games with the mulligan rule. cmdr_colors: your commander's
-    pips (default one of each color)."""
+    pips (default one of each color). partner (added for the deck
+    simulator): a second commander, (its mana value, its pips); see
+    colorsim.play."""
     rng = random.Random(seed)
     search = random.Random(seed + 7919)
     deck = make_deck(lands, ramp, draw, avg, rocks_for_lands, colors=colors, **color_kw)
@@ -202,7 +227,7 @@ def deck_test(colors="GUR", lands=36, ramp=8, draw=10, avg=None, commander=5,
     for _ in range(games):
         h, lib, m = mulligan(deck, rng, 0)
         t.game(play(h, lib, commander, cmdr_colors=cmdr_colors, deck_colors=colors,
-                    turns=turns, search_rng=search), m)
+                    turns=turns, search_rng=search, partner=partner), m)
     r = t.result()
     land_cards = [c for c in deck if is_land(c)]
     r.update({"colors": colors, "lands": lands, "ramp": ramp + rocks_for_lands,

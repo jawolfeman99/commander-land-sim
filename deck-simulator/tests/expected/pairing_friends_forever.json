@@ -76,6 +76,10 @@
    "Bjorna, Nightfall Alchemist",
    "Cecily, Haunted Mage"
   ],
+  "commander_pips": [
+   "UBR",
+   "UR"
+  ],
   "cult": 0,
   "curve": {
    "1": 2
@@ -101,6 +105,11 @@
   "ramp": 3,
   "rocks": 2,
   "sol": 1,
+  "spell_colors": {
+   "B": 1,
+   "R": 2,
+   "U": 4
+  },
   "tapped": 1,
   "value": 0
  },

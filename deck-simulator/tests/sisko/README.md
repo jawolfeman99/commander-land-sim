@@ -24,8 +24,9 @@ python3 sisko.py cards                                              # how the si
 
 `python3 other_sims.py` plays this list whole (next to a typical deck, with more and fewer lands, and with a few cards
 changed) and runs it through every other folder's sim (land count, two-land hands, ramp, card draw, curve, slow hands,
-Sol Ring, tapped lands, five lands, a turn-3 commander, deck thinning), with this deck's numbers. It counts the deck
-by hand-checked lists of cards; `../../analyze.py` does the same for any decklist, sorting the cards automatically.
+Sol Ring, tapped lands, five lands, a turn-3 commander, deck thinning, color fixing), with this deck's numbers. It
+counts the deck by hand-checked lists of cards; `../../analyze.py` does the same for any decklist, sorting the cards
+automatically.
 
 To swap in a card that isn't in `cards.json` yet, run `python3 fetch_cards.py --name "Card Name"` (needs internet)
 and give it a rule in `sisko.py`: a card the sim has no rule for is cast and then does nothing.
@@ -82,7 +83,9 @@ turns. The three Capenna lands don't thin the deck enough to matter. Keep a 1-la
 a rock, and a 3-land hand with nothing before turn 4. Mulligan a 5-land hand (19.8 vs 22.0 mana spent by turn 8). On
 average Sisko's 7-mana, five-color ability is first payable around turn 7 (27% by turn 5, 52% by turn 6). With a 2-mana
 commander and this deck's cheap spells, half your ramp would actually spend a little more mana by turn 8 (25.2 vs
-23.7): the extra spells give the mana somewhere to go. Ramp here is for speed and colors, not size.
+23.7): the extra spells give the mana somewhere to go. Ramp here is for speed and colors, not size. The lands fix
+five colors well: if every one of them made every color, you'd spend only 0.4 more mana by turn 8 (22.5 vs 22.1), and
+you can make all five colors by turn 4 in 92% of games.
 
 ## What this model assumes
 

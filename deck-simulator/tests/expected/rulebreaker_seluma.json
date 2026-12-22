@@ -52,6 +52,9 @@
   "commander_names": [
    "Seluma, Light of Aysen"
   ],
+  "commander_pips": [
+   "W"
+  ],
   "cult": 0,
   "curve": {
    "1": 1,
@@ -76,6 +79,9 @@
   "ramp": 1,
   "rocks": 0,
   "sol": 0,
+  "spell_colors": {
+   "W": 6
+  },
   "tapped": 0,
   "value": 0
  },

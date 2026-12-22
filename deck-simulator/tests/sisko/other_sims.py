@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import sisko  # noqa: E402
 
 from modules import (  # noqa: E402
+    cardtext,
     classify,
     console,
     land_cards,
@@ -55,6 +56,14 @@ DRAW2 = ["Witherbloom Charm"]
 DRAW3 = ["Jeska's Will"]
 
 
+def land_makes(name: str) -> str:
+    """Returns the colors a land makes, or can find (Brokers Hideout)."""
+    findable = sisko.SACRIFICE_LANDS.get(name, ())
+    return sisko.LAND_INFO[name][0] + "".join(
+        land_cards.BASIC_TYPES[basic.lower()] for basic in findable
+    )
+
+
 def profile(deck: list[str]) -> classify.Profile:
     """Counts the list's lands, ramp, draw and spell curve by hand.
 
@@ -79,6 +88,15 @@ def profile(deck: list[str]) -> classify.Profile:
     nonland_values = [
         sisko.MANA_VALUE[name] for name in deck if not sisko.is_land(name)
     ]
+    land_colors = classify.lands_by_color(
+        [{"makes": land_makes(name), "qty": 1} for name in lands],
+        land_cards.WUBRG,
+    )
+    spells: list[classify.Entry] = [
+        {"pips": cardtext.pips(sisko.CARDS[name]), "qty": 1}
+        for name in deck
+        if not sisko.is_land(name)
+    ]
     deck_profile: classify.Profile = {
         "cards": len(deck),
         "lands": len(lands),
@@ -99,9 +117,16 @@ def profile(deck: list[str]) -> classify.Profile:
         "commander": sisko.MANA_VALUE[sisko.COMMANDER],
         "commander_names": [sisko.COMMANDER],
         "colors": land_cards.WUBRG,
-        "land_colors": classify.lands_by_color(
-            [{"makes": sisko.LAND_INFO[name][0], "qty": 1} for name in lands],
-            land_cards.WUBRG,
+        "commander_pips": [
+            classify.pay_with(
+                cardtext.pips(sisko.CARDS[sisko.COMMANDER]),
+                land_cards.WUBRG,
+                land_colors,
+            )
+        ],
+        "land_colors": land_colors,
+        "spell_colors": classify.spells_by_color(
+            spells, land_cards.WUBRG, land_colors
         ),
         "pips": 1,
         "ramp": 0,

@@ -324,6 +324,27 @@ def plan_row(worth: float) -> sim_rows.Row:
     )
 
 
+def colors_verdict(cost: float, margin: float) -> str:
+    """Returns the verdict on lands whose colors cost this much mana."""
+    yours, perfect = support.game_stats(20.0), support.game_stats(20.0)
+    perfect["spent_t1_t8"] += cost
+    details = sim_rows.FixingDetails(
+        colors="GU",
+        lands=36,
+        every=1,
+        lands_by_color={"G": 18, "U": 19},
+        cards_by_color={"G": 30, "U": 30},
+        pair=False,
+        yours=yours,
+        perfect=perfect,
+        stuck_t5=(0.2, 0.0),
+        colors_by_turn=dict.fromkeys((2, 3, 4, 5, 6), 0.9),
+    )
+    row = sim_row("colors", details, margin)
+    finding = advice.verdict("colors", {"colors": row})
+    return finding["status"] if finding else ""
+
+
 # A deck's cards for the made-up reports, one with a name to escape.
 ENTRIES: list[classify.Entry] = [
     {"name": f"{ODD} Name", "qty": 1, "mv": 4, "kind": "other"},
@@ -401,6 +422,14 @@ def check_report() -> int:
         ("a clear loss is a mulligan", advice.keep_or_mulligan(
             sim_rows.HandDetails(keep=20.0, mulligan=29.9), 0.5)
          == "Mulligan"),
+        ("colors that cost little are good enough",
+         colors_verdict(0.2, 0.1) == advice.GOOD),
+        ("colors that cost some are worth a look",
+         colors_verdict(0.7, 0.1) == advice.LOOK),
+        ("colors that cost a lot need better lands",
+         colors_verdict(2.0, 0.1) == advice.TRY),
+        ("a cost inside its margin isn't one",
+         colors_verdict(2.0, 2.5) == advice.GOOD),
         ("no verdict for an empty row", advice.findings(
             {row["folder"]: row for row in empty}, list(run_sims.SIMS)
         ) == []),
@@ -430,6 +459,7 @@ def _played_page(
             "Your deck",
             "How your games go",
             "Lands",
+            "Your colors",
             "Your commander",
             "One-card swaps",
             "Ramp and card draw",

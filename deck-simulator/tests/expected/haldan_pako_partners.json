@@ -145,6 +145,10 @@
    "Haldan, Avid Arcanist",
    "Pako, Arcane Retriever"
   ],
+  "commander_pips": [
+   "RG",
+   "U"
+  ],
   "cult": 0,
   "curve": {
    "1": 7,
@@ -177,6 +181,11 @@
   "ramp": 3,
   "rocks": 0,
   "sol": 1,
+  "spell_colors": {
+   "G": 25,
+   "R": 18,
+   "U": 22
+  },
   "tapped": 1,
   "value": 0
  },

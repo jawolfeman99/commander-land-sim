@@ -55,6 +55,9 @@
   "commander_names": [
    "Lutri, the Spellchaser"
   ],
+  "commander_pips": [
+   "UU"
+  ],
   "cult": 0,
   "curve": {
    "1": 1,
@@ -77,6 +80,10 @@
   "ramp": 3,
   "rocks": 2,
   "sol": 1,
+  "spell_colors": {
+   "R": 4,
+   "U": 6
+  },
   "tapped": 0,
   "value": 0
  },

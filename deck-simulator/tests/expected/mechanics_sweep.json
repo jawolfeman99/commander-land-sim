@@ -74,6 +74,9 @@
   "commander_names": [
    "Jodah, the Unifier"
   ],
+  "commander_pips": [
+   "WUBRG"
+  ],
   "cult": 0,
   "curve": {
    "1": 1,
@@ -104,6 +107,13 @@
   "ramp": 5,
   "rocks": 0,
   "sol": 1,
+  "spell_colors": {
+   "B": 3,
+   "G": 5,
+   "R": 1,
+   "U": 9,
+   "W": 4
+  },
   "tapped": 0,
   "value": 2
  },

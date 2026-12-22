@@ -65,6 +65,10 @@
    "Donatello, the Brains",
    "Raphael, the Muscle"
   ],
+  "commander_pips": [
+   "R",
+   "U"
+  ],
   "cult": 0,
   "curve": {
    "1": 1
@@ -86,6 +90,10 @@
   "ramp": 4,
   "rocks": 3,
   "sol": 1,
+  "spell_colors": {
+   "R": 3,
+   "U": 2
+  },
   "tapped": 0,
   "value": 0
  },

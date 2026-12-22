@@ -143,6 +143,9 @@
   "commander_names": [
    "The Wise Mothman"
   ],
+  "commander_pips": [
+   "BGU"
+  ],
   "cult": 0,
   "curve": {
    "1": 5,
@@ -174,6 +177,11 @@
   "ramp": 10,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "B": 13,
+   "G": 32,
+   "U": 20
+  },
   "tapped": 7,
   "value": 0
  },

@@ -33,6 +33,8 @@ STATUS_ORDER = [TRY, LOOK, GOOD, CLOSE]
 # The smallest difference in mana spent worth acting on: half a mana over
 # 8 turns. Smaller ones are treated as no difference, however sure.
 SMALL_MANA = 0.5
+# Less mana than this shows as 0.0.
+SMALLEST_SHOWN = 0.05
 # Running out of cards: an empty hand by turn 8 in more games than the
 # benchmark deck by this much is worth a look.
 MORE_EMPTY = 0.05
@@ -44,6 +46,10 @@ ON_CURVE = 0.6
 # A commander costing more than the sim tracks is late when its average
 # turn is this much past its cost.
 LATE_TURNS = 0.5
+# Lands of the wrong color costing this much mana by turn 8 make better lands
+# the thing to try. In the colors video, two colors lose 0.9 on basics and one
+# Command Tower; three lose 2.3, or 1.0 with 12 lands that make two colors.
+FIX_LANDS = 1.0
 COLOR_NAMES = {
     "W": "white",
     "U": "blue",
@@ -309,6 +315,47 @@ def _tapped(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     return _finding(GOOD, "Your tapped lands barely matter", text)
 
 
+def _fixing(details: sim_rows.AllDetails, margin: Margin) -> Finding:
+    """What your lands' colors cost, next to lands that make every color."""
+    fixing = details["colors"]
+    yours, perfect = fixing["yours"], fixing["perfect"]
+    cost = perfect["spent_t1_t8"] - yours["spent_t1_t8"]
+    later = yours["cmdr_turn"] - perfect["cmdr_turn"]
+    colors = len(fixing["colors"])
+    text = (
+        "Next to the same deck with lands that all make every color, yours "
+        + (
+            f"spends {_mana(cost)} less mana on spells by turn 8"
+            if cost >= SMALLEST_SHOWN
+            else "spends as much mana on spells by turn 8"
+        )
+        + (
+            ", and both your commanders are out "
+            if fixing["pair"]
+            else ", and your commander comes down "
+        )
+        + (f"{later:.1f} turns later" if later >= SOONER else "just as soon")
+        + f". You can make {'both' if colors == 2 else f'all {colors}'} of "
+        f"your colors by turn 4 in {fixing['colors_by_turn'][4]:.0%} of games."
+    )
+    if not is_clear(cost, margin, SMALL_MANA):
+        return _finding(GOOD, "Your lands make your colors well enough", text)
+    if cost < FIX_LANDS:
+        return _finding(
+            LOOK,
+            "Your lands hold your colors back a little",
+            text + " A few more lands that make two or more of your colors, "
+            "in place of ones that make only one, would help a little.",
+        )
+    return _finding(
+        TRY,
+        "Play more lands that make two or more of your colors",
+        text + " Lands like Command Tower or Breeding Pool, in place of ones "
+        "that make only one color, close the gap. Start with the color the "
+        "chart below shows short of lands.",
+    )
+
+
 def _commander(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """When your commander comes down."""
     commander = details["bonus-01"]
@@ -397,6 +444,7 @@ VERDICTS: dict[str, Verdict] = {
     "ramp": _ramp,
     "card-draw": _card_draw,
     "tapped": _tapped,
+    "colors": _fixing,
     "bonus-01": _commander,
     **{folder: _hand(folder) for folder in HAND_NAMES},
 }

@@ -71,6 +71,9 @@
   "commander_names": [
    "Zur, Eternal Schemer"
   ],
+  "commander_pips": [
+   "WUB"
+  ],
   "cult": 0,
   "curve": {
    "1": 4,
@@ -92,6 +95,11 @@
   "ramp": 0,
   "rocks": 0,
   "sol": 0,
+  "spell_colors": {
+   "B": 5,
+   "U": 7,
+   "W": 1
+  },
   "tapped": 0,
   "value": 0
  },

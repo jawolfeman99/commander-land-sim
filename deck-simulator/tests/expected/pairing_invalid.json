@@ -58,6 +58,10 @@
    "Atraxa, Praetors' Voice",
    "Niv-Mizzet, Parun"
   ],
+  "commander_pips": [
+   "UUURRR",
+   "GWUB"
+  ],
   "cult": 0,
   "curve": {},
   "dorks": 0,
@@ -80,6 +84,13 @@
   "ramp": 2,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "B": 0,
+   "G": 0,
+   "R": 0,
+   "U": 0,
+   "W": 0
+  },
   "tapped": 0,
   "value": 0
  },

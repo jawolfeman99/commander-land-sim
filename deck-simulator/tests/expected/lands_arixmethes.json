@@ -150,6 +150,9 @@
   "commander_names": [
    "Arixmethes, Slumbering Isle"
   ],
+  "commander_pips": [
+   "GU"
+  ],
   "cult": 0,
   "curve": {
    "1": 5,
@@ -176,6 +179,10 @@
   "ramp": 2,
   "rocks": 0,
   "sol": 1,
+  "spell_colors": {
+   "G": 13,
+   "U": 3
+  },
   "tapped": 18,
   "value": 0
  },

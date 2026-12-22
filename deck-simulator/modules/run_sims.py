@@ -62,6 +62,7 @@ QUESTIONS: dict[str, sim_run.Question] = {
         video_decks.COMMANDER_TURN,
         video_decks.THINNING,
         video_hands.MISSING_COLOR,
+        video_decks.FIXING,
     )
 }
 SIMS = list(QUESTIONS)
@@ -471,8 +472,8 @@ def _note_mix(run: sim_run.SimRun) -> None:
         return
     curve = sim_run.load("curve", "curve")
     run.log(
-        f"Note: slow-hand, solring, tapped, five-lands and missing-color "
-        f"play at most {len(curve.RAMP_ORDER)} ramp and "
+        f"Note: slow-hand, solring, tapped, five-lands, missing-color and "
+        f"colors play at most {len(curve.RAMP_ORDER)} ramp and "
         f"{len(curve.DRAW_ORDER)} draw cards; your deck has "
         f"{deck['ramp']} and {deck['draw']}, so they play {run.mix_ramp} "
         f"and {run.mix_draw}."

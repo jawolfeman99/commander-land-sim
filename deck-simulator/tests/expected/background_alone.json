@@ -43,6 +43,9 @@
   "commander_names": [
    "Agent of the Iron Throne"
   ],
+  "commander_pips": [
+   "B"
+  ],
   "cult": 0,
   "curve": {},
   "dorks": 0,
@@ -60,6 +63,9 @@
   "ramp": 2,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "B": 0
+  },
   "tapped": 0,
   "value": 0
  },

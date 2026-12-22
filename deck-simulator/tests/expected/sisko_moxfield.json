@@ -154,6 +154,9 @@
   "commander_names": [
    "Captain Benjamin Sisko"
   ],
+  "commander_pips": [
+   "W"
+  ],
   "cult": 0,
   "curve": {
    "1": 6,
@@ -196,6 +199,13 @@
   "ramp": 11,
   "rocks": 4,
   "sol": 1,
+  "spell_colors": {
+   "B": 7,
+   "G": 16,
+   "R": 13,
+   "U": 9,
+   "W": 20
+  },
   "tapped": 7,
   "value": 0
  },

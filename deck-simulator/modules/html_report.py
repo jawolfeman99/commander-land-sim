@@ -127,6 +127,7 @@ pre { background: var(--soft); border-radius: 6px; overflow-x: auto;
 # health check covers how much your deck gets done).
 ADVICE_SIMS = [
     "land-sweep",
+    "colors",
     "best-change",
     "ramp",
     "card-draw",
@@ -138,6 +139,7 @@ ADVICE_SIMS = [
 TOPICS = {
     "your-deck": ("how much your deck gets done", "How your games go"),
     "land-sweep": ("land count", "Lands"),
+    "colors": ("your colors", "Your colors"),
     "best-change": ("one-card swaps", "One-card swaps"),
     "ramp": ("ramp", "Ramp and card draw"),
     "card-draw": ("card draw", "Ramp and card draw"),
@@ -217,6 +219,13 @@ GLOSSARY = [
         "Tapped land",
         "A land that enters the battlefield tapped, so it gives no mana "
         "the turn you play it.",
+    ),
+    (
+        "Fixing",
+        "Lands and other cards that give you the right colors of mana: "
+        "Command Tower makes all of yours, Breeding Pool green or blue. "
+        "Without enough of it, you hold spells you have the mana for but "
+        "not the colors.",
     ),
     (
         "Fetch land",
@@ -304,6 +313,7 @@ def build(
     if by_folder:
         parts += _games_section(by_folder)
         parts += _lands_section(by_folder)
+        parts += _colors_section(by_folder)
         parts += _commander_section(by_folder)
         parts += _swaps_section(by_folder)
         parts += _ramp_draw_section(by_folder)
@@ -1173,6 +1183,79 @@ def _lands_section(rows: sim_rows.Rows) -> list[str]:
             ),
         ]
     return parts
+
+
+def _colors_section(rows: sim_rows.Rows) -> list[str]:
+    """Returns whether your lands make your colors well enough."""
+    details = sim_rows.details_of(rows).get("colors")
+    if not details:
+        return []
+    colors = details["colors"]
+    names = [advice.COLOR_NAMES[color].capitalize() for color in colors]
+    by_turn = details["colors_by_turn"]
+    turns = sorted(by_turn)
+    every = "both" if len(colors) == 2 else f"all {len(colors)}"
+    yours, perfect = details["yours"], details["perfect"]
+    commander = "Both commanders out" if details["pair"] else "Commander out"
+    return [
+        "<h2>Your colors</h2>",
+        *_verdict("colors", rows),
+        '<div class="charts2"><div>',
+        "<h3>Lands and cards of each color</h3>",
+        charts.grouped_bars(
+            "Lands that make each of your colors, and cards that need it",
+            names,
+            [
+                (
+                    "Lands that make it",
+                    [details["lands_by_color"][color] for color in colors],
+                ),
+                (
+                    "Cards that need it",
+                    [details["cards_by_color"][color] for color in colors],
+                ),
+            ],
+            lambda value: f"{value:.0f}",
+            y_label="Number of cards",
+            caption="A land or card of two colors counts for both",
+        ),
+        "</div><div>",
+        f"<h3>Can you make {every} of your colors?</h3>",
+        charts.bars(
+            f"Chance you can make {every} of your colors, by turn",
+            [f"by turn {turn}" for turn in turns],
+            [by_turn[turn] for turn in turns],
+            lambda value: f"{value:.0%}",
+            y_label=f"% of games with {every} colors",
+            caption="Counting lands, mana rocks and land ramp",
+        ),
+        "</div></div>",
+        f'<p class="note">{details["every"]} of your '
+        f"{_plural(details['lands'], 'land')} make {every} of your colors. "
+        "A color with many cards and few lands is the one to add lands for. "
+        "A fetch land counts for every color it can find. Lands that enter "
+        "tapped count as untapped here, since what that costs is measured "
+        "on its own.</p>",
+        charts.number_table(
+            ["", "Your lands", "If every land made every color"],
+            [
+                [
+                    "Mana spent by turn 8",
+                    f"{yours['spent_t1_t8']:.2f}",
+                    f"{perfect['spent_t1_t8']:.2f}",
+                ],
+                [
+                    f"{commander}, average turn",
+                    f"{yours['cmdr_turn']:.2f}",
+                    f"{perfect['cmdr_turn']:.2f}",
+                ],
+                [
+                    "Cards in hand on turn 5 you can't make the colors for",
+                    *(f"{stuck:.2f}" for stuck in details["stuck_t5"]),
+                ],
+            ],
+        ),
+    ]
 
 
 def _commander_section(rows: sim_rows.Rows) -> list[str]:

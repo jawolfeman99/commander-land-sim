@@ -44,6 +44,9 @@
   "commander_names": [
    "Westvale Abbey // Ormendahl, Profane Prince"
   ],
+  "commander_pips": [
+   ""
+  ],
   "cult": 0,
   "curve": {},
   "dorks": 0,
@@ -61,6 +64,9 @@
   "ramp": 3,
   "rocks": 2,
   "sol": 1,
+  "spell_colors": {
+   "B": 0
+  },
   "tapped": 0,
   "value": 0
  },

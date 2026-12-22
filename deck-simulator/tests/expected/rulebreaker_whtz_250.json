@@ -255,6 +255,9 @@
   "commander_names": [
    "Whtz, the Bibliophile"
   ],
+  "commander_pips": [
+   "WU"
+  ],
   "cult": 0,
   "curve": {
    "1": 10,
@@ -281,6 +284,10 @@
   "ramp": 9,
   "rocks": 8,
   "sol": 1,
+  "spell_colors": {
+   "U": 46,
+   "W": 39
+  },
   "tapped": 0,
   "value": 0
  },

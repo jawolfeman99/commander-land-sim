@@ -39,6 +39,9 @@
   "commander_names": [
    "Brisela, Voice of Nightmares"
   ],
+  "commander_pips": [
+   ""
+  ],
   "cult": 0,
   "curve": {},
   "dorks": 0,
@@ -54,6 +57,9 @@
   "ramp": 1,
   "rocks": 0,
   "sol": 1,
+  "spell_colors": {
+   "W": 0
+  },
   "tapped": 0,
   "value": 0
  },

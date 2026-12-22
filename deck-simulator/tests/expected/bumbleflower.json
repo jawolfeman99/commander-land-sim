@@ -146,6 +146,9 @@
   "commander_names": [
    "Ms. Bumbleflower"
   ],
+  "commander_pips": [
+   "GWU"
+  ],
   "cult": 0,
   "curve": {
    "1": 7,
@@ -177,6 +180,11 @@
   "ramp": 11,
   "rocks": 6,
   "sol": 1,
+  "spell_colors": {
+   "G": 25,
+   "U": 24,
+   "W": 17
+  },
   "tapped": 4,
   "value": 1
  },

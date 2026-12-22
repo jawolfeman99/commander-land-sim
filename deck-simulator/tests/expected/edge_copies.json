@@ -71,6 +71,9 @@
   "commander_names": [
    "Kardur, Doomscourge"
   ],
+  "commander_pips": [
+   "BR"
+  ],
   "cult": 0,
   "curve": {
    "2": 8,
@@ -94,6 +97,10 @@
   "ramp": 5,
   "rocks": 3,
   "sol": 2,
+  "spell_colors": {
+   "B": 40,
+   "R": 8
+  },
   "tapped": 0,
   "value": 0
  },

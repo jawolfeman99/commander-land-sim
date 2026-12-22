@@ -9,6 +9,7 @@ from typing import Any
 import analyze
 from modules import (
     cardsort,
+    cardtext,
     classify,
     health,
     plans,
@@ -30,7 +31,9 @@ def played_rows() -> dict[str, sim_rows.Row]:
     deck = support.deck_profile(
         colors="GU",
         commander_colors=["GU"],
+        commander_pips=["GU"],
         land_colors={"GU": 6, "G": 15, "U": 14, "": 1},
+        spell_colors={"G": 40, "U": 20},
         cards=99,
     )
     rows = run_sims.run_all(
@@ -136,6 +139,115 @@ def check_whole_deck() -> int:
             refused = True
         checks.append((f"--as {bad!r} refused", refused))
     return support.tally("whole deck", checks)
+
+
+def check_fixing() -> int:
+    """Checks the colors question: your lands against perfect ones.
+
+    The video's own lands, listed one by one, play the video's own games.
+    Lands that all make every color cost nothing, and fewer of them cost
+    more. The perfect deck's Rampant Growths still find a land, so it never
+    loses to a deck of basics. A commander pays its own cost, not one mana
+    of each of its colors, which a 3-mana five-color one couldn't.
+    """
+    sim_run.load("curve", "curve")
+    fixing = sim_run.load("colors", "fixing")
+    listed = [
+        card[2]
+        for card in fixing.make_deck(colors="GUR", duals=6)
+        if fixing.is_land(card)
+    ]
+    video, same = (
+        fixing.deck_test(colors="GUR", duals=6, games=150, land_list=lands)
+        for lands in (None, listed)
+    )
+
+    def play(**changes: Any) -> sim_rows.Row:
+        """Asks the question of a changed deck."""
+        return run_sims.run_all(
+            support.deck_profile(**changes),
+            400,
+            ["colors"],
+            lambda _: None,
+            batches=1,
+        )[0]
+
+    def cost(lands: dict[str, int], **changes: Any) -> float:
+        """Returns the mana by turn 8 these lands' colors cost."""
+        colors = "".join(color for color in "WUBRG" if color in "".join(lands))
+        row = play(
+            **{
+                "colors": colors,
+                "commander_pips": [colors],
+                "land_colors": lands,
+                "spell_colors": dict.fromkeys(colors, 20),
+                "commander": 5,
+            }
+            | changes
+        )
+        return -float(row["value"])
+
+    perfect = cost({"UG": 36})
+    some, none = cost({"UG": 12, "U": 12, "G": 12}), cost({"U": 18, "G": 18})
+    ramped = cost({"U": 18, "G": 18}, growth=8, cult=6, ramp=20)
+    no_green = cost({"W": 18, "B": 18})
+    five = dict.fromkeys("WUBRG", 7) | {"WUBRG": 1}
+    cheap = play(
+        colors="WUBRG", commander_pips=["W"], land_colors=five, commander=3
+    )
+    pair = play(
+        colors="URG",
+        commander=5,
+        commander_costs=[3, 5],
+        commander_pips=["RG", "U"],
+        land_colors={"U": 12, "R": 12, "G": 12},
+    )
+    cards = {
+        "{2}{G}{G}": ["G", "G"],
+        "{1}{W/U}": ["WU"],
+        "{2/W}{G/P}": ["G"],
+        "{X}{G/U/P}": ["GU"],
+        "{5}": [],
+    }
+    checks = [
+        ("the video's lands, listed, play its games", video == same),
+        (
+            "spells split by weight",
+            fixing.weighted_split(5, "GU", [3, 1]) == list("GGGGU"),
+        ),
+        (f"perfect lands cost nothing: {perfect:.2f}", abs(perfect) < 0.05),
+        (
+            f"fewer lands of two colors cost more: {some:.2f}, {none:.2f}",
+            0 < some < none,
+        ),
+        (f"land search finds lands in both: {ramped:.2f}", ramped > 0),
+        (f"a deck without green: {no_green:.2f}", no_green > 0),
+        (
+            f"a cheap five-color commander: {cheap['answer']}",
+            "commander turn" in cheap["answer"],
+        ),
+        (
+            f"two commanders: {pair['answer']}",
+            "both commanders out turn" in pair["answer"],
+        ),
+        ("one color: skipped", "skipped" in play(colors="G")["answer"]),
+        (
+            "a hybrid symbol is paid by the color more lands make",
+            classify.pay_with(["WU", "G"], "WUG", {"WG": 9, "U": 8}) == "WG",
+        ),
+        (
+            "a color that isn't the deck's is left out",
+            classify.pay_with(["R", "G"], "UG", {"UG": 36}) == "G",
+        ),
+    ]
+    checks += [
+        (
+            f"{mana_cost} needs {needs}",
+            cardtext.pips({"mana_cost": mana_cost}) == needs,
+        )
+        for mana_cost, needs in cards.items()
+    ]
+    return support.tally("fixing", checks)
 
 
 def plan_cards(changes: whole_deck.Changes) -> int:

@@ -40,6 +40,9 @@
   "commander_names": [
    "Esika's Chariot"
   ],
+  "commander_pips": [
+   "G"
+  ],
   "cult": 0,
   "curve": {},
   "dorks": 0,
@@ -55,6 +58,9 @@
   "ramp": 2,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "G": 0
+  },
   "tapped": 0,
   "value": 0
  },

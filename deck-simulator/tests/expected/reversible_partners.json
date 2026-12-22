@@ -56,6 +56,10 @@
    "Zndrsplt, Eye of Wisdom",
    "Okaun, Eye of Chaos"
   ],
+  "commander_pips": [
+   "U",
+   "R"
+  ],
   "cult": 0,
   "curve": {
    "4": 2
@@ -73,6 +77,10 @@
   "ramp": 1,
   "rocks": 0,
   "sol": 1,
+  "spell_colors": {
+   "R": 1,
+   "U": 0
+  },
   "tapped": 0,
   "value": 0
  },

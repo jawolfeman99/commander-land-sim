@@ -58,6 +58,7 @@
   "commander_costs": [],
   "commander_known": false,
   "commander_names": [],
+  "commander_pips": [],
   "cult": 1,
   "curve": {
    "1": 3,
@@ -80,6 +81,7 @@
   "ramp": 2,
   "rocks": 1,
   "sol": 0,
+  "spell_colors": {},
   "tapped": 0,
   "value": 0
  },

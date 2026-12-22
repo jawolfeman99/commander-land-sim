@@ -153,6 +153,9 @@
   "commander_names": [
    "Prosper, Tome-Bound"
   ],
+  "commander_pips": [
+   "BR"
+  ],
   "cult": 0,
   "curve": {
    "1": 5,
@@ -181,6 +184,10 @@
   "ramp": 7,
   "rocks": 6,
   "sol": 1,
+  "spell_colors": {
+   "B": 26,
+   "R": 28
+  },
   "tapped": 2,
   "value": 0
  },

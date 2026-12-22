@@ -67,7 +67,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    find the one that helps most. The fourth, `plan` (`modules/plans.py`), plays about 50 plans of up to 4 card changes and keeps the one
    that brings the deck's vital signs (`modules/health.py`) closest to healthy; it plays a quarter of the games,
    since it plays so many decks. The rest ask each video's question: `modules/video_decks.py` has the ones about whole
-   games, `modules/video_hands.py` the opening hands.
+   games, `modules/video_hands.py` the opening hands. The colors question plays your real lands next to the same
+   deck whose lands all make every color; since any land then pays for anything, that second deck is played as a
+   one-color deck, with the same basics for Rampant Growth to find.
 7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
    Each sim's row carries its `details` (its numbers for the charts; left out of `sims.csv`). `modules/sim_rows.py` says
    what each sim's are, so a misspelled name fails the type check instead of a report. `modules/advice.py`

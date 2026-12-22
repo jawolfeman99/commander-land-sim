@@ -72,6 +72,10 @@
    "Jaheira, Friend of the Forest",
    "Agent of the Iron Throne"
   ],
+  "commander_pips": [
+   "G",
+   "B"
+  ],
   "cult": 1,
   "curve": {
    "2": 1,
@@ -95,6 +99,10 @@
   "ramp": 7,
   "rocks": 2,
   "sol": 1,
+  "spell_colors": {
+   "B": 3,
+   "G": 8
+  },
   "tapped": 1,
   "value": 0
  },

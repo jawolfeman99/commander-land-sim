@@ -134,6 +134,9 @@
   "commander_names": [
    "Tovolar, Dire Overlord // Tovolar, the Midnight Scourge"
   ],
+  "commander_pips": [
+   "RG"
+  ],
   "cult": 2,
   "curve": {
    "1": 2,
@@ -162,6 +165,10 @@
   "ramp": 9,
   "rocks": 2,
   "sol": 1,
+  "spell_colors": {
+   "G": 48,
+   "R": 19
+  },
   "tapped": 4,
   "value": 0
  },

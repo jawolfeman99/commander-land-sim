@@ -57,6 +57,9 @@
   "commander_names": [
    "Grizzlegom, Hurloon Hero"
   ],
+  "commander_pips": [
+   "RG"
+  ],
   "cult": 1,
   "curve": {
    "1": 1,
@@ -80,6 +83,10 @@
   "ramp": 2,
   "rocks": 0,
   "sol": 0,
+  "spell_colors": {
+   "G": 2,
+   "R": 1
+  },
   "tapped": 0,
   "value": 0
  },

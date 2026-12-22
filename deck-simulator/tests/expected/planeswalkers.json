@@ -63,6 +63,9 @@
   "commander_names": [
    "Grist, the Hunger Tide"
   ],
+  "commander_pips": [
+   "BG"
+  ],
   "cult": 0,
   "curve": {
    "3": 1,
@@ -81,6 +84,10 @@
   "ramp": 0,
   "rocks": 0,
   "sol": 0,
+  "spell_colors": {
+   "B": 3,
+   "G": 2
+  },
   "tapped": 0,
   "value": 0
  },

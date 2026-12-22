@@ -62,6 +62,9 @@
   "commander_names": [
    "Niv-Mizzet, Parun"
   ],
+  "commander_pips": [
+   "UUURRR"
+  ],
   "cult": 0,
   "curve": {
    "1": 1,
@@ -84,6 +87,10 @@
   "ramp": 3,
   "rocks": 2,
   "sol": 1,
+  "spell_colors": {
+   "R": 3,
+   "U": 5
+  },
   "tapped": 0,
   "value": 0
  },

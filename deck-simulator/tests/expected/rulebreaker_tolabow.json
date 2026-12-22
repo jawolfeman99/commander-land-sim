@@ -53,6 +53,9 @@
   "commander_names": [
    "Tolabow, Loch Rascal"
   ],
+  "commander_pips": [
+   "UU"
+  ],
   "cult": 0,
   "curve": {
    "1": 2,
@@ -76,6 +79,9 @@
   "ramp": 0,
   "rocks": 0,
   "sol": 0,
+  "spell_colors": {
+   "U": 3
+  },
   "tapped": 0,
   "value": 0
  },

@@ -147,6 +147,9 @@
   "commander_names": [
    "Laughing Jasper Flint"
   ],
+  "commander_pips": [
+   "BR"
+  ],
   "cult": 0,
   "curve": {
    "1": 5,
@@ -175,6 +178,10 @@
   "ramp": 7,
   "rocks": 6,
   "sol": 1,
+  "spell_colors": {
+   "B": 27,
+   "R": 29
+  },
   "tapped": 2,
   "value": 0
  },

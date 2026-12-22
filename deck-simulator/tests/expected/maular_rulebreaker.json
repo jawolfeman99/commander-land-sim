@@ -132,6 +132,9 @@
   "commander_names": [
    "Maular, the Next Evolution"
   ],
+  "commander_pips": [
+   "GG"
+  ],
   "cult": 4,
   "curve": {
    "1": 1,
@@ -159,6 +162,9 @@
   "ramp": 14,
   "rocks": 3,
   "sol": 1,
+  "spell_colors": {
+   "G": 51
+  },
   "tapped": 2,
   "value": 0
  },

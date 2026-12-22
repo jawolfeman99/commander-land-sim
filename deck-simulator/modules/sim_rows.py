@@ -315,6 +315,36 @@ class TappedDetails(TypedDict):
     all_untapped: GameStats
 
 
+class FixingDetails(TypedDict):
+    """colors: your lands next to lands that all make every color.
+
+    Attributes:
+        colors: Your deck's colors, such as "GU".
+        lands: How many lands it plays.
+        every: How many of them make every one of your colors.
+        lands_by_color: {color: the lands that make it}.
+        cards_by_color: {color: the nonland cards that need it}.
+        pair: Whether it has two commanders; the commander's turn is then
+            the turn both are out.
+        yours: How your deck plays.
+        perfect: How it plays if every land makes every color.
+        stuck_t5: Cards in hand on turn 5 that you can't make the colors
+            for (your lands, perfect ones).
+        colors_by_turn: {turn: the chance you can make all your colors}.
+    """
+
+    colors: str
+    lands: int
+    every: int
+    lands_by_color: dict[str, int]
+    cards_by_color: dict[str, int]
+    pair: bool
+    yours: GameStats
+    perfect: GameStats
+    stuck_t5: tuple[float, float]
+    colors_by_turn: dict[int, float]
+
+
 class CommanderDetails(TypedDict):
     """bonus-01: when your commander comes down, colors counted.
 
@@ -350,6 +380,7 @@ Details = (
     | CardDrawDetails
     | CurveDetails
     | TappedDetails
+    | FixingDetails
     | CommanderDetails
     | ThinningDetails
 )
@@ -378,6 +409,7 @@ AllDetails = TypedDict(
         "bonus-01": CommanderDetails,
         "bonus-04": ThinningDetails,
         "missing-color": MissingColorDetails,
+        "colors": FixingDetails,
     },
     total=False,
 )

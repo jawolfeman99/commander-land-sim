@@ -31,7 +31,8 @@ Sorted = dict[str, Any]
 
 # One line of the deck as build() sorts it: classify_card's answer plus
 # "name" (Scryfall's), "listed_as" (as in the list), "qty", "mv",
-# "card_colors", "not_modeled" and, for lands, "makes" (land_colors).
+# "card_colors", "pips" (see pips), "not_modeled" and, for lands, "makes"
+# (land_colors).
 Entry = dict[str, Any]
 
 
@@ -309,6 +310,25 @@ def cost_value(mana_cost: str | None) -> int:
         elif first not in ("X", "Y", "Z"):
             total += 1
     return total
+
+
+# A colored mana symbol: {G}, hybrid ({G/U}) or Phyrexian ({G/P}). Not {2/W},
+# which any two mana pay for.
+COLORED_SYMBOL = re.compile(r"\{([WUBRG])(?:/([WUBRG]))?(?:/P)?\}")
+
+
+def pips(card: Card) -> list[str]:
+    """Returns the colors that pay for each colored symbol in a card's cost.
+
+    ["G", "G"] for {2}{G}{G}, and ["WU"] for {1}{W/U}: either color pays. A
+    card with two faces or halves is read by its first.
+    """
+    cost = (
+        card["faces"][0]["mana_cost"]
+        if card.get("faces")
+        else card["mana_cost"]
+    )
+    return ["".join(found) for found in COLORED_SYMBOL.findall(cost or "")]
 
 
 # An X spell (Walking Ballista, Endless One) is cast for about 3 more.

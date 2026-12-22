@@ -119,11 +119,16 @@ class Profile(_Counts, total=False):
         commander_costs: Their mana values, cheapest first.
         commander_colors: Their colors, in the order they're cast (costlier
             first): the missing color sim pays one pip of each.
+        commander_pips: The colored mana each one's cost asks for, in the
+            same order: ["WUBRG"] for The Ur-Dragon, ["W"] for Sisay,
+            Weatherlight Captain (see pay_with).
         commander_ability: What they do once cast.
         commander_ability_notes: The same in words, for the report.
         colors: Your colors (the commanders' color identity), such as "GU".
         land_colors: How many lands make which of them:
             {"GU": 6, "G": 15, "U": 14, "": 1}.
+        spell_colors: How many nonland cards need each of your colors:
+            {"G": 30, "U": 21}. A gold card counts for each of its colors.
         fitted_from: The deck's own card count, if fit_to scaled it.
     """
 
@@ -131,10 +136,12 @@ class Profile(_Counts, total=False):
     commander_names: list[str]
     commander_costs: list[int]
     commander_colors: list[str]
+    commander_pips: list[str]
     commander_ability: abilities.CommanderAbility
     commander_ability_notes: list[str]
     colors: str
     land_colors: dict[str, int]
+    spell_colors: dict[str, int]
     fitted_from: int
 
 
@@ -170,6 +177,7 @@ def build(
                 "qty": quantity,
                 "mv": cardtext.card_mana_value(card),
                 "card_colors": card.get("color_identity", []),
+                "pips": cardtext.pips(card),
             }
             entry.update(cardsort.classify_card(card))
             spec = overrides.get(name.lower()) or overrides.get(
@@ -225,6 +233,45 @@ def lands_by_color(lands: list[Entry], colors: str) -> dict[str, int]:
     return counts
 
 
+def pay_with(pips: list[str], colors: str, land_colors: dict[str, int]) -> str:
+    """Picks the color of yours that pays for each colored symbol.
+
+    Args:
+        pips: The colors that pay for each symbol (cardtext.pips).
+        colors: The deck's colors. A symbol of another color is left out.
+        land_colors: The deck's lands by the colors they make
+            (lands_by_color). A hybrid symbol is paid with whichever of its
+            colors more of them make.
+    """
+    lands_for = {
+        color: sum(n for made, n in land_colors.items() if color in made)
+        for color in colors
+    }
+    choices = [[color for color in pip if color in colors] for pip in pips]
+    return "".join(
+        max(choice, key=lambda color: lands_for[color])
+        for choice in choices
+        if choice
+    )
+
+
+def spells_by_color(
+    spells: list[Entry], colors: str, land_colors: dict[str, int]
+) -> dict[str, int]:
+    """Counts the cards that need each of the deck's colors.
+
+    Args:
+        spells: The deck's nonland entries.
+        colors: The deck's colors.
+        land_colors: Its lands by the colors they make (see pay_with).
+    """
+    counts = dict.fromkeys(colors, 0)
+    for entry in spells:
+        for color in set(pay_with(entry.get("pips", []), colors, land_colors)):
+            counts[color] += entry["qty"]
+    return counts
+
+
 def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
     """Counts the deck by kind: what run_sims.run_all reads.
 
@@ -262,6 +309,8 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         for color in land_cards.WUBRG
         if any(color in card["color_identity"] for card in commander_cards)
     )
+    land_colors = lands_by_color(lands, colors)
+    spells = [entry for entry in entries if entry["kind"] != "land"]
     ability, ability_notes = abilities.commander_ability(commander_cards)
     deck: Profile = {
         "cards": sum(entry["qty"] for entry in entries),
@@ -296,11 +345,16 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
             )
             for card in abilities.cast_order(commander_cards)
         ],
+        "commander_pips": [
+            pay_with(cardtext.pips(card), colors, land_colors)
+            for card in abilities.cast_order(commander_cards)
+        ],
         "pips": max(1, colored_pips),
         "commander_ability": ability,
         "commander_ability_notes": ability_notes,
         "colors": colors,
-        "land_colors": lands_by_color(lands, colors),
+        "land_colors": land_colors,
+        "spell_colors": spells_by_color(spells, colors, land_colors),
         "ramp": 0,
         "draw": 0,
     }

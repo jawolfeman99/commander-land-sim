@@ -10,7 +10,7 @@ videos' published numbers used the old "next land" search (see
 random_search_check.md); five-lands and bonus-04 search at random already.
 """
 
-from modules import classify, sim_rows, sim_run
+from modules import classify, sim_rows, sim_run, video_hands
 
 
 def _run_landsim(run: sim_run.SimRun) -> None:
@@ -348,4 +348,125 @@ THINNING = sim_run.Question(
     "bonus-04",
     "Do your land-fetching lands thin the deck enough to matter?",
     _run_thinning,
+)
+
+
+def _all_one_color(land_list: list[str]) -> list[str]:
+    """Turns a deck's lands into ones that all make every color.
+
+    When any land pays for anything, a deck plays like a one-color deck, so
+    every land here makes "G" and the deck is all green. Land search
+    (Rampant Growth) only takes lands that make one color, the basics: "GG"
+    is a land that makes green too but that it can't find, so it finds a
+    land exactly as often as in your deck. With every land making every
+    color outright it would find none, and the perfect deck would lose.
+    """
+    return ["G" if len(made) == 1 else "GG" for made in land_list]
+
+
+def _run_fixing(run: sim_run.SimRun) -> None:
+    """Video 11: your lands' colors against lands that all make every color.
+
+    Both decks play the same shuffles with your spells' colors (how many
+    cards need each) and your commander's own cost. Every land counts as
+    untapped in both, so the gap is what the colors alone cost: the tapped
+    question has the rest. As in the missing color sim, a fetch land makes
+    any color it can find, your commander's ability isn't in it, and draw and
+    a green deck's ramp are the typical mix. A deck without green has no
+    Rampant Growth to find its colors: its ramp is all mana rocks.
+    """
+    deck = run.deck
+    sim = run.load("colors", "fixing")
+    colors = deck["colors"]
+    setup = video_hands.colored_lands(deck)
+    land_list = setup["land_list"]
+    needs = deck.get("spell_colors") or {}
+    split: list[float] = [needs.get(color, 0) for color in colors]
+    if not any(split):
+        split = setup["split"]
+    main = colors[split.index(max(split))]
+    # Without real costs, one mana of each color as in the video.
+    pips = deck.get("commander_pips") or [colors[: deck["commander"]]]
+    pair = classify.is_pair(deck) and len(pips) > 1
+    partner_cost = min(deck["commander_costs"]) if pair else 0
+    sol = min(1, deck["sol"], run.mix_ramp)
+    # The video's rocks_for_lands takes them out of the lands it's given.
+    rocks = 0 if "G" in colors else run.mix_ramp - sol
+    settings = {
+        "lands": deck["lands"] + rocks,
+        "rocks_for_lands": rocks,
+        "ramp": run.mix_ramp if "G" in colors else sol,
+        "draw": run.mix_draw,
+        "avg": deck["avg"],
+        "commander": deck["commander"],
+        "games": run.games,
+    }
+    yours = sim.deck_test(
+        colors=colors,
+        land_list=land_list,
+        split=split,
+        # The video's draw is blue; a deck without blue draws in its main
+        # color.
+        draw_color="U" if "U" in colors else main,
+        cmdr_colors=pips[0],
+        partner=(partner_cost, pips[1]) if pair else None,
+        **settings,
+    )
+    perfect = sim.deck_test(
+        colors="G",
+        land_list=_all_one_color(land_list),
+        cmdr_colors="G" * len(pips[0]),
+        partner=(partner_cost, "G" * len(pips[1])) if pair else None,
+        **settings,
+    )
+    lands_by_color = {
+        color: sum(color in made for made in land_list) for color in colors
+    }
+    run.add_row(
+        "colors",
+        "Does your mana base fix your colors well enough?",
+        f"mana spent T1-8 {yours['spent_t1_t8']:.1f} vs "
+        f"{perfect['spent_t1_t8']:.1f} if every land made every color; "
+        f"{'both commanders out' if pair else 'commander'} turn "
+        f"{yours['cmdr_turn']:.2f} vs {perfect['cmdr_turn']:.2f}; "
+        f"{'both' if len(colors) == 2 else f'all {len(colors)}'} colors by T4 "
+        f"{yours['colors_by_t4']:.0%}; lands that make each color: "
+        + ", ".join(
+            f"{color} {count}" for color, count in lands_by_color.items()
+        ),
+        yours["spent_t1_t8"] - perfect["spent_t1_t8"],
+        value_label="mana spent T1-8, your lands minus lands that make "
+        "every color",
+        details=sim_rows.FixingDetails(
+            colors=colors,
+            lands=deck["lands"],
+            every=setup["duals"],
+            lands_by_color=lands_by_color,
+            cards_by_color={color: needs.get(color, 0) for color in colors},
+            pair=pair,
+            yours=sim_rows.game_stats(yours),
+            perfect=sim_rows.game_stats(perfect),
+            stuck_t5=(yours["color_stuck_t5"], perfect["color_stuck_t5"]),
+            colors_by_turn={
+                turn: yours[f"colors_by_t{turn}"] for turn in (2, 3, 4, 5, 6)
+            },
+        ),
+    )
+
+
+def _needs_two_colors(deck: classify.Profile) -> str:
+    """Says why there are no colors to fix, or ""."""
+    if len(deck.get("colors", "")) < 2:
+        return (
+            "your commander has fewer than two colors, so there are no "
+            "colors to fix"
+        )
+    return ""
+
+
+FIXING = sim_run.Question(
+    "colors",
+    "Does your mana base fix your colors well enough?",
+    _run_fixing,
+    needs=_needs_two_colors,
 )

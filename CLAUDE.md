@@ -63,7 +63,7 @@ rules: root `landsim.py`, `two-land-hand/twoland.py`, `ramp/ramp.py`, `card-draw
 `curve/curve.py` is the shared engine (`build_deck`, `keep_rule`, `mulligan`, `bottom_cards`, `play`, `Tally`,
 `deck_test`, `ramp_mix`/`draw_mix`/`curve_for`). Later folders (`slow-hand`, `solring`, `tapped`, `five-lands`,
 `bonus-01-*`, `bonus-03-*`, `bonus-04-*`, `missing-color`, `colors`) import it with `sys.path.insert(0, "../curve")`; `solring` also imports
-from `slow-hand/slowhand.py`, and `colors/fixing.py` (episode 11, no row in `analyze.py` yet) plays its games with
+from `slow-hand/slowhand.py`, and `colors/fixing.py` (episode 11) plays its games with
 `missing-color/colorsim.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
@@ -152,7 +152,12 @@ lands, making spells cheaper, its own affinity) is named in the same notes, from
 `notes.own_discount`, but changes no game. The missing-color sim gets the deck's real lands:
 `land_cards.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
 into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=...)` (opt-in) uses them in place of
-the video's duals-and-basics split. The classifier's rules are heuristics, and a fix for one card has broken others:
+the video's duals-and-basics split. The `colors` question (`video_decks.FIXING`) asks whether those lands fix the deck's
+colors: `fixing.deck_test` (opt-in `land_list=`, `split=`, `partner=`) plays them next to lands that all make every color.
+That perfect deck is played as a one-color deck (`video_decks._all_one_color`), because `colorsim`'s land search only
+takes one-color lands: give every land all the colors and Rampant Growth finds nothing, and the perfect deck loses. It
+uses the profile's `spell_colors` (how many cards need each color) and `commander_pips` (the commander's real colored
+cost: Sisay needs one white, not one of each color), both read by `cardtext.pips` and `classify.pay_with`. The classifier's rules are heuristics, and a fix for one card has broken others:
 `tests/check.py` replays the test decks in `tests/decks/` offline (card data in `tests/cards.json`)
 against `tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
 new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`

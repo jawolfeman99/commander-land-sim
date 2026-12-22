@@ -56,6 +56,9 @@
   "commander_names": [
    "Kenrith, the Returned King"
   ],
+  "commander_pips": [
+   "W"
+  ],
   "cult": 0,
   "curve": {
    "1": 1
@@ -80,6 +83,13 @@
   "ramp": 4,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "B": 1,
+   "G": 2,
+   "R": 0,
+   "U": 0,
+   "W": 1
+  },
   "tapped": 0,
   "value": 0
  },

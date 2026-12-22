@@ -52,6 +52,9 @@
   "commander_names": [
    "The Everforger"
   ],
+  "commander_pips": [
+   ""
+  ],
   "cult": 0,
   "curve": {
    "2": 2,
@@ -73,6 +76,7 @@
   "ramp": 2,
   "rocks": 0,
   "sol": 1,
+  "spell_colors": {},
   "tapped": 0,
   "value": 0
  },

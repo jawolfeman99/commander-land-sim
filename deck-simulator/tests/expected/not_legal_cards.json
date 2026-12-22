@@ -50,6 +50,9 @@
   "commander_names": [
    "Goramou the Coral-Taken"
   ],
+  "commander_pips": [
+   "RG"
+  ],
   "cult": 0,
   "curve": {
    "4": 1,
@@ -70,6 +73,10 @@
   "ramp": 2,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "G": 0,
+   "R": 0
+  },
   "tapped": 0,
   "value": 0
  },

@@ -125,6 +125,9 @@
   "commander_names": [
    "Kratos, God of War"
   ],
+  "commander_pips": [
+   "RRR"
+  ],
   "cult": 0,
   "curve": {
    "1": 6,
@@ -151,6 +154,9 @@
   "ramp": 4,
   "rocks": 3,
   "sol": 1,
+  "spell_colors": {
+   "R": 45
+  },
   "tapped": 1,
   "value": 0
  },

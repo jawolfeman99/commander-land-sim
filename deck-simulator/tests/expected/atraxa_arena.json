@@ -149,6 +149,9 @@
   "commander_names": [
    "Atraxa, Praetors' Voice"
   ],
+  "commander_pips": [
+   "GWUB"
+  ],
   "cult": 2,
   "curve": {
    "1": 3,
@@ -189,6 +192,12 @@
   "ramp": 13,
   "rocks": 4,
   "sol": 1,
+  "spell_colors": {
+   "B": 5,
+   "G": 28,
+   "U": 15,
+   "W": 8
+  },
   "tapped": 8,
   "value": 2
  },

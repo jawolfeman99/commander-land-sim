@@ -169,6 +169,10 @@
    "Tymna the Weaver",
    "Kraum, Ludevic's Opus"
   ],
+  "commander_pips": [
+   "UR",
+   "WB"
+  ],
   "cult": 0,
   "curve": {
    "1": 9,
@@ -200,6 +204,12 @@
   "ramp": 10,
   "rocks": 7,
   "sol": 2,
+  "spell_colors": {
+   "B": 5,
+   "R": 4,
+   "U": 6,
+   "W": 1
+  },
   "tapped": 0,
   "value": 0
  },

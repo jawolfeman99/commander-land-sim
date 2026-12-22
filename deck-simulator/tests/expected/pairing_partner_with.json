@@ -56,6 +56,10 @@
    "Pir, Imaginative Rascal",
    "Toothy, Imaginary Friend"
   ],
+  "commander_pips": [
+   "U",
+   "G"
+  ],
   "cult": 0,
   "curve": {},
   "dorks": 0,
@@ -75,6 +79,10 @@
   "ramp": 2,
   "rocks": 1,
   "sol": 1,
+  "spell_colors": {
+   "G": 0,
+   "U": 0
+  },
   "tapped": 0,
   "value": 0
  },

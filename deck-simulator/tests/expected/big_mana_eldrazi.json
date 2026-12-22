@@ -99,6 +99,9 @@
   "commander_names": [
    "Zhulodok, Void Gorger"
   ],
+  "commander_pips": [
+   ""
+  ],
   "cult": 0,
   "curve": {
    "2": 1,
@@ -122,6 +125,7 @@
   "ramp": 5,
   "rocks": 4,
   "sol": 1,
+  "spell_colors": {},
   "tapped": 0,
   "value": 0
  },

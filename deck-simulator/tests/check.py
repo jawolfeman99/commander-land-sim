@@ -61,6 +61,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "failures": program.check_failure_paths,
     "rows": sims.check_rows,
     "whole-deck": sims.check_whole_deck,
+    "fixing": sims.check_fixing,
     "same": program.check_same_everywhere,
     "overrides": cards.check_overrides,
     "releases": card_data.check_release_dates,
