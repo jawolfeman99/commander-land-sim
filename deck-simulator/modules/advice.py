@@ -1,7 +1,7 @@
 """Turns the sims' numbers into plain-language verdicts for report.html.
 
-Each sim's row (run_sims.SimRun.add_row) carries the numbers behind its
-answer in row["details"]. One function per sim reads them and says, in
+Each sim's row carries the numbers behind its answer (sim_rows.Details).
+One function per sim reads them and says, in
 words a new player can follow, what they mean for this deck and whether
 anything is worth changing. A difference counts only when it's bigger than
 its margin of error (or, for a single run with no margin, than a small
@@ -14,7 +14,9 @@ Typical use:
 """
 
 from collections.abc import Callable
-from typing import Any, TypedDict
+from typing import TypedDict
+
+from modules import sim_rows
 
 # A finding's status, best news first in the page's colors: something to
 # try, something worth a look, something that looks good, too close to call.
@@ -59,10 +61,15 @@ class Finding(TypedDict):
     text: str
 
 
-Rows = dict[str, dict[str, Any]]
+# A row's margin of error, or "" with none.
+Margin = float | str
 
 
-def is_clear(difference: float, margin: object, small: float) -> bool:
+# Reads every sim's details (its own are there) and its margin of error.
+Verdict = Callable[[sim_rows.AllDetails, Margin], Finding]
+
+
+def is_clear(difference: float, margin: Margin, small: float) -> bool:
     """Says whether a difference is real and big enough to matter.
 
     Args:
@@ -72,9 +79,9 @@ def is_clear(difference: float, margin: object, small: float) -> bool:
     """
     if abs(difference) < small:
         return False
-    if isinstance(margin, (int, float)) and not isinstance(margin, bool):
-        return abs(difference) > margin
-    return True
+    if isinstance(margin, str):
+        return True
+    return abs(difference) > margin
 
 
 def _number(value: float) -> str:
@@ -83,17 +90,17 @@ def _number(value: float) -> str:
     return "0.00" if text == "-0.00" else text
 
 
-def how_sure(row: dict[str, Any]) -> str:
+def how_sure(row: sim_rows.Row) -> str:
     """Returns a sentence on how sure a row's key number is."""
-    value, margin = row.get("value"), row.get("margin")
-    if not isinstance(value, (int, float)) or isinstance(value, bool):
+    value, margin = row["value"], row["margin"]
+    if isinstance(value, str):
         return ""
     # The page calls the sims' "typical deck" the benchmark deck.
-    label = str(row.get("value_label") or "the key number").replace(
+    label = (row["value_label"] or "the key number").replace(
         "typical deck", "benchmark deck"
     )
-    if isinstance(margin, (int, float)) and not isinstance(margin, bool):
-        games = row.get("games")
+    if not isinstance(margin, str):
+        games = row["games"]
         played = f" over {games:,} games" if isinstance(games, int) else ""
         return (
             f"How sure: {label} came out {_number(value)}{played}, give or "
@@ -116,9 +123,10 @@ def _mana(value: float) -> str:
     return f"{value:.1f}"
 
 
-def _your_deck(row: dict[str, Any], rows: Rows) -> Finding:
+def _your_deck(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """How much your deck gets done next to the benchmark deck."""
-    yours, typical = row["details"]["yours"], row["details"]["typical"]
+    whole = details["your-deck"]
+    yours, typical = whole["yours"], whole["typical"]
     difference = yours["spent_t1_t8"] - typical["spent_t1_t8"]
     spent = (
         f"{_mana(yours['spent_t1_t8'])} mana on spells in your first 8 "
@@ -128,7 +136,7 @@ def _your_deck(row: dict[str, Any], rows: Rows) -> Finding:
         f" Your commander comes down on turn {yours['cmdr_turn']:.1f} on "
         f"average (benchmark: {typical['cmdr_turn']:.1f})."
     )
-    if not is_clear(difference, row.get("margin"), SMALL_MANA):
+    if not is_clear(difference, margin, SMALL_MANA):
         return _finding(
             GOOD,
             "Your deck keeps pace with the benchmark deck",
@@ -151,13 +159,13 @@ def _your_deck(row: dict[str, Any], rows: Rows) -> Finding:
     )
 
 
-def _land_sweep(row: dict[str, Any], rows: Rows) -> Finding:
+def _land_sweep(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """Whether a few more or fewer lands would help."""
-    details = row["details"]
-    lands, best, cost = details["lands"], details["best"], details["cost"]
-    by_lands = details["by_lands"]
+    sweep = details["land-sweep"]
+    lands, best, cost = sweep["lands"], sweep["best"], sweep["cost"]
+    by_lands = sweep["by_lands"]
     gain = by_lands[best]["spent_t1_t8"] - by_lands[lands]["spent_t1_t8"]
-    if best == lands or not is_clear(gain, row.get("margin"), SMALL_MANA):
+    if best == lands or not is_clear(gain, margin, SMALL_MANA):
         return _finding(
             GOOD,
             f"Your land count ({lands}) looks right",
@@ -181,15 +189,15 @@ def _land_sweep(row: dict[str, Any], rows: Rows) -> Finding:
     )
 
 
-def _best_change(row: dict[str, Any], rows: Rows) -> Finding:
+def _best_change(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """The one card swap that helps most, if any clearly does."""
-    swaps = row["details"]["swaps"]
-    smallest = row["details"]["smallest_gain"]
+    swaps = details["best-change"]["swaps"]
+    smallest = details["best-change"]["smallest_gain"]
     best = swaps[0] if swaps else None
     if (
         best is None
         or best["t8"] < smallest
-        or not is_clear(best["t8"], row.get("margin"), SMALL_MANA)
+        or not is_clear(best["t8"], margin, SMALL_MANA)
     ):
         return _finding(
             GOOD,
@@ -209,10 +217,10 @@ def _best_change(row: dict[str, Any], rows: Rows) -> Finding:
     )
 
 
-def _ramp(row: dict[str, Any], rows: Rows) -> Finding:
+def _ramp(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """What your ramp is worth, next to half as much."""
-    details = row["details"]
-    count, yours, half = details["ramp"], details["yours"], details["with_half"]
+    ramp = details["ramp"]
+    count, yours, half = ramp["ramp"], ramp["yours"], ramp["with_half"]
     if not count:
         return _finding(
             LOOK,
@@ -230,11 +238,11 @@ def _ramp(row: dict[str, Any], rows: Rows) -> Finding:
         else "don't bring your commander out any sooner"
     )
     text = (
-        f"Next to half as many ({details['half']}), your {count} ramp cards "
+        f"Next to half as many ({ramp['half']}), your {count} ramp cards "
         f"mean {abs(gain):.1f} {more} mana spent on spells by turn 8, and "
         f"{commander}."
     )
-    clear = is_clear(gain, row.get("margin"), SMALL_MANA)
+    clear = is_clear(gain, margin, SMALL_MANA)
     if clear and gain > 0:
         return _finding(GOOD, "Your ramp pulls its weight", text)
     if clear:
@@ -253,19 +261,19 @@ def _ramp(row: dict[str, Any], rows: Rows) -> Finding:
     )
 
 
-def _card_draw(row: dict[str, Any], rows: Rows) -> Finding:
+def _card_draw(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """How often you run out of cards, with and without your draw."""
-    details = row["details"]
-    with_draw, no_draw = details["with_draw"], details["no_draw"]
+    draw = details["card-draw"]
+    with_draw, no_draw = draw["with_draw"], draw["no_draw"]
     saved = no_draw["empty_t8"] - with_draw["empty_t8"]
     text = (
-        f"Your {details['draw']} draw cards keep your hand from running "
+        f"Your {draw['draw']} draw cards keep your hand from running "
         f"out by turn 8 in {saved * 100:.0f} more games out of 100 than "
         "with none."
     )
-    whole = rows.get("your-deck", {}).get("details", {})
-    yours, typical = whole.get("yours"), whole.get("typical")
-    if yours and typical:
+    whole = details.get("your-deck")
+    if whole:
+        yours, typical = whole["yours"], whole["typical"]
         text = (
             f"Your hand is empty by turn 8 in {yours['empty_t8']:.0%} of "
             f"games (the benchmark deck: {typical['empty_t8']:.0%}). " + text
@@ -280,21 +288,19 @@ def _card_draw(row: dict[str, Any], rows: Rows) -> Finding:
     return _finding(GOOD, "Your card draw keeps your hand going", text)
 
 
-def _tapped(row: dict[str, Any], rows: Rows) -> Finding | None:
+def _tapped(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """What your tapped lands cost early on."""
-    details = row["details"]
-    if not details:
-        return None
+    tapped = details["tapped"]
     cost = (
-        details["all_untapped"]["spent_t1_t6"]
-        - details["with_tapped"]["spent_t1_t6"]
+        tapped["all_untapped"]["spent_t1_t6"]
+        - tapped["with_tapped"]["spent_t1_t6"]
     )
     text = (
-        f"Your {details['tapped']} lands that enter tapped cost you "
+        f"Your {tapped['tapped']} lands that enter tapped cost you "
         f"{cost:.1f} mana over your first 6 turns, next to the same deck "
         "with all lands untapped."
     )
-    if is_clear(cost, row.get("margin"), SMALL_MANA):
+    if is_clear(cost, margin, SMALL_MANA):
         return _finding(
             LOOK,
             "Your tapped lands slow you down a little",
@@ -303,19 +309,19 @@ def _tapped(row: dict[str, Any], rows: Rows) -> Finding | None:
     return _finding(GOOD, "Your tapped lands barely matter", text)
 
 
-def _commander(row: dict[str, Any], rows: Rows) -> Finding:
+def _commander(details: sim_rows.AllDetails, margin: Margin) -> Finding:
     """When your commander comes down."""
-    details = row["details"]
-    cost, by_turn = details["commander"], details["by_turn"]
+    commander = details["bonus-01"]
+    cost, by_turn = commander["commander"], commander["by_turn"]
     text = (
         f"Your {cost}-mana commander comes down on turn "
-        f"{details['turn']:.1f} on average"
+        f"{commander['turn']:.1f} on average"
     )
     # The sim tracks a few turns (3 to 6); a cheaper commander is judged by
     # the first of them, a pricier one by its average turn.
     turn = min((turn for turn in by_turn if turn >= cost), default=None)
     if turn is None:
-        late = details["turn"] > cost + LATE_TURNS
+        late = commander["turn"] > cost + LATE_TURNS
         if late:
             return _finding(
                 LOOK,
@@ -337,7 +343,7 @@ def _commander(row: dict[str, Any], rows: Rows) -> Finding:
     )
 
 
-HAND_NAMES = {
+HAND_NAMES: dict[sim_rows.HandFolder, str] = {
     "two-land-hand": "2 lands and a mana rock",
     "slow-hand": "3 lands and nothing to cast before turn 4",
     "solring": "1 land and Sol Ring",
@@ -346,36 +352,36 @@ HAND_NAMES = {
 }
 
 
-def hand_name(folder: str, row: dict[str, Any]) -> str:
+def hand_name(folder: sim_rows.HandFolder, details: sim_rows.AllDetails) -> str:
     """Names a hand sim's opening hand in words."""
-    if folder == "missing-color" and row["details"]:
-        main = COLOR_NAMES.get(row["details"]["main"], "one color")
+    if folder == "missing-color":
+        hand = details["missing-color"]
+        main = COLOR_NAMES.get(hand["main"], "one color")
         missing = " or ".join(
-            COLOR_NAMES.get(color, color) for color in row["details"]["missing"]
+            COLOR_NAMES.get(color, color) for color in hand["missing"]
         )
         return f"3 {main} lands, no {missing}"
     return HAND_NAMES[folder]
 
 
-def keep_or_mulligan(row: dict[str, Any]) -> str:
-    """Returns "Keep", "Mulligan" or "Either" for a hand sim's row."""
-    details = row["details"]
-    difference = details["keep"] - details["mulligan"]
-    if not is_clear(difference, row.get("margin"), SMALL_MANA):
+def keep_or_mulligan(hand: sim_rows.HandDetails, margin: Margin) -> str:
+    """Returns "Keep", "Mulligan" or "Either" for a hand sim's answer."""
+    difference = hand["keep"] - hand["mulligan"]
+    if not is_clear(difference, margin, SMALL_MANA):
         return "Either"
     return "Keep" if difference > 0 else "Mulligan"
 
 
-def _hand(folder: str) -> Callable[[dict[str, Any], Rows], Finding]:
+def _hand(folder: sim_rows.HandFolder) -> Verdict:
     """Returns the verdict function for one hand sim."""
 
-    def verdict(row: dict[str, Any], rows: Rows) -> Finding:
-        details = row["details"]
-        call = keep_or_mulligan(row)
-        name = hand_name(folder, row)
+    def verdict(details: sim_rows.AllDetails, margin: Margin) -> Finding:
+        hand = details[folder]
+        call = keep_or_mulligan(hand, margin)
+        name = hand_name(folder, details)
         numbers = (
-            f"Keeping it, you spend {_mana(details['keep'])} mana by turn 8; "
-            f"after a mulligan, {_mana(details['mulligan'])}."
+            f"Keeping it, you spend {_mana(hand['keep'])} mana by turn 8; "
+            f"after a mulligan, {_mana(hand['mulligan'])}."
         )
         if call == "Either":
             return _finding(CLOSE, f"{name}: keep or mulligan", numbers)
@@ -384,7 +390,7 @@ def _hand(folder: str) -> Callable[[dict[str, Any], Rows], Finding]:
     return verdict
 
 
-VERDICTS: dict[str, Callable[[dict[str, Any], Rows], Finding | None]] = {
+VERDICTS: dict[str, Verdict] = {
     "your-deck": _your_deck,
     "land-sweep": _land_sweep,
     "best-change": _best_change,
@@ -396,16 +402,16 @@ VERDICTS: dict[str, Callable[[dict[str, Any], Rows], Finding | None]] = {
 }
 
 
-def verdict(folder: str, rows: Rows) -> Finding | None:
+def verdict(folder: str, rows: sim_rows.Rows) -> Finding | None:
     """Returns one sim's verdict, or None if it has none or didn't run."""
     row = rows.get(folder)
     function = VERDICTS.get(folder)
-    if row is None or function is None or not row.get("details"):
+    if row is None or function is None or not row["details"]:
         return None
-    return function(row, rows)
+    return function(sim_rows.details_of(rows), row["margin"])
 
 
-def findings(rows: Rows, folders: list[str]) -> list[Finding]:
+def findings(rows: sim_rows.Rows, folders: list[str]) -> list[Finding]:
     """Returns the verdicts for the "What to try" list, most useful first.
 
     Args:

@@ -17,7 +17,6 @@ import argparse
 import csv
 import os
 import sys
-from typing import Any
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -25,7 +24,14 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 import sisko  # noqa: E402
 
-from modules import classify, console, run_sims  # noqa: E402
+from modules import (  # noqa: E402
+    classify,
+    console,
+    land_cards,
+    run_sims,
+    sim_rows,
+    sim_run,
+)
 
 # How the earlier sims' card kinds map onto this list.
 SOL = ["Sol Ring"]
@@ -92,22 +98,20 @@ def profile(deck: list[str]) -> classify.Profile:
         "curve": curve,
         "commander": sisko.MANA_VALUE[sisko.COMMANDER],
         "commander_names": [sisko.COMMANDER],
+        "colors": land_cards.WUBRG,
+        "land_colors": classify.lands_by_color(
+            [{"makes": sisko.LAND_INFO[name][0], "qty": 1} for name in lands],
+            land_cards.WUBRG,
+        ),
         "pips": 1,
+        "ramp": 0,
+        "draw": 0,
     }
-    deck_profile["ramp"] = sum(
-        deck_profile[kind]
-        for kind in ("sol", "rocks", "dorks", "growth", "cult")
-    )
-    deck_profile["draw"] = sum(
-        deck_profile[kind]
-        for kind in ("engine", "draw2", "draw3", "cantrip", "value")
-    )
+    classify.count_totals(deck_profile)
     return deck_profile
 
 
-def sisko_question(
-    deck_profile: classify.Profile, games: int
-) -> dict[str, Any]:
+def sisko_question(deck_profile: classify.Profile, games: int) -> sim_rows.Row:
     """Asks this deck's own question: when can you pay Sisko's ability?
 
     Sisko's ability costs {2}{W}{U}{B}{R}{G}: 7 mana with all five colors.
@@ -117,7 +121,7 @@ def sisko_question(
     Returns:
         One report row, like run_sims.run_all's.
     """
-    turn3_sim = run_sims.load("bonus-01-turn3-commander", "t3cmdr")
+    turn3_sim = sim_run.load("bonus-01-turn3-commander", "t3cmdr")
     ramp_counts = turn3_sim.ramp_custom(
         sol=deck_profile["sol"],
         dorks=deck_profile["dorks"],
@@ -144,6 +148,10 @@ def sisko_question(
         "ability)?",
         "answer": f"{by_turn}; average turn {result['cmdr_turn']:.2f}",
         "value": round(result["cmdr_by_t5"], 4),
+        "value_label": "",
+        "margin": "",
+        "games": "",
+        "details": None,
     }
 
 
@@ -175,7 +183,9 @@ def main() -> None:
         newline="",
         encoding="utf-8",
     ) as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(
+            csv_file, fieldnames=sim_rows.CSV_FIELDS, extrasaction="ignore"
+        )
         writer.writeheader()
         writer.writerows(rows)
     print("\nwrote data/other_sims.csv")

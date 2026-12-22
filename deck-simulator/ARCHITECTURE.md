@@ -47,7 +47,8 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    copies are used. This is the only code that talks to Scryfall, and it refuses any
    other address.
 4. **Legality** (`modules/legality.py`). The banned list and Game Changers come from Scryfall searches, refreshed
-   daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date.
+   daily. What Scryfall can't search (fast mana, bracket limits) is written in the file with its source date; once
+   that's 180 days old, every report says the bracket rules may have changed.
 5. **Sorting** (`modules/classify.py` and the modules it lists). Every card becomes one kind the sims know: `land` (tapped, fetch), `sol`, `rock`,
    `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at its mana value. The
    rules read the card's text, so they're heuristics; users correct them with `--overrides` or `--as`. They're
@@ -59,14 +60,17 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    `classify.build` puts it together and scales odd-sized decks to 99. Each module uses only those before it in that
    order, so a fix to one kind of card stays in its file. A rule it can't read is reported and its check skipped,
    never guessed.
-6. **Running the sims** (`modules/run_sims.py`). One small "runner" per question turns the deck's counts into that sim's
-   settings and its result into one report row. The first three rows play the deck itself on `curve.py`: next to the
+6. **Running the sims** (`modules/run_sims.py`). It lists the questions (`QUESTIONS`) and plays them. Each question
+   (`sim_run.Question`) has a small "runner" that turns the deck's counts into that sim's settings and its result into
+   one report row. The first three rows (`modules/whole_deck.py`) play the deck itself on `curve.py`: next to the
    videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
-   find the one that helps most. The fourth, `plan`, plays about 50 plans of up to 4 card changes and keeps the one
-   that brings the deck's vital signs (`modules/health.py`) closest to healthy; it plays a quarter of the games
-   (`SHARES`), since it plays so many decks. The rest ask each video's question.
+   find the one that helps most. The fourth, `plan` (`modules/plans.py`), plays about 50 plans of up to 4 card changes and keeps the one
+   that brings the deck's vital signs (`modules/health.py`) closest to healthy; it plays a quarter of the games,
+   since it plays so many decks. The rest ask each video's question: `modules/video_decks.py` has the ones about whole
+   games, `modules/video_hands.py` the opening hands.
 7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, plus the text and CSV files.
-   Each sim's row carries a `details` dict (its numbers for the charts; left out of `sims.csv`). `modules/advice.py`
+   Each sim's row carries its `details` (its numbers for the charts; left out of `sims.csv`). `modules/sim_rows.py` says
+   what each sim's are, so a misspelled name fails the type check instead of a report. `modules/advice.py`
    turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
    it beats its margin of error and half a mana), and `modules/charts.py` draws inline SVG charts from the details.
    The page opens with the vital signs and the plan: `modules/health.py` says what each sign measures, when it's
@@ -77,7 +81,7 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 `run_sims` splits each sim's games into batches (10 by default) with seeds 1, 2, 3... and plays every batch on its
 own core. It does this without changing any runner: `run.load()` hands the runner a stand-in for the sim that plays
 the batch and records the results, then the runner is replayed on the recorded results, once averaged for the
-answer and once per batch for the 95% margin of error. `--batches 1` is the single seed-1 run the videos made.
+answer and once per batch for the 95% margin of error (`modules/batch_math.py`). `--batches 1` is the single seed-1 run the videos made.
 
 ## The engine and its one rule
 
@@ -96,7 +100,7 @@ from their own random stream (seed + 1,000,003), so turning them on doesn't move
 
 | Command | What it guards | When to run it |
 |---|---|---|
-| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards, 2,973 most-played cards, lands and mana rocks, and made-up cards), legality, links, the report plumbing | After any change to `modules/` or `analyze.py` |
+| `python tests/check.py` | The list reader, the card sorter (55 test decks, each from a real bug, plus 736 coverage cards, 2,973 most-played cards, lands and mana rocks, and made-up cards), legality, links, every sim's numbers, the charts and the report page. The checks are in `tests/checks/`; `--list` names them, and `python tests/check.py report charts` runs only those two | After any change to `modules/` or `analyze.py` |
 | `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
 | `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to the sorter |
@@ -116,7 +120,7 @@ files with the change that caused it.
 
 **A card is sorted wrong.** `analyze.py --explain "Card"` shows the text the rules read and which rule decided. Find
 the rule in its module (`land_cards`, `ramp_cards`, `draw_cards`, `notes`, ...) and fix the rule, not the one card. Add the card to a test
-deck (or a made-up card to `CARD_CASES`), run `every_card.py` before and after to see what else moved, and
+deck (or a made-up card to `CARD_CASES` in `tests/checks/cards.py`), run `every_card.py` before and after to see what else moved, and
 `check.py --update`. The popular cards (`tests/popular_cards.json`, EDHREC's most-played) were each checked by hand:
 if a fix moves one, make sure the new sorting is right before you update. A card sorted a certain way on purpose
 goes in `tests/judgments.tsv` with the reason; if a fix moves one, `check.py` prints that reason, and the line changes
@@ -125,11 +129,16 @@ only if the reason no longer holds.
 **A new set brings a new kind of card.** `every_card.py --pick-coverage`, then `check.py --update`, and read what
 changed.
 
-**A new question for `analyze.py`.** Write a runner in `run_sims.py` that loads its sim with `run.load()` and calls
-`run.add_row()`, then add it to `SIMS`, `QUESTIONS` and `RUNNERS`.
+**A new question for `analyze.py`.** Next to the others like it (`video_decks.py`, `video_hands.py`), write a runner
+that loads its sim with `run.load()` and calls `run.add_row()`, and a `sim_run.Question` for it. Give its numbers a class
+in `sim_rows.py`, and add the question to `QUESTIONS` in `run_sims.py`.
+
+**The bracket rules change.** Update `RULES_DATE`, `FAST_MANA`, `BRACKET_LIMITS` and `BRACKET_NAMES` in
+`modules/legality.py` (the comment there links the announcement), then `python tests/check.py brackets`.
 
 **A new video.** A new folder following the pattern above. If it needs new engine behavior, add a defaulted option
-to `curve.py` and check that `engines.py` still passes. Add a section to the README and a runner to `run_sims.py`.
+to `curve.py` and check that `engines.py` still passes. Add a section to the README and a question for `analyze.py`
+(above).
 
 ## Safety
 

@@ -15,7 +15,7 @@ its commands from there, and keep its files there. Outside it, the project is th
 in the episode sims, the random-search research (`data_random_search/`, `random_search_check.md`),
 `.gitattributes`, `.github/` and this file; keep it that way (a root change only if the simulator can't work
 without it). `python -m pip install -e .` in `deck-simulator/` (editable only: analyze.py reads the episode
-folders in place) adds a `commander-sim` command for analyze.py. Tests: `tests/check.py` (decklist reader and card sorter; `every_card.py` for every card, online),
+folders in place) adds a `commander-sim` command for analyze.py. Tests: `tests/check.py` (the simulator: list reader, card sorter, sims, report; `every_card.py` for every card, online),
 `tests/engines.py` (every episode's exact numbers), `tests/fuzz.py` (junk input). GitHub Actions
 (`.github/workflows/checks.yml`) runs them with the style checks and the web port's check on every push, on Linux
 and Windows, Python 3.10 and 3.13; `.github/workflows/every-card.yml` runs `every_card.py --crash-check` and
@@ -38,7 +38,8 @@ check-decks.bat / ./check-decks.command                   # double-click launche
 python analyze.py mydeck.txt --games 3000                # given files (results next to each file)
 python analyze.py https://archidekt.com/decks/123456      # a public Archidekt deck (other sites: export text)
 python analyze.py --paste                                 # a pasted list (ends at the Enter after it, or two blank lines; "-" also works)
-python tests/check.py                                    # did a modules/ change re-sort the test decks?
+python tests/check.py                                    # every check; did a modules/ change re-sort the test decks?
+python tests/check.py report charts                      # only these checks (--list says what each one checks)
 python tests/every_card.py --baseline               # before a sorter change; then without, after (online)
 python tests/every_card.py --crash-check            # every card read without a crash (CI: weekly, online)
 python tests/every_card.py --pinned-check           # did Scryfall reword a pinned card? (CI: weekly; --refresh-pinned)
@@ -66,13 +67,13 @@ from `slow-hand/slowhand.py`, and `colors/fixing.py` (episode 11, no row in `ana
 `missing-color/colorsim.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
-`analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `modules/run_sims.py`) play the deck
+`analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `modules/whole_deck.py`) play the deck
 itself on the curve engine (`deck_test(tapped=, fetches=)`): next to the videos' typical deck, with 3 fewer to 3 more
-lands, and with every one-card swap in `run_sims.ADDS` (the best swap's gain is its value; picking the best of many
-adds a little luck). The `plan` row plays every plan of up to 4 card changes (`_plans`) and keeps the one with the
+lands, and with every one-card swap in `whole_deck.ADDS` (the best swap's gain is its value; picking the best of many
+adds a little luck). The `plan` row (`modules/plans.py`) plays every plan of up to 4 card changes (`plans.combinations`) and keeps the one with the
 least `health.shortfall`: how far the five vital signs in `modules/health.py` are past healthy, next to the typical
 deck with the same commander. A runner's calls must not depend on its results (batches are replayed), so the
-plan plays every candidate and picks at the end; it plays a quarter of the games (`run_sims.SHARES`). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
+plan plays every candidate and picks at the end; it plays a quarter of the games (`Question.share`). `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
 CRLF, `.gitattributes`) and `check-decks.command` (Mac/Linux, executable) are the README's double-click start: they
 find Python 3.10+ (on Windows `py` first, since `python` can be the Microsoft Store stand-in; the Windows one offers a
 `winget` install after asking), and `modules/__init__.py` stops an older Python with a plain message (`MIN_PYTHON`).
@@ -113,10 +114,14 @@ which go next to it); analyze.py checks them one after another, and one that fai
 offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts: a short answer,
 the vital signs and the tested plan with real card names from `modules/health.py`, plain-language verdicts
 from `modules/advice.py` and inline SVG charts from `modules/charts.py`, all fed by each row's `details`, which
-`sims.csv` leaves out),
+`sims.csv` leaves out; `modules/sim_rows.py` types every sim's),
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), the sorter sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
-`modules/run_sims.py` holds one runner per folder, each loaded from its own file by path. The sorter is split by
+`modules/run_sims.py` lists the questions (`QUESTIONS`, in the report's order) and plays them. A `sim_run.Question` is
+a folder, its question, the runner that plays it, and what it needs of a deck; the runners are in `whole_deck.py` and
+`plans.py` (your deck as it is), `video_decks.py` (the videos about whole games) and `video_hands.py` (the ones about an
+opening hand), and each loads its sim from its own file by path. `batch_math.py` has the averages and margins of error.
+The sorter is split by
 what it reads, and each module uses only those before it: `cardtext` (a card's text in one form: no reminder text,
 its name as "this"; numbers, faces, mana values), `land_cards`, `ramp_cards` and `draw_cards` (the rules for each
 kind), `cardsort` (`classify_card`, kinds, overrides), `notes` (what the sims don't play), `commanders` (the command
@@ -128,7 +133,8 @@ averaged for the answer and per batch for the 95% margin of error on its row's `
 it measures). `--batches 1` is the single seed-1 run and reproduces the earlier output exactly; `--until-sure`
 adds rounds of batches until a sim's margin is under a tenth of its value. Most time goes to `curve.play` and
 `missing-color/colorsim.py`'s payment search (profile with `python -m cProfile -s cumtime analyze.py ...`). A new episode folder should
-get a block in `run_sims.py` (and an entry in `SIMS`). The deck's own spell curve reaches the sims through a defaulted
+get a runner and its `Question` in `video_decks.py` or `video_hands.py`, a details class in `sim_rows.py` and a line in
+`run_sims.QUESTIONS`; `check.py rows` checks it fills in what its class promises. The deck's own spell curve reaches the sims through a defaulted
 `curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
 as in the videos. The commander's own ability works the same way: `abilities.commander_ability` sorts the commander
 like any card into `{"draws", "mana", "cast_draw"}`, and a defaulted `cmdr_ability=` on `play` (curve, card-draw,
@@ -149,7 +155,9 @@ into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=..
 the video's duals-and-basics split. The classifier's rules are heuristics, and a fix for one card has broken others:
 `tests/check.py` replays the test decks in `tests/decks/` offline (card data in `tests/cards.json`)
 against `tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
-new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`. It also
+new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`
+(`tests/checks/decks.py`). `check.py` only runs the checks: they're in `tests/checks/`, one module for each part of the
+simulator, and a new one goes in `check.py`'s `CHECKS`. It also
 sorts the coverage cards (`tests/coverage_cards.json`, a few cards for each way the sorter files a card) against
 `expected/coverage.tsv` (kind, note, whether it can be a commander and how it pairs, a land's colors), so a rule
 fix that moves cards outside the test decks shows up, and the popular cards (`tests/popular_cards.json`: EDHREC's
@@ -166,7 +174,7 @@ the sorter and Scryfall's community tags disagree; the tags count looting and op
 Commanders that change deck building (the Rulebreakers) go through `deckbuilding.deck_rules`, which reads the rule
 generally ("X cards of any color identity", "one color of your choice", "no maximum deck size"). A rule it can't
 fully read is reported as unknown and the color/size checks are skipped rather than guessed; `RULE_CASES` in
-`check.py` holds made-up future rules. With no commander marked or set apart, `commanders.listed_first_or_last` takes a first (or last) line that's out of
+`tests/checks/command_zone.py` holds made-up future rules. With no commander marked or set apart, `commanders.listed_first_or_last` takes a first (or last) line that's out of
 A-Z order in an exactly-100-card list whose cards all fit its colors (Moxfield's export with set codes); analyze.py
 says so. Arena exports (`parsed["arena"]`) leave out cards not on Arena, and analyze.py notes it when the list is
 short. A list holding the whole deck several times over (every card the same count, some 2020 Moxfield decks) is read as
@@ -190,7 +198,7 @@ drawing (`cardtext.IMPULSE`); a sweep of every Scryfall keyword and ability word
 day; don't use the per-card `game_changer`/`commander_legal` fields in the card cache, which go stale. What Scryfall
 can't search (the Permanent Fast Mana category, Game Changers allowed per bracket, cards banned only as a companion
 like Lutri, which Scryfall lists as legal) is written in `legality.py` with its source date and needs a hand update
-when Wizards changes them. The tests use the snapshot in
+when Wizards changes them; once `RULES_DATE` is 180 days old, reports say the bracket rules may be out of date. The tests use the snapshot in
 `tests/card_lists.json`.
 
 **`deck-simulator/tests/sisko/` is different: one real decklist, not card types.** `sisko.py` plays `decklist.txt` card by card, reading
@@ -224,8 +232,9 @@ above must pass before a commit.
   where they add something. A module docstring says what it's for and shows typical use; script docstrings are the
   `--help` text, written for viewers (plain language, card examples).
 - **Types.** Every function is annotated (`X | None`, built-in generics, Python 3.10). Card data from Scryfall
-  is a plain dict with named aliases: `scryfall.Card`, `classify.Profile`/`Entry`/`Sorted`, `deckfile.ParsedList`
-  (a TypedDict), `legality.Lists`, `sisko.Result`. `Any` is allowed for raw JSON.
+  is a plain dict with named aliases: `scryfall.Card`, `classify.Entry`/`Sorted`, `legality.Lists`, `sisko.Result`.
+  What the simulator builds itself is a TypedDict, so mypy catches a misspelled key: `classify.Profile`,
+  `deckfile.ParsedList`, `legality.Result` and every sim's row and details (`sim_rows`). `Any` is allowed for raw JSON.
 - **Imports.** Import modules, not names (`from modules import classify`, `import curve`; then `classify.build`,
   `curve.keep_rule`), except `typing` and `collections.abc`. Scripts that put a folder on `sys.path` first mark
   the import that follows with `# noqa: E402`.

@@ -1,13 +1,18 @@
-folder,question,answer,value
-landsim,How often is your mana at least the turn number?,T2: 100%  T3: 100%  T4: 96%  T5: 89%  T6: 79%; every land drop through T4: 79%,0.9635
-two-land-hand,Two lands and a rock: keep or mulligan?,"keep: mana spent T1-8 25.9, stuck on 2 lands T4 11%; mulligan: 24.7, 3%",1.1192
-ramp,Is 11 ramp right for a 2-mana commander?,"11 ramp: commander turn 1.96, 5 mana on T4 63%, mana spent T1-8 23.7, T1-10 27.8. Half the ramp: 2.00, 30%, 25.2, 30.4",-1.4732
-card-draw,What are your 6 draw cards worth?,empty hand by T8: 76% (with no draw: 86%); mana spent T1-10 27.6 vs 24.8,0.7569
-curve,Your curve (average 2.68): one land more or less?,"35 lands: spent T1-8 22.5, missed drops T1-6 0.86;  36 lands: spent T1-8 22.3, missed drops T1-6 0.79;  37 lands: spent T1-8 21.7, missed drops T1-6 0.73;",0.2158
-slow-hand,Three lands and nothing to cast before turn 4: keep?,keep: spent T1-8 28.3; mulligan: 22.0,6.2143
-solring,One land and Sol Ring: keep?,"keep: spent T1-8 25.7, stuck T4 22%; mulligan: 22.0, 3%",3.6946
-tapped,What do your 7 tapped lands cost?,mana spent T1-6 15.9 vs 16.2 all untapped; commander turn 1.95 vs 1.93,-0.3155
-five-lands,Five lands and two spells: keep?,keep: spent T1-8 19.8; mulligan: 22.0,-2.2514
-bonus-01,When does your 2-mana commander come down (colors counted)?,by T3: 100%  by T4: 100%  by T5: 100%  by T6: 100%; average turn 2.00,2.0019
-bonus-04,Do your 3 land-fetching lands thin the deck enough to matter?,spells drawn T1-8 6.42 vs 6.39 without them,0.0293
-bonus-01,When can you pay 7 mana with all five colors (Sisko's ability)?,by T4: 8%  by T5: 27%  by T6: 52%; average turn 6.81,0.2675
+folder,question,answer,value,value_label,margin,games
+your-deck,"Your whole deck, next to the videos' typical deck (36 lands, 8 ramp, 10 draw)",yours / typical: commander on turn 1.95 / 1.92; no spell T1-4 6% / 5%; on 2 lands T4 3% / 2%; missed land drops T1-6 0.81 / 0.59; mana spent T1-8 22.1 / 26.0; T1-12 32.8 / 40.6; mana unused T1-8 11.5 / 7.9; empty hand T8 73% / 47%; mulligans 0.39 / 0.37,-3.8507,"mana spent T1-8, your deck minus the typical deck",,
+land-sweep,Your deck with 3 fewer to 3 more lands (swapped for 3-drops),"33 lands: spent T1-8 22.6, T1-12 34.3, on 2 lands T4 4%, missed drops T1-6 1.02;  34 lands: spent T1-8 22.5, T1-12 33.9, on 2 lands T4 3%, missed drops T1-6 0.95;  35 lands: spent T1-8 22.3, T1-12 33.4, on 2 lands T4 3%, missed drops T1-6 0.88;  36* lands: spent T1-8 22.1, T1-12 32.8, on 2 lands T4 3%, missed drops T1-6 0.81;  37 lands: spent T1-8 21.9, T1-12 32.4, on 2 lands T4 2%, missed drops T1-6 0.74;  38 lands: spent T1-8 21.7, T1-12 31.8, on 2 lands T4 2%, missed drops T1-6 0.68;  39 lands: spent T1-8 21.4, T1-12 31.2, on 2 lands T4 2%, missed drops T1-6 0.62; (* your deck; most mana by turn 8: 33 lands)",0.4578,"mana spent T1-8, the best land count minus yours",,
+best-change,What one card swap helps your deck most (mana spent by turn 8)?,"cut a land for a draw engine: mana spent T1-8 +0.3, T1-12 +1.5; cut a land for a draw-two spell: mana spent T1-8 +0.2, T1-12 +0.6 (your deck: 22.1 by turn 8; 17 swaps tried)",0.2625,"mana spent T1-8, the best swap minus your deck",,
+plan,What few changes make your deck healthiest (its vital signs next to the videos' typical deck)?,your deck: 3 of 5 vital signs healthy (shortfall 3.88); cut 4 rock for engine: shortfall 0.45; cut 2 land for engine and cut 2 rock for engine: shortfall 0.58; cut 2 land for draw2 and cut 2 rock for engine: shortfall 0.73 (49 plans tried),3.424,"shortfall from healthy, your deck minus the best plan",,
+landsim,How often is your mana at least the turn number?,T2: 100%  T3: 100%  T4: 96%  T5: 89%  T6: 79%; every land drop through T4: 79%,0.9635,chance your mana is at least the turn number on turn 4,,
+two-land-hand,Two lands and a rock: keep or mulligan?,"keep: mana spent T1-8 25.9, stuck on 2 lands T4 11%; mulligan: 24.7, 3%",1.1192,"mana spent T1-8, keep minus mulligan",,
+ramp,Is 11 ramp right for a 2-mana commander?,"11 ramp: commander turn 1.96, 5 mana on T4 63%, mana spent T1-8 23.7, T1-10 27.8. Half the ramp: 2.00, 30%, 25.2, 30.4",-1.4732,"mana spent T1-8, your ramp minus half of it",,
+card-draw,What are your 6 draw cards worth?,empty hand by T8: 76% (with no draw: 86%); mana spent T1-10 27.6 vs 24.8,0.7569,chance of an empty hand by turn 8,,
+curve,Your curve (average 2.68): one land more or less?,"35 lands: spent T1-8 22.5, missed drops T1-6 0.86;  36 lands: spent T1-8 22.3, missed drops T1-6 0.79;  37 lands: spent T1-8 21.7, missed drops T1-6 0.73;",0.2158,"mana spent T1-8, one land fewer minus your count",,
+slow-hand,Three lands and nothing to cast before turn 4: keep?,keep: spent T1-8 28.3; mulligan: 22.0,6.2143,"mana spent T1-8, keep minus mulligan",,
+solring,One land and Sol Ring: keep?,"keep: spent T1-8 25.7, stuck T4 22%; mulligan: 22.0, 3%",3.6946,"mana spent T1-8, keep minus mulligan",,
+tapped,What do your 7 tapped lands cost?,mana spent T1-6 15.9 vs 16.2 all untapped; commander turn 1.95 vs 1.93,-0.3155,"mana spent T1-6, your lands minus all untapped",,
+five-lands,Five lands and two spells: keep?,keep: spent T1-8 19.8; mulligan: 22.0,-2.2514,"mana spent T1-8, keep minus mulligan",,
+bonus-01,When does your 2-mana commander come down (colors counted)?,by T3: 100%  by T4: 100%  by T5: 100%  by T6: 100%; average turn 2.00,2.0019,average turn your commander comes down,,
+bonus-04,Do your 3 land-fetching lands thin the deck enough to matter?,spells drawn T1-8 6.42 vs 6.39 without them,0.0293,"spells drawn T1-8, with your fetch lands minus without",,
+missing-color,"Three lands of one color, none of your other: keep?",skipped: your deck has fewer than 3 lands that make only your main color,,,,
+bonus-01,When can you pay 7 mana with all five colors (Sisko's ability)?,by T4: 8%  by T5: 27%  by T6: 52%; average turn 6.81,0.2675,,,

@@ -20,9 +20,8 @@ Typical use:
 import functools
 import html
 from collections.abc import Iterable
-from typing import Any
 
-from modules import advice, charts, classify, health
+from modules import advice, charts, classify, health, legality, sim_rows
 
 STYLE = """
 /* Always dark (night mode), whatever the computer's setting. */
@@ -101,13 +100,19 @@ svg.chart .line.s1 { stroke: var(--series-1); }
 svg.chart .line.s2 { stroke: var(--series-2); }
 svg.chart .dot { stroke: var(--bg); stroke-width: 2; }
 .charts2 { display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
 .charts2 h3 { margin-top: 0.8rem; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.6rem;
   text-align: left; vertical-align: top; }
 th { background: var(--soft); }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* On a phone, a wide table scrolls by itself, not the whole page. */
+@media (max-width: 40rem) {
+  body { padding: 1rem; }
+  table { display: block; overflow-x: auto; }
+  td.num { white-space: normal; }
+}
 details { margin: 0.8rem 0; }
 details.numbers { font-size: 0.9rem; margin-top: 0; }
 summary { cursor: pointer; font-weight: 600; }
@@ -139,7 +144,7 @@ TOPICS = {
     "bonus-01": ("commander timing", "Your commander"),
     "tapped": ("tapped lands", "Ramp and card draw"),
 }
-HAND_SIMS = [
+HAND_SIMS: list[sim_rows.HandFolder] = [
     "two-land-hand",
     "slow-hand",
     "solring",
@@ -154,10 +159,6 @@ SIGN_CLASS = {
 }
 # The swaps chart shows this many, best first.
 SHOWN_SWAPS = 8
-# Turns on the turn-by-turn charts.
-TURNS = 12
-# Mana values on the curve chart; the last bar holds this and more.
-CURVE_TOP = 8
 GLOSSARY = [
     (
         "Goldfish game",
@@ -245,10 +246,10 @@ def build(
     name: str,
     source: str,
     lines: Iterable[str],
-    rows: list[dict[str, Any]] | None,
+    rows: list[sim_rows.Row] | None,
     entries: list[classify.Entry],
     profile: classify.Profile | None = None,
-    legality: dict[str, Any] | None = None,
+    legal: legality.Result | None = None,
 ) -> str:
     """Builds the report page.
 
@@ -261,14 +262,16 @@ def build(
         entries: Every card's sorting (classify.build).
         profile: The deck's counts (classify.profile), for the deck
             summary and charts.
-        legality: legality.check's result, for banned cards and the
+        legal: legality.check's result, for banned cards and the
             bracket, or None.
 
     Returns:
         The whole page as HTML.
     """
-    by_folder = {str(row["folder"]): row for row in rows or []}
-    commander = " and ".join((profile or {}).get("commander_names") or [])
+    by_folder = {row["folder"]: row for row in rows or []}
+    commander = " and ".join(
+        profile.get("commander_names", []) if profile else []
+    )
     parts = [
         "<!DOCTYPE html>",
         '<html lang="en">',
@@ -295,7 +298,7 @@ def build(
         parts += _limits_box()
         parts += _benchmark_box(by_folder)
         parts += _what_to_try(by_folder)
-    parts += _card_checks(entries, profile, legality)
+    parts += _card_checks(entries, profile, legal)
     if profile:
         parts += _deck_section(profile, by_folder)
     if by_folder:
@@ -348,11 +351,37 @@ def _deck_line(profile: classify.Profile) -> list[str]:
     ]
 
 
-def _intro(rows: advice.Rows) -> list[str]:
-    """Returns the "How to read this report" box."""
-    games = next(
-        (row["games"] for row in rows.values() if row.get("games")), None
+def _intro(rows: sim_rows.Rows) -> list[str]:
+    """Returns the "How to read this report" box, for the sections there are."""
+    glossary = (
+        "<p>Words you might not know are in the "
+        '<a href="#glossary">glossary</a> at the end.</p></div>'
     )
+    details = sim_rows.details_of(rows)
+    if not details:
+        return [
+            '<div class="intro"><p><strong>How to read this report.</strong> '
+            "No sims were played for this deck, so there are no charts: just "
+            "what's in it, and how each card was sorted.</p>" + glossary
+        ]
+    contents = []
+    if _vitals(rows) is not None:
+        contents.append(
+            '<li><a href="#health">Your deck\u2019s health</a>: five vital '
+            "signs, each checked against a plain, balanced deck.</li>"
+        )
+    if "plan" in details:
+        contents.append(
+            '<li><a href="#plan">What to change</a>: the few card changes '
+            "that improve them most, tested by playing the changed deck.</li>"
+        )
+    contents.append(
+        "<li>Everything after that is the detail behind them, topic by "
+        "topic, with charts.</li>"
+        if contents
+        else "<li>What each sim found, topic by topic.</li>"
+    )
+    games = next((row["games"] for row in rows.values() if row["games"]), None)
     played = f"{games:,} times" if isinstance(games, int) else "many times"
     return [
         '<div class="intro"><p><strong>How to read this report.</strong> '
@@ -361,32 +390,28 @@ def _intro(rows: advice.Rows) -> list[str]:
         "whether your deck wins, but it can tell whether it runs smoothly: "
         "whether you have lands, spells and cards to play when you need "
         "them. Read it top down:</p><ul>"
-        '<li><a href="#health">Your deck\u2019s health</a>: five vital '
-        "signs, each checked against a plain, balanced deck.</li>"
-        '<li><a href="#plan">What to change</a>: the few card changes '
-        "that improve them most, tested by playing the changed deck.</li>"
-        "<li>Everything after that is the detail behind them, topic by "
-        "topic, with charts.</li></ul>"
-        "<p>Words you might not know are in the "
-        '<a href="#glossary">glossary</a> at the end.</p></div>'
+        + "".join(contents)
+        + "</ul>"
+        + glossary
     ]
 
 
 def _vitals(
-    rows: advice.Rows,
-) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    rows: sim_rows.Rows,
+) -> tuple[sim_rows.GameStats, sim_rows.GameStats] | None:
     """Returns (your deck's, the benchmark deck's) vital signs, if played."""
-    plan = rows.get("plan", {}).get("details")
+    details = sim_rows.details_of(rows)
+    plan = details.get("plan")
     if plan:
         return plan["yours"], plan["standard"]
-    details = rows.get("your-deck", {}).get("details")
-    if details and all(sign.key in details["yours"] for sign in health.SIGNS):
-        return details["yours"], details["typical"]
+    whole = details.get("your-deck")
+    if whole:
+        return whole["yours"], whole["typical"]
     return None
 
 
 def _statuses(
-    yours: dict[str, Any], benchmark: dict[str, Any]
+    yours: sim_rows.GameStats, benchmark: sim_rows.GameStats
 ) -> list[tuple[health.Sign, str]]:
     """Returns each vital sign with its status."""
     return [
@@ -402,7 +427,7 @@ def _names(words: list[str]) -> str:
     return ", ".join(words[:-1]) + " and " + words[-1]
 
 
-def _short_answer(rows: advice.Rows) -> list[str]:
+def _short_answer(rows: sim_rows.Rows) -> list[str]:
     """Returns the one-paragraph answer at the top of the page."""
     vitals = _vitals(rows)
     if vitals is None:
@@ -440,7 +465,7 @@ def _short_answer(rows: advice.Rows) -> list[str]:
     return [f'<div class="answer {css}">{text}</div>']
 
 
-def _health_section(rows: advice.Rows, pair: bool = False) -> list[str]:
+def _health_section(rows: sim_rows.Rows, pair: bool = False) -> list[str]:
     """Returns "Your deck's health": each vital sign with its meter.
 
     Args:
@@ -452,11 +477,17 @@ def _health_section(rows: advice.Rows, pair: bool = False) -> list[str]:
     if vitals is None:
         return []
     yours, benchmark = vitals
+    # The box that says what the benchmark deck is needs your-deck's row.
+    deck = (
+        '<a href="#benchmark">benchmark deck</a>'
+        if "your-deck" in sim_rows.details_of(rows)
+        else "benchmark deck"
+    )
     parts = [
         '<h2 id="health">Your deck\u2019s health</h2>',
         '<p class="note">Five things that go wrong in real games. Each '
-        "meter shows your deck (the dot) next to the "
-        '<a href="#benchmark">benchmark deck</a> (the tick) with your '
+        f"meter shows your deck (the dot) next to the {deck} (the tick) with "
+        "your "
         "commander, on the same shuffles. Lower is better on every one. "
         "Green is healthy, yellow worth a look, red needs work.</p>",
     ]
@@ -501,20 +532,20 @@ def _health_section(rows: advice.Rows, pair: bool = False) -> list[str]:
     return parts
 
 
-def _best_plan(rows: advice.Rows) -> dict[str, Any] | None:
+def _best_plan(rows: sim_rows.Rows) -> sim_rows.Plan | None:
     """Returns the plan worth making, or None if none helps enough."""
-    details = rows.get("plan", {}).get("details")
+    details = sim_rows.details_of(rows).get("plan")
     if not details or not details["plans"]:
         return None
-    best: dict[str, Any] = details["plans"][0]
+    best = details["plans"][0]
     if details["shortfall"] - best["shortfall"] < details["worth"]:
         return None
     return best
 
 
-def _merged(steps: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+def _merged(steps: list[sim_rows.Step]) -> list[list[sim_rows.Step]]:
     """Groups a plan's steps by what they cut, so each cut is said once."""
-    groups: dict[str, list[dict[str, Any]]] = {}
+    groups: dict[str, list[sim_rows.Step]] = {}
     for step in steps:
         key = repr(sorted(step["cut"].items()))
         groups.setdefault(key, []).append(step)
@@ -522,7 +553,7 @@ def _merged(steps: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
 
 
 def _step_words(
-    steps: list[dict[str, Any]],
+    steps: list[sim_rows.Step],
     entries: list[classify.Entry],
     profile: classify.Profile | None,
 ) -> str:
@@ -539,7 +570,7 @@ def _step_words(
     if cut["what"] == "tapped":
         return f"Swap {gone} for lands that come in untapped, like basic lands."
     have = {str(entry["name"]).lower() for entry in entries}
-    colors = str((profile or {}).get("colors") or "")
+    colors = profile.get("colors", "") if profile else ""
     added = [
         health.add_words(step["add"], step["count"], colors, have)
         for step in steps
@@ -551,26 +582,35 @@ def _step_words(
     )
 
 
-def _short_step(step: dict[str, Any]) -> str:
-    """Says one step of a plan briefly: "2 lands for cards that draw 2"."""
+def _short_step(step: sim_rows.Step) -> str:
+    """Says one step of a plan briefly: "two lands for 2-mana rocks"."""
     count, cut, add = step["count"], step["cut"], step["add"]
+    # Whether there's one card or several picks the word for it.
+    many = count > 1
     if cut["what"] == "tapped":
-        return f"{count} tapped lands for untapped ones"
-    gone = {
-        "land": "lands",
-        "ramp": f"{cut.get('kind', 'ramp')}s",
-        "spell": f"{cut.get('cost')}-mana spells",
-    }[cut["what"]]
-    return f"{count} {gone} for {health.ADD_WORDS[add][1]}"
+        gone, new = ("tapped land", "tapped lands"), health.ADD_WORDS["lands"]
+    else:
+        new = health.ADD_WORDS[add]
+        gone = {
+            "land": ("land", "lands"),
+            "ramp": health.RAMP_NAMES.get(
+                cut.get("kind", ""), ("ramp card", "ramp cards")
+            ),
+            "spell": (
+                f"{cut.get('cost')}-mana spell",
+                f"{cut.get('cost')}-mana spells",
+            ),
+        }[cut["what"]]
+    return f"{health.count_word(count)} {gone[many]} for {new[many]}"
 
 
 def _plan_section(
-    rows: advice.Rows,
+    rows: sim_rows.Rows,
     entries: list[classify.Entry],
     profile: classify.Profile | None,
 ) -> list[str]:
     """Returns "What to change": the tested plan, step by step."""
-    details = rows.get("plan", {}).get("details")
+    details = sim_rows.details_of(rows).get("plan")
     vitals = _vitals(rows)
     if not details or vitals is None:
         return []
@@ -659,7 +699,7 @@ def _plan_section(
         parts += [
             '<p class="note">Other changes that work about as well: '
             + "; ".join(
-                html.escape(" and ".join(_short_step(s) for s in p["steps"]))
+                html.escape(", and ".join(_short_step(s) for s in p["steps"]))
                 for p in others
             )
             + ".</p>"
@@ -687,9 +727,9 @@ def _limits_box() -> list[str]:
     ]
 
 
-def _benchmark_box(rows: advice.Rows) -> list[str]:
+def _benchmark_box(rows: sim_rows.Rows) -> list[str]:
     """Returns the box that says what the benchmark deck is and why."""
-    details = rows.get("your-deck", {}).get("details")
+    details = sim_rows.details_of(rows).get("your-deck")
     if not details:
         return []
     deck = details["typical_deck"]
@@ -742,7 +782,7 @@ def _anchor(folder: str) -> str:
     return f"verdict-{folder}"
 
 
-def _what_to_try(rows: advice.Rows) -> list[str]:
+def _what_to_try(rows: sim_rows.Rows) -> list[str]:
     """Returns the "Findings by topic" checklist.
 
     Things to change come first, one line each, linked to the section that
@@ -799,17 +839,17 @@ def _what_to_try(rows: advice.Rows) -> list[str]:
 def _card_checks(
     entries: list[classify.Entry],
     profile: classify.Profile | None,
-    legality: dict[str, Any] | None,
+    legal: legality.Result | None,
 ) -> list[str]:
     """Returns banned cards, the bracket and what the sims can't play."""
     parts = []
-    if legality:
-        parts += _legality(legality)
+    if legal:
+        parts += _legality(legal)
     odd: dict[str, list[str]] = {}
     for entry in entries:
         if entry.get("not_modeled"):
             odd.setdefault(entry["not_modeled"], []).append(entry["name"])
-    notes = list((profile or {}).get("commander_ability_notes") or [])
+    notes = profile.get("commander_ability_notes", []) if profile else []
     if odd or notes:
         parts.append("<h3>What the sims can't see</h3>")
         parts.append(
@@ -829,10 +869,10 @@ def _card_checks(
     return ['<h2 id="checks">Card checks</h2>', *parts] if parts else []
 
 
-def _legality(legal: dict[str, Any]) -> list[str]:
+def _legality(legal: legality.Result) -> list[str]:
     """Returns banned cards, Game Changers and the bracket in words."""
     parts = []
-    banned = legal.get("banned", []) + legal.get("banned_companion", [])
+    banned = legal["banned"] + legal["banned_companion"]
     if banned:
         parts.append(
             _finding(
@@ -844,8 +884,8 @@ def _legality(legal: dict[str, Any]) -> list[str]:
                 }
             )
         )
-    changers = legal.get("game_changers", [])
-    bracket = legal.get("bracket")
+    changers = legal["game_changers"]
+    bracket = legal["bracket"]
     text = (
         f"{', '.join(changers)}. With {_plural(len(changers), 'Game Changer')}"
         f", the lowest bracket this deck fits is {bracket}."
@@ -862,10 +902,12 @@ def _legality(legal: dict[str, Any]) -> list[str]:
             }
         )
     )
+    if note := legality.rules_note():
+        parts.append(f'<p class="note">{html.escape(note)}</p>')
     return parts
 
 
-def _verdict(folder: str, rows: advice.Rows) -> list[str]:
+def _verdict(folder: str, rows: sim_rows.Rows) -> list[str]:
     """Returns one sim's verdict and how sure it is, if it has one."""
     finding = advice.verdict(folder, rows)
     if finding is None:
@@ -876,16 +918,17 @@ def _verdict(folder: str, rows: advice.Rows) -> list[str]:
     )
 
 
-def _deck_section(profile: classify.Profile, rows: advice.Rows) -> list[str]:
+def _deck_section(profile: classify.Profile, rows: sim_rows.Rows) -> list[str]:
     """Returns what the deck is made of: card kinds and its mana curve."""
-    typical = rows.get("your-deck", {}).get("details", {}).get("typical_deck")
+    whole = sim_rows.details_of(rows).get("your-deck")
     kinds = ["Lands", "Ramp", "Card draw", "Other spells"]
     other = profile["cards"] - profile["lands"] - profile["ramp"]
     other -= profile["draw"]
     yours = [profile["lands"], profile["ramp"], profile["draw"], other]
     parts = ["<h2>Your deck</h2>", '<div class="charts2">', "<div>"]
     parts.append("<h3>What it's made of</h3>")
-    if typical:
+    if whole:
+        typical = whole["typical_deck"]
         typical_counts = [
             typical["lands"],
             typical["ramp"],
@@ -928,15 +971,15 @@ def _deck_section(profile: classify.Profile, rows: advice.Rows) -> list[str]:
             )
         )
     parts += ["</div>", "<div>", "<h3>Its other spells by cost</h3>"]
-    curve = {int(cost): count for cost, count in profile["curve"].items()}
-    costs = list(range(CURVE_TOP + 1))
+    curve = profile["curve"]
+    costs = list(range(classify.CURVE_TOP + 1))
     counts = [
         curve.get(cost, 0)
-        if cost < CURVE_TOP
-        else sum(n for mv, n in curve.items() if mv >= CURVE_TOP)
+        if cost < classify.CURVE_TOP
+        else sum(n for mv, n in curve.items() if mv >= classify.CURVE_TOP)
         for cost in costs
     ]
-    labels = [str(cost) for cost in costs[:-1]] + [f"{CURVE_TOP}+"]
+    labels = [str(cost) for cost in costs[:-1]] + [f"{classify.CURVE_TOP}+"]
     parts.append(
         charts.bars(
             "Other spells by mana value",
@@ -970,25 +1013,21 @@ def _deck_section(profile: classify.Profile, rows: advice.Rows) -> list[str]:
     return parts
 
 
-def _per_turn(
-    details: dict[str, Any], key: str
-) -> tuple[list[float], list[float]]:
-    """Returns yours and the benchmark deck's numbers for each turn."""
-    return (
-        [details["yours"][f"{key}_t{turn}"] for turn in range(1, TURNS + 1)],
-        [details["typical"][f"{key}_t{turn}"] for turn in range(1, TURNS + 1)],
-    )
-
-
-def _games_section(rows: advice.Rows) -> list[str]:
+def _games_section(rows: sim_rows.Rows) -> list[str]:
     """Returns how a game goes, turn by turn, next to the benchmark deck."""
-    row = rows.get("your-deck")
-    if not row or not row.get("details"):
+    details = sim_rows.details_of(rows).get("your-deck")
+    if not details:
         return []
-    details = row["details"]
-    turns = [str(turn) for turn in range(1, TURNS + 1)]
-    spent_yours, spent_typical = _per_turn(details, "spent")
-    empty_yours, empty_typical = _per_turn(details, "empty")
+    yours, typical = details["yours"], details["typical"]
+    turns = [str(turn) for turn in range(1, sim_rows.TURNS + 1)]
+    spent_yours, spent_typical = (
+        yours["spent_by_turn"],
+        typical["spent_by_turn"],
+    )
+    empty_yours, empty_typical = (
+        yours["empty_by_turn"],
+        typical["empty_by_turn"],
+    )
     return [
         "<h2>How your games go</h2>",
         *_verdict("your-deck", rows),
@@ -1039,12 +1078,12 @@ def _games_section(rows: advice.Rows) -> list[str]:
     ]
 
 
-def _lands_section(rows: advice.Rows) -> list[str]:
+def _lands_section(rows: sim_rows.Rows) -> list[str]:
     """Returns the land count sweep and how often your mana keeps up."""
     parts = []
-    sweep = rows.get("land-sweep")
-    if sweep and sweep.get("details"):
-        details = sweep["details"]
+    every = sim_rows.details_of(rows)
+    details = every.get("land-sweep")
+    if details:
         counts = sorted(details["by_lands"])
         results = [details["by_lands"][count] for count in counts]
         labels = [
@@ -1105,9 +1144,9 @@ def _lands_section(rows: advice.Rows) -> list[str]:
                 ],
             ),
         ]
-    landsim = rows.get("landsim")
-    if landsim and landsim.get("details"):
-        on_curve = landsim["details"]["on_curve"]
+    landsim = every.get("landsim")
+    if landsim:
+        on_curve = landsim["on_curve"]
         turns = [str(turn) for turn in range(1, len(on_curve) + 1)]
         if not parts:
             parts.append("<h2>Lands</h2>")
@@ -1125,16 +1164,23 @@ def _lands_section(rows: advice.Rows) -> list[str]:
             f'<p class="note">On turn 4 you have 4 or more mana in '
             f"{on_curve[3]:.0%} of games. This early video's sim counts all "
             "ramp as 2-mana rocks.</p>",
+            charts.number_table(
+                ["Turn", "Games with enough mana"],
+                [
+                    [turn, f"{chance:.0%}"]
+                    for turn, chance in zip(turns, on_curve, strict=True)
+                ],
+            ),
         ]
     return parts
 
 
-def _commander_section(rows: advice.Rows) -> list[str]:
+def _commander_section(rows: sim_rows.Rows) -> list[str]:
     """Returns when your commander comes down, colors counted."""
-    row = rows.get("bonus-01")
-    if not row or not row.get("details"):
+    details = sim_rows.details_of(rows).get("bonus-01")
+    if not details:
         return []
-    by_turn = row["details"]["by_turn"]
+    by_turn = details["by_turn"]
     turns = sorted(by_turn)
     return [
         "<h2>Your commander</h2>",
@@ -1150,17 +1196,17 @@ def _commander_section(rows: advice.Rows) -> list[str]:
     ]
 
 
-def _swaps_section(rows: advice.Rows) -> list[str]:
+def _swaps_section(rows: sim_rows.Rows) -> list[str]:
     """Returns the one-card swaps, best first."""
-    row = rows.get("best-change")
-    if not row or not row.get("details"):
+    details = sim_rows.details_of(rows).get("best-change")
+    if not details:
         return []
-    shown = row["details"]["swaps"][:SHOWN_SWAPS]
+    swaps = details["swaps"]
+    shown = swaps[:SHOWN_SWAPS]
     return [
         "<h2>One-card swaps</h2>",
         *_verdict("best-change", rows),
-        f"<h3>The best {len(shown)} of "
-        f"{len(row['details']['swaps'])} swaps tried</h3>",
+        f"<h3>The best {len(shown)} of {len(swaps)} swaps tried</h3>",
         charts.swaps(
             "Mana spent by turn 8 after each swap, next to your deck",
             [swap["swap"] for swap in shown],
@@ -1174,29 +1220,23 @@ def _swaps_section(rows: advice.Rows) -> list[str]:
             ["Swap", "Mana by turn 8", "Mana by turn 12"],
             [
                 [swap["swap"], f"{swap['t8']:+.2f}", f"{swap['t12']:+.2f}"]
-                for swap in row["details"]["swaps"]
+                for swap in swaps
             ],
         ),
     ]
 
 
-def _ramp_draw_section(rows: advice.Rows) -> list[str]:
+def _ramp_draw_section(rows: sim_rows.Rows) -> list[str]:
     """Returns what your ramp, card draw and tapped lands are worth."""
     parts = []
-    ramp = rows.get("ramp")
-    if ramp and ramp.get("details"):
+    every = sim_rows.details_of(rows)
+    if "ramp" in every:
         parts += ["<h3>Ramp</h3>", *_verdict("ramp", rows)]
-    draw = rows.get("card-draw")
-    if draw and draw.get("details"):
-        details = draw["details"]
-        turns = [str(turn) for turn in range(1, TURNS + 1)]
-        with_draw = [
-            details["with_draw"][f"empty_t{turn}"]
-            for turn in range(1, TURNS + 1)
-        ]
-        no_draw = [
-            details["no_draw"][f"empty_t{turn}"] for turn in range(1, TURNS + 1)
-        ]
+    draw = every.get("card-draw")
+    if draw:
+        turns = [str(turn) for turn in range(1, sim_rows.TURNS + 1)]
+        with_draw = draw["with_draw"]["empty_by_turn"]
+        no_draw = draw["no_draw"]["empty_by_turn"]
         parts += [
             "<h3>Card draw</h3>",
             *_verdict("card-draw", rows),
@@ -1207,7 +1247,7 @@ def _ramp_draw_section(rows: advice.Rows) -> list[str]:
                 "Chance your hand is empty, with and without your card draw",
                 turns,
                 [
-                    (f"With your {details['draw']} draw", with_draw),
+                    (f"With your {draw['draw']} draw", with_draw),
                     ("With none", no_draw),
                 ],
                 lambda value: f"{value:.0%}",
@@ -1215,29 +1255,40 @@ def _ramp_draw_section(rows: advice.Rows) -> list[str]:
                 caption="Turn",
                 top=max(*with_draw, *no_draw, 0.1),
             ),
+            charts.number_table(
+                ["Turn", "Empty hand: with your draw", "with none"],
+                [
+                    [turn, f"{drawing:.0%}", f"{none:.0%}"]
+                    for turn, drawing, none in zip(
+                        turns, with_draw, no_draw, strict=True
+                    )
+                ],
+            ),
         ]
-    tapped = rows.get("tapped")
-    if tapped and tapped.get("details"):
+    if "tapped" in every:
         parts += ["<h3>Tapped lands</h3>", *_verdict("tapped", rows)]
-    fetch = rows.get("bonus-04")
-    if fetch and fetch.get("details"):
-        details = fetch["details"]
+    fetch = every.get("bonus-04")
+    if fetch:
         parts += [
             "<h3>Fetch lands</h3>",
             "<p>Your "
-            f"{_plural(details['fetches'], 'land')} that fetch another land "
+            f"{_plural(fetch['fetches'], 'land')} that fetch another land "
             "take a land out of your library, so you draw a little more "
-            f"often into spells: {details['with']:.2f} spells drawn in your "
-            f"first 8 turns, next to {details['without']:.2f} without them. "
+            f"often into spells: {fetch['with_fetches']:.2f} spells drawn in "
+            f"your first 8 turns, next to {fetch['no_fetches']:.2f} without "
+            "them. "
             "That's tiny; play them for their colors, not the thinning.</p>",
         ]
     return ["<h2>Ramp and card draw</h2>", *parts] if parts else []
 
 
-def _hands_section(rows: advice.Rows) -> list[str]:
+def _hands_section(rows: sim_rows.Rows) -> list[str]:
     """Returns the opening hands to keep or mulligan, as a table."""
+    every = sim_rows.details_of(rows)
     hands = [
-        folder for folder in HAND_SIMS if rows.get(folder, {}).get("details")
+        (advice.hand_name(folder, every), every[folder], rows[folder]["margin"])
+        for folder in HAND_SIMS
+        if folder in every
     ]
     if not hands:
         return []
@@ -1246,20 +1297,17 @@ def _hands_section(rows: advice.Rows) -> list[str]:
         "<th>Mana by turn 8 if you keep</th>"
         "<th>after a mulligan</th></tr>"
     ]
-    for number, folder in enumerate(hands, start=1):
-        row = rows[folder]
-        details = row["details"]
-        call = advice.keep_or_mulligan(row)
+    for number, (name, hand, margin) in enumerate(hands, start=1):
+        call = advice.keep_or_mulligan(hand, margin)
         word = "Too close to call" if call == "Either" else call
         table.append(
-            f"<tr><td>{number}. {html.escape(advice.hand_name(folder, row))}"
+            f"<tr><td>{number}. {html.escape(name)}"
             "</td>"
             f"<td><strong>{word}</strong></td>"
-            f'<td class="num">{details["keep"]:.1f}</td>'
-            f'<td class="num">{details["mulligan"]:.1f}</td></tr>'
+            f'<td class="num">{hand["keep"]:.1f}</td>'
+            f'<td class="num">{hand["mulligan"]:.1f}</td></tr>'
         )
     table.append("</table>")
-    names = [advice.hand_name(folder, rows[folder]) for folder in hands]
     return [
         "<h2>Opening hands: keep or mulligan?</h2>",
         "<p>Some starting hands look risky. For each, your deck played it "
@@ -1271,18 +1319,15 @@ def _hands_section(rows: advice.Rows) -> list[str]:
             "Mana spent by turn 8: keep or mulligan each hand",
             [f"Hand {number}" for number in range(1, len(hands) + 1)],
             [
-                ("Keep", [rows[folder]["details"]["keep"] for folder in hands]),
-                (
-                    "Mulligan",
-                    [rows[folder]["details"]["mulligan"] for folder in hands],
-                ),
+                ("Keep", [hand["keep"] for _, hand, _ in hands]),
+                ("Mulligan", [hand["mulligan"] for _, hand, _ in hands]),
             ],
             lambda value: f"{value:.1f}",
             tick_fmt=lambda value: f"{value:.0f}",
             y_label="Mana spent, turns 1-8",
             caption="  ".join(
                 f"Hand {number}: {name}"
-                for number, name in enumerate(names, start=1)
+                for number, (name, _, _) in enumerate(hands, start=1)
             )
             if len(hands) <= 2
             else "Hands in the order of the table above",
@@ -1292,24 +1337,22 @@ def _hands_section(rows: advice.Rows) -> list[str]:
     ]
 
 
-def _every_sim(rows: list[dict[str, Any]]) -> list[str]:
+def _every_sim(rows: list[sim_rows.Row]) -> list[str]:
     """Returns every sim's question and exact answer, folded away."""
     parts = [
         "<details><summary>Every question's exact answer</summary>",
         "<table><tr><th>Question</th><th>Answer</th><th>Key number</th></tr>",
     ]
     for row in rows:
-        value, margin = row.get("value"), row.get("margin")
+        value, margin = row["value"], row["margin"]
         key = ""
-        if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if not isinstance(value, str):
             key = f"{value:.3g}"
-            if isinstance(margin, (int, float)) and not isinstance(
-                margin, bool
-            ):
+            if not isinstance(margin, str):
                 key += f" \u00b1 {margin:.2g}"
-            if row.get("value_label"):
+            if row["value_label"]:
                 key += f" ({row['value_label']})"
-        cells = [str(row["question"]), str(row["answer"]), key]
+        cells = [row["question"], row["answer"], key]
         parts.append(
             "<tr>"
             + "".join(

@@ -1,0 +1,326 @@
+"""Checks the sims' rows: their numbers' shape, your whole deck, the plan."""
+
+import dataclasses
+import functools
+import os
+import re
+from typing import Any
+
+import analyze
+from modules import (
+    cardsort,
+    classify,
+    health,
+    plans,
+    run_sims,
+    sim_rows,
+    sim_run,
+    whole_deck,
+)
+from tests.checks import support
+
+
+@functools.cache
+def played_rows() -> dict[str, sim_rows.Row]:
+    """Plays a made-up two-color deck through every sim, by folder.
+
+    A few games in two batches, so the numbers are averaged ones as in a
+    real run. Played once, for every check that reads them.
+    """
+    deck = support.deck_profile(
+        colors="GU",
+        commander_colors=["GU"],
+        land_colors={"GU": 6, "G": 15, "U": 14, "": 1},
+        cards=99,
+    )
+    rows = run_sims.run_all(
+        deck, games=200, log=lambda _: None, batches=2, workers=1
+    )
+    return {row["folder"]: row for row in rows}
+
+
+def check_rows() -> int:
+    """Checks every sim fills in the numbers sim_rows.py promises."""
+    rows = played_rows()
+    details: dict[str, Any] = {**sim_rows.details_of(rows)}
+    checks = [("one row per sim", list(rows) == run_sims.SIMS)]
+    for folder, shape in sim_rows.AllDetails.__annotations__.items():
+        found = details.get(folder)
+        problems = (
+            support.shape_problems(found, shape, folder)
+            if found
+            else [f"no details: {rows[folder]['answer']}"]
+        )
+        checks.append((f"{folder}: {'; '.join(problems)}", not problems))
+    wanted = sim_rows.GameStats.__annotations__.keys()
+    for folder, deck in (("your-deck", "yours"), ("plan", "yours")):
+        missing = wanted - details[folder][deck].keys()
+        checks.append(
+            (f"{folder} has every stat: no {sorted(missing)}", not missing)
+        )
+    return support.tally("sim rows", checks)
+
+
+def check_whole_deck() -> int:
+    """Checks the whole-deck rows and --as.
+
+    The sweep plays 3 fewer to 3 more lands and always the deck itself, even
+    when every land enters tapped; a deck with no other spells skips it.
+    best-change cuts a land from a flooded deck, and never a tapped land or
+    a fetch.
+    """
+
+    def play(folder: str, games: int = 200, **changes: Any) -> sim_rows.Row:
+        """Runs a changed deck through one sim."""
+        return run_sims.run_all(
+            support.deck_profile(**changes),
+            games,
+            [folder],
+            lambda _: None,
+            batches=1,
+        )[0]
+
+    sweep = play("land-sweep")["answer"]
+    flooded = play(
+        "best-change", 400, lands=50, tapped=0, fetches=0, curve={3: 35}
+    )
+    no_basics = whole_deck.cuts(
+        sim_run.new_run(
+            support.deck_profile(lands=6, tapped=4, fetches=2),
+            100,
+            lambda _: None,
+        )
+    )
+    checks = [
+        (
+            "your deck and the typical deck",
+            "/ typical" in play("your-deck")["answer"],
+        ),
+        (
+            "33 to 39 lands, yours marked",
+            all(f"{lands} lands" in sweep for lands in (33, 34, 35, 37, 38, 39))
+            and "36* lands" in sweep,
+        ),
+        (
+            "every land tapped: the deck still plays",
+            "12* lands"
+            in play("land-sweep", lands=12, tapped=10, fetches=2)["answer"],
+        ),
+        (
+            "no other spells: skipped",
+            play("land-sweep", curve={})["answer"].startswith("skipped"),
+        ),
+        (
+            "50 lands: the best swap cuts a land",
+            flooded["answer"].startswith("cut a land for")
+            and float(flooded["value"]) > 0,
+        ),
+        (
+            "no basic land: none cut",
+            [cut[1] for cut in no_basics] == ["spell", "spell"],
+        ),
+    ]
+    names = ["Sol Ring", "Exsanguinate"]
+    checks.append(
+        (
+            "--as read",
+            analyze.as_overrides(["exsanguinate = spell 6"], names)
+            == {"exsanguinate": "spell 6"},
+        )
+    )
+    for bad in ("Nope=rock", "Sol Ring=wizard", "Sol Ring"):
+        try:
+            analyze.as_overrides([bad], names)
+            refused = False
+        except SystemExit:
+            refused = True
+        checks.append((f"--as {bad!r} refused", refused))
+    return support.tally("whole deck", checks)
+
+
+def plan_cards(changes: whole_deck.Changes) -> int:
+    """Returns how many cards a plan's deck has, lands to spells."""
+    return (
+        changes["lands"]
+        + sum(changes["ramp"].values())
+        + sum(changes["draw"].values())
+        + sum(changes["curve"].values())
+    )
+
+
+def check_plan() -> int:
+    """Checks the plan sim and the vital signs.
+
+    Every plan keeps the deck's size and never cuts more of a kind than the
+    deck has; green ramp is tried only in a green deck; and the vital signs'
+    verdicts and the plan's card names follow the rules in health.py.
+    """
+    checks: list[tuple[str, bool]] = []
+    # The last deck has more fetches than tapped lands (Ur-Dragon's).
+    for colors, tapped, fetches in (("G", 4, 2), ("WU", 4, 2), ("G", 2, 10)):
+        deck = support.deck_profile(
+            colors=colors, tapped=tapped, fetches=fetches
+        )
+        run = sim_run.new_run(deck, 100, lambda _: None)
+        sim = run.load("curve", "curve")
+        moves = plans.moves(run, sim)
+        size = plan_cards(
+            {
+                "lands": deck["lands"],
+                "ramp": run.ramp_counts(sim),
+                "draw": run.draw_counts(sim),
+                "curve": run.spell_curve or {},
+            }
+        )
+        made = [
+            changes
+            for steps in plans.combinations(moves)
+            if (changes := plans.changes(run, sim, steps)) is not None
+        ]
+        checks += [
+            (
+                f"{colors}, {fetches} fetches: every plan keeps {size} cards",
+                bool(made)
+                and all(plan_cards(changes) == size for changes in made),
+            ),
+            (
+                f"{colors}, {fetches} fetches: green ramp only in green",
+                any(add == "dork" for _, add in moves) == (colors == "G"),
+            ),
+        ]
+    empty_hand = next(sign for sign in health.SIGNS if sign.key == "empty_t8")
+    entries: list[classify.Entry] = [
+        {"name": "Forest", "kind": "land", "mv": 0},
+        {"name": "Temple of Plenty", "kind": "land", "mv": 0, "tapped": True},
+        {"name": "Chromatic Lantern", "kind": "rock", "mv": 3},
+        {"name": "Arcane Signet", "kind": "rock", "mv": 2},
+    ]
+    benchmark = support.game_stats(0.3)
+    checks += [
+        ("same as the benchmark is healthy",
+         health.status(empty_hand, 0.3, 0.3) == health.HEALTHY),
+        ("a little worse is worth a look",
+         health.status(empty_hand, 0.4, 0.3) == health.WATCH),
+        ("much worse needs work",
+         health.status(empty_hand, 0.6, 0.3) == health.WORK),
+        ("no shortfall at the benchmark",
+         health.shortfall(benchmark, benchmark) == 0.0),
+        ("a land cut names the basic",
+         health.cut_words({"what": "land"}, 2, entries)
+         == "two basic lands (Forest)"),
+        ("a ramp cut names the priciest",
+         health.cut_words({"what": "ramp", "kind": "rock"}, 1, entries)
+         == "Chromatic Lantern (your priciest mana rock)"),
+        ("a ramp cut names all of the priciest",
+         health.cut_words(
+             {"what": "ramp", "kind": "rock"}, 2,
+             [*entries, {"name": "Coalition Relic", "kind": "rock", "mv": 3}])
+         == "Chromatic Lantern and Coalition Relic (your priciest mana "
+            "rocks)"),
+        ("a count next to a cost is a word",
+         health.add_words("spell", 2, "", set()) == "two 2-mana spells"),
+        ("a ramp cut of the whole kind says so",
+         health.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
+         == "Arcane Signet and Chromatic Lantern (all your mana rocks)"),
+        ("examples leave out cards in the deck",
+         "Arcane Signet" not in health.add_words(
+             "rock", 2, "G", {"arcane signet"})),
+    ]  # fmt: skip
+    return support.tally("plan", checks + _examples())
+
+
+def _examples() -> list[tuple[str, bool]]:
+    """Checks each card a plan suggests does what it's suggested for."""
+    cards = support.read_json(support.POPULAR)
+    lists = support.read_json(support.LISTS)
+    # A card that draws three is as good a suggestion as one that draws two.
+    fits = {"draw2": {"draw2", "draw3"}}
+    checks = []
+    for kind, by_color in health.EXAMPLES.items():
+        for color, names in by_color.items():
+            for name in names:
+                card = cards.get(name)
+                if card is None:
+                    checks.append((f"{name}: not in popular_cards.json", False))
+                    continue
+                sorted_as = cardsort.classify_card(card)["kind"]
+                checks += [
+                    (
+                        f"{name} is suggested as {kind} but sorts as "
+                        f"{sorted_as}",
+                        sorted_as in fits.get(kind, {kind}),
+                    ),
+                    (
+                        f"{name} is {color or 'colorless'}",
+                        set(re.findall("[WUBRG]", card["mana_cost"]))
+                        == set(color),
+                    ),
+                    (
+                        f"{name} is legal and not a Game Changer",
+                        name not in lists["banned"] + lists["game_changers"],
+                    ),
+                ]
+    return checks
+
+
+def check_replay_guard() -> int:
+    """Checks a sim that fails gets a row of its own, and the rest go on.
+
+    The averaged results of several batches are replayed through each sim's
+    runner in this process; a runner failing there must leave a "couldn't
+    run" row, not stop the run. So must a sim whose worker process is
+    stopped by the computer (out of memory, say).
+    """
+
+    def fails_on_replay(run: sim_run.SimRun) -> None:
+        """Plays like a sim but can't read averaged results."""
+        if run.replay is not None:
+            raise KeyError("a key averaging dropped")
+        run.calls.append({"value": 1.0})
+
+    def couldnt_run(sims: list[str], workers: int) -> str:
+        """Runs the sims; says what went wrong if any row has an answer."""
+        try:
+            rows = run_sims.run_all(
+                support.deck_profile(),
+                games=200,
+                which=sims,
+                log=lambda _: None,
+                batches=2,
+                workers=workers,
+            )
+        except Exception as error:
+            return f"the run stopped ({error!r})"
+        answers = [row["answer"] for row in rows]
+        if len(rows) == len(sims) and all(
+            answer.startswith("couldn't run") for answer in answers
+        ):
+            return ""
+        return f"got {answers}"
+
+    question = run_sims.QUESTIONS["landsim"]
+    play_batch = run_sims._play_batch
+    try:
+        run_sims.QUESTIONS["landsim"] = dataclasses.replace(
+            question, runner=fails_on_replay
+        )
+        replayed = couldnt_run(["landsim"], workers=1)
+        run_sims.QUESTIONS["landsim"] = question
+        run_sims._play_batch = stopped_batch
+        stopped = couldnt_run(["landsim", "curve"], workers=2)
+    finally:
+        run_sims.QUESTIONS["landsim"] = question
+        run_sims._play_batch = play_batch
+    return support.tally(
+        "replay guard",
+        [
+            (f"a failing replay: {replayed}", not replayed),
+            (f"a stopped worker: {stopped}", not stopped),
+        ],
+    )
+
+
+def stopped_batch(job: run_sims.Job) -> list[Any] | str:
+    """Stands in for _play_batch in a process the computer stops."""
+    del job
+    os._exit(1)

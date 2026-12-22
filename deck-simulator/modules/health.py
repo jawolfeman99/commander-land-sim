@@ -11,7 +11,7 @@ keeps any deck's hand fuller.
 
 A vital sign is healthy when it's no worse than the benchmark deck's by
 more than its HEALTHY margin, needs a look up to its WATCH margin, and
-needs work past that. run_sims's plan sim tries changes to the deck and
+needs work past that. The plan sim (plans.py) tries changes to the deck and
 keeps the one that closes the most of its shortfall (shortfall()); this
 module also names the real cards a plan cuts and gives examples of what to
 add.
@@ -23,7 +23,9 @@ Typical use:
 """
 
 import dataclasses
-from typing import Any
+from typing import Any, Literal
+
+from modules import sim_rows
 
 # A vital sign's status, each shown with its icon and word.
 HEALTHY, WATCH, WORK = "healthy", "watch", "work"
@@ -34,12 +36,18 @@ STATUS_LABELS = {
 }
 
 
+# The numbers a vital sign can be.
+SignKey = Literal[
+    "idle_t2_t4", "stuck_t4", "cmdr_turn", "empty_t8", "wasted_t1_t8"
+]
+
+
 @dataclasses.dataclass(frozen=True)
 class Sign:
-    """One vital sign: a number from curve.deck_test where lower is better.
+    """One vital sign: a number from a game summary where lower is better.
 
     Attributes:
-        key: Its key in deck_test's results (run_sims adds idle_t2_t4).
+        key: Which number (see sim_rows.GameStats).
         name: What it's called on the page.
         question: What it measures, as a question a new player would ask.
         healthy: How much worse than the benchmark deck is still healthy.
@@ -49,7 +57,7 @@ class Sign:
         fix: What usually helps when it's off.
     """
 
-    key: str
+    key: SignKey
     name: str
     question: str
     healthy: float
@@ -134,31 +142,32 @@ BASICS = {
     "snow-covered forest",
 }
 # Cards a plan may suggest adding, by kind and color ("" for colorless),
-# common ones that aren't Game Changers. Cards already in the deck are
-# left out.
-EXAMPLES = {
+# from the most-played ones that aren't Game Changers. Cards already in the
+# deck are left out. tests/check.py plan sorts each one, so a card that does
+# something else can't be suggested. Green and white have hardly any cards
+# that draw exactly two, so theirs draw three or more.
+EXAMPLES: dict[sim_rows.AddKind, dict[str, list[str]]] = {
     "draw2": {
         "B": ["Night's Whisper", "Sign in Blood"],
-        "U": ["Divination", "Think Twice"],
+        "U": ["Deep Analysis", "Stock Up"],
         "R": ["Big Score", "Unexpected Windfall"],
         "G": ["Harmonize", "Return of the Wildspeaker"],
-        "W": ["Secret Rendezvous", "Generous Gift"],
-        "": ["Mind Stone"],
+        "W": ["Secret Rendezvous", "Cut a Deal"],
     },
     "engine": {
-        "B": ["Phyrexian Arena", "Dark Prophecy"],
+        "B": ["Phyrexian Arena", "Black Market Connections"],
         "U": ["Bident of Thassa", "Kindred Discovery"],
-        "R": ["Valakut Exploration", "Outpost Siege"],
+        "R": ["Professional Face-Breaker", "Laelia, the Blade Reforged"],
         "G": ["Guardian Project", "Beast Whisperer"],
         "W": ["Welcoming Vampire", "Mangara, the Diplomat"],
-        "": ["Mind's Eye", "Skullclamp"],
+        "": ["Skullclamp", "Vanquisher's Banner"],
     },
     "rock": {"": ["Arcane Signet", "Fellwar Stone", "Mind Stone"]},
     "dork": {"G": ["Llanowar Elves", "Elvish Mystic", "Birds of Paradise"]},
     "growth": {"G": ["Rampant Growth", "Nature's Lore", "Three Visits"]},
 }
 # What each kind added is, in words, for one card and for several.
-ADD_WORDS = {
+ADD_WORDS: dict[sim_rows.AddKind, tuple[str, str]] = {
     "lands": ("an untapped land", "untapped lands"),
     "rock": ("a 2-mana rock", "2-mana rocks"),
     "dork": ("a 1-mana mana creature", "1-mana mana creatures"),
@@ -166,7 +175,7 @@ ADD_WORDS = {
         "a 2-mana land ramp spell",
         "2-mana land ramp spells",
     ),
-    "draw2": ("a card that draws 2", "cards that draw 2"),
+    "draw2": ("a card that draws 2 or more", "cards that draw 2 or more"),
     "engine": (
         "a draw engine (a card that draws every turn)",
         "draw engines (cards that draw every turn)",
@@ -182,6 +191,16 @@ RAMP_NAMES = {
 }
 # The most card names listed for a cut.
 SHOWN_NAMES = 6
+# Small counts are written as words: "two 2-mana rocks", not "2 2-mana rocks".
+COUNT_WORDS = [
+    "no", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten",
+]  # fmt: skip
+
+
+def count_word(count: int) -> str:
+    """Writes a count as a word up to ten, and as a number past it."""
+    return COUNT_WORDS[count] if count < len(COUNT_WORDS) else str(count)
 
 
 def status(sign: Sign, yours: float, benchmark: float) -> str:
@@ -192,7 +211,9 @@ def status(sign: Sign, yours: float, benchmark: float) -> str:
     return WATCH if worse <= sign.watch else WORK
 
 
-def shortfall(result: dict[str, Any], benchmark: dict[str, Any]) -> float:
+def shortfall(
+    result: sim_rows.GameStats, benchmark: sim_rows.GameStats
+) -> float:
     """Returns how far a deck falls short of healthy, over every sign.
 
     Each sign counts how far it is past its healthy margin, in units of its
@@ -216,7 +237,7 @@ def show(sign: Sign, value: float) -> str:
     return f"{value:.1f} {sign.unit}"
 
 
-def _names(entries: list[dict[str, Any]], count: int) -> str:
+def _names(entries: list[dict[str, Any]]) -> str:
     """Joins card names: "A, B and C", with "and N more" past SHOWN_NAMES."""
     names: list[str] = sorted({str(entry["name"]) for entry in entries})
     if not names:
@@ -232,21 +253,20 @@ def _names(entries: list[dict[str, Any]], count: int) -> str:
 def _choose(count: int, of: list[dict[str, Any]]) -> str:
     """Words for cutting count cards from a list: all named when it's exact."""
     if len(of) == count:
-        return _names(of, count)
-    return f"{count} of {_names(of, count)}"
+        return _names(of)
+    return f"{count_word(count)} of {_names(of)}"
 
 
-def cut_words(cut: dict[str, Any], count: int, entries: list[Any]) -> str:
+def cut_words(cut: sim_rows.Cut, count: int, entries: list[Any]) -> str:
     """Says which of the deck's cards a plan cuts.
 
     Args:
-        cut: The plan's cut (run_sims._plan_moves): its "what" ("land",
-            "tapped", "spell" or "ramp") and "cost" or "kind".
+        cut: The plan's cut (see plans.moves).
         count: How many cards are cut.
         entries: Every card's sorting (classify.build), for the names.
 
     Returns:
-        The words, such as "2 of Chromatic Lantern, Fellwar Stone ..." or
+        The words, such as "two of Chromatic Lantern, Fellwar Stone ..." or
         "a basic land (Forest)".
     """
     what = cut["what"]
@@ -254,15 +274,18 @@ def cut_words(cut: dict[str, Any], count: int, entries: list[Any]) -> str:
     if what == "land":
         basics = [e for e in lands if e["name"].lower() in BASICS]
         if basics:
-            kinds = _names(basics, len(basics))
-            return (
-                f"{'a basic land' if count == 1 else f'{count} basic lands'}"
-                f" ({kinds})"
+            lands_cut = (
+                "a basic land"
+                if count == 1
+                else f"{count_word(count)} basic lands"
             )
+            return f"{lands_cut} ({_names(basics)})"
         untapped = [
             e for e in lands if not e.get("tapped") and not e.get("fetch")
         ] or [e for e in lands if not e.get("tapped")]
-        return f"{count} of your untapped lands ({_names(untapped, count)})"
+        return (
+            f"{count_word(count)} of your untapped lands ({_names(untapped)})"
+        )
     if what == "tapped":
         tapped = [e for e in lands if e.get("tapped")]
         # Fetches help colors; cut the plain tapped lands first.
@@ -272,21 +295,21 @@ def cut_words(cut: dict[str, Any], count: int, entries: list[Any]) -> str:
         ramp = [e for e in entries if e.get("kind") == cut["kind"]]
         kind = RAMP_NAMES.get(cut["kind"], ("ramp card", "ramp cards"))
         if len(ramp) <= count:
-            return f"{_names(ramp, count)} (all your {kind[1]})"
+            return f"{_names(ramp)} (all your {kind[1]})"
         top = max(int(e.get("mv") or 0) for e in ramp)
         priciest = [e for e in ramp if int(e.get("mv") or 0) == top]
         if len(priciest) == count:
-            return f"{_names(priciest, count)} (your priciest {kind[0]})"
+            return f"{_names(priciest)} (your priciest {kind[count > 1]})"
         if all(int(e.get("mv") or 0) == top for e in ramp):
             return (
-                f"{count} of your {len(ramp)} {kind[1]}, the ones you like "
-                f"least ({_names(ramp, count)})"
+                f"{count_word(count)} of your {count_word(len(ramp))} "
+                f"{kind[1]}, the ones you like least ({_names(ramp)})"
             )
         by_cost = sorted(
             ramp, key=lambda e: (-int(e.get("mv") or 0), e["name"])
         )
         return (
-            f"{count} of your {kind[1]}, the priciest first: "
+            f"{count_word(count)} of your {kind[1]}, the priciest first: "
             + ", ".join(str(e["name"]) for e in by_cost[:SHOWN_NAMES])
             + (" and more" if len(by_cost) > SHOWN_NAMES else "")
         )
@@ -298,29 +321,30 @@ def cut_words(cut: dict[str, Any], count: int, entries: list[Any]) -> str:
     ]
     label = f"{cut['cost']}-mana spell{'s' if count > 1 else ''}"
     if len(spells) <= count:
-        return f"{_names(spells, count)} (your {label})"
+        return f"{_names(spells)} (your {label})"
     return (
-        f"{'one' if count == 1 else count} of your {len(spells)} "
-        f"{cut['cost']}-mana spells, the ones you like least "
-        f"({_names(spells, count)})"
+        f"{count_word(count)} of your {count_word(len(spells))} spells that "
+        f"cost {cut['cost']}, the ones you like least ({_names(spells)})"
     )
 
 
-def add_words(add: str, count: int, colors: str, have: set[str]) -> str:
+def add_words(
+    add: sim_rows.AddKind, count: int, colors: str, have: set[str]
+) -> str:
     """Says what a plan adds, with example cards in the deck's colors.
 
     Args:
-        add: The kind added (run_sims._plan_moves).
+        add: The kind added (see plans.moves).
         count: How many.
         colors: The deck's colors, such as "WUG".
         have: The deck's card names, lowercased, so examples are new.
 
     Returns:
-        The words, such as "2 draw engines (cards that draw every turn),
+        The words, such as "two draw engines (cards that draw every turn),
         like Phyrexian Arena or Guardian Project".
     """
     one, many = ADD_WORDS[add]
-    words = one if count == 1 else f"{count} {many}"
+    words = one if count == 1 else f"{count_word(count)} {many}"
     by_color = EXAMPLES.get(add, {})
     examples = [
         name

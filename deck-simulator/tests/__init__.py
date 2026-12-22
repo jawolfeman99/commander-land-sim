@@ -1,6 +1,6 @@
 """Tests for the deck simulator and the episode engines.
 
-    check.py      the decklist reader and the card sorter (offline)
+    check.py      the simulator (offline); the checks are in checks/
     engines.py    every episode sim still plays the same games
     fuzz.py       junk decklists never crash or hang the readers
     every_card.py every Commander-legal card, downloaded on request

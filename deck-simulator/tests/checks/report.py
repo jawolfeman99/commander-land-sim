@@ -1,0 +1,451 @@
+"""Checks report.html and its charts, from made-up rows and played ones."""
+
+import html.parser
+import re
+from collections.abc import Callable
+
+from modules import (
+    advice,
+    charts,
+    classify,
+    health,
+    html_report,
+    legality,
+    run_sims,
+    sim_rows,
+    whole_deck,
+)
+from tests.checks import sims, support
+
+# HTML tags with no closing tag.
+VOID = {"br", "hr", "img", "input", "link", "meta"}
+# Text that breaks a page if it isn't escaped.
+ODD = "<b>&\"'"
+# The numbers in an SVG that place a mark, across and down.
+ACROSS = {"x", "x1", "x2", "cx"}
+DOWN = {"y", "y1", "y2", "cy"}
+# How much of a chart's text is left of its place, by its text-anchor.
+ANCHORS = {"start": 0.0, "middle": 0.5, "end": 1.0}
+# The average width of a letter in the charts' 12-pixel text (Segoe UI's).
+LETTER = 5.4
+
+
+class Page(html.parser.HTMLParser):
+    """Reads a page or an SVG, noting what's wrong with it.
+
+    Attributes:
+        problems: Tags left open or closed out of order, and marks or words
+            that don't fit in their chart.
+        tags: Every tag, with its attributes.
+        text: The words on it, tooltips included.
+    """
+
+    def __init__(self, source: str) -> None:
+        """Reads it all.
+
+        Args:
+            source: The HTML or SVG.
+        """
+        super().__init__()
+        self.problems: list[str] = []
+        self.tags: list[tuple[str, dict[str, str]]] = []
+        self.text = ""
+        self._open: list[str] = []
+        self._size = (0.0, 0.0)
+        self.feed(source)
+        self.close()
+        if self._open:
+            self.problems.append(f"never closed: {self._open}")
+
+    def handle_starttag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
+        """Notes a tag, and where it puts a mark."""
+        values = {name: value or "" for name, value in attrs}
+        self.tags.append((tag, values))
+        if tag not in VOID:
+            self._open.append(tag)
+        if tag == "svg":
+            width, height = values["viewbox"].split()[2:]
+            self._size = float(width), float(height)
+        if "svg" in self._open:
+            self._check_place(tag, values)
+
+    def handle_startendtag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
+        """Notes a tag that closes itself, as an SVG's marks do."""
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self._open.pop()
+
+    def handle_endtag(self, tag: str) -> None:
+        """Checks that the tag closed is the last one opened."""
+        if not self._open or self._open[-1] != tag:
+            self.problems.append(f"</{tag}> inside {self._open[-3:]}")
+        else:
+            self._open.pop()
+
+    def handle_data(self, data: str) -> None:
+        """Collects the words, and checks a chart's fit inside it."""
+        self.text += data
+        if self._open[-1:] == ["text"]:
+            self._check_words(data, self.tags[-1][1])
+
+    def _check_place(self, tag: str, values: dict[str, str]) -> None:
+        """Checks that a mark is inside its chart."""
+        width, height = self._size
+        points = [(float(values[n]), width) for n in ACROSS & values.keys()]
+        points += [(float(values[n]), height) for n in DOWN & values.keys()]
+        for x, y in re.findall(r"(-?[\d.]+),(-?[\d.]+)", values.get("d", "")):
+            points += [(float(x), width), (float(y), height)]
+        if any(not 0 <= place <= most for place, most in points):
+            self.problems.append(f"<{tag}> outside its chart: {values}")
+
+    def _check_words(self, words: str, values: dict[str, str]) -> None:
+        """Checks that a chart's words aren't cut off at its sides."""
+        # Words up the side (the axis's label) are turned; their place isn't
+        # their left edge.
+        if "transform" in values:
+            return
+        width = LETTER * len(words)
+        left = float(values["x"]) - width * ANCHORS.get(
+            values.get("text-anchor", "start"), 0
+        )
+        if left < 0 or left + width > self._size[0]:
+            self.problems.append(f"cut off at the side: {words!r}")
+
+    def count(self, tag: str, css: str = "") -> int:
+        """Counts a tag, or only those with this class."""
+        return sum(
+            1
+            for name, values in self.tags
+            if name == tag
+            and (not css or css in values.get("class", "").split())
+        )
+
+
+def one_place(value: float) -> str:
+    """Formats a chart's number as the report does."""
+    return f"{value:.1f}"
+
+
+def check_charts() -> int:
+    """Checks the report's charts: every mark there, in place and named.
+
+    Each chart is drawn from plain numbers and from awkward ones (none, all
+    zero, a loss, tiny, huge), and must be well-formed, keep every mark
+    inside its frame, show each number and escape its labels.
+    """
+    checks: list[tuple[str, bool]] = []
+    # What each chart draws for a list of numbers.
+    draw: dict[str, Callable[[list[float]], str]] = {
+        "bars": lambda values: charts.bars(
+            ODD, [ODD] * len(values), values, one_place,
+            caption=ODD, y_label=ODD,
+        ),
+        "grouped bars": lambda values: charts.grouped_bars(
+            ODD, [ODD] * len(values), [(ODD, values), ("Other", values)],
+            one_place, caption=ODD, y_label=ODD,
+        ),
+        "swaps": lambda values: charts.swaps(
+            ODD, [ODD] * len(values), values, one_place
+        ),
+        "lines": lambda values: charts.lines(
+            ODD, [ODD] * len(values), [(ODD, values), ("Other", values)],
+            one_place, caption=ODD, y_label=ODD,
+        ),
+    }  # fmt: skip
+    samples: dict[str, list[float]] = {
+        "plain numbers": [3.0, 1.5, 2.0],
+        "one number": [2.0],
+        "all zero": [0.0, 0.0],
+        "tiny": [0.004, 0.001],
+        "huge": [12345.6, 99999.9],
+        "no numbers": [],
+        "a loss": [2.0, -1.0],
+    }
+    for chart, function in draw.items():
+        for label, values in samples.items():
+            # A line's numbers only go up from zero, and there's always one.
+            if chart == "lines" and label in ("no numbers", "a loss"):
+                continue
+            page = Page(function(values))
+            checks.append(
+                (
+                    f"{chart}, {label}: {page.problems[:1]}",
+                    not page.problems
+                    and page.count("b") == 0
+                    and all(one_place(value) in page.text for value in values),
+                )
+            )
+    checks += _chart_marks()
+    for low, high, axis in (
+        (0.0, 26.3, (0.0, 30.0, 10.0)),
+        (0.0, 1.0, (0.0, 1.0, 0.25)),
+        (-1.0, 2.0, (-1.0, 2.0, 1.0)),
+        (20.0, 40.0, (0.0, 40.0, 10.0)),
+        (0.0, 0.0, (0.0, 0.25, 0.25)),
+    ):
+        got = charts._scale(low, high)
+        checks.append((f"axis for {low} to {high}: {got}", got == axis))
+    return support.tally("charts", checks)
+
+
+def _chart_marks() -> list[tuple[str, bool]]:
+    """Checks which marks each chart draws, and where."""
+    bars = Page(
+        charts.bars("Lands", ["35", "36", "37"], [1, 3, 2], str, highlight=1)
+    )
+    heights = [
+        re.findall(r"[\d.]+", values["d"])
+        for tag, values in bars.tags
+        if tag == "path"
+    ]
+    # A bar's path starts at its foot; the first number after V is its top.
+    tall = [float(numbers[1]) - float(numbers[2]) for numbers in heights]
+    lines = Page(
+        charts.lines(
+            "Mana",
+            ["1", "2", "3"],
+            [("You", [1.0, 2.0, 3.0]), ("Them", [1.0, 2.0, 3.0])],
+            one_place,
+        )
+    )
+    # The two lines end on the same number: their labels mustn't overlap.
+    ends = [
+        float(values["y"])
+        for tag, values in lines.tags
+        if tag == "text" and values["class"] == "value"
+    ]
+    swaps = Page(charts.swaps("Swaps", ["up", "down"], [2.0, -1.0], one_place))
+    sides = [
+        (float(values["x"]), float(values["width"]))
+        for tag, values in swaps.tags
+        if tag == "rect"
+    ]
+    # Every swap best-change can name, with the longest cut.
+    wordy = [
+        f"cut your priciest spell (10 mana) for {label}"
+        for label, _ in whole_deck.ADDS
+    ]
+    long_swaps = Page(
+        charts.swaps("Swaps", wordy, [-1.0] * len(wordy), one_place)
+    )
+    zones = [(0.0, 1.0, "z-good"), (1.0, 2.0, "z-look"), (2.0, 3.0, "z-work")]
+    meters = [
+        Page(charts.meter("Sign", zones, yours, 0.5, one_place))
+        for yours in (0.5, 2.5, 99.0, -99.0)
+    ]
+    dots = [
+        float(values["cx"])
+        for meter in meters
+        for tag, values in meter.tags
+        if tag == "circle"
+    ]
+    table = Page(charts.number_table(["Turn", ODD], [["1", ODD], ["2", "x"]]))
+    return [
+        (
+            "bars: only your deck's is highlighted",
+            (bars.count("path", "s1"), bars.count("path", "muted")) == (1, 2),
+        ),
+        ("bars: taller for more", tall[0] < tall[2] < tall[1]),
+        (
+            "lines: a dot for each number, and a legend",
+            lines.count("circle") == 6 and lines.count("text", "legend") == 2,
+        ),
+        ("lines: the end labels keep apart", abs(ends[0] - ends[1]) >= 15),
+        (
+            "swaps: a gain goes right of a loss",
+            sides[0][0] >= sides[1][0] + sides[1][1],
+        ),
+        (
+            f"swaps: long names fit: {long_swaps.problems[:1]}",
+            not long_swaps.problems,
+        ),
+        (
+            "swaps: a gain is your deck's color",
+            (swaps.count("rect", "s1"), swaps.count("rect", "muted")) == (1, 1),
+        ),
+        (
+            "meter: worse is further right, and off the track is at its end",
+            dots[3] < dots[0] < dots[1] < dots[2]
+            and not any(meter.problems for meter in meters),
+        ),
+        (
+            "table: a cell for each number, escaped",
+            table.count("td") == 4
+            and table.count("b") == 0
+            and not table.problems,
+        ),
+    ]
+
+
+def sim_row(
+    folder: str,
+    details: sim_rows.Details | None,
+    margin: float | str = "",
+) -> sim_rows.Row:
+    """Returns a made-up sim row, as run_sims.run_all gives it."""
+    return {
+        "folder": folder,
+        "question": f"the {folder} question",
+        "answer": f"the {folder} answer",
+        "value": "",
+        "value_label": "",
+        "margin": margin,
+        "games": "",
+        "details": details,
+    }
+
+
+def plan_row(worth: float) -> sim_rows.Row:
+    """Returns a made-up plan row: a deck that runs out of cards."""
+    benchmark = support.game_stats(0.2)
+    yours, after = benchmark.copy(), benchmark.copy()
+    yours["empty_t8"], after["empty_t8"] = 0.7, 0.3
+    steps: list[sim_rows.Step] = [
+        {"cut": {"what": "land"}, "add": "draw2", "count": 2},
+        {"cut": {"what": "tapped"}, "add": "lands", "count": 2},
+    ]
+    return sim_row(
+        "plan",
+        sim_rows.PlanDetails(
+            standard=benchmark,
+            yours=yours,
+            shortfall=4.0,
+            worth=worth,
+            most_cards=4,
+            tried=10,
+            plans=[
+                {"steps": steps, "cards": 4, "shortfall": 1.0, "result": after}
+            ],
+        ),
+    )
+
+
+# A deck's cards for the made-up reports, one with a name to escape.
+ENTRIES: list[classify.Entry] = [
+    {"name": f"{ODD} Name", "qty": 1, "mv": 4, "kind": "other"},
+    {"name": "Forest", "kind": "land", "mv": 0},
+]
+
+
+def build(rows: list[sim_rows.Row] | None) -> str:
+    """Builds the report of a made-up deck whose sims gave these rows."""
+    profile = support.deck_profile(commander_names=[f"{ODD} Name"], colors="GU")
+    legal = legality.check([ODD], {"banned": [ODD], "game_changers": []})
+    return html_report.build(
+        "deck", "deck.txt", ["a line"], rows, ENTRIES, profile, legal
+    )
+
+
+def check_report() -> int:
+    """Checks report.html builds from any rows, with the right verdicts.
+
+    The page must be well-formed with the sims skipped, with every sim's row
+    empty (it couldn't run), with one --sims pick and with every sim played;
+    a card name is escaped; and a hand's verdict follows its numbers and
+    margin.
+    """
+    empty = [sim_row(folder, None) for folder in run_sims.SIMS]
+    played = list(sims.played_rows().values())
+    hand = sim_rows.StuckHandDetails(
+        keep=30.0, mulligan=28.0, stuck_t4=(0.1, 0.1)
+    )
+    checks: list[tuple[str, bool]] = []
+    cases: list[tuple[str, list[sim_rows.Row] | None]] = [
+        ("sims skipped", None),
+        ("every sim empty", empty),
+        ("one hand sim", [sim_row("two-land-hand", hand)]),
+        ("every sim played", played),
+    ]
+    cases += [(f"only {row['folder']} played", [row]) for row in played]
+    for label, rows in cases:
+        try:
+            source = build(rows)
+        except Exception as error:
+            checks.append((f"builds with {label}: {error!r}", False))
+            continue
+        page = Page(source)
+        ids = {values.get("id") for _, values in page.tags}
+        links = {
+            values["href"][1:]
+            for _, values in page.tags
+            if values.get("href", "").startswith("#")
+        }
+        checks += [
+            (f"well-formed with {label}: {page.problems}", not page.problems),
+            (
+                f"no script or raw name with {label}",
+                page.count("script") == 0 and f"{ODD} Name" not in source,
+            ),
+            (f"links lead somewhere with {label}", links <= ids),
+            (
+                f"no missing number with {label}",
+                not re.search(r"\b(nan|None|inf)\b", page.text),
+            ),
+        ]
+    checks += _played_page(build(played), played)
+    plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
+    checks += [
+        ("the plan names a basic land", "basic lands (Forest)" in plan_page),
+        ("a sign that's off needs work", "Needs work" in plan_page),
+        ("a plan that helps little isn't made",
+         'id="plan"' not in no_plan_page or "Forest)" not in no_plan_page),
+        ("a clear gain keeps", advice.keep_or_mulligan(hand, 0.4) == "Keep"),
+        ("a gain inside its margin is too close",
+         advice.keep_or_mulligan(hand, 2.5) == "Either"),
+        ("a tiny gain is close", advice.keep_or_mulligan(
+            sim_rows.HandDetails(keep=30.0, mulligan=29.9), "") == "Either"),
+        ("a clear loss is a mulligan", advice.keep_or_mulligan(
+            sim_rows.HandDetails(keep=20.0, mulligan=29.9), 0.5)
+         == "Mulligan"),
+        ("no verdict for an empty row", advice.findings(
+            {row["folder"]: row for row in empty}, list(run_sims.SIMS)
+        ) == []),
+    ]  # fmt: skip
+    return support.tally("report", checks)
+
+
+def _tables_after_lines(source: str) -> bool:
+    """Says whether each line chart's section has a table of its numbers."""
+    sections = re.split(r"<h2|<h3>Card draw", source)
+    return all(
+        'class="numbers"' in section
+        for section in sections
+        if "<polyline" in section
+    )
+
+
+def _played_page(
+    source: str, rows: list[sim_rows.Row]
+) -> list[tuple[str, bool]]:
+    """Checks a report of every sim: each section, chart and answer."""
+    page = Page(source)
+    meters = page.count("rect", "z-good")
+    return [
+        (f"the section {heading!r}", f">{heading}</h2>" in source)
+        for heading in (
+            "Your deck",
+            "How your games go",
+            "Lands",
+            "Your commander",
+            "One-card swaps",
+            "Ramp and card draw",
+        )
+    ] + [
+        (f"a meter for each vital sign: {meters}", meters == len(health.SIGNS)),
+        (
+            "every sim's question and answer",
+            all(
+                html_report._benchmark(row[part]) in page.text
+                for row in rows
+                for part in ("question", "answer")
+            ),
+        ),
+        (
+            "every line chart has a table of its numbers",
+            _tables_after_lines(source),
+        ),
+    ]

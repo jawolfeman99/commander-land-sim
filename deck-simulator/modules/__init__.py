@@ -8,7 +8,12 @@ Modules, in the order a deck passes through them:
                (its rules: cardtext, land_cards, ramp_cards, draw_cards,
                cardsort, notes, commanders, abilities, deckbuilding)
     legality   flags banned cards and Game Changers, and the bracket
-    run_sims   runs the deck through every episode folder's sim
+    run_sims   runs the deck through every episode folder's sim (the
+               questions: whole_deck, plans, video_decks, video_hands;
+               what they share: sim_run, sim_rows, batch_math)
+    advice     turns the answers into verdicts; health judges the vital
+               signs
+    html_report  writes report.html, with charts' drawings
 
 analyze.py in the simulator's folder ties them together. Alongside them:
 safe_write writes files that later runs depend on, and console makes every

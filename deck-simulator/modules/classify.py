@@ -24,7 +24,7 @@ Typical use:
 """
 
 import re
-from typing import Any
+from typing import Any, Literal, TypedDict
 
 from modules import (
     abilities,
@@ -45,8 +45,97 @@ from modules import (
 Card = scryfall.Card
 Sorted = cardtext.Sorted
 Entry = cardtext.Entry
-# The deck as counts of each kind, what the sims read (see profile).
-Profile = dict[str, Any]
+# The profile's counts of ramp and draw cards, one per kind, and all of the
+# counts that fit_to scales.
+RampCount = Literal["sol", "rocks", "dorks", "growth", "cult"]
+DrawCount = Literal["cantrip", "draw2", "draw3", "engine", "value"]
+KindCount = Literal[
+    "lands",
+    "sol",
+    "rocks",
+    "dorks",
+    "growth",
+    "cult",
+    "cantrip",
+    "draw2",
+    "draw3",
+    "engine",
+    "value",
+]
+RAMP_COUNTS: tuple[RampCount, ...] = ("sol", "rocks", "dorks", "growth", "cult")
+DRAW_COUNTS: tuple[DrawCount, ...] = (
+    "cantrip",
+    "draw2",
+    "draw3",
+    "engine",
+    "value",
+)
+
+
+class _Counts(TypedDict):
+    """What every profile has, even one counted by hand (see Profile)."""
+
+    cards: int
+    lands: int
+    tapped: int
+    fetches: int
+    sol: int
+    rocks: int
+    dorks: int
+    growth: int
+    cult: int
+    cantrip: int
+    draw2: int
+    draw3: int
+    engine: int
+    value: int
+    avg: float
+    curve: dict[int, int]
+    commander: int
+    pips: int
+    ramp: int
+    draw: int
+
+
+class Profile(_Counts, total=False):
+    """The deck as counts of each kind: what the sims read.
+
+    Attributes:
+        cards: Cards in the deck, without the commander.
+        lands: Its lands; tapped and fetches are how many of them enter
+            tapped and fetch a land.
+        sol: Sol Ring and the like; the other kinds of ramp are rocks,
+            dorks (mana creatures), growth (Rampant Growth) and cult
+            (Cultivate).
+        cantrip: Spells that draw 1; the other kinds of draw are draw2,
+            draw3, engine (draws every turn) and value (creatures that draw).
+        avg: The nonland cards' average mana value.
+        curve: The other spells, {mana value: count}.
+        commander: The commander's mana value (the costlier one's, for two).
+        pips: The colored mana it needs.
+        ramp: All the ramp (count_totals adds it up), and draw all the draw.
+        commander_known: False if the cost is only assumed.
+        commander_names: The commanders' names.
+        commander_costs: Their mana values, cheapest first.
+        commander_colors: Their colors, in the order they're cast (costlier
+            first): the missing color sim pays one pip of each.
+        commander_ability: What they do once cast.
+        commander_ability_notes: The same in words, for the report.
+        colors: Your colors (the commanders' color identity), such as "GU".
+        land_colors: How many lands make which of them:
+            {"GU": 6, "G": 15, "U": 14, "": 1}.
+        fitted_from: The deck's own card count, if fit_to scaled it.
+    """
+
+    commander_known: bool
+    commander_names: list[str]
+    commander_costs: list[int]
+    commander_colors: list[str]
+    commander_ability: abilities.CommanderAbility
+    commander_ability_notes: list[str]
+    colors: str
+    land_colors: dict[str, int]
+    fitted_from: int
 
 
 def build(
@@ -144,9 +233,7 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         commander_cards: The commander card(s).
 
     Returns:
-        Counts of each kind ("lands", "rocks", "draw2"...), the spell curve
-        ({mana value: count}), the commander's cost and ability, the deck's
-        colors and how many lands make each of them.
+        The profile.
     """
 
     def count(kind: str) -> int:
@@ -169,6 +256,13 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         ),
         default=1,
     )
+    # The commanders' color identity.
+    colors = "".join(
+        color
+        for color in land_cards.WUBRG
+        if any(color in card["color_identity"] for card in commander_cards)
+    )
+    ability, ability_notes = abilities.commander_ability(commander_cards)
     deck: Profile = {
         "cards": sum(entry["qty"] for entry in entries),
         "lands": sum(entry["qty"] for entry in lands),
@@ -194,8 +288,6 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         "commander_known": commander_cost is not None,
         "commander_names": [card["name"] for card in commander_cards],
         "commander_costs": sorted(int(card["cmc"]) for card in commander_cards),
-        # Each commander's colors, in the order they're cast (costlier
-        # first): the missing color sim pays one pip of each.
         "commander_colors": [
             "".join(
                 color
@@ -205,26 +297,21 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
             for card in abilities.cast_order(commander_cards)
         ],
         "pips": max(1, colored_pips),
+        "commander_ability": ability,
+        "commander_ability_notes": ability_notes,
+        "colors": colors,
+        "land_colors": lands_by_color(lands, colors),
+        "ramp": 0,
+        "draw": 0,
     }
-    deck["commander_ability"], deck["commander_ability_notes"] = (
-        abilities.commander_ability(commander_cards)
-    )
-    # Your colors (the commander's color identity) and how many lands make
-    # which of them: {"GU": 6, "G": 15, "U": 14, "": 1}. For the missing
-    # color sim.
-    deck["colors"] = "".join(
-        color
-        for color in land_cards.WUBRG
-        if any(color in card["color_identity"] for card in commander_cards)
-    )
-    deck["land_colors"] = lands_by_color(lands, deck["colors"])
-    deck["ramp"] = sum(
-        deck[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult")
-    )
-    deck["draw"] = sum(
-        deck[kind] for kind in ("cantrip", "draw2", "draw3", "engine", "value")
-    )
+    count_totals(deck)
     return deck
+
+
+def count_totals(deck: Profile) -> None:
+    """Adds up the profile's ramp and draw from the counts of each kind."""
+    deck["ramp"] = sum(deck[kind] for kind in RAMP_COUNTS)
+    deck["draw"] = sum(deck[kind] for kind in DRAW_COUNTS)
 
 
 def costs_text(deck: Profile) -> str:
@@ -239,6 +326,8 @@ def is_pair(deck: Profile) -> bool:
 
 
 MIN_CARDS = 60  # fewer than this isn't a Commander deck to simulate
+# The counts fit_to scales; with the spell curve, they add up to the deck.
+SCALED_COUNTS: tuple[KindCount, ...] = ("lands", *RAMP_COUNTS, *DRAW_COUNTS)
 
 
 def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
@@ -261,22 +350,7 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     """
     if size - 1 <= deck["cards"] <= size + 1 or deck["cards"] < MIN_CARDS:
         return deck
-    groups: dict[Any, int] = {
-        kind: deck[kind]
-        for kind in (
-            "lands",
-            "sol",
-            "rocks",
-            "dorks",
-            "growth",
-            "cult",
-            "cantrip",
-            "draw2",
-            "draw3",
-            "engine",
-            "value",
-        )
-    }
+    groups: dict[Any, int] = {kind: deck[kind] for kind in SCALED_COUNTS}
     groups.update(
         {
             ("curve", mana_value): count
@@ -289,34 +363,25 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     by_remainder = sorted(exact, key=lambda key: fitted[key] - exact[key])
     for key in by_remainder[: size - sum(fitted.values())]:
         fitted[key] += 1
-    small: Profile = dict(
-        deck,
-        cards=size,
-        fitted_from=deck["cards"],
-        curve={
-            key[1]: count
-            for key, count in fitted.items()
-            if isinstance(key, tuple) and count
-        },
-        **{
-            key: count
-            for key, count in fitted.items()
-            if not isinstance(key, tuple)
-        },
-    )
-    for flag in ("tapped", "fetches"):
+    small = deck.copy()
+    small["cards"] = size
+    small["fitted_from"] = deck["cards"]
+    small["curve"] = {
+        key[1]: count
+        for key, count in fitted.items()
+        if isinstance(key, tuple) and count
+    }
+    for kind in SCALED_COUNTS:
+        small[kind] = fitted[kind]
+    flags: tuple[Literal["tapped", "fetches"], ...] = ("tapped", "fetches")
+    for flag in flags:
         small[flag] = min(
             small["lands"],
             round(deck[flag] * small["lands"] / deck["lands"])
             if deck["lands"]
             else 0,
         )
-    small["ramp"] = sum(
-        small[kind] for kind in ("sol", "rocks", "dorks", "growth", "cult")
-    )
-    small["draw"] = sum(
-        small[kind] for kind in ("cantrip", "draw2", "draw3", "engine", "value")
-    )
+    count_totals(small)
     return small
 
 

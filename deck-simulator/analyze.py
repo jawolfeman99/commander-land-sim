@@ -77,21 +77,12 @@ from modules import (
     legality,
     run_sims,
     scryfall,
+    sim_rows,
     staging,
 )
 
 # Wider than the progress line ("Playing sims: 1234 of 1234 batches").
 PROGRESS_WIDTH = 60
-# sims.csv's columns: each sim's row from run_sims.SimRun.add_row.
-SIMS_FIELDS = [
-    "folder",
-    "question",
-    "answer",
-    "value",
-    "value_label",
-    "margin",
-    "games",
-]
 CLASSIFICATION_FIELDS = [
     "name",
     "listed_as",
@@ -304,7 +295,7 @@ def report_legality(
     entries: list[classify.Entry],
     parsed: deckfile.ParsedList,
     log: Tee,
-) -> tuple[dict[str, Any], dict[str, Any] | None]:
+) -> tuple[dict[str, Any], legality.Result | None]:
     """Reports every way the deck breaks the rules.
 
     The commander and companion, previewed and never-legal cards, colors,
@@ -437,7 +428,7 @@ def report_lists(
     entries: list[classify.Entry],
     companion: list[str],
     log: Tee,
-) -> dict[str, Any] | None:
+) -> legality.Result | None:
     """Reports banned cards, Game Changers and the bracket.
 
     Returns:
@@ -1008,7 +999,7 @@ def run_and_save_sims(
     args: argparse.Namespace,
     out_dir: str,
     log: Tee,
-) -> list[dict[str, Any]]:
+) -> list[sim_rows.Row]:
     """Runs the deck through the sims and writes sims.csv.
 
     Returns:
@@ -1036,7 +1027,7 @@ def run_and_save_sims(
     ) as csv_file:
         # The chart data ("details") goes only to report.html.
         writer = csv.DictWriter(
-            csv_file, fieldnames=SIMS_FIELDS, extrasaction="ignore"
+            csv_file, fieldnames=sim_rows.CSV_FIELDS, extrasaction="ignore"
         )
         writer.writeheader()
         writer.writerows(rows)
@@ -1046,10 +1037,10 @@ def run_and_save_sims(
 def write_reports(
     deck: Deck,
     lines: list[str],
-    rows: list[dict[str, Any]] | None,
+    rows: list[sim_rows.Row] | None,
     entries: list[classify.Entry],
     deck_profile: classify.Profile | None = None,
-    legal: dict[str, Any] | None = None,
+    legal: legality.Result | None = None,
 ) -> None:
     """Writes report.txt and report.html into the deck's results folder."""
     with open(

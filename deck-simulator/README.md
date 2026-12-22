@@ -135,7 +135,8 @@ a new commander's rule isn't one it understands, it says so and skips the color 
 
 It also warns about banned cards and lists your Game Changers with the lowest bracket they allow. Both lists are
 fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer changes show up without a code change
-(`--refresh-lists` fetches them right away). It flags a second copy of a card (basic lands and cards like Relentless Rats
+(`--refresh-lists` fetches them right away). How many Game Changers each bracket allows is written in the code, and the
+report says so once those rules are half a year old. It flags a second copy of a card (basic lands and cards like Relentless Rats
 aside).
 
 The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
@@ -150,7 +151,7 @@ the numbers show.
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
 | `results/` | One folder per deck, with `report.html`, `report.txt`, `classification.csv` and the sims' numbers. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
-| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
+| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims (each question is in `whole_deck`, `plans`, `video_decks` or `video_hands`; `sim_run`, `sim_rows` and `batch_math` hold what they share), `health` judges the vital signs, `advice` turns their answers into plain-language verdicts, `charts` draws the charts, `html_report` writes the report page. |
 | `tests/` | The tests (see below), their decklists and expected results, and `sisko/`. |
 | `analyze.py` | The command: `python analyze.py --help` lists every option. |
 | `check-decks.bat`, `check-decks.command` | Double-click starters for Windows and Mac/Linux. |
@@ -173,7 +174,8 @@ python3 sisko.py deck --swap "Suture Priest=Warleader's Call" --compare
 Run from this folder. None needs the internet except `every_card.py` and `tag_check.py`.
 
 ```
-python tests/check.py      # the decklist reader and card sorter, on the test decks
+python tests/check.py      # the list reader, card sorter, sims and report (--list names the checks)
+python tests/check.py plan # just one of them
 python tests/engines.py    # every episode sim still plays the same games
 python tests/fuzz.py       # junk decklists never crash or hang
 ```

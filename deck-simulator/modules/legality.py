@@ -25,7 +25,7 @@ Typical use:
 import datetime
 import os
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, TypedDict
 
 import modules
 from modules import safe_write, scryfall
@@ -44,7 +44,11 @@ NAMED_CHANGERS = 6
 
 # Commander Brackets Beta Update, December 14, 2026 (magic.wizards.com/en/
 # news/announcements/commander-brackets-beta-update-december-14-2026).
-RULES_DATE = "December 14, 2026"
+# Wizards changes the brackets a few times a year: past RULES_AGE, a report
+# says these may be out of date (rules_note). When they change, update the
+# date, FAST_MANA, BRACKET_LIMITS and BRACKET_NAMES.
+RULES_DATE = datetime.date(2026, 12, 14)
+RULES_AGE = datetime.timedelta(days=180)
 FAST_MANA = {
     "Ancient Tomb",
     "Chrome Mox",
@@ -82,6 +86,54 @@ BRACKET_NAMES = {
     4: "High-Power",
     5: "Unlimited",
 }
+
+
+class Result(TypedDict):
+    """What the lists say about a deck (check).
+
+    Attributes:
+        banned: Banned cards in the deck.
+        banned_companion: Companions banned as a companion only.
+        game_changers: Game Changers in the deck.
+        fast_mana: The Game Changers that are Permanent Fast Mana.
+        both: Cards on both lists, which happens for a day or so after an
+            unban while Scryfall updates. They are counted as Game Changers
+            (an unbanned card usually moves onto that list).
+        bracket: The lowest bracket the Game Changers allow.
+        reasons: For each bracket below it, which cards rule it out (see
+            why_not).
+    """
+
+    banned: list[str]
+    banned_companion: list[str]
+    game_changers: list[str]
+    fast_mana: list[str]
+    both: list[str]
+    bracket: int
+    reasons: list[str]
+
+
+def long_date(day: datetime.date) -> str:
+    """Returns a date in words, such as "December 14, 2026"."""
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def rules_note(today: datetime.date | None = None) -> str:
+    """Says so when the bracket rules written here may be out of date.
+
+    Args:
+        today: The date to go by (today's if not given).
+
+    Returns:
+        A sentence for the report, or "" while the rules are recent.
+    """
+    if (today or datetime.date.today()) - RULES_DATE <= RULES_AGE:
+        return ""
+    return (
+        f"The bracket rules used here are from {long_date(RULES_DATE)}, and "
+        'Wizards changes them a few times a year. Look up "Commander '
+        "Brackets\" on magic.wizards.com to see if they're still right."
+    )
 
 
 def local_date(fetched: str) -> str:
@@ -158,7 +210,7 @@ def _log_changes(saved: Lists, fresh: Lists, log: scryfall.Log) -> None:
 
 def check(
     names: Iterable[str], lists: Lists, companions: Iterable[str] = ()
-) -> dict[str, Any]:
+) -> Result:
     """Checks a deck against the banned and Game Changer lists.
 
     Args:
@@ -169,17 +221,7 @@ def check(
             only there.
 
     Returns:
-        A dict with these keys:
-            banned: Banned cards in the deck.
-            banned_companion: Companions banned as a companion only.
-            game_changers: Game Changers in the deck.
-            fast_mana: The Game Changers that are Permanent Fast Mana.
-            both: Cards on both lists, which happens for a day or so after an
-                unban while Scryfall updates. They are counted as Game
-                Changers (an unbanned card usually moves onto that list).
-            bracket: The lowest bracket the Game Changers allow.
-            reasons: For each bracket below it, which cards rule it out (see
-                why_not).
+        What's banned, what's a Game Changer, and the bracket.
     """
     banned_list = set(lists["banned"])
     changer_list = set(lists["game_changers"])
@@ -287,8 +329,18 @@ def _bracket_problems(
     return problems
 
 
-def describe(result: dict[str, Any], fetched: str | None = None) -> list[str]:
-    """Returns check()'s result as plain-language lines for analyze.py."""
+def describe(
+    result: Result,
+    fetched: str | None = None,
+    today: datetime.date | None = None,
+) -> list[str]:
+    """Returns check()'s result as plain-language lines for analyze.py.
+
+    Args:
+        result: What check() found.
+        fetched: When the lists were fetched (ISO time).
+        today: The date to go by (see rules_note).
+    """
     lines = []
     if result["banned"]:
         lines.append(
@@ -298,7 +350,7 @@ def describe(result: dict[str, Any], fetched: str | None = None) -> list[str]:
         f"Warning: {name} is banned as a companion in Commander (since "
         f"{COMPANION_BAN_DATE}). It's legal in your 99 or as your commander, "
         f"just not as your companion."
-        for name in result.get("banned_companion", [])
+        for name in result["banned_companion"]
     ]
     if result["both"]:
         lines.append(
@@ -322,8 +374,11 @@ def describe(result: dict[str, Any], fetched: str | None = None) -> list[str]:
     )
     lines.append(
         f"By Game Changers alone this deck fits Bracket {level} "
-        f"({BRACKET_NAMES[level]}) or higher (bracket rules of {RULES_DATE}; "
+        f"({BRACKET_NAMES[level]}) or higher (bracket rules of "
+        f"{long_date(RULES_DATE)}; "
         f"combos, extra turns and land denial aren't checked)" + source
     )
-    lines += ["  " + reason for reason in result.get("reasons", [])]
+    lines += ["  " + reason for reason in result["reasons"]]
+    if note := rules_note(today):
+        lines.append(f"Note: {note}")
     return lines

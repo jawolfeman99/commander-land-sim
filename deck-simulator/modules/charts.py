@@ -4,9 +4,9 @@ Each function returns one chart as an SVG string that scales to the page's
 width. Colors come from CSS variables the page defines (html_report.STYLE),
 so the charts follow the page into dark mode: --series-1 (blue) is always
 your deck and --series-2 (orange) what it's compared with, --muted the other
-bars. Every mark has a tooltip (an SVG <title>, shown on hover), and every
-chart comes with a table of its numbers (number_table), so nothing is told
-by color alone.
+bars. Every mark has a tooltip (an SVG <title>, shown on hover), and each
+bar shows its number; a line's are in a table under it (number_table), so
+nothing is told by color alone.
 
 Typical use:
 
@@ -355,7 +355,11 @@ def swaps(
     Returns:
         The SVG, as tall as its rows need.
     """
-    row_height, label_width = 26, 300
+    row_height = 26
+    # Room for the longest label (a rough width per character), as long as
+    # the bars keep some.
+    longest = max((len(label) for label in labels), default=0)
+    label_width = min(max(6 * longest, 120), WIDTH - 200)
     height = TOP + row_height * len(values) + 16
     low = min(min(values, default=0.0), 0.0)
     high = max(max(values, default=0.0), 0.0)

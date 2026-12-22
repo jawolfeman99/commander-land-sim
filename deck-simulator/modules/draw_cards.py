@@ -172,6 +172,14 @@ def draw_text(text: str) -> str:
         ),
         text,
     )
+    # A Commander deck has one copy, so "draw cards equal to the number of
+    # cards named Frantic Inventory in your graveyard" draws none.
+    text = re.sub(
+        r",? then draw cards equal to the number of cards named this in "
+        r"[^.\n]*",
+        "",
+        text,
+    )
     # Drawing more than you discard is still card draw: Focus the Mind's
     # "draw three cards, then discard a card" nets two.
     # Rummaging is looting too: "you may discard a card. If you do, draw a

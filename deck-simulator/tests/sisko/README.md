@@ -22,10 +22,10 @@ python3 sisko.py cards                                              # how the si
 - `--sisko-first`     cast Sisko before 2-mana ramp on turn 2
 - `--list FILE`       another Moxfield export (set codes are fine)
 
-`python3 other_sims.py` runs this list through every other folder's sim (land count, two-land hands, ramp, card
-draw, curve, slow hands, Sol Ring, tapped lands, five lands, a turn-3 commander, deck thinning), with this deck's
-numbers. It counts the deck by hand-checked lists of cards; `../../analyze.py` does the same for any decklist,
-sorting the cards automatically.
+`python3 other_sims.py` plays this list whole (next to a typical deck, with more and fewer lands, and with a few cards
+changed) and runs it through every other folder's sim (land count, two-land hands, ramp, card draw, curve, slow hands,
+Sol Ring, tapped lands, five lands, a turn-3 commander, deck thinning), with this deck's numbers. It counts the deck
+by hand-checked lists of cards; `../../analyze.py` does the same for any decklist, sorting the cards automatically.
 
 To swap in a card that isn't in `cards.json` yet, run `python3 fetch_cards.py --name "Card Name"` (needs internet)
 and give it a rule in `sisko.py`: a card the sim has no rule for is cast and then does nothing.

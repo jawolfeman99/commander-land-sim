@@ -1,0 +1,278 @@
+"""Checks reading decklists: files, pastes, the decks folder and links."""
+
+import datetime
+import json
+import os
+import tempfile
+import threading
+import time
+
+from modules import deckfile, decklinks, staging
+from tests.checks import support
+
+# Reader-only cases: list text -> (blocks, commander header) it must give.
+PARSE_CASES = [
+    (
+        "2\nForest\n1 Sol Ring\n3x\n\nIsland\n4x Swamp",
+        [[[2, "Forest"], [1, "Sol Ring"]], [[1, "Island"], [4, "Swamp"]]],
+        None,
+    ),
+    (
+        "1 Sol Ring\n\nSIDEBOARD:\n1 Duress\n\n1 Atraxa, Praetors' Voice",
+        [[[1, "Sol Ring"]], [[1, "Atraxa, Praetors' Voice"]]],
+        None,
+    ),
+    (
+        "Commander\n1 Atraxa, Praetors' Voice\n\n"
+        "Deck\n1 Sol Ring (C21) 263 *F*\nSB: 1 Duress",
+        [[[1, "Sol Ring"]]],
+        ["Atraxa, Praetors' Voice"],
+    ),
+    (
+        "1x Sol Ring\nCommand Tower\n// comment\n1 Arcane Signet",
+        [[[1, "Sol Ring"], [1, "Command Tower"]], [[1, "Arcane Signet"]]],
+        None,
+    ),
+    # Pasted from a word processor or a web page: a byte-order mark, bullets,
+    # doubled spaces, a curly apostrophe; a quoted CSV cell and a name that
+    # ends in a quote (Kongming, "Sleeping Dragon").
+    (
+        "\ufeffCommander\n\u2022 1 Atraxa, Praetors\u2019 Voice\n\n"
+        "Deck\n- 1 Sol  Ring\n* 1x Arcane Signet\n"
+        '"Command Tower"\n1 Kongming, "Sleeping Dragon"',
+        [
+            [
+                [1, "Sol Ring"],
+                [1, "Arcane Signet"],
+                [1, "Command Tower"],
+                [1, 'Kongming, "Sleeping Dragon"'],
+            ]
+        ],
+        ["Atraxa, Praetors' Voice"],
+    ),
+    # The whole deck six times over (2020 Moxfield decks): one copy each.
+    (
+        "Commander\n6 Thrasios, Triton Hero\n\nDeck\n"
+        + "".join(f"6 Card {number}\n" for number in range(98)),
+        [[[1, f"Card {number}"] for number in range(98)]],
+        ["Thrasios, Triton Hero"],
+    ),
+    # Two of everything in a short list is left as written.
+    (
+        "2 Sol Ring\n2 Arcane Signet",
+        [[[2, "Sol Ring"], [2, "Arcane Signet"]]],
+        None,
+    ),
+]
+
+
+def check_reader() -> int:
+    """Checks the reader-only cases."""
+    results = support.Results("reader")
+    for text, blocks, commander in PARSE_CASES:
+        parsed = json.loads(
+            json.dumps(deckfile.one_copy_each(deckfile.parse(text)))
+        )
+        if parsed["blocks"] != blocks or parsed["commander"] != commander:
+            results.fail(
+                f"{text!r}:\n    got {parsed}\n    expected "
+                f"blocks {blocks}, commander {commander}"
+            )
+    return results.finish(len(PARSE_CASES), "lists read right")
+
+
+# A made-up Archidekt deck (its API's JSON, cut down) with each case the
+# link reader handles, and the list it should become.
+ARCHIDEKT_DECK = {
+    "categories": [
+        {"name": "Turn 2 ramp", "includedInDeck": True, "isPremier": True},
+        {"name": "Maybeboard", "includedInDeck": False, "isPremier": False},
+        {"name": "Ramp", "includedInDeck": True, "isPremier": False},
+    ],
+    "cards": [
+        {"card": {"oracleCard": {"name": "Radha, Heir to Keld"}},
+         "categories": ["Turn 2 ramp"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Sol Ring"}},
+         "categories": ["Ramp"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Forest"}},
+         "categories": None, "quantity": 30},
+        {"card": {"oracleCard": {"name": "Cultivate"}},
+         "categories": ["Maybeboard", "Ramp"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Kodama's Reach"}},
+         "categories": ["Ramp", "Maybeboard"], "quantity": 1},
+        {"card": {"oracleCard": {"name": "Lutri, the Spellchaser"}},
+         "categories": ["Creature"], "companion": True, "quantity": 1},
+        {"card": {"oracleCard": {"name": "Llanowar Elves"}},
+         "categories": ["Ramp"], "deletedAt": "2024-01-01", "quantity": 1},
+        {"card": {"oracleCard": {"name": "Delver of Secrets // "
+                                         "Insectile Aberration"}},
+         "categories": ["Commander"], "quantity": "two"},
+        {"card": {"oracleCard": {"name": "Mountain\nCommander"}},
+         "quantity": 2},
+    ],
+}  # fmt: skip
+
+
+ARCHIDEKT_TEXT = (
+    "Commander\n1 Radha, Heir to Keld\n"
+    "1 Delver of Secrets // Insectile Aberration\n\n"
+    "Companion\n1 Lutri, the Spellchaser\n\n"
+    "Deck\n1 Sol Ring\n30 Forest\n1 Kodama's Reach\n2 Mountain Commander\n"
+)
+
+
+# Links: (link, the Archidekt deck number in it or None).
+LINK_CASES = [
+    ("https://archidekt.com/decks/6780851/radhas_explosive", 6780851),
+    ("http://www.archidekt.com/decks/42", 42),
+    ("https://archidekt.com/api/decks/42/", 42),
+    ("https://archidekt.com/decks/42?tab=stats", 42),
+    ("https://archidekt.com/decks/42abc", None),
+    ("https://archidekt.com.evil.example/decks/42", None),
+    ("https://www.moxfield.com/decks/abcDEF", None),
+    ("archidekt.com/decks/42", None),
+]
+
+
+def check_links() -> int:
+    """Checks the deck link reader offline."""
+    results = support.Results("links")
+    text = decklinks.archidekt_text(ARCHIDEKT_DECK)
+    if text != ARCHIDEKT_TEXT:
+        results.fail(f"Archidekt deck:\n{text}\nexpected:\n{ARCHIDEKT_TEXT}")
+    for link, deck_id in LINK_CASES:
+        if decklinks.archidekt_id(link) != deck_id:
+            results.fail(f"link {link}: expected deck {deck_id}")
+    if "More, then Export" not in decklinks.cannot_read(LINK_CASES[6][0]):
+        results.fail("the Moxfield link doesn't say how to export")
+    return results.finish(len(LINK_CASES) + 2, "read right")
+
+
+# Pastes: (the lines typed or piped in, the list read from them).
+PASTE_CASES = [
+    # Enter twice after the list ends it; what comes after isn't read.
+    (["1 Sol Ring\n", "1 Forest\n", "\n", "\n", "1 Island\n"],
+     "1 Sol Ring\n1 Forest\n"),
+    # One blank line (between the commander and the deck) doesn't.
+    (["Commander\n", "1 Atraxa\n", "\n", "1 Sol Ring\n"],
+     "Commander\n1 Atraxa\n\n1 Sol Ring\n"),
+    # Blank lines before the paste starts are skipped.
+    (["\n", "\n", "\n", "1 Sol Ring\n", "\n", "\n"], "1 Sol Ring\n"),
+    # Windows line ends, and the end of the input without a blank line.
+    (["1 Sol Ring\r\n", "1 Forest"], "1 Sol Ring\n1 Forest\n"),
+    ([], ""),
+    (["\n", "\n"], ""),
+]  # fmt: skip
+
+
+# Results folder names: (decks given, the folder each one's results go in).
+FOLDER_CASES = [
+    (["decks/Atraxa.txt", "C:/lists/Atraxa.dek", "Kratos deck.txt"],
+     ["Atraxa", "Atraxa_2", "Kratos deck"]),
+    (["https://archidekt.com/decks/42/x", "https://moxfield.com/decks/a",
+      staging.PASTE], ["archidekt_42", "link", "pasted_2026-12-18_1405"]),
+    (["what?.txt", " .txt", "x" * 200 + ".txt"],
+     ["what_", "deck", "x" * staging.MAX_NAME]),
+]  # fmt: skip
+
+
+def check_staging() -> int:
+    """Checks the staging folder, pastes and results folder names.
+
+    Returns:
+        How many failed.
+    """
+    results = support.Results("staging")
+    for lines, expected in PASTE_CASES:
+        got = staging.read_paste(lines)
+        if got != expected:
+            results.fail(f"paste {lines!r}: got {got!r}, expected {expected!r}")
+    when = datetime.datetime(2026, 12, 18, 14, 5)
+    for sources, expected_names in FOLDER_CASES:
+        got_names = staging.folder_names(sources, when)
+        if got_names != expected_names:
+            results.fail(f"folders {sources}: got {got_names}")
+    with tempfile.TemporaryDirectory() as folder:
+        for name in ("b.txt", "A.dek", "c.csv", "README.txt", "notes.md"):
+            with open(os.path.join(folder, name), "w") as staged_file:
+                staged_file.write("1 Sol Ring\n")
+        os.mkdir(os.path.join(folder, "old results.txt"))
+        found = [os.path.basename(path) for path in staging.staged(folder)]
+        if found != ["A.dek", "b.txt", "c.csv"]:
+            results.fail(f"staging folder: found {found}")
+        if staging.staged(os.path.join(folder, "missing")):
+            results.fail("a missing staging folder holds decks")
+    return results.finish(len(PASTE_CASES) + len(FOLDER_CASES) + 2)
+
+
+def timed_paste(bursts: list[tuple[float, str]]) -> tuple[list[str], int]:
+    """Feeds text into until_enter through a pipe, as a terminal would.
+
+    Args:
+        bursts: (seconds to wait first, text to send), in order; the pipe
+            closes after the last.
+
+    Returns:
+        The lines until_enter gave, and how many times it hinted.
+    """
+    read_end, write_end = os.pipe()
+    hints: list[int] = []
+
+    def write() -> None:
+        """Sends each burst after its wait, then closes the pipe."""
+        with os.fdopen(write_end, "w", encoding="utf-8") as pipe:
+            for wait, text in bursts:
+                time.sleep(wait)
+                pipe.write(text)
+                pipe.flush()
+
+    writer = threading.Thread(target=write)
+    writer.start()
+    with os.fdopen(read_end, encoding="utf-8") as stream:
+        got = list(
+            staging.until_enter(
+                stream,
+                hint=lambda: hints.append(1),
+                enter_pause=0.2,
+                min_lines=5,
+                quiet=0.5,
+            )
+        )
+        writer.join()
+    return got, len(hints)
+
+
+def check_paste_enter() -> int:
+    """Checks that a terminal paste ends at the Enter after it.
+
+    A paste is one burst of lines (a blank line before the commander
+    included). A paste with no newline at its end holds its last line back
+    until Enter sends it, after a pause: that line is read, and nothing
+    after. Slow typing isn't a paste.
+    """
+    cards = "".join(f"1 Card {n}\n" for n in range(6)) + "\n"
+    lines = cards.splitlines(keepends=True)
+    late = (0.3, "1 Too Late\n")
+    slow = [(0.25, "1 A\n"), (0.25, "1 B\n"), (0.25, "1 C\n")]
+    checks = [
+        (
+            "no newline at the end: Enter sends the commander",
+            timed_paste([(0, cards), (0.3, "1 Commander\n"), late])
+            == ([*lines, "1 Commander\n"], 0),
+        ),
+        (
+            "a newline at the end: Enter sends an empty line",
+            timed_paste([(0, cards + "1 Commander\n"), (0.3, "\n"), late])
+            == ([*lines, "1 Commander\n", "\n"], 0),
+        ),
+        (
+            "a slow Enter: a reminder, then the commander",
+            timed_paste([(0, cards), (0.8, "1 Commander\n"), late])
+            == ([*lines, "1 Commander\n"], 1),
+        ),
+        (
+            "slow typing isn't a paste",
+            timed_paste(slow * 2) == ([line for _, line in slow * 2], 0),
+        ),
+    ]
+    return support.tally("paste Enter", checks)

@@ -1,0 +1,459 @@
+"""Checks commanders: who may pair, what they do, and their deck rules."""
+
+import random
+import types
+
+from modules import abilities, commanders, deckbuilding, sim_run
+from tests.checks import support
+
+# Deck-building rules a future commander might print. Each: rules text, how
+# many rules it should read, whether it should be "unknown" (color and size
+# checks skipped). A new kind of rule should land in "unknown", never be
+# misread.
+RULE_CASES = [
+    # Clara Oswald's wording, behind an ability word: one color of your
+    # choice joins the commander's colors.
+    (
+        "Impossible Girl — If Testcard is your commander, choose a color "
+        "before the game begins. Testcard is the chosen color.",
+        1,
+        False,
+    ),
+    # Yorion's companion condition says nothing about a commander's deck.
+    (
+        "Companion — Your starting deck contains at least twenty cards more "
+        "than the minimum deck size.",
+        0,
+        False,
+    ),
+    # An ability word doesn't make an unreadable rule readable.
+    (
+        "Strange Pact — If Testcard is your commander, your deck can't have "
+        "cards named Island.",
+        0,
+        True,
+    ),
+    (
+        "Rulebreaker — A deck with this commander can have Dragon cards of any "
+        "color identity and any basic land cards.",
+        2,
+        False,
+    ),
+    (
+        "Rulebreaker — A deck with this commander can have creature cards with "
+        "mana value 2 or less of any color identity.",
+        1,
+        False,
+    ),
+    (
+        "Rulebreaker — If Testcard is your commander, the color identity of "
+        "artifact cards in your deck can include two colors of your choice not "
+        "in your commander's color identity.",
+        1,
+        False,
+    ),
+    (
+        "Rulebreaker — A deck with this commander can have up to four copies "
+        "of each nonland card.",
+        0,
+        True,
+    ),
+    ("Rulebreaker — Your minimum deck size is reduced by ten.", 0, True),
+    (
+        "Rulebreaker — A deck with this commander can have Dragon cards of any "
+        "color identity and any number of cards named Testcard.",
+        1,
+        True,
+    ),
+    ("Partner\nFlying\nTestcard can be your commander.", 0, False),
+    # Tolabow as printed, before its day-zero errata (Aug 3, 2026): a stale
+    # card cache could still have it. It must be skipped, not read as the new
+    # rule.
+    (
+        "Rulebreaker — A deck with this commander can have instant and sorcery "
+        "cards of one additional color not in this commander's color identity "
+        "and any basic land cards.",
+        1,
+        True,
+    ),
+]
+
+
+def check_rules() -> int:
+    """Checks the made-up deck-building rules."""
+    results = support.Results("deck rules")
+    for text, read, unknown in RULE_CASES:
+        rules = deckbuilding.deck_rules(
+            [{"name": "Testcard", "oracle_text": text}]
+        )
+        if len(rules["said"]) != read or bool(rules["unknown"]) != unknown:
+            results.fail(
+                f"{text!r}:\n    read {rules['said']}, unknown "
+                f"{rules['unknown']}; expected {read} read, unknown {unknown}"
+            )
+    outside = _outside_chosen_color()
+    if outside != ["Goblin"]:
+        results.fail(f"chosen color: outside {outside}, expected ['Goblin']")
+    return results.finish(len(RULE_CASES) + 1, "read right")
+
+
+def _outside_chosen_color() -> list[str]:
+    """Returns the cards outside the colors when one color is chosen.
+
+    A colorless commander that chooses a color, with two green cards and a
+    red one: green is chosen (most cards need it), so only the red card is
+    outside the colors: a chosen color allows one more color, not two.
+    """
+    cards = {
+        "Testcard": {
+            "name": "Testcard",
+            "type_line": "Legendary Creature \u2014 Shapeshifter",
+            "oracle_text": "If Testcard is your commander, choose a color "
+            "before the game begins. Testcard is the chosen color.",
+            "color_identity": [],
+        },
+    }
+    entries = []
+    for name, color in (("Elf A", "G"), ("Elf B", "G"), ("Goblin", "R")):
+        cards[name] = {"name": name, "type_line": "Creature", "oracle_text": ""}
+        entries.append(
+            {"listed_as": name, "name": name, "card_colors": [color], "qty": 1,
+             "mv": 1}
+        )  # fmt: skip
+    return deckbuilding.outside_colors(entries, cards, ["Testcard"])
+
+
+# Made-up commanders for pairing abilities: (first, second, how the
+# commander_problem answer starts: "" when they may lead together). Each is
+# (name, type line, rules text).
+LEGEND = "Legendary Creature \u2014 Human Wizard"
+
+
+PAIRING_CASES = [
+    # A future "Choose a ..." is read from its reminder text.
+    (
+        (
+            "Sidekick Seeker",
+            LEGEND,
+            "Choose a Sidekick (You can have a Sidekick as a second "
+            "commander.)",
+        ),
+        ("Loyal Sidekick", "Legendary Enchantment \u2014 Sidekick", ""),
+        "",
+    ),
+    (
+        (
+            "Sidekick Seeker",
+            LEGEND,
+            "Choose a Sidekick (You can have a Sidekick as a second "
+            "commander.)",
+        ),
+        ("Some Background", "Legendary Enchantment \u2014 Background", ""),
+        "Sidekick Seeker and Some Background can't be commanders",
+    ),
+    # So is a future "if both have this ability" keyword.
+    (
+        (
+            "Best Friend A",
+            LEGEND,
+            "Best friends (You can have two commanders if both have this "
+            "ability.)",
+        ),
+        (
+            "Best Friend B",
+            LEGEND,
+            "Best friends (You can have two commanders if both have this "
+            "ability.)",
+        ),
+        "",
+    ),
+    (
+        (
+            "Best Friend A",
+            LEGEND,
+            "Best friends (You can have two commanders if both have this "
+            "ability.)",
+        ),
+        ("Plain Partner", LEGEND, "Partner"),
+        "Best Friend A and Plain Partner can't be commanders",
+    ),
+    # A pairing this code can't read is reported, not called illegal.
+    (
+        (
+            "Rival One",
+            LEGEND,
+            "Rivalry (You can have two commanders if the other is your rival.)",
+        ),
+        ("Anyone", LEGEND, ""),
+        "can't check that Rival One and Anyone",
+    ),
+    # A Doctor's companion needs a Time Lord Doctor with no other creature
+    # types: not a Star Trek doctor, not a Human Time Lord Doctor.
+    (
+        ("Companion", LEGEND, "Doctor's companion"),
+        ("Star Doctor", "Legendary Creature \u2014 Denobulan Doctor", ""),
+        "Companion and Star Doctor can't be commanders",
+    ),
+    (
+        ("Companion", LEGEND, "Doctor's companion"),
+        (
+            "Half Human",
+            "Legendary Creature \u2014 Human Time Lord Doctor",
+            "",
+        ),
+        "Companion and Half Human can't be commanders",
+    ),
+    (
+        ("Companion", LEGEND, "Doctor's companion"),
+        ("The Doctor", "Legendary Creature \u2014 Time Lord Doctor", ""),
+        "",
+    ),
+    # Two Backgrounds can't lead together.
+    (
+        ("Background A", "Legendary Enchantment \u2014 Background", ""),
+        ("Background B", "Legendary Enchantment \u2014 Background", ""),
+        "Background A and Background B can't be commanders",
+    ),
+]
+
+
+def check_pairings() -> int:
+    """Checks the made-up commander pairs."""
+    results = support.Results("pairings")
+    for first, second, answer in PAIRING_CASES:
+        cards = [
+            support.made_up_card(name, type_line, 3, text)
+            for name, type_line, text in (first, second)
+        ]
+        got = commanders.commander_problem(cards)
+        if not got.startswith(answer) or (not answer and got):
+            results.fail(
+                f"{first[0]} + {second[0]}: {got!r}, expected "
+                f"{answer or 'no problem'!r}"
+            )
+    return results.finish(len(PAIRING_CASES))
+
+
+# Made-up commanders: (name, rules text, keywords, the ability read, how the
+# last note starts).
+COMMANDER_CASES = [
+    # Mana as big as its power starts at 1 (Helga, Skittish Seer).
+    (
+        "Growing Mana",
+        "{T}: Add X mana of any one color, where X is this creature's power.",
+        [],
+        {"mana": 1},
+        "Growing Mana adds 1 mana",
+    ),
+    # Its own affinity: the sims cast it at full cost (Witherbloom).
+    (
+        "Cheap Dragon",
+        "Affinity for creatures\nFlying",
+        ["Affinity", "Flying"],
+        {},
+        "Cheap Dragon can cost less than its mana value (affinity)",
+    ),
+    # Mana the sims have no card for (Vivi Ornitier, Kinnan).
+    (
+        "Odd Mana",
+        "{0}: Add X mana of any one color, where X is this creature's "
+        "power. Activate only during your turn.",
+        [],
+        {},
+        "Odd Mana makes mana in a way the sims don't play",
+    ),
+]
+
+
+def check_commander_notes() -> int:
+    """Checks the made-up commanders' abilities."""
+    results = support.Results("commander abilities")
+    for name, text, keywords, ability, note in COMMANDER_CASES:
+        card = support.made_up_card(
+            name, "Legendary Creature \u2014 Elf", 4, text
+        )
+        card["keywords"] = keywords
+        got, lines = abilities.commander_ability([card])
+        if got != ability or not (lines and lines[-1].startswith(note)):
+            results.fail(f"{name!r}: {got} {lines}")
+    return results.finish(len(COMMANDER_CASES), "read right")
+
+
+# Made-up commander pairs and what they do: (first, second, the ability
+# read), each card (name, type line, mana value, rules text).
+PAIR_ABILITY_CASES = [
+    # One exiles cards the other lets you play (Pako and Haldan): a card a
+    # turn once both are out.
+    (
+        (
+            "Top Exiler",
+            "Legendary Creature \u2014 Dog",
+            5,
+            "Partner with Card Friend\nWhenever this creature attacks, "
+            "exile the top card of each player's library.",
+        ),
+        (
+            "Card Friend",
+            "Legendary Creature \u2014 Human",
+            3,
+            "Partner with Top Exiler\nYou may cast spells from among cards "
+            "exiled with Top Exiler.",
+        ),
+        {"partner": {"cost": 3}, "together": {"draws": 1}},
+    ),
+    # A Background's gift is the commander's (Folk Hero, Candlekeep Sage).
+    (
+        (
+            "Plain Hero",
+            "Legendary Creature \u2014 Human",
+            4,
+            "Choose a Background",
+        ),
+        (
+            "Bookish Past",
+            "Legendary Enchantment \u2014 Background",
+            2,
+            'Commander creatures you own have "Whenever this creature '
+            'attacks, draw a card."',
+        ),
+        {"partner": {"cost": 2}, "together": {"draws": 1}},
+    ),
+    # A Background costlier than its commander: the commander (and its own
+    # ability) is the cheaper one, cast at its own cost.
+    (
+        (
+            "Cheap Hero",
+            "Legendary Creature \u2014 Elf",
+            2,
+            "Choose a Background\n{T}: Add {G}.",
+        ),
+        (
+            "Pricey Past",
+            "Legendary Enchantment \u2014 Background",
+            3,
+            "Commander creatures you own get +1/+1.",
+        ),
+        {"partner": {"mana": 1, "cost": 2}},
+    ),
+    # Plain partners keep their own: the costlier one's, then the other's.
+    (
+        (
+            "Draws A",
+            "Legendary Creature \u2014 Elf",
+            4,
+            "Partner\nAt the beginning of your upkeep, draw a card.",
+        ),
+        (
+            "Mana B",
+            "Legendary Creature \u2014 Elf",
+            2,
+            "Partner\n{T}: Add {G}.",
+        ),
+        {"draws": 1, "partner": {"cost": 2, "mana": 1}},
+    ),
+]
+
+
+def check_pair_abilities() -> int:
+    """Checks what made-up pairs do, and that the engine casts each.
+
+    Returns:
+        How many failed.
+    """
+    results = support.Results("commander pairs")
+    for first, second, ability in PAIR_ABILITY_CASES:
+        got, lines = abilities.commander_ability(
+            [support.made_up_card(*first), support.made_up_card(*second)]
+        )
+        if got != ability:
+            results.fail(f"{first[0]} + {second[0]}: {got} {lines}")
+    # Seven lands in hand, lands below: the 3-mana partner comes down on
+    # turn 3, the 5-mana one on turn 5, which is the pair's turn.
+    curve = sim_run.load("curve", "curve")
+    land = (curve.LAND, 0)
+    game = curve.play(
+        [land] * 7, [land] * 30, 5, cmdr_ability={"partner": {"cost": 3}}
+    )
+    if game["cmdr_turn"] != 5 or game["spent"][2] != 3:
+        results.fail(
+            f"in curve.play: turn {game['cmdr_turn']}, spent "
+            f"{game['spent'][:5]}"
+        )
+    for problem in _pair_in_colorsim(curve):
+        results.fail(problem)
+    return results.finish(len(PAIR_ABILITY_CASES) + 3)
+
+
+# Games the missing color sim plays against curve.play with a partner.
+PAIR_GAMES = 500
+
+
+# The results colorsim.play and curve.play share (check_same.py's).
+SAME_KEYS = (
+    "lands",
+    "mana",
+    "spent",
+    "wasted",
+    "drawn",
+    "gas",
+    "discards",
+    "missed",
+    "empty",
+    "cast",
+    "idle",
+    "dead",
+    "land_draws",
+    "cmdr_turn",
+    "thinned",
+)
+
+
+def _pair_in_colorsim(curve: types.ModuleType) -> list[str]:
+    """Checks the missing color sim's two commanders.
+
+    With no colors it plays the same games as curve.play with the same
+    partner (as check_same.py does for one commander); with colors, a
+    partner whose color your lands can't make is never cast.
+
+    Args:
+        curve: The curve engine, loaded.
+
+    Returns:
+        What's wrong, of those two.
+    """
+    colorsim = sim_run.load("missing-color", "colorsim")
+    problems = []
+    base = curve.build_deck(36, curve.ramp_mix(8), curve.draw_mix(10))
+    plain = colorsim.plain_deck(base)
+    deal, deal_again = random.Random(5), random.Random(5)
+    search, search_again = random.Random(9), random.Random(9)
+    for number in range(PAIR_GAMES):
+        hand, library, _ = curve.mulligan(base, deal)
+        one = curve.play(
+            hand,
+            library,
+            5,
+            search_rng=search,
+            cmdr_ability={"partner": {"cost": 3}},
+        )
+        hand, library, _ = colorsim.mulligan(plain, deal_again, 0)
+        other = colorsim.play(
+            hand,
+            library,
+            5,
+            cmdr_colors="",
+            deck_colors="*",
+            search_rng=search_again,
+            partner=(3, ""),
+        )
+        different = [key for key in SAME_KEYS if one[key] != other[key]]
+        if different:
+            problems.append(f"in colorsim, game {number}: {different} differ")
+            break
+    forest = (colorsim.LAND, 0, "G")
+    game = colorsim.play(
+        [forest] * 7, [forest] * 30, 3, cmdr_colors="G", partner=(2, "U")
+    )
+    if game["cmdr_turn"] != colorsim.TURNS + 1:
+        problems.append("in colorsim: a blue partner cast with only Forests")
+    return problems
