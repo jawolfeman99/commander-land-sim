@@ -1,0 +1,810 @@
+all_cards_finds	avg	3.2
+all_cards_finds	cards	20
+all_cards_finds	commander	4
+all_cards_finds	cult	1
+all_cards_finds	curve	{"1": 3, "2": 3, "3": 4, "4": 3, "5": 1, "7": 1}
+all_cards_finds	draw	3
+all_cards_finds	draw3	1
+all_cards_finds	engine	2
+all_cards_finds	pips	1
+all_cards_finds	ramp	2
+all_cards_finds	rocks	1
+atraxa_arena	avg	2.981818181818182
+atraxa_arena	cantrip	2
+atraxa_arena	cards	99
+atraxa_arena	colors	WUBG
+atraxa_arena	commander	4
+atraxa_arena	cult	2
+atraxa_arena	curve	{"1": 3, "2": 7, "3": 8, "4": 3, "5": 7, "6": 1, "8": 1}
+atraxa_arena	dorks	4
+atraxa_arena	draw	12
+atraxa_arena	draw2	3
+atraxa_arena	draw3	1
+atraxa_arena	engine	4
+atraxa_arena	fetches	7
+atraxa_arena	growth	2
+atraxa_arena	land_colors	{"": 2, "B": 1, "BG": 4, "G": 3, "U": 1, "UB": 5, "UBG": 1, "UG": 5, "W": 1, "WB": 3, "WBG": 1, "WG": 4, "WU": 4, "WUB": 1, "WUBG": 7, "WUG": 1}
+atraxa_arena	lands	44
+atraxa_arena	pips	4
+atraxa_arena	ramp	13
+atraxa_arena	rocks	4
+atraxa_arena	sol	1
+atraxa_arena	spell_colors	{"B": 5, "G": 28, "U": 15, "W": 8}
+atraxa_arena	tapped	8
+atraxa_arena	value	2
+background_alone	avg	1.5
+background_alone	cards	32
+background_alone	colors	B
+background_alone	commander	3
+background_alone	land_colors	{"B": 30}
+background_alone	lands	30
+background_alone	pips	1
+background_alone	ramp	2
+background_alone	rocks	1
+background_alone	sol	1
+background_alone	spell_colors	{"B": 0}
+banned_and_game_changers	avg	2.2900763358778624
+banned_and_game_changers	cantrip	1
+banned_and_game_changers	cards	99
+banned_and_game_changers	commander	4
+banned_and_game_changers	curve	{"1": 32, "2": 13, "3": 11, "4": 8, "5": 3, "6": 5, "7": 1, "8": 2}
+banned_and_game_changers	dorks	1
+banned_and_game_changers	draw	10
+banned_and_game_changers	draw3	3
+banned_and_game_changers	engine	6
+banned_and_game_changers	fitted_from	140
+banned_and_game_changers	land_colors	{"": 9}
+banned_and_game_changers	lands	6
+banned_and_game_changers	pips	1
+banned_and_game_changers	ramp	8
+banned_and_game_changers	rocks	6
+banned_and_game_changers	sol	1
+banned_and_game_changers	tapped	1
+big_mana_eldrazi	avg	4.611111111111111
+big_mana_eldrazi	cards	41
+big_mana_eldrazi	commander	6
+big_mana_eldrazi	curve	{"2": 1, "3": 5, "4": 2, "5": 1, "8": 4}
+big_mana_eldrazi	land_colors	{"": 23}
+big_mana_eldrazi	lands	23
+big_mana_eldrazi	pips	1
+big_mana_eldrazi	ramp	5
+big_mana_eldrazi	rocks	4
+big_mana_eldrazi	sol	1
+bumble_arena_about	avg	2.864864864864865
+bumble_arena_about	cards	99
+bumble_arena_about	commander	4
+bumble_arena_about	curve	{"1": 5, "2": 6, "3": 17, "4": 9, "5": 1}
+bumble_arena_about	dorks	5
+bumble_arena_about	draw	9
+bumble_arena_about	draw3	1
+bumble_arena_about	engine	8
+bumble_arena_about	fetches	3
+bumble_arena_about	fitted_from	64
+bumble_arena_about	growth	2
+bumble_arena_about	land_colors	{"": 27}
+bumble_arena_about	lands	42
+bumble_arena_about	pips	1
+bumble_arena_about	ramp	10
+bumble_arena_about	rocks	3
+bumble_arena_about	tapped	9
+bumble_moxfield_first_line	avg	3.193548387096774
+bumble_moxfield_first_line	cards	99
+bumble_moxfield_first_line	colors	WUG
+bumble_moxfield_first_line	commander	4
+bumble_moxfield_first_line	curve	{"1": 3, "2": 4, "3": 16, "4": 14, "5": 4, "6": 1}
+bumble_moxfield_first_line	dorks	4
+bumble_moxfield_first_line	draw	12
+bumble_moxfield_first_line	draw3	1
+bumble_moxfield_first_line	engine	11
+bumble_moxfield_first_line	fetches	2
+bumble_moxfield_first_line	growth	1
+bumble_moxfield_first_line	land_colors	{"": 2, "G": 5, "U": 3, "UG": 6, "W": 1, "WG": 5, "WU": 6, "WUG": 9}
+bumble_moxfield_first_line	lands	37
+bumble_moxfield_first_line	pips	3
+bumble_moxfield_first_line	ramp	8
+bumble_moxfield_first_line	rocks	2
+bumble_moxfield_first_line	sol	1
+bumble_moxfield_first_line	spell_colors	{"G": 26, "U": 26, "W": 15}
+bumble_moxfield_first_line	tapped	7
+bumbleflower	avg	2.6
+bumbleflower	cantrip	1
+bumbleflower	cards	99
+bumbleflower	colors	WUG
+bumbleflower	commander	4
+bumbleflower	curve	{"1": 7, "2": 13, "3": 10, "4": 4, "5": 5, "6": 1}
+bumbleflower	dorks	2
+bumbleflower	draw	14
+bumbleflower	draw2	1
+bumbleflower	draw3	1
+bumbleflower	engine	10
+bumbleflower	growth	2
+bumbleflower	land_colors	{"": 2, "G": 4, "U": 4, "UG": 6, "W": 4, "WG": 5, "WU": 6, "WUG": 3}
+bumbleflower	lands	34
+bumbleflower	pips	3
+bumbleflower	ramp	11
+bumbleflower	rocks	6
+bumbleflower	sol	1
+bumbleflower	spell_colors	{"G": 25, "U": 24, "W": 17}
+bumbleflower	tapped	4
+bumbleflower	value	1
+card_layouts	avg	2.5833333333333335
+card_layouts	cantrip	3
+card_layouts	cards	99
+card_layouts	colors	WUBRG
+card_layouts	commander	5
+card_layouts	cult	2
+card_layouts	curve	{"1": 2, "3": 6, "4": 1}
+card_layouts	draw	5
+card_layouts	draw3	2
+card_layouts	fitted_from	61
+card_layouts	land_colors	{"B": 9, "G": 8, "R": 10, "U": 9, "UB": 1, "W": 10, "WR": 1, "WUBRG": 1}
+card_layouts	lands	79
+card_layouts	pips	5
+card_layouts	ramp	6
+card_layouts	rocks	2
+card_layouts	sol	2
+card_layouts	spell_colors	{"B": 0, "G": 4, "R": 3, "U": 3, "W": 0}
+card_layouts	tapped	3
+card_layouts_more	avg	3.6
+card_layouts_more	cards	33
+card_layouts_more	commander	4
+card_layouts_more	cult	1
+card_layouts_more	curve	{"2": 2, "3": 1, "4": 1, "5": 1}
+card_layouts_more	dorks	1
+card_layouts_more	draw	6
+card_layouts_more	draw2	2
+card_layouts_more	engine	3
+card_layouts_more	growth	2
+card_layouts_more	land_colors	{"": 18}
+card_layouts_more	lands	18
+card_layouts_more	pips	1
+card_layouts_more	ramp	4
+card_layouts_more	value	1
+cedh_fast_mana	avg	1.6176470588235294
+cedh_fast_mana	cards	52
+cedh_fast_mana	colors	WUBR
+cedh_fast_mana	commander	5
+cedh_fast_mana	curve	{"1": 9, "2": 6, "3": 3, "4": 1, "5": 1}
+cedh_fast_mana	dorks	1
+cedh_fast_mana	draw	4
+cedh_fast_mana	draw3	1
+cedh_fast_mana	engine	3
+cedh_fast_mana	fetches	4
+cedh_fast_mana	land_colors	{"": 3, "B": 1, "BR": 1, "R": 1, "U": 4, "UB": 2, "UR": 2, "WU": 1, "WUBR": 3}
+cedh_fast_mana	lands	18
+cedh_fast_mana	pips	2
+cedh_fast_mana	ramp	10
+cedh_fast_mana	rocks	7
+cedh_fast_mana	sol	2
+cedh_fast_mana	spell_colors	{"B": 5, "R": 4, "U": 6, "W": 1}
+commander_back_face	avg	2.3333333333333335
+commander_back_face	cards	33
+commander_back_face	colors	B
+commander_back_face	land_colors	{"": 30}
+commander_back_face	lands	30
+commander_back_face	pips	1
+commander_back_face	ramp	3
+commander_back_face	rocks	2
+commander_back_face	sol	1
+commander_back_face	spell_colors	{"B": 0}
+commander_meld_result	avg	1.0
+commander_meld_result	cards	1
+commander_meld_result	colors	W
+commander_meld_result	commander	11
+commander_meld_result	pips	1
+commander_meld_result	ramp	1
+commander_meld_result	sol	1
+commander_meld_result	spell_colors	{"W": 0}
+commander_vehicle	avg	1.5
+commander_vehicle	cards	2
+commander_vehicle	colors	G
+commander_vehicle	commander	4
+commander_vehicle	pips	1
+commander_vehicle	ramp	2
+commander_vehicle	rocks	1
+commander_vehicle	sol	1
+commander_vehicle	spell_colors	{"G": 0}
+companion_arena	avg	1.3333333333333333
+companion_arena	cards	34
+companion_arena	colors	WUBRG
+companion_arena	commander	5
+companion_arena	curve	{"1": 1}
+companion_arena	dorks	1
+companion_arena	draw	1
+companion_arena	draw2	1
+companion_arena	growth	1
+companion_arena	land_colors	{"B": 5, "G": 5, "R": 5, "U": 5, "W": 5, "WUBRG": 3}
+companion_arena	lands	28
+companion_arena	pips	1
+companion_arena	ramp	4
+companion_arena	rocks	1
+companion_arena	sol	1
+companion_arena	spell_colors	{"B": 1, "G": 2, "R": 0, "U": 0, "W": 1}
+companion_last_block	avg	1.4
+companion_last_block	cards	37
+companion_last_block	colors	WB
+companion_last_block	commander	4
+companion_last_block	curve	{"1": 2}
+companion_last_block	draw	1
+companion_last_block	draw2	1
+companion_last_block	land_colors	{"B": 15, "W": 15, "WB": 2}
+companion_last_block	lands	32
+companion_last_block	pips	2
+companion_last_block	ramp	2
+companion_last_block	rocks	1
+companion_last_block	sol	1
+companion_last_block	spell_colors	{"B": 1, "W": 1}
+edge_copies	avg	2.7169811320754715
+edge_copies	cards	99
+edge_copies	colors	BR
+edge_copies	commander	4
+edge_copies	curve	{"2": 8, "3": 41}
+edge_copies	fitted_from	96
+edge_copies	land_colors	{"B": 22, "BR": 1, "R": 20}
+edge_copies	lands	45
+edge_copies	pips	2
+edge_copies	ramp	5
+edge_copies	rocks	3
+edge_copies	sol	2
+edge_copies	spell_colors	{"B": 40, "R": 8}
+format_archidekt	avg	2.3333333333333335
+format_archidekt	cantrip	1
+format_archidekt	cards	34
+format_archidekt	colors	WUBG
+format_archidekt	commander	4
+format_archidekt	curve	{"1": 1, "2": 1, "5": 2}
+format_archidekt	dorks	1
+format_archidekt	draw	3
+format_archidekt	engine	2
+format_archidekt	growth	1
+format_archidekt	land_colors	{"B": 4, "G": 4, "U": 4, "UB": 1, "UG": 1, "W": 4, "WB": 1, "WU": 1, "WUBG": 2}
+format_archidekt	lands	22
+format_archidekt	pips	4
+format_archidekt	ramp	5
+format_archidekt	rocks	2
+format_archidekt	sol	1
+format_archidekt	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_mtgo	avg	2.3333333333333335
+format_mtgo	cantrip	1
+format_mtgo	cards	34
+format_mtgo	colors	WUBG
+format_mtgo	commander	4
+format_mtgo	curve	{"1": 1, "2": 1, "5": 2}
+format_mtgo	dorks	1
+format_mtgo	draw	3
+format_mtgo	engine	2
+format_mtgo	growth	1
+format_mtgo	land_colors	{"B": 4, "G": 4, "U": 4, "UB": 1, "UG": 1, "W": 4, "WB": 1, "WU": 1, "WUBG": 2}
+format_mtgo	lands	22
+format_mtgo	pips	4
+format_mtgo	ramp	5
+format_mtgo	rocks	2
+format_mtgo	sol	1
+format_mtgo	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_mtgo_dek	avg	2.3333333333333335
+format_mtgo_dek	cantrip	1
+format_mtgo_dek	cards	34
+format_mtgo_dek	colors	WUBG
+format_mtgo_dek	commander	4
+format_mtgo_dek	curve	{"1": 1, "2": 1, "5": 2}
+format_mtgo_dek	dorks	1
+format_mtgo_dek	draw	3
+format_mtgo_dek	engine	2
+format_mtgo_dek	growth	1
+format_mtgo_dek	land_colors	{"B": 4, "G": 4, "U": 4, "UB": 1, "UG": 1, "W": 4, "WB": 1, "WU": 1, "WUBG": 2}
+format_mtgo_dek	lands	22
+format_mtgo_dek	pips	4
+format_mtgo_dek	ramp	5
+format_mtgo_dek	rocks	2
+format_mtgo_dek	sol	1
+format_mtgo_dek	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_tappedout	avg	2.3333333333333335
+format_tappedout	cantrip	1
+format_tappedout	cards	34
+format_tappedout	colors	WUBG
+format_tappedout	commander	4
+format_tappedout	curve	{"1": 1, "2": 1, "5": 2}
+format_tappedout	dorks	1
+format_tappedout	draw	3
+format_tappedout	engine	2
+format_tappedout	growth	1
+format_tappedout	land_colors	{"B": 4, "G": 4, "U": 4, "UB": 1, "UG": 1, "W": 4, "WB": 1, "WU": 1, "WUBG": 2}
+format_tappedout	lands	22
+format_tappedout	pips	4
+format_tappedout	ramp	5
+format_tappedout	rocks	2
+format_tappedout	sol	1
+format_tappedout	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+haldan_pako_partners	avg	2.4603174603174605
+haldan_pako_partners	cantrip	3
+haldan_pako_partners	cards	98
+haldan_pako_partners	colors	URG
+haldan_pako_partners	commander	5
+haldan_pako_partners	curve	{"1": 7, "2": 31, "3": 6, "4": 3, "5": 4, "6": 1, "7": 1}
+haldan_pako_partners	dorks	2
+haldan_pako_partners	draw	7
+haldan_pako_partners	draw3	2
+haldan_pako_partners	engine	2
+haldan_pako_partners	land_colors	{"": 1, "G": 8, "R": 7, "RG": 5, "U": 6, "UG": 3, "UR": 3, "URG": 2}
+haldan_pako_partners	lands	35
+haldan_pako_partners	pips	2
+haldan_pako_partners	ramp	3
+haldan_pako_partners	sol	1
+haldan_pako_partners	spell_colors	{"G": 25, "R": 18, "U": 22}
+haldan_pako_partners	tapped	1
+jasper_flint	avg	3.238095238095238
+jasper_flint	cards	99
+jasper_flint	colors	BR
+jasper_flint	commander	3
+jasper_flint	curve	{"1": 5, "2": 13, "3": 11, "4": 8, "5": 7, "7": 2, "8": 2}
+jasper_flint	draw	8
+jasper_flint	draw2	2
+jasper_flint	draw3	1
+jasper_flint	engine	5
+jasper_flint	land_colors	{"": 2, "B": 15, "BR": 10, "R": 9}
+jasper_flint	lands	36
+jasper_flint	pips	2
+jasper_flint	ramp	7
+jasper_flint	rocks	6
+jasper_flint	sol	1
+jasper_flint	spell_colors	{"B": 27, "R": 29}
+jasper_flint	tapped	2
+jasper_no_commander	avg	3.21875
+jasper_no_commander	cards	100
+jasper_no_commander	commander	4
+jasper_no_commander	curve	{"1": 5, "2": 14, "3": 11, "4": 8, "5": 7, "7": 2, "8": 2}
+jasper_no_commander	draw	8
+jasper_no_commander	draw2	2
+jasper_no_commander	draw3	1
+jasper_no_commander	engine	5
+jasper_no_commander	land_colors	{"": 36}
+jasper_no_commander	lands	36
+jasper_no_commander	pips	1
+jasper_no_commander	ramp	7
+jasper_no_commander	rocks	6
+jasper_no_commander	sol	1
+jasper_no_commander	tapped	2
+jasper_off_color	avg	3.2063492063492065
+jasper_off_color	cards	99
+jasper_off_color	colors	BR
+jasper_off_color	commander	4
+jasper_off_color	curve	{"1": 5, "2": 14, "3": 11, "4": 8, "5": 7, "7": 2, "8": 2}
+jasper_off_color	draw	7
+jasper_off_color	draw2	2
+jasper_off_color	draw3	1
+jasper_off_color	engine	4
+jasper_off_color	land_colors	{"": 2, "B": 15, "BR": 10, "R": 9}
+jasper_off_color	lands	36
+jasper_off_color	pips	2
+jasper_off_color	ramp	7
+jasper_off_color	rocks	6
+jasper_off_color	sol	1
+jasper_off_color	spell_colors	{"B": 26, "R": 28}
+jasper_off_color	tapped	2
+kratos_commander_tag	avg	3.4603174603174605
+kratos_commander_tag	cards	99
+kratos_commander_tag	colors	R
+kratos_commander_tag	commander	3
+kratos_commander_tag	curve	{"1": 6, "2": 11, "3": 15, "4": 8, "5": 8, "6": 6, "8": 2}
+kratos_commander_tag	draw	3
+kratos_commander_tag	engine	3
+kratos_commander_tag	land_colors	{"": 6, "R": 30}
+kratos_commander_tag	lands	36
+kratos_commander_tag	pips	3
+kratos_commander_tag	ramp	4
+kratos_commander_tag	rocks	3
+kratos_commander_tag	sol	1
+kratos_commander_tag	spell_colors	{"R": 45}
+kratos_commander_tag	tapped	1
+lands_arixmethes	avg	3.0
+lands_arixmethes	cards	99
+lands_arixmethes	colors	UG
+lands_arixmethes	commander	4
+lands_arixmethes	curve	{"1": 5, "2": 1, "3": 4, "5": 1, "8": 1}
+lands_arixmethes	draw	3
+lands_arixmethes	engine	3
+lands_arixmethes	fetches	5
+lands_arixmethes	growth	1
+lands_arixmethes	land_colors	{"": 27, "G": 15, "U": 15, "UG": 25}
+lands_arixmethes	lands	82
+lands_arixmethes	pips	2
+lands_arixmethes	ramp	2
+lands_arixmethes	sol	1
+lands_arixmethes	spell_colors	{"G": 13, "U": 3}
+lands_arixmethes	tapped	18
+lutri_commander	avg	1.8333333333333333
+lutri_commander	cantrip	4
+lutri_commander	cards	43
+lutri_commander	colors	UR
+lutri_commander	commander	3
+lutri_commander	curve	{"1": 1, "2": 3}
+lutri_commander	draw	5
+lutri_commander	engine	1
+lutri_commander	land_colors	{"R": 14, "U": 14, "UR": 3}
+lutri_commander	lands	31
+lutri_commander	pips	2
+lutri_commander	ramp	3
+lutri_commander	rocks	2
+lutri_commander	sol	1
+lutri_commander	spell_colors	{"R": 4, "U": 6}
+lutri_companion_arena	avg	1.4545454545454546
+lutri_companion_arena	cantrip	4
+lutri_companion_arena	cards	42
+lutri_companion_arena	colors	UR
+lutri_companion_arena	commander	6
+lutri_companion_arena	curve	{"1": 1, "2": 3}
+lutri_companion_arena	draw	4
+lutri_companion_arena	land_colors	{"R": 14, "U": 14, "UR": 3}
+lutri_companion_arena	lands	31
+lutri_companion_arena	pips	6
+lutri_companion_arena	ramp	3
+lutri_companion_arena	rocks	2
+lutri_companion_arena	sol	1
+lutri_companion_arena	spell_colors	{"R": 3, "U": 5}
+lutri_companion_block	avg	1.4545454545454546
+lutri_companion_block	cantrip	4
+lutri_companion_block	cards	42
+lutri_companion_block	colors	UR
+lutri_companion_block	commander	6
+lutri_companion_block	curve	{"1": 1, "2": 3}
+lutri_companion_block	draw	4
+lutri_companion_block	land_colors	{"R": 14, "U": 14, "UR": 3}
+lutri_companion_block	lands	31
+lutri_companion_block	pips	6
+lutri_companion_block	ramp	3
+lutri_companion_block	rocks	2
+lutri_companion_block	sol	1
+lutri_companion_block	spell_colors	{"R": 3, "U": 5}
+lutri_in_deck	avg	1.5833333333333333
+lutri_in_deck	cantrip	4
+lutri_in_deck	cards	43
+lutri_in_deck	colors	UR
+lutri_in_deck	commander	6
+lutri_in_deck	curve	{"1": 1, "2": 3, "3": 1}
+lutri_in_deck	draw	4
+lutri_in_deck	land_colors	{"R": 14, "U": 14, "UR": 3}
+lutri_in_deck	lands	31
+lutri_in_deck	pips	6
+lutri_in_deck	ramp	3
+lutri_in_deck	rocks	2
+lutri_in_deck	sol	1
+lutri_in_deck	spell_colors	{"R": 3, "U": 6}
+maular_rulebreaker	avg	5.383333333333334
+maular_rulebreaker	cards	99
+maular_rulebreaker	colors	G
+maular_rulebreaker	commander	7
+maular_rulebreaker	cult	4
+maular_rulebreaker	curve	{"1": 1, "2": 2, "3": 3, "4": 6, "5": 1, "6": 5, "7": 8, "8": 12}
+maular_rulebreaker	dorks	2
+maular_rulebreaker	draw	8
+maular_rulebreaker	draw3	1
+maular_rulebreaker	engine	7
+maular_rulebreaker	fetches	2
+maular_rulebreaker	growth	4
+maular_rulebreaker	land_colors	{"": 10, "G": 29}
+maular_rulebreaker	lands	39
+maular_rulebreaker	pips	2
+maular_rulebreaker	ramp	14
+maular_rulebreaker	rocks	3
+maular_rulebreaker	sol	1
+maular_rulebreaker	spell_colors	{"G": 51}
+maular_rulebreaker	tapped	2
+mechanics_sweep	avg	3.4285714285714284
+mechanics_sweep	cantrip	1
+mechanics_sweep	cards	53
+mechanics_sweep	colors	WUBRG
+mechanics_sweep	commander	5
+mechanics_sweep	curve	{"1": 1, "2": 1, "3": 1, "4": 2, "5": 2, "8": 1}
+mechanics_sweep	draw	8
+mechanics_sweep	draw3	1
+mechanics_sweep	engine	4
+mechanics_sweep	growth	4
+mechanics_sweep	land_colors	{"": 1, "B": 6, "G": 6, "R": 6, "U": 6, "W": 6, "WUBRG": 1}
+mechanics_sweep	lands	32
+mechanics_sweep	pips	5
+mechanics_sweep	ramp	5
+mechanics_sweep	sol	1
+mechanics_sweep	spell_colors	{"B": 3, "G": 5, "R": 1, "U": 9, "W": 4}
+mechanics_sweep	value	2
+mothman_sideboard	avg	2.888888888888889
+mothman_sideboard	cards	99
+mothman_sideboard	colors	UBG
+mothman_sideboard	commander	4
+mothman_sideboard	curve	{"1": 5, "2": 16, "3": 10, "4": 8, "5": 4, "6": 3}
+mothman_sideboard	dorks	5
+mothman_sideboard	draw	7
+mothman_sideboard	draw3	1
+mothman_sideboard	engine	6
+mothman_sideboard	fetches	4
+mothman_sideboard	growth	3
+mothman_sideboard	land_colors	{"": 2, "B": 3, "BG": 6, "G": 5, "U": 4, "UB": 6, "UBG": 4, "UG": 6}
+mothman_sideboard	lands	36
+mothman_sideboard	pips	3
+mothman_sideboard	ramp	10
+mothman_sideboard	rocks	1
+mothman_sideboard	sol	1
+mothman_sideboard	spell_colors	{"B": 13, "G": 32, "U": 20}
+mothman_sideboard	tapped	7
+not_legal_cards	avg	3.5
+not_legal_cards	cards	34
+not_legal_cards	colors	RG
+not_legal_cards	commander	3
+not_legal_cards	curve	{"4": 1, "7": 1}
+not_legal_cards	land_colors	{"": 30}
+not_legal_cards	lands	30
+not_legal_cards	pips	2
+not_legal_cards	ramp	2
+not_legal_cards	rocks	1
+not_legal_cards	sol	1
+not_legal_cards	spell_colors	{"G": 0, "R": 0}
+pairing_background	avg	2.2142857142857144
+pairing_background	cards	47
+pairing_background	colors	BG
+pairing_background	commander	3
+pairing_background	cult	1
+pairing_background	curve	{"2": 1, "3": 1}
+pairing_background	dorks	2
+pairing_background	draw	5
+pairing_background	draw2	1
+pairing_background	engine	4
+pairing_background	growth	1
+pairing_background	land_colors	{"": 1, "B": 12, "BG": 4, "G": 16}
+pairing_background	lands	33
+pairing_background	pips	1
+pairing_background	ramp	7
+pairing_background	rocks	2
+pairing_background	sol	1
+pairing_background	spell_colors	{"B": 3, "G": 8}
+pairing_background	tapped	1
+pairing_doctor	avg	1.7777777777777777
+pairing_doctor	cantrip	1
+pairing_doctor	cards	43
+pairing_doctor	colors	UG
+pairing_doctor	commander	3
+pairing_doctor	cult	1
+pairing_doctor	curve	{"2": 1}
+pairing_doctor	dorks	1
+pairing_doctor	draw	3
+pairing_doctor	engine	2
+pairing_doctor	growth	1
+pairing_doctor	land_colors	{"G": 15, "U": 15, "UG": 4}
+pairing_doctor	lands	34
+pairing_doctor	pips	2
+pairing_doctor	ramp	5
+pairing_doctor	rocks	1
+pairing_doctor	sol	1
+pairing_doctor	spell_colors	{"G": 3, "U": 4}
+pairing_friends_forever	avg	2.4
+pairing_friends_forever	cantrip	2
+pairing_friends_forever	cards	45
+pairing_friends_forever	colors	UBR
+pairing_friends_forever	commander	4
+pairing_friends_forever	curve	{"1": 2}
+pairing_friends_forever	draw	5
+pairing_friends_forever	draw2	1
+pairing_friends_forever	draw3	2
+pairing_friends_forever	land_colors	{"B": 10, "BR": 1, "R": 10, "U": 10, "UB": 1, "UBR": 2, "UR": 1}
+pairing_friends_forever	lands	35
+pairing_friends_forever	pips	3
+pairing_friends_forever	ramp	3
+pairing_friends_forever	rocks	2
+pairing_friends_forever	sol	1
+pairing_friends_forever	spell_colors	{"B": 1, "R": 2, "U": 4}
+pairing_friends_forever	tapped	1
+pairing_invalid	avg	1.5
+pairing_invalid	cards	45
+pairing_invalid	colors	WUBRG
+pairing_invalid	commander	6
+pairing_invalid	land_colors	{"B": 10, "G": 10, "R": 2, "U": 10, "W": 10, "WUBRG": 1}
+pairing_invalid	lands	43
+pairing_invalid	pips	6
+pairing_invalid	ramp	2
+pairing_invalid	rocks	1
+pairing_invalid	sol	1
+pairing_invalid	spell_colors	{"B": 0, "G": 0, "R": 0, "U": 0, "W": 0}
+pairing_partner_variant	avg	2.0
+pairing_partner_variant	cantrip	2
+pairing_partner_variant	cards	36
+pairing_partner_variant	colors	UR
+pairing_partner_variant	commander	5
+pairing_partner_variant	curve	{"1": 1}
+pairing_partner_variant	draw	4
+pairing_partner_variant	draw2	2
+pairing_partner_variant	land_colors	{"R": 12, "U": 12, "UR": 3}
+pairing_partner_variant	lands	27
+pairing_partner_variant	pips	1
+pairing_partner_variant	ramp	4
+pairing_partner_variant	rocks	3
+pairing_partner_variant	sol	1
+pairing_partner_variant	spell_colors	{"R": 3, "U": 2}
+pairing_partner_with	avg	1.5
+pairing_partner_with	cards	33
+pairing_partner_with	colors	UG
+pairing_partner_with	commander	4
+pairing_partner_with	land_colors	{"": 15, "U": 15, "UG": 1}
+pairing_partner_with	lands	31
+pairing_partner_with	pips	1
+pairing_partner_with	ramp	2
+pairing_partner_with	rocks	1
+pairing_partner_with	sol	1
+pairing_partner_with	spell_colors	{"G": 0, "U": 0}
+pairing_two_ways	avg	1.0
+pairing_two_ways	cards	1
+pairing_two_ways	colors	WUR
+pairing_two_ways	commander	3
+pairing_two_ways	pips	2
+pairing_two_ways	ramp	1
+pairing_two_ways	sol	1
+pairing_two_ways	spell_colors	{"R": 0, "U": 0, "W": 0}
+planeswalkers	avg	4.090909090909091
+planeswalkers	cantrip	1
+planeswalkers	cards	11
+planeswalkers	colors	BG
+planeswalkers	commander	3
+planeswalkers	curve	{"3": 1, "4": 3}
+planeswalkers	draw	7
+planeswalkers	engine	6
+planeswalkers	pips	2
+planeswalkers	spell_colors	{"B": 3, "G": 2}
+reversible_partners	avg	3.0
+reversible_partners	cards	3
+reversible_partners	colors	UR
+reversible_partners	commander	5
+reversible_partners	curve	{"4": 2}
+reversible_partners	pips	1
+reversible_partners	ramp	1
+reversible_partners	sol	1
+reversible_partners	spell_colors	{"R": 1, "U": 0}
+rulebreaker_everforger	avg	2.375
+rulebreaker_everforger	cards	35
+rulebreaker_everforger	commander	6
+rulebreaker_everforger	curve	{"2": 2, "3": 1, "6": 1}
+rulebreaker_everforger	dorks	1
+rulebreaker_everforger	draw	2
+rulebreaker_everforger	engine	2
+rulebreaker_everforger	land_colors	{"": 27}
+rulebreaker_everforger	lands	27
+rulebreaker_everforger	pips	1
+rulebreaker_everforger	ramp	2
+rulebreaker_everforger	sol	1
+rulebreaker_grizzlegom	avg	2.0
+rulebreaker_grizzlegom	cards	42
+rulebreaker_grizzlegom	colors	RG
+rulebreaker_grizzlegom	commander	7
+rulebreaker_grizzlegom	cult	1
+rulebreaker_grizzlegom	curve	{"1": 1, "2": 1}
+rulebreaker_grizzlegom	growth	1
+rulebreaker_grizzlegom	land_colors	{"": 20, "G": 9, "R": 8, "RG": 1}
+rulebreaker_grizzlegom	lands	38
+rulebreaker_grizzlegom	pips	2
+rulebreaker_grizzlegom	ramp	2
+rulebreaker_grizzlegom	spell_colors	{"G": 2, "R": 1}
+rulebreaker_seluma	avg	4.0
+rulebreaker_seluma	cards	38
+rulebreaker_seluma	colors	W
+rulebreaker_seluma	commander	5
+rulebreaker_seluma	curve	{"1": 1, "3": 1, "5": 2, "6": 1, "7": 1}
+rulebreaker_seluma	dorks	1
+rulebreaker_seluma	land_colors	{"": 11, "W": 20}
+rulebreaker_seluma	lands	31
+rulebreaker_seluma	pips	1
+rulebreaker_seluma	ramp	1
+rulebreaker_seluma	spell_colors	{"W": 6}
+rulebreaker_tolabow	avg	2.375
+rulebreaker_tolabow	cards	38
+rulebreaker_tolabow	colors	U
+rulebreaker_tolabow	commander	4
+rulebreaker_tolabow	curve	{"1": 2, "2": 2, "3": 3, "4": 1}
+rulebreaker_tolabow	land_colors	{"": 10, "U": 20}
+rulebreaker_tolabow	lands	30
+rulebreaker_tolabow	pips	2
+rulebreaker_tolabow	spell_colors	{"U": 3}
+rulebreaker_unluckiest	avg	2.5714285714285716
+rulebreaker_unluckiest	cards	37
+rulebreaker_unluckiest	colors	R
+rulebreaker_unluckiest	commander	3
+rulebreaker_unluckiest	curve	{"1": 3, "2": 2, "8": 1}
+rulebreaker_unluckiest	draw	1
+rulebreaker_unluckiest	engine	1
+rulebreaker_unluckiest	land_colors	{"": 10, "R": 20}
+rulebreaker_unluckiest	lands	30
+rulebreaker_unluckiest	pips	1
+rulebreaker_unluckiest	spell_colors	{"R": 1}
+rulebreaker_valko	avg	5.444444444444445
+rulebreaker_valko	cantrip	1
+rulebreaker_valko	cards	39
+rulebreaker_valko	colors	B
+rulebreaker_valko	commander	4
+rulebreaker_valko	curve	{"2": 1, "4": 1, "5": 1, "6": 1, "7": 1}
+rulebreaker_valko	draw	4
+rulebreaker_valko	engine	3
+rulebreaker_valko	land_colors	{"": 10, "B": 20}
+rulebreaker_valko	lands	30
+rulebreaker_valko	pips	1
+rulebreaker_valko	spell_colors	{"B": 4}
+rulebreaker_whtz_250	avg	2.513333333333333
+rulebreaker_whtz_250	cantrip	3
+rulebreaker_whtz_250	cards	99
+rulebreaker_whtz_250	colors	WU
+rulebreaker_whtz_250	commander	3
+rulebreaker_whtz_250	curve	{"1": 10, "2": 10, "3": 11, "4": 7, "5": 2, "6": 1}
+rulebreaker_whtz_250	draw	9
+rulebreaker_whtz_250	engine	6
+rulebreaker_whtz_250	fitted_from	250
+rulebreaker_whtz_250	land_colors	{"U": 50, "W": 50}
+rulebreaker_whtz_250	lands	40
+rulebreaker_whtz_250	pips	2
+rulebreaker_whtz_250	ramp	9
+rulebreaker_whtz_250	rocks	8
+rulebreaker_whtz_250	sol	1
+rulebreaker_whtz_250	spell_colors	{"U": 46, "W": 39}
+selvala_parley	avg	3.693548387096774
+selvala_parley	cards	99
+selvala_parley	colors	WG
+selvala_parley	commander	3
+selvala_parley	cult	2
+selvala_parley	curve	{"1": 3, "2": 3, "3": 5, "4": 3, "5": 6, "6": 2, "7": 2, "8": 6}
+selvala_parley	dorks	7
+selvala_parley	draw	10
+selvala_parley	draw3	3
+selvala_parley	engine	6
+selvala_parley	growth	6
+selvala_parley	land_colors	{"": 1, "G": 17, "W": 7, "WG": 12}
+selvala_parley	lands	37
+selvala_parley	pips	2
+selvala_parley	ramp	22
+selvala_parley	rocks	6
+selvala_parley	sol	1
+selvala_parley	spell_colors	{"G": 51, "W": 8}
+selvala_parley	tapped	3
+selvala_parley	value	1
+sisko_moxfield	avg	2.7777777777777777
+sisko_moxfield	cards	99
+sisko_moxfield	colors	WUBRG
+sisko_moxfield	commander	2
+sisko_moxfield	curve	{"1": 6, "2": 12, "3": 15, "4": 6, "5": 4, "6": 2}
+sisko_moxfield	dorks	3
+sisko_moxfield	draw	7
+sisko_moxfield	draw2	1
+sisko_moxfield	draw3	1
+sisko_moxfield	engine	5
+sisko_moxfield	fetches	3
+sisko_moxfield	growth	3
+sisko_moxfield	land_colors	{"B": 1, "BG": 2, "BR": 2, "G": 2, "R": 1, "RG": 2, "U": 1, "UB": 1, "UG": 2, "UR": 1, "W": 2, "WB": 2, "WG": 2, "WR": 2, "WRG": 2, "WU": 2, "WUB": 1, "WUBRG": 6, "WUG": 2}
+sisko_moxfield	lands	36
+sisko_moxfield	pips	1
+sisko_moxfield	ramp	11
+sisko_moxfield	rocks	4
+sisko_moxfield	sol	1
+sisko_moxfield	spell_colors	{"B": 7, "G": 16, "R": 13, "U": 9, "W": 20}
+sisko_moxfield	tapped	7
+top64_finds	avg	2.85
+top64_finds	cards	20
+top64_finds	colors	WUB
+top64_finds	commander	3
+top64_finds	curve	{"1": 4, "2": 2, "3": 1, "4": 1, "6": 1}
+top64_finds	draw	11
+top64_finds	draw2	3
+top64_finds	draw3	2
+top64_finds	engine	6
+top64_finds	pips	3
+top64_finds	spell_colors	{"B": 5, "U": 7, "W": 1}
+tovolar_flavor_name	avg	3.3333333333333335
+tovolar_flavor_name	cards	99
+tovolar_flavor_name	colors	RG
+tovolar_flavor_name	commander	3
+tovolar_flavor_name	cult	2
+tovolar_flavor_name	curve	{"1": 2, "2": 9, "3": 16, "4": 11, "5": 7, "6": 3, "8": 1}
+tovolar_flavor_name	dorks	3
+tovolar_flavor_name	draw	5
+tovolar_flavor_name	draw3	1
+tovolar_flavor_name	engine	4
+tovolar_flavor_name	growth	1
+tovolar_flavor_name	land_colors	{"": 2, "G": 14, "R": 8, "RG": 12}
+tovolar_flavor_name	lands	36
+tovolar_flavor_name	pips	2
+tovolar_flavor_name	ramp	9
+tovolar_flavor_name	rocks	2
+tovolar_flavor_name	sol	1
+tovolar_flavor_name	spell_colors	{"G": 48, "R": 19}
+tovolar_flavor_name	tapped	4

@@ -13,7 +13,8 @@ Needs no internet: tests/cards.json holds the Scryfall data of every
 card in decks/ (just the fields the sorter reads). Each test deck was sent in
 to catch a bug: the comments in checks/decks.py's CASES say which. When a
 deck fails, read the diff: if the new sorting is right, run --update and
-commit expected/ with the code change.
+commit expected/ with the code change. What each deck sorted as is in
+expected/decks/, a file for each topic with a line for each fact.
 
 It also sorts the coverage cards (coverage_cards.json: a few cards for each
 way the sorter files a card, chosen by every_card.py --pick-coverage) and

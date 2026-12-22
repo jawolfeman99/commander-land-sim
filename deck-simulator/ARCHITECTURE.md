@@ -126,7 +126,9 @@ CI (`.github/workflows/checks.yml`) runs the first three and the style checks on
 3.13, plus the web page's check, on every push.
 
 When a check fails, read the diff. If the new result is right, accept it with `--update` and commit the new expected
-files with the change that caused it.
+files with the change that caused it. The test decks' are in `tests/expected/decks/`, a file for each topic (cards,
+notes, commanders, counts, rules) and a line for each fact about a deck, so teaching the simulator something new about
+decks changes one of them.
 
 ## Common changes
 

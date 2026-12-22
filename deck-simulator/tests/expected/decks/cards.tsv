@@ -1,0 +1,2118 @@
+all_cards_finds	Arbor Elf	spell
+all_cards_finds	Beamsaw Prospector	spell
+all_cards_finds	Cavalier of Thorns	spell
+all_cards_finds	Celestial Prism	spell
+all_cards_finds	Collective Unconscious	draw3
+all_cards_finds	Crimson Caravaneer	engine
+all_cards_finds	Dream Pillager	spell
+all_cards_finds	Erode	spell
+all_cards_finds	Ether	spell
+all_cards_finds	Fire Sprites	spell
+all_cards_finds	Fireglass Mentor	engine
+all_cards_finds	Harbor Guardian	spell
+all_cards_finds	Indentured Djinn	spell
+all_cards_finds	Joiner Adept	spell
+all_cards_finds	Karametra's Acolyte	rock
+all_cards_finds	Lost Legacy	spell
+all_cards_finds	Planar Engineering	cultivate
+all_cards_finds	Sakura-Tribe Scout	spell
+all_cards_finds	Scapeshift	spell
+all_cards_finds	Words of Wind	spell
+atraxa_arena	Adarkar Wastes	land
+atraxa_arena	Ajani, Mentor of Heroes	spell
+atraxa_arena	Arcane Signet	rock
+atraxa_arena	Beast Within	spell
+atraxa_arena	Birds of Paradise	dork
+atraxa_arena	Bloom Tender	dork
+atraxa_arena	Brainstorm	cantrip
+atraxa_arena	Branching Evolution	spell
+atraxa_arena	Breeding Pool	land
+atraxa_arena	Brushland	land
+atraxa_arena	Caves of Koilos	land
+atraxa_arena	City of Brass	land
+atraxa_arena	Clearwater Pathway	land
+atraxa_arena	Command Tower	land
+atraxa_arena	Corpsejack Menace	spell
+atraxa_arena	Counterspell	spell
+atraxa_arena	Cultivate	cultivate
+atraxa_arena	Cyclonic Rift	spell
+atraxa_arena	Deepglow Skate	spell
+atraxa_arena	Doubling Season	spell
+atraxa_arena	Drowned Catacomb	land
+atraxa_arena	Elvish Visionary	value
+atraxa_arena	Evolution Sage	spell
+atraxa_arena	Evolving Wilds	land tapped fetch
+atraxa_arena	Exotic Orchard	land
+atraxa_arena	Ezuri's Predation	spell
+atraxa_arena	Fabled Passage	land tapped fetch
+atraxa_arena	Farseek	growth
+atraxa_arena	Fellwar Stone	rock
+atraxa_arena	Flooded Strand	land fetch
+atraxa_arena	Flux Channeler	spell
+atraxa_arena	Forest	land x3
+atraxa_arena	Glacial Fortress	land
+atraxa_arena	Godless Shrine	land
+atraxa_arena	Grateful Apparition	spell
+atraxa_arena	Hallowed Fountain	land
+atraxa_arena	Hardened Scales	spell
+atraxa_arena	Harmonize	draw3
+atraxa_arena	Heroic Intervention	spell
+atraxa_arena	Hinterland Harbor	land
+atraxa_arena	Hydroid Krasis	spell
+atraxa_arena	Indatha Triome	land tapped
+atraxa_arena	Inexorable Tide	spell
+atraxa_arena	Island	land
+atraxa_arena	Isolated Chapel	land
+atraxa_arena	Kalonian Hydra	spell
+atraxa_arena	Karn's Bastion	land
+atraxa_arena	Kodama's Reach	cultivate
+atraxa_arena	Llanowar Elves	dork
+atraxa_arena	Llanowar Wastes	land
+atraxa_arena	Mana Confluence	land
+atraxa_arena	Mind Stone	rock
+atraxa_arena	Misty Rainforest	land fetch
+atraxa_arena	Mulldrifter	value
+atraxa_arena	Night's Whisper	draw2
+atraxa_arena	Nissa, Who Shakes the World	spell
+atraxa_arena	Oko, Thief of Crowns	spell
+atraxa_arena	Overgrown Tomb	land
+atraxa_arena	Ozolith, the Shattered Spire	spell
+atraxa_arena	Path of Ancestry	land tapped
+atraxa_arena	Path to Exile	spell
+atraxa_arena	Phyrexian Arena	engine
+atraxa_arena	Plains	land
+atraxa_arena	Pollenbright Druid	spell
+atraxa_arena	Polluted Delta	land fetch
+atraxa_arena	Ponder	cantrip
+atraxa_arena	Raffine's Tower	land tapped
+atraxa_arena	Rampant Growth	growth
+atraxa_arena	Reliquary Tower	land
+atraxa_arena	Rhystic Study	engine
+atraxa_arena	Rishkar, Peema Renegade	rock
+atraxa_arena	Sign in Blood	draw2
+atraxa_arena	Simic Growth Chamber	land tapped
+atraxa_arena	Smothering Tithe	spell
+atraxa_arena	Sol Ring	sol
+atraxa_arena	Spara's Headquarters	land tapped
+atraxa_arena	Sunpetal Grove	land
+atraxa_arena	Swamp	land
+atraxa_arena	Swords to Plowshares	spell
+atraxa_arena	Tamiyo, Field Researcher	engine
+atraxa_arena	Teferi's Protection	spell
+atraxa_arena	Teferi, Temporal Archmage	engine
+atraxa_arena	Temple Garden	land
+atraxa_arena	Tezzeret's Gambit	draw2
+atraxa_arena	Thrummingbird	spell
+atraxa_arena	Toxic Deluge	spell
+atraxa_arena	Underground River	land
+atraxa_arena	Utopia Sprawl	dork
+atraxa_arena	Verdant Catacombs	land fetch
+atraxa_arena	Vorinclex, Monstrous Raider	spell
+atraxa_arena	Walking Ballista	spell
+atraxa_arena	Watery Grave	land
+atraxa_arena	Windswept Heath	land fetch
+atraxa_arena	Woodland Cemetery	land
+atraxa_arena	Wrath of God	spell
+atraxa_arena	Yavimaya Coast	land
+atraxa_arena	Zagoth Triome	land tapped
+background_alone	Dimir Signet	rock
+background_alone	Sol Ring	sol
+background_alone	Swamp	land x30
+banned_and_game_changers	Ad Nauseam	draw3
+banned_and_game_changers	Adriana's Valor	spell
+banned_and_game_changers	Advantageous Proclamation	spell
+banned_and_game_changers	Amulet of Quoz	spell
+banned_and_game_changers	Ancestral Recall	draw3
+banned_and_game_changers	Ancient Tomb	land
+banned_and_game_changers	Assemble the Rank and Vile	spell
+banned_and_game_changers	Aura Shards	spell
+banned_and_game_changers	Backup Plan	spell
+banned_and_game_changers	Balance	spell
+banned_and_game_changers	Black Lotus	spell
+banned_and_game_changers	Bolas's Citadel	spell
+banned_and_game_changers	Brago's Favor	spell
+banned_and_game_changers	Braids, Cabal Minion	spell
+banned_and_game_changers	Bronze Tablet	spell
+banned_and_game_changers	Channel	spell
+banned_and_game_changers	Chaos Orb	spell
+banned_and_game_changers	Chrome Mox	rock
+banned_and_game_changers	Cleanse	spell
+banned_and_game_changers	Contract from Below	spell
+banned_and_game_changers	Crop Rotation	spell
+banned_and_game_changers	Crusade	spell
+banned_and_game_changers	Cyclonic Rift	spell
+banned_and_game_changers	Darkpact	spell
+banned_and_game_changers	Demonic Attorney	spell
+banned_and_game_changers	Demonic Consultation	spell
+banned_and_game_changers	Demonic Tutor	spell
+banned_and_game_changers	Displacer Kitten	spell
+banned_and_game_changers	Dockside Extortionist	spell
+banned_and_game_changers	Double Stroke	spell
+banned_and_game_changers	Drannith Magistrate	spell
+banned_and_game_changers	Echoing Boon	spell
+banned_and_game_changers	Emissary's Ploy	spell
+banned_and_game_changers	Emrakul, the Aeons Torn	spell
+banned_and_game_changers	Enlightened Tutor	spell
+banned_and_game_changers	Entomb	spell
+banned_and_game_changers	Erayo, Soratami Ascendant // Erayo's Essence	spell
+banned_and_game_changers	Falling Star	spell
+banned_and_game_changers	Farewell	spell
+banned_and_game_changers	Fastbond	spell
+banned_and_game_changers	Field of the Dead	land tapped
+banned_and_game_changers	Fierce Guardianship	spell
+banned_and_game_changers	Flash	spell
+banned_and_game_changers	Force of Will	spell
+banned_and_game_changers	Gaea's Cradle	land
+banned_and_game_changers	Gamble	spell
+banned_and_game_changers	Gemstone Caverns	land
+banned_and_game_changers	Gifts Ungiven	spell
+banned_and_game_changers	Glacial Chasm	spell
+banned_and_game_changers	Golos, Tireless Pilgrim	engine
+banned_and_game_changers	Grand Arbiter Augustin IV	spell
+banned_and_game_changers	Grim Monolith	spell
+banned_and_game_changers	Griselbrand	engine
+banned_and_game_changers	Hired Heist	spell
+banned_and_game_changers	Hold the Perimeter	spell
+banned_and_game_changers	Hullbreacher	spell
+banned_and_game_changers	Humility	spell
+banned_and_game_changers	Hymn of the Wilds	spell
+banned_and_game_changers	Immediate Action	spell
+banned_and_game_changers	Imperial Seal	spell
+banned_and_game_changers	Imprison	spell
+banned_and_game_changers	Incendiary Dissent	spell
+banned_and_game_changers	Intuition	spell
+banned_and_game_changers	Invoke Prejudice	spell
+banned_and_game_changers	Iona, Shield of Emeria	spell
+banned_and_game_changers	Iterative Analysis	spell
+banned_and_game_changers	Jeska's Will	draw3
+banned_and_game_changers	Jeweled Bird	spell
+banned_and_game_changers	Jeweled Lotus	spell
+banned_and_game_changers	Jihad	spell
+banned_and_game_changers	Karakas	land
+banned_and_game_changers	Leovold, Emissary of Trest	engine
+banned_and_game_changers	Library of Alexandria	land
+banned_and_game_changers	Limited Resources	spell
+banned_and_game_changers	Lion's Eye Diamond	spell
+banned_and_game_changers	Mana Crypt	sol
+banned_and_game_changers	Mana Drain	spell
+banned_and_game_changers	Mana Vault	spell
+banned_and_game_changers	Mishra's Workshop	land
+banned_and_game_changers	Mox Amber	rock
+banned_and_game_changers	Mox Diamond	rock
+banned_and_game_changers	Mox Emerald	rock
+banned_and_game_changers	Mox Jet	rock
+banned_and_game_changers	Mox Opal	rock
+banned_and_game_changers	Mox Pearl	rock
+banned_and_game_changers	Mox Ruby	rock
+banned_and_game_changers	Mox Sapphire	rock
+banned_and_game_changers	Muzzio's Preparations	spell
+banned_and_game_changers	Mystical Tutor	spell
+banned_and_game_changers	Nadu, Winged Wisdom	engine
+banned_and_game_changers	Narset, Parter of Veils	spell
+banned_and_game_changers	Natural Order	spell
+banned_and_game_changers	Natural Unity	spell
+banned_and_game_changers	Necropotence	engine
+banned_and_game_changers	Notion Thief	spell
+banned_and_game_changers	Opposition Agent	spell
+banned_and_game_changers	Orcish Bowmasters	spell
+banned_and_game_changers	Paradox Engine	spell
+banned_and_game_changers	Power Play	spell
+banned_and_game_changers	Pradesh Gypsies	spell
+banned_and_game_changers	Primeval Titan	spell
+banned_and_game_changers	Prophet of Kruphix	spell
+banned_and_game_changers	Rebirth	spell
+banned_and_game_changers	Recurring Nightmare	spell
+banned_and_game_changers	Rhystic Study	engine
+banned_and_game_changers	Rofellos, Llanowar Emissary	dork
+banned_and_game_changers	Secret Summoning	spell
+banned_and_game_changers	Secrets of Paradise	spell
+banned_and_game_changers	Seedborn Muse	spell
+banned_and_game_changers	Sentinel Dispatch	spell
+banned_and_game_changers	Serra's Sanctum	land
+banned_and_game_changers	Shahrazad	spell
+banned_and_game_changers	Smothering Tithe	spell
+banned_and_game_changers	Sovereign's Realm	spell
+banned_and_game_changers	Stone-Throwing Devils	spell
+banned_and_game_changers	Summoner's Bond	spell
+banned_and_game_changers	Sundering Titan	spell
+banned_and_game_changers	Survival of the Fittest	spell
+banned_and_game_changers	Sylvan Primordial	spell
+banned_and_game_changers	Tainted Pact	cantrip
+banned_and_game_changers	Teferi's Protection	spell
+banned_and_game_changers	Tempest Efreet	spell
+banned_and_game_changers	Tergrid, God of Fright // Tergrid's Lantern	spell
+banned_and_game_changers	Thassa's Oracle	spell
+banned_and_game_changers	The One Ring	engine
+banned_and_game_changers	The Tabernacle at Pendrell Vale	spell
+banned_and_game_changers	Time Vault	spell
+banned_and_game_changers	Time Walk	spell
+banned_and_game_changers	Timmerian Fiends	spell
+banned_and_game_changers	Tinker	spell
+banned_and_game_changers	Tolarian Academy	land
+banned_and_game_changers	Trade Secrets	draw3
+banned_and_game_changers	Underworld Breach	spell
+banned_and_game_changers	Unexpected Potential	spell
+banned_and_game_changers	Upheaval	spell
+banned_and_game_changers	Vampiric Tutor	spell
+banned_and_game_changers	Weight Advantage	spell
+banned_and_game_changers	Worldknit	spell
+banned_and_game_changers	Worldly Tutor	spell
+banned_and_game_changers	Yawgmoth's Bargain	engine
+big_mana_eldrazi	Ancient Tomb	land
+big_mana_eldrazi	Basalt Monolith	spell
+big_mana_eldrazi	Cabal Coffers	land
+big_mana_eldrazi	Cavern of Souls	land
+big_mana_eldrazi	Eldrazi Temple	land
+big_mana_eldrazi	Emrakul, the Promised End	spell
+big_mana_eldrazi	Endless One	spell
+big_mana_eldrazi	Everflowing Chalice	rock
+big_mana_eldrazi	Gaea's Cradle	land
+big_mana_eldrazi	Gilded Lotus	spell
+big_mana_eldrazi	Hangarback Walker	spell
+big_mana_eldrazi	Hedron Archive	rock
+big_mana_eldrazi	Kozilek, the Great Distortion	spell
+big_mana_eldrazi	Nykthos, Shrine to Nyx	land
+big_mana_eldrazi	Pitiless Plunderer	spell
+big_mana_eldrazi	Reliquary Tower	land
+big_mana_eldrazi	Shrine of the Forsaken Gods	land
+big_mana_eldrazi	Smothering Tithe	spell
+big_mana_eldrazi	Snow-Covered Wastes	land
+big_mana_eldrazi	Sol Ring	sol
+big_mana_eldrazi	Stonecoil Serpent	spell
+big_mana_eldrazi	Temple of the False God	land
+big_mana_eldrazi	Thran Dynamo	rock
+big_mana_eldrazi	Treasure Map	spell
+big_mana_eldrazi	Ugin, the Spirit Dragon	spell
+big_mana_eldrazi	Ulamog, the Ceaseless Hunger	spell
+big_mana_eldrazi	Urza's Saga	land
+big_mana_eldrazi	Walking Ballista	spell
+big_mana_eldrazi	Wastes	land x12
+big_mana_eldrazi	Worn Powerstone	rock
+bumble_arena_about	Adarkar Wastes	land
+bumble_arena_about	Ancient Tomb	land
+bumble_arena_about	Baird, Steward of Argive	spell
+bumble_arena_about	Baxter, Fly in the Ointment	spell
+bumble_arena_about	Birds of Paradise	dork
+bumble_arena_about	Branching Evolution	spell
+bumble_arena_about	Bridgeworks Battle	land
+bumble_arena_about	Brushland	land
+bumble_arena_about	Castle Garenbrig	land
+bumble_arena_about	Champion of Lambholt	spell
+bumble_arena_about	Collective Resistance	spell
+bumble_arena_about	Command Tower	land
+bumble_arena_about	Daily Bugle Building	land
+bumble_arena_about	Dawn's Truce	spell
+bumble_arena_about	Deserted Beach	land
+bumble_arena_about	Devoted Druid	dork
+bumble_arena_about	Disciple of Freyalise	land
+bumble_arena_about	Dreamtide Whale	spell
+bumble_arena_about	Evolution Sage	spell
+bumble_arena_about	Evolution Witness	spell
+bumble_arena_about	Fabled Passage	land tapped fetch
+bumble_arena_about	Farseek	growth
+bumble_arena_about	Forest	land x2
+bumble_arena_about	Forgotten Ancient	spell
+bumble_arena_about	Ghostly Prison	spell
+bumble_arena_about	Glacial Fortress	land
+bumble_arena_about	Glen Elendra Guardian	spell
+bumble_arena_about	Hadana's Climb	spell
+bumble_arena_about	Hardened Scales	spell
+bumble_arena_about	Herald of Secret Streams	spell
+bumble_arena_about	Herd Heirloom	rock
+bumble_arena_about	Hinterland Harbor	land
+bumble_arena_about	Hydroelectric Specimen	land
+bumble_arena_about	Incubation Druid	dork
+bumble_arena_about	Inspiring Call	draw3
+bumble_arena_about	Island	land x2
+bumble_arena_about	Jolrael, Mwonvuli Recluse	spell
+bumble_arena_about	Loading Zone	spell
+bumble_arena_about	Lulu, Stern Guardian	spell
+bumble_arena_about	Path to Exile	spell
+bumble_arena_about	Plains	land
+bumble_arena_about	Psychosis Crawler	spell
+bumble_arena_about	Ray Fillet, Wave Warrior	engine
+bumble_arena_about	Reliquary Tower	land
+bumble_arena_about	Rhystic Study	engine
+bumble_arena_about	Rikku, Resourceful Guardian	spell
+bumble_arena_about	Scrawling Crawler	engine
+bumble_arena_about	Skatewing Spy	spell
+bumble_arena_about	Spara's Headquarters	land tapped
+bumble_arena_about	Sunpetal Grove	land
+bumble_arena_about	Swords to Plowshares	spell
+bumble_arena_about	Teferi's Protection	spell
+bumble_arena_about	Temple of Mystery	land tapped
+bumble_arena_about	Temple of Plenty	land tapped
+bumble_arena_about	Terramorphic Expanse	land tapped fetch
+bumble_arena_about	The Unagi of Kyoshi Island	engine
+bumble_arena_about	Tidus, Yuna's Guardian	engine
+bumble_arena_about	Tropical Island	land
+bumble_arena_about	Urban Retreat	land tapped
+bumble_arena_about	Wear Down	spell
+bumble_arena_about	Yavimaya Coast	land
+bumble_arena_about	Yuna, Grand Summoner	rock
+bumble_moxfield_first_line	Adarkar Wastes	land
+bumble_moxfield_first_line	Alisaie Leveilleur	spell
+bumble_moxfield_first_line	Alphinaud Leveilleur	engine
+bumble_moxfield_first_line	Ancient Tomb	land
+bumble_moxfield_first_line	Baird, Steward of Argive	spell
+bumble_moxfield_first_line	Baxter, Fly in the Ointment	spell
+bumble_moxfield_first_line	Birds of Paradise	dork
+bumble_moxfield_first_line	Branching Evolution	spell
+bumble_moxfield_first_line	Bridgeworks Battle / Tanglespan Bridgeworks	land
+bumble_moxfield_first_line	Brushland	land
+bumble_moxfield_first_line	Castle Garenbrig	land
+bumble_moxfield_first_line	Champion of Lambholt	spell
+bumble_moxfield_first_line	Chocobo Knights	spell
+bumble_moxfield_first_line	City of Brass	land
+bumble_moxfield_first_line	Collective Resistance	spell
+bumble_moxfield_first_line	Command Tower	land
+bumble_moxfield_first_line	Daily Bugle Building	land
+bumble_moxfield_first_line	Damning Verdict	spell
+bumble_moxfield_first_line	Dawn's Truce	spell
+bumble_moxfield_first_line	Deserted Beach	land
+bumble_moxfield_first_line	Devoted Druid	dork
+bumble_moxfield_first_line	Disciple of Freyalise / Garden of Freyalise	land
+bumble_moxfield_first_line	Dreamtide Whale	spell
+bumble_moxfield_first_line	Evolution Sage	spell
+bumble_moxfield_first_line	Evolution Witness	spell
+bumble_moxfield_first_line	Exotic Orchard	land
+bumble_moxfield_first_line	Fabled Passage	land tapped fetch
+bumble_moxfield_first_line	Farseek	growth
+bumble_moxfield_first_line	Fathom Mage	engine
+bumble_moxfield_first_line	Flooded Grove	land
+bumble_moxfield_first_line	Forest	land x2
+bumble_moxfield_first_line	Forgotten Ancient	spell
+bumble_moxfield_first_line	Generous Gift	spell
+bumble_moxfield_first_line	Ghostly Prison	spell
+bumble_moxfield_first_line	Giggling Skitterspike	spell
+bumble_moxfield_first_line	Glacial Fortress	land
+bumble_moxfield_first_line	Glen Elendra Guardian	spell
+bumble_moxfield_first_line	Gyre Sage	dork
+bumble_moxfield_first_line	Hadana's Climb / Winged Temple of Orazca	spell
+bumble_moxfield_first_line	Hardened Scales	spell
+bumble_moxfield_first_line	Herald of Secret Streams	spell
+bumble_moxfield_first_line	Herd Heirloom	rock
+bumble_moxfield_first_line	Hinterland Harbor	land
+bumble_moxfield_first_line	Hydroelectric Specimen / Hydroelectric Laboratory	land
+bumble_moxfield_first_line	Incubation Druid	dork
+bumble_moxfield_first_line	Inspiring Call	draw3
+bumble_moxfield_first_line	Island	land x2
+bumble_moxfield_first_line	Jolrael, Mwonvuli Recluse	spell
+bumble_moxfield_first_line	Kalonian Hydra	spell
+bumble_moxfield_first_line	Kimahri, Valiant Guardian	spell
+bumble_moxfield_first_line	Loading Zone	spell
+bumble_moxfield_first_line	Lulu, Stern Guardian	spell
+bumble_moxfield_first_line	Lyla, Holographic Assistant	spell
+bumble_moxfield_first_line	Marcus, Mutant Mayor	engine
+bumble_moxfield_first_line	Mutational Advantage	spell
+bumble_moxfield_first_line	O'aka, Traveling Merchant	engine
+bumble_moxfield_first_line	Observed Stasis	spell
+bumble_moxfield_first_line	Path to Exile	spell
+bumble_moxfield_first_line	Perch Protection	spell
+bumble_moxfield_first_line	Pir, Imaginative Rascal	spell
+bumble_moxfield_first_line	Plains	land
+bumble_moxfield_first_line	Pollywog Prodigy	engine
+bumble_moxfield_first_line	Promise of Loyalty	spell
+bumble_moxfield_first_line	Propaganda	spell
+bumble_moxfield_first_line	Psychosis Crawler	spell
+bumble_moxfield_first_line	Radstorm	spell
+bumble_moxfield_first_line	Ray Fillet, Wave Warrior	engine
+bumble_moxfield_first_line	Rejuvenating Springs	land
+bumble_moxfield_first_line	Reliquary Tower	land
+bumble_moxfield_first_line	Rhystic Study	engine
+bumble_moxfield_first_line	Rikku, Resourceful Guardian	spell
+bumble_moxfield_first_line	Savannah	land
+bumble_moxfield_first_line	Scrawling Crawler	engine
+bumble_moxfield_first_line	Sea of Clouds	land
+bumble_moxfield_first_line	Seaside Citadel	land tapped
+bumble_moxfield_first_line	Skatewing Spy	spell
+bumble_moxfield_first_line	Skycloud Expanse	land
+bumble_moxfield_first_line	Sol Ring	sol
+bumble_moxfield_first_line	Spara's Headquarters	land tapped
+bumble_moxfield_first_line	Sungrass Prairie	land
+bumble_moxfield_first_line	Sunpetal Grove	land
+bumble_moxfield_first_line	Swords to Plowshares	spell
+bumble_moxfield_first_line	Teferi's Protection	spell
+bumble_moxfield_first_line	Temple of Mystery	land tapped
+bumble_moxfield_first_line	Temple of Plenty	land tapped
+bumble_moxfield_first_line	Terramorphic Expanse	land tapped fetch
+bumble_moxfield_first_line	The Unagi of Kyoshi Island	engine
+bumble_moxfield_first_line	Tidus, Yuna's Guardian	engine
+bumble_moxfield_first_line	Toothy, Imaginary Friend	spell
+bumble_moxfield_first_line	Tropical Island	land
+bumble_moxfield_first_line	Tundra	land
+bumble_moxfield_first_line	Twenty-Toed Toad	engine
+bumble_moxfield_first_line	Urban Retreat	land tapped
+bumble_moxfield_first_line	Wear Down	spell
+bumble_moxfield_first_line	Windborn Muse	spell
+bumble_moxfield_first_line	Yavimaya Coast	land
+bumble_moxfield_first_line	Yuna, Grand Summoner	rock
+bumbleflower	Abzan Falconer	spell
+bumbleflower	Adarkar Wastes	land
+bumbleflower	Aetherize	spell
+bumbleflower	Alchemist's Refuge	land
+bumbleflower	An Offer You Can't Refuse	spell
+bumbleflower	Arcane Signet	rock
+bumbleflower	Bilbo's Gambit	spell
+bumbleflower	Botanical Sanctum	land
+bumbleflower	Breeding Pool	land
+bumbleflower	Brokers Ascendancy	spell
+bumbleflower	Brushland	land
+bumbleflower	Canopy Vista	land tapped
+bumbleflower	Cloud of Faeries	spell
+bumbleflower	Command Tower	land
+bumbleflower	Counterspell	spell
+bumbleflower	Damning Verdict	spell
+bumbleflower	Evolution Witness	spell
+bumbleflower	Exotic Orchard	land
+bumbleflower	Faeburrow Elder	rock
+bumbleflower	Faerie Mastermind	engine
+bumbleflower	Farseek	growth
+bumbleflower	Fellwar Stone	rock
+bumbleflower	Flux Channeler	spell
+bumbleflower	Forest	land x4
+bumbleflower	Frantic Search	spell
+bumbleflower	Generous Gift	spell
+bumbleflower	Ghostly Prison	spell
+bumbleflower	Glacial Fortress	land
+bumbleflower	Gluntch, the Bestower	engine
+bumbleflower	Growth Spiral	growth
+bumbleflower	Hallowed Fountain	land
+bumbleflower	Hardened Scales	spell
+bumbleflower	Herald of Secret Streams	spell
+bumbleflower	Heroic Intervention	spell
+bumbleflower	Hinterland Harbor	land
+bumbleflower	Incubation Druid	dork
+bumbleflower	Innkeeper's Talent	spell
+bumbleflower	Island	land x4
+bumbleflower	Isochron Scepter	spell
+bumbleflower	Jolrael, Mwonvuli Recluse	spell
+bumbleflower	Kalonian Hydra	spell
+bumbleflower	Kami of Whispered Hopes	rock
+bumbleflower	Kid Loki	spell
+bumbleflower	King T'Challa	engine
+bumbleflower	Kwain, Itinerant Meddler	engine
+bumbleflower	Loki, God of Mischief	engine
+bumbleflower	Long River's Pull	spell
+bumbleflower	Loran of the Third Path	engine
+bumbleflower	Managorger Hydra	spell
+bumbleflower	Mangara, the Diplomat	engine
+bumbleflower	Mystic Remora	engine
+bumbleflower	Noble Hierarch	dork
+bumbleflower	Overflowing Basin	land
+bumbleflower	Ozolith, the Shattered Spire	spell
+bumbleflower	Peerless Recycling	spell
+bumbleflower	Plains	land x4
+bumbleflower	Prairie Stream	land tapped
+bumbleflower	Proft's Eidetic Memory	cantrip
+bumbleflower	Propaganda	spell
+bumbleflower	Psychosis Crawler	spell
+bumbleflower	Quandrix, the Proof	spell
+bumbleflower	Razorverge Thicket	land
+bumbleflower	Reliquary Tower	land
+bumbleflower	Rishkar, Peema Renegade	rock
+bumbleflower	Scrawling Crawler	engine
+bumbleflower	Seachrome Coast	land
+bumbleflower	Seaside Citadel	land tapped
+bumbleflower	Secret Rendezvous	draw3
+bumbleflower	Seedborn Muse	spell
+bumbleflower	Selvala, Explorer Returned	engine
+bumbleflower	Skycloud Expanse	land
+bumbleflower	Snakeskin Veil	spell
+bumbleflower	Snap	spell
+bumbleflower	Sol Ring	sol
+bumbleflower	Sphere Grid	spell
+bumbleflower	Stock Up	draw2
+bumbleflower	Sunpetal Grove	land
+bumbleflower	Sunscorch Regent	spell
+bumbleflower	Swan Song	spell
+bumbleflower	Swiftfoot Boots	spell
+bumbleflower	Swords to Plowshares	spell
+bumbleflower	Talrand, Sky Summoner	spell
+bumbleflower	Tataru Taru	value
+bumbleflower	Temple Garden	land
+bumbleflower	Temple of Mystery	land tapped
+bumbleflower	Thought Vessel	rock
+bumbleflower	Tromell, Seymour's Butler	spell
+bumbleflower	Wilderness Reclamation	spell
+bumbleflower	Wizard Class	spell
+bumbleflower	Yavimaya Coast	land
+card_layouts	Agadeem's Awakening // Agadeem, the Undercrypt	land
+card_layouts	Arcane Signet	rock
+card_layouts	Bonecrusher Giant	spell
+card_layouts	Brazen Borrower // Petty Theft	spell
+card_layouts	Clearwater Pathway // Murkwater Pathway	land
+card_layouts	Command Tower	land
+card_layouts	Commit // Memory	draw3
+card_layouts	Delver of Secrets // Insectile Aberration	spell
+card_layouts	Emeria's Call // Emeria, Shattered Skyclave	land
+card_layouts	Esika's Chariot	spell
+card_layouts	Fire // Ice	cantrip
+card_layouts	Fire/Ice	cantrip
+card_layouts	Forest	land x8
+card_layouts	Growing Rites of Itlimoc	spell
+card_layouts	Island	land x8
+card_layouts	Kabira Takedown // Kabira Plateau	land tapped
+card_layouts	Kodama's Reach	cultivate
+card_layouts	Lovestruck Beast	spell
+card_layouts	Mountain	land x8
+card_layouts	Needleverge Pathway	land
+card_layouts	Plains	land x8
+card_layouts	Sea Gate Restoration	land
+card_layouts	Shatterskull Smashing // Shatterskull, the Hammer Pass	land
+card_layouts	Sol Ring	sol
+card_layouts	Swamp	land x8
+card_layouts	Valakut Awakening	land tapped
+card_layouts_more	All Good Things...	spell
+card_layouts_more	Beanstalk Giant	growth
+card_layouts_more	Bloodline Recollector	spell
+card_layouts_more	Caretaker's Talent	engine
+card_layouts_more	Case of the Locked Hothouse	spell
+card_layouts_more	Combat Thresher	value
+card_layouts_more	Dreamtail Heron	engine
+card_layouts_more	Druid Class	spell
+card_layouts_more	Forest	land x8
+card_layouts_more	Galvanic Giant	draw2
+card_layouts_more	Hanweir Battlements	land
+card_layouts_more	Invasion of Vryn	draw2
+card_layouts_more	Invasion of Zendikar	cultivate
+card_layouts_more	Island	land x8
+card_layouts_more	Joraga Treespeaker	dork
+card_layouts_more	Jushi Apprentice	engine
+card_layouts_more	Phyrexian Dragon Engine	spell
+card_layouts_more	Studious First-Year	growth
+card_layouts_more	Urza's Saga	land
+cedh_fast_mana	Ad Nauseam	draw3
+cedh_fast_mana	Ancient Tomb	land
+cedh_fast_mana	Arcane Signet	rock
+cedh_fast_mana	Badlands	land
+cedh_fast_mana	Birds of Paradise	dork
+cedh_fast_mana	Brain Freeze	spell
+cedh_fast_mana	Cabal Ritual	spell
+cedh_fast_mana	Carpet of Flowers	spell
+cedh_fast_mana	Chrome Mox	rock
+cedh_fast_mana	City of Traitors	land
+cedh_fast_mana	Command Tower	land
+cedh_fast_mana	Dark Ritual	spell
+cedh_fast_mana	Demonic Consultation	spell
+cedh_fast_mana	Dockside Extortionist	spell
+cedh_fast_mana	Elvish Spirit Guide	spell
+cedh_fast_mana	Exotic Orchard	land
+cedh_fast_mana	Fellwar Stone	rock
+cedh_fast_mana	Fierce Guardianship	spell
+cedh_fast_mana	Flooded Strand	land fetch
+cedh_fast_mana	Force of Will	spell
+cedh_fast_mana	Gemstone Caverns	land
+cedh_fast_mana	Grim Monolith	spell
+cedh_fast_mana	Island	land x2
+cedh_fast_mana	Jeweled Lotus	spell
+cedh_fast_mana	Lion's Eye Diamond	spell
+cedh_fast_mana	Lotus Petal	spell
+cedh_fast_mana	Mana Crypt	sol
+cedh_fast_mana	Mana Vault	spell
+cedh_fast_mana	Mishra's Workshop	land
+cedh_fast_mana	Misty Rainforest	land fetch
+cedh_fast_mana	Mountain	land
+cedh_fast_mana	Mox Amber	rock
+cedh_fast_mana	Mox Diamond	rock
+cedh_fast_mana	Mox Opal	rock
+cedh_fast_mana	Mystic Remora	engine
+cedh_fast_mana	Necropotence	engine
+cedh_fast_mana	Pact of Negation	spell
+cedh_fast_mana	Polluted Delta	land fetch
+cedh_fast_mana	Rhystic Study	engine
+cedh_fast_mana	Rite of Flame	spell
+cedh_fast_mana	Scalding Tarn	land fetch
+cedh_fast_mana	Simian Spirit Guide	spell
+cedh_fast_mana	Smothering Tithe	spell
+cedh_fast_mana	Sol Ring	sol
+cedh_fast_mana	Swamp	land
+cedh_fast_mana	Talisman of Dominance	rock
+cedh_fast_mana	Thassa's Oracle	spell
+cedh_fast_mana	Tropical Island	land
+cedh_fast_mana	Underground Sea	land
+cedh_fast_mana	Underworld Breach	spell
+cedh_fast_mana	Volcanic Island	land
+commander_back_face	Mind Stone	rock
+commander_back_face	Sol Ring	sol
+commander_back_face	Thran Dynamo	rock
+commander_back_face	Wastes	land x30
+commander_meld_result	Sol Ring	sol
+commander_vehicle	Arcane Signet	rock
+commander_vehicle	Sol Ring	sol
+companion_arena	Arcane Signet	rock
+companion_arena	Birds of Paradise	dork
+companion_arena	City of Brass	land
+companion_arena	Command Tower	land
+companion_arena	Farseek	growth
+companion_arena	Forest	land x5
+companion_arena	Island	land x5
+companion_arena	Mana Confluence	land
+companion_arena	Mountain	land x5
+companion_arena	Plains	land x5
+companion_arena	Sol Ring	sol
+companion_arena	Swamp	land x5
+companion_arena	Swords to Plowshares	spell
+companion_arena	Village Rites	draw2
+companion_last_block	Arcane Signet	rock
+companion_last_block	Command Tower	land
+companion_last_block	Godless Shrine	land
+companion_last_block	Night's Whisper	draw2
+companion_last_block	Plains	land x15
+companion_last_block	Sol Ring	sol
+companion_last_block	Swamp	land x15
+companion_last_block	Swords to Plowshares	spell
+companion_last_block	Wayfarer's Bauble	spell
+edge_copies	Arcane Signet	rock x2
+edge_copies	Command Tower	land
+edge_copies	Mountain	land x20
+edge_copies	Rakdos Signet	rock
+edge_copies	Relentless Rats	spell x40
+edge_copies	SOL RING	sol
+edge_copies	Seven Dwarves	spell x8
+edge_copies	Snow-Covered Swamp	land
+edge_copies	Sol Ring	sol
+edge_copies	Swamp	land x20
+format_archidekt	Arcane Signet	rock
+format_archidekt	Birds of Paradise	dork
+format_archidekt	Brainstorm	cantrip
+format_archidekt	Breeding Pool	land
+format_archidekt	Command Tower	land
+format_archidekt	Counterspell	spell
+format_archidekt	Deepglow Skate	spell
+format_archidekt	Doubling Season	spell
+format_archidekt	Exotic Orchard	land
+format_archidekt	Farseek	growth
+format_archidekt	Fellwar Stone	rock
+format_archidekt	Forest	land x4
+format_archidekt	Godless Shrine	land
+format_archidekt	Hallowed Fountain	land
+format_archidekt	Island	land x4
+format_archidekt	Phyrexian Arena	engine
+format_archidekt	Plains	land x4
+format_archidekt	Rhystic Study	engine
+format_archidekt	Sol Ring	sol
+format_archidekt	Swamp	land x4
+format_archidekt	Swords to Plowshares	spell
+format_archidekt	Watery Grave	land
+format_mtgo	Arcane Signet	rock
+format_mtgo	Birds of Paradise	dork
+format_mtgo	Brainstorm	cantrip
+format_mtgo	Breeding Pool	land
+format_mtgo	Command Tower	land
+format_mtgo	Counterspell	spell
+format_mtgo	Deepglow Skate	spell
+format_mtgo	Doubling Season	spell
+format_mtgo	Exotic Orchard	land
+format_mtgo	Farseek	growth
+format_mtgo	Fellwar Stone	rock
+format_mtgo	Forest	land x4
+format_mtgo	Godless Shrine	land
+format_mtgo	Hallowed Fountain	land
+format_mtgo	Island	land x4
+format_mtgo	Phyrexian Arena	engine
+format_mtgo	Plains	land x4
+format_mtgo	Rhystic Study	engine
+format_mtgo	Sol Ring	sol
+format_mtgo	Swamp	land x4
+format_mtgo	Swords to Plowshares	spell
+format_mtgo	Watery Grave	land
+format_mtgo_dek	Arcane Signet	rock
+format_mtgo_dek	Birds of Paradise	dork
+format_mtgo_dek	Brainstorm	cantrip
+format_mtgo_dek	Breeding Pool	land
+format_mtgo_dek	Command Tower	land
+format_mtgo_dek	Counterspell	spell
+format_mtgo_dek	Deepglow Skate	spell
+format_mtgo_dek	Doubling Season	spell
+format_mtgo_dek	Exotic Orchard	land
+format_mtgo_dek	Farseek	growth
+format_mtgo_dek	Fellwar Stone	rock
+format_mtgo_dek	Forest	land x4
+format_mtgo_dek	Godless Shrine	land
+format_mtgo_dek	Hallowed Fountain	land
+format_mtgo_dek	Island	land x4
+format_mtgo_dek	Phyrexian Arena	engine
+format_mtgo_dek	Plains	land x4
+format_mtgo_dek	Rhystic Study	engine
+format_mtgo_dek	Sol Ring	sol
+format_mtgo_dek	Swamp	land x4
+format_mtgo_dek	Swords to Plowshares	spell
+format_mtgo_dek	Watery Grave	land
+format_tappedout	Arcane Signet	rock
+format_tappedout	Birds of Paradise	dork
+format_tappedout	Brainstorm	cantrip
+format_tappedout	Breeding Pool	land
+format_tappedout	Command Tower	land
+format_tappedout	Counterspell	spell
+format_tappedout	Deepglow Skate	spell
+format_tappedout	Doubling Season	spell
+format_tappedout	Exotic Orchard	land
+format_tappedout	Farseek	growth
+format_tappedout	Fellwar Stone	rock
+format_tappedout	Forest	land x4
+format_tappedout	Godless Shrine	land
+format_tappedout	Hallowed Fountain	land
+format_tappedout	Island	land x4
+format_tappedout	Phyrexian Arena	engine
+format_tappedout	Plains	land x4
+format_tappedout	Rhystic Study	engine
+format_tappedout	Sol Ring	sol
+format_tappedout	Swamp	land x4
+format_tappedout	Swords to Plowshares	spell
+format_tappedout	Watery Grave	land
+haldan_pako_partners	Biosynthic Burst	spell
+haldan_pako_partners	Blitzball Stadium	engine
+haldan_pako_partners	Breath of Darigaaz	spell
+haldan_pako_partners	Cartouche of Strength	spell
+haldan_pako_partners	Chain Reaction	spell
+haldan_pako_partners	Charge Through	cantrip
+haldan_pako_partners	Choose Your Weapon	spell
+haldan_pako_partners	Cinder Glade	land
+haldan_pako_partners	Command Tower	land
+haldan_pako_partners	Consuming Tide	draw3
+haldan_pako_partners	Decisive Denial	spell
+haldan_pako_partners	Defend the Rider	spell
+haldan_pako_partners	Devoted Druid	dork
+haldan_pako_partners	Dire-Strain Rampage	spell
+haldan_pako_partners	Doc Aurlock, Grizzled Genius	spell
+haldan_pako_partners	Exotic Orchard	land
+haldan_pako_partners	Explore	cantrip
+haldan_pako_partners	Fae Flight	spell
+haldan_pako_partners	Flamebraider	spell
+haldan_pako_partners	Forest	land x8
+haldan_pako_partners	Frostboil Snarl	land
+haldan_pako_partners	Gaea's Gift	spell
+haldan_pako_partners	Game Trail	land
+haldan_pako_partners	Generator Servant	spell
+haldan_pako_partners	Heartwood Crafter	spell
+haldan_pako_partners	Hinterland Harbor	land
+haldan_pako_partners	Hunter's Insight	spell
+haldan_pako_partners	Hunter's Talent	engine
+haldan_pako_partners	Invigorating Surge	spell
+haldan_pako_partners	Island	land x6
+haldan_pako_partners	Karplusan Forest	land
+haldan_pako_partners	Last Night Together	spell
+haldan_pako_partners	Lost in the Maze	spell
+haldan_pako_partners	Memory Lapse	spell
+haldan_pako_partners	Mountain	land x7
+haldan_pako_partners	Negate	spell
+haldan_pako_partners	Niblis of Frost	spell
+haldan_pako_partners	Nova Flame	spell
+haldan_pako_partners	Orcish Lumberjack	spell
+haldan_pako_partners	Origin of Metalbending	spell
+haldan_pako_partners	Pentad Prism	spell
+haldan_pako_partners	Psychic Paper	spell
+haldan_pako_partners	Pym Particles	cantrip
+haldan_pako_partners	Reality Shift	spell
+haldan_pako_partners	Reckless Barbarian	spell
+haldan_pako_partners	Reclaim	spell
+haldan_pako_partners	Repulsive Mutation	spell
+haldan_pako_partners	Resculpt	spell
+haldan_pako_partners	Rogue's Passage	land
+haldan_pako_partners	Rootbound Crag	land
+haldan_pako_partners	Run Away Together	spell
+haldan_pako_partners	Satyr Hedonist	spell
+haldan_pako_partners	Secret Identity	spell
+haldan_pako_partners	Shivan Reef	land
+haldan_pako_partners	Sidequest: Play Blitzball	spell
+haldan_pako_partners	Siege Smash	spell
+haldan_pako_partners	Smokebraider	spell
+haldan_pako_partners	Sol Ring	sol
+haldan_pako_partners	Spell Rupture	spell
+haldan_pako_partners	Spry and Mighty	draw3
+haldan_pako_partners	Storm's Wrath	spell
+haldan_pako_partners	Stump Stomp	land tapped
+haldan_pako_partners	Sulfur Falls	land
+haldan_pako_partners	Sword Coast Sailor	spell
+haldan_pako_partners	Tam, Mindful First-Year	spell
+haldan_pako_partners	Team Tactics	spell
+haldan_pako_partners	Temur Battle Rage	spell
+haldan_pako_partners	Trash the Town	spell
+haldan_pako_partners	Ultimate Magic: Meteor	spell
+haldan_pako_partners	Unsubstantiate	spell
+haldan_pako_partners	Veil of Secrecy	spell
+haldan_pako_partners	Vessel of Volatility	spell
+haldan_pako_partners	Vineglimmer Snarl	land
+haldan_pako_partners	Waltz of Rage	spell
+haldan_pako_partners	Warg Tactics	spell
+haldan_pako_partners	Water Wings	spell
+haldan_pako_partners	Wild Growth	dork
+haldan_pako_partners	Yavimaya Coast	land
+haldan_pako_partners	You Come to a River	spell
+haldan_pako_partners	You See a Guard Approach	spell
+jasper_flint	Abrade	spell
+jasper_flint	Angrath's Marauders	spell
+jasper_flint	Arcane Signet	rock
+jasper_flint	At Knifepoint	spell
+jasper_flint	Author of Shadows	spell
+jasper_flint	Badlands	land
+jasper_flint	Bandit's Haul	rock
+jasper_flint	Big Score	draw2
+jasper_flint	Birgi, God of Storytelling	spell
+jasper_flint	Bitterblossom	spell
+jasper_flint	Black Market Connections	engine
+jasper_flint	Blackcleave Cliffs	land
+jasper_flint	Blasphemous Act	spell
+jasper_flint	Blazemire Verge	land
+jasper_flint	Blightstep Pathway	land
+jasper_flint	Blood Crypt	land
+jasper_flint	Bojuka Bog	land tapped
+jasper_flint	Brainstealer Dragon	spell
+jasper_flint	Brimstone Roundup	spell
+jasper_flint	Cabal Coffers	land
+jasper_flint	Changeling Outcast	spell
+jasper_flint	Chaos Warp	spell
+jasper_flint	Command Tower	land
+jasper_flint	Dark Ritual	spell
+jasper_flint	Deadly Dispute	draw2
+jasper_flint	Deadly Rollick	spell
+jasper_flint	Deflecting Swat	spell
+jasper_flint	Demonic Tutor	spell
+jasper_flint	Diabolic Intent	spell
+jasper_flint	Doom Variant	spell
+jasper_flint	Dragonskull Summit	land
+jasper_flint	Gilded Lotus	spell
+jasper_flint	Gisa, the Hellraiser	spell
+jasper_flint	Goldspan Dragon	spell
+jasper_flint	Grenzo, Havoc Raiser	spell
+jasper_flint	Grim Hireling	spell
+jasper_flint	Haunted Ridge	land
+jasper_flint	Hellspur Posse Boss	spell
+jasper_flint	Hoarding Broodlord	spell
+jasper_flint	Imp's Mischief	spell
+jasper_flint	Inside Information	spell
+jasper_flint	Jeska's Will	draw3
+jasper_flint	Kaervek, the Punisher	spell
+jasper_flint	Kolaghan's Command	spell
+jasper_flint	Lightning Bolt	spell
+jasper_flint	Lightning Greaves	spell
+jasper_flint	Luxury Suite	land
+jasper_flint	Mari, the Killing Quill	engine
+jasper_flint	Massacre Girl, Known Killer	engine
+jasper_flint	Minas Morgul, Dark Fortress	land tapped
+jasper_flint	Mountain	land x9
+jasper_flint	Nico Minoru, Runaway	spell
+jasper_flint	Opposition Agent	spell
+jasper_flint	Passionate Archaeologist	spell
+jasper_flint	Plargg and Nassari	spell
+jasper_flint	Professional Face-Breaker	engine
+jasper_flint	Prosper, Tome-Bound	engine
+jasper_flint	Rakdos Signet	rock
+jasper_flint	Rev, Tithe Extractor	spell
+jasper_flint	Shizo, Death's Storehouse	land
+jasper_flint	Snuff Out	spell
+jasper_flint	Sol Ring	sol
+jasper_flint	Stolen Strategy	spell
+jasper_flint	Sulfurous Springs	land
+jasper_flint	Swamp	land x9
+jasper_flint	Swiftfoot Boots	spell
+jasper_flint	Talisman of Indulgence	rock
+jasper_flint	The Black Gate	land
+jasper_flint	Thought Vessel	rock
+jasper_flint	Thran Dynamo	rock
+jasper_flint	Treasure Nabber	spell
+jasper_flint	Urborg, Tomb of Yawgmoth	land
+jasper_flint	Vaan, Street Thief	spell
+jasper_flint	Vandalblast	spell
+jasper_flint	Varragoth, Bloodsky Sire	spell
+jasper_flint	Vial Smasher, Gleeful Grenadier	spell
+jasper_flint	Volrath's Stronghold	land
+jasper_flint	War Room	land
+jasper_flint	Widow-Making Infiltrator	spell
+jasper_flint	Wild-Magic Sorcerer	spell
+jasper_flint	Xorn	spell
+jasper_flint	You Find Some Prisoners	spell
+jasper_flint	Zidane Tribal	spell
+jasper_no_commander	Abrade	spell
+jasper_no_commander	Angrath's Marauders	spell
+jasper_no_commander	Arcane Signet	rock
+jasper_no_commander	At Knifepoint	spell
+jasper_no_commander	Author of Shadows	spell
+jasper_no_commander	Badlands	land
+jasper_no_commander	Bandit's Haul	rock
+jasper_no_commander	Big Score	draw2
+jasper_no_commander	Birgi, God of Storytelling	spell
+jasper_no_commander	Bitterblossom	spell
+jasper_no_commander	Black Market Connections	engine
+jasper_no_commander	Blackcleave Cliffs	land
+jasper_no_commander	Blasphemous Act	spell
+jasper_no_commander	Blazemire Verge	land
+jasper_no_commander	Blightstep Pathway	land
+jasper_no_commander	Blood Crypt	land
+jasper_no_commander	Bojuka Bog	land tapped
+jasper_no_commander	Brainstealer Dragon	spell
+jasper_no_commander	Brimstone Roundup	spell
+jasper_no_commander	Cabal Coffers	land
+jasper_no_commander	Changeling Outcast	spell
+jasper_no_commander	Chaos Warp	spell
+jasper_no_commander	Command Tower	land
+jasper_no_commander	Counterspell	spell
+jasper_no_commander	Dark Ritual	spell
+jasper_no_commander	Deadly Dispute	draw2
+jasper_no_commander	Deadly Rollick	spell
+jasper_no_commander	Deflecting Swat	spell
+jasper_no_commander	Demonic Tutor	spell
+jasper_no_commander	Diabolic Intent	spell
+jasper_no_commander	Doom Variant	spell
+jasper_no_commander	Dragonskull Summit	land
+jasper_no_commander	Gilded Lotus	spell
+jasper_no_commander	Gisa, the Hellraiser	spell
+jasper_no_commander	Goldspan Dragon	spell
+jasper_no_commander	Grenzo, Havoc Raiser	spell
+jasper_no_commander	Grim Hireling	spell
+jasper_no_commander	Haunted Ridge	land
+jasper_no_commander	Hellspur Posse Boss	spell
+jasper_no_commander	Hoarding Broodlord	spell
+jasper_no_commander	Imp's Mischief	spell
+jasper_no_commander	Inside Information	spell
+jasper_no_commander	Jeska's Will	draw3
+jasper_no_commander	Kaervek, the Punisher	spell
+jasper_no_commander	Kolaghan's Command	spell
+jasper_no_commander	Lightning Bolt	spell
+jasper_no_commander	Lightning Greaves	spell
+jasper_no_commander	Luxury Suite	land
+jasper_no_commander	Mari, the Killing Quill	engine
+jasper_no_commander	Massacre Girl, Known Killer	engine
+jasper_no_commander	Minas Morgul, Dark Fortress	land tapped
+jasper_no_commander	Mountain	land x9
+jasper_no_commander	Nico Minoru, Runaway	spell
+jasper_no_commander	Opposition Agent	spell
+jasper_no_commander	Passionate Archaeologist	spell
+jasper_no_commander	Plargg and Nassari	spell
+jasper_no_commander	Professional Face-Breaker	engine
+jasper_no_commander	Prosper, Tome-Bound	engine
+jasper_no_commander	Rakdos Signet	rock
+jasper_no_commander	Rev, Tithe Extractor	spell
+jasper_no_commander	Shizo, Death's Storehouse	land
+jasper_no_commander	Snuff Out	spell
+jasper_no_commander	Sol Ring	sol
+jasper_no_commander	Stolen Strategy	spell
+jasper_no_commander	Sulfurous Springs	land
+jasper_no_commander	Swamp	land x9
+jasper_no_commander	Swiftfoot Boots	spell
+jasper_no_commander	Talisman of Indulgence	rock
+jasper_no_commander	The Black Gate	land
+jasper_no_commander	Thought Vessel	rock
+jasper_no_commander	Thran Dynamo	rock
+jasper_no_commander	Treasure Nabber	spell
+jasper_no_commander	Urborg, Tomb of Yawgmoth	land
+jasper_no_commander	Vaan, Street Thief	spell
+jasper_no_commander	Vandalblast	spell
+jasper_no_commander	Varragoth, Bloodsky Sire	spell
+jasper_no_commander	Vial Smasher, Gleeful Grenadier	spell
+jasper_no_commander	Volrath's Stronghold	land
+jasper_no_commander	War Room	land
+jasper_no_commander	Widow-Making Infiltrator	spell
+jasper_no_commander	Wild-Magic Sorcerer	spell
+jasper_no_commander	Xorn	spell
+jasper_no_commander	You Find Some Prisoners	spell
+jasper_no_commander	Zidane Tribal	spell
+jasper_off_color	Abrade	spell
+jasper_off_color	Angrath's Marauders	spell
+jasper_off_color	Arcane Signet	rock
+jasper_off_color	At Knifepoint	spell
+jasper_off_color	Author of Shadows	spell
+jasper_off_color	Badlands	land
+jasper_off_color	Bandit's Haul	rock
+jasper_off_color	Big Score	draw2
+jasper_off_color	Birgi, God of Storytelling	spell
+jasper_off_color	Bitterblossom	spell
+jasper_off_color	Black Market Connections	engine
+jasper_off_color	Blackcleave Cliffs	land
+jasper_off_color	Blasphemous Act	spell
+jasper_off_color	Blazemire Verge	land
+jasper_off_color	Blightstep Pathway	land
+jasper_off_color	Blood Crypt	land
+jasper_off_color	Bojuka Bog	land tapped
+jasper_off_color	Brainstealer Dragon	spell
+jasper_off_color	Brimstone Roundup	spell
+jasper_off_color	Cabal Coffers	land
+jasper_off_color	Changeling Outcast	spell
+jasper_off_color	Chaos Warp	spell
+jasper_off_color	Command Tower	land
+jasper_off_color	Counterspell	spell
+jasper_off_color	Dark Ritual	spell
+jasper_off_color	Deadly Dispute	draw2
+jasper_off_color	Deadly Rollick	spell
+jasper_off_color	Deflecting Swat	spell
+jasper_off_color	Demonic Tutor	spell
+jasper_off_color	Diabolic Intent	spell
+jasper_off_color	Doom Variant	spell
+jasper_off_color	Dragonskull Summit	land
+jasper_off_color	Gilded Lotus	spell
+jasper_off_color	Gisa, the Hellraiser	spell
+jasper_off_color	Goldspan Dragon	spell
+jasper_off_color	Grenzo, Havoc Raiser	spell
+jasper_off_color	Grim Hireling	spell
+jasper_off_color	Haunted Ridge	land
+jasper_off_color	Hellspur Posse Boss	spell
+jasper_off_color	Hoarding Broodlord	spell
+jasper_off_color	Imp's Mischief	spell
+jasper_off_color	Inside Information	spell
+jasper_off_color	Jeska's Will	draw3
+jasper_off_color	Kaervek, the Punisher	spell
+jasper_off_color	Kolaghan's Command	spell
+jasper_off_color	Lightning Bolt	spell
+jasper_off_color	Lightning Greaves	spell
+jasper_off_color	Luxury Suite	land
+jasper_off_color	Mari, the Killing Quill	engine
+jasper_off_color	Massacre Girl, Known Killer	engine
+jasper_off_color	Minas Morgul, Dark Fortress	land tapped
+jasper_off_color	Mountain	land x9
+jasper_off_color	Nico Minoru, Runaway	spell
+jasper_off_color	Opposition Agent	spell
+jasper_off_color	Passionate Archaeologist	spell
+jasper_off_color	Plargg and Nassari	spell
+jasper_off_color	Professional Face-Breaker	engine
+jasper_off_color	Rakdos Signet	rock
+jasper_off_color	Rev, Tithe Extractor	spell
+jasper_off_color	Shizo, Death's Storehouse	land
+jasper_off_color	Snuff Out	spell
+jasper_off_color	Sol Ring	sol
+jasper_off_color	Stolen Strategy	spell
+jasper_off_color	Sulfurous Springs	land
+jasper_off_color	Swamp	land x9
+jasper_off_color	Swiftfoot Boots	spell
+jasper_off_color	Talisman of Indulgence	rock
+jasper_off_color	The Black Gate	land
+jasper_off_color	Thought Vessel	rock
+jasper_off_color	Thran Dynamo	rock
+jasper_off_color	Treasure Nabber	spell
+jasper_off_color	Urborg, Tomb of Yawgmoth	land
+jasper_off_color	Vaan, Street Thief	spell
+jasper_off_color	Vandalblast	spell
+jasper_off_color	Varragoth, Bloodsky Sire	spell
+jasper_off_color	Vial Smasher, Gleeful Grenadier	spell
+jasper_off_color	Volrath's Stronghold	land
+jasper_off_color	War Room	land
+jasper_off_color	Widow-Making Infiltrator	spell
+jasper_off_color	Wild-Magic Sorcerer	spell
+jasper_off_color	Xorn	spell
+jasper_off_color	You Find Some Prisoners	spell
+jasper_off_color	Zidane Tribal	spell
+kratos_commander_tag	Abrade	spell
+kratos_commander_tag	Access Tunnel	land
+kratos_commander_tag	Agitator Ant	spell
+kratos_commander_tag	Alexios, Deimos of Kosmos	spell
+kratos_commander_tag	Archetype of Aggression	spell
+kratos_commander_tag	Arena of Glory	land
+kratos_commander_tag	Avatar of Slaughter	spell
+kratos_commander_tag	Basilisk Collar	spell
+kratos_commander_tag	Black Panther's Claws	spell
+kratos_commander_tag	Blackblade Reforged	spell
+kratos_commander_tag	Blasphemous Act	spell
+kratos_commander_tag	Buster Sword	engine
+kratos_commander_tag	Chaos Warp	spell
+kratos_commander_tag	Clive, Ifrit's Dominant / Ifrit, Warden of Inferno	spell
+kratos_commander_tag	Combat Celebrant	spell
+kratos_commander_tag	Commander's Plate	spell
+kratos_commander_tag	Court of Embereth	engine
+kratos_commander_tag	Curse of Hospitality	spell
+kratos_commander_tag	Curse of Opulence	spell
+kratos_commander_tag	Cursed Mirror	rock
+kratos_commander_tag	Death Kiss	spell
+kratos_commander_tag	Desert Were-Worm	spell
+kratos_commander_tag	Disrupt Decorum	spell
+kratos_commander_tag	Dolmen Gate	spell
+kratos_commander_tag	Donnie's Bō	spell
+kratos_commander_tag	Double Trouble	spell
+kratos_commander_tag	Dowsing Dagger / Lost Vale	spell
+kratos_commander_tag	Duelist's Flame	spell
+kratos_commander_tag	Electro, Assaulting Battery	spell
+kratos_commander_tag	Embercleave	spell
+kratos_commander_tag	Fiery Confluence	spell
+kratos_commander_tag	Flare of Duplication	spell
+kratos_commander_tag	Full Throttle	spell
+kratos_commander_tag	Genji Glove	spell
+kratos_commander_tag	Ghost-Spider, Gwen Stacy	spell
+kratos_commander_tag	Gilgamesh, Master-at-Arms	spell
+kratos_commander_tag	Gornog, the Red Reaper	spell
+kratos_commander_tag	Inventors' Fair	land
+kratos_commander_tag	Karlach, Fury of Avernus	spell
+kratos_commander_tag	Kediss, Emberclaw Familiar	spell
+kratos_commander_tag	Knuckles the Echidna	spell
+kratos_commander_tag	Lightning Bolt	spell
+kratos_commander_tag	Lightning Greaves	spell
+kratos_commander_tag	Maddening Hex	spell
+kratos_commander_tag	Mega Flare	spell
+kratos_commander_tag	Mines of Moria	land
+kratos_commander_tag	Mithril Coat	spell
+kratos_commander_tag	Mountain	land x25
+kratos_commander_tag	Professional Face-Breaker	engine
+kratos_commander_tag	Raphael, the Nightwatcher	spell
+kratos_commander_tag	Reliquary Tower	land
+kratos_commander_tag	Rogue's Passage	land
+kratos_commander_tag	Ruby Medallion	spell
+kratos_commander_tag	Slicer, Hired Muscle / Slicer, High-Speed Antagonist	spell
+kratos_commander_tag	Sokenzan, Crucible of Defiance	land
+kratos_commander_tag	Sol Ring	sol
+kratos_commander_tag	Soul Immolation	spell
+kratos_commander_tag	Spider-Punk	spell
+kratos_commander_tag	Swiftfoot Boots	spell
+kratos_commander_tag	Sword of Feast and Famine	spell
+kratos_commander_tag	Sword of the Animist	spell
+kratos_commander_tag	The Fire Crystal	spell
+kratos_commander_tag	The Lonely Mountain	land
+kratos_commander_tag	The Reaver Cleaver	spell
+kratos_commander_tag	Thought Vessel	rock
+kratos_commander_tag	Thran Dynamo	rock
+kratos_commander_tag	Torbran, Thane of Red Fell	spell
+kratos_commander_tag	Tyrite Sanctum	land
+kratos_commander_tag	Uncivil Unrest	spell
+kratos_commander_tag	Untimely Malfunction	spell
+kratos_commander_tag	Vandalblast	spell
+kratos_commander_tag	Varchild, Betrayer of Kjeldor	spell
+kratos_commander_tag	Vincent, Vengeful Atoner	spell
+kratos_commander_tag	Volcano of Roku's Island	land tapped
+kratos_commander_tag	War Room	land
+lands_arixmethes	Aesi, Tyrant of Gyre Strait	engine
+lands_arixmethes	Azusa, Lost but Seeking	spell
+lands_arixmethes	Ba Sing Se	land
+lands_arixmethes	Baldur's Gate	land
+lands_arixmethes	Basilisk Gate	land
+lands_arixmethes	Blast Zone	land
+lands_arixmethes	Blighted Woodland	land
+lands_arixmethes	Bonders' Enclave	land
+lands_arixmethes	Boseiju, Who Endures	land
+lands_arixmethes	Burgeoning	spell
+lands_arixmethes	Castle Vantress	land
+lands_arixmethes	Crawling Barrens	land
+lands_arixmethes	Crop Rotation	spell
+lands_arixmethes	Crucible of Worlds	spell
+lands_arixmethes	Dark Depths	spell
+lands_arixmethes	Darksteel Citadel	land
+lands_arixmethes	Demolition Field	land
+lands_arixmethes	Deserted Temple	land
+lands_arixmethes	Dryad Arbor	land
+lands_arixmethes	Echoing Deeps	land
+lands_arixmethes	Evolving Wilds	land tapped fetch
+lands_arixmethes	Exploration	spell
+lands_arixmethes	Fabled Passage	land tapped fetch
+lands_arixmethes	Faceless Haven	land
+lands_arixmethes	Faerie Conclave	land tapped
+lands_arixmethes	Field of the Dead	land tapped
+lands_arixmethes	Fountainport	land
+lands_arixmethes	Gateway Plaza	land tapped
+lands_arixmethes	Gond Gate	land
+lands_arixmethes	Halimar Depths	land tapped
+lands_arixmethes	Hall of Storm Giants	land
+lands_arixmethes	Heap Gate	land
+lands_arixmethes	Hinterland Harbor	land
+lands_arixmethes	Inkmoth Nexus	land
+lands_arixmethes	Jolrael, Voice of Zhalfir	engine
+lands_arixmethes	Karn's Bastion	land
+lands_arixmethes	Labyrinth of Skophos	land
+lands_arixmethes	Lair of the Hydra	land
+lands_arixmethes	Life from the Loam	spell
+lands_arixmethes	Lumbering Falls	land tapped
+lands_arixmethes	Manor Gate	land tapped
+lands_arixmethes	Maze of Ith	spell
+lands_arixmethes	Maze's End	land tapped
+lands_arixmethes	Mirrex	land
+lands_arixmethes	Mishra's Factory	land
+lands_arixmethes	Mishra's Foundry	land
+lands_arixmethes	Misty Rainforest	land fetch
+lands_arixmethes	Mobilized District	land
+lands_arixmethes	Mouth of Ronom	land
+lands_arixmethes	Mutavault	land
+lands_arixmethes	Myriad Landscape	land tapped
+lands_arixmethes	Mystic Sanctuary	land
+lands_arixmethes	Otawara, Soaring City	land
+lands_arixmethes	Pendelhaven	land
+lands_arixmethes	Petrified Field	land
+lands_arixmethes	Prismatic Vista	land fetch
+lands_arixmethes	Ramunap Excavator	spell
+lands_arixmethes	Reshape the Earth	spell
+lands_arixmethes	Restless Vinestalk	land tapped
+lands_arixmethes	Rogue's Passage	land
+lands_arixmethes	Sea Gate	land tapped
+lands_arixmethes	Seat of the Synod	land
+lands_arixmethes	Seedborn Muse	spell
+lands_arixmethes	Simic Growth Chamber	land tapped
+lands_arixmethes	Simic Guildgate	land tapped
+lands_arixmethes	Snow-Covered Forest	land x7
+lands_arixmethes	Snow-Covered Island	land x7
+lands_arixmethes	Sol Ring	sol
+lands_arixmethes	Strip Mine	land
+lands_arixmethes	Sylvan Awakening	spell
+lands_arixmethes	Talon Gates of Madara	land
+lands_arixmethes	Tatyova, Benthic Druid	engine
+lands_arixmethes	Temple of the False God	land
+lands_arixmethes	Tempt with Discovery	growth
+lands_arixmethes	Terramorphic Expanse	land tapped fetch
+lands_arixmethes	Thawing Glaciers	land tapped
+lands_arixmethes	Thespian's Stage	land
+lands_arixmethes	Thran Portal	land
+lands_arixmethes	Tolaria West	land tapped
+lands_arixmethes	Tree of Tales	land
+lands_arixmethes	Treetop Village	land tapped
+lands_arixmethes	Urza's Cave	land
+lands_arixmethes	Urza's Saga	land
+lands_arixmethes	Vesuva	land
+lands_arixmethes	War Room	land
+lands_arixmethes	Waterlogged Grove	land
+lands_arixmethes	Yavimaya, Cradle of Growth	land
+lutri_commander	Arcane Signet	rock
+lutri_commander	Brainstorm	cantrip
+lutri_commander	Command Tower	land
+lutri_commander	Counterspell	spell
+lutri_commander	Fork	spell
+lutri_commander	Island	land x14
+lutri_commander	Izzet Signet	rock
+lutri_commander	Lightning Bolt	spell
+lutri_commander	Mountain	land x14
+lutri_commander	Niv-Mizzet, Parun	engine
+lutri_commander	Opt	cantrip
+lutri_commander	Ponder	cantrip
+lutri_commander	Preordain	cantrip
+lutri_commander	Reverberate	spell
+lutri_commander	Sol Ring	sol
+lutri_commander	Spirebluff Canal	land
+lutri_commander	Steam Vents	land
+lutri_companion_arena	Arcane Signet	rock
+lutri_companion_arena	Brainstorm	cantrip
+lutri_companion_arena	Command Tower	land
+lutri_companion_arena	Counterspell	spell
+lutri_companion_arena	Fork	spell
+lutri_companion_arena	Island	land x14
+lutri_companion_arena	Izzet Signet	rock
+lutri_companion_arena	Lightning Bolt	spell
+lutri_companion_arena	Mountain	land x14
+lutri_companion_arena	Opt	cantrip
+lutri_companion_arena	Ponder	cantrip
+lutri_companion_arena	Preordain	cantrip
+lutri_companion_arena	Reverberate	spell
+lutri_companion_arena	Sol Ring	sol
+lutri_companion_arena	Spirebluff Canal	land
+lutri_companion_arena	Steam Vents	land
+lutri_companion_block	Arcane Signet	rock
+lutri_companion_block	Brainstorm	cantrip
+lutri_companion_block	Command Tower	land
+lutri_companion_block	Counterspell	spell
+lutri_companion_block	Fork	spell
+lutri_companion_block	Island	land x14
+lutri_companion_block	Izzet Signet	rock
+lutri_companion_block	Lightning Bolt	spell
+lutri_companion_block	Mountain	land x14
+lutri_companion_block	Opt	cantrip
+lutri_companion_block	Ponder	cantrip
+lutri_companion_block	Preordain	cantrip
+lutri_companion_block	Reverberate	spell
+lutri_companion_block	Sol Ring	sol
+lutri_companion_block	Spirebluff Canal	land
+lutri_companion_block	Steam Vents	land
+lutri_in_deck	Arcane Signet	rock
+lutri_in_deck	Brainstorm	cantrip
+lutri_in_deck	Command Tower	land
+lutri_in_deck	Counterspell	spell
+lutri_in_deck	Fork	spell
+lutri_in_deck	Island	land x14
+lutri_in_deck	Izzet Signet	rock
+lutri_in_deck	Lightning Bolt	spell
+lutri_in_deck	Lutri, the Spellchaser	spell
+lutri_in_deck	Mountain	land x14
+lutri_in_deck	Opt	cantrip
+lutri_in_deck	Ponder	cantrip
+lutri_in_deck	Preordain	cantrip
+lutri_in_deck	Reverberate	spell
+lutri_in_deck	Sol Ring	sol
+lutri_in_deck	Spirebluff Canal	land
+lutri_in_deck	Steam Vents	land
+maular_rulebreaker	Abundant Countryside	land
+maular_rulebreaker	Apex Devastator	spell
+maular_rulebreaker	Atraxa, Grand Unifier	spell
+maular_rulebreaker	Beast Within	spell
+maular_rulebreaker	Birds of Paradise	dork
+maular_rulebreaker	Castle Garenbrig	land
+maular_rulebreaker	Cavern-Hoard Dragon	spell
+maular_rulebreaker	City of Brass	land
+maular_rulebreaker	Cultivate	cultivate
+maular_rulebreaker	Dryad of the Ilysian Grove	spell
+maular_rulebreaker	Earth's Mightiest Heroes	spell
+maular_rulebreaker	Elvish Piper	spell
+maular_rulebreaker	Emrakul, the Exigent Doom	spell
+maular_rulebreaker	Encroaching Dragonstorm	cultivate
+maular_rulebreaker	Etali, Primal Conqueror	spell
+maular_rulebreaker	Exotic Orchard	land
+maular_rulebreaker	Fabled Passage	land tapped fetch
+maular_rulebreaker	Fanatic of Rhonas	dork
+maular_rulebreaker	Farseek	growth
+maular_rulebreaker	Forbidden Orchard	land
+maular_rulebreaker	Forest	land x16
+maular_rulebreaker	Garruk's Uprising	engine
+maular_rulebreaker	Ghalta the Unstoppable	spell
+maular_rulebreaker	Ghalta, Primal Hunger	spell
+maular_rulebreaker	Ghalta, Stampede Tyrant	spell
+maular_rulebreaker	Goreclaw, Terror of Qal Sisma	spell
+maular_rulebreaker	Greater Good	spell
+maular_rulebreaker	Gwenna, Eyes of Gaea	rock
+maular_rulebreaker	Heroic Intervention	spell
+maular_rulebreaker	Island	land x2
+maular_rulebreaker	Klauth, Unrivaled Ancient	spell
+maular_rulebreaker	Kodama's Reach	cultivate
+maular_rulebreaker	Last March of the Ents	draw3
+maular_rulebreaker	Lightning Greaves	spell
+maular_rulebreaker	Lurking Predators	spell
+maular_rulebreaker	Maelstrom Wanderer	spell
+maular_rulebreaker	Majestic Genesis	spell
+maular_rulebreaker	Mana Confluence	land
+maular_rulebreaker	Monster Manual	spell
+maular_rulebreaker	Mosswort Bridge	land tapped
+maular_rulebreaker	Mountain	land x4
+maular_rulebreaker	Nezahal, Primal Tide	engine
+maular_rulebreaker	Nissa, Leyline Tamer	engine
+maular_rulebreaker	Old Gnawbone	spell
+maular_rulebreaker	Oviya, Automech Artisan	spell
+maular_rulebreaker	Plains	land x2
+maular_rulebreaker	Planar Engineering	cultivate
+maular_rulebreaker	Prismatic Vista	land fetch
+maular_rulebreaker	Radagast of Rhosgobel	spell
+maular_rulebreaker	Rampant Growth	growth
+maular_rulebreaker	Raph & Mikey, Troublemakers	spell
+maular_rulebreaker	Reflecting Pool	land
+maular_rulebreaker	Sakura-Tribe Elder	growth
+maular_rulebreaker	Sauron, Lord of the Rings	spell
+maular_rulebreaker	See the Unwritten	spell
+maular_rulebreaker	Selvala's Stampede	spell
+maular_rulebreaker	Selvala, Heart of the Wilds	rock
+maular_rulebreaker	Shared Roots	growth
+maular_rulebreaker	Sledge-Class Seedship	spell
+maular_rulebreaker	Smaug the Impenetrable	spell
+maular_rulebreaker	Smuggler's Surprise	spell
+maular_rulebreaker	Sol Ring	sol
+maular_rulebreaker	Somberwald Sage	rock
+maular_rulebreaker	Starting Town	land
+maular_rulebreaker	Surrak and Goreclaw	spell
+maular_rulebreaker	Swamp	land x2
+maular_rulebreaker	The Great Henge	engine
+maular_rulebreaker	The Skullspore Nexus	spell
+maular_rulebreaker	The Ur-Dragon	engine
+maular_rulebreaker	Tiamat	spell
+maular_rulebreaker	Tooth and Nail	spell
+maular_rulebreaker	Turntimber Symbiosis	land
+maular_rulebreaker	Up the Beanstalk	engine
+maular_rulebreaker	Ureni, the Song Unending	spell
+maular_rulebreaker	Vaultborn Tyrant	engine
+maular_rulebreaker	World War Hulk	spell
+maular_rulebreaker	Yavimaya, Cradle of Growth	land
+maular_rulebreaker	Zacama, Primal Calamity	spell
+mechanics_sweep	Ash Barrens	land
+mechanics_sweep	Cityscape Leveler	spell
+mechanics_sweep	Command Tower	land
+mechanics_sweep	Crypt Ghast	spell
+mechanics_sweep	Follow the Bodies	spell
+mechanics_sweep	Forensic Gadgeteer	engine
+mechanics_sweep	Forest	land x6
+mechanics_sweep	Island	land x6
+mechanics_sweep	King Macar, the Gold-Cursed	spell
+mechanics_sweep	Ledger Shredder	spell
+mechanics_sweep	Lórien Revealed	draw3
+mechanics_sweep	Migratory Route	spell
+mechanics_sweep	Monstrosity of the Lake	spell
+mechanics_sweep	Mountain	land x6
+mechanics_sweep	Mulldrifter	value
+mechanics_sweep	Palace Jailer	engine
+mechanics_sweep	Plains	land x6
+mechanics_sweep	Preordain	cantrip
+mechanics_sweep	Queen Marchesa	engine
+mechanics_sweep	Rampant Growth	growth
+mechanics_sweep	Search for Tomorrow	growth
+mechanics_sweep	Sol Ring	sol
+mechanics_sweep	Sowing Mycospawn	growth
+mechanics_sweep	Swamp	land x6
+mechanics_sweep	The Enigma Jewel	spell
+mechanics_sweep	The Weatherseed Treaty	growth
+mechanics_sweep	Tireless Tracker	engine
+mechanics_sweep	Wall of Omens	value
+mothman_sideboard	Altar of Dementia	spell
+mothman_sideboard	Arcane Signet	rock
+mothman_sideboard	Assassin's Trophy	spell
+mothman_sideboard	Biophagus	dork
+mothman_sideboard	Birds of Paradise	dork
+mothman_sideboard	Bloodbender's Rise	spell
+mothman_sideboard	Bloom Tender	dork
+mothman_sideboard	Bojuka Bog	land tapped
+mothman_sideboard	Branching Evolution	spell
+mothman_sideboard	Breeding Pool	land
+mothman_sideboard	Bruvac the Grandiloquent	spell
+mothman_sideboard	City of Brass	land
+mothman_sideboard	Collective Resistance	spell
+mothman_sideboard	Command Tower	land
+mothman_sideboard	Danny Pink	engine
+mothman_sideboard	Deadly Rollick	spell
+mothman_sideboard	Delighted Halfling	dork
+mothman_sideboard	Dreamroot Cascade	land
+mothman_sideboard	Drowned Catacomb	land
+mothman_sideboard	Duskmantle Guildmage	spell
+mothman_sideboard	Evolution Sage	spell
+mothman_sideboard	Evolution Witness	spell
+mothman_sideboard	Fabled Passage	land tapped fetch
+mothman_sideboard	Farseek	growth
+mothman_sideboard	Fathom Mage	engine
+mothman_sideboard	Fierce Guardianship	spell
+mothman_sideboard	Flux Channeler	spell
+mothman_sideboard	Forest	land x5
+mothman_sideboard	Forgotten Ancient	spell
+mothman_sideboard	Fractured Sanity	spell
+mothman_sideboard	Glen Elendra Archmage	spell
+mothman_sideboard	Greater Good	spell
+mothman_sideboard	Hardened Scales	spell
+mothman_sideboard	Herald of Secret Streams	spell
+mothman_sideboard	Herd Baloth	spell
+mothman_sideboard	Heroic Intervention	spell
+mothman_sideboard	Hinterland Harbor	land
+mothman_sideboard	Hollowmurk Siege	engine
+mothman_sideboard	Incubation Druid	dork
+mothman_sideboard	Inexorable Tide	spell
+mothman_sideboard	Innkeeper's Talent	spell
+mothman_sideboard	Inspiring Call	draw3
+mothman_sideboard	Island	land x4
+mothman_sideboard	Karn's Bastion	land
+mothman_sideboard	Kodama of the West Tree	spell
+mothman_sideboard	Life from the Loam	spell
+mothman_sideboard	Lightning Greaves	spell
+mothman_sideboard	Maddening Cacophony	spell
+mothman_sideboard	Mesmeric Orb	spell
+mothman_sideboard	Mindcrank	spell
+mothman_sideboard	Misty Rainforest	land fetch
+mothman_sideboard	Muldrotha, the Gravetide	spell
+mothman_sideboard	Nature's Lore	growth
+mothman_sideboard	Nuclear Fallout	spell
+mothman_sideboard	Ouroboroid	spell
+mothman_sideboard	Overgrown Tomb	land
+mothman_sideboard	Ozolith, the Shattered Spire	spell
+mothman_sideboard	Polluted Delta	land fetch
+mothman_sideboard	Psychic Corrosion	spell
+mothman_sideboard	Reanimate	spell
+mothman_sideboard	Rejuvenating Springs	land
+mothman_sideboard	Retribution of the Ancients	spell
+mothman_sideboard	Revitalizing Repast	land tapped
+mothman_sideboard	Rhystic Study	engine
+mothman_sideboard	Ripples of Potential	spell
+mothman_sideboard	Rogue's Passage	land
+mothman_sideboard	Ruin Crab	spell
+mothman_sideboard	Screeching Scorchbeast	spell
+mothman_sideboard	Shipwreck Marsh	land
+mothman_sideboard	Simic Ascendancy	spell
+mothman_sideboard	Sodden Verdure	land tapped
+mothman_sideboard	Sol Ring	sol
+mothman_sideboard	Sunken Hollow	land tapped
+mothman_sideboard	Swamp	land x2
+mothman_sideboard	Syr Konrad, the Grim	spell
+mothman_sideboard	Terrasymbiosis	engine
+mothman_sideboard	The Great Henge	engine
+mothman_sideboard	The Master of Lake-town	spell
+mothman_sideboard	The Water Crystal	spell
+mothman_sideboard	Three Visits	growth
+mothman_sideboard	Undead Alchemist	spell
+mothman_sideboard	Underground River	land
+mothman_sideboard	Undergrowth Stadium	land
+mothman_sideboard	Verdant Catacombs	land fetch
+mothman_sideboard	Vernal Fen	land tapped
+mothman_sideboard	Vexing Radgull	spell
+mothman_sideboard	Vorinclex, Monstrous Raider	spell
+mothman_sideboard	Watery Grave	land
+mothman_sideboard	Winding Constrictor	spell
+mothman_sideboard	Woodland Cemetery	land
+mothman_sideboard	Zagoth Triome	land tapped
+not_legal_cards	Arcane Signet	rock
+not_legal_cards	Island	land x30
+not_legal_cards	Ring of Unity	spell
+not_legal_cards	Rusko, Clockmaker	spell
+not_legal_cards	Sol Ring	sol
+pairing_background	Arcane Signet	rock
+pairing_background	Assassin's Trophy	spell
+pairing_background	Beast Whisperer	engine
+pairing_background	Beast Within	spell
+pairing_background	Command Tower	land
+pairing_background	Cultivate	cultivate
+pairing_background	Elvish Mystic	dork
+pairing_background	Forest	land x16
+pairing_background	Golgari Rot Farm	land tapped
+pairing_background	Golgari Signet	rock
+pairing_background	Grim Backwoods	land
+pairing_background	Guardian Project	engine
+pairing_background	Llanowar Elves	dork
+pairing_background	Llanowar Wastes	land
+pairing_background	Night's Whisper	draw2
+pairing_background	Phyrexian Arena	engine
+pairing_background	Rampant Growth	growth
+pairing_background	Skullclamp	engine
+pairing_background	Sol Ring	sol
+pairing_background	Swamp	land x12
+pairing_background	Woodland Cemetery	land
+pairing_doctor	Birds of Paradise	dork
+pairing_doctor	Brainstorm	cantrip
+pairing_doctor	Breeding Pool	land
+pairing_doctor	Command Tower	land
+pairing_doctor	Counterspell	spell
+pairing_doctor	Forest	land x15
+pairing_doctor	Hinterland Harbor	land
+pairing_doctor	Island	land x15
+pairing_doctor	Kodama's Reach	cultivate
+pairing_doctor	Mystic Remora	engine
+pairing_doctor	Rhystic Study	engine
+pairing_doctor	Simic Signet	rock
+pairing_doctor	Sol Ring	sol
+pairing_doctor	Three Visits	growth
+pairing_doctor	Yavimaya Coast	land
+pairing_friends_forever	Blood Crypt	land
+pairing_friends_forever	Command Tower	land
+pairing_friends_forever	Crumbling Necropolis	land tapped
+pairing_friends_forever	Dark Ritual	spell
+pairing_friends_forever	Fact or Fiction	draw2
+pairing_friends_forever	Fellwar Stone	rock
+pairing_friends_forever	Island	land x10
+pairing_friends_forever	Jeska's Will	draw3
+pairing_friends_forever	Mountain	land x10
+pairing_friends_forever	Ponder	cantrip
+pairing_friends_forever	Preordain	cantrip
+pairing_friends_forever	Rite of Flame	spell
+pairing_friends_forever	Sol Ring	sol
+pairing_friends_forever	Steam Vents	land
+pairing_friends_forever	Swamp	land x10
+pairing_friends_forever	Talisman of Dominance	rock
+pairing_friends_forever	Treasure Cruise	draw3
+pairing_friends_forever	Watery Grave	land
+pairing_invalid	Arcane Signet	rock
+pairing_invalid	Command Tower	land
+pairing_invalid	Forest	land x10
+pairing_invalid	Island	land x10
+pairing_invalid	Mountain	land x2
+pairing_invalid	Plains	land x10
+pairing_invalid	Sol Ring	sol
+pairing_invalid	Swamp	land x10
+pairing_partner_variant	Big Score	draw2
+pairing_partner_variant	Command Tower	land
+pairing_partner_variant	Consider	cantrip
+pairing_partner_variant	Faithless Looting	spell
+pairing_partner_variant	Island	land x12
+pairing_partner_variant	Izzet Signet	rock
+pairing_partner_variant	Mind Stone	rock
+pairing_partner_variant	Mountain	land x12
+pairing_partner_variant	Opt	cantrip
+pairing_partner_variant	Shivan Reef	land
+pairing_partner_variant	Sol Ring	sol
+pairing_partner_variant	Spirebluff Canal	land
+pairing_partner_variant	Thought Vessel	rock
+pairing_partner_variant	Unexpected Windfall	draw2
+pairing_partner_with	Command Tower	land
+pairing_partner_with	Island	land x15
+pairing_partner_with	Izzet Signet	rock
+pairing_partner_with	Mountain	land x15
+pairing_partner_with	Sol Ring	sol
+pairing_two_ways	Sol Ring	sol
+planeswalkers	Aminatou, the Fateshifter	spell
+planeswalkers	Brainstorm	cantrip
+planeswalkers	Chandra, Torch of Defiance	engine
+planeswalkers	Commodore Guff	spell
+planeswalkers	Garruk Wildspeaker	spell
+planeswalkers	Jace, Multiverse Architect	engine
+planeswalkers	Jace, the Mind Sculptor	engine
+planeswalkers	Teferi, Hero of Dominaria	engine
+planeswalkers	Teferi, Temporal Archmage	engine
+planeswalkers	Tevesh Szat, Doom of Fools	engine
+planeswalkers	Wilderness Reclamation	spell
+reversible_partners	Kongming, "Sleeping Dragon"	spell
+reversible_partners	Rin and Seri, Inseparable // Rin and Seri, Inseparable	spell
+reversible_partners	Sol Ring	sol
+rulebreaker_everforger	Embercleave	spell
+rulebreaker_everforger	Esper Sentinel	engine
+rulebreaker_everforger	Island	land x6
+rulebreaker_everforger	Llanowar Elves	dork
+rulebreaker_everforger	Master of Etherium	spell
+rulebreaker_everforger	Mountain	land x6
+rulebreaker_everforger	Sol Ring	sol
+rulebreaker_everforger	Steel Overseer	spell
+rulebreaker_everforger	Sword of Fire and Ice	engine
+rulebreaker_everforger	Thopter Foundry	spell
+rulebreaker_everforger	Wastes	land x15
+rulebreaker_grizzlegom	Command Tower	land
+rulebreaker_grizzlegom	Counterspell	spell
+rulebreaker_grizzlegom	Cultivate	cultivate
+rulebreaker_grizzlegom	Forest	land x8
+rulebreaker_grizzlegom	Hallowed Fountain	land
+rulebreaker_grizzlegom	Island	land x6
+rulebreaker_grizzlegom	Lightning Bolt	spell
+rulebreaker_grizzlegom	Mountain	land x8
+rulebreaker_grizzlegom	Overgrown Tomb	land
+rulebreaker_grizzlegom	Plains	land x6
+rulebreaker_grizzlegom	Rampant Growth	growth
+rulebreaker_grizzlegom	Swamp	land x6
+rulebreaker_grizzlegom	Watery Grave	land
+rulebreaker_seluma	Aurelia, the Warleader	spell
+rulebreaker_seluma	Forest	land x5
+rulebreaker_seluma	Llanowar Elves	dork
+rulebreaker_seluma	Lyra Dawnbringer	spell
+rulebreaker_seluma	Overgrown Tomb	land
+rulebreaker_seluma	Plains	land x20
+rulebreaker_seluma	Resplendent Angel	spell
+rulebreaker_seluma	Sigarda, Host of Herons	spell
+rulebreaker_seluma	Swamp	land x5
+rulebreaker_seluma	Swords to Plowshares	spell
+rulebreaker_seluma	Tariel, Reckoner of Souls	spell
+rulebreaker_tolabow	Ancient Grudge	spell
+rulebreaker_tolabow	Beast Within	spell
+rulebreaker_tolabow	Chaos Warp	spell
+rulebreaker_tolabow	Counterspell	spell
+rulebreaker_tolabow	Electrolyze	spell
+rulebreaker_tolabow	Forest	land x4
+rulebreaker_tolabow	Goblin Guide	spell
+rulebreaker_tolabow	Island	land x20
+rulebreaker_tolabow	Lightning Bolt	spell
+rulebreaker_tolabow	Mountain	land x6
+rulebreaker_tolabow	Mystic Retrieval	spell
+rulebreaker_unluckiest	All That Glitters	spell
+rulebreaker_unluckiest	Daybreak Coronet	spell
+rulebreaker_unluckiest	Eldrazi Conscription	spell
+rulebreaker_unluckiest	Enchantress's Presence	engine
+rulebreaker_unluckiest	Ethereal Armor	spell
+rulebreaker_unluckiest	Forest	land x5
+rulebreaker_unluckiest	Lightning Bolt	spell
+rulebreaker_unluckiest	Mountain	land x20
+rulebreaker_unluckiest	Plains	land x5
+rulebreaker_unluckiest	Rancor	spell
+rulebreaker_valko	Demonic Tutor	spell
+rulebreaker_valko	Elesh Norn, Grand Cenobite	spell
+rulebreaker_valko	Gitaxian Probe	cantrip
+rulebreaker_valko	Griselbrand	engine
+rulebreaker_valko	Island	land x5
+rulebreaker_valko	Jin-Gitaxias, Core Augur	engine
+rulebreaker_valko	Phyrexian Obliterator	spell
+rulebreaker_valko	Plains	land x5
+rulebreaker_valko	Swamp	land x20
+rulebreaker_valko	Urabrask the Hidden	spell
+rulebreaker_valko	Vorinclex, Monstrous Raider	spell
+rulebreaker_valko	Yawgmoth's Bargain	engine
+rulebreaker_whtz_250	Academy Manufactor	spell
+rulebreaker_whtz_250	Aetherflux Reservoir	spell
+rulebreaker_whtz_250	Aetherize	spell
+rulebreaker_whtz_250	Akroma's Will	spell
+rulebreaker_whtz_250	An Offer You Can't Refuse	spell
+rulebreaker_whtz_250	Anointed Procession	spell
+rulebreaker_whtz_250	Arcane Denial	cantrip
+rulebreaker_whtz_250	Arcane Signet	rock
+rulebreaker_whtz_250	Archmage Emeritus	engine
+rulebreaker_whtz_250	Ashnod's Altar	spell
+rulebreaker_whtz_250	Austere Command	spell
+rulebreaker_whtz_250	Authority of the Consuls	spell
+rulebreaker_whtz_250	Azorius Signet	rock
+rulebreaker_whtz_250	Basalt Monolith	spell
+rulebreaker_whtz_250	Basilisk Collar	spell
+rulebreaker_whtz_250	Bender's Waterskin	rock
+rulebreaker_whtz_250	Blind Obedience	spell
+rulebreaker_whtz_250	Brainstorm	cantrip
+rulebreaker_whtz_250	Brotherhood Regalia	spell
+rulebreaker_whtz_250	Burnished Hart	spell
+rulebreaker_whtz_250	Cathars' Crusade	spell
+rulebreaker_whtz_250	Chromatic Lantern	rock
+rulebreaker_whtz_250	Chrome Mox	rock
+rulebreaker_whtz_250	Clever Concealment	spell
+rulebreaker_whtz_250	Cloud Key	spell
+rulebreaker_whtz_250	Commander's Plate	spell
+rulebreaker_whtz_250	Commander's Sphere	rock
+rulebreaker_whtz_250	Conjurer's Closet	spell
+rulebreaker_whtz_250	Consider	cantrip
+rulebreaker_whtz_250	Counterspell	spell
+rulebreaker_whtz_250	Crucible of Worlds	spell
+rulebreaker_whtz_250	Curiosity	engine
+rulebreaker_whtz_250	Cyclonic Rift	spell
+rulebreaker_whtz_250	Darksteel Mutation	spell
+rulebreaker_whtz_250	Dawn's Truce	spell
+rulebreaker_whtz_250	Decanter of Endless Water	rock
+rulebreaker_whtz_250	Dispatch	spell
+rulebreaker_whtz_250	Displacer Kitten	spell
+rulebreaker_whtz_250	Dovin's Veto	spell
+rulebreaker_whtz_250	Emerald Medallion	spell
+rulebreaker_whtz_250	Enlightened Tutor	spell
+rulebreaker_whtz_250	Ephemerate	spell
+rulebreaker_whtz_250	Esper Sentinel	engine
+rulebreaker_whtz_250	Etherium Sculptor	spell
+rulebreaker_whtz_250	Everflowing Chalice	rock
+rulebreaker_whtz_250	Expedition Map	spell
+rulebreaker_whtz_250	Fabricate	spell
+rulebreaker_whtz_250	Faerie Mastermind	engine
+rulebreaker_whtz_250	Farewell	spell
+rulebreaker_whtz_250	Felidar Retreat	spell
+rulebreaker_whtz_250	Fellwar Stone	rock
+rulebreaker_whtz_250	Fierce Guardianship	spell
+rulebreaker_whtz_250	Flawless Maneuver	spell
+rulebreaker_whtz_250	Flusterstorm	spell
+rulebreaker_whtz_250	Force of Negation	spell
+rulebreaker_whtz_250	Force of Will	spell
+rulebreaker_whtz_250	Foundry Inspector	spell
+rulebreaker_whtz_250	Frantic Search	spell
+rulebreaker_whtz_250	Generous Gift	spell
+rulebreaker_whtz_250	Ghostly Flicker	spell
+rulebreaker_whtz_250	Ghostly Prison	spell
+rulebreaker_whtz_250	Gilded Lotus	spell
+rulebreaker_whtz_250	Gitaxian Probe	cantrip
+rulebreaker_whtz_250	Grand Abolisher	spell
+rulebreaker_whtz_250	Hedron Archive	rock
+rulebreaker_whtz_250	Herald's Horn	engine
+rulebreaker_whtz_250	Hullbreaker Horror	spell
+rulebreaker_whtz_250	Idol of Oblivion	engine
+rulebreaker_whtz_250	Island	land x50
+rulebreaker_whtz_250	Jet Medallion	spell
+rulebreaker_whtz_250	Kindred Discovery	engine
+rulebreaker_whtz_250	Laboratory Maniac	spell
+rulebreaker_whtz_250	Land Tax	spell
+rulebreaker_whtz_250	Lightning Bolt	spell
+rulebreaker_whtz_250	Lightning Greaves	spell
+rulebreaker_whtz_250	Liquimetal Torque	rock
+rulebreaker_whtz_250	Lotus Petal	spell
+rulebreaker_whtz_250	Mana Drain	spell
+rulebreaker_whtz_250	Mana Vault	spell
+rulebreaker_whtz_250	Maskwood Nexus	spell
+rulebreaker_whtz_250	Mental Misstep	spell
+rulebreaker_whtz_250	Mind Stone	rock
+rulebreaker_whtz_250	Mindbreak Trap	spell
+rulebreaker_whtz_250	Mother of Runes	spell
+rulebreaker_whtz_250	Mox Diamond	rock
+rulebreaker_whtz_250	Mulldrifter	value
+rulebreaker_whtz_250	Mystic Forge	spell
+rulebreaker_whtz_250	Mystic Remora	engine
+rulebreaker_whtz_250	Mystical Tutor	spell
+rulebreaker_whtz_250	Negate	spell
+rulebreaker_whtz_250	Opt	cantrip
+rulebreaker_whtz_250	Ornithopter of Paradise	dork
+rulebreaker_whtz_250	Pact of Negation	spell
+rulebreaker_whtz_250	Panharmonicon	spell
+rulebreaker_whtz_250	Patchwork Banner	rock
+rulebreaker_whtz_250	Path to Exile	spell
+rulebreaker_whtz_250	Pearl Medallion	spell
+rulebreaker_whtz_250	Phyrexian Altar	spell
+rulebreaker_whtz_250	Phyrexian Metamorph	spell
+rulebreaker_whtz_250	Plains	land x50
+rulebreaker_whtz_250	Ponder	cantrip
+rulebreaker_whtz_250	Pongify	spell
+rulebreaker_whtz_250	Preordain	cantrip
+rulebreaker_whtz_250	Propaganda	spell
+rulebreaker_whtz_250	Psychosis Crawler	spell
+rulebreaker_whtz_250	Puresteel Paladin	engine
+rulebreaker_whtz_250	Rapid Hybridization	spell
+rulebreaker_whtz_250	Reality Shift	spell
+rulebreaker_whtz_250	Relic of Legends	rock
+rulebreaker_whtz_250	Reprieve	cantrip
+rulebreaker_whtz_250	Rhystic Study	engine
+rulebreaker_whtz_250	Roaming Throne	spell
+rulebreaker_whtz_250	Ruby Medallion	spell
+rulebreaker_whtz_250	Sapphire Medallion	spell
+rulebreaker_whtz_250	Scrawling Crawler	engine
+rulebreaker_whtz_250	Selfless Spirit	spell
+rulebreaker_whtz_250	Sensei's Divining Top	engine
+rulebreaker_whtz_250	Sevinne's Reclamation	spell
+rulebreaker_whtz_250	Silence	spell
+rulebreaker_whtz_250	Skullclamp	engine
+rulebreaker_whtz_250	Smothering Tithe	spell
+rulebreaker_whtz_250	Snap	spell
+rulebreaker_whtz_250	Sol Ring	sol
+rulebreaker_whtz_250	Solemn Simulacrum	growth
+rulebreaker_whtz_250	Soul Warden	spell
+rulebreaker_whtz_250	Spark Double	spell
+rulebreaker_whtz_250	Springleaf Drum	rock
+rulebreaker_whtz_250	Strionic Resonator	spell
+rulebreaker_whtz_250	Stroke of Midnight	spell
+rulebreaker_whtz_250	Sun Titan	spell
+rulebreaker_whtz_250	Supreme Verdict	spell
+rulebreaker_whtz_250	Swan Song	spell
+rulebreaker_whtz_250	Swiftfoot Boots	spell
+rulebreaker_whtz_250	Sword of Feast and Famine	spell
+rulebreaker_whtz_250	Swords to Plowshares	spell
+rulebreaker_whtz_250	Talisman of Progress	rock
+rulebreaker_whtz_250	Teferi's Protection	spell
+rulebreaker_whtz_250	Thassa's Oracle	spell
+rulebreaker_whtz_250	Thought Vessel	rock
+rulebreaker_whtz_250	Thran Dynamo	rock
+rulebreaker_whtz_250	Trouble in Pairs	engine
+rulebreaker_whtz_250	Unbreakable Formation	spell
+rulebreaker_whtz_250	Unwinding Clock	spell
+rulebreaker_whtz_250	Urza's Incubator	spell
+rulebreaker_whtz_250	Vanquisher's Banner	engine
+rulebreaker_whtz_250	Voice of Victory	spell
+rulebreaker_whtz_250	Walking Ballista	spell
+rulebreaker_whtz_250	Wayfarer's Bauble	spell
+rulebreaker_whtz_250	Welcoming Vampire	engine
+rulebreaker_whtz_250	Whispersilk Cloak	spell
+rulebreaker_whtz_250	Windfall	spell
+rulebreaker_whtz_250	Worn Powerstone	rock
+selvala_parley	Acidic Slime	spell
+selvala_parley	Arcane Signet	rock
+selvala_parley	Avacyn's Pilgrim	dork
+selvala_parley	Avenger of Zendikar	spell
+selvala_parley	Beast Whisperer	engine
+selvala_parley	Beast Within	spell
+selvala_parley	Birds of Paradise	dork
+selvala_parley	Brushland	land
+selvala_parley	Canopy Vista	land
+selvala_parley	Castle Garenbrig	land
+selvala_parley	Collective Voyage	spell
+selvala_parley	Command Tower	land
+selvala_parley	Council's Judgment	spell
+selvala_parley	Craterhoof Behemoth	spell
+selvala_parley	Cultivate	cultivate
+selvala_parley	Elemental Bond	engine
+selvala_parley	Elvish Archdruid	rock
+selvala_parley	Elvish Mystic	dork
+selvala_parley	End-Raze Forerunners	spell
+selvala_parley	Eternal Witness	spell
+selvala_parley	Exotic Orchard	land
+selvala_parley	Finale of Devastation	spell
+selvala_parley	Forest	land x14
+selvala_parley	Fyndhorn Elves	dork
+selvala_parley	Gaea's Cradle	land
+selvala_parley	Garruk, Primal Hunter	spell
+selvala_parley	Generous Gift	spell
+selvala_parley	Ghalta, Primal Hunger	spell
+selvala_parley	Green Sun's Zenith	spell
+selvala_parley	Guardian Project	engine
+selvala_parley	Harmonize	draw3
+selvala_parley	Heroic Intervention	spell
+selvala_parley	Hornet Queen	spell
+selvala_parley	Howling Mine	engine
+selvala_parley	Itlimoc, Cradle of the Sun	spell
+selvala_parley	Jungle Shrine	land tapped
+selvala_parley	Kami of Whispered Hopes	rock
+selvala_parley	Kami of the Crescent Moon	engine
+selvala_parley	Kessig Wolf Run	land
+selvala_parley	Kodama's Reach	cultivate
+selvala_parley	Llanowar Elves	dork
+selvala_parley	Mirari's Wake	spell
+selvala_parley	Natural Order	spell
+selvala_parley	Nature's Lore	growth
+selvala_parley	Nykthos, Shrine to Nyx	land
+selvala_parley	Overgrown Farmland	land
+selvala_parley	Path of Ancestry	land tapped
+selvala_parley	Path to Exile	spell
+selvala_parley	Pathbreaker Ibex	spell
+selvala_parley	Pendelhaven	land
+selvala_parley	Plains	land x7
+selvala_parley	Priest of Titania	dork
+selvala_parley	Rampant Growth	growth
+selvala_parley	Razorverge Thicket	land
+selvala_parley	Regrowth	spell
+selvala_parley	Return of the Wildspeaker	draw3
+selvala_parley	Rishkar's Expertise	draw3
+selvala_parley	Rites of Flourishing	engine
+selvala_parley	Rofellos, Llanowar Emissary	dork
+selvala_parley	Sakura-Tribe Elder	growth
+selvala_parley	Scattered Groves	land tapped
+selvala_parley	Selesnya Signet	rock
+selvala_parley	Selfless Spirit	spell
+selvala_parley	Selvala's Charge	spell
+selvala_parley	Selvala's Enforcer	value
+selvala_parley	Selvala's Stampede	spell
+selvala_parley	Selvala, Eager Trailblazer	rock
+selvala_parley	Selvala, Heart of the Wilds	rock
+selvala_parley	Sol Ring	sol
+selvala_parley	Sunpetal Grove	land
+selvala_parley	Swords to Plowshares	spell
+selvala_parley	Temple Garden	land
+selvala_parley	Tempt with Discovery	growth
+selvala_parley	Terastodon	spell
+selvala_parley	Thragtusk	spell
+selvala_parley	Three Visits	growth
+selvala_parley	Verdant Force	spell
+selvala_parley	Wood Elves	growth
+selvala_parley	Woodfall Primus	spell
+selvala_parley	Wrath of God	spell
+sisko_moxfield	Academy Instructor	spell
+sisko_moxfield	Adarkar Wastes	land
+sisko_moxfield	Akroma's Will	spell
+sisko_moxfield	Arabella, Abandoned Doll	spell
+sisko_moxfield	Arcane Signet	rock
+sisko_moxfield	Authority of the Consuls	spell
+sisko_moxfield	Battlefield Forge	land
+sisko_moxfield	Birds of Paradise	dork
+sisko_moxfield	Black Market Connections	engine
+sisko_moxfield	Blood Crypt	land
+sisko_moxfield	Breeding Pool	land
+sisko_moxfield	Brokers Hideout	land tapped fetch
+sisko_moxfield	Brushland	land
+sisko_moxfield	Cabaretti Courtyard	land tapped fetch
+sisko_moxfield	Captain James T. Kirk	spell
+sisko_moxfield	Captain Janeway, Endgame	engine
+sisko_moxfield	Captain Jean-Luc Picard	spell
+sisko_moxfield	Captain Kathryn Janeway	spell
+sisko_moxfield	Caves of Koilos	land
+sisko_moxfield	Chromatic Lantern	rock
+sisko_moxfield	City of Brass	land
+sisko_moxfield	Collective Resistance	spell
+sisko_moxfield	Command Tower	land
+sisko_moxfield	Commander's Sphere	rock
+sisko_moxfield	Counterspell	spell
+sisko_moxfield	Cryptolith Rite	spell
+sisko_moxfield	Curse of Opulence	spell
+sisko_moxfield	Dreamshackle Geist	spell
+sisko_moxfield	Elim Garak, Simple Tailor	spell
+sisko_moxfield	Exotic Orchard	land
+sisko_moxfield	Exsanguinate	spell
+sisko_moxfield	Farewell	spell
+sisko_moxfield	Farseek	growth
+sisko_moxfield	Final Showdown	spell
+sisko_moxfield	Forest	land x2
+sisko_moxfield	Gala Greeters	spell
+sisko_moxfield	Ghostly Prison	spell
+sisko_moxfield	Godless Shrine	land
+sisko_moxfield	Grand Coliseum	land tapped
+sisko_moxfield	Hallowed Fountain	land
+sisko_moxfield	Heroic Intervention	spell
+sisko_moxfield	Impact Tremors	spell
+sisko_moxfield	Island	land
+sisko_moxfield	Jeska's Will	draw3
+sisko_moxfield	Jetmir's Garden	land tapped
+sisko_moxfield	Karplusan Forest	land
+sisko_moxfield	Kaya, Geist Hunter	engine
+sisko_moxfield	Lita, Little Orphan Amphibian	spell
+sisko_moxfield	Llanowar Wastes	land
+sisko_moxfield	M'Ress, Crew Coordinator	spell
+sisko_moxfield	Marath, Will of the Wild	spell
+sisko_moxfield	Molten Gatekeeper	spell
+sisko_moxfield	Mountain	land
+sisko_moxfield	Nature's Lore	growth
+sisko_moxfield	Obscura Storefront	land tapped fetch
+sisko_moxfield	Ornithopter of Paradise	dork
+sisko_moxfield	Overgrown Tomb	land
+sisko_moxfield	Path of Ancestry	land tapped
+sisko_moxfield	Pip-Boy 3000	spell
+sisko_moxfield	Plains	land x2
+sisko_moxfield	Propaganda	spell
+sisko_moxfield	Purphoros, God of the Forge	spell
+sisko_moxfield	Retreat to Emeria	spell
+sisko_moxfield	Retreat to Hagra	spell
+sisko_moxfield	Retreat to Kazandu	spell
+sisko_moxfield	Reverse the Polarity	spell
+sisko_moxfield	S.H.I.E.L.D. Spy Satellite	rock
+sisko_moxfield	Sacred Foundry	land
+sisko_moxfield	Secluded Courtyard	land
+sisko_moxfield	Seven of Nine	engine
+sisko_moxfield	Shared Animosity	spell
+sisko_moxfield	Shivan Reef	land
+sisko_moxfield	Shuttlecraft Galileo	spell
+sisko_moxfield	Sol Ring	sol
+sisko_moxfield	Soul Warden	spell
+sisko_moxfield	Spara's Headquarters	land tapped
+sisko_moxfield	Springleaf Parade	spell
+sisko_moxfield	Stable Wormhole	spell
+sisko_moxfield	Stomping Ground	land
+sisko_moxfield	Sulfurous Springs	land
+sisko_moxfield	Suture Priest	spell
+sisko_moxfield	Swamp	land
+sisko_moxfield	Swords to Plowshares	spell
+sisko_moxfield	Temple Garden	land
+sisko_moxfield	Tetsuko Umezawa, Fugitive	spell
+sisko_moxfield	The Caretaker	spell
+sisko_moxfield	Third Path Iconoclast	spell
+sisko_moxfield	Three Visits	growth
+sisko_moxfield	U.S.S. Enterprise-A, Free Spirit	spell
+sisko_moxfield	Untimely Malfunction	spell
+sisko_moxfield	Warp Speed	spell
+sisko_moxfield	Warren Warleader	spell
+sisko_moxfield	Watery Grave	land
+sisko_moxfield	Welcoming Vampire	engine
+sisko_moxfield	Witherbloom Charm	draw2
+sisko_moxfield	Xenobotanist	dork
+sisko_moxfield	Yavimaya Coast	land
+top64_finds	Artist's Talent	spell
+top64_finds	Artistic Refusal	spell
+top64_finds	Bazaar of Baghdad	spell
+top64_finds	Cryptbreaker	engine
+top64_finds	Demonic Lore	draw3
+top64_finds	Faithless Looting	spell
+top64_finds	Focus the Mind	draw2
+top64_finds	Font of Mythos	engine
+top64_finds	Greed's Gambit	draw3
+top64_finds	Jeweled Lotus	spell
+top64_finds	Kumena, Tyrant of Orazca	engine
+top64_finds	Merfolk Looter	spell
+top64_finds	Ob Nixilis Reignited	engine
+top64_finds	Sex Appeal	spell
+top64_finds	Sylvan Library	engine
+top64_finds	Teferi, Master of Time	spell
+top64_finds	The Darkhold	engine
+top64_finds	The Everflowing Well	draw2
+top64_finds	Unexpected Assistance	draw2
+top64_finds	Veronica, Dissident Scribe	spell
+tovolar_flavor_name	Aggravated Assault	spell
+tovolar_flavor_name	Arcane Signet	rock
+tovolar_flavor_name	Arlinn Kord	spell
+tovolar_flavor_name	Arlinn, the Pack's Hope	spell
+tovolar_flavor_name	Avabruck Caretaker	spell
+tovolar_flavor_name	Avengers Monitoring Station	engine
+tovolar_flavor_name	Bala Ged Recovery	land tapped
+tovolar_flavor_name	Bear Umbra	spell
+tovolar_flavor_name	Beast Within	spell
+tovolar_flavor_name	Beastmaster Ascension	spell
+tovolar_flavor_name	Berserkers' Onslaught	spell
+tovolar_flavor_name	Blasphemous Act	spell
+tovolar_flavor_name	Bloom Tender	dork
+tovolar_flavor_name	Castle Garenbrig	land
+tovolar_flavor_name	Cemetery Prowler	spell
+tovolar_flavor_name	Chaos Warp	spell
+tovolar_flavor_name	Cinder Glade	land
+tovolar_flavor_name	Command Tower	land
+tovolar_flavor_name	Copperline Gorge	land
+tovolar_flavor_name	Cragcrown Pathway	land
+tovolar_flavor_name	Creeping Renaissance	spell
+tovolar_flavor_name	Cultivate	cultivate
+tovolar_flavor_name	Druids' Repository	spell
+tovolar_flavor_name	Duskwatch Recruiter	spell
+tovolar_flavor_name	Fauna Shaman	spell
+tovolar_flavor_name	Forest	land x11
+tovolar_flavor_name	Game Trail	land
+tovolar_flavor_name	Garruk's Uprising	engine
+tovolar_flavor_name	Growing Rites of Itlimoc	spell
+tovolar_flavor_name	Gruul Turf	land tapped
+tovolar_flavor_name	Guardian Project	engine
+tovolar_flavor_name	Heroic Intervention	spell
+tovolar_flavor_name	Howling Moon	spell
+tovolar_flavor_name	Howlpack Piper	spell
+tovolar_flavor_name	Howlpack Resurgence	spell
+tovolar_flavor_name	Huntmaster of the Fells	spell
+tovolar_flavor_name	Ill-Tempered Loner	spell
+tovolar_flavor_name	Immerwolf	spell
+tovolar_flavor_name	Instigator Gang	spell
+tovolar_flavor_name	Karplusan Forest	land
+tovolar_flavor_name	Kessig Cagebreakers	spell
+tovolar_flavor_name	Kessig Wolf Run	land
+tovolar_flavor_name	Kodama's Reach	cultivate
+tovolar_flavor_name	Mayor of Avabruck	spell
+tovolar_flavor_name	Moonlight Hunt	spell
+tovolar_flavor_name	Moraug, Fury of Akoum	spell
+tovolar_flavor_name	Mosswort Bridge	land tapped
+tovolar_flavor_name	Mountain	land x8
+tovolar_flavor_name	Nightpack Ambusher	spell
+tovolar_flavor_name	Outland Liberator	spell
+tovolar_flavor_name	Path of Ancestry	land tapped
+tovolar_flavor_name	Port Razer	spell
+tovolar_flavor_name	Primal Adversary	spell
+tovolar_flavor_name	Pyreheart Wolf	spell
+tovolar_flavor_name	Radagast of Rhosgobel	spell
+tovolar_flavor_name	Ranger Class	spell
+tovolar_flavor_name	Realmwalker	spell
+tovolar_flavor_name	Reckless Stormseeker	spell
+tovolar_flavor_name	Return of the Wildspeaker	draw3
+tovolar_flavor_name	Rhythm of the Wild	spell
+tovolar_flavor_name	Rockfall Vale	land
+tovolar_flavor_name	Rootbound Crag	land
+tovolar_flavor_name	Scorned Villager	dork
+tovolar_flavor_name	Search for the Frozen Esper	spell
+tovolar_flavor_name	Shared Animosity	spell
+tovolar_flavor_name	Skarrg, the Rage Pits	land
+tovolar_flavor_name	Sol Ring	sol
+tovolar_flavor_name	Somberwald Sage	rock
+tovolar_flavor_name	Stomping Ground	land
+tovolar_flavor_name	Swiftfoot Boots	spell
+tovolar_flavor_name	Three Visits	growth
+tovolar_flavor_name	Tovolar's Huntmaster	spell
+tovolar_flavor_name	Training Compound	land
+tovolar_flavor_name	Triumph of the Hordes	spell
+tovolar_flavor_name	Tyvar's Stand	spell
+tovolar_flavor_name	Ulvenwald Tracker	spell
+tovolar_flavor_name	Unnatural Growth	spell
+tovolar_flavor_name	Unnatural Moonrise	spell
+tovolar_flavor_name	Werewolf Pack Leader	engine
+tovolar_flavor_name	Wild Growth	dork
+tovolar_flavor_name	Wildsear, Scouring Maw	spell
+tovolar_flavor_name	Xenagos, God of Revels	spell

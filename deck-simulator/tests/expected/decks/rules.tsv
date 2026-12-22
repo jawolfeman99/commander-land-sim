@@ -1,0 +1,140 @@
+all_cards_finds	bracket	1
+atraxa_arena	bracket	4
+atraxa_arena	game_changers	["Cyclonic Rift", "Rhystic Study", "Smothering Tithe", "Teferi's Protection"]
+atraxa_arena	reasons	["Not Bracket 3: it allows 3 Game Changers; you have 4 (Cyclonic Rift, Rhystic Study, Smothering Tithe, Teferi's Protection).", "Not Brackets 1-2: they allow no Game Changers; you have 4 (Cyclonic Rift, Rhystic Study, Smothering Tithe, Teferi's Protection)."]
+background_alone	bracket	1
+background_alone	off_color	["Dimir Signet"]
+banned_and_game_changers	banned	["Adriana's Valor", "Advantageous Proclamation", "Amulet of Quoz", "Ancestral Recall", "Assemble the Rank and Vile", "Backup Plan", "Balance", "Black Lotus", "Brago's Favor", "Bronze Tablet", "Channel", "Chaos Orb", "Cleanse", "Contract from Below", "Crusade", "Darkpact", "Demonic Attorney", "Dockside Extortionist", "Double Stroke", "Echoing Boon", "Emissary's Ploy", "Emrakul, the Aeons Torn", "Erayo, Soratami Ascendant // Erayo's Essence", "Falling Star", "Fastbond", "Flash", "Golos, Tireless Pilgrim", "Hired Heist", "Hold the Perimeter", "Hullbreacher", "Hymn of the Wilds", "Immediate Action", "Imprison", "Incendiary Dissent", "Invoke Prejudice", "Iona, Shield of Emeria", "Iterative Analysis", "Jeweled Bird", "Jeweled Lotus", "Jihad", "Karakas", "Leovold, Emissary of Trest", "Library of Alexandria", "Limited Resources", "Mana Crypt", "Mox Emerald", "Mox Jet", "Mox Pearl", "Mox Ruby", "Mox Sapphire", "Muzzio's Preparations", "Nadu, Winged Wisdom", "Natural Unity", "Paradox Engine", "Power Play", "Pradesh Gypsies", "Primeval Titan", "Prophet of Kruphix", "Rebirth", "Recurring Nightmare", "Rofellos, Llanowar Emissary", "Secret Summoning", "Secrets of Paradise", "Sentinel Dispatch", "Shahrazad", "Sovereign's Realm", "Stone-Throwing Devils", "Summoner's Bond", "Sundering Titan", "Tempest Efreet", "Time Vault", "Time Walk", "Timmerian Fiends", "Tinker", "Tolarian Academy", "Trade Secrets", "Unexpected Potential", "Upheaval", "Weight Advantage", "Worldknit", "Yawgmoth's Bargain"]
+banned_and_game_changers	both	["Griselbrand", "Sylvan Primordial"]
+banned_and_game_changers	bracket	5
+banned_and_game_changers	fast_mana	["Ancient Tomb", "Chrome Mox", "Gaea's Cradle", "Gemstone Caverns", "Grim Monolith", "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal", "Serra's Sanctum"]
+banned_and_game_changers	game_changers	["Ad Nauseam", "Ancient Tomb", "Aura Shards", "Bolas's Citadel", "Braids, Cabal Minion", "Chrome Mox", "Crop Rotation", "Cyclonic Rift", "Demonic Consultation", "Demonic Tutor", "Displacer Kitten", "Drannith Magistrate", "Enlightened Tutor", "Entomb", "Farewell", "Field of the Dead", "Fierce Guardianship", "Force of Will", "Gaea's Cradle", "Gamble", "Gemstone Caverns", "Gifts Ungiven", "Glacial Chasm", "Grand Arbiter Augustin IV", "Grim Monolith", "Griselbrand", "Humility", "Imperial Seal", "Intuition", "Jeska's Will", "Lion's Eye Diamond", "Mana Drain", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal", "Mystical Tutor", "Narset, Parter of Veils", "Natural Order", "Necropotence", "Notion Thief", "Opposition Agent", "Orcish Bowmasters", "Rhystic Study", "Seedborn Muse", "Serra's Sanctum", "Smothering Tithe", "Survival of the Fittest", "Sylvan Primordial", "Tainted Pact", "Teferi's Protection", "Tergrid, God of Fright // Tergrid's Lantern", "Thassa's Oracle", "The One Ring", "The Tabernacle at Pendrell Vale", "Underworld Breach", "Vampiric Tutor", "Worldly Tutor"]
+banned_and_game_changers	reasons	["Not Bracket 4: it allows 6 Game Changers; you have 59 (all listed above); it allows 3 Permanent Fast Mana; you have 12 (Ancient Tomb, Chrome Mox, Gaea's Cradle, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal, Serra's Sanctum).", "Not Bracket 3: it allows 3 Game Changers; you have 59 (all listed above); Ancient Tomb, Chrome Mox, Gaea's Cradle, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal, Serra's Sanctum are Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 59 (all listed above)."]
+big_mana_eldrazi	bracket	4
+big_mana_eldrazi	fast_mana	["Ancient Tomb", "Gaea's Cradle"]
+big_mana_eldrazi	game_changers	["Ancient Tomb", "Gaea's Cradle", "Smothering Tithe"]
+big_mana_eldrazi	off_color	["Smothering Tithe", "Pitiless Plunderer", "Cabal Coffers", "Gaea's Cradle"]
+big_mana_eldrazi	reasons	["Not Bracket 3: Ancient Tomb, Gaea's Cradle are Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 3 (Ancient Tomb, Gaea's Cradle, Smothering Tithe)."]
+bumble_arena_about	bracket	4
+bumble_arena_about	fast_mana	["Ancient Tomb"]
+bumble_arena_about	game_changers	["Ancient Tomb", "Rhystic Study", "Teferi's Protection"]
+bumble_arena_about	reasons	["Not Bracket 3: Ancient Tomb is Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 3 (Ancient Tomb, Rhystic Study, Teferi's Protection)."]
+bumble_moxfield_first_line	bracket	4
+bumble_moxfield_first_line	fast_mana	["Ancient Tomb"]
+bumble_moxfield_first_line	game_changers	["Ancient Tomb", "Rhystic Study", "Teferi's Protection"]
+bumble_moxfield_first_line	reasons	["Not Bracket 3: Ancient Tomb is Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 3 (Ancient Tomb, Rhystic Study, Teferi's Protection)."]
+bumbleflower	bracket	3
+bumbleflower	game_changers	["Seedborn Muse"]
+bumbleflower	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Seedborn Muse)."]
+card_layouts	bracket	1
+card_layouts	duplicates	[["Fire // Ice", 2, 1]]
+card_layouts_more	bracket	1
+cedh_fast_mana	banned	["Dockside Extortionist", "Jeweled Lotus", "Mana Crypt"]
+cedh_fast_mana	bracket	5
+cedh_fast_mana	fast_mana	["Ancient Tomb", "Chrome Mox", "Gemstone Caverns", "Grim Monolith", "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal"]
+cedh_fast_mana	game_changers	["Ad Nauseam", "Ancient Tomb", "Chrome Mox", "Demonic Consultation", "Fierce Guardianship", "Force of Will", "Gemstone Caverns", "Grim Monolith", "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond", "Mox Opal", "Necropotence", "Rhystic Study", "Smothering Tithe", "Thassa's Oracle", "Underworld Breach"]
+cedh_fast_mana	off_color	["Elvish Spirit Guide", "Birds of Paradise", "Carpet of Flowers", "Tropical Island"]
+cedh_fast_mana	reasons	["Not Bracket 4: it allows 6 Game Changers; you have 19 (all listed above); it allows 3 Permanent Fast Mana; you have 10 (Ancient Tomb, Chrome Mox, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal).", "Not Bracket 3: it allows 3 Game Changers; you have 19 (all listed above); Ancient Tomb, Chrome Mox, Gemstone Caverns, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Amber, Mox Diamond, Mox Opal are Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 19 (all listed above)."]
+commander_back_face	bracket	1
+commander_meld_result	bracket	1
+commander_vehicle	bracket	1
+companion_arena	bracket	1
+companion_last_block	bracket	1
+edge_copies	bracket	1
+edge_copies	duplicates	[["Arcane Signet", 2, 1], ["Kardur, Doomscourge", 2, 1], ["Seven Dwarves", 8, 7], ["Sol Ring", 2, 1]]
+edge_copies	not_found	["Sol Rnig"]
+format_archidekt	bracket	3
+format_archidekt	game_changers	["Rhystic Study"]
+format_archidekt	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Rhystic Study)."]
+format_mtgo	bracket	3
+format_mtgo	game_changers	["Rhystic Study"]
+format_mtgo	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Rhystic Study)."]
+format_mtgo_dek	bracket	3
+format_mtgo_dek	game_changers	["Rhystic Study"]
+format_mtgo_dek	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Rhystic Study)."]
+format_tappedout	bracket	3
+format_tappedout	game_changers	["Rhystic Study"]
+format_tappedout	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Rhystic Study)."]
+haldan_pako_partners	bracket	1
+jasper_flint	bracket	3
+jasper_flint	game_changers	["Demonic Tutor", "Jeska's Will", "Opposition Agent"]
+jasper_flint	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 3 (Demonic Tutor, Jeska's Will, Opposition Agent)."]
+jasper_no_commander	bracket	3
+jasper_no_commander	game_changers	["Demonic Tutor", "Jeska's Will", "Opposition Agent"]
+jasper_no_commander	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 3 (Demonic Tutor, Jeska's Will, Opposition Agent)."]
+jasper_off_color	bracket	3
+jasper_off_color	game_changers	["Demonic Tutor", "Jeska's Will", "Opposition Agent"]
+jasper_off_color	off_color	["Counterspell"]
+jasper_off_color	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 3 (Demonic Tutor, Jeska's Will, Opposition Agent)."]
+kratos_commander_tag	bracket	1
+lands_arixmethes	bracket	3
+lands_arixmethes	game_changers	["Crop Rotation", "Field of the Dead", "Seedborn Muse"]
+lands_arixmethes	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 3 (Crop Rotation, Field of the Dead, Seedborn Muse)."]
+lutri_commander	bracket	1
+lutri_companion_arena	banned_companion	["Lutri, the Spellchaser"]
+lutri_companion_arena	bracket	1
+lutri_companion_block	banned_companion	["Lutri, the Spellchaser"]
+lutri_companion_block	bracket	1
+lutri_in_deck	bracket	1
+maular_rulebreaker	bracket	1
+mechanics_sweep	bracket	1
+mothman_sideboard	bracket	3
+mothman_sideboard	game_changers	["Fierce Guardianship", "Rhystic Study"]
+mothman_sideboard	not_found	["kjhksdnf"]
+mothman_sideboard	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 2 (Fierce Guardianship, Rhystic Study)."]
+not_legal_cards	bracket	1
+not_legal_cards	not_legal	["Rusko, Clockmaker"]
+not_legal_cards	off_color	["Rusko, Clockmaker", "Island"]
+not_legal_cards	unreleased	[["Goramou the Coral-Taken", "2027-02-05"], ["Ring of Unity", "2027-02-05"]]
+pairing_background	bracket	1
+pairing_doctor	bracket	3
+pairing_doctor	game_changers	["Rhystic Study"]
+pairing_doctor	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Rhystic Study)."]
+pairing_friends_forever	bracket	3
+pairing_friends_forever	game_changers	["Jeska's Will"]
+pairing_friends_forever	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 1 (Jeska's Will)."]
+pairing_invalid	bracket	1
+pairing_partner_variant	bracket	1
+pairing_partner_with	bracket	1
+pairing_partner_with	off_color	["Izzet Signet", "Mountain"]
+pairing_two_ways	bracket	1
+planeswalkers	bracket	1
+planeswalkers	off_color	["Aminatou, the Fateshifter", "Teferi, Temporal Archmage", "Jace, Multiverse Architect", "Teferi, Hero of Dominaria", "Commodore Guff", "Jace, the Mind Sculptor", "Brainstorm", "Chandra, Torch of Defiance"]
+reversible_partners	bracket	1
+reversible_partners	off_color	["Kongming, \"Sleeping Dragon\"", "Rin and Seri, Inseparable"]
+rulebreaker_everforger	bracket	1
+rulebreaker_everforger	off_color	["Thopter Foundry", "Llanowar Elves"]
+rulebreaker_grizzlegom	bracket	1
+rulebreaker_grizzlegom	off_color	["Counterspell"]
+rulebreaker_seluma	bracket	1
+rulebreaker_seluma	off_color	["Llanowar Elves", "Overgrown Tomb"]
+rulebreaker_tolabow	bracket	1
+rulebreaker_tolabow	off_color	["Ancient Grudge", "Beast Within", "Goblin Guide"]
+rulebreaker_unluckiest	bracket	1
+rulebreaker_unluckiest	off_color	["Enchantress's Presence"]
+rulebreaker_valko	banned	["Yawgmoth's Bargain"]
+rulebreaker_valko	both	["Griselbrand"]
+rulebreaker_valko	bracket	3
+rulebreaker_valko	game_changers	["Demonic Tutor", "Griselbrand"]
+rulebreaker_valko	off_color	["Gitaxian Probe"]
+rulebreaker_valko	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 2 (Demonic Tutor, Griselbrand)."]
+rulebreaker_whtz_250	bracket	5
+rulebreaker_whtz_250	fast_mana	["Chrome Mox", "Mana Vault", "Mox Diamond"]
+rulebreaker_whtz_250	game_changers	["Chrome Mox", "Cyclonic Rift", "Displacer Kitten", "Enlightened Tutor", "Farewell", "Fierce Guardianship", "Force of Will", "Mana Drain", "Mana Vault", "Mox Diamond", "Mystical Tutor", "Rhystic Study", "Smothering Tithe", "Teferi's Protection", "Thassa's Oracle"]
+rulebreaker_whtz_250	off_color	["Lightning Bolt"]
+rulebreaker_whtz_250	reasons	["Not Bracket 4: it allows 6 Game Changers; you have 15 (all listed above).", "Not Bracket 3: it allows 3 Game Changers; you have 15 (all listed above); Chrome Mox, Mana Vault, Mox Diamond are Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 15 (all listed above)."]
+selvala_parley	banned	["Rofellos, Llanowar Emissary"]
+selvala_parley	bracket	4
+selvala_parley	fast_mana	["Gaea's Cradle"]
+selvala_parley	game_changers	["Gaea's Cradle", "Natural Order"]
+selvala_parley	off_color	["Kami of the Crescent Moon", "Jungle Shrine", "Kessig Wolf Run"]
+selvala_parley	reasons	["Not Bracket 3: Gaea's Cradle is Permanent Fast Mana, which it doesn't allow.", "Not Brackets 1-2: they allow no Game Changers; you have 2 (Gaea's Cradle, Natural Order)."]
+sisko_moxfield	bracket	3
+sisko_moxfield	game_changers	["Farewell", "Jeska's Will"]
+sisko_moxfield	reasons	["Not Brackets 1-2: they allow no Game Changers; you have 2 (Farewell, Jeska's Will)."]
+top64_finds	banned	["Jeweled Lotus"]
+top64_finds	bracket	1
+top64_finds	not_legal	["Sex Appeal"]
+top64_finds	off_color	["Sylvan Library", "Kumena, Tyrant of Orazca", "Faithless Looting", "Artist's Talent", "Veronica, Dissident Scribe"]
+top64_finds	unreleased	[["The Darkhold", "2027-04-09"]]
+tovolar_flavor_name	bracket	1

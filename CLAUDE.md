@@ -175,9 +175,10 @@ takes one-color lands: give every land all the colors and Rampant Growth finds n
 uses the profile's `spell_colors` (how many cards need each color) and `commander_pips` (the commander's real colored
 cost: Sisay needs one white, not one of each color), both read by `cardtext.pips` and `classify.pay_with`. The classifier's rules are heuristics, and a fix for one card has broken others:
 `tests/check.py` replays the test decks in `tests/decks/` offline (card data in `tests/cards.json`)
-against `tests/expected/`. After a deliberate change, `--update` and commit the new expected files with it; a
-new test deck needs `--save-cards` (uses the Scryfall cache, fetching what it lacks) and an entry in `CASES`
-(`tests/checks/decks.py`). `check.py` only runs the checks: they're in `tests/checks/`, one module for each part of the
+against `tests/expected/decks/`: a file for each topic (`decks.TOPICS`), a line for each fact about a deck, so a new
+fact changes one file. After a deliberate change, `--update` and commit the new expected files with it; a
+new test deck needs an entry in `CASES` (`tests/checks/decks.py`), `--save-cards` (uses the Scryfall cache, fetching
+what it lacks) and `--update`. `check.py` only runs the checks: they're in `tests/checks/`, one module for each part of the
 simulator, and a new one goes in `check.py`'s `CHECKS`. It also
 sorts the coverage cards (`tests/coverage_cards.json`, a few cards for each way the sorter files a card) against
 `expected/coverage.tsv` (kind, note, whether it can be a commander and how it pairs, a land's colors), so a rule

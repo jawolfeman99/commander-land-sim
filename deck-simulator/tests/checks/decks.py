@@ -2,6 +2,15 @@
 
 The expected results are in tests/expected/: check.py --update saves the
 current ones, to read in the diff and commit with the change that moved them.
+
+The test decks' are in expected/decks/, a file for each topic (TOPICS), with
+a line for each thing known about a deck:
+
+    atraxa_arena<TAB>Arcane Signet<TAB>rock
+
+They're grouped by topic, not by deck, so teaching the simulator something
+new about decks changes one file, and each line of the diff names its deck.
+Facts a deck has nothing for (no banned cards, no fetch lands) are left out.
 """
 
 import json
@@ -36,6 +45,18 @@ CARD_FIELDS = (
     "released_at",
 )
 
+# Each file in expected/decks/, and what it says about a deck.
+TOPICS = {
+    "cards": "the kind each card is sorted as",
+    "notes": "what the sims don't play of each card",
+    "commanders": "who leads the deck, what they do and what they change",
+    "counts": "the numbers the sims read (classify.Profile)",
+    "rules": "the rules it breaks, and its bracket",
+}
+# A deck's facts on one topic: {what: value}, before they're written as text.
+Facts = dict[str, Any]
+# A topic's file: {(deck, what): value as text}.
+Lines = dict[tuple[str, str], str]
 
 # case name: (decklist, options). Options: "commander" (like --commander),
 # "overrides" (an overrides file in decks/).
@@ -255,8 +276,8 @@ def read_case(
     options: dict[str, Any],
     cards: dict[str, scryfall.Card],
     lists: legality.Lists,
-) -> dict[str, Any]:
-    """Returns what analyze.py would make of a test deck, as plain data."""
+) -> dict[str, Facts]:
+    """Returns what analyze.py would make of a test deck, by topic."""
     parsed = deckfile.read(os.path.join(support.DECKS, list_file))
     named = options.get("commander")
     commander = commanders.find_commander(parsed, cards, named)
@@ -268,42 +289,18 @@ def read_case(
     entries, profile = classify.build(parsed, cards, commander, overrides)
     names = deckfile.all_names(parsed) + list(named or [])
     companion = commanders.find_companion(parsed, cards, commander)
-    return {
-        "commander": commander,
-        "commander_problem": commanders.commander_problem(
-            [cards[name] for name in commander if name in cards]
-        ),
-        "not_legal": deckbuilding.not_legal(names, cards, support.TEST_DAY),
-        "unreleased": deckbuilding.unreleased(names, cards, support.TEST_DAY),
-        "companion": companion,
-        "not_found": sorted({name for name in names if name not in cards}),
-        "off_color": deckbuilding.outside_colors(entries, cards, commander)
-        if commander
-        else [],
-        "rules": deckbuilding.deck_rules(
-            [cards[name] for name in commander if name in cards]
-        )["said"],
-        "duplicates": [
-            list(found)
-            for found in deckbuilding.duplicates(
-                entries, cards, commander, parsed
-            )
+    leaders = [cards[name] for name in commander if name in cards]
+    counts = classify.fit_to(profile)
+    legal = legality.check(
+        [
+            cards[name]["name"]
+            for name in names
+            if name in cards and name not in companion
         ],
-        "not_modeled": {
-            entry["listed_as"]: entry["not_modeled"]
-            for entry in entries
-            if entry["not_modeled"]
-        },
-        "legality": legality.check(
-            [
-                cards[name]["name"]
-                for name in names
-                if name in cards and name not in companion
-            ],
-            lists,
-            [cards[name]["name"] for name in companion],
-        ),
-        "profile": classify.fit_to(profile),
+        lists,
+        [cards[name]["name"] for name in companion],
+    )
+    return {
         "cards": {
             entry["listed_as"]: " ".join(
                 [entry["kind"]]
@@ -312,62 +309,81 @@ def read_case(
             + f" x{entry['qty']}" * (entry["qty"] > 1)
             for entry in entries
         },
+        "notes": {
+            entry["listed_as"]: entry["not_modeled"] for entry in entries
+        },
+        "commanders": {
+            "commander": commander,
+            "commander_problem": commanders.commander_problem(leaders),
+            "companion": companion,
+            "deck_rules": deckbuilding.deck_rules(leaders)["said"],
+            **{
+                key: value
+                for key, value in counts.items()
+                if key.startswith("commander_")
+            },
+        },
+        "counts": {
+            key: value
+            for key, value in counts.items()
+            if not key.startswith("commander_")
+        },
+        "rules": {
+            "not_found": sorted({name for name in names if name not in cards}),
+            "not_legal": deckbuilding.not_legal(names, cards, support.TEST_DAY),
+            "unreleased": deckbuilding.unreleased(
+                names, cards, support.TEST_DAY
+            ),
+            "off_color": deckbuilding.outside_colors(entries, cards, commander)
+            if commander
+            else [],
+            "duplicates": deckbuilding.duplicates(
+                entries, cards, commander, parsed
+            ),
+            **legal,
+        },
     }
 
 
-def differences(expected: dict[str, Any], actual: dict[str, Any]) -> list[str]:
-    """Lists what changed in a test deck's results, one line per change."""
-    lines = []
-    for key in (
-        "commander",
-        "commander_problem",
-        "not_legal",
-        "unreleased",
-        "companion",
-        "not_found",
-        "off_color",
-        "rules",
-        "duplicates",
-        "legality",
-    ):
-        was = expected.get(key, type(actual[key])())
-        if was != actual[key]:
-            lines.append(f"{key}: {was!r} -> {actual[key]!r}")
-    before, after = expected.get("not_modeled", {}), actual["not_modeled"]
-    lines += [
-        f"{name} not modeled: {before.get(name) or '-'} -> "
-        f"{after.get(name) or '-'}"
-        for name in sorted(set(before) | set(after))
-        if before.get(name) != after.get(name)
-    ]
-    for key in sorted(set(expected["profile"]) | set(actual["profile"])):
-        before, after = expected["profile"].get(key), actual["profile"].get(key)
-        if isinstance(before, float) or isinstance(after, float):
-            same = (
-                before is not None
-                and after is not None
-                and abs(before - after) < 1e-9
-            )
-        else:
-            same = before == after
-        if not same:
-            if (
-                key == "curve"
-                and isinstance(before, dict)
-                and isinstance(after, dict)
-            ):
-                before = {
-                    cost: before[cost] for cost in sorted(before, key=int)
-                }
-                after = {cost: after[cost] for cost in sorted(after, key=int)}
-            lines.append(f"profile {key}: {before} -> {after}")
-    for name in sorted(set(expected["cards"]) | set(actual["cards"])):
-        was, now = expected["cards"].get(name), actual["cards"].get(name)
+def as_text(value: Any) -> str:
+    """Writes a fact for its line: a word as it is, anything else as JSON."""
+    if isinstance(value, str):
+        return value
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+def _topic_file(topic: str) -> str:
+    """Returns the path of a topic's expected results."""
+    return os.path.join(support.EXPECTED_DECKS, topic + ".tsv")
+
+
+def _read_lines(path: str) -> Lines:
+    """Reads a topic's file; one that isn't there yet has no lines."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as saved:
+        cells = [line.rstrip("\n").split("\t") for line in saved]
+    return {(deck, what): value for deck, what, value in cells}
+
+
+def _write_lines(path: str, lines: Lines) -> None:
+    """Writes a topic's file, a deck's lines together."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as saved:
+        for (deck, what), value in sorted(lines.items()):
+            saved.write(f"{deck}\t{what}\t{value}\n")
+
+
+def differences(expected: Lines, actual: Lines) -> dict[str, list[str]]:
+    """Lists what changed on one topic: {deck: a line for each change}."""
+    changes: dict[str, list[str]] = {}
+    for deck, what in sorted(expected.keys() | actual.keys()):
+        was, now = expected.get((deck, what)), actual.get((deck, what))
         if was != now:
-            lines.append(
-                f"{name}: {was or 'not in deck'} -> {now or 'not in deck'}"
+            changes.setdefault(deck, []).append(
+                f"{what}: {was or '-'} -> {now or '-'}"
             )
-    return lines
+    return changes
 
 
 def check_decklists() -> int:
@@ -434,39 +450,43 @@ def _counts(parsed: deckfile.ParsedList, left_out: set[str]) -> dict[str, int]:
 
 
 def check_decks(update: bool) -> int:
-    """Checks every test deck sorts as in expected/."""
+    """Checks every test deck reads, sorts and counts as in expected/decks/."""
+    actual = _all_lines()
+    if update:
+        for topic, lines in actual.items():
+            _write_lines(_topic_file(topic), lines)
+        print(f"saved  decks ({len(CASES)} decks)")
+        return 0
+    expected = {topic: _read_lines(_topic_file(topic)) for topic in TOPICS}
+    saved = {deck for lines in expected.values() for deck, _ in lines}
+    failed = saved ^ set(CASES)
+    for deck in sorted(failed):
+        why = "no results saved yet" if deck in CASES else "isn't in CASES"
+        print(f"FAIL   {deck}: {why} (--update)")
+    for topic, lines in actual.items():
+        for deck, changes in differences(expected[topic], lines).items():
+            if deck not in saved or deck not in CASES:
+                continue
+            failed.add(deck)
+            print(f"FAIL   {deck}, {topic}:")
+            for change in changes:
+                print("    " + change)
+    if not failed:
+        print(f"ok     decks: {len(CASES)} decks sorted as before")
+    return len(failed)
+
+
+def _all_lines() -> dict[str, Lines]:
+    """Reads and sorts every test deck: {topic: its lines}."""
     cards = support.read_json(support.CARDS)
     lists = support.read_json(support.LISTS)
-    failures = 0
-    os.makedirs(support.EXPECTED, exist_ok=True)
-    for case, (list_file, options) in CASES.items():
-        actual = json.loads(
-            json.dumps(read_case(list_file, options, cards, lists))
-        )
-        path = os.path.join(support.EXPECTED, case + ".json")
-        if update or not os.path.exists(path):
-            with open(
-                path, "w", encoding="utf-8", newline="\n"
-            ) as expected_file:
-                json.dump(
-                    actual,
-                    expected_file,
-                    indent=1,
-                    ensure_ascii=False,
-                    sort_keys=True,
-                )
-                expected_file.write("\n")
-            print(f"saved  {case}")
-            continue
-        changes = differences(support.read_json(path), actual)
-        if changes:
-            failures += 1
-            print(f"FAIL   {case}:")
-            for line in changes:
-                print("    " + line)
-        else:
-            print(f"ok     {case}")
-    return failures
+    lines: dict[str, Lines] = {topic: {} for topic in TOPICS}
+    for deck, (list_file, options) in CASES.items():
+        for topic, facts in read_case(list_file, options, cards, lists).items():
+            for what, value in facts.items():
+                if value:
+                    lines[topic][deck, what] = as_text(value)
+    return lines
 
 
 def _check_card_list(

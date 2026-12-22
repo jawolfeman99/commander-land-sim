@@ -27,6 +27,10 @@ DECKS = os.path.join(TESTS, "decks")
 EXPECTED = os.path.join(TESTS, "expected")
 
 
+# What each test deck sorted as, a file for each topic (decks.TOPICS).
+EXPECTED_DECKS = os.path.join(EXPECTED, "decks")
+
+
 CARDS = os.path.join(TESTS, "cards.json")
 
 
