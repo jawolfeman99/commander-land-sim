@@ -44,7 +44,12 @@
  ],
  "not_modeled": {
   "Artist's Talent": "makes spells cheaper, played as a plain spell",
-  "Jeweled Lotus": "makes mana in a way the sims don't play, played as a plain spell"
+  "Focus the Mind": "costs 5, played as a 2-mana spell that draws two",
+  "Font of Mythos": "costs 4, played as a 3-mana card that draws an extra card every turn",
+  "Jeweled Lotus": "makes mana in a way the sims don't play, played as a plain spell",
+  "Ob Nixilis Reignited": "costs 5, played as a 3-mana card that draws an extra card every turn",
+  "The Everflowing Well": "costs 3, played as a 2-mana spell that draws two",
+  "Unexpected Assistance": "costs 5, played as a 2-mana spell that draws two"
  },
  "off_color": [
   "Sylvan Library",

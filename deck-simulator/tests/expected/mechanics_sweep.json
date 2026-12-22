@@ -53,6 +53,9 @@
   "Lórien Revealed": "can be cycled for a land, played as card draw only",
   "Migratory Route": "can be cycled for a land, played as a plain spell",
   "Monstrosity of the Lake": "can be cycled for a land, played as a plain spell",
+  "Mulldrifter": "costs 5, played as a 2-mana creature that draws a card",
+  "Palace Jailer": "costs 4, played as a 3-mana card that draws an extra card every turn",
+  "Queen Marchesa": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "The Enigma Jewel": "makes mana in a way the sims don't play, played as a plain spell"
  },
  "off_color": [],

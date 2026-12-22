@@ -33,6 +33,11 @@
   "Chandra, Torch of Defiance": "makes mana in a way the sims don't play, played as card draw only",
   "Commodore Guff": "makes mana in a way the sims don't play, played as a plain spell",
   "Garruk Wildspeaker": "makes mana by untapping lands, played as a plain spell",
+  "Jace, Multiverse Architect": "costs 5, played as a 3-mana card that draws an extra card every turn",
+  "Jace, the Mind Sculptor": "costs 4, played as a 3-mana card that draws an extra card every turn",
+  "Teferi, Hero of Dominaria": "costs 5, played as a 3-mana card that draws an extra card every turn",
+  "Teferi, Temporal Archmage": "costs 6, played as a 3-mana card that draws an extra card every turn",
+  "Tevesh Szat, Doom of Fools": "costs 5, played as a 3-mana card that draws an extra card every turn",
   "Wilderness Reclamation": "makes mana by untapping lands, played as a plain spell"
  },
  "off_color": [

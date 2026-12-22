@@ -50,7 +50,10 @@
  },
  "not_found": [],
  "not_legal": [],
- "not_modeled": {},
+ "not_modeled": {
+  "Fire // Ice": "costs 2, played as a 1-mana spell that draws a card",
+  "Fire/Ice": "costs 2, played as a 1-mana spell that draws a card"
+ },
  "off_color": [],
  "profile": {
   "avg": 2.5833333333333335,

@@ -104,6 +104,9 @@
   "Goreclaw, Terror of Qal Sisma": "makes spells cheaper, played as a plain spell",
   "Gwenna, Eyes of Gaea": "costs 3 and adds 2, played as a 2-mana rock that adds 1",
   "Klauth, Unrivaled Ancient": "makes mana in a way the sims don't play, played as a plain spell",
+  "Last March of the Ents": "costs 8, played as a 4-mana spell that draws three",
+  "Nezahal, Primal Tide": "costs 7, played as a 3-mana card that draws an extra card every turn",
+  "Nissa, Leyline Tamer": "costs 7, played as a 3-mana card that draws an extra card every turn",
   "Old Gnawbone": "makes Treasure, played as a plain spell",
   "Radagast of Rhosgobel": "makes spells cheaper, played as a plain spell",
   "Selvala, Heart of the Wilds": "makes more mana as the game goes on, played as a 2-mana rock that adds 1",
@@ -111,6 +114,7 @@
   "Somberwald Sage": "costs 3 and adds 3, played as a 2-mana rock that adds 1",
   "The Great Henge": "makes mana in a way the sims don't play, played as card draw only",
   "The Ur-Dragon": "makes spells cheaper, played as card draw only",
+  "Vaultborn Tyrant": "costs 7, played as a 3-mana card that draws an extra card every turn",
   "Zacama, Primal Calamity": "makes mana by untapping lands, played as a plain spell"
  },
  "off_color": [],

@@ -122,6 +122,7 @@
  "not_legal": [],
  "not_modeled": {
   "Black Market Connections": "makes Treasure, played as card draw only",
+  "Captain Janeway, Endgame": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Captain Kathryn Janeway": "plays extra lands, which the sims don't, played as a plain spell",
   "Chromatic Lantern": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Commander's Sphere": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
@@ -131,6 +132,7 @@
   "Jeska's Will": "one-shot mana (a ritual), played as card draw only",
   "Ornithopter of Paradise": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
   "Pip-Boy 3000": "makes mana by untapping lands, played as a plain spell",
+  "Seven of Nine": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Springleaf Parade": "makes mana in a way the sims don't play, played as a plain spell",
   "Stable Wormhole": "makes mana in a way the sims don't play, played as a plain spell",
   "Xenobotanist": "costs 2 and adds 1, played as a 1-mana creature that adds 1"

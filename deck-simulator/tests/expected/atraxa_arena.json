@@ -125,10 +125,14 @@
  "not_legal": [],
  "not_modeled": {
   "Bloom Tender": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Mulldrifter": "costs 5, played as a 2-mana creature that draws a card",
   "Nissa, Who Shakes the World": "makes mana in a way the sims don't play, played as a plain spell",
   "Rishkar, Peema Renegade": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Simic Growth Chamber": "land that makes 2 or more mana, played as 1 mana",
-  "Smothering Tithe": "makes Treasure, played as a plain spell"
+  "Smothering Tithe": "makes Treasure, played as a plain spell",
+  "Tamiyo, Field Researcher": "costs 4, played as a 3-mana card that draws an extra card every turn",
+  "Teferi, Temporal Archmage": "costs 6, played as a 3-mana card that draws an extra card every turn",
+  "Tezzeret's Gambit": "costs 4, played as a 2-mana spell that draws two"
  },
  "off_color": [],
  "profile": {

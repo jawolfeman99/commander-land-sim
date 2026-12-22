@@ -280,6 +280,15 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
     note = _commander_note(card, kind)
     if note:
         found.append(Note(f"{name} {note}", missed=True))
+    if FROM_GRAVEYARD.search(cardtext.text_of(cardtext.playable_face(card))):
+        found.append(
+            Note(
+                f"{name} gets cards back from your graveyard, which the sims "
+                "don't play (you'll run out of cards less often than they "
+                "show)",
+                missed=True,
+            )
+        )
     sink = mana_sink(card)
     if sink:
         found.append(
@@ -451,6 +460,21 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
                 ],
             )
     return {}, []
+
+
+# A commander that makes your graveyard a second hand: Muldrotha and Karador
+# cast from it, Lier gives its cards flashback, Meren takes cards back. Not a
+# card that brings back only itself, or that counts or watches for spells
+# "cast from your graveyard"; lands have a note of their own
+# (notes.LANDS_BACK).
+FROM_GRAVEYARD = re.compile(
+    r"(?<!whenever you )\b(?:play|cast)\b(?! (?:this|it|from|lands from)\b)"
+    r"[^.]*\bfrom (?:among (?:the )?cards in )?your graveyard"
+    r"|\bcards? in your graveyard (?:has|have|gains?) "
+    r"(?:flashback|escape|unearth|retrace|jump-start|disturb)\b"
+    r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
+    r"[^.:]*\bfrom your graveyard to (?:your hand|the battlefield)"
+)
 
 
 def _commander_note(card: Card, kind: str) -> str:

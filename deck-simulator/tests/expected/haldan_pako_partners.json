@@ -100,6 +100,7 @@
  "not_found": [],
  "not_legal": [],
  "not_modeled": {
+  "Blitzball Stadium": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Devoted Druid": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
   "Doc Aurlock, Grizzled Genius": "makes spells cheaper, played as a plain spell",
   "Explore": "plays extra lands, which the sims don't, played as card draw only",
@@ -111,6 +112,7 @@
   "Reckless Barbarian": "makes mana in a way the sims don't play, played as a plain spell",
   "Satyr Hedonist": "makes mana in a way the sims don't play, played as a plain spell",
   "Smokebraider": "makes mana in a way the sims don't play, played as a plain spell",
+  "Spry and Mighty": "costs 5, played as a 4-mana spell that draws three",
   "Vessel of Volatility": "makes mana in a way the sims don't play, played as a plain spell"
  },
  "off_color": [],

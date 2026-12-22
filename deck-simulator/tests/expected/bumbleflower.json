@@ -118,8 +118,11 @@
   "Gluntch, the Bestower": "makes Treasure, played as card draw only",
   "Incubation Druid": "costs 2 and adds 3, played as a 1-mana creature that adds 1",
   "Kami of Whispered Hopes": "makes more mana as the game goes on, played as a 2-mana rock that adds 1",
+  "Mangara, the Diplomat": "costs 4, played as a 3-mana card that draws an extra card every turn",
+  "Proft's Eidetic Memory": "costs 2, played as a 1-mana spell that draws a card",
   "Rishkar, Peema Renegade": "costs 3 and adds 1, played as a 2-mana rock that adds 1",
   "Selvala, Explorer Returned": "makes mana in a way the sims don't play, played as card draw only",
+  "Stock Up": "costs 3, played as a 2-mana spell that draws two",
   "Tataru Taru": "makes Treasure, played as card draw only",
   "Wilderness Reclamation": "makes mana by untapping lands, played as a plain spell"
  },

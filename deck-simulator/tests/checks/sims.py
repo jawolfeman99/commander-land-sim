@@ -12,6 +12,7 @@ from modules import (
     cardtext,
     classify,
     health,
+    notes,
     plans,
     run_sims,
     sim_rows,
@@ -387,6 +388,14 @@ def check_plan() -> int:
         {"name": "Chromatic Lantern", "kind": "rock", "mv": 3},
         {"name": "Arcane Signet", "kind": "rock", "mv": 2},
     ]
+    spells: list[classify.Entry] = [
+        {"name": "Hulking Raptor", "kind": "spell", "mv": 4,
+         "not_modeled": "makes mana"},
+        {"name": "Notion Thief", "kind": "spell", "mv": 4, "not_modeled": ""},
+        {"name": "Wonder", "kind": "spell", "mv": 4, "not_modeled": ""},
+        {"name": "Archfiend", "kind": "spell", "mv": 8, "not_modeled": ""},
+        {"name": "Omniscience", "kind": "spell", "mv": 10, "not_modeled": ""},
+    ]  # fmt: skip
     benchmark = support.game_stats(0.3)
     checks += [
         ("same as the benchmark is healthy",
@@ -409,6 +418,19 @@ def check_plan() -> int:
              [*entries, {"name": "Coalition Relic", "kind": "rock", "mv": 3}])
          == "Chromatic Lantern and Coalition Relic (your priciest mana "
             "rocks)"),
+        ("a spell cut keeps the ones that make mana",
+         health.cut_words({"what": "spell", "cost": 4}, 1, spells)
+         == "one of your three spells that cost 4, the ones you like least "
+            "(Notion Thief and Wonder); keep Hulking Raptor if you can, "
+            "since the sims miss mana or lands you get from it"),
+        ("a spell cut with only such cards still names them",
+         health.cut_words({"what": "spell", "cost": 4}, 1,
+                          [spells[0], spells[0] | {"name": "Raptor B"}])
+         == "one of your two spells that cost 4, the ones you like least "
+            "(Hulking Raptor and Raptor B)"),
+        ("a cut of the priciest counts 8 or more",
+         health.cut_words({"what": "spell", "cost": 8}, 2, spells)
+         == "Archfiend and Omniscience (your spells that cost 8 or more)"),
         ("a count next to a cost is a word",
          health.add_words("spell", 2, "", set()) == "two 2-mana spells"),
         ("a ramp cut of the whole kind says so",
@@ -418,7 +440,24 @@ def check_plan() -> int:
          "Arcane Signet" not in health.add_words(
              "rock", 2, "G", {"arcane signet"})),
     ]  # fmt: skip
-    return support.tally("plan", checks + _examples())
+    return support.tally("plan", checks + _examples() + _flatters())
+
+
+def _flatters() -> list[tuple[str, bool]]:
+    """Checks which notes say the sims play a card too cheaply."""
+    cases = {
+        "costs 8, played as a 3-mana card that draws an extra card every "
+        "turn": True,
+        "costs 3 and adds 1, played as a 2-mana rock that adds 1": True,
+        "costs 3 and adds 3, played as a 2-mana rock that adds 1": False,
+        "costs 0 and adds 1, played as a 2-mana rock that adds 1": False,
+        "makes Treasure, played as a plain spell": False,
+        "": False,
+    }
+    return [
+        (f"flatters: {note!r}", notes.flatters(note) == answer)
+        for note, answer in cases.items()
+    ]
 
 
 def _examples() -> list[tuple[str, bool]]:

@@ -43,8 +43,10 @@
  "not_legal": [],
  "not_modeled": {
   "Dark Ritual": "one-shot mana (a ritual), played as a plain spell",
+  "Fact or Fiction": "costs 4, played as a 2-mana spell that draws two",
   "Jeska's Will": "one-shot mana (a ritual), played as card draw only",
-  "Rite of Flame": "one-shot mana (a ritual), played as a plain spell"
+  "Rite of Flame": "one-shot mana (a ritual), played as a plain spell",
+  "Treasure Cruise": "costs 8, played as a 4-mana spell that draws three"
  },
  "off_color": [],
  "profile": {

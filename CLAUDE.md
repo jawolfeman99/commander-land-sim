@@ -155,7 +155,7 @@ cost). The missing-color sim casts a pair the same way through an opt-in `partne
 and `missingcolor.hand_test` (with `cmdr_colors=`). One commander or two, each pays its own colored cost, from the
 profile's `commander_pips` (in cast order; `video_hands.commander_cost` reads it for this sim and the `colors`
 question). What a commander does that the sims don't play (Treasure, extra
-lands, making spells cheaper, its own affinity, an ability that costs `abilities.SINK_COST` or more mana, from
+lands, making spells cheaper, its own affinity, cards back from the graveyard, an ability that costs `abilities.SINK_COST` or more mana, from
 `abilities.mana_sink`) is named in the same notes, from `notes.not_modeled` and
 `notes.own_discount`, but changes no game. A `Note` about mana or cards the sims miss is marked `missed`; those go in the
 profile's `commander_missed`, and the report then warns that the plan may be off. A commander none of the notes is about
@@ -198,7 +198,9 @@ one copy each by `deckfile.one_copy_each`. Decks over 100 or under 98 cards are 
 sim the deck can't feed (no lands, too few for its sample hand) is skipped with a reason, and one that errors is
 reported on its row instead of stopping the run. `deckbuilding.duplicates` checks the one-copy rule (basics and "a deck
 can have any number" cards aside), and `notes.not_modeled` names mana the sims have no card for (rituals,
-Treasure, cost reducers, lands that make 2+ mana). `commanders.commander_problem` checks the command zone (front face
+Treasure, cost reducers, lands back from the graveyard, lands that make 2+ mana) and draw cards that cost more than the sims
+charge (`notes.SIM_DRAW`; `notes.flatters` tells those from the rest, so the report lists them apart). A plan's spell
+cut (`health.cut_words`) says to keep the cards with a note. `commanders.commander_problem` checks the command zone (front face
 only; two commanders need a pairing ability that matches: `commanders.TYPE_PAIRINGS` holds the ones whose partner the card doesn't name, a new "Choose a ..." or "if both have this ability" is read from its reminder text, and one it can't read is reported rather than called illegal), and `deckbuilding.not_legal` uses the cached per-card
 legality only for never-legal cards (acorn, Alchemy, playtest), which doesn't go stale like bans do. A previewed
 card is also "not legal" until its set comes out, so `deckbuilding.unreleased` reports it apart by its `released_at`, and

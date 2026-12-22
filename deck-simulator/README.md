@@ -174,7 +174,9 @@ aside).
 The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
-the numbers show.
+the numbers show. Cards that bring lands back from your graveyard (Life from the Loam) are named too. Card draw goes
+the other way: the sims charge every card of a kind the same price (3 mana for any card that draws every turn, even
+Archon of Cruelty), so the report lists the ones that cost more.
 
 ## What's in this folder
 

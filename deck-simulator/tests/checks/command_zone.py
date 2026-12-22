@@ -262,6 +262,54 @@ COMMANDER_CASES = [
         {},
         "Odd Mana makes mana in a way the sims don't play",
     ),
+    # The graveyard as a second hand (Muldrotha; Lier; Meren), but not a
+    # commander that only comes back itself.
+    (
+        "Grave Caster",
+        "During each of your turns, you may play a land and cast a permanent "
+        "spell of each permanent type from your graveyard.",
+        [],
+        {},
+        "Grave Caster gets cards back from your graveyard",
+    ),
+    (
+        "Flashback Giver",
+        "Each instant and sorcery card in your graveyard has flashback.",
+        [],
+        {},
+        "Flashback Giver gets cards back from your graveyard",
+    ),
+    (
+        "Raiser",
+        "At the beginning of your end step, return target creature card from "
+        "your graveyard to your hand.",
+        [],
+        {},
+        "Raiser gets cards back from your graveyard",
+    ),
+    (
+        "Comes Back",
+        "You may cast this card from your graveyard.",
+        [],
+        {},
+        "Comes Back's ability isn't played",
+    ),
+    (
+        "Grave Watcher",
+        "Whenever you cast a spell from your graveyard, create a 1/1 white "
+        "Spirit creature token.",
+        [],
+        {},
+        "Grave Watcher's ability isn't played",
+    ),
+    (
+        "Type Checker",
+        "Whenever you cast a creature spell that doesn't share a type with a "
+        "creature card in your graveyard, copy that spell.",
+        [],
+        {},
+        "Type Checker's ability isn't played",
+    ),
     # Tokens change no mana or cards (Krenko, Mob Boss).
     (
         "Token Maker",

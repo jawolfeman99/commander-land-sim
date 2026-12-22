@@ -126,10 +126,15 @@
  "not_legal": [],
  "not_modeled": {
   "Alisaie Leveilleur": "makes spells cheaper, played as a plain spell",
+  "Alphinaud Leveilleur": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Ancient Tomb": "land that makes 2 or more mana, played as 1 mana",
   "Devoted Druid": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
+  "Fathom Mage": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Gyre Sage": "makes more mana as the game goes on, played as a 1-mana creature that adds 1",
   "Incubation Druid": "costs 2 and adds 3, played as a 1-mana creature that adds 1",
+  "Marcus, Mutant Mayor": "costs 5, played as a 3-mana card that draws an extra card every turn",
+  "The Unagi of Kyoshi Island": "costs 5, played as a 3-mana card that draws an extra card every turn",
+  "Twenty-Toed Toad": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Yuna, Grand Summoner": "costs 4 and adds 1, played as a 2-mana rock that adds 1"
  },
  "off_color": [],

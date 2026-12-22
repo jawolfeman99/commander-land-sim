@@ -39,7 +39,11 @@
  },
  "not_found": [],
  "not_legal": [],
- "not_modeled": {},
+ "not_modeled": {
+  "Griselbrand": "costs 8, played as a 3-mana card that draws an extra card every turn",
+  "Jin-Gitaxias, Core Augur": "costs 10, played as a 3-mana card that draws an extra card every turn",
+  "Yawgmoth's Bargain": "costs 6, played as a 3-mana card that draws an extra card every turn"
+ },
  "off_color": [
   "Gitaxian Probe"
  ],

@@ -107,7 +107,9 @@
   "Cemetery Prowler": "makes spells cheaper, played as a plain spell",
   "Druids' Repository": "makes mana in a way the sims don't play, played as a plain spell",
   "Gruul Turf": "land that makes 2 or more mana, played as 1 mana",
+  "Guardian Project": "costs 4, played as a 3-mana card that draws an extra card every turn",
   "Radagast of Rhosgobel": "makes spells cheaper, played as a plain spell",
+  "Return of the Wildspeaker": "costs 5, played as a 4-mana spell that draws three",
   "Scorned Villager": "costs 2 and adds 1, played as a 1-mana creature that adds 1",
   "Somberwald Sage": "costs 3 and adds 3, played as a 2-mana rock that adds 1"
  },

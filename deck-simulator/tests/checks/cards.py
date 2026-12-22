@@ -249,6 +249,54 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Lands from the graveyard: onto the battlefield (Teval), to your hand
+    # (Life from the Loam) or played from there (Crucible of Worlds).
+    (
+        "Land Returner",
+        "Creature — Turtle",
+        4,
+        "Whenever this creature enters or attacks, mill three cards, then "
+        "return a land card from your graveyard to the battlefield tapped.",
+        "gets lands back from your graveyard",
+    ),
+    (
+        "Loam",
+        "Sorcery",
+        2,
+        "Return up to three target land cards from your graveyard to your "
+        "hand.",
+        "gets lands back from your graveyard",
+    ),
+    (
+        "Crucible",
+        "Artifact",
+        3,
+        "You may play lands from your graveyard.",
+        "gets lands back from your graveyard",
+    ),
+    (
+        "Nonland Returner",
+        "Sorcery",
+        2,
+        "Return target nonland card from your graveyard to your hand.",
+        "",
+    ),
+    # An 8-mana draw engine is a 3-mana one to the sims; a 3-mana one is
+    # played as it is.
+    (
+        "Pricey Engine",
+        "Enchantment",
+        8,
+        "At the beginning of your upkeep, draw a card.",
+        "costs 8, played as a 3-mana card that draws",
+    ),
+    (
+        "Fair Engine",
+        "Enchantment",
+        3,
+        "At the beginning of your upkeep, draw a card.",
+        "",
+    ),
     # A Lair takes back a land you have; a Panorama that costs {1} finds
     # its land only for mana.
     (
@@ -342,7 +390,7 @@ def check_made_up_cards() -> int:
     for name, type_line, mana_value, text, note in NOTE_CASES:
         card = support.made_up_card(name, type_line, mana_value, text)
         got = notes.not_modeled(card, cardsort.classify_card(card)["kind"])
-        if not got.startswith(note):
+        if not got.startswith(note) or (got and not note):
             results.fail(f"note for {name!r}: {got!r}, expected {note!r}...")
     return results.finish(len(CARD_CASES) + len(NOTE_CASES), "sorted right")
 

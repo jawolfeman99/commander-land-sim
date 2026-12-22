@@ -26,6 +26,7 @@ from modules import (
     classify,
     health,
     legality,
+    notes,
     page_shell,
     result_pages,
     sim_rows,
@@ -217,7 +218,7 @@ def build(
         parts += _colors_section(by_folder)
         parts += _commander_section(by_folder)
         parts += _swaps_section(by_folder)
-        parts += _ramp_draw_section(by_folder, profile)
+        parts += _ramp_draw_section(by_folder, entries, profile)
         parts += _hands_section(by_folder)
     parts += _glossary()
     parts += [
@@ -735,6 +736,34 @@ def _what_to_try(rows: sim_rows.Rows) -> list[str]:
     return parts
 
 
+def _note_items(cards: dict[str, list[str]]) -> list[str]:
+    """Returns a list line for each note, with the cards it's about."""
+    return [
+        f"<li><strong>{html.escape(', '.join(names))}</strong>: "
+        f"{html.escape(why)}</li>"
+        for why, names in cards.items()
+    ]
+
+
+def _pricey_draw(entries: list[classify.Entry]) -> list[str]:
+    """Returns the note that some card draw costs more than the sims charge."""
+    pricey = [
+        str(entry["name"])
+        for entry in entries
+        if entry.get("kind") in notes.SIM_DRAW
+        and notes.flatters(entry.get("not_modeled", ""))
+    ]
+    if not pricey:
+        return []
+    one = len(pricey) == 1
+    return [
+        f'<p class="note">{html.escape("; ".join(pricey))} '
+        f"{'costs' if one else 'cost'} more than the sims charge for card "
+        "draw, so your real games draw a little less than this (see "
+        '<a href="#checks">Card checks</a>).</p>'
+    ]
+
+
 def _card_checks(
     entries: list[classify.Entry],
     profile: classify.Profile | None,
@@ -745,26 +774,35 @@ def _card_checks(
     if legal:
         parts += _legality(legal)
     odd: dict[str, list[str]] = {}
+    pricier: dict[str, list[str]] = {}
     for entry in entries:
-        if entry.get("not_modeled"):
-            odd.setdefault(entry["not_modeled"], []).append(entry["name"])
-    notes = profile.get("commander_ability_notes", []) if profile else []
-    if odd or notes:
+        why = entry.get("not_modeled")
+        if why:
+            group = pricier if notes.flatters(why) else odd
+            group.setdefault(why, []).append(entry["name"])
+    abilities = profile.get("commander_ability_notes", []) if profile else []
+    if odd or abilities:
         parts.append("<h3>What the sims can't see</h3>")
         parts.append(
             '<p class="note">The sims only know lands, ramp, card draw and '
             "other spells. These cards do more than that, so a deck with "
             "many of them plays better than its numbers here.</p><ul>"
         )
+        parts += _note_items(odd)
         parts += [
-            f"<li><strong>{html.escape(', '.join(names))}</strong>: "
-            f"{html.escape(why)}</li>"
-            for why, names in odd.items()
-        ]
-        parts += [
-            f"<li>Your commander: {html.escape(note)}</li>" for note in notes
+            f"<li>Your commander: {html.escape(note)}</li>"
+            for note in abilities
         ]
         parts.append("</ul>")
+    if pricier:
+        parts += [
+            "<h3>What the sims play too cheaply</h3>",
+            '<p class="note">The sims have one price for each kind of ramp '
+            "and card draw. These cards cost more than that, so a deck with "
+            "many of them is slower than its numbers here.</p><ul>",
+            *_note_items(pricier),
+            "</ul>",
+        ]
     return ['<h2 id="checks">Card checks</h2>', *parts] if parts else []
 
 
@@ -1199,7 +1237,9 @@ def _swaps_section(rows: sim_rows.Rows) -> list[str]:
 
 
 def _ramp_draw_section(
-    rows: sim_rows.Rows, profile: classify.Profile | None
+    rows: sim_rows.Rows,
+    entries: list[classify.Entry],
+    profile: classify.Profile | None,
 ) -> list[str]:
     """Returns what your ramp, card draw and tapped lands are worth."""
     parts = []
@@ -1220,6 +1260,7 @@ def _ramp_draw_section(
         parts += [
             "<h3>Card draw</h3>",
             *_verdict("card-draw", rows),
+            *_pricey_draw(entries),
             '<p class="note">This chart comes from the card draw video\'s '
             "sim, which counts a little differently from the charts above: "
             "compare its two lines with each other.</p>",

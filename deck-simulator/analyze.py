@@ -81,6 +81,7 @@ from modules import (
     explain,
     html_report,
     legality,
+    notes,
     result_pages,
     run_sims,
     scryfall,
@@ -578,16 +579,28 @@ def report_sorting(
                 "  So a plan the sims suggest may be off: weigh it against how "
                 "your games really go."
             )
-    odd_mana: dict[str, list[str]] = {}
+    odd: dict[str, list[str]] = {}
+    pricier: dict[str, list[str]] = {}
     for entry in entries:
-        if entry["not_modeled"]:
-            odd_mana.setdefault(entry["not_modeled"], []).append(entry["name"])
-    if odd_mana:
-        log(
+        why = entry["not_modeled"]
+        if why:
+            where = pricier if notes.flatters(why) else odd
+            where.setdefault(why, []).append(entry["name"])
+    for heading, cards in (
+        (
             "  The sims have no card for these, so your deck is a bit faster "
-            "than they show:"
-        )
-        for why, names in odd_mana.items():
+            "than they show:",
+            odd,
+        ),
+        (
+            "  These cost more than the sims charge, so your deck is a bit "
+            "slower than they show:",
+            pricier,
+        ),
+    ):
+        if cards:
+            log(heading)
+        for why, names in cards.items():
             log(f"    {'; '.join(names)}: {why}")
     log()
     for kind, (label, _, _) in result_pages.KINDS.items():

@@ -418,6 +418,7 @@ def check_report() -> int:
         ]
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
+    checks += _too_cheap(played)
     checks += _other_pages(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -456,6 +457,33 @@ def _tables_after_lines(source: str) -> bool:
         for section in sections
         if "<polyline" in section
     )
+
+
+def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the report says which cards the sims charge too little for."""
+    engine: classify.Entry = {
+        "name": f"{ODD} Archon", "kind": "engine", "mv": 8, "qty": 1,
+        "why": "draws more than once",
+        "not_modeled": "costs 8, played as a 3-mana card that draws an extra "
+        "card every turn",
+    }  # fmt: skip
+    source = html_report.build(
+        "deck",
+        "deck.txt",
+        played,
+        [*ENTRIES, engine],
+        support.deck_profile(commander_names=["Name"], colors="GU"),
+        None,
+    )
+    title = "What the sims play too cheaply"
+    said = "Archon costs more than the sims charge for card draw"
+    page, plain = Page(source), Page(build(played)).text
+    return [
+        (f"too cheap: {page.problems}", not page.problems),
+        ("a pricey draw card is listed", title in page.text),
+        ("the card draw section names it", said in page.text),
+        ("neither without one", title not in plain and said not in plain),
+    ]
 
 
 def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:

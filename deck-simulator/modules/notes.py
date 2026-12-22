@@ -1,9 +1,11 @@
 """Names what a card does that the sims don't play.
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
-two or more mana or extra land drops. not_modeled says what a card does and
-what it's played as instead, shown next to the card in decklist.html
-and the report, so you know where your deck is faster than the sims show.
+two or more mana, extra land drops or lands from the graveyard, and they
+charge every draw card the same few prices. not_modeled says what a card
+does and what it's played as instead, shown next to the card in decklist.html
+and the report, so you know where your deck is faster than the sims show, or
+slower (flatters says which).
 
 Typical use:
 
@@ -61,6 +63,40 @@ SIM_RAMP = {
 }
 
 
+# The sims' card draw: (mana value, how it's described).
+SIM_DRAW = {
+    "cantrip": (1, "a 1-mana spell that draws a card"),
+    "draw2": (2, "a 2-mana spell that draws two"),
+    "draw3": (4, "a 4-mana spell that draws three"),
+    "engine": (3, "a 3-mana card that draws an extra card every turn"),
+    "value": (2, "a 2-mana creature that draws a card"),
+}
+
+
+# "costs 3 and adds 1, played as a 2-mana rock that adds 1".
+PRICES = re.compile(
+    r"^costs (\d+)(?: and adds (\d+))?, "
+    r"played as a (\d+)-mana [^.]*?(?:adds (\d+))?$"
+)
+
+
+def flatters(note: str) -> bool:
+    """Says whether the sims play a card as better than it is.
+
+    Args:
+        note: What not_modeled said about it.
+
+    Returns:
+        Whether they charge less than it costs, for no less mana than it
+        makes. Every other note is about something they leave out.
+    """
+    prices = PRICES.match(note)
+    if not prices:
+        return False
+    cost, adds, sim_cost, sim_adds = (int(n or 0) for n in prices.groups())
+    return cost > sim_cost and adds <= sim_adds
+
+
 def not_modeled(card: Card, kind: str) -> str:
     """Says why the sims can't play a card the way it works.
 
@@ -93,9 +129,20 @@ def not_modeled(card: Card, kind: str) -> str:
             f"can cost less than its mana value ({discount.lower()}), "
             f"played at its full cost as {played_as}"
             if discount
-            else ""
+            else _draw_note(card, kind)
         )
     )
+
+
+def _draw_note(card: Card, kind: str) -> str:
+    """Says when a draw card costs more than the sims charge for it.
+
+    Archon of Cruelty costs 8, but every draw engine is a 3-mana card to
+    them.
+    """
+    cost = cardtext.card_mana_value(card)
+    sim_cost, label = SIM_DRAW.get(kind, (cost, ""))
+    return f"costs {cost}, played as {label}" if cost > sim_cost else ""
 
 
 # A land that costs you a land to play: the Lairs' "When this land enters,
@@ -211,6 +258,14 @@ def own_discount(card: Card) -> str:
     return next((word for word in DISCOUNTS if word in keywords), "")
 
 
+# Lands from the graveyard: back onto the battlefield (Splendid Reclamation),
+# to your hand (Life from the Loam) or played from there (Crucible of Worlds).
+LANDS_BACK = re.compile(
+    r"\breturns? [^.]*\bland cards?\b[^.]*\bfrom (?:your|their) graveyard"
+    r"|\bplay (?:a land|lands)(?: cards?)? from your graveyard"
+)
+
+
 def _land_mana_note(text: str, kind: str, played_as: str) -> str:
     """Names mana from lands the sims don't play: found, untapped, extra."""
     # Lands found some other way: Sword of the Animist on each attack,
@@ -255,6 +310,11 @@ def _land_mana_note(text: str, kind: str, played_as: str) -> str:
     ):
         return (
             f"finds lands in a way the sims don't play, played as {played_as}"
+        )
+    if LANDS_BACK.search(text):
+        return (
+            "gets lands back from your graveyard, which the sims don't play, "
+            f"played as {played_as}"
         )
     return ""
 

@@ -42,7 +42,7 @@
   "commander": 5,
   "commander_ability": {},
   "commander_ability_notes": [
-   "Seluma, Light of Aysen's ability isn't played: once it's cast, it does nothing in the sims"
+   "Seluma, Light of Aysen gets cards back from your graveyard, which the sims don't play (you'll run out of cards less often than they show)"
   ],
   "commander_colors": [
    "W"
@@ -51,6 +51,9 @@
    5
   ],
   "commander_known": true,
+  "commander_missed": [
+   "Seluma, Light of Aysen gets cards back from your graveyard, which the sims don't play (you'll run out of cards less often than they show)"
+  ],
   "commander_names": [
    "Seluma, Light of Aysen"
   ],

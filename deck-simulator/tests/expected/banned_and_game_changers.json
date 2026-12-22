@@ -319,6 +319,7 @@
  "not_found": [],
  "not_legal": [],
  "not_modeled": {
+  "Ad Nauseam": "costs 5, played as a 4-mana spell that draws three",
   "Ancient Tomb": "land that makes 2 or more mana, played as 1 mana",
   "Black Lotus": "makes mana in a way the sims don't play, played as a plain spell",
   "Brago's Favor": "makes spells cheaper, played as a plain spell",
@@ -330,6 +331,7 @@
   "Golos, Tireless Pilgrim": "finds lands in a way the sims don't play, played as card draw only",
   "Grand Arbiter Augustin IV": "makes spells cheaper, played as a plain spell",
   "Grim Monolith": "makes mana in a way the sims don't play, played as a plain spell",
+  "Griselbrand": "costs 8, played as a 3-mana card that draws an extra card every turn",
   "Hullbreacher": "makes Treasure, played as a plain spell",
   "Hymn of the Wilds": "makes spells cheaper, played as a plain spell",
   "Jeska's Will": "one-shot mana (a ritual), played as card draw only",
@@ -352,7 +354,10 @@
   "Secrets of Paradise": "makes mana in a way the sims don't play, played as a plain spell",
   "Serra's Sanctum": "land that makes more mana as the game goes on, played as 1 mana",
   "Smothering Tithe": "makes Treasure, played as a plain spell",
-  "Tolarian Academy": "land that makes more mana as the game goes on, played as 1 mana"
+  "Tainted Pact": "costs 2, played as a 1-mana spell that draws a card",
+  "The One Ring": "costs 4, played as a 3-mana card that draws an extra card every turn",
+  "Tolarian Academy": "land that makes more mana as the game goes on, played as 1 mana",
+  "Yawgmoth's Bargain": "costs 6, played as a 3-mana card that draws an extra card every turn"
  },
  "off_color": [],
  "profile": {

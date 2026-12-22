@@ -57,7 +57,7 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    and checks the command zone (partners, Backgrounds, Doctors), `abilities` reads what a commander or a pair does
    (a Background's gift, one partner exiling cards the other casts) into a typed `CommanderAbility`, with notes on what the sims miss (an
    expensive ability like Sisko's), which make the report warn that its plan may be off, `deckbuilding` reads deck-building rules (the
-   Rulebreakers), copies and legality, and `notes` names mana the sims don't play (Treasure, rituals).
+   Rulebreakers), copies and legality, and `notes` names mana the sims don't play (Treasure, rituals, lands from the graveyard) and draw cards they charge too little for.
    `classify.build` puts it together and scales odd-sized decks to 99. Each module uses only those before it in that
    order, so a fix to one kind of card stays in its file. A rule it can't read is reported and its check skipped,
    never guessed.

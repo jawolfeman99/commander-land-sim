@@ -35,7 +35,9 @@
  },
  "not_found": [],
  "not_legal": [],
- "not_modeled": {},
+ "not_modeled": {
+  "Niv-Mizzet, Parun": "costs 6, played as a 3-mana card that draws an extra card every turn"
+ },
  "off_color": [],
  "profile": {
   "avg": 1.8333333333333333,

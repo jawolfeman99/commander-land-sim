@@ -25,7 +25,7 @@ Typical use:
 import dataclasses
 from typing import Any, Literal
 
-from modules import sim_rows
+from modules import classify, sim_rows
 
 # A vital sign's status, each shown with its icon and word.
 HEALTHY, WATCH, WORK = "healthy", "watch", "work"
@@ -317,14 +317,39 @@ def cut_words(cut: sim_rows.Cut, count: int, entries: list[Any]) -> str:
         entry
         for entry in entries
         if entry.get("kind") == "spell"
-        and int(entry.get("mv") or 0) == cut["cost"]
+        # The sims count a free spell as 1 mana and a 10-mana one as 8.
+        and min(classify.CURVE_TOP, max(1, int(entry.get("mv") or 0)))
+        == cut["cost"]
     ]
-    label = f"{cut['cost']}-mana spell{'s' if count > 1 else ''}"
+    top = cut["cost"] == classify.CURVE_TOP
+    cost = f"{cut['cost']} or more" if top else f"{cut['cost']}"
     if len(spells) <= count:
-        return f"{_names(spells)} (your {label})"
+        return (
+            f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
+            f"cost{'' if count > 1 else 's'} {cost})"
+        )
+    # Kheru Goldkeeper's Treasure and Icetill Explorer's extra lands do what
+    # the plan is after, though the sims play them as plain spells.
+    helpers = [entry for entry in spells if entry.get("not_modeled")]
+    plain = [entry for entry in spells if not entry.get("not_modeled")]
+    if not plain:
+        plain, helpers = helpers, []
+    keep = (
+        f"; keep {_names(helpers)} if you can, since the sims miss mana or "
+        "lands you get from "
+        f"{'them' if len(helpers) > 1 else 'it'}"
+        if helpers
+        else ""
+    )
+    if helpers and len(plain) <= count:
+        # No others to choose from: cut those, then the helpers.
+        return (
+            f"{count_word(count)} of your {count_word(len(spells))} spells "
+            f"that cost {cost}, {_names(plain)} first{keep}"
+        )
     return (
         f"{count_word(count)} of your {count_word(len(spells))} spells that "
-        f"cost {cut['cost']}, the ones you like least ({_names(spells)})"
+        f"cost {cost}, the ones you like least ({_names(plain)}){keep}"
     )
 
 
