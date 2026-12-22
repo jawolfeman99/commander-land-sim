@@ -131,6 +131,10 @@ def _fits(data: Any, shape: Any) -> bool:
     if shape is float:
         # A whole number is saved, and read, as an int.
         return isinstance(data, (int, float)) and not isinstance(data, bool)
+    if typing.get_origin(shape) is not None:
+        # A list or a dict was wanted, and restore() found something else.
+        # (Python 3.10 calls list[int] a type below, then can't test for it.)
+        return False
     return isinstance(shape, type) and isinstance(data, shape)
 
 
