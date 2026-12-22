@@ -29,10 +29,12 @@ re-fetched daily, so bans, unbans and Game Changer changes show up on their
 own.
 
 Each deck gets a folder of results. Decks from the decks/ folder, links
-and pasted lists go in results/ (results/mydeck/, results/archidekt_123456/,
-results/pasted_<date>_<time>/); a file you name goes next to the file. With
---out, one deck's results go in that folder, several decks' in folders
-inside it. Each folder holds:
+and pasted lists go in results/ (results/mydeck/,
+results/My Deck_archidekt_123456/, results/Atraxa_<date>_<time>/). A link's
+or paste's folder starts with the deck's name, or its commander's if the list
+doesn't say. A file you name goes next to the file. With --out, one deck's
+results go in that folder, several decks' in folders inside it. Each folder
+holds:
     decklist.txt        the list read from a link or a paste
     deck.json           every card's Scryfall data, its kind, the deck's counts
     classification.csv  each card's kind and the rule that picked it
@@ -628,11 +630,14 @@ class Deck:
         out_dir: The folder its results are written to.
         listing: The list's text when it came from a paste or a link, saved
             as decklist.txt with the results; "" for a file.
+        untitled: Whether out_dir still needs the deck's name put first,
+            which isn't known until the list is read (see name_folder).
     """
 
     source: str
     out_dir: str
     listing: str = ""
+    untitled: bool = False
 
     @property
     def label(self) -> str:
@@ -754,6 +759,8 @@ def plan_decks(args: argparse.Namespace) -> list[Deck]:
                 source,
                 out_dir,
                 pasted if source == staging.PASTE else "",
+                untitled=(source == staging.PASTE or decklinks.is_link(source))
+                and not (args.out and len(sources) == 1),
             )
         )
     return decks
@@ -804,12 +811,16 @@ def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
             do.
     """
     if deck.source == staging.PASTE or decklinks.is_link(deck.source):
+        name = ""
         if deck.source != staging.PASTE:
             try:
-                deck.listing, _ = decklinks.fetch(deck.source)
+                deck.listing, name = decklinks.fetch(deck.source)
             except ValueError as error:
                 raise SystemExit(str(error)) from error
-        return deckfile.one_copy_each(deckfile.parse(deck.listing))
+        parsed = deckfile.one_copy_each(deckfile.parse(deck.listing))
+        if name:
+            parsed["name"] = name
+        return parsed
     if not os.path.isfile(deck.source):
         where = os.path.dirname(os.path.abspath(deck.source))
         if menu:
@@ -824,6 +835,29 @@ def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
             f"list: python analyze.py --paste"
         )
     return deckfile.read(deck.source)
+
+
+def name_folder(
+    deck: Deck,
+    parsed: deckfile.ParsedList,
+    commander: list[str],
+    cards: dict[str, scryfall.Card],
+) -> None:
+    """Starts a paste's or link's results folder with the deck's name.
+
+    That's the name the list or site gives the deck, or else its commander's
+    (a two-faced card's front, both of a pair). A deck with neither keeps the
+    name it had.
+    """
+    if not deck.untitled:
+        return
+    title = parsed.get("name") or " and ".join(
+        (cards[name]["name"] if name in cards else name).split(" // ")[0]
+        for name in commander
+    )
+    folder, name = os.path.split(deck.out_dir)
+    deck.out_dir = os.path.join(folder, staging.titled(name, title))
+    deck.untitled = False
 
 
 def main() -> None:
@@ -954,6 +988,7 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
             f"{parsed['commander_from']} line (it's out of A-Z order and every "
             f"card fits its colors). If that's wrong, use --commander."
         )
+    name_folder(deck, parsed, commander, cards)
     overrides = cardsort.read_overrides(args.overrides)
     overrides.update(as_overrides(args.as_, names))
     entries, deck_profile = classify.build(parsed, cards, commander, overrides)

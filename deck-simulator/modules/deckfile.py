@@ -40,6 +40,8 @@ class ParsedList(TypedDict, total=False):
             over; how many times (see one_copy_each).
         commander_from: Set by commanders.listed_first_or_last when it took the
             first or last line as the commander: "first" or "last".
+        name: The deck's own name, only there if the list gives one (see
+            DECK_NAME).
     """
 
     blocks: list[list[tuple[int, str]]]
@@ -48,6 +50,7 @@ class ParsedList(TypedDict, total=False):
     arena: bool
     copies: int
     commander_from: str
+    name: str
 
 
 # A Commander deck by the standard rules: the commander and 99 others. Some
@@ -144,6 +147,12 @@ def parse_dek(text: str) -> ParsedList:
     }
 
 
+# The deck's own name: Arena's "Name My Deck", under "About", and the comment
+# "//NAME: My Deck" some sites export.
+DECK_NAME = re.compile(r"^name\s+(.+)$", re.IGNORECASE)
+NAME_COMMENT = re.compile(r"^//\s*(?:deck\s*)?name\s*:\s*(.+)$", re.IGNORECASE)
+
+
 def read_count(digits: str) -> int:
     """Reads a card count, capped at MAX_COPIES ("10000000000" is 999)."""
     return MAX_COPIES if len(digits) > 3 else min(int(digits), MAX_COPIES)
@@ -200,6 +209,7 @@ def parse(text: str) -> ParsedList:
     named_commanders: list[str] = []
     companions: list[str] = []
     arena = False  # an MTG Arena export ("About" header)
+    deck_name = ""
     count_waiting = None  # a count on a line of its own, for the next card
     for raw_line in text.lstrip("﻿").splitlines():
         line = raw_line.strip()
@@ -211,6 +221,9 @@ def parse(text: str) -> ParsedList:
         if count_only:
             count_waiting = read_count(count_only.group(1))
             continue
+        named = (DECK_NAME if section == "about" else NAME_COMMENT).match(line)
+        if named:
+            deck_name = deck_name or named.group(1)
         if not line or line.startswith(("//", "#")):
             count_waiting = None
             if current_block:
@@ -253,12 +266,15 @@ def parse(text: str) -> ParsedList:
             current_block.append((quantity, name))
     if current_block:
         blocks.append(current_block)
-    return {
+    parsed: ParsedList = {
         "blocks": blocks,
         "commander": named_commanders or None,
         "companion": companions,
         "arena": arena,
     }
+    if deck_name:
+        parsed["name"] = deck_name
+    return parsed
 
 
 def read(path: str) -> ParsedList:

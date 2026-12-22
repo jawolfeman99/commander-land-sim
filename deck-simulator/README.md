@@ -73,8 +73,12 @@ the one that spends the most mana by turn 8, like "cut a land for a draw engine:
 small plans of up to 4 card changes (2 lands for draw spells, 2 tapped lands for untapped ones, and so on, alone or two
 together) and keeps the one that brings your deck's five vital signs closest to healthy. Then it runs the list through
 every sim in the project folder above this one, each asking the question from its video.
+
 Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
-next to a file you name. Start with `report.html`, which opens in your browser. It opens with a one-line answer and
+next to a file you name. A pasted list's folder starts with the deck's name if the list gives one (Arena exports do), or else its commander's,
+then the date and time: `results/Captain Benjamin Sisko_2026-12-21_2204/`. A link's ends with its Archidekt number.
+
+Start with `report.html`, which opens in your browser. It opens with a one-line answer and
 your deck's health: five vital signs (a fast start, enough lands, the commander on time, cards to play, mana put to
 use), each marked Healthy, Worth a look or Needs work next to the benchmark deck. Then comes "What to change", the
 tested plan with the real cards to cut and examples to add, and what the sims can't judge (whether the deck wins).

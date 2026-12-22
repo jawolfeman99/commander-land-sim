@@ -82,7 +82,7 @@ def fetch(link: str) -> tuple[str, str]:
         link: An Archidekt deck link (archidekt.com/decks/<number>/...).
 
     Returns:
-        (the decklist as text, a short name for the output folder).
+        (the decklist as text, the deck's own name, "" if it has none).
 
     Raises:
         ValueError: The link isn't an Archidekt deck, or the deck is private,
@@ -126,7 +126,7 @@ def fetch(link: str) -> tuple[str, str]:
             f"Archidekt's reply for deck {deck_id} isn't in the form this "
             f"reader knows ({error}); export the deck as text instead."
         ) from error
-    return text, f"archidekt_{deck_id}"
+    return text, str(deck.get("name") or "")
 
 
 def archidekt_text(deck: dict[str, Any]) -> str:

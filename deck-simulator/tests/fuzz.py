@@ -139,6 +139,7 @@ def read_all(text: str) -> None:
     pasted = staging.read_paste(text.splitlines(keepends=True))
     deckfile.parse(pasted)
     assert all(staging.folder_names([text, text]))
+    assert len(staging.titled("pasted_1", text)) <= staging.MAX_NAME
     decklinks.is_link(text)
     decklinks.archidekt_id(text)
     decklinks.cannot_read(text)

@@ -7,6 +7,7 @@ import tempfile
 import threading
 import time
 
+import analyze
 from modules import deckfile, decklinks, staging
 from tests.checks import support
 
@@ -176,6 +177,69 @@ FOLDER_CASES = [
 ]  # fmt: skip
 
 
+# Folder names once the deck is read: (the name before, the deck's or its
+# commander's name, the folder's name).
+TITLE_CASES = [
+    ("pasted_2026-12-18_1405", "Captain Benjamin Sisko",
+     "Captain Benjamin Sisko_2026-12-18_1405"),
+    ("pasted_2026-12-18_1405_2", "Go: Fish?", "Go_ Fish__2026-12-18_1405_2"),
+    ("archidekt_42", " My Deck ", "My Deck_archidekt_42"),
+    ("pasted_2026-12-18_1405", "", "pasted_2026-12-18_1405"),
+    ("pasted_2026-12-18_1405", "..", "pasted_2026-12-18_1405"),
+    ("archidekt_42", "x" * 200, "x" * 67 + "_archidekt_42"),
+]  # fmt: skip
+
+
+# The start of a list, and the deck name it gives.
+NAME_CASES = {
+    "About\nName My Deck\n\nDeck\n1 Sol Ring": "My Deck",
+    "//NAME: My Deck\n1 Sol Ring": "My Deck",
+    "// Creatures\n1 Sol Ring": None,
+    # A card, not a deck's name.
+    "1 Sol Ring\n1 Name Sticker Goblin": None,
+    "Name Sticker Goblin\n1 Sol Ring": None,
+}
+
+
+def _check_titles(results: support.Results) -> int:
+    """Checks where a results folder's name comes from.
+
+    Returns:
+        How many cases it checked.
+    """
+    for before, title, expected in TITLE_CASES:
+        got = staging.titled(before, title)
+        if got != expected:
+            results.fail(f"{before} titled {title!r}: got {got!r}")
+    for text, name in NAME_CASES.items():
+        if deckfile.parse(text).get("name") != name:
+            results.fail(f"deck name of {text!r}: {deckfile.parse(text)}")
+    pair = ["Esika, God of the Tree", "Haldan, Avid Arcanist"]
+    cards = {
+        pair[0]: support.made_up_card(
+            "Esika, God of the Tree // The Prismatic Bridge",
+            "Legendary Creature \u2014 God",
+            3,
+            "",
+        )
+    }
+    listed = deckfile.parse("1 Sol Ring")
+    named = deckfile.parse("//NAME: My Deck\n1 Sol Ring")
+    for untitled, parsed, expected in (
+        (True, listed, " and ".join(pair) + "_1405"),
+        (True, named, "My Deck_1405"),
+        # The folder --out names, or a file's, stays as it is.
+        (False, named, "pasted_1405"),
+    ):
+        deck = analyze.Deck(
+            staging.PASTE, os.path.join("r", "pasted_1405"), untitled=untitled
+        )
+        analyze.name_folder(deck, parsed, pair, cards)
+        if deck.out_dir != os.path.join("r", expected):
+            results.fail(f"folder {deck.out_dir}, expected {expected}")
+    return len(TITLE_CASES) + len(NAME_CASES) + 3
+
+
 def check_staging() -> int:
     """Checks the staging folder, pastes and results folder names.
 
@@ -202,7 +266,9 @@ def check_staging() -> int:
             results.fail(f"staging folder: found {found}")
         if staging.staged(os.path.join(folder, "missing")):
             results.fail("a missing staging folder holds decks")
-    return results.finish(len(PASTE_CASES) + len(FOLDER_CASES) + 2)
+    return results.finish(
+        len(PASTE_CASES) + len(FOLDER_CASES) + 2 + _check_titles(results)
+    )
 
 
 def timed_paste(bursts: list[tuple[float, str]]) -> tuple[list[str], int]:

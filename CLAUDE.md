@@ -107,7 +107,8 @@ step by step), and a `README.md` with usage, model assumptions and findings.
 `decks/` (staging), `results/` and `cache/` (card data, banned list) are gitignored; `modules.SIM_ROOT` is that
 folder and `modules.PROJECT_ROOT` the project folder the episode sims are loaded from. `modules/deckfile.py` parses list formats,
 `modules/staging.py` finds the decks to check (the gitignored `decks/` staging folder when none is given, files,
-links, or `-` for a paste) and names each one's results folder (`results/`, gitignored, except a named file's,
+links, or `-` for a paste) and names each one's results folder (a paste's or link's starts with the deck's own name, or
+its commander's, put there by `analyze.name_folder` once the list is read; in `results/`, gitignored, except a named file's,
 which go next to it); analyze.py checks them one after another, and one that fails is skipped, not fatal.
 `modules/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
 "premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest

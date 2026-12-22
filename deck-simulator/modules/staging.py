@@ -9,6 +9,7 @@ Typical use:
     paths = staging.staged(staging.DECKS)
     text = staging.read_paste(staging.until_enter(sys.stdin))
     names = staging.folder_names(["decks/Atraxa.txt", "-"])
+    name = staging.titled(names[1], "Captain Benjamin Sisko")
 """
 
 import contextlib
@@ -174,6 +175,31 @@ def read_paste(lines: Iterable[str]) -> str:
     return "\n".join(kept).strip() + "\n" if kept else ""
 
 
+def _safe(name: str, length: int) -> str:
+    """Keeps only what every system allows in a folder name, cut to length."""
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name[:length])
+    return name.strip(" .")
+
+
+def titled(name: str, title: str) -> str:
+    """Puts a deck's name at the start of its results folder's name.
+
+    The time or deck number stays at the end, so two decks (or two checks of
+    one pasted deck) don't share a folder.
+
+    Args:
+        name: A paste's or link's name from folder_names.
+        title: The deck's name, or its commander's; "" if it has neither.
+
+    Returns:
+        "Captain Benjamin Sisko_2026-12-18_1405" for a paste, "My Deck
+        _archidekt_42" for a link, or the name as it was with no title.
+    """
+    ending = name.removeprefix("pasted_")
+    start = _safe(title.strip(), MAX_NAME - len(ending) - 1)
+    return f"{start}_{ending}" if start else name
+
+
 def folder_names(
     sources: list[str], now: datetime.datetime | None = None
 ) -> list[str]:
@@ -181,7 +207,8 @@ def folder_names(
 
     A file's folder is named after the file (Atraxa.txt: Atraxa), an
     Archidekt link's after the deck number (archidekt_123456), and a pasted
-    list after the time it was pasted (pasted_2026-12-18_1405). A name used
+    list after the time it was pasted (pasted_2026-12-18_1405). Once a link
+    or paste has been read, titled() puts the deck's name first. A name used
     twice in one run gets _2, _3, ... added. Names are cut to MAX_NAME
     characters.
 
@@ -204,9 +231,7 @@ def folder_names(
         else:
             # The file name is at the end; no path is longer than this.
             name = os.path.splitext(os.path.basename(source[-1000:]))[0]
-        # Only characters every system allows in a folder name.
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name[:MAX_NAME])
-        name = name.strip(" .") or "deck"
+        name = _safe(name, MAX_NAME) or "deck"
         seen[name.lower()] = seen.get(name.lower(), 0) + 1
         if seen[name.lower()] > 1:
             name += f"_{seen[name.lower()]}"
