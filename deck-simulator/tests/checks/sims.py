@@ -5,24 +5,27 @@ import functools
 import os
 import re
 from typing import Any
+from unittest import mock
 
 import analyze
 import modules
 from modules import (
+    card_changes,
     cardsort,
     cardtext,
     classify,
+    deck_colors,
     health,
     mana_budget,
     notes,
-    plans,
+    question,
+    questions,
     run_sims,
     sim_rows,
     sim_run,
-    trade_offs,
-    video_hands,
     whole_deck,
 )
+from modules.questions import best_change, landsim, plan, trade_offs
 from tests.checks import support
 
 
@@ -48,21 +51,44 @@ def played_rows() -> dict[str, sim_rows.Row]:
 
 
 def check_rows() -> int:
-    """Checks every sim fills in the numbers sim_rows.py promises."""
+    """Checks every question is listed, and saves the numbers it promises.
+
+    A file in questions/ that isn't in its list would never be asked.
+    """
     rows = played_rows()
-    details: dict[str, Any] = {**sim_rows.details_of(rows)}
-    checks = [("one row per sim", list(rows) == run_sims.SIMS)]
-    for folder, shape in sim_rows.AllDetails.__annotations__.items():
-        found = details.get(folder)
+    here = os.listdir(os.path.dirname(questions.__file__))
+    files = {
+        name.removesuffix(".py").replace("_", "-")
+        for name in here
+        if name.endswith(".py") and name != "__init__.py"
+    }
+    listed = questions.QUESTIONS.keys()
+    checks = [
+        (
+            "each file in questions/ is one listed question, named after its "
+            f"folder: {sorted(files ^ listed)}",
+            files == listed,
+        ),
+        ("one row per question", list(rows) == list(listed)),
+    ]
+    for folder, asked in questions.QUESTIONS.items():
+        found = asked.details_in(rows)
         problem = (
-            support.save_problem(found, shape, folder)
+            support.save_problem(found, asked.shape, folder)
             if found
             else f"no details: {rows[folder]['answer']}"
         )
-        checks.append((f"{folder}: {problem}", not problem))
+        checks += [
+            (f"{folder}: {problem}", not problem),
+            (
+                f"{folder}: a finding needs a verdict, and a section to link",
+                not asked.about
+                or (asked.verdict is not None and asked.heading != ""),
+            ),
+        ]
     wanted = sim_rows.GameStats.__annotations__.keys()
-    for folder, deck in (("your-deck", "yours"), ("plan", "yours")):
-        missing = wanted - details[folder][deck].keys()
+    for folder in ("your-deck", "plan"):
+        missing = wanted - rows[folder]["details"]["yours"].keys()
         checks.append(
             (f"{folder} has every stat: no {sorted(missing)}", not missing)
         )
@@ -92,12 +118,8 @@ def check_whole_deck() -> int:
     flooded = play(
         "best-change", 400, lands=50, tapped=0, fetches=0, curve={3: 35}
     )
-    no_basics = whole_deck.cuts(
-        sim_run.new_run(
-            support.deck_profile(lands=6, tapped=4, fetches=2),
-            100,
-            lambda _: None,
-        )
+    no_basics = best_change.cuts(
+        sim_run.new_run(support.deck_profile(lands=6, tapped=4, fetches=2), 100)
     )
     checks = [
         (
@@ -327,7 +349,7 @@ def check_missing_color() -> int:
     checks += [
         (
             f"{label}: pays {pays}",
-            video_hands.commander_cost(support.deck_profile(**changes)) == pays,
+            deck_colors.commander_cost(support.deck_profile(**changes)) == pays,
         )
         for label, (changes, pays) in costs.items()
     ]
@@ -349,7 +371,8 @@ def check_plan() -> int:
 
     Every plan keeps the deck's size and never cuts more of a kind than the
     deck has; green ramp is tried only in a green deck; and the vital signs'
-    verdicts and the plan's card names follow the rules in health.py.
+    verdicts (health.py) and the plan's card names (card_changes.py) follow
+    their rules.
     """
     checks: list[tuple[str, bool]] = []
     # The last deck has more fetches than tapped lands (Ur-Dragon's).
@@ -357,9 +380,9 @@ def check_plan() -> int:
         deck = support.deck_profile(
             colors=colors, tapped=tapped, fetches=fetches
         )
-        run = sim_run.new_run(deck, 100, lambda _: None)
+        run = sim_run.new_run(deck, 100)
         sim = run.load("curve", "curve")
-        moves = plans.moves(run, sim)
+        moves = plan.moves(run, sim)
         size = plan_cards(
             {
                 "lands": deck["lands"],
@@ -370,8 +393,8 @@ def check_plan() -> int:
         )
         made = [
             changes
-            for steps in plans.combinations(moves)
-            if (changes := plans.changes(run, sim, steps)) is not None
+            for steps in plan.combinations(moves)
+            if (changes := card_changes.changes(run, sim, steps)) is not None
         ]
         checks += [
             (
@@ -394,7 +417,7 @@ def check_plan() -> int:
                 "cuts them for cheap ones",
                 all(
                     not {"big", "spell"} <= {step["add"] for step in steps}
-                    for steps in plans.combinations(moves)
+                    for steps in plan.combinations(moves)
                 ),
             ),
         ]
@@ -424,43 +447,43 @@ def check_plan() -> int:
         ("no shortfall at the benchmark",
          health.shortfall(benchmark, benchmark) == 0.0),
         ("a land cut names the basic",
-         health.cut_words({"what": "land"}, 2, entries)
+         card_changes.cut_words({"what": "land"}, 2, entries)
          == "two basic lands (Forest)"),
         ("a ramp cut names the priciest",
-         health.cut_words({"what": "ramp", "kind": "rock"}, 1, entries)
+         card_changes.cut_words({"what": "ramp", "kind": "rock"}, 1, entries)
          == "Chromatic Lantern (your priciest mana rock)"),
         ("a ramp cut names all of the priciest",
-         health.cut_words(
+         card_changes.cut_words(
              {"what": "ramp", "kind": "rock"}, 2,
              [*entries, {"name": "Coalition Relic", "kind": "rock", "mv": 3}])
          == "Chromatic Lantern and Coalition Relic (your priciest mana "
             "rocks)"),
         ("a spell cut keeps the ones that make mana",
-         health.cut_words({"what": "spell", "cost": 4}, 1, spells)
+         card_changes.cut_words({"what": "spell", "cost": 4}, 1, spells)
          == "one of your three spells that cost 4, the ones you like least "
             "(Notion Thief and Wonder); keep Hulking Raptor if you can, "
             "since it gets you mana, lands or creatures the sims don't "
             "count"),
         ("names with commas in them stay apart",
-         health.cut_words(
+         card_changes.cut_words(
              {"what": "spell", "cost": 4}, 2,
              [spells[1], spells[2] | {"name": "Sidisi, Brood Tyrant"}])
          == "Notion Thief and Sidisi, Brood Tyrant (your spells that cost 4)"),
         ("a spell cut with only such cards still names them",
-         health.cut_words({"what": "spell", "cost": 4}, 1,
+         card_changes.cut_words({"what": "spell", "cost": 4}, 1,
                           [spells[0], spells[0] | {"name": "Raptor B"}])
          == "one of your two spells that cost 4, the ones you like least "
             "(Hulking Raptor and Raptor B)"),
         ("a cut of the priciest counts 8 or more",
-         health.cut_words({"what": "spell", "cost": 8}, 2, spells)
+         card_changes.cut_words({"what": "spell", "cost": 8}, 2, spells)
          == "Archfiend and Omniscience (your spells that cost 8 or more)"),
         ("a count next to a cost is a word",
-         health.add_words("spell", 2, "", set()) == "two 2-mana spells"),
+         card_changes.add_words("spell", 2, "", set()) == "two 2-mana spells"),
         ("a ramp cut of the whole kind says so",
-         health.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
+         card_changes.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
          == "Arcane Signet and Chromatic Lantern (all your mana rocks)"),
         ("examples leave out cards in the deck",
-         "Arcane Signet" not in health.add_words(
+         "Arcane Signet" not in card_changes.add_words(
              "rock", 2, "G", {"arcane signet"})),
     ]  # fmt: skip
     return support.tally("plan", checks + _examples() + _flatters())
@@ -486,7 +509,7 @@ def check_trade_offs() -> int:
     for label, (curve, wanted) in curves.items():
         found = trade_offs.ways(curve)
         deck = support.deck_profile(curve=curve)
-        run = sim_run.new_run(deck, 100, lambda _: None)
+        run = sim_run.new_run(deck, 100)
         sim = run.load("curve", "curve")
         size = (
             deck["lands"]
@@ -494,7 +517,7 @@ def check_trade_offs() -> int:
             + sum(run.draw_counts(sim).values())
             + sum(curve.values())
         )
-        made = [plans.changes(run, sim, steps) for _, steps in found]
+        made = [card_changes.changes(run, sim, steps) for _, steps in found]
         checks += [
             (f"{label}: {wanted or 'none'}",
              [way for way, _ in found] == wanted.split()),
@@ -505,7 +528,7 @@ def check_trade_offs() -> int:
                 2 <= sum(step["count"] for step in steps) <= 4
                 for _, steps in found)),
             (f"{label}: skipped only with no way to change it",
-             (trade_offs.TRADE_OFFS.cannot_run(deck) == "") == bool(found)),
+             (trade_offs.QUESTION.cannot_run(deck) == "") == bool(found)),
         ]  # fmt: skip
     usual = dict(trade_offs.ways({2: 9, 3: 12, 7: 5, 8: 1}))
     benchmark = support.game_stats(0.1)
@@ -515,20 +538,20 @@ def check_trade_offs() -> int:
     before["stuck_t4"], after["stuck_t4"] = 0.05, 0.055
     before["cmdr_turn"], after["cmdr_turn"] = 0.0, 0.05
     before["spent_t1_t12"], after["spent_t1_t12"] = 40.0, 42.0
-    better, worse = health.trade_words(before, after, benchmark)
-    room = health.roomiest(before, benchmark)
+    better, worse = trade_offs.trade_words(before, after, benchmark)
+    room = trade_offs.roomiest(before, benchmark)
     tight = benchmark.copy()
     for sign in health.SIGNS:
         tight[sign.key] += sign.healthy
-    big: list[sim_rows.Step] = [
+    big: list[card_changes.Step] = [
         {"cut": {"what": "spell", "cost": 2}, "add": "big", "count": 4}
     ]
     checks += [
         ("the priciest go first, and one kind of card is named once",
-         health.short_swaps(usual["cheaper"])
+         card_changes.short_swaps(usual["cheaper"])
          == "one 8-mana spell and three 7-mana spells for 2-mana spells"),
         ("the most common cheap cost goes first",
-         health.short_swaps(usual["bigger"])
+         card_changes.short_swaps(usual["bigger"])
          == "four 3-mana spells for bigger spells (about 6 mana each)"),
         (f"what's better: {better}", better == [
             "your hand runs out less often (60% to 50%)",
@@ -539,14 +562,14 @@ def check_trade_offs() -> int:
         ("the most room is in the sign furthest from yellow",
          room is not None and room.key == "stuck_t4"),
         ("no room at the edge of yellow",
-         health.roomiest(tight, benchmark) is None),
+         trade_offs.roomiest(tight, benchmark) is None),
         ("a small share has a decimal",
          health.show(health.SIGNS[0], 0.028) == "2.8%"),
         ("a bigger one doesn't", health.show(health.SIGNS[0], 0.0999) == "10%"),
         ("a plan whose big spells sit in hand is dropped",
-         plans.gets_stuck(big, before, after | {"spent_t1_t8": 9.0})),
+         plan.gets_stuck(big, before, after | {"spent_t1_t8": 9.0})),
         ("a plan that casts them isn't",
-         not plans.gets_stuck(big, after, before)),
+         not plan.gets_stuck(big, after, before)),
     ]  # fmt: skip
     return support.tally("trade-offs", checks + _margins_in_readme())
 
@@ -717,7 +740,7 @@ def _examples() -> list[tuple[str, bool]]:
     # A card that draws three is as good a suggestion as one that draws two.
     fits = {"draw2": {"draw2", "draw3"}}
     checks = []
-    for kind, by_color in health.EXAMPLES.items():
+    for kind, by_color in card_changes.EXAMPLES.items():
         for color, names in by_color.items():
             for name in names:
                 card = cards.get(name)
@@ -747,17 +770,20 @@ def _examples() -> list[tuple[str, bool]]:
 def check_replay_guard() -> int:
     """Checks a sim that fails gets a row of its own, and the rest go on.
 
-    The averaged results of several batches are replayed through each sim's
-    runner in this process; a runner failing there must leave a "couldn't
-    run" row, not stop the run. So must a sim whose worker process is
-    stopped by the computer (out of memory, say).
+    Each question is asked again with the averaged results of its batches, in
+    this process; one that fails there must leave a "couldn't run" row, not
+    stop the run. So must a sim whose worker process is stopped by the
+    computer (out of memory, say).
     """
 
-    def fails_on_replay(run: sim_run.SimRun) -> None:
+    def fails_on_replay(
+        run: sim_run.SimRun,
+    ) -> question.Answer[landsim.Details]:
         """Plays like a sim but can't read averaged results."""
         if run.replay is not None:
             raise KeyError("a key averaging dropped")
         run.calls.append({"value": 1.0})
+        return question.Answer("played")
 
     def couldnt_run(sims: list[str], workers: int) -> str:
         """Runs the sims; says what went wrong if any row has an answer."""
@@ -779,19 +805,11 @@ def check_replay_guard() -> int:
             return ""
         return f"got {answers}"
 
-    question = run_sims.QUESTIONS["landsim"]
-    play_batch = run_sims._play_batch
-    try:
-        run_sims.QUESTIONS["landsim"] = dataclasses.replace(
-            question, runner=fails_on_replay
-        )
+    broken = dataclasses.replace(landsim.QUESTION, ask=fails_on_replay)
+    with mock.patch.dict(questions.QUESTIONS, {"landsim": broken}):
         replayed = couldnt_run(["landsim"], workers=1)
-        run_sims.QUESTIONS["landsim"] = question
-        run_sims._play_batch = stopped_batch
+    with mock.patch.object(run_sims, "_play_batch", stopped_batch):
         stopped = couldnt_run(["landsim", "curve"], workers=2)
-    finally:
-        run_sims.QUESTIONS["landsim"] = question
-        run_sims._play_batch = play_batch
     return support.tally(
         "replay guard",
         [

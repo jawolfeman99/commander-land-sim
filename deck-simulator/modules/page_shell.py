@@ -168,3 +168,15 @@ def finding(verdict: advice.Finding, anchor: str = "") -> str:
         f'<span class="title">{html.escape(verdict["title"])}</span>'
         f"<p>{html.escape(verdict['text'])}</p></div>"
     )
+
+
+def table(head: list[str], lines: list[list[str]]) -> str:
+    """Returns a table of words, then numbers."""
+    names = "".join(f"<th>{html.escape(name)}</th>" for name in head)
+    body = "".join(
+        f"<tr><td>{html.escape(cells[0])}</td>"
+        + "".join(f'<td class="num">{html.escape(c)}</td>' for c in cells[1:])
+        + "</tr>"
+        for cells in lines
+    )
+    return f"<table><tr>{names}</tr>{body}</table>"

@@ -1,0 +1,341 @@
+"""your-deck: how does your whole deck play, next to a typical one?
+
+Your deck plays as it is, and the videos' typical deck (the report's benchmark
+deck) plays the same shuffles with your commander. The value is how much more
+mana yours spends by turn 8.
+
+The report draws three parts from these numbers: "How your games go", and near
+the top "Fast or big?" (your mana budget, from mana_budget.py) and the box on
+what the benchmark deck is.
+"""
+
+from typing import TypedDict
+
+from modules import (
+    abilities,
+    advice,
+    charts,
+    deck_results,
+    mana_budget,
+    question,
+    sim_rows,
+    sim_run,
+    sim_tables,
+    whole_deck,
+    wording,
+)
+from modules.questions import trade_offs
+
+
+class Details(TypedDict):
+    """Your whole deck next to the typical one.
+
+    Attributes:
+        yours: How your deck plays.
+        typical: How the typical deck plays.
+        typical_deck: What the typical deck is made of.
+    """
+
+    yours: sim_rows.GameStats
+    typical: sim_rows.GameStats
+    typical_deck: whole_deck.TypicalDeck
+
+
+def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
+    """Plays your deck and the typical one."""
+    sim = run.load("curve", "curve")
+    yours = whole_deck.play(run, sim)
+    typical = whole_deck.play_typical(run, sim)
+    stats: list[tuple[str, sim_rows.StatKey, str]] = [
+        ("commander on turn", "cmdr_turn", "{:.2f}"),
+        ("no spell T1-4", "no_spell_t1_t4", "{:.0%}"),
+        ("on 2 lands T4", "stuck_t4", "{:.0%}"),
+        ("missed land drops T1-6", "missed_t1_t6", "{:.2f}"),
+        ("mana spent T1-8", "spent_t1_t8", "{:.1f}"),
+        ("T1-12", "spent_t1_t12", "{:.1f}"),
+        ("mana unused T1-8", "wasted_t1_t8", "{:.1f}"),
+        ("empty hand T8", "empty_t8", "{:.0%}"),
+        ("mulligans", "mulls", "{:.2f}"),
+    ]
+    deck = whole_deck.TYPICAL
+    return question.Answer(
+        "yours / typical: "
+        + "; ".join(
+            f"{label} {spec.format(yours[key])} / {spec.format(typical[key])}"
+            for label, key, spec in stats
+        ),
+        value=yours["spent_t1_t8"] - typical["spent_t1_t8"],
+        value_label="mana spent T1-8, your deck minus the typical deck",
+        details=Details(yours=yours, typical=typical, typical_deck=deck),
+        question=f"Your whole deck, next to the videos' typical deck "
+        f"({deck['lands']} lands, {deck['ramp']} ramp, {deck['draw']} draw)",
+    )
+
+
+def _verdict(
+    details: Details, margin: advice.Margin, rows: sim_rows.Rows
+) -> advice.Finding:
+    """How much your deck gets done next to the benchmark deck."""
+    del rows
+    yours, typical = details["yours"], details["typical"]
+    difference = yours["spent_t1_t8"] - typical["spent_t1_t8"]
+    spent = (
+        f"{advice.mana(yours['spent_t1_t8'])} mana on spells in your first 8 "
+        f"turns, next to {advice.mana(typical['spent_t1_t8'])} for the "
+        "benchmark deck"
+    )
+    commander = (
+        f" Your commander comes down on turn {yours['cmdr_turn']:.1f} on "
+        f"average (benchmark: {typical['cmdr_turn']:.1f})."
+    )
+    if not advice.is_clear(difference, margin, advice.SMALL_MANA):
+        return advice.finding(
+            advice.GOOD,
+            "Your deck keeps pace with the benchmark deck",
+            f"It spends {spent}: about the same.{commander}",
+        )
+    if difference > 0:
+        return advice.finding(
+            advice.GOOD,
+            "Your deck gets more done early than the benchmark deck",
+            f"It spends {spent}.{commander}",
+        )
+    return advice.finding(
+        advice.LOOK,
+        "Your deck gets less done early than the benchmark deck",
+        f"It spends {spent}. A spell counts its cost, so a deck of cheaper "
+        "spells spends less even when it casts as many: if your hand often "
+        "runs out (see the empty-hand chart), more card draw helps; if "
+        "not, the lands, ramp and swap results below show what does."
+        f"{commander}",
+    )
+
+
+def _tables(details: Details) -> list[sim_tables.Table]:
+    """Your deck next to the benchmark deck, and your mana budget."""
+    return [
+        sim_tables.compare(
+            ["Your deck", "Benchmark deck"],
+            [details["yours"], details["typical"]],
+        ),
+        sim_tables.Table(
+            *mana_budget.table(details["yours"], details["typical"])
+        ),
+    ]
+
+
+def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
+    """How a game goes, turn by turn, next to the benchmark deck."""
+    del found
+    yours, typical = details["yours"], details["typical"]
+    turns = [str(turn) for turn in range(1, sim_rows.TURNS + 1)]
+    spent_yours, spent_typical = (
+        yours["spent_by_turn"],
+        typical["spent_by_turn"],
+    )
+    empty_yours, empty_typical = (
+        yours["empty_by_turn"],
+        typical["empty_by_turn"],
+    )
+    return [
+        "<h3>Total mana spent on spells, turn by turn</h3>",
+        charts.lines(
+            "Total mana spent on spells by each turn",
+            turns,
+            [("Your deck", spent_yours), ("Benchmark deck", spent_typical)],
+            lambda value: f"{value:.1f}",
+            y_label="Mana spent so far",
+            caption="Turn",
+            tick_fmt=lambda value: f"{value:.0f}",
+        ),
+        '<p class="note">Each point is all the mana you\'ve spent on '
+        "spells from turn 1 up to that turn. Higher is better: you got "
+        "more done.</p>",
+        "<h3>Chance your hand is empty</h3>",
+        charts.lines(
+            "Chance your hand is empty, by turn",
+            turns,
+            [("Your deck", empty_yours), ("Benchmark deck", empty_typical)],
+            lambda value: f"{value:.0%}",
+            y_label="% of games, empty hand",
+            caption="Turn",
+            top=max(*empty_yours, *empty_typical, 0.1),
+        ),
+        '<p class="note">Lower is better: an empty hand means nothing '
+        "left to cast but what you draw.</p>",
+        charts.number_table(
+            [
+                "Turn",
+                "Mana spent: yours",
+                "benchmark",
+                "Empty hand: yours",
+                "benchmark",
+            ],
+            [
+                [
+                    turn,
+                    f"{spent_yours[index]:.2f}",
+                    f"{spent_typical[index]:.2f}",
+                    f"{empty_yours[index]:.0%}",
+                    f"{empty_typical[index]:.0%}",
+                ]
+                for index, turn in enumerate(turns)
+            ],
+        ),
+    ]
+
+
+def budget_section(found: deck_results.DeckResults) -> list[str]:
+    """Returns "Fast or big?": your mana budget, and which way it leans."""
+    details = QUESTION.details_in(found.by_folder)
+    if not details:
+        return []
+    yours, benchmark = details["yours"], details["typical"]
+    turn = mana_budget.TURN
+    need = yours["need_by_turn"][turn - 1]
+    had = yours["had_by_turn"][turn - 1]
+    side = mana_budget.lean(yours, benchmark)
+    parts = [
+        '<h2 id="budget">Fast or big?</h2>',
+        "<p>A deck slows down in one of two ways: it runs out of cards, or "
+        "it runs out of mana. Your <strong>mana budget</strong> shows which. "
+        "It adds up what every card you've drawn costs, plus your commander, "
+        "and compares that with all the mana you've had.</p>",
+        f"<p><strong>{mana_budget.LEAN_WORDS[side]}.</strong> By turn {turn} "
+        f"your cards need {need:.0f} mana and you've had {had:.0f}, which "
+        f"covers {mana_budget.covered(yours):.0%} of it. The benchmark deck's "
+        f"mana covers {mana_budget.covered(benchmark):.0%}. "
+        f"{mana_budget.hand_words(yours, benchmark)}</p>",
+    ]
+    if side != "even":
+        faster = side in ("fast", "bit fast")
+        causes = mana_budget.causes(
+            found.profile, details["typical_deck"], faster
+        )
+        if causes:
+            parts.append(
+                f"<p>What makes it {'fast' if faster else 'big'}, next to the "
+                f"benchmark deck: {wording.join_words(causes)}.</p>"
+            )
+    if any(abilities.SINK_UNUSED in note for note in found.missed):
+        parts.append(
+            "<p>Your commander's own ability can use mana your cards don't "
+            "need. The sims don't play that, so in real games you're better "
+            "off than this shows.</p>"
+        )
+    trades = trade_offs.QUESTION.details_in(found.by_folder)
+    decks = [
+        ("Your deck", mana_budget.covered(yours)),
+        ("Benchmark deck", mana_budget.covered(benchmark)),
+        *(
+            (
+                f"With {trade_offs.WAY_NAMES[trade['way']].lower()}",
+                mana_budget.covered(trade["result"]),
+            )
+            for trade in (trades["ways"] if trades else [])
+        ),
+    ]
+    spells, setup, unused = mana_budget.spending(yours)
+    head, lines = mana_budget.table(yours, benchmark)
+    parts += [
+        charts.dots(
+            f"How much of your cards' cost you can pay by turn {turn}",
+            decks,
+            lambda value: f"{value:.0%}",
+            ("Big: runs out of mana", "Fast: runs out of cards"),
+            mana_budget.SPAN,
+        ),
+        '<p class="note">How much of your cards\' cost you can pay by turn '
+        f"{turn}. Neither end is better: a fast deck gets going early, then "
+        "runs out of things to do; a big one has more to do late, but waits "
+        "for the mana. Fast means cheap to cast here, not attacking early, "
+        "which the sims can't see."
+        + (
+            " The last rows swap a few of your cards, as in "
+            '<a href="#room">Room to play with</a>.'
+            if trades
+            else ""
+        )
+        + "</p>",
+        "<h3>What your cards need, and the mana you've had</h3>",
+        charts.lines(
+            "Mana your cards need and mana you've had, by turn",
+            [str(number) for number in range(1, sim_rows.TURNS + 1)],
+            [
+                ("Your cards need", yours["need_by_turn"]),
+                ("Mana you've had", yours["had_by_turn"]),
+            ],
+            lambda value: f"{value:.0f}",
+            y_label="Mana so far",
+            caption="Turn",
+        ),
+        f"<p>Of your {had:.0f} mana by turn {turn}, {spells} went to "
+        f"spells and your commander, {setup} to ramp and card draw, and "
+        f"{unused} went unused. {_catch_up_words(yours)}</p>",
+        '<p class="note">Mana you don\'t spend is gone at the end of the '
+        "turn, so a hand can run out well before the lines meet. Mana from "
+        "rocks, mana creatures and your commander counts; one-time mana "
+        "(Treasure, Dark Ritual) doesn't, since the sims don't play it.</p>",
+        charts.number_table(head, lines),
+    ]
+    return parts
+
+
+def _catch_up_words(yours: sim_rows.GameStats) -> str:
+    """Says when your mana catches up with your cards."""
+    turn = mana_budget.caught_up(yours)
+    if turn is None:
+        return (
+            f"Even by turn {sim_rows.TURNS} your cards usually need more "
+            "mana than you've had, so you'll have something left to cast."
+        )
+    return (
+        f"By turn {turn} you've usually had enough to pay for every card "
+        "you've drawn. After that, you mostly cast what you draw each turn."
+    )
+
+
+def benchmark_box(found: deck_results.DeckResults) -> list[str]:
+    """Returns the box that says what the benchmark deck is and why."""
+    details = QUESTION.details_in(found.by_folder)
+    if not details:
+        return []
+    deck = details["typical_deck"]
+    return [
+        '<div class="intro" id="benchmark"><p><strong>What is the '
+        "benchmark deck?</strong> A number like \u201c28 mana spent by turn "
+        "8\u201d means little on its own: is that good? To tell, the sims "
+        "play a second deck right next to yours and compare. That second "
+        "deck is the benchmark deck:</p><ul>"
+        f"<li><strong>A plain, balanced deck:</strong> {deck['lands']} "
+        f"lands, {deck['ramp']} ramp cards, {deck['draw']} card draw "
+        "spells, and other spells costing about what most decks' do. It's "
+        "close to the usual advice for a first Commander deck, and it's "
+        "the deck the videos used.</li>"
+        "<li><strong>With your commander:</strong> same cost, same "
+        "ability, so the commander isn't what's different.</li>"
+        "<li><strong>Same luck:</strong> it plays the exact same shuffles "
+        "as your deck, so any gap comes from how the decks are built, not "
+        "from lucky draws.</li>"
+        "<li><strong>Same for everyone:</strong> it doesn't change with "
+        "your cards, so it's a fixed yardstick. It isn't the best possible "
+        "deck, or an average of real decks.</li></ul>"
+        "<p>Beating the benchmark means your deck gets more done in the "
+        "first turns; falling behind is a hint to look at the advice "
+        "below. Some decks fall behind on purpose (a deck of cheap spells "
+        "spends less mana but casts as many), so read the verdicts, not "
+        "just the numbers.</p></div>"
+    ]
+
+
+QUESTION = question.Question(
+    folder="your-deck",
+    text="Your whole deck, next to the videos' typical deck",
+    topic="Your whole deck",
+    shape=Details,
+    ask=_ask,
+    tables=_tables,
+    verdict=_verdict,
+    heading="How your games go",
+    section=_section,
+)

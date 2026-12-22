@@ -64,36 +64,38 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    `classify.build` puts it together and scales odd-sized decks to 99. Each module uses only those before it in that
    order, so a fix to one kind of card stays in its file. A rule it can't read is reported and its check skipped,
    never guessed.
-6. **Running the sims** (`modules/run_sims.py`). It lists the questions (`QUESTIONS`) and plays them. Each question
-   (`sim_run.Question`) has a small "runner" that turns the deck's counts into that sim's settings and its result into
-   one report row. The first three rows (`modules/whole_deck.py`) play the deck itself on `curve.py`: next to the
-   videos' typical deck, with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
-   find the one that helps most. The fourth, `plan` (`modules/plans.py`), plays about 50 to 70 plans of up to 4 card changes and keeps the one
+6. **Running the sims** (`modules/run_sims.py`). It plays every question in the list in `modules/questions/__init__.py`
+   and makes a report row of each answer. A question is one file in `modules/questions/`, with all there is to it: how it
+   turns the deck's counts into its sim's settings, the numbers it saves, its verdict, its tables and its part of the
+   report (see "A new question" below). The first three play the deck itself on `curve.py`: next to the
+   videos' typical deck (`your_deck.py`), with 3 fewer to 3 more lands, and every one-card swap (a land, a rock, a draw spell...) to
+   find the one that helps most. The fourth, `plan`, plays about 50 to 70 plans of up to 4 card changes and keeps the one
    that brings the deck's vital signs (`modules/health.py`) closest to healthy; it plays a quarter of the games,
-   since it plays so many decks. The fifth, `trade-offs` (`modules/trade_offs.py`), swaps four cards three ways (bigger
-   spells, cheaper ones, more lands) on the same games as the plan, for the page's "Room to play with". The rest ask each video's question: `modules/video_decks.py` has the ones about whole
-   games, `modules/video_hands.py` the opening hands. The colors question plays your real lands next to the same
+   since it plays so many decks. The fifth, `trade-offs`, swaps four cards three ways (bigger
+   spells, cheaper ones, more lands) on the same games as the plan, for the page's "Room to play with". The rest ask
+   each video's question; what the opening-hand ones share is in `modules/hands.py`. The colors question plays your real lands next to the same
    deck whose lands all make every color; since any land then pays for anything, that second deck is played as a
    one-color deck, with the same basics for Rampant Growth to find.
 7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, that links to
    the folder's other pages (`modules/result_pages.py`): the decklist, grouped by card type by `modules/decklist.py`, and
-   every sim's numbers, laid out as tables by `modules/sim_tables.py` (`report.txt` shows the same tables).
+   every question's numbers as tables (`report.txt` shows the same tables, laid out by `modules/text_report.py`).
    `modules/page_shell.py` is their shared look.
-   Each sim's row carries its `details` (its numbers for the charts). `modules/sim_rows.py` says
-   what each sim's are, so a misspelled name fails the type check instead of a report. `modules/results.py` saves all
-   of it in the folder's `data/` and can read it back, so the pages can be drawn again without playing a game. `modules/advice.py`
-   turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
-   it beats its margin of error and half a mana), and `modules/charts.py` draws inline SVG charts from the details.
+   Each sim's row carries its `details` (its numbers for the charts), in a class its question's file defines, so a
+   misspelled name fails the type check instead of a report. `modules/results.py` saves all
+   of it in the folder's `data/` and can read it back, so the pages can be drawn again without playing a game. The
+   pages put the questions' own verdicts, tables and sections together. A verdict (Try this / Worth a look / Looks good / Too close to call)
+   counts a difference only when it beats its margin of error and half a mana (`modules/advice.py`), and
+   `modules/charts.py` draws the inline SVG charts.
    The page opens with the vital signs and the plan: `modules/health.py` says what each sign measures, when it's
-   healthy (next to the benchmark deck, by a set margin), which real cards a plan cuts, and what a trade gains and gives up.
+   healthy (next to the benchmark deck, by a set margin), and `modules/card_changes.py` which real cards a plan cuts.
    `modules/mana_budget.py` says whether the deck is fast (its mana covers its cards, so it runs out of them) or big (it runs
    out of mana), from what the cards it drew cost and all the mana it had, which `curve.py` adds up when asked.
 
 ### Batches and the margin of error
 
 `run_sims` splits each sim's games into batches (10 by default) with seeds 1, 2, 3... and plays every batch on its
-own core. It does this without changing any runner: `run.load()` hands the runner a stand-in for the sim that plays
-the batch and records the results, then the runner is replayed on the recorded results, once averaged for the
+own core. It does this without changing any question: `run.load()` hands the question a stand-in for the sim that plays
+the batch and records the results, then the question is asked again with the recorded results, once averaged for the
 answer and once per batch for the 95% margin of error (`modules/batch_math.py`). `--batches 1` is the single seed-1 run the videos made.
 
 ## The engine and its one rule
@@ -158,9 +160,11 @@ changed.
 **The pages' look or wording.** `--redraw` (above) shows the change on decks you've already checked. `report.txt` stays as
 it was printed.
 
-**A new question for `analyze.py`.** Next to the others like it (`video_decks.py`, `video_hands.py`), write a runner
-that loads its sim with `run.load()` and calls `run.add_row()`, and a `sim_run.Question` for it. Give its numbers a class
-in `sim_rows.py`, and add the question to `QUESTIONS` in `run_sims.py`.
+**A new question for `analyze.py`.** One file and one line. Copy the file in `modules/questions/` most like it (`tapped.py`
+is a short one; an opening hand's is shorter still, like `five_lands.py`), name it after the question's folder, and add its
+`QUESTION` to the list in `modules/questions/__init__.py`. The top of `modules/question.py` shows the least a file needs.
+The screen, `report.txt`, `data/` and the sims page then have it. Give it a `heading` and a `verdict` and it's in the
+report too, and with an `about` in "Findings by topic". `python tests/check.py rows report` checks all of that.
 
 **The bracket rules change.** Update `RULES_DATE`, `FAST_MANA`, `BRACKET_LIMITS` and `BRACKET_NAMES` in
 `modules/legality.py` (the comment there links the announcement), then `python tests/check.py brackets`.

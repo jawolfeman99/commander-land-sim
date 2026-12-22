@@ -8,6 +8,7 @@ from typing import Any, Literal
 from modules import (
     classify,
     commanders,
+    deck_results,
     deckbuilding,
     deckfile,
     decklist,
@@ -24,7 +25,9 @@ from tests.checks import decks, sims, support
 PAGES = (result_pages.REPORT, result_pages.DECKLIST, result_pages.SIMS)
 
 
-def found_in(case: str) -> tuple[results.DeckResults, dict[str, scryfall.Card]]:
+def found_in(
+    case: str,
+) -> tuple[deck_results.DeckResults, dict[str, scryfall.Card]]:
     """Returns what a check of a test deck finds, and its cards.
 
     The sims' rows are the made-up deck's (sims.played_rows): real numbers,
@@ -53,7 +56,7 @@ def found_in(case: str) -> tuple[results.DeckResults, dict[str, scryfall.Card]]:
         banned_list=support.CHECKED.date(),
         when=support.CHECKED,
     )
-    found = results.DeckResults(
+    found = deck_results.DeckResults(
         source="pasted list",
         short_name="pasted list",
         commander=commander,
@@ -201,6 +204,17 @@ def _unreadable() -> list[tuple[str, bool]]:
             checks.append((f"a cut-off {name}: {said}", "damaged" in said))
             results.write_text(path, text)
         checks.append(("and as it was, it reads", not _refused(folder)))
+        path = os.path.join(data, results.SIMS)
+        with open(path, encoding="utf-8") as saved_file:
+            rows = json.load(saved_file)
+        once = rows[0] | {"folder": "asked-once", "details": {"old": 1}}
+        results.write_text(path, json.dumps([once, *rows]))
+        checks.append(
+            (
+                "a question that's gone since is left out",
+                results.load(folder) == found,
+            )
+        )
     return checks
 
 

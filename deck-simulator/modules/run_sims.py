@@ -1,10 +1,9 @@
-"""Runs a deck through every sim, each asking its question.
+"""Asks every question about a deck, and says how sure each answer is.
 
 The deck comes as a profile: counts of lands, ramp, draw and a spell curve
-(see classify.profile). Each question turns it into its sim's settings and
-the sim's answer into one row of the report. This module lists the questions
-and plays them; they're written in whole_deck.py, plans.py, trade_offs.py,
-video_decks.py and video_hands.py (sim_run.py holds what they share).
+(see classify.profile). Each question (questions/) plays it in a sim, and its
+answer becomes one row of the report. This module hands out the games and
+makes the rows; what's asked, and how, is in the questions' own files.
 
 Batches and the margin of error: each sim's games are split into batches
 (10 by default) with their own seeds, 1, 2, 3 and so on, and every batch of
@@ -18,57 +17,28 @@ Typical use:
 
     rows = run_sims.run_all(profile, games=20000)
     rows[0]["question"], rows[0]["answer"], rows[0]["margin"]
-
-Adding a question: write its runner and its Question next to the others (see
-sim_run.py), the shape of its details in sim_rows.py, and add it to
-QUESTIONS here.
 """
 
 import concurrent.futures
 import concurrent.futures.process
 import dataclasses
 import traceback
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from typing import Any, NamedTuple
 
 from modules import (
     batch_math,
     classify,
-    plans,
+    question,
+    questions,
     scryfall,
     sim_rows,
     sim_run,
-    trade_offs,
-    video_decks,
-    video_hands,
-    whole_deck,
+    text_report,
 )
 
-# Every question by its folder, in the report's order.
-QUESTIONS: dict[str, sim_run.Question] = {
-    question.folder: question
-    for question in (
-        whole_deck.YOUR_DECK,
-        whole_deck.LAND_SWEEP,
-        whole_deck.BEST_CHANGE,
-        plans.PLAN,
-        trade_offs.TRADE_OFFS,
-        video_decks.LANDSIM,
-        video_hands.TWO_LAND_HAND,
-        video_decks.RAMP,
-        video_decks.CARD_DRAW,
-        video_decks.CURVE,
-        video_hands.SLOW_HAND,
-        video_hands.SOL_RING,
-        video_decks.TAPPED,
-        video_hands.FIVE_LANDS,
-        video_decks.COMMANDER_TURN,
-        video_decks.THINNING,
-        video_hands.MISSING_COLOR,
-        video_decks.FIXING,
-    )
-}
-SIMS = list(QUESTIONS)
+# Every question's folder, in the order they run and print.
+SIMS = list(questions.QUESTIONS)
 # With until_sure: stop once the margin is this share of the value or less.
 SURE = 0.1
 # With until_sure, games are played in small batches so a clear answer can
@@ -140,16 +110,6 @@ def _failure(error: Exception) -> Failure:
     )
 
 
-def _add_failure(run: sim_run.SimRun, folder: str, failure: Failure) -> None:
-    """Adds the row of a sim that couldn't run."""
-    run.add_row(
-        folder,
-        QUESTIONS[folder].text,
-        f"couldn't run on this deck ({failure.reason})",
-        error=failure.trace,
-    )
-
-
 def _play_batch(job: Job) -> Outcome:
     """Plays one batch of one sim (in a worker process).
 
@@ -158,43 +118,55 @@ def _play_batch(job: Job) -> Outcome:
 
     Returns:
         The results of every game-playing call, in order, or the error that
-        stopped the runner.
+        stopped the question.
     """
     folder, deck, games, batch_games, seed = job
-    question = QUESTIONS[folder]
-    run = sim_run.new_run(
-        deck, max(1, games // question.share), log=lambda _: None
-    )
-    run.batch_games = max(1, batch_games // question.share)
+    asked = questions.QUESTIONS[folder]
+    run = sim_run.new_run(deck, max(1, games // asked.share))
+    run.batch_games = max(1, batch_games // asked.share)
     run.batch_seed = seed
     try:
-        question.runner(run)
+        asked.ask(run)
     except Exception as error:
         # One odd deck shouldn't stop the other sims.
         return _failure(error)
     return run.calls
 
 
-def _replayed_value(run: sim_run.SimRun, folder: str, calls: list[Any]) -> Any:
-    """Replays recorded results through a runner and returns its value."""
-    scratch = dataclasses.replace(
-        run, log=lambda _: None, rows=[], replay=iter(calls), calls=[]
+def _replayed(
+    run: sim_run.SimRun, folder: str, calls: list[Any]
+) -> question.Answer[Any]:
+    """Asks a question again with recorded results, in place of playing."""
+    replay = dataclasses.replace(run, replay=iter(calls), calls=[])
+    return questions.QUESTIONS[folder].ask(replay)
+
+
+def _value(answer: question.Answer[Any]) -> float | str:
+    """Returns the number an answer turns on, as its row has it."""
+    value = answer.value
+    return round(value, 4) if isinstance(value, float) else value
+
+
+def _margin(
+    run: sim_run.SimRun, folder: str, played: list[list[Any]]
+) -> float | None:
+    """Returns the margin of error of a sim's value, or None with one batch."""
+    if len(played) < 2:
+        return None
+    return batch_math.margin(
+        [_value(_replayed(run, folder, batch)) for batch in played]
     )
-    QUESTIONS[folder].runner(scratch)
-    return scratch.rows[-1]["value"] if scratch.rows else ""
 
 
 def _is_sure(run: sim_run.SimRun, folder: str, played: list[list[Any]]) -> bool:
     """Says whether a sim's margin is already under SURE of its value.
 
-    A runner that can't read the averaged results counts as sure: playing
-    more won't help, and _report says what went wrong.
+    A question that can't read the averaged results counts as sure: playing
+    more won't help, and _answered says what went wrong.
     """
     try:
-        value = _replayed_value(run, folder, batch_math.combine(played))
-        margin = batch_math.margin(
-            [_replayed_value(run, folder, batch) for batch in played]
-        )
+        value = _value(_replayed(run, folder, batch_math.combine(played)))
+        margin = _margin(run, folder, played)
     except Exception:
         return True
     if margin is None or not isinstance(value, (int, float)):
@@ -202,53 +174,83 @@ def _is_sure(run: sim_run.SimRun, folder: str, played: list[list[Any]]) -> bool:
     return margin <= SURE * abs(value)
 
 
-def _report(
-    run: sim_run.SimRun, folder: str, played: list[list[Any]], batch_games: int
-) -> None:
-    """Adds a sim's row: its answer from the averaged batches, and margin.
+def _no_answer(folder: str, why: str, trace: str = "") -> sim_rows.Row:
+    """Returns the row of a sim that wasn't played, or failed.
 
-    The runner reads the averaged results, which no batch produced itself; if
-    it fails on them, the sim gets a "couldn't run" row like any other error,
-    and the other sims are still reported.
+    Args:
+        folder: The sim.
+        why: What its row says instead of an answer.
+        trace: The full error, if there was one.
     """
-    question = QUESTIONS[folder]
-    rows_before = len(run.rows)
+    row: sim_rows.Row = {
+        "folder": folder,
+        "question": questions.QUESTIONS[folder].text,
+        "answer": why,
+        "value": "",
+        "value_label": "",
+        "margin": "",
+        "games": "",
+        "details": None,
+    }
+    if trace:
+        row["error"] = trace
+    return row
+
+
+def _failed(folder: str, failure: Failure) -> sim_rows.Row:
+    """Returns the row of a sim that couldn't run."""
+    return _no_answer(
+        folder, f"couldn't run on this deck ({failure.reason})", failure.trace
+    )
+
+
+def _answered(
+    run: sim_run.SimRun, folder: str, played: list[list[Any]], batch_games: int
+) -> sim_rows.Row:
+    """Returns a sim's row: its answer from the averaged batches, and margin.
+
+    The question reads the averaged results, which no batch produced itself;
+    if it fails on them, the sim gets a "couldn't run" row like any other
+    error, and the other sims are still reported.
+    """
+    asked = questions.QUESTIONS[folder]
     try:
-        run.margin = None
-        if len(played) > 1:
-            run.margin = batch_math.margin(
-                [_replayed_value(run, folder, batch) for batch in played]
-            )
-        run.games_played = (
-            max(1, batch_games // question.share) * len(played)
-            if len(played) > 1
-            else None
-        )
-        run.replay = iter(batch_math.combine(played))
-        question.runner(run)
+        margin = _margin(run, folder, played)
+        answer = _replayed(run, folder, batch_math.combine(played))
     except Exception as error:
         # One odd deck shouldn't stop the other sims.
-        del run.rows[rows_before:]
-        _add_failure(run, folder, _failure(error))
-    finally:
-        run.replay, run.margin, run.games_played = None, None, None
+        return _failed(folder, _failure(error))
+    # Only a number with a name has a margin; a single run has none.
+    measured = bool(answer.value_label) and len(played) > 1
+    games = max(1, batch_games // asked.share) * len(played)
+    return {
+        "folder": folder,
+        "question": answer.question or asked.text,
+        "answer": answer.text,
+        "value": _value(answer),
+        "value_label": answer.value_label,
+        "margin": round(margin, 4) if measured and margin is not None else "",
+        "games": games if measured else "",
+        "details": answer.details,
+    }
 
 
 class _Schedule:
-    """Hands out each sim's batches and reports each sim once it's done.
+    """Hands out each sim's batches, and gives its row once it's done.
 
     Batches finish in any order (on several cores); results wait here until
-    every sim before them in SIMS order is reported, so rows come out in
+    every sim before them in SIMS order has its row, so rows come out in
     order. With until_sure, a sim whose answer isn't clear yet gets another
     round of batches.
 
     Attributes:
-        run: The run rows are added to.
+        run: The deck and its settings.
         order: The sims asked for, in SIMS order.
         results: Each playable sim's batch results so far, by seed.
         errors: The first error each failing sim hit.
         waiting: Batches handed out and not yet back, per sim.
         played: Batches back so far, from every sim.
+        ready: How many of the sims have given their row.
     """
 
     def __init__(
@@ -263,7 +265,7 @@ class _Schedule:
         """Starts with no batch handed out.
 
         Args:
-            run: The run rows are added to.
+            run: The deck and its settings.
             order: The sims asked for, in SIMS order.
             sizes: (batches per round, games per batch).
             seeded: Whether each batch gets its own seed (1, 2, ...); if
@@ -277,14 +279,18 @@ class _Schedule:
         self.seeded = seeded
         self.until_sure = until_sure
         self.progress = progress
-        playable = [f for f in order if not QUESTIONS[f].cannot_run(run.deck)]
+        playable = [
+            folder
+            for folder in order
+            if not questions.QUESTIONS[folder].cannot_run(run.deck)
+        ]
         self.results: dict[str, dict[int, list[Any]]] = {
             f: {} for f in playable
         }
         self.errors: dict[str, Failure] = {}
         self.next_seed = dict.fromkeys(playable, 1)
         self.waiting = dict.fromkeys(playable, 0)
-        self.reported = 0
+        self.ready = 0
         self.played = 0
 
     def first_jobs(self) -> list[Job]:
@@ -353,26 +359,25 @@ class _Schedule:
             self.progress(self.played, self.played + sum(self.waiting.values()))
         return more
 
-    def report_ready(self) -> None:
-        """Adds the row of every finished sim whose turn it is."""
-        while self.reported < len(self.order):
-            folder = self.order[self.reported]
-            question = QUESTIONS[folder]
-            reason = question.cannot_run(self.run.deck)
-            if reason:
-                self.run.add_row(folder, question.text, f"skipped: {reason}")
-            elif self.waiting[folder]:
+    def rows(self) -> Iterator[sim_rows.Row]:
+        """Yields the row of every finished sim whose turn it is."""
+        while self.ready < len(self.order):
+            folder = self.order[self.ready]
+            if self.waiting.get(folder):
                 return
-            elif folder in self.errors:
-                _add_failure(self.run, folder, self.errors[folder])
-            else:
-                _report(
-                    self.run,
-                    folder,
-                    self.in_seed_order(folder),
-                    self.batch_games,
-                )
-            self.reported += 1
+            self.ready += 1
+            yield self._row(folder)
+
+    def _row(self, folder: str) -> sim_rows.Row:
+        """Returns a finished sim's row, or why it has no answer."""
+        reason = questions.QUESTIONS[folder].cannot_run(self.run.deck)
+        if reason:
+            return _no_answer(folder, f"skipped: {reason}")
+        if folder in self.errors:
+            return _failed(folder, self.errors[folder])
+        return _answered(
+            self.run, folder, self.in_seed_order(folder), self.batch_games
+        )
 
 
 def _batch_sizes(games: int, count: int, until_sure: bool) -> tuple[int, int]:
@@ -405,7 +410,9 @@ def _outcome(played: Played) -> Outcome:
         return STOPPED
 
 
-def _play_all(schedule: _Schedule, workers: int | None) -> None:
+def _play_all(
+    schedule: _Schedule, workers: int | None
+) -> Iterator[sim_rows.Row]:
     """Plays every batch the schedule hands out, until none are left.
 
     If the computer stops one of the processes, none of them can go on: the
@@ -415,25 +422,30 @@ def _play_all(schedule: _Schedule, workers: int | None) -> None:
         schedule: Hands out the batches and takes their results.
         workers: Processes to play in; 1 (or a single batch) plays in this
             process.
+
+    Yields:
+        Each sim's row, in SIMS order, as soon as it's done.
     """
     pending = schedule.first_jobs()
     if workers == 1 or len(pending) <= 1:
         while pending:
             job = pending.pop(0)
             pending += schedule.take(job, _play_batch(job))
-            schedule.report_ready()
-        return
-    with concurrent.futures.ProcessPoolExecutor(workers) as pool:
-        running = {_start(pool, job): job for job in pending}
-        while running:
-            done, _ = concurrent.futures.wait(
-                running, return_when=concurrent.futures.FIRST_COMPLETED
-            )
-            for future in done:
-                played = running.pop(future)
-                for job in schedule.take(played, _outcome(future)):
-                    running[_start(pool, job)] = job
-            schedule.report_ready()
+            yield from schedule.rows()
+    else:
+        with concurrent.futures.ProcessPoolExecutor(workers) as pool:
+            running = {_start(pool, job): job for job in pending}
+            while running:
+                done, _ = concurrent.futures.wait(
+                    running, return_when=concurrent.futures.FIRST_COMPLETED
+                )
+                for future in done:
+                    played = running.pop(future)
+                    for job in schedule.take(played, _outcome(future)):
+                        running[_start(pool, job)] = job
+                yield from schedule.rows()
+    # The rows of any sims skipped at the end, which no batch leads to.
+    yield from schedule.rows()
 
 
 def run_all(
@@ -479,8 +491,9 @@ def run_all(
             f"Unknown sims {sorted(unknown)}. Choose from: {', '.join(SIMS)}"
         )
     sizes = _batch_sizes(games, batches, until_sure)
-    run = sim_run.new_run(deck, games, log)
-    _note_mix(run)
+    run = sim_run.new_run(deck, games)
+    if note := _mix_note(run):
+        log(note)
     schedule = _Schedule(
         run,
         [folder for folder in SIMS if folder in chosen],
@@ -489,18 +502,20 @@ def run_all(
         until_sure=until_sure,
         progress=progress,
     )
-    _play_all(schedule, workers)
-    schedule.report_ready()
-    return run.rows
+    rows: sim_rows.Rows = {}
+    for row in _play_all(schedule, workers):
+        rows[row["folder"]] = row
+        log(text_report.sim_text(questions.QUESTIONS[row["folder"]], rows))
+    return list(rows.values())
 
 
-def _note_mix(run: sim_run.SimRun) -> None:
-    """Notes when the mix sims play less ramp or draw than the deck has."""
+def _mix_note(run: sim_run.SimRun) -> str:
+    """Says so when the mix sims play less ramp or draw than the deck has."""
     deck = run.deck
     if (run.mix_ramp, run.mix_draw) == (deck["ramp"], deck["draw"]):
-        return
+        return ""
     curve = sim_run.load("curve", "curve")
-    run.log(
+    return (
         f"Note: slow-hand, solring, tapped, five-lands, missing-color and "
         f"colors play at most {len(curve.RAMP_ORDER)} ramp and "
         f"{len(curve.DRAW_ORDER)} draw cards; your deck has "

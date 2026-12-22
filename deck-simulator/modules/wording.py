@@ -1,0 +1,31 @@
+"""Small words the reports share: plurals, lists of things and counts.
+
+Typical use:
+
+    wording.plural(2, "land")                   # 2 lands
+    wording.join_words(["ramp", "lands"])       # ramp and lands
+    wording.count_word(2)                       # two
+"""
+
+# Small counts are written as words: "two 2-mana rocks", not "2 2-mana rocks".
+COUNT_WORDS = [
+    "no", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten",
+]  # fmt: skip
+
+
+def plural(count: int, word: str) -> str:
+    """Returns "1 land" or "36 lands"."""
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def join_words(words: list[str]) -> str:
+    """Joins words: "A", "A and B", "A, B and C"."""
+    if len(words) < 2:
+        return "".join(words)
+    return ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def count_word(count: int) -> str:
+    """Writes a count as a word up to ten, and as a number past it."""
+    return COUNT_WORDS[count] if count < len(COUNT_WORDS) else str(count)

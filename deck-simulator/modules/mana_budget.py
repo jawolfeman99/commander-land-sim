@@ -18,7 +18,7 @@ Typical use:
 import dataclasses
 from typing import Literal
 
-from modules import classify, health, sim_rows
+from modules import classify, health, sim_rows, whole_deck
 
 # The turn the budget is judged on, as the vital signs are.
 TURN = 8
@@ -104,7 +104,7 @@ class _Cause:
 
 
 def causes(
-    profile: classify.Profile, benchmark: sim_rows.TypicalDeck, faster: bool
+    profile: classify.Profile, benchmark: whole_deck.TypicalDeck, faster: bool
 ) -> list[str]:
     """Says what makes a deck faster, or bigger, than the benchmark deck.
 

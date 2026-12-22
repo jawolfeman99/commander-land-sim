@@ -148,7 +148,7 @@ def check_same_everywhere() -> int:
                 safe_write.read_json(path, {}) == {"new": 1},
             )
         )
-    run = sim_run.new_run(support.deck_profile(), 300, lambda _: None)
+    run = sim_run.new_run(support.deck_profile(), 300)
     schedule = run_sims._Schedule(
         run, ["landsim"], (3, 100), seeded=True, until_sure=False,
         progress=None,

@@ -5,23 +5,30 @@ import html.parser
 import re
 from collections.abc import Callable
 from typing import Any
+from unittest import mock
 
 from modules import (
     abilities,
     advice,
+    card_changes,
     charts,
     classify,
+    deck_results,
     decklist,
+    hands,
     health,
     html_report,
     legality,
+    question,
+    questions,
     result_pages,
     rule_check,
     run_sims,
     sim_rows,
     sim_tables,
-    whole_deck,
+    text_report,
 )
+from modules.questions import best_change, colors, plan, trade_offs
 from tests.checks import sims, support
 
 # When the made-up decks were checked, and the banned list's date.
@@ -239,7 +246,7 @@ def _chart_marks() -> list[tuple[str, bool]]:
     # Every swap best-change can name, with the longest cut.
     wordy = [
         f"cut your priciest spell (10 mana) for {label}"
-        for label, _ in whole_deck.ADDS
+        for label, _ in best_change.ADDS
     ]
     long_swaps = Page(
         charts.swaps("Swaps", wordy, [-1.0] * len(wordy), one_place)
@@ -338,9 +345,7 @@ def _chart_marks() -> list[tuple[str, bool]]:
 
 
 def sim_row(
-    folder: str,
-    details: sim_rows.Details | None,
-    margin: float | str = "",
+    folder: str, details: Any, margin: float | str = ""
 ) -> sim_rows.Row:
     """Returns a made-up sim row, as run_sims.run_all gives it."""
     return {
@@ -360,13 +365,13 @@ def plan_row(worth: float) -> sim_rows.Row:
     benchmark = support.game_stats(0.2)
     yours, after = benchmark.copy(), benchmark.copy()
     yours["empty_t8"], after["empty_t8"] = 0.7, 0.3
-    steps: list[sim_rows.Step] = [
+    steps: list[card_changes.Step] = [
         {"cut": {"what": "land"}, "add": "draw2", "count": 2},
         {"cut": {"what": "tapped"}, "add": "lands", "count": 2},
     ]
     return sim_row(
         "plan",
-        sim_rows.PlanDetails(
+        plan.Details(
             standard=benchmark,
             yours=yours,
             shortfall=4.0,
@@ -384,7 +389,7 @@ def colors_verdict(cost: float, margin: float) -> str:
     """Returns the verdict on lands whose colors cost this much mana."""
     yours, perfect = support.game_stats(20.0), support.game_stats(20.0)
     perfect["spent_t1_t8"] += cost
-    details = sim_rows.FixingDetails(
+    details = colors.Details(
         colors="GU",
         lands=36,
         every=1,
@@ -397,7 +402,7 @@ def colors_verdict(cost: float, margin: float) -> str:
         colors_by_turn=dict.fromkeys((2, 3, 4, 5, 6), 0.9),
     )
     row = sim_row("colors", details, margin)
-    finding = advice.verdict("colors", {"colors": row})
+    finding = colors.QUESTION.verdict_in({"colors": row})
     return finding["status"] if finding else ""
 
 
@@ -408,18 +413,33 @@ ENTRIES: list[classify.Entry] = [
 ]
 
 
-def build(rows: list[sim_rows.Row] | None, **changes: Any) -> str:
-    """Builds the report of a made-up deck whose sims gave these rows.
+def found_with(
+    rows: list[sim_rows.Row] | None, **changes: Any
+) -> deck_results.DeckResults:
+    """Returns what a check of a made-up deck found, if its sims gave these.
 
     Args:
-        rows: The sims' rows.
+        rows: The sims' rows, or None if they were skipped.
         **changes: The deck's profile entries to change.
     """
-    profile = support.deck_profile(
-        commander_names=[f"{ODD} Name"], colors="GU", **changes
+    return deck_results.DeckResults(
+        source="deck.txt",
+        short_name="deck",
+        commander=[ODD],
+        listing=decklist.Decklist([]),
+        entries=ENTRIES,
+        profile=support.deck_profile(
+            **{"commander_names": [f"{ODD} Name"], "colors": "GU"} | changes
+        ),
+        checked=rule_check.RuleCheck(100, 0, 0, [], *CHECKED),
+        legal=legality.check([ODD], {"banned": [ODD], "game_changers": []}),
+        rows=rows,
     )
-    legal = legality.check([ODD], {"banned": [ODD], "game_changers": []})
-    return html_report.build("deck", "deck.txt", rows, ENTRIES, profile, legal)
+
+
+def build(rows: list[sim_rows.Row] | None, **changes: Any) -> str:
+    """Builds the report of a made-up deck (see found_with)."""
+    return html_report.build(found_with(rows, **changes))
 
 
 def check_report() -> int:
@@ -432,9 +452,7 @@ def check_report() -> int:
     """
     empty = [sim_row(folder, None) for folder in run_sims.SIMS]
     played = list(sims.played_rows().values())
-    hand = sim_rows.StuckHandDetails(
-        keep=30.0, mulligan=28.0, stuck_t4=(0.1, 0.1)
-    )
+    hand = hands.StuckHandDetails(keep=30.0, mulligan=28.0, stuck_t4=(0.1, 0.1))
     checks: list[tuple[str, bool]] = []
     cases: list[tuple[str, list[sim_rows.Row] | None]] = [
         ("sims skipped", None),
@@ -473,19 +491,20 @@ def check_report() -> int:
     checks += _too_cheap(played)
     checks += _problem_boxes(played)
     checks += _other_pages(played)
+    checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
         ("the plan names a basic land", "basic lands (Forest)" in plan_page),
         ("a sign that's off needs work", "Needs work" in plan_page),
         ("a plan that helps little isn't made",
          'id="plan"' not in no_plan_page or "Forest)" not in no_plan_page),
-        ("a clear gain keeps", advice.keep_or_mulligan(hand, 0.4) == "Keep"),
+        ("a clear gain keeps", hands.keep_or_mulligan(hand, 0.4) == "Keep"),
         ("a gain inside its margin is too close",
-         advice.keep_or_mulligan(hand, 2.5) == "Either"),
-        ("a tiny gain is close", advice.keep_or_mulligan(
-            sim_rows.HandDetails(keep=30.0, mulligan=29.9), "") == "Either"),
-        ("a clear loss is a mulligan", advice.keep_or_mulligan(
-            sim_rows.HandDetails(keep=20.0, mulligan=29.9), 0.5)
+         hands.keep_or_mulligan(hand, 2.5) == "Either"),
+        ("a tiny gain is close", hands.keep_or_mulligan(
+            hands.HandDetails(keep=30.0, mulligan=29.9), "") == "Either"),
+        ("a clear loss is a mulligan", hands.keep_or_mulligan(
+            hands.HandDetails(keep=20.0, mulligan=29.9), 0.5)
          == "Mulligan"),
         ("colors that cost little are good enough",
          colors_verdict(0.2, 0.1) == advice.GOOD),
@@ -495,9 +514,9 @@ def check_report() -> int:
          colors_verdict(2.0, 0.1) == advice.TRY),
         ("a cost inside its margin isn't one",
          colors_verdict(2.0, 2.5) == advice.GOOD),
-        ("no verdict for an empty row", advice.findings(
-            {row["folder"]: row for row in empty}, list(run_sims.SIMS)
-        ) == []),
+        ("no verdict for an empty row", not any(
+            asked.verdict_in({row["folder"]: row for row in empty})
+            for asked in questions.QUESTIONS.values())),
     ]  # fmt: skip
     return support.tally("report", checks)
 
@@ -520,14 +539,9 @@ def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
 
     def page_of(checked: rule_check.RuleCheck, **changes: Any) -> Page:
         """Builds the page of a deck with these problems."""
-        profile = support.deck_profile(
-            commander_names=["Name"], colors="GU", **changes
-        )
-        return Page(
-            html_report.build(
-                "deck", "deck.txt", rows, ENTRIES, profile, legal, "", checked
-            )
-        )
+        found = found_with(rows, **changes)
+        found.checked, found.legal = checked, legal
+        return Page(html_report.build(found))
 
     over = page_of(
         rule_check.RuleCheck(
@@ -585,14 +599,9 @@ def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         "not_modeled": "costs 8, played as a 3-mana card that draws an extra "
         "card every turn",
     }  # fmt: skip
-    source = html_report.build(
-        "deck",
-        "deck.txt",
-        played,
-        [*ENTRIES, engine],
-        support.deck_profile(commander_names=["Name"], colors="GU"),
-        None,
-    )
+    found = found_with(played)
+    found.entries = [*ENTRIES, engine]
+    source = html_report.build(found)
     title = "What the sims play too cheaply"
     said = "Archon costs more than the sims charge for card draw"
     page, plain = Page(source), Page(build(played)).text
@@ -662,13 +671,16 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 [decklist.Line(1, "Typo", "Typo", found=False)],
             ),
         ],
+        name=ODD,
         url=ADDRESS,
     )
     skipped = sim_row("missing-color", None)
+    found, only_skipped = found_with(played), found_with([skipped])
+    found.listing = only_skipped.listing = deck
     pages = {
-        "decklist": result_pages.decklist_page(ODD, deck, when="today"),
-        "sims": result_pages.sims_page(ODD, played, ADDRESS, "today"),
-        "skipped sim": result_pages.sims_page(ODD, [skipped]),
+        "decklist": result_pages.decklist_page(found),
+        "sims": result_pages.sims_page(found),
+        "skipped sim": result_pages.sims_page(only_skipped),
     }
     checks = []
     for label, source in pages.items():
@@ -679,14 +691,14 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ]
     sims_text = Page(pages["sims"]).text
     links = {values.get("href") for _, values in Page(pages["decklist"]).tags}
-    topics = [name for group in sim_tables.TOPICS.values() for name in group]
     unsafe = result_pages.files_bar("report.html", "javascript:alert(1)")
     return [
         *checks,
         (
             "both pages say when the deck was checked",
             all(
-                "Checked today" in Page(pages[name]).text
+                "Checked December 22, 2026 at 10:50 AM"
+                in Page(pages[name]).text
                 for name in ("decklist", "sims")
             ),
         ),
@@ -712,7 +724,6 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             "no link to sims that weren't played",
             "sims.html" not in result_pages.files_bar("x", sims=False),
         ),
-        ("every sim has a topic", sorted(topics) == sorted(run_sims.SIMS)),
         (
             "every sim's question is on the sims page",
             all(
@@ -722,18 +733,83 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         (
             "every played sim has a table that fits",
             all(
-                sim_tables.tables(row)
+                (tables := asked.tables_in(found.by_folder))
                 and all(
-                    len(line) <= sim_tables.WIDTH
-                    for table in sim_tables.tables(row)
-                    for line in sim_tables.table_text(table)
+                    len(line) <= text_report.WIDTH
+                    for table in tables
+                    for line in text_report.table_text(table)
                 )
-                for row in played
+                for asked in questions.QUESTIONS.values()
             ),
         ),
         (
             "a skipped sim says why",
-            "missing-color answer" in sim_tables.row_text(skipped, {}),
+            "missing-color answer"
+            in text_report.sim_text(
+                questions.QUESTIONS["missing-color"], only_skipped.by_folder
+            ),
+        ),
+    ]
+
+
+def _new_question(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks a question no page knows of still gets its place on each.
+
+    That's what lets a new one be a file and a line in the list. The pages'
+    own orders must only name questions there are.
+    """
+    asked: question.Question[dict[str, float]] = question.Question(
+        folder="new-one",
+        text="What's new?",
+        topic="A new topic",
+        shape=dict,
+        ask=lambda run: question.Answer("played"),
+        tables=lambda details: [
+            sim_tables.Table(["", "Yours"], [["New number", "3"]])
+        ],
+        verdict=lambda details, margin, rows: advice.finding(
+            advice.TRY, "Try the new thing", "It helps."
+        ),
+        about="the new thing",
+        heading="A new heading",
+        section=lambda details, found: ["<p>A new chart</p>"],
+    )
+    row = sim_row("new-one", {"number": 3.0})
+    with mock.patch.dict(questions.QUESTIONS, {"new-one": asked}):
+        found = found_with([*played, row])
+        report = html_report.build(found)
+        sims_page = Page(result_pages.sims_page(found)).text
+        printed = text_report.sim_text(asked, found.by_folder)
+    real = questions.QUESTIONS.values()
+    return [
+        (
+            "a new question has a section, with its verdict and chart",
+            "<h2>A new heading</h2>" in report
+            and 'id="verdict-new-one"' in report
+            and "<p>A new chart</p>" in report,
+        ),
+        (
+            "and a line in the findings, linked to it",
+            'href="#verdict-new-one">A new heading' in report,
+        ),
+        (
+            "and its topic, question and table on the sims page",
+            sims_page.find("A new topic")
+            < sims_page.find("the new-one question")
+            < sims_page.find("Try the new thing")
+            < sims_page.find("New number"),
+        ),
+        (
+            "and its verdict and table in report.txt",
+            "Try the new thing. It helps." in printed
+            and "New number" in printed,
+        ),
+        (
+            "the pages' own orders only name questions there are",
+            questions.QUESTIONS.keys() >= set(result_pages.SHOWN_FIRST)
+            and {each.folder for each in real if each.about}
+            >= set(html_report.FINDINGS)
+            and {each.heading for each in real} >= set(html_report.HEADINGS),
         ),
     ]
 
@@ -744,6 +820,9 @@ def _played_page(
     """Checks a report of every sim: each section, chart and answer."""
     page = Page(source)
     meters = page.count("rect", "z-good")
+    details = trade_offs.QUESTION.details_in(
+        {row["folder"]: row for row in rows}
+    )
     return [
         (f"the section {heading!r}", f">{heading}</h2>" in source)
         for heading in (
@@ -780,11 +859,7 @@ def _played_page(
             "each way to push the deck says what it gives up",
             source.count("<strong>Worse:</strong>")
             == source.count("<strong>Better:</strong>")
-            == len(
-                sim_rows.details_of({row["folder"]: row for row in rows})[
-                    "trade-offs"
-                ]["ways"]
-            ),
+            == len(details["ways"] if details else []),
         ),
         (
             "every line chart has a table of its numbers",

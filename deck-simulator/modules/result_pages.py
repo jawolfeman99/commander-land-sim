@@ -7,17 +7,21 @@ folder.
 
 Typical use:
 
-    page = result_pages.decklist_page("Atraxa", deck)
-    page = result_pages.sims_page("Atraxa", rows)
+    page = result_pages.decklist_page(found)
+    page = result_pages.sims_page(found)
 """
 
 import html
+from typing import Any
 
 from modules import (
-    advice,
     classify,
+    deck_results,
     decklist,
     page_shell,
+    question,
+    questions,
+    rule_check,
     scryfall,
     sim_rows,
     sim_tables,
@@ -25,6 +29,24 @@ from modules import (
 
 REPORT, DECKLIST, SIMS = "report.html", "decklist.html", "sims.html"
 LIST_FILE, TEXT_FILE = "decklist.txt", "report.txt"
+# The sims page's own order, where it isn't the order the sims run in. Each
+# topic comes where its first question does; a new question goes at the end of
+# its topic.
+SHOWN_FIRST = [
+    "your-deck",
+    "plan",
+    "trade-offs",
+    "best-change",
+    "land-sweep",
+    "curve",
+    "landsim",
+    "tapped",
+    "colors",
+    "bonus-04",
+    "ramp",
+    "card-draw",
+    "bonus-01",
+]
 # Each kind the sims know, in words: (its name, what a card of it does in the
 # sims, the color of its tag).
 KINDS = {
@@ -96,9 +118,10 @@ def files_bar(here: str, url: str = "", sims: bool = True) -> str:
     return f"<nav>{''.join(links)}</nav>"
 
 
-def _checked(when: str) -> list[str]:
+def _checked(found: deck_results.DeckResults) -> str:
     """Returns the line that says when the deck was checked."""
-    return [f'<p class="sub">Checked {html.escape(when)}</p>'] if when else []
+    when = rule_check.time_words(found.checked.when)
+    return f'<p class="sub">Checked {html.escape(when)}</p>'
 
 
 def _cells(tag: str, line: list[str], numbers: int) -> str:
@@ -238,25 +261,17 @@ def _by_kind(deck: decklist.Decklist) -> list[str]:
     return parts
 
 
-def decklist_page(
-    title: str, deck: decklist.Decklist, sims: bool = True, when: str = ""
-) -> str:
-    """Builds decklist.html.
-
-    Args:
-        title: The deck's or its commander's name.
-        deck: The deck in groups.
-        sims: Whether there's a sims page to link to.
-        when: When the deck was checked, in words.
-    """
+def decklist_page(found: deck_results.DeckResults) -> str:
+    """Builds decklist.html, from what a check found."""
+    deck = found.listing
     return "\n".join(
         [
-            *page_shell.head(f"Decklist: {title}"),
-            f"<h1>Decklist: {html.escape(title)}</h1>",
+            *page_shell.head(f"Decklist: {found.title}"),
+            f"<h1>Decklist: {html.escape(found.title)}</h1>",
             f'<p class="sub">{deck.count} cards, by card type, cheapest '
             "first. Click a card to see it on Scryfall.</p>",
-            *_checked(when),
-            files_bar(DECKLIST, deck.url, sims),
+            _checked(found),
+            files_bar(DECKLIST, deck.url, found.rows is not None),
             *_by_type(deck),
             *_by_kind(deck),
             "</body>",
@@ -266,45 +281,37 @@ def decklist_page(
     )
 
 
-def _sim(row: sim_rows.Row, rows: sim_rows.Rows) -> list[str]:
-    """Returns one sim's question, verdict and numbers."""
+def _sim(asked: question.Question[Any], rows: sim_rows.Rows) -> list[str]:
+    """Returns one question's box: what it asks, its verdict, its numbers."""
+    row = rows[asked.folder]
     parts = [
         f'<div class="sim"><h3>{html.escape(sim_tables.plain(row["question"]))}'
         "</h3>"
     ]
-    finding = advice.verdict(row["folder"], rows)
+    finding = asked.verdict_in(rows)
     if finding:
         parts.append(page_shell.finding(finding))
-    tables = sim_tables.tables(row)
+    tables = asked.tables_in(rows)
     if not tables:
         answer = sim_tables.plain(row["answer"])
         parts.append(f"<p>{html.escape(answer[:1].upper() + answer[1:])}</p>")
     for table in tables:
-        numbers = 1 if table.head[0] != "Plan" else len(table.head)
+        numbers = len(table.head) if table.words else 1
         parts += _table(table.head, table.lines, numbers)
-    key = sim_tables.key_number(row)
+    key = asked.key_number_in(rows)
     if key:
         parts.append(f'<p class="note">{html.escape(key)}</p>')
     return [*parts, "</div>"]
 
 
-def sims_page(
-    title: str, rows: list[sim_rows.Row], url: str = "", when: str = ""
-) -> str:
-    """Builds sims.html.
-
-    Args:
-        title: The deck's or its commander's name.
-        rows: The sims' rows from run_sims.run_all.
-        url: The deck's page on a deck site, or "".
-        when: When the deck was checked, in words.
-    """
-    by_folder = {row["folder"]: row for row in rows}
+def sims_page(found: deck_results.DeckResults) -> str:
+    """Builds sims.html, from what a check found."""
+    rows = found.by_folder
     parts = [
-        *page_shell.head(f"Every sim's numbers: {title}"),
-        f"<h1>Every sim's numbers: {html.escape(title)}</h1>",
-        *_checked(when),
-        files_bar(SIMS, url),
+        *page_shell.head(f"Every sim's numbers: {found.title}"),
+        f"<h1>Every sim's numbers: {html.escape(found.title)}</h1>",
+        _checked(found),
+        files_bar(SIMS, found.listing.url),
         "<p>Each box is one question the sims played your deck to answer: "
         "the short answer, then the numbers behind it. Your deck is always "
         "next to something: the benchmark deck (the videos' standard "
@@ -313,10 +320,12 @@ def sims_page(
         "the games are random, so the real number is very likely within "
         "that much of the one shown.</p>",
     ]
-    for topic, folders in sim_tables.TOPICS.items():
-        found = [by_folder[name] for name in folders if name in by_folder]
-        if found:
-            parts.append(f"<h2>{html.escape(topic)}</h2>")
-        for row in found:
-            parts += _sim(row, by_folder)
+    topics: dict[str, list[question.Question[Any]]] = {}
+    for asked in questions.in_order(SHOWN_FIRST, questions.QUESTIONS.values()):
+        if asked.folder in rows:
+            topics.setdefault(asked.topic, []).append(asked)
+    for topic, answered in topics.items():
+        parts.append(f"<h2>{html.escape(topic)}</h2>")
+        for asked in answered:
+            parts += _sim(asked, rows)
     return "\n".join([*parts, "</body>", "</html>", ""])

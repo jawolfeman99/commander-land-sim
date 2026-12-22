@@ -1,0 +1,441 @@
+"""plan: which few card changes bring your deck closest to healthy?
+
+Every plan of up to 4 card changes the deck can make is played whole, on the
+same shuffles as your deck, and judged by health.shortfall: how far the deck's
+five vital signs are past healthy, next to the typical deck with your
+commander. The value is how much of the shortfall the best plan closes; like
+best-change, picking the best of many adds a little luck to it.
+
+A plan that adds big spells must also spend at least as much mana by turn 8 as
+your deck does: a hand that's never empty because you can't cast what's in it
+isn't an improvement.
+
+A question's calls mustn't depend on their results (see sim_run), so it plays
+every plan and picks at the end.
+"""
+
+import html
+import itertools
+from typing import TypedDict
+
+from modules import (
+    advice,
+    card_changes,
+    deck_results,
+    health,
+    page_shell,
+    question,
+    rule_check,
+    sim_rows,
+    sim_run,
+    sim_tables,
+    whole_deck,
+)
+
+# Each change is tried with this many cards, and two changes of PAIR cards
+# each together. The answer lists this many plans, and calls one worth making
+# when it closes this much of the shortfall (health.shortfall).
+SIZES = (2, 4)
+PAIR = 2
+SHOWN = 3
+WORTH = 0.3
+# A change a plan may make: what goes, and what comes in.
+Move = tuple[card_changes.Cut, card_changes.AddKind]
+
+
+class Plan(TypedDict):
+    """A plan the sims played.
+
+    Attributes:
+        steps: Its changes.
+        cards: How many cards it changes.
+        shortfall: How far from healthy it leaves the deck
+            (health.shortfall).
+        result: How the changed deck plays.
+    """
+
+    steps: list[card_changes.Step]
+    cards: int
+    shortfall: float
+    result: sim_rows.GameStats
+
+
+class Details(TypedDict):
+    """The plans that bring the deck closest to healthy.
+
+    Attributes:
+        standard: How the typical deck plays.
+        yours: How your deck plays.
+        shortfall: How far from healthy your deck is.
+        worth: How much of it a plan must close to be recommended.
+        most_cards: The most cards any plan changes.
+        plans: The best few, best first.
+        tried: How many were played.
+    """
+
+    standard: sim_rows.GameStats
+    yours: sim_rows.GameStats
+    shortfall: float
+    worth: float
+    most_cards: int
+    plans: list[Plan]
+    tried: int
+
+
+def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
+    """Returns the changes a plan may make, each one card at a time.
+
+    Only changes the deck can make are listed: a cut the deck has cards
+    for, green ramp in a green deck.
+    """
+    deck = run.deck
+    spells = {cost: n for cost, n in (run.spell_curve or {}).items() if n}
+    ramp = {kind: n for kind, n in run.ramp_counts(sim).items() if n}
+    ramp.pop(sim.SOL, None)
+    cuts: dict[str, card_changes.Cut] = {}
+    # The engine's tapped lands and fetches are separate groups; a land cut
+    # takes a plain untapped land.
+    if deck["lands"] > deck["tapped"] + deck["fetches"]:
+        cuts["land"] = {"what": "land"}
+    if deck["tapped"] >= PAIR:
+        cuts["tapped"] = {"what": "tapped"}
+    if ramp:
+        kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))
+        cuts["ramp"] = {"what": "ramp", "kind": kind}
+    if spells:
+        by_count = sorted(spells, key=lambda mv: (-spells[mv], mv))
+        cuts["common"] = {"what": "spell", "cost": by_count[0]}
+        cheap = [mv for mv in by_count if mv <= card_changes.CHEAP]
+        if cheap:
+            cuts["cheap"] = {"what": "spell", "cost": cheap[0]}
+        priciest = max(spells)
+        if priciest >= card_changes.PRICEY:
+            cuts["priciest"] = {"what": "spell", "cost": priciest}
+    green = "G" in (deck.get("colors") or "")
+    pairs: list[tuple[str, card_changes.AddKind]] = [
+        ("land", "draw2"),
+        ("land", "engine"),
+        ("ramp", "engine"),
+        ("common", "engine"),
+        ("priciest", "spell"),
+        ("tapped", "lands"),
+        ("common", "lands"),
+        ("common", "rock"),
+        ("cheap", "big"),
+        ("ramp", "big"),
+    ]
+    if green:
+        pairs.append(("common", "dork"))
+    return [(cuts[cut], add) for cut, add in pairs if cut in cuts]
+
+
+def combinations(possible: list[Move]) -> list[list[card_changes.Step]]:
+    """Returns every plan to try: each move alone, and every two together."""
+    plans = [[_step(move, size)] for move in possible for size in SIZES]
+    for first, second in itertools.combinations(possible, 2):
+        # Cutting a land to add a land undoes itself, and so does cutting big
+        # spells to add big ones.
+        undoes = (
+            (first[1] == "lands" and second[0]["what"] == "land")
+            or (second[1] == "lands" and first[0]["what"] == "land")
+            or {first[1], second[1]} == {"spell", "big"}
+        )
+        if not undoes:
+            plans.append([_step(first, PAIR), _step(second, PAIR)])
+    return plans
+
+
+def _step(move: Move, count: int) -> card_changes.Step:
+    """Returns a move made with this many cards."""
+    return {"cut": move[0], "add": move[1], "count": count}
+
+
+def gets_stuck(
+    steps: list[card_changes.Step],
+    result: sim_rows.GameStats,
+    yours: sim_rows.GameStats,
+) -> bool:
+    """Says whether a plan's big spells sit in hand, too pricey to cast."""
+    return (
+        any(step["add"] == "big" for step in steps)
+        and result["spent_t1_t8"] < yours["spent_t1_t8"]
+    )
+
+
+def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
+    """Plays every plan from combinations(), and picks the healthiest."""
+    sim = run.load("curve", "curve")
+    standard = whole_deck.play_typical(run, sim)
+    yours = whole_deck.play(run, sim)
+    shortfall = health.shortfall(yours, standard)
+    tried: list[Plan] = []
+    stuck = 0
+    for steps in combinations(moves(run, sim)):
+        changed = card_changes.changes(run, sim, steps)
+        if changed is None:
+            continue
+        result = whole_deck.play(run, sim, changed)
+        if gets_stuck(steps, result, yours):
+            stuck += 1
+            continue
+        tried.append(
+            {
+                "steps": steps,
+                "cards": sum(step["count"] for step in steps),
+                "shortfall": health.shortfall(result, standard),
+                "result": result,
+            }
+        )
+    # The healthiest plan; of plans about as healthy, the fewest cards.
+    tried.sort(
+        key=lambda plan: (
+            round(plan["shortfall"], 1),
+            plan["cards"],
+            -plan["result"]["spent_t1_t8"],
+        )
+    )
+    best = tried[:SHOWN]
+    healthy = sum(
+        status == health.HEALTHY
+        for _, status in health.statuses(yours, standard)
+    )
+    return question.Answer(
+        f"your deck: {healthy} of {len(health.SIGNS)} vital signs healthy "
+        f"(shortfall {shortfall:.2f}); "
+        + "; ".join(
+            " and ".join(
+                f"cut {step['count']} {card_changes.cut_name(step['cut'])} "
+                f"for {step['add']}"
+                for step in plan["steps"]
+            )
+            + f": shortfall {plan['shortfall']:.2f}"
+            for plan in best
+        )
+        + f" ({len(tried) + stuck} plans tried)",
+        value=shortfall - best[0]["shortfall"] if best else 0.0,
+        value_label="shortfall from healthy, your deck minus the best plan",
+        details=Details(
+            standard=standard,
+            yours=yours,
+            shortfall=shortfall,
+            worth=WORTH,
+            most_cards=max(*SIZES, 2 * PAIR),
+            plans=best,
+            tried=len(tried) + stuck,
+        ),
+        question="What few changes make your deck healthiest (its vital signs "
+        "next to the videos' typical deck)?",
+    )
+
+
+def _tables(details: Details) -> list[sim_tables.Table]:
+    """The best plans, and the vital signs each one leaves."""
+    changes = []
+    for number, best in enumerate(details["plans"], start=1):
+        words = ", and ".join(card_changes.short_step(s) for s in best["steps"])
+        changes.append([f"Plan {number}", f"Swap {words}"])
+    decks = [
+        ("Your deck now", details["yours"]),
+        *(
+            (name, best["result"])
+            for (name, _), best in zip(changes, details["plans"], strict=True)
+        ),
+        ("Benchmark deck", details["standard"]),
+    ]
+    return [
+        sim_tables.Table(["Plan", "What it changes"], changes, words=True),
+        sim_tables.signs(decks),
+    ]
+
+
+def recommended(rows: sim_rows.Rows) -> Plan | None:
+    """Returns the plan worth making, or None if none helps enough."""
+    details = QUESTION.details_in(rows)
+    if not details or not details["plans"]:
+        return None
+    best = details["plans"][0]
+    if details["shortfall"] - best["shortfall"] < details["worth"]:
+        return None
+    return best
+
+
+def section(found: deck_results.DeckResults) -> list[str]:
+    """Returns "What to change": the tested plan, step by step."""
+    details = QUESTION.details_in(found.by_folder)
+    if not details:
+        return []
+    yours, benchmark = details["yours"], details["standard"]
+    best = recommended(found.by_folder)
+    parts = [
+        '<h2 id="plan">What to change</h2>',
+        *_size_first(found.checked, best is not None),
+    ]
+    if not details["tried"]:
+        return [
+            *parts,
+            "<p>The sims couldn't try any changes on this deck, so there's "
+            "no plan. The health section above says what usually helps each "
+            "vital sign.</p>",
+        ]
+    if best is None:
+        return [*parts, _no_plan(details, found.checked)]
+    parts += [
+        "<p>The sims tried "
+        f"{details['tried']} small changes to your deck (up to "
+        f"{details['most_cards']} cards each) and played every one. This one "
+        "brought your vital signs closest to healthy:</p>",
+        *_warning(found.missed),
+        '<ol class="plan">',
+        *(
+            f"<li>{html.escape(_step_words(steps, found))}</li>"
+            for steps in _merged(best["steps"])
+        ),
+        "</ol>",
+        '<p class="note">The sims see a card\u2019s cost and kind, not what '
+        "it does in your games, so pick the cards to cut yourself: keep "
+        "the ones your deck is built around. Make the change, then check "
+        "the deck again.</p>",
+        "<h3>What the plan does</h3>",
+    ]
+    after = best["result"]
+    table_rows = []
+    for sign in health.SIGNS:
+        cells = [health.measured(sign)]
+        for values in (yours, after):
+            status = health.status(sign, values[sign.key], benchmark[sign.key])
+            icon, word = health.STATUS_LABELS[status]
+            cells.append(
+                f"{health.show(sign, values[sign.key])} ({icon} {word})"
+            )
+        cells.append(health.show(sign, benchmark[sign.key]))
+        table_rows.append(cells)
+    table_rows.append(
+        [
+            "Mana spent by turn 8 (higher is better)",
+            f"{yours['spent_t1_t8']:.1f}",
+            f"{after['spent_t1_t8']:.1f}",
+            f"{benchmark['spent_t1_t8']:.1f}",
+        ]
+    )
+    parts.append(
+        page_shell.table(
+            ["Vital sign", "Your deck now", "With the plan", "Benchmark"],
+            table_rows,
+        )
+    )
+    others = details["plans"][1:]
+    if others:
+        parts += [
+            '<p class="note">Other changes that work about as well: '
+            + "; ".join(
+                html.escape(
+                    ", and ".join(
+                        card_changes.short_step(s) for s in p["steps"]
+                    )
+                )
+                for p in others
+            )
+            + ".</p>"
+        ]
+    return parts
+
+
+def _size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
+    """Returns the step before the plan: get the deck to 100 cards."""
+    if not checked.extra:
+        return []
+    cards = rule_check.cards_word(abs(checked.extra))
+    step = f"cut {cards}" if checked.extra > 0 else f"add {cards}"
+    swaps = (
+        " The changes below swap one card for another, so they won't fix that."
+        if has_plan
+        else ""
+    )
+    return [
+        f"<p><strong>First, {step}</strong> to get to "
+        f"{rule_check.DECK_SIZE}: your list has {checked.size}.{swaps}</p>"
+    ]
+
+
+def _no_plan(details: Details, checked: rule_check.RuleCheck) -> str:
+    """Says why no plan is recommended."""
+    signs = health.statuses(details["yours"], details["standard"])
+    if all(status == health.HEALTHY for _, status in signs):
+        nothing = "Nothing else" if checked.extra else "Nothing"
+        return (
+            f"<p>{nothing}: every vital sign is healthy. Of "
+            f"{details['tried']} small changes the sims tried, none "
+            "made your deck clearly smoother.</p>"
+        )
+    return (
+        f"<p>The sims tried {details['tried']} changes of up to "
+        f"{details['most_cards']} cards, and none helped enough to "
+        "recommend. What's off may come from cards the sims can't see "
+        '(see <a href="#checks">Card checks</a>), or need a bigger '
+        "rebuild. The health section above says what usually helps "
+        "each vital sign.</p>"
+    )
+
+
+def _warning(missed: list[str]) -> list[str]:
+    """Returns the box saying the plan may be off, and why, or nothing."""
+    if not missed:
+        return []
+    return [
+        page_shell.finding(
+            {
+                "status": advice.LOOK,
+                "title": "This plan may be off for your commander",
+                "text": ". ".join(missed) + ". Weigh the plan against how "
+                "your games really go.",
+            }
+        )
+    ]
+
+
+def _merged(steps: list[card_changes.Step]) -> list[list[card_changes.Step]]:
+    """Groups a plan's steps by what they cut, so each cut is said once."""
+    groups: dict[str, list[card_changes.Step]] = {}
+    for step in steps:
+        key = repr(sorted(step["cut"].items()))
+        groups.setdefault(key, []).append(step)
+    return list(groups.values())
+
+
+def _step_words(
+    steps: list[card_changes.Step], found: deck_results.DeckResults
+) -> str:
+    """Says one cut of a plan with real card names, and what replaces it.
+
+    Args:
+        steps: The plan's steps that cut the same cards (see _merged).
+        found: The check, for the cards' names and the deck's colors.
+    """
+    cut = steps[0]["cut"]
+    count = sum(step["count"] for step in steps)
+    gone = card_changes.cut_words(cut, count, found.entries)
+    if cut["what"] == "tapped":
+        return f"Swap {gone} for lands that come in untapped, like basic lands."
+    have = {str(entry["name"]).lower() for entry in found.entries}
+    colors = found.profile.get("colors", "")
+    added = [
+        card_changes.add_words(step["add"], step["count"], colors, have)
+        for step in steps
+    ]
+    return (
+        f"Cut {gone}. In {'its' if count == 1 else 'their'} place, add "
+        + "; and ".join(added)
+        + "."
+    )
+
+
+QUESTION = question.Question(
+    folder="plan",
+    text="What few changes make your deck healthiest?",
+    topic="Your whole deck",
+    shape=Details,
+    ask=_ask,
+    tables=_tables,
+    shows_value=False,
+    share=card_changes.SHARE,
+)

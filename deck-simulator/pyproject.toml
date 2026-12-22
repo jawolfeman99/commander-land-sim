@@ -37,7 +37,7 @@ commander-sim = "analyze:main"
 
 [tool.setuptools]
 py-modules = ["analyze"]
-packages = ["modules"]
+packages = ["modules", "modules.questions"]
 
 [tool.ruff]
 line-length = 80                 # Google: 80 characters

@@ -28,15 +28,16 @@ import dataclasses
 import json
 import os
 import platform
-import typing
 from collections.abc import Mapping, Sequence
 from typing import Any
 
 from modules import (
     classify,
+    deck_results,
     decklist,
     html_report,
     legality,
+    questions,
     result_pages,
     rule_check,
     scryfall,
@@ -70,45 +71,9 @@ class LoadError(ValueError):
     """A folder whose results can't be read back; it says why."""
 
 
-@dataclasses.dataclass
-class DeckResults:
-    """Everything one check of a deck found: what its pages are drawn from.
-
-    Attributes:
-        source: The deck's file or link, or "pasted list".
-        short_name: What to call a deck with no name and no commander.
-        commander: The commander name(s) as listed.
-        listing: The deck by card type, with its own name and address.
-        entries: How the sims count each card (classify.build).
-        profile: The deck's counts, as the sims play it.
-        checked: The rules it breaks (rule_check.check).
-        legal: Its banned cards and bracket, or None without the lists.
-        rows: Each sim's row (run_sims.run_all), or None if none were run.
-    """
-
-    source: str
-    short_name: str
-    commander: list[str]
-    listing: decklist.Decklist
-    entries: list[classify.Entry]
-    profile: classify.Profile
-    checked: rule_check.RuleCheck
-    legal: legality.Result | None
-    rows: list[sim_rows.Row] | None = None
-
-    @property
-    def title(self) -> str:
-        """Names the deck: its own name, its commander's or its file's."""
-        return (
-            self.listing.name
-            or " and ".join(self.profile.get("commander_names", []))
-            or self.short_name
-        )
-
-
 def save_deck(
     folder: str,
-    found: DeckResults,
+    found: deck_results.DeckResults,
     cards: Mapping[str, scryfall.Card],
     as_given: str = "",
     options: Sequence[str] = (),
@@ -176,7 +141,7 @@ def _group_data(group: decklist.Group) -> dict[str, Any]:
     }
 
 
-def _write_decklist(folder: str, found: DeckResults) -> None:
+def _write_decklist(folder: str, found: deck_results.DeckResults) -> None:
     """Writes decklist.txt, the deck by card type."""
     path = os.path.join(folder, result_pages.LIST_FILE)
     # With --out, the results can go in the folder the list itself is in.
@@ -229,7 +194,9 @@ def _errors_text(failed: list[sim_rows.Row]) -> str:
     return "\n\n".join(parts)
 
 
-def save_text(folder: str, found: DeckResults, lines: list[str]) -> None:
+def save_text(
+    folder: str, found: deck_results.DeckResults, lines: list[str]
+) -> None:
     """Saves report.txt: the lines printed on screen, under the deck's name."""
     heading = f"DECK CHECK: {found.title}"
     write_text(
@@ -238,38 +205,24 @@ def save_text(folder: str, found: DeckResults, lines: list[str]) -> None:
     )
 
 
-def write_pages(folder: str, found: DeckResults) -> list[str]:
+def write_pages(folder: str, found: deck_results.DeckResults) -> list[str]:
     """Draws report.html, decklist.html and, if they were run, sims.html.
 
     Returns:
         The names of the pages written.
     """
-    when = rule_check.time_words(found.checked.when)
     pages = {
-        result_pages.REPORT: html_report.build(
-            found.short_name,
-            found.source,
-            found.rows,
-            found.entries,
-            found.profile,
-            found.legal,
-            found.listing.url,
-            found.checked,
-        ),
-        result_pages.DECKLIST: result_pages.decklist_page(
-            found.title, found.listing, sims=found.rows is not None, when=when
-        ),
+        result_pages.REPORT: html_report.build(found),
+        result_pages.DECKLIST: result_pages.decklist_page(found),
     }
     if found.rows is not None:
-        pages[result_pages.SIMS] = result_pages.sims_page(
-            found.title, found.rows, found.listing.url, when
-        )
+        pages[result_pages.SIMS] = result_pages.sims_page(found)
     for name, page in pages.items():
         write_text(os.path.join(folder, name), page)
     return list(pages)
 
 
-def load(folder: str) -> DeckResults:
+def load(folder: str) -> deck_results.DeckResults:
     """Reads back what a check saved.
 
     Raises:
@@ -302,7 +255,7 @@ def _read(folder: str, name: str) -> Any:
         return json.load(data)
 
 
-def _restored(deck: dict[str, Any], rows: Any) -> DeckResults:
+def _restored(deck: dict[str, Any], rows: Any) -> deck_results.DeckResults:
     """Turns deck.json and sims.json back into what was saved."""
     entries = [
         {key: value for key, value in card.items() if key != "card"}
@@ -310,7 +263,7 @@ def _restored(deck: dict[str, Any], rows: Any) -> DeckResults:
     ]
     groups = typed_json.restore(deck["groups"], list[decklist.Group], "groups")
     sorting = {entry["listed_as"]: entry for entry in entries}
-    return DeckResults(
+    return deck_results.DeckResults(
         source=deck["decklist"],
         short_name=deck["short_name"],
         commander=deck["commander"],
@@ -340,18 +293,25 @@ def _restored(deck: dict[str, Any], rows: Any) -> DeckResults:
         legal=typed_json.restore(
             deck["legality"], legality.Result | None, "legality"
         ),
-        rows=None if rows is None else [_restored_row(row) for row in rows],
+        rows=None
+        if rows is None
+        else [
+            _restored_row(row)
+            for row in rows
+            # An older version may have asked something this one doesn't.
+            if row["folder"] in questions.QUESTIONS
+        ],
     )
 
 
 def _restored_row(data: dict[str, Any]) -> sim_rows.Row:
-    """Reads a sim's row back, its details by its own sim's class."""
+    """Reads a sim's row back, its details by its own question's class."""
     folder = data["folder"]
     row: sim_rows.Row = typed_json.restore(
         data | {"details": None}, sim_rows.Row, folder
     )
     if data["details"] is not None:
-        shape = typing.get_type_hints(sim_rows.AllDetails)[folder]
+        shape = questions.QUESTIONS[folder].shape
         row["details"] = typed_json.restore(data["details"], shape, folder)
     return row
 

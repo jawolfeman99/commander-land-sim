@@ -68,16 +68,16 @@ from `slow-hand/slowhand.py`, and `colors/fixing.py` (episode 11) plays its game
 `missing-color/colorsim.py`. These folders must stay side by side. `missing-color/colorsim.py` replays `curve.play` with
 real colored mana (`check_same.py` proves it plays the same games with colors off); `web/sim.js` is a JavaScript port
 of `curve.py` (`check_against_python.js`, needs Node), so a `curve.py` change that alters default games breaks both.
-`analyze.py`'s first three rows (`your-deck`, `land-sweep` and `best-change` in `modules/whole_deck.py`) play the deck
+`analyze.py`'s first three questions (`your-deck`, `land-sweep` and `best-change` in `modules/questions/`) play the deck
 itself on the curve engine (`deck_test(tapped=, fetches=)`): next to the videos' typical deck, with 3 fewer to 3 more
-lands, and with every one-card swap in `whole_deck.ADDS` (the best swap's gain is its value; picking the best of many
-adds a little luck). The `plan` row (`modules/plans.py`) plays every plan of up to 4 card changes (`plans.combinations`) and keeps the one with the
+lands, and with every one-card swap in `best_change.ADDS` (the best swap's gain is its value; picking the best of many
+adds a little luck). The `plan` question plays every plan of up to 4 card changes (`plan.combinations`) and keeps the one with the
 least `health.shortfall`: how far the five vital signs in `modules/health.py` are past healthy, next to the typical
-deck with the same commander. A runner's calls must not depend on its results (batches are replayed), so the
+deck with the same commander. A question's calls must not depend on their results (batches are replayed), so the
 plan plays every candidate and picks at the end; it plays a quarter of the games (`Question.share`). A plan that adds
-`plans.BIG`-mana spells is dropped if the deck then spends less mana by turn 8 (`plans.gets_stuck`): an empty-hand rate that
-falls because cards can't be cast isn't better. The `trade-offs` row (`modules/trade_offs.py`) judges nothing: it swaps 4 cards
-for bigger spells, cheaper ones or lands, and `health.trade_words` says what each gains and gives up (the page's "Room to play
+`card_changes.BIG`-mana spells is dropped if the deck then spends less mana by turn 8 (`plan.gets_stuck`): an empty-hand rate that
+falls because cards can't be cast isn't better. The `trade-offs` question judges nothing: it swaps 4 cards
+for bigger spells, cheaper ones or lands, and `trade_offs.trade_words` says what each gains and gives up (the page's "Room to play
 with"). `modules/mana_budget.py` (the page's "Fast or big?") reads `need_by_turn` and `had_by_turn`, which every whole-deck play
 asks `curve.deck_test(mana_budget=True)` for: what the commander and every card drawn cost, and all the mana there was. Each sign's margins and wording are in `health.SIGNS`; `check.py trade-offs` checks the README's table of the margins against it. `ARCHITECTURE.md` is the guide for human readers; keep it in step with big changes. `check-decks.bat` (Windows,
 CRLF, `.gitattributes`) and `check-decks.command` (Mac/Linux, executable) are the README's double-click start: they
@@ -120,36 +120,37 @@ which go next to it); analyze.py checks them one after another, and one that fai
 `modules/decklinks.py` turns a public Archidekt deck's link into a list (its JSON API; the commander is the
 "premier" category, which owners rename; other sites' links get export instructions, since Moxfield and the rest
 offer no API), `modules/html_report.py` writes `report.html` (one self-contained page, no scripts: a short answer,
-the vital signs and the tested plan with real card names from `modules/health.py`, plain-language verdicts
-from `modules/advice.py` and inline SVG charts from `modules/charts.py`, all fed by each row's `details`, which
-`sims.csv` leaves out; `modules/sim_rows.py` types every sim's), and `modules/result_pages.py` the pages it links to:
+the vital signs (`modules/health.py`) and the tested plan with real card names, then each question's verdict in plain
+language and its inline SVG charts (`modules/charts.py`), all from its row's `details`, which `sims.csv` leaves out), and `modules/result_pages.py` the pages it links to:
 `decklist.html` (the deck by card type from `modules/decklist.py`, which also writes `decklist.txt`: it must read back as
-the same deck, `check.py decklists`; then how the sims count each card; names link to `scryfall.card_page`, an exact-name search) and `sims.html` (each sim's verdict and
-`modules/sim_tables.py`'s tables, which the screen and `report.txt` show too). `modules/page_shell.py` holds the pages'
+the same deck, `check.py decklists`; then how the sims count each card; names link to `scryfall.card_page`, an exact-name search) and `sims.html` (each question's verdict
+and tables, which the screen and `report.txt` show too, laid out by `modules/text_report.py`). `modules/page_shell.py` holds the pages'
 style. `modules/results.py` saves a whole check in the results folder's `data/` (`DeckResults`: `deck.json`, `sims.json`, and
 `errors.txt` with a failed sim's traceback) and reads it back by type (`modules/typed_json.py`), which is what `--redraw`
 draws from: anything new a page shows must be saved there too (`check.py results`). A web address on a line of its own in a list is the deck's
 `url` (`deckfile.WEB_ADDRESS`), linked from every page,
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), the sorter sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and
-`modules/run_sims.py` lists the questions (`QUESTIONS`, in the report's order) and plays them. A `sim_run.Question` is
-a folder, its question, the runner that plays it, and what it needs of a deck; the runners are in `whole_deck.py`,
-`plans.py` and `trade_offs.py` (your deck as it is), `video_decks.py` (the videos about whole games) and `video_hands.py` (the ones about an
-opening hand), and each loads its sim from its own file by path. `batch_math.py` has the averages and margins of error.
+`modules/run_sims.py` plays the questions in `questions.QUESTIONS` (`modules/questions/__init__.py`, in the report's order). Each
+question is one file in `modules/questions/`, named after its folder (`land_sweep.py`), with all there is to it: its
+`Details` (a TypedDict of the numbers it saves), `_ask` (plays the deck, loading its sim by path), `_verdict`, `_tables` and
+`_section` (its part of the report), tied together by the `QUESTION` at the end (`question.Question`). What several share
+is in `modules/`: `whole_deck.py` (plays your deck), `card_changes.py` (swaps, and their words), `hands.py` (keep or
+mulligan), `deck_colors.py`, `sim_tables.py` and `advice.py`. `batch_math.py` has the averages and margins of error.
 The sorter is split by
 what it reads, and each module uses only those before it: `cardtext` (a card's text in one form: no reminder text,
 its name as "this"; numbers, faces, mana values), `land_cards`, `ramp_cards` and `draw_cards` (the rules for each
 kind), `cardsort` (`classify_card`, kinds, overrides), `notes` (what the sims don't play), `commanders` (the command
 zone and pairings), `abilities` (what commanders do) and `deckbuilding` (colors, copies, legality); `classify.build`
 sorts a deck through them into the profile the sims read (`classify.SORTER` lists them). `run_all` splits each sim's
-games into batches (`--batches`, default 10, seeds 1, 2, ...) and plays every batch on its own core; each runner
-loads its sim with `run.load()`, a stand-in that records each batch's results so the runner can replay them,
+games into batches (`--batches`, default 10, seeds 1, 2, ...) and plays every batch on its own core; each question
+loads its sim with `run.load()`, a stand-in that records each batch's results so the question can be asked again with them,
 averaged for the answer and per batch for the 95% margin of error on its row's `value` (`value_label` says what
 it measures). `--batches 1` is the single seed-1 run and reproduces the earlier output exactly; `--until-sure`
 adds rounds of batches until a sim's margin is under a tenth of its value. Most time goes to `curve.play` and
 `missing-color/colorsim.py`'s payment search (profile with `python -m cProfile -s cumtime analyze.py ...`). A new episode folder should
-get a runner and its `Question` in `video_decks.py` or `video_hands.py`, a details class in `sim_rows.py`, a table and topic in `sim_tables.py` and a line in
-`run_sims.QUESTIONS`; `check.py rows` checks it fills in what its class promises. The deck's own spell curve reaches the sims through a defaulted
+get a file in `modules/questions/` and a line in its list: the screen, the pages and the saved numbers pick it up from there
+(`check.py report` proves it with a made-up one), and `check.py rows` checks it's listed and fills in what its class promises. The deck's own spell curve reaches the sims through a defaulted
 `curve=` option on `deck_test` (ramp, card-draw, tapped, bonus-01, bonus-04); without it they use their typical curve,
 as in the videos. The commander's own ability works the same way: `abilities.commander_ability` sorts the commander
 like any card into `{"draws", "mana", "cast_draw"}`, and a defaulted `cmdr_ability=` on `play` (curve, card-draw,
@@ -162,7 +163,7 @@ each on its own and `cmdr_turn` is the turn both are out, so no episode's signat
 `abilities.cast_order` decides which commander is which (costlier first, a commander before its Background at the same
 cost). The missing-color sim casts a pair the same way through an opt-in `partner=(cost, colors)` on `colorsim.play`
 and `missingcolor.hand_test` (with `cmdr_colors=`). One commander or two, each pays its own colored cost, from the
-profile's `commander_pips` (in cast order; `video_hands.commander_cost` reads it for this sim and the `colors`
+profile's `commander_pips` (in cast order; `deck_colors.commander_cost` reads it for this sim and the `colors`
 question). What a commander does that the sims don't play (Treasure, extra
 lands, making spells cheaper, its own affinity, cards back from the graveyard, an ability that costs `abilities.SINK_COST` or more mana, from
 `abilities.mana_sink`) is named in the same notes, from `notes.not_modeled` and
@@ -171,9 +172,9 @@ profile's `commander_missed`, and the report then warns that the plan may be off
 gets "ability isn't played". The missing-color sim gets the deck's real lands:
 `land_cards.land_colors` reads each land's colors (Scryfall's `produced_mana`, basic land types, what a fetch can find)
 into the profile's `colors`/`land_colors`, and `colorsim.color_deck(land_list=...)` (opt-in) uses them in place of
-the video's duals-and-basics split. The `colors` question (`video_decks.FIXING`) asks whether those lands fix the deck's
+the video's duals-and-basics split. The `colors` question asks whether those lands fix the deck's
 colors: `fixing.deck_test` (opt-in `land_list=`, `split=`, `partner=`) plays them next to lands that all make every color.
-That perfect deck is played as a one-color deck (`video_decks._all_one_color`), because `colorsim`'s land search only
+That perfect deck is played as a one-color deck (`colors._all_one_color`), because `colorsim`'s land search only
 takes one-color lands: give every land all the colors and Rampant Growth finds nothing, and the perfect deck loses. It
 uses the profile's `spell_colors` (how many cards need each color) and `commander_pips` (the commander's real colored
 cost: Sisay needs one white, not one of each color), both read by `cardtext.pips` and `classify.pay_with`. The classifier's rules are heuristics, and a fix for one card has broken others:
@@ -210,7 +211,7 @@ reported on its row instead of stopping the run. `deckbuilding.duplicates` check
 can have any number" cards aside), and `notes.not_modeled` names mana the sims have no card for (rituals,
 Treasure, cost reducers, lands and creatures back from the graveyard, lands that make 2+ mana) and draw cards that cost more than the sims
 charge (`notes.SIM_DRAW`; `notes.flatters` tells those from the rest, so the report lists them apart). A plan's spell
-cut (`health.cut_words`) says to keep the cards with a note. `rule_check.check` puts every broken rule in one list, each with its fix
+cut (`card_changes.cut_words`) says to keep the cards with a note. `rule_check.check` puts every broken rule in one list, each with its fix
 (size, commander, banned, colors, copies), and what couldn't be checked (a misspelled card, no commander) as `unsure`; the
 screen, report.txt and the boxes at the top of report.html all show it, dated: `RuleCheck.when` and `banned_list` make the
 "Checked ...: legal in Commander (banned list from ...)" line (`rule_check.verdict`, `basis`), since bans change. `commanders.commander_problem` checks the command zone (front face
@@ -264,7 +265,7 @@ above must pass before a commit.
 - **Types.** Every function is annotated (`X | None`, built-in generics, Python 3.10). Card data from Scryfall
   is a plain dict with named aliases: `scryfall.Card`, `classify.Entry`/`Sorted`, `legality.Lists`, `sisko.Result`.
   What the simulator builds itself is a TypedDict, so mypy catches a misspelled key: `classify.Profile`,
-  `deckfile.ParsedList`, `legality.Result` and every sim's row and details (`sim_rows`). `Any` is allowed for raw JSON.
+  `deckfile.ParsedList`, `legality.Result`, every sim's row (`sim_rows`) and each question's `Details`. `Any` is allowed for raw JSON.
 - **Imports.** Import modules, not names (`from modules import classify`, `import curve`; then `classify.build`,
   `curve.keep_rule`), except `typing` and `collections.abc`. Scripts that put a folder on `sys.path` first mark
   the import that follows with `# noqa: E402`.

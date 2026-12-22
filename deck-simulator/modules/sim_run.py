@@ -1,27 +1,20 @@
-"""What every question the sims answer is built from.
+"""What a question plays with: the deck, its settings and the videos' sims.
 
-A Question is one row of the report: its name, what it asks, and a function
-that plays the deck and adds the answer (its runner). A runner gets a SimRun:
-the deck, the settings, and load(), which gives it a video's sim. The
-questions themselves are in whole_deck.py and plans.py (your deck as it is)
-and video_decks.py and video_hands.py (each video's own question);
-run_sims.py lists them and plays them.
+A question's ask function (question.Question.ask) gets a SimRun: the deck, the
+settings, and load(), which hands it a video's sim.
 
-How a runner's games are split into batches without changing the runner:
-SimRun.load() hands it a stand-in for the sim module that plays each batch
-and records the results (Plays). The runner then replays the recorded
-results, once averaged for the answer and once per batch for the margin of
-error, which costs nothing because no games are played again. So a runner
-must make the same calls whatever their results are.
+How its games are split into batches without changing the question: load()
+gives it a stand-in for the sim module that plays each batch and records the
+results (Plays). The question is then asked again with the recorded results,
+once averaged for the answer and once per batch for the margin of error, which
+costs nothing because no games are played again. So a question must make the
+same calls whatever their results are.
 
 Typical use:
 
-    def _run_mine(run: sim_run.SimRun) -> None:
-        sim = run.load("my-video", "mysim")
-        result = sim.deck_test(lands=run.deck["lands"], games=run.games)
-        run.add_row("my-video", "What I ask", "The answer", result["value"])
-
-    MINE = sim_run.Question("my-video", "What I ask", _run_mine)
+    run = sim_run.new_run(profile, games=20000)
+    sim = run.load("ramp", "ramp")
+    sim.deck_test(lands=run.deck["lands"], games=run.games)
 """
 
 import dataclasses
@@ -34,7 +27,7 @@ from collections.abc import Callable, Iterator
 from typing import Any
 
 import modules
-from modules import abilities, classify, scryfall, sim_rows, sim_tables
+from modules import abilities, classify
 
 # The sim functions that play games: their games are split into batches.
 PLAYS = {"simulate", "deck_test", "hand_test"}
@@ -92,12 +85,11 @@ def _same_file(first: str, second: str) -> bool:
 
 @dataclasses.dataclass
 class SimRun:
-    """What every runner needs: the deck, the settings and the report so far.
+    """What a question needs to play a deck.
 
     Attributes:
         deck: The deck's profile (classify.profile).
         games: Games per sim run.
-        log: Where each row is written as it's added.
         spell_curve: The deck's other spells by mana value. Sims given it
             build their library from it instead of their typical curve (they
             stretch or shrink it to fit); None if the deck has none.
@@ -110,69 +102,26 @@ class SimRun:
             (slow-hand, solring, tapped, five-lands, missing-color, colors),
             which goes up to 24 of each (curve.RAMP_ORDER).
         mix_draw: Draw count for those sims, capped the same way.
-        rows: The report so far.
+        batch_games: The games of the batch being played.
+        batch_seed: Its seed, or None for the single run.
+        calls: The results recorded so far, one for each call into a sim.
+        replay: Recorded results to answer from, in place of playing.
     """
 
     deck: classify.Profile
     games: int
-    log: scryfall.Log
     spell_curve: dict[int, int] | None
     cmdr_ability: abilities.CommanderAbility | None
     mix_ramp: int
     mix_draw: int
-    rows: list[sim_rows.Row] = dataclasses.field(default_factory=list)
-    # Batch play (see the module docstring): the batch's games and seed (None
-    # for the single run), the results recorded, and the results to replay.
     batch_games: int = 0
     batch_seed: int | None = None
     calls: list[Any] = dataclasses.field(default_factory=list)
     replay: Iterator[Any] | None = None
-    # For the row being replayed: its margin of error and games played.
-    margin: float | None = None
-    games_played: int | None = None
 
     def load(self, folder: str, module_name: str) -> SimModule:
         """Loads a sim (see load) behind a stand-in that batches its games."""
         return Plays(load(folder, module_name), self)
-
-    def add_row(
-        self,
-        folder: str,
-        question: str,
-        answer: str,
-        value: float | str = "",
-        value_label: str = "",
-        details: sim_rows.Details | None = None,
-        error: str = "",
-    ) -> None:
-        """Adds one sim's answer to the report and logs it.
-
-        Args:
-            folder: The question's folder (Question.folder).
-            question: The question it answers for this deck.
-            answer: The answer, in words and numbers.
-            value: The one number the answer turns on, for the CSV.
-            value_label: What value measures, in words.
-            details: The numbers behind the answer, for report.html's
-                charts and advice (in sims.json, not sims.csv).
-            error: The full error, if the sim couldn't run.
-        """
-        margin = self.margin if value_label else None
-        row: sim_rows.Row = {
-            "folder": folder,
-            "question": question,
-            "answer": answer,
-            "value": round(value, 4) if isinstance(value, float) else value,
-            "value_label": value_label,
-            "margin": "" if margin is None else round(margin, 4),
-            "games": (self.games_played or "") if value_label else "",
-            "details": details,
-        }
-        if error:
-            row["error"] = error
-        self.rows.append(row)
-        so_far = {row["folder"]: row for row in self.rows}
-        self.log(sim_tables.row_text(self.rows[-1], so_far))
 
     def ramp_counts(self, sim: SimModule) -> dict[Any, int]:
         """Returns the deck's ramp in the sim's own card kinds."""
@@ -242,65 +191,16 @@ class Plays:
         return result
 
 
-def new_run(deck: classify.Profile, games: int, log: scryfall.Log) -> SimRun:
-    """Makes the SimRun every runner of this deck shares."""
+def new_run(deck: classify.Profile, games: int) -> SimRun:
+    """Makes the SimRun a deck's questions are asked with."""
     curve = load("curve", "curve")
     # A deck with more ramp or draw than the typical mix holds (Ovika's 32
     # mana rocks) plays 24 there.
     return SimRun(
         deck=deck,
         games=games,
-        log=log,
         spell_curve=dict(deck["curve"]) or None,
         cmdr_ability=deck.get("commander_ability") or None,
         mix_ramp=min(deck["ramp"], len(curve.RAMP_ORDER)),
         mix_draw=min(deck["draw"], len(curve.DRAW_ORDER)),
     )
-
-
-@dataclasses.dataclass(frozen=True)
-class Question:
-    """One question the sims answer about a deck: a row of the report.
-
-    Attributes:
-        folder: Its name: the video's folder, or a name of its own for the
-            questions about your deck as it is ("your-deck").
-        text: What it asks, for a row that's skipped or fails (a row that
-            runs may name the deck's own numbers instead).
-        runner: Plays the deck and adds the row.
-        hand: The sample hand it deals: (lands, other cards) it takes from
-            the deck. None if it plays whole games.
-        share: It plays one game for this many of the games asked for. The
-            plan plays dozens of whole decks, and plans that close to each
-            other count as a tie anyway.
-        needs: Says why it can't play a deck, or "" if it can, past what
-            cannot_run checks for every question.
-    """
-
-    folder: str
-    text: str
-    runner: Callable[[SimRun], None]
-    hand: tuple[int, int] | None = None
-    share: int = 1
-    needs: Callable[[classify.Profile], str] | None = None
-
-    def cannot_run(self, deck: classify.Profile) -> str:
-        """Says why this question can't be asked of a deck, or ""."""
-        lands, spells = deck["lands"], deck["cards"] - deck["lands"]
-        if not lands:
-            return "your deck has no lands"
-        if not spells:
-            return "your deck is all lands"
-        if self.hand:
-            hand_lands, hand_spells = self.hand
-            if lands < hand_lands:
-                return (
-                    f"the hand needs {hand_lands} lands and your deck has "
-                    f"{lands}"
-                )
-            if spells < hand_spells:
-                return (
-                    f"the hand needs {hand_spells} nonland cards and your "
-                    f"deck has {spells}"
-                )
-        return self.needs(deck) if self.needs else ""

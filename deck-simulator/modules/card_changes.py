@@ -1,0 +1,386 @@
+"""Changes to a deck: what comes out, what goes in, and how to say it.
+
+The plan and "Room to play with" both play your deck with a few cards swapped.
+A Step is one such swap: two lands out and two draw spells in, say. changes()
+turns steps into the deck to play; the rest puts them in words, from a table's
+"two lands for draw engines" to the plan's own advice, with the names of your
+cards.
+
+Typical use:
+
+    step = {"cut": {"what": "land"}, "add": "draw2", "count": 2}
+    changed = card_changes.changes(run, sim, [step])
+    card_changes.cut_words(step["cut"], 2, entries)   # two basic lands (...)
+"""
+
+from typing import Any, Literal, TypedDict
+
+from modules import classify, sim_run, whole_deck, wording
+
+# A spell this expensive or more is one a cheap spell can replace.
+PRICEY = 5
+# A spell this cheap or less is one a big spell can replace, played as a
+# spell that costs BIG mana.
+CHEAP = 3
+BIG = 6
+# The questions that play dozens of changed decks play this share of the games
+# (see question.Question.share).
+SHARE = 4
+
+
+class _CutWhat(TypedDict):
+    """What every cut says."""
+
+    what: Literal["land", "tapped", "spell", "ramp"]
+
+
+class Cut(_CutWhat, total=False):
+    """The cards a plan takes out.
+
+    Attributes:
+        what: The kind of card.
+        cost: A spell's mana value.
+        kind: A ramp card's kind (curve.py's: "rock", "dork", ...).
+    """
+
+    cost: int
+    kind: str
+
+
+# What a plan puts in: an untapped land, a 2-mana spell, a big spell
+# (BIG mana), or a ramp or draw kind of curve.py.
+AddKind = Literal[
+    "lands", "spell", "big", "rock", "dork", "growth", "draw2", "engine"
+]
+
+
+class Step(TypedDict):
+    """One change of a plan: count cards of cut out, as many of add in."""
+
+    cut: Cut
+    add: AddKind
+    count: int
+
+
+# Lands counted as basic when a plan cuts a land.
+BASICS = {
+    "plains",
+    "island",
+    "swamp",
+    "mountain",
+    "forest",
+    "wastes",
+    "snow-covered plains",
+    "snow-covered island",
+    "snow-covered swamp",
+    "snow-covered mountain",
+    "snow-covered forest",
+}
+# Cards a plan may suggest adding, by kind and color ("" for colorless),
+# from the most-played ones that aren't Game Changers. Cards already in the
+# deck are left out. tests/check.py plan sorts each one, so a card that does
+# something else can't be suggested. Green and white have hardly any cards
+# that draw exactly two, so theirs draw three or more.
+EXAMPLES: dict[AddKind, dict[str, list[str]]] = {
+    "draw2": {
+        "B": ["Night's Whisper", "Sign in Blood"],
+        "U": ["Deep Analysis", "Stock Up"],
+        "R": ["Big Score", "Unexpected Windfall"],
+        "G": ["Harmonize", "Return of the Wildspeaker"],
+        "W": ["Secret Rendezvous", "Cut a Deal"],
+    },
+    "engine": {
+        "B": ["Phyrexian Arena", "Black Market Connections"],
+        "U": ["Bident of Thassa", "Kindred Discovery"],
+        "R": ["Professional Face-Breaker", "Laelia, the Blade Reforged"],
+        "G": ["Guardian Project", "Beast Whisperer"],
+        "W": ["Welcoming Vampire", "Mangara, the Diplomat"],
+        "": ["Skullclamp", "Vanquisher's Banner"],
+    },
+    "rock": {"": ["Arcane Signet", "Fellwar Stone", "Mind Stone"]},
+    "dork": {"G": ["Llanowar Elves", "Elvish Mystic", "Birds of Paradise"]},
+    "growth": {"G": ["Rampant Growth", "Nature's Lore", "Three Visits"]},
+}
+# What each kind added is, in words, for one card and for several.
+ADD_WORDS: dict[AddKind, tuple[str, str]] = {
+    "lands": ("an untapped land", "untapped lands"),
+    "rock": ("a 2-mana rock", "2-mana rocks"),
+    "dork": ("a 1-mana mana creature", "1-mana mana creatures"),
+    "growth": (
+        "a 2-mana land ramp spell",
+        "2-mana land ramp spells",
+    ),
+    "draw2": ("a card that draws 2 or more", "cards that draw 2 or more"),
+    "engine": (
+        "a draw engine (a card that draws every turn)",
+        "draw engines (cards that draw every turn)",
+    ),
+    "spell": ("a 2-mana spell", "2-mana spells"),
+    "big": (
+        "a bigger spell (about 6 mana)",
+        "bigger spells (about 6 mana each)",
+    ),
+}
+# Each ramp kind a plan may cut, for one card and for several.
+RAMP_NAMES = {
+    "rock": ("mana rock", "mana rocks"),
+    "dork": ("mana creature", "mana creatures"),
+    "growth": ("land ramp spell", "land ramp spells"),
+    "cultivate": ("Cultivate-style spell", "Cultivate-style spells"),
+}
+# The most card names listed for a cut.
+SHOWN_NAMES = 6
+
+
+def changes(
+    run: sim_run.SimRun, sim: sim_run.SimModule, steps: list[Step]
+) -> whole_deck.Changes | None:
+    """Returns the deck with these steps made, or None if it can't be.
+
+    Args:
+        run: The run.
+        sim: The curve engine.
+        steps: The swaps to make.
+    """
+    deck = run.deck
+    lands, tapped = deck["lands"], deck["tapped"]
+    curve = dict(run.spell_curve or {})
+    ramp, draw = run.ramp_counts(sim), run.draw_counts(sim)
+    for step in steps:
+        cut, add, count = step["cut"], step["add"], step["count"]
+        if cut["what"] == "tapped":
+            # A tapped land swapped for an untapped one.
+            tapped -= count
+            continue
+        if cut["what"] == "land":
+            lands -= count
+        elif cut["what"] == "ramp":
+            ramp[cut["kind"]] -= count
+        else:
+            curve[cut["cost"]] = curve.get(cut["cost"], 0) - count
+        if add == "lands":
+            lands += count
+        elif add in ("spell", "big"):
+            cost = BIG if add == "big" else 2
+            curve[cost] = curve.get(cost, 0) + count
+        elif add in ramp:
+            ramp[add] += count
+        else:
+            draw[add] += count
+    too_few = (
+        min([*curve.values(), *ramp.values(), 0]) < 0
+        or tapped < 0
+        or lands < tapped + deck["fetches"]
+    )
+    if too_few:
+        return None
+    return {
+        "lands": lands,
+        "tapped": tapped,
+        "curve": curve,
+        "ramp": ramp,
+        "draw": draw,
+    }
+
+
+def cut_name(cut: Cut) -> str:
+    """Names a plan's cut in the text report: "land", "rock", "3-drop"."""
+    if cut["what"] == "spell":
+        return f"{cut['cost']}-drop"
+    if cut["what"] == "ramp":
+        return str(cut["kind"])
+    return "tapped land" if cut["what"] == "tapped" else "land"
+
+
+def _names(
+    entries: list[dict[str, Any]], most: int | None = SHOWN_NAMES
+) -> str:
+    """Joins card names: "A, B and C", with "and N more" past most."""
+    names: list[str] = sorted({str(entry["name"]) for entry in entries})
+    if not names:
+        return ""
+    shown = names[:most]
+    rest = len(names) - len(shown)
+    # "Sidisi, Brood Tyrant" is one card, so names like it need more than a
+    # comma between them.
+    comma = "; " if any("," in name for name in names) else ", "
+    if rest > 0:
+        return comma.join(shown) + f" and {rest} more"
+    if len(shown) == 1:
+        return shown[0]
+    return comma.join(shown[:-1]) + " and " + shown[-1]
+
+
+def _choose(count: int, of: list[dict[str, Any]]) -> str:
+    """Words for cutting count cards from a list: all named when it's exact."""
+    if len(of) == count:
+        return _names(of)
+    return f"{wording.count_word(count)} of {_names(of)}"
+
+
+def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
+    """Says which of the deck's cards a plan cuts.
+
+    Args:
+        cut: The plan's cut (see questions/plan.py's moves).
+        count: How many cards are cut.
+        entries: Every card's sorting (classify.build), for the names.
+
+    Returns:
+        The words, such as "two of Chromatic Lantern, Fellwar Stone ..." or
+        "a basic land (Forest)".
+    """
+    what = cut["what"]
+    lands = [entry for entry in entries if entry.get("kind") == "land"]
+    if what == "land":
+        basics = [e for e in lands if e["name"].lower() in BASICS]
+        if basics:
+            lands_cut = (
+                "a basic land"
+                if count == 1
+                else f"{wording.count_word(count)} basic lands"
+            )
+            return f"{lands_cut} ({_names(basics)})"
+        untapped = [
+            e for e in lands if not e.get("tapped") and not e.get("fetch")
+        ] or [e for e in lands if not e.get("tapped")]
+        return (
+            f"{wording.count_word(count)} of your untapped lands "
+            f"({_names(untapped)})"
+        )
+    if what == "tapped":
+        tapped = [e for e in lands if e.get("tapped")]
+        # Fetches help colors; cut the plain tapped lands first.
+        plain = [e for e in tapped if not e.get("fetch")] or tapped
+        return f"{_choose(count, plain)} (lands that enter tapped)"
+    if what == "ramp":
+        ramp = [e for e in entries if e.get("kind") == cut["kind"]]
+        kind = RAMP_NAMES.get(cut["kind"], ("ramp card", "ramp cards"))
+        if len(ramp) <= count:
+            return f"{_names(ramp)} (all your {kind[1]})"
+        top = max(int(e.get("mv") or 0) for e in ramp)
+        priciest = [e for e in ramp if int(e.get("mv") or 0) == top]
+        if len(priciest) == count:
+            return f"{_names(priciest)} (your priciest {kind[count > 1]})"
+        if all(int(e.get("mv") or 0) == top for e in ramp):
+            return (
+                f"{wording.count_word(count)} of your "
+                f"{wording.count_word(len(ramp))} {kind[1]}, the ones you "
+                f"like least ({_names(ramp)})"
+            )
+        by_cost = sorted(
+            ramp, key=lambda e: (-int(e.get("mv") or 0), e["name"])
+        )
+        return (
+            f"{wording.count_word(count)} of your {kind[1]}, the priciest "
+            "first: "
+            + ", ".join(str(e["name"]) for e in by_cost[:SHOWN_NAMES])
+            + (" and more" if len(by_cost) > SHOWN_NAMES else "")
+        )
+    spells = [
+        entry
+        for entry in entries
+        if entry.get("kind") == "spell"
+        # The sims count a free spell as 1 mana and a 10-mana one as 8.
+        and min(classify.CURVE_TOP, max(1, int(entry.get("mv") or 0)))
+        == cut["cost"]
+    ]
+    top = cut["cost"] == classify.CURVE_TOP
+    cost = f"{cut['cost']} or more" if top else f"{cut['cost']}"
+    if len(spells) <= count:
+        return (
+            f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
+            f"cost{'' if count > 1 else 's'} {cost})"
+        )
+    # Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands and Animate
+    # Dead's 8-mana creature do what the plan is after, though the sims play
+    # them as plain spells.
+    helpers = [entry for entry in spells if entry.get("not_modeled")]
+    plain = [entry for entry in spells if not entry.get("not_modeled")]
+    if not plain:
+        plain, helpers = helpers, []
+    keep = (
+        f"; keep {_names(helpers, None)} if you can, since "
+        f"{'they get' if len(helpers) > 1 else 'it gets'} you mana, lands or "
+        "creatures the sims don't count"
+        if helpers
+        else ""
+    )
+    if helpers and len(plain) <= count:
+        # No others to choose from: cut those, then the helpers.
+        return (
+            f"{wording.count_word(count)} of your "
+            f"{wording.count_word(len(spells))} spells that cost {cost}, "
+            f"{_names(plain)} first{keep}"
+        )
+    return (
+        f"{wording.count_word(count)} of your "
+        f"{wording.count_word(len(spells))} spells that cost {cost}, the ones "
+        f"you like least ({_names(plain)}){keep}"
+    )
+
+
+def add_words(add: AddKind, count: int, colors: str, have: set[str]) -> str:
+    """Says what a plan adds, with example cards in the deck's colors.
+
+    Args:
+        add: The kind added (see questions/plan.py's moves).
+        count: How many.
+        colors: The deck's colors, such as "WUG".
+        have: The deck's card names, lowercased, so examples are new.
+
+    Returns:
+        The words, such as "two draw engines (cards that draw every turn),
+        like Phyrexian Arena or Guardian Project".
+    """
+    one, many = ADD_WORDS[add]
+    words = one if count == 1 else f"{wording.count_word(count)} {many}"
+    by_color = EXAMPLES.get(add, {})
+    examples = [
+        name
+        for color in [*colors, ""]
+        for name in by_color.get(color, [])
+        if name.lower() not in have
+    ][:3]
+    if not examples:
+        return words
+    if len(examples) == 1:
+        return f"{words}, like {examples[0]}"
+    return f"{words}, like {', '.join(examples[:-1])} or {examples[-1]}"
+
+
+def short_swaps(steps: list[Step]) -> str:
+    """Says swaps for one kind of card briefly, naming that kind once.
+
+    Args:
+        steps: The swaps, which all add the same kind.
+
+    Returns:
+        Such as "one 8-mana spell and three 7-mana spells for 2-mana spells".
+    """
+    parts = [short_step(step).split(" for ")[0] for step in steps]
+    total = sum(step["count"] for step in steps)
+    new = ADD_WORDS[steps[0]["add"]]
+    return f"{wording.join_words(parts)} for {new[total > 1]}"
+
+
+def short_step(step: Step) -> str:
+    """Says one step of a plan briefly: "two lands for 2-mana rocks"."""
+    count, cut, add = step["count"], step["cut"], step["add"]
+    # Whether there's one card or several picks the word for it.
+    many = count > 1
+    if cut["what"] == "tapped":
+        gone, new = ("tapped land", "tapped lands"), ADD_WORDS["lands"]
+    else:
+        new = ADD_WORDS[add]
+        gone = {
+            "land": ("land", "lands"),
+            "ramp": RAMP_NAMES.get(
+                cut.get("kind", ""), ("ramp card", "ramp cards")
+            ),
+            "spell": (
+                f"{cut.get('cost')}-mana spell",
+                f"{cut.get('cost')}-mana spells",
+            ),
+        }[cut["what"]]
+    return f"{wording.count_word(count)} {gone[many]} for {new[many]}"

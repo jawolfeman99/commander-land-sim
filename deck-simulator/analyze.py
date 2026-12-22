@@ -74,6 +74,7 @@ from modules import (
     classify,
     commanders,
     console,
+    deck_results,
     deckbuilding,
     deckfile,
     decklinks,
@@ -87,8 +88,8 @@ from modules import (
     run_sims,
     scryfall,
     sim_rows,
-    sim_tables,
     staging,
+    text_report,
 )
 
 # Wider than the progress line ("Playing sims: 1234 of 1234 batches").
@@ -111,10 +112,10 @@ class Tee:
         for part in line.split("\n"):
             indent = " " * (len(part) - len(part.lstrip()))
             wrapped = [part]
-            if len(part) > sim_tables.WIDTH:
+            if len(part) > text_report.WIDTH:
                 wrapped = textwrap.wrap(
                     part.strip(),
-                    sim_tables.WIDTH,
+                    text_report.WIDTH,
                     initial_indent=indent,
                     subsequent_indent=indent + "  ",
                     break_long_words=False,
@@ -981,7 +982,7 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     deck_profile = report_size(deck_profile, checked, args.classify_only, log)
     report_sorting(deck_profile, entries, args.no_commander_ability, log)
     companion = commanders.find_companion(parsed, cards, commander)
-    found = results.DeckResults(
+    found = deck_results.DeckResults(
         source=deck.label,
         short_name=deck.short_name,
         commander=commander,
