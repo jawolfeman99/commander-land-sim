@@ -78,9 +78,10 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 7. **Writing the report** (`modules/html_report.py`). One self-contained page, no scripts, that links to
    the folder's other pages (`modules/result_pages.py`): the decklist, grouped by card type by `modules/decklist.py`, and
    every sim's numbers, laid out as tables by `modules/sim_tables.py` (`report.txt` shows the same tables).
-   `modules/page_shell.py` is their shared look. The CSV and JSON files go in the folder's `data/`.
-   Each sim's row carries its `details` (its numbers for the charts; left out of `sims.csv`). `modules/sim_rows.py` says
-   what each sim's are, so a misspelled name fails the type check instead of a report. `modules/advice.py`
+   `modules/page_shell.py` is their shared look.
+   Each sim's row carries its `details` (its numbers for the charts). `modules/sim_rows.py` says
+   what each sim's are, so a misspelled name fails the type check instead of a report. `modules/results.py` saves all
+   of it in the folder's `data/` and can read it back, so the pages can be drawn again without playing a game. `modules/advice.py`
    turns rows into verdicts (Try this / Worth a look / Looks good / Too close to call; a difference counts only when
    it beats its margin of error and half a mana), and `modules/charts.py` draws inline SVG charts from the details.
    The page opens with the vital signs and the plan: `modules/health.py` says what each sign measures, when it's
@@ -130,6 +131,17 @@ files with the change that caused it. The test decks' are in `tests/expected/dec
 notes, commanders, counts, rules) and a line for each fact about a deck, so teaching the simulator something new about
 decks changes one of them.
 
+## When something looks wrong
+
+A deck's results folder keeps everything its check found, in `data/`.
+
+| What's wrong | Where to look |
+|---|---|
+| A sim "couldn't run on this deck" | `data/errors.txt`: the full error, down to the line of code. `python analyze.py mydeck.txt --sims ramp` plays only that sim. |
+| A number in the report | `data/sims.json`: every sim's answer and all the numbers behind its charts, by turn. `data/deck.json`: every card, how it was sorted and why, and the options the check was run with. |
+| How a page looks or reads | Change it, then `python analyze.py --redraw results/mydeck`: that draws the folder's pages again from its saved numbers, in about a second and without playing a game. |
+| A card | `python analyze.py --explain "Card"`: the text the rules read, and which rule decided. |
+
 ## Common changes
 
 **A card is sorted wrong.** `analyze.py --explain "Card"` shows the text the rules read and which rule decided. Find
@@ -142,6 +154,9 @@ only if the reason no longer holds.
 
 **A new set brings a new kind of card.** `every_card.py --pick-coverage`, then `check.py --update`, and read what
 changed.
+
+**The pages' look or wording.** `--redraw` (above) shows the change on decks you've already checked. `report.txt` stays as
+it was printed.
 
 **A new question for `analyze.py`.** Next to the others like it (`video_decks.py`, `video_hands.py`), write a runner
 that loads its sim with `run.load()` and calls `run.add_row()`, and a `sim_run.Question` for it. Give its numbers a class

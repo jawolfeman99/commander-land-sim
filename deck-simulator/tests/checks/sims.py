@@ -54,12 +54,12 @@ def check_rows() -> int:
     checks = [("one row per sim", list(rows) == run_sims.SIMS)]
     for folder, shape in sim_rows.AllDetails.__annotations__.items():
         found = details.get(folder)
-        problems = (
-            support.shape_problems(found, shape, folder)
+        problem = (
+            support.save_problem(found, shape, folder)
             if found
-            else [f"no details: {rows[folder]['answer']}"]
+            else f"no details: {rows[folder]['answer']}"
         )
-        checks.append((f"{folder}: {'; '.join(problems)}", not problems))
+        checks.append((f"{folder}: {problem}", not problem))
     wanted = sim_rows.GameStats.__annotations__.keys()
     for folder, deck in (("your-deck", "yours"), ("plan", "yours")):
         missing = wanted - details[folder][deck].keys()
@@ -801,7 +801,7 @@ def check_replay_guard() -> int:
     )
 
 
-def stopped_batch(job: run_sims.Job) -> list[Any] | str:
+def stopped_batch(job: run_sims.Job) -> run_sims.Outcome:
     """Stands in for _play_batch in a process the computer stops."""
     del job
     os._exit(1)

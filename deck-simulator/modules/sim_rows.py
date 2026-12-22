@@ -461,7 +461,20 @@ AllDetails = TypedDict(
 )
 
 
-class Row(TypedDict):
+class _Answer(TypedDict):
+    """What every row has (see Row)."""
+
+    folder: str
+    question: str
+    answer: str
+    value: float | str
+    value_label: str
+    margin: float | str
+    games: int | str
+    details: Details | None
+
+
+class Row(_Answer, total=False):
     """One sim's answer.
 
     Attributes:
@@ -474,16 +487,11 @@ class Row(TypedDict):
         games: Games played for it, or "" for a single run.
         details: The numbers behind the answer; None if the sim was skipped,
             couldn't run or had nothing to measure.
+        error: The full error, for a sim that couldn't run. Only there if
+            it left one.
     """
 
-    folder: str
-    question: str
-    answer: str
-    value: float | str
-    value_label: str
-    margin: float | str
-    games: int | str
-    details: Details | None
+    error: str
 
 
 # The columns a CSV of rows has: all but the details, which are for the report.

@@ -50,6 +50,7 @@ from tests.checks import (
     lists,
     program,
     report,
+    results_folder,
     sims,
 )
 
@@ -87,6 +88,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "decklists": decks.check_decklists,
     "charts": report.check_charts,
     "report": report.check_report,
+    "results": results_folder.check_results,
 }
 # These compare with a file in expected/, which --update saves again.
 SAVED: dict[str, Callable[[bool], int]] = {

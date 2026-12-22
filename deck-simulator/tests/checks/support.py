@@ -9,14 +9,13 @@ Typical use:
     return results.finish(len(CASES))
 """
 
+import datetime
 import json
 import os
-import types
-import typing
 from collections.abc import Iterable
 from typing import Any, cast
 
-from modules import classify, scryfall, sim_rows
+from modules import classify, scryfall, sim_rows, typed_json
 
 TESTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -68,6 +67,10 @@ JUDGED = os.path.join(TESTS, "judged_cards.json")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
+# When a made-up check was made.
+CHECKED = datetime.datetime(
+    2026, 12, 17, 9, 5, tzinfo=datetime.timezone(datetime.timedelta(hours=-8))
+)
 
 
 class Results:
@@ -153,11 +156,12 @@ def game_stats(value: float) -> sim_rows.GameStats:
     return sim_rows.game_stats(dict.fromkeys(sim_rows.STAT_KEYS, value))
 
 
-def shape_problems(value: Any, shape: Any, where: str) -> list[str]:
-    """Says where a value isn't what its type promises.
+def save_problem(value: Any, shape: Any, where: str) -> str:
+    """Says what's wrong if a value isn't what its type promises, or "".
 
     mypy checks the code that builds and reads the deck's profile and the
-    sims' numbers; this checks the numbers themselves, all the way down.
+    sims' numbers; this checks the numbers themselves, all the way down, by
+    saving them as JSON and reading them back by their type.
 
     Args:
         value: The value.
@@ -165,49 +169,13 @@ def shape_problems(value: Any, shape: Any, where: str) -> list[str]:
         where: What the value is, for the answer.
 
     Returns:
-        Each problem, such as "ramp.yours: no 'cmdr_turn'".
+        The problem, such as "ramp.yours: no 'cmdr_turn'".
     """
-    parts = typing.get_args(shape)
-    kind = typing.get_origin(shape)
-    if typing.is_typeddict(shape):
-        hints = typing.get_type_hints(shape)
-        return [
-            f"{where}: no {key!r}"
-            for key in sorted(shape.__required_keys__ - value.keys())
-        ] + [
-            problem
-            for key, part in value.items()
-            for problem in (
-                shape_problems(part, hints[key], f"{where}.{key}")
-                if key in hints
-                else [f"{where}: {key!r} isn't in its type"]
-            )
-        ]
-    if kind in (typing.Union, types.UnionType):
-        tries = [shape_problems(value, part, where) for part in parts]
-        return [] if [] in tries else tries[0]
-    if kind is typing.Literal:
-        fits = value in parts
-    elif kind is dict and isinstance(value, dict):
-        return [
-            problem
-            for key, part in value.items()
-            for problem in shape_problems(key, parts[0], f"{where} key")
-            + shape_problems(part, parts[1], f"{where}[{key}]")
-        ]
-    elif kind is list and isinstance(value, list):
-        return [
-            problem
-            for number, part in enumerate(value)
-            for problem in shape_problems(part, parts[0], f"{where}[{number}]")
-        ]
-    elif kind is tuple and isinstance(value, tuple):
-        fits = len(value) == len(parts) and not any(
-            shape_problems(part, kind_of, where)
-            for part, kind_of in zip(value, parts, strict=False)
+    try:
+        saved = typed_json.restore(
+            json.loads(typed_json.dumps(value)), shape, where
         )
-    elif shape is float:
-        fits = isinstance(value, (int, float)) and not isinstance(value, bool)
-    else:
-        fits = shape is Any or isinstance(value, kind or shape)
-    return [] if fits else [f"{where}: {value!r} isn't {shape}"]
+    except typed_json.MisfitError as error:
+        return str(error)
+    # What isn't in the type is left out, and a list isn't a tuple.
+    return "" if saved == value else f"{where}: {value!r} reads as {saved!r}"

@@ -44,6 +44,7 @@ python tests/every_card.py --baseline               # before a sorter change; th
 python tests/every_card.py --crash-check            # every card read without a crash (CI: weekly, online)
 python tests/every_card.py --pinned-check           # did Scryfall reword a pinned card? (CI: weekly; --refresh-pinned)
 python analyze.py --explain "Card Name"              # how the sorter reads one card and why (modules/explain.py)
+python analyze.py --redraw results/mydeck            # draw its pages again from data/, no sims (after a change to the pages)
 python tests/tag_check.py                           # sorter vs Scryfall's tags: likely misses (online)
 python tests/fuzz.py                                # junk decklists: the readers never crash or hang
 python tests/engines.py                             # every episode sim still plays the same games?
@@ -125,7 +126,9 @@ from `modules/advice.py` and inline SVG charts from `modules/charts.py`, all fed
 `decklist.html` (the deck by card type from `modules/decklist.py`, which also writes `decklist.txt`: it must read back as
 the same deck, `check.py decklists`; then how the sims count each card; names link to `scryfall.card_page`, an exact-name search) and `sims.html` (each sim's verdict and
 `modules/sim_tables.py`'s tables, which the screen and `report.txt` show too). `modules/page_shell.py` holds the pages'
-style. Raw files go in the results folder's `data/`. A web address on a line of its own in a list is the deck's
+style. `modules/results.py` saves a whole check in the results folder's `data/` (`DeckResults`: `deck.json`, `sims.json`, and
+`errors.txt` with a failed sim's traceback) and reads it back by type (`modules/typed_json.py`), which is what `--redraw`
+draws from: anything new a page shows must be saved there too (`check.py results`). A web address on a line of its own in a list is the deck's
 `url` (`deckfile.WEB_ADDRESS`), linked from every page,
 `modules/scryfall.py` fetches card data into a gitignored cache (`cache/card_cache.json`), the sorter sorts
 cards into the earlier sims' kinds with oracle-text regexes (users correct it with an overrides file), and

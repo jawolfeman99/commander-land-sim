@@ -27,8 +27,9 @@ QUESTIONS here.
 import concurrent.futures
 import concurrent.futures.process
 import dataclasses
+import traceback
 from collections.abc import Callable, Iterable
-from typing import Any
+from typing import Any, NamedTuple
 
 from modules import (
     batch_math,
@@ -77,16 +78,32 @@ SURE = 0.1
 SURE_SHARE = 40
 SURE_MIN_BATCH = 100
 SURE_ROUND = (2, 8)
-# What a sim's row says when the computer stops a process that plays it.
-STOPPED = (
-    "the computer stopped a process playing it, maybe for lack of memory; "
-    "try again with --workers 1"
-)
 # A batch to play: (folder, deck, games, the batch's games, its seed or None
 # for the single run).
 Job = tuple[str, classify.Profile, int, int, int | None]
-# A batch being played in another process: its results, or its error.
-Played = concurrent.futures.Future[list[Any] | str]
+
+
+class Failure(NamedTuple):
+    """Why a sim couldn't play a deck.
+
+    Attributes:
+        reason: In a few words, for its row.
+        trace: The full error, for whoever fixes it; "" if there isn't one.
+    """
+
+    reason: str
+    trace: str = ""
+
+
+# What a batch gives: every game-playing call's result, or its error.
+Outcome = list[Any] | Failure
+# A batch being played in another process.
+Played = concurrent.futures.Future[Outcome]
+# When the computer stops a process that plays a sim.
+STOPPED = Failure(
+    "the computer stopped a process playing it, maybe for lack of memory; "
+    "try again with --workers 1"
+)
 
 
 def describe(deck: classify.Profile) -> str:
@@ -115,7 +132,25 @@ def describe(deck: classify.Profile) -> str:
     )
 
 
-def _play_batch(job: Job) -> list[Any] | str:
+def _failure(error: Exception) -> Failure:
+    """Keeps an error's name and the lines of code that led to it."""
+    return Failure(
+        f"{type(error).__name__}: {error}",
+        "".join(traceback.format_exception(error)),
+    )
+
+
+def _add_failure(run: sim_run.SimRun, folder: str, failure: Failure) -> None:
+    """Adds the row of a sim that couldn't run."""
+    run.add_row(
+        folder,
+        QUESTIONS[folder].text,
+        f"couldn't run on this deck ({failure.reason})",
+        error=failure.trace,
+    )
+
+
+def _play_batch(job: Job) -> Outcome:
     """Plays one batch of one sim (in a worker process).
 
     Args:
@@ -136,7 +171,7 @@ def _play_batch(job: Job) -> list[Any] | str:
         question.runner(run)
     except Exception as error:
         # One odd deck shouldn't stop the other sims.
-        return f"{type(error).__name__}: {error}"
+        return _failure(error)
     return run.calls
 
 
@@ -194,11 +229,7 @@ def _report(
     except Exception as error:
         # One odd deck shouldn't stop the other sims.
         del run.rows[rows_before:]
-        run.add_row(
-            folder,
-            question.text,
-            f"couldn't run on this deck ({type(error).__name__}: {error})",
-        )
+        _add_failure(run, folder, _failure(error))
     finally:
         run.replay, run.margin, run.games_played = None, None, None
 
@@ -250,7 +281,7 @@ class _Schedule:
         self.results: dict[str, dict[int, list[Any]]] = {
             f: {} for f in playable
         }
-        self.errors: dict[str, str] = {}
+        self.errors: dict[str, Failure] = {}
         self.next_seed = dict.fromkeys(playable, 1)
         self.waiting = dict.fromkeys(playable, 0)
         self.reported = 0
@@ -295,7 +326,7 @@ class _Schedule:
         """
         return [self.results[folder][s] for s in sorted(self.results[folder])]
 
-    def take(self, job: Job, outcome: list[Any] | str) -> list[Job]:
+    def take(self, job: Job, outcome: Outcome) -> list[Job]:
         """Stores one batch's outcome.
 
         Args:
@@ -308,7 +339,7 @@ class _Schedule:
         folder, seed = job[0], job[4]
         self.played += 1
         self.waiting[folder] -= 1
-        if isinstance(outcome, str):
+        if isinstance(outcome, Failure):
             self.errors.setdefault(folder, outcome)
         else:
             # A single unseeded batch is the only one, so 0 is free.
@@ -333,11 +364,7 @@ class _Schedule:
             elif self.waiting[folder]:
                 return
             elif folder in self.errors:
-                self.run.add_row(
-                    folder,
-                    question.text,
-                    f"couldn't run on this deck ({self.errors[folder]})",
-                )
+                _add_failure(self.run, folder, self.errors[folder])
             else:
                 _report(
                     self.run,
@@ -370,7 +397,7 @@ def _start(pool: concurrent.futures.Executor, job: Job) -> Played:
         return failed
 
 
-def _outcome(played: Played) -> list[Any] | str:
+def _outcome(played: Played) -> Outcome:
     """Returns a batch's results, or the error that stopped it."""
     try:
         return played.result()

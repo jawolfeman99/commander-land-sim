@@ -143,6 +143,7 @@ class SimRun:
         value: float | str = "",
         value_label: str = "",
         details: sim_rows.Details | None = None,
+        error: str = "",
     ) -> None:
         """Adds one sim's answer to the report and logs it.
 
@@ -153,21 +154,23 @@ class SimRun:
             value: The one number the answer turns on, for the CSV.
             value_label: What value measures, in words.
             details: The numbers behind the answer, for report.html's
-                charts and advice (not written to sims.csv).
+                charts and advice (in sims.json, not sims.csv).
+            error: The full error, if the sim couldn't run.
         """
         margin = self.margin if value_label else None
-        self.rows.append(
-            {
-                "folder": folder,
-                "question": question,
-                "answer": answer,
-                "value": round(value, 4) if isinstance(value, float) else value,
-                "value_label": value_label,
-                "margin": "" if margin is None else round(margin, 4),
-                "games": (self.games_played or "") if value_label else "",
-                "details": details,
-            }
-        )
+        row: sim_rows.Row = {
+            "folder": folder,
+            "question": question,
+            "answer": answer,
+            "value": round(value, 4) if isinstance(value, float) else value,
+            "value_label": value_label,
+            "margin": "" if margin is None else round(margin, 4),
+            "games": (self.games_played or "") if value_label else "",
+            "details": details,
+        }
+        if error:
+            row["error"] = error
+        self.rows.append(row)
         so_far = {row["folder"]: row for row in self.rows}
         self.log(sim_tables.row_text(self.rows[-1], so_far))
 

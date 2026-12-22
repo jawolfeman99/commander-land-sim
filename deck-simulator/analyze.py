@@ -22,6 +22,7 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py mydeck.txt --sort-only               # sorting only
     python3 analyze.py mydeck.txt --refresh-lists           # re-fetch bans
     python3 analyze.py --explain "Thrill of Possibility"    # why that sort?
+    python3 analyze.py --redraw results/mydeck  # draw its pages again
 
 It also flags banned cards and lists your Game Changers, with the lowest
 Commander bracket they allow. Those two lists come from Scryfall and are
@@ -41,9 +42,10 @@ holds:
     sims.html           every sim's question, answer and numbers
     decklist.txt        the deck by card type, as text
     report.txt          what's printed on screen
-    data/               the raw numbers, for spreadsheets and programs:
-                        classification.csv, sims.csv, deck.json, and a pasted
-                        or linked list as it came
+    data/               the raw numbers, for spreadsheets (classification.csv,
+                        sims.csv) and programs (deck.json, sims.json), a
+                        pasted or linked list as it came, and errors.txt if a
+                        sim failed
 
 The first three answers play your whole deck: next to a benchmark deck (36
 lands, 8 ramp, 10 draw, with your commander), with 3 fewer to 3 more lands,
@@ -60,15 +62,12 @@ reworded cards and new bans if it's there. Python standard library only.
 """
 
 import argparse
-import csv
 import dataclasses
-import json
 import os
 import pathlib
 import sys
 import textwrap
 import webbrowser
-from typing import Any
 
 from modules import (
     cardsort,
@@ -80,10 +79,10 @@ from modules import (
     decklinks,
     decklist,
     explain,
-    html_report,
     legality,
     notes,
     result_pages,
+    results,
     rule_check,
     run_sims,
     scryfall,
@@ -94,19 +93,6 @@ from modules import (
 
 # Wider than the progress line ("Playing sims: 1234 of 1234 batches").
 PROGRESS_WIDTH = 60
-# The raw numbers go in this folder inside the results.
-DATA = "data"
-CLASSIFICATION_FIELDS = [
-    "name",
-    "listed_as",
-    "qty",
-    "mv",
-    "kind",
-    "tapped",
-    "fetch",
-    "why",
-    "not_modeled",
-]
 
 
 class Tee:
@@ -249,6 +235,14 @@ def parse_args() -> argparse.Namespace:
         metavar="CARD",
         help="show how the sorter reads a card and why, then stop (repeat "
         "for more cards)",
+    )
+    parser.add_argument(
+        "--redraw",
+        nargs="+",
+        default=[],
+        metavar="FOLDER",
+        help="draw the pages of these results folders again from their saved "
+        "numbers, without playing the sims (to see a change to the pages)",
     )
     parser.add_argument(
         "--offline",
@@ -590,47 +584,6 @@ def show_progress(played: int, total: int) -> None:
     sys.stderr.flush()
 
 
-def write_files(
-    out_dir: str, deck_json: dict[str, Any], entries: list[classify.Entry]
-) -> None:
-    """Writes the raw numbers: data/classification.csv and data/deck.json."""
-    data = os.path.join(out_dir, DATA)
-    os.makedirs(data, exist_ok=True)
-    # Before the data folder, these lay beside the report. An older check's
-    # copies would now be out of date.
-    for name in ("classification.csv", "deck.json", "sims.csv"):
-        if os.path.isfile(os.path.join(out_dir, name)):
-            os.remove(os.path.join(out_dir, name))
-    # A check without the sims must not leave the last one's numbers.
-    for path in (
-        os.path.join(data, "sims.csv"),
-        os.path.join(out_dir, result_pages.SIMS),
-    ):
-        if os.path.isfile(path):
-            os.remove(path)
-    with open(
-        os.path.join(data, "classification.csv"),
-        "w",
-        newline="",
-        encoding="utf-8",
-    ) as csv_file:
-        writer = csv.DictWriter(
-            csv_file, fieldnames=CLASSIFICATION_FIELDS, extrasaction="ignore"
-        )
-        writer.writeheader()
-        writer.writerows(entries)
-    write_text(
-        os.path.join(data, "deck.json"),
-        json.dumps(deck_json, indent=1, ensure_ascii=False),
-    )
-
-
-def write_text(path: str, text: str) -> None:
-    """Writes one of the results folder's files."""
-    with open(path, "w", encoding="utf-8") as text_file:
-        text_file.write(text)
-
-
 @dataclasses.dataclass
 class Deck:
     """One deck to check, and where its results go.
@@ -664,28 +617,6 @@ class Deck:
         if self.source == staging.PASTE or decklinks.is_link(self.source):
             return self.label
         return os.path.splitext(os.path.basename(self.source))[0]
-
-
-def write_decklists(deck: Deck, listing: decklist.Decklist) -> None:
-    """Writes the deck by card type, and a paste or link as it came.
-
-    The list as it came also keeps what the tidy one leaves out: which
-    printing each card is, and its sideboard.
-    """
-    if deck.listing:
-        write_text(
-            os.path.join(deck.out_dir, DATA, "decklist-as-given.txt"),
-            deck.listing,
-        )
-    path = os.path.join(deck.out_dir, result_pages.LIST_FILE)
-    # With --out, the results can go in the folder the list itself is in.
-    if (
-        os.path.isfile(path)
-        and os.path.isfile(deck.source)
-        and os.path.samefile(path, deck.source)
-    ):
-        return
-    write_text(path, decklist.as_text(listing))
 
 
 def remind_enter() -> None:
@@ -912,6 +843,9 @@ def main() -> None:
     if args.explain:
         explain_cards(args.explain, args.offline)
         return
+    if args.redraw:
+        redraw(args.redraw, args.open)
+        return
     decks = plan_decks(args)
     problems: list[str] = []
     for number, deck in enumerate(decks, start=1):
@@ -1046,58 +980,45 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
     too_few = deck_profile["cards"] < classify.MIN_CARDS
     deck_profile = report_size(deck_profile, checked, args.classify_only, log)
     report_sorting(deck_profile, entries, args.no_commander_ability, log)
-    listing = decklist.build(
-        parsed,
-        cards,
-        commander,
-        commanders.find_companion(parsed, cards, commander),
-        entries,
+    companion = commanders.find_companion(parsed, cards, commander)
+    found = results.DeckResults(
+        source=deck.label,
+        short_name=deck.short_name,
+        commander=commander,
+        listing=decklist.build(parsed, cards, commander, companion, entries),
+        entries=entries,
+        profile=deck_profile,
+        checked=checked,
+        legal=legal,
     )
-    write_files(
-        deck.out_dir,
-        {
-            "decklist": deck.label,
-            "url": listing.url,
-            "checked": checked.when.isoformat(timespec="seconds"),
-            "banned_list": checked.banned_list and str(checked.banned_list),
-            "commander": commander,
-            "profile": deck_profile,
-            "problems": [problem._asdict() for problem in checked.problems],
-            "legality": legal,
-            "cards": [
-                dict(entry, card=cards.get(entry["listed_as"]))
-                for entry in entries
-            ],
-            "commander_cards": [
-                cards[name] for name in commander if name in cards
-            ],
-        },
-        entries,
+    results.save_deck(
+        deck.out_dir, found, cards, deck.listing, options=sys.argv[1:]
     )
-    write_decklists(deck, listing)
-    rows = None
     if not args.classify_only and not too_few:
-        rows = run_and_save_sims(deck_profile, args, deck.out_dir, log)
-    write_reports(
-        deck, log.lines, rows, entries, deck_profile, checked, legal, listing
-    )
+        found.rows = play_sims(deck_profile, args, log)
+        results.save_sims(deck.out_dir, found.rows)
+    results.write_pages(deck.out_dir, found)
+    results.save_text(deck.out_dir, found, log.lines)
     if checked.illegal:
         print(
             "\nThis deck isn't legal in Commander: the top of the report says "
             "why, and how to fix it."
         )
+    failed = [row["folder"] for row in found.rows or [] if row.get("error")]
+    if failed:
+        print(
+            f"\nCouldn't run on this deck: {', '.join(failed)}. The full error "
+            f"is in {os.path.join(deck.out_dir, results.DATA, results.ERRORS)}"
+        )
     print(f"\nWrote {deck.out_dir}{os.sep}\n")
     if args.open:
-        open_report(os.path.join(deck.out_dir, "report.html"))
+        open_report(os.path.join(deck.out_dir, result_pages.REPORT))
 
 
-def run_and_save_sims(
-    deck_profile: classify.Profile,
-    args: argparse.Namespace,
-    out_dir: str,
-    log: Tee,
+def play_sims(
+    deck_profile: classify.Profile, args: argparse.Namespace, log: Tee
 ) -> list[sim_rows.Row]:
-    """Runs the deck through the sims and writes sims.csv.
+    """Runs the deck through the sims, reporting each answer as it comes.
 
     Returns:
         One row per sim (see run_sims.run_all).
@@ -1120,63 +1041,31 @@ def run_and_save_sims(
         progress=show_progress if sys.stderr.isatty() else None,
     )
     clear_progress()
-    with open(
-        os.path.join(out_dir, DATA, "sims.csv"),
-        "w",
-        newline="",
-        encoding="utf-8",
-    ) as csv_file:
-        # The chart data ("details") goes only to report.html.
-        writer = csv.DictWriter(
-            csv_file, fieldnames=sim_rows.CSV_FIELDS, extrasaction="ignore"
-        )
-        writer.writeheader()
-        writer.writerows(rows)
     return rows
 
 
-def write_reports(
-    deck: Deck,
-    lines: list[str],
-    rows: list[sim_rows.Row] | None,
-    entries: list[classify.Entry],
-    deck_profile: classify.Profile,
-    checked: rule_check.RuleCheck,
-    legal: legality.Result | None,
-    listing: decklist.Decklist,
-) -> None:
-    """Writes the pages and report.txt into the deck's results folder."""
-    title = (
-        listing.name
-        or " and ".join(deck_profile.get("commander_names", []))
-        or deck.short_name
-    )
-    when = rule_check.time_words(checked.when)
-    heading = f"DECK CHECK: {title}"
-    pages = {
-        result_pages.TEXT_FILE: "\n".join(
-            [heading, "=" * len(heading), "", *lines, ""]
-        ),
-        result_pages.DECKLIST: result_pages.decklist_page(
-            title, listing, sims=rows is not None, when=when
-        ),
-        result_pages.REPORT: html_report.build(
-            deck.short_name,
-            deck.label,
-            rows,
-            entries,
-            deck_profile,
-            legal,
-            listing.url,
-            checked,
-        ),
-    }
-    if rows is not None:
-        pages[result_pages.SIMS] = result_pages.sims_page(
-            title, rows, listing.url, when
-        )
-    for file_name, text in pages.items():
-        write_text(os.path.join(deck.out_dir, file_name), text)
+def redraw(folders: list[str], show: bool) -> None:
+    """Draws the pages of checks already made, from their saved numbers.
+
+    Args:
+        folders: The decks' results folders.
+        show: Open each report in the browser.
+
+    Raises:
+        SystemExit: A folder has no results to read; the others are drawn.
+    """
+    problems = []
+    for folder in folders:
+        try:
+            pages = results.write_pages(folder, results.load(folder))
+        except results.LoadError as error:
+            problems.append(str(error))
+            continue
+        print(f"Drew {', '.join(pages)} again in {folder}")
+        if show:
+            open_report(os.path.join(folder, result_pages.REPORT))
+    if problems:
+        raise SystemExit("\n".join(problems))
 
 
 if __name__ == "__main__":

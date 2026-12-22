@@ -7,6 +7,7 @@
     sims.py          the sims and their rows
     program.py       failing cleanly, and the same on every machine
     report.py        report.html and its charts
+    results_folder.py  what a results folder keeps, and drawing it again
     decks.py         the test decks and pinned cards next to expected/
 
 A check is a function that prints one line, plus one for each thing that's

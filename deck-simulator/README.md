@@ -96,7 +96,7 @@ and which opening hands to keep, with a glossary at the end. Links at the top le
 | `decklist.html` | Your deck by card type (commander, planeswalkers, creatures...), then how the sims count each card and why. Click a card to see it on Scryfall. |
 | `sims.html` | Every question the sims answered: the verdict, then its numbers in a table. |
 | `decklist.txt`, `report.txt` | The same deck and answers as plain text. `decklist.txt` can be checked again. |
-| `data/` | The raw numbers for spreadsheets and programs (`classification.csv`, `sims.csv`, `deck.json`), and a pasted or linked list as it came, with its printings and sideboard. |
+| `data/` | The raw numbers for spreadsheets (`classification.csv`, `sims.csv`) and programs (`deck.json`, `sims.json`), a pasted or linked list as it came, with its printings and sideboard, and `errors.txt` if a sim failed. |
 
 The report also links to the deck online if it knows where that is: an Archidekt link you gave, or a web address on a
 line of its own in the list (paste a Moxfield deck's address above its cards).

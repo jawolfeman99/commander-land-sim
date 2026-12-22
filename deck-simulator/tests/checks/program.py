@@ -91,7 +91,7 @@ def check_failure_paths() -> int:
         checked.append(deck.source)
 
     saved = analyze.parse_args, analyze.plan_decks, analyze.check_deck
-    analyze.parse_args = lambda: argparse.Namespace(explain=[])
+    analyze.parse_args = lambda: argparse.Namespace(explain=[], redraw=[])
     analyze.plan_decks = plan_decks
     analyze.check_deck = check_deck
     output = io.StringIO()
