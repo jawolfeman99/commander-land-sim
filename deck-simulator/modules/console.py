@@ -1,4 +1,4 @@
-"""Makes printing card names safe on any console.
+"""Makes printing card names safe on any console, and shows progress there.
 
 Windows prints through an old code page (cp1252) whenever the output goes
 to a file, a pipe or an IDE's run window rather than a console window, and
@@ -14,6 +14,9 @@ Typical use, at the top of main():
 
 import sys
 
+# Wider than the progress line ("Playing sims: 1234 of 1234 batches").
+PROGRESS_WIDTH = 60
+
 
 def utf8_output() -> None:
     """Switches standard output and standard error to UTF-8.
@@ -26,3 +29,18 @@ def utf8_output() -> None:
         reconfigure = getattr(stream, "reconfigure", None)
         if encoding.replace("-", "") != "utf8" and reconfigure is not None:
             reconfigure(encoding="utf-8", errors="replace")
+
+
+def clear_progress() -> None:
+    """Blanks the progress line on a terminal, so the next line starts clean."""
+    if sys.stderr.isatty():
+        sys.stderr.write("\r" + " " * PROGRESS_WIDTH + "\r")
+
+
+def show_progress(played: int, total: int) -> None:
+    """Rewrites one line on the terminal: how many batches have been played.
+
+    Only on a terminal (not in report.txt or a redirected run).
+    """
+    sys.stderr.write(f"\rPlaying sims: {played} of {total} batches ")
+    sys.stderr.flush()

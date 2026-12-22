@@ -61,12 +61,9 @@ Only the first run of a new deck needs internet; later ones use it to catch
 reworded cards and new bans if it's there. Python standard library only.
 """
 
-import argparse
-import dataclasses
 import os
 import pathlib
 import sys
-import textwrap
 import webbrowser
 
 from modules import (
@@ -77,11 +74,10 @@ from modules import (
     deck_results,
     deckbuilding,
     deckfile,
-    decklinks,
     decklist,
     explain,
     legality,
-    notes,
+    options,
     result_pages,
     results,
     rule_check,
@@ -92,762 +88,18 @@ from modules import (
     text_report,
 )
 
-# Wider than the progress line ("Playing sims: 1234 of 1234 batches").
-PROGRESS_WIDTH = 60
-
-
-class Tee:
-    """Prints each line and keeps it for report.txt."""
-
-    def __init__(self) -> None:
-        """Starts with no lines."""
-        self.lines: list[str] = []
-
-    def __call__(self, line: str = "") -> None:
-        """Prints text and keeps it, clearing any progress line first.
-
-        A line too long to read is wrapped, set in under its start.
-        """
-        clear_progress()
-        for part in line.split("\n"):
-            indent = " " * (len(part) - len(part.lstrip()))
-            wrapped = [part]
-            if len(part) > text_report.WIDTH:
-                wrapped = textwrap.wrap(
-                    part.strip(),
-                    text_report.WIDTH,
-                    initial_indent=indent,
-                    subsequent_indent=indent + "  ",
-                    break_long_words=False,
-                    break_on_hyphens=False,
-                )
-            for piece in wrapped:
-                print(piece, flush=True)
-                self.lines.append(piece)
-
-    def section(self, title: str) -> None:
-        """Starts a part of the report with an underlined heading."""
-        self(f"\n{title.upper()}\n{'-' * len(title)}")
-
-
-def parse_args() -> argparse.Namespace:
-    """Reads the command line."""
-    parser = argparse.ArgumentParser(
-        description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-    parser.add_argument(
-        "decklists",
-        nargs="*",
-        metavar="DECK",
-        help="decklist files (a full path works) or public Archidekt deck "
-        "links (default: every decklist in the decks folder)",
-    )
-    parser.add_argument(
-        "--paste",
-        action="store_true",
-        help="paste a decklist into this window and check it (ends at the "
-        "Enter after it, or two blank lines)",
-    )
-    # "--decks" is its older name.
-    parser.add_argument(
-        "--staging",
-        "--decks",
-        dest="decks",
-        metavar="FOLDER",
-        default=staging.DECKS,
-        help="the folder checked when no deck is given (default: the decks "
-        "folder here)",
-    )
-    parser.add_argument(
-        "--commander",
-        action="append",
-        metavar="NAME",
-        help="your commander's exact name (twice for partners; one deck only)",
-    )
-    parser.add_argument(
-        "--overrides",
-        metavar="FILE",
-        help="file of 'Card Name = kind' lines (used for every deck checked)",
-    )
-    parser.add_argument(
-        "--as",
-        dest="as_",
-        action="append",
-        default=[],
-        metavar="NAME=KIND",
-        help='sort one card yourself, e.g. --as "Welcoming Vampire=value" or '
-        '--as "Exsanguinate=spell 6" (repeat as needed; one deck only)',
-    )
-    parser.add_argument(
-        "--sims",
-        nargs="+",
-        choices=run_sims.SIMS,
-        metavar="SIM",
-        help="run only these sims (default: all): " + ", ".join(run_sims.SIMS),
-    )
-    parser.add_argument(
-        "--games",
-        type=int,
-        default=20000,
-        metavar="N",
-        help="games per sim (the most, with --until-sure; default: 20000)",
-    )
-    parser.add_argument(
-        "--batches",
-        type=int,
-        default=10,
-        metavar="N",
-        help="split each sim's games into this many batches, played on "
-        "every core; their spread is the margin of error (1: the videos' "
-        "single run, no margin)",
-    )
-    parser.add_argument(
-        "--until-sure",
-        action="store_true",
-        help="stop each sim once its margin of error is under a tenth of its "
-        "answer (often a few thousand games)",
-    )
-    parser.add_argument(
-        "--workers",
-        type=int,
-        default=None,
-        metavar="N",
-        help="processes to play in (default: one per core)",
-    )
-    parser.add_argument(
-        "--out",
-        metavar="FOLDER",
-        help="output folder: one deck's results, or for several decks the "
-        "folder their results folders go in (default: next to a file you "
-        "name, or the results folder)",
-    )
-    parser.add_argument(
-        "--sort-only",
-        "--classify-only",
-        dest="classify_only",
-        action="store_true",
-        help="sort the cards into lands, ramp, draw and spells; run no sims",
-    )
-    parser.add_argument(
-        "--explain",
-        action="append",
-        default=[],
-        metavar="CARD",
-        help="show how the sorter reads a card and why, then stop (repeat "
-        "for more cards)",
-    )
-    parser.add_argument(
-        "--redraw",
-        nargs="+",
-        default=[],
-        metavar="FOLDER",
-        help="draw the pages of these results folders again from their saved "
-        "numbers, without playing the sims (to see a change to the pages)",
-    )
-    parser.add_argument(
-        "--offline",
-        action="store_true",
-        help="use cached cards and the saved banned/Game Changer lists only",
-    )
-    parser.add_argument(
-        "--no-commander-ability",
-        action="store_true",
-        help="the commander does nothing once cast, as in the videos",
-    )
-    parser.add_argument(
-        "--open",
-        action="store_true",
-        help="open each deck's report.html in your browser when it's done "
-        "(the check-decks launchers do this)",
-    )
-    parser.add_argument(
-        "--menu",
-        action="store_true",
-        help="for the check-decks menu: messages point to its choices, and "
-        "an empty decks folder doesn't ask for a paste",
-    )
-    parser.add_argument(
-        "--refresh-lists",
-        action="store_true",
-        help="fetch the banned and Game Changer lists now, even if a day "
-        "hasn't passed",
-    )
-    return parser.parse_args()
-
-
-def look_up_cards(
-    names: list[str], offline: bool, log: Tee
-) -> tuple[dict[str, scryfall.Card], list[str]]:
-    """Fetches the deck's cards, stopping with a message if it can't.
-
-    Args:
-        names: Every card name in the list.
-        offline: Use the card cache only.
-        log: The report.
-
-    Returns:
-        ({name as listed: card}, the names not found, sorted).
-
-    Raises:
-        SystemExit: Scryfall can't be reached, too many cards are missing
-            from the cache, or no card was found at all.
-    """
-    try:
-        cards = scryfall.lookup(names, offline=offline, log=log)
-    except scryfall.UnreachableError as error:
-        raise SystemExit(
-            f"{error}\nCheck your internet connection and run it again. "
-            f"(--offline runs with the cached cards only, skipping the rest.)"
-        ) from None
-    unknown = sorted({name for name in names if name not in cards})
-    if offline and unknown and len(unknown) * 2 > len(set(names)):
-        raise SystemExit(
-            f"{len(unknown)} of {len(set(names))} cards aren't in the card "
-            f"cache yet, too many to check the deck without them. Run once "
-            f"without --offline to fetch them from Scryfall."
-        )
-    if not set(names) - set(unknown):
-        raise SystemExit(
-            "None of the cards in this list were found on Scryfall. Is it a "
-            'decklist (one card per line, like "1 Sol Ring")?'
-        )
-    return cards, unknown
-
-
-def report_legality(
-    args: argparse.Namespace,
-    cards: dict[str, scryfall.Card],
-    commander: list[str],
-    entries: list[classify.Entry],
-    parsed: deckfile.ParsedList,
-    log: Tee,
-) -> tuple[rule_check.RuleCheck, legality.Result | None]:
-    """Reports every way the deck breaks the rules, then its bracket.
-
-    Returns:
-        (what's wrong with the deck, legality.check's result or None without
-        lists).
-    """
-    commander_cards = [cards[name] for name in commander if name in cards]
-    companion = commanders.find_companion(parsed, cards, commander)
-    rules = deckbuilding.deck_rules(commander_cards)
-    lists, legal = check_lists(
-        args, cards, commander_cards, entries, companion, log
-    )
-    checked = rule_check.check(
-        parsed,
-        cards,
-        commander,
-        entries,
-        rules,
-        legal,
-        args.offline,
-        legality.fetched_day(lists["fetched"]) if lists else None,
-    )
-    log(
-        f"Checked {rule_check.time_words(checked.when)}: "
-        f"{rule_check.verdict(checked)} {rule_check.basis(checked)}\n"
-    )
-    report_problems(checked, log)
-    for line in rules["said"]:
-        log(f"Deck-building rule from your commander: {line}.")
-    if companion:
-        log(
-            f"Companion (outside the deck, not played by the sims): "
-            f"{', '.join(companion)}"
-        )
-    if lists and legal:
-        for line in legality.describe(
-            legal, lists["fetched"], checked.when.date()
-        ):
-            log(line)
-    else:
-        log(
-            "Note: no banned or Game Changer lists saved yet, and --offline: "
-            "skipped."
-        )
-    return checked, legal
-
-
-def report_problems(checked: rule_check.RuleCheck, log: Tee) -> None:
-    """Reports what's wrong with the deck and how to fix it.
-
-    Args:
-        checked: What rule_check.check found.
-        log: The report.
-    """
-    if checked.illegal:
-        log("THIS DECK ISN'T LEGAL IN COMMANDER:")
-        for problem in checked.illegal:
-            log(f"  - {problem.text} {problem.fix}")
-    if checked.unsure:
-        log("CHECK YOUR LIST:")
-        for problem in checked.unsure:
-            log(f"  - {problem.text} {problem.fix}")
-    if checked.problems:
-        log()
-    elif checked.banned_list:
-        log(rule_check.PASSES.format(size=checked.size))
-
-
-def check_lists(
-    args: argparse.Namespace,
-    cards: dict[str, scryfall.Card],
-    commander_cards: list[scryfall.Card],
-    entries: list[classify.Entry],
-    companion: list[str],
-    log: Tee,
-) -> tuple[legality.Lists | None, legality.Result | None]:
-    """Looks for banned cards and Game Changers.
-
-    Returns:
-        (the lists, legality.check's result), or two Nones without saved
-        lists.
-    """
-    lists = legality.load_lists(
-        offline=args.offline, refresh=args.refresh_lists, log=log
-    )
-    if not lists:
-        return None, None
-    in_deck = [card["name"] for card in commander_cards] + [
-        entry["name"] for entry in entries
-    ]
-    return lists, legality.check(
-        in_deck, lists, [cards[name]["name"] for name in companion]
-    )
-
-
-def report_size(
-    deck_profile: classify.Profile,
-    checked: rule_check.RuleCheck,
-    classify_only: bool,
-    log: Tee,
-) -> classify.Profile:
-    """Scales a deck that isn't 99 cards for the sims, and says so.
-
-    Returns:
-        The profile the sims play: scaled to 99 cards if it needed to be.
-    """
-    cards = deck_profile["cards"]
-    fitted = classify.fit_to(deck_profile)
-    if checked.extra and fitted is deck_profile and cards >= classify.MIN_CARDS:
-        log(
-            "Note: the sims always play a 99-card library, so being one card "
-            "off barely changes the numbers below."
-        )
-    if cards < classify.MIN_CARDS and not classify_only:
-        log(
-            f"Note: only {cards} cards, too few to play as a Commander deck "
-            f"(the sims need at least {classify.MIN_CARDS}). The cards are "
-            f"sorted below; the sims are skipped."
-        )
-    if fitted is deck_profile:
-        return deck_profile
-    direction = "down" if fitted["fitted_from"] > deckfile.SIM_LIBRARY else "up"
-    log(
-        f"Note: the sims play a 99-card library, so your "
-        f"{fitted['fitted_from']} cards are scaled {direction} to 99 with "
-        f"the same share of lands, ramp, draw and spells. Chances per draw "
-        f"stay the same."
-    )
-    return fitted
-
-
-def report_sorting(
-    deck_profile: classify.Profile,
-    entries: list[classify.Entry],
-    no_commander_ability: bool,
-    log: Tee,
-) -> None:
-    """Reports the deck as the sims see it, and the cards behind each kind."""
-    log.section("How the sims count your deck")
-    for line in _counts(deck_profile):
-        log(line)
-    if no_commander_ability:
-        # Two commanders are still cast one at a time.
-        partner = deck_profile["commander_ability"].get("partner")
-        deck_profile["commander_ability"] = (
-            {"partner": {"cost": partner["cost"]}} if partner else {}
-        )
-        log(
-            "  Your commander does nothing once it's cast "
-            "(--no-commander-ability)."
-        )
-    elif deck_profile.get("commander_ability_notes"):
-        log(
-            (
-                "  Your commanders' abilities: "
-                if classify.is_pair(deck_profile)
-                else "  Your commander's own ability: "
-            )
-            + "; ".join(deck_profile["commander_ability_notes"])
-            + "."
-        )
-        if deck_profile.get("commander_missed"):
-            log(
-                "  So a plan the sims suggest may be off: weigh it against how "
-                "your games really go."
-            )
-    odd: dict[str, list[str]] = {}
-    pricier: dict[str, list[str]] = {}
-    for entry in entries:
-        why = entry["not_modeled"]
-        if why:
-            where = pricier if notes.flatters(why) else odd
-            where.setdefault(why, []).append(entry["name"])
-    for heading, cards in (
-        (
-            "  The sims have no card for these, so your deck is a bit faster "
-            "than they show:",
-            odd,
-        ),
-        (
-            "  These cost more than the sims charge, so your deck is a bit "
-            "slower than they show:",
-            pricier,
-        ),
-    ):
-        if cards:
-            log(heading)
-        for why, names in cards.items():
-            log(f"    {'; '.join(names)}: {why}")
-    log()
-    for kind, (label, _, _) in result_pages.KINDS.items():
-        title = label
-        if kind == "spell":
-            continue
-        group = [entry for entry in entries if entry["kind"] == kind]
-        if kind == "land":
-            title = "Lands that enter tapped or find another land"
-            group = [
-                entry for entry in group if entry["tapped"] or entry["fetch"]
-            ]
-        if group:
-            count = sum(entry["qty"] for entry in group)
-            log(
-                f"  {title} ({count}): "
-                + "; ".join(_listing(entry) for entry in group)
-            )
-
-
-def _counts(deck: classify.Profile) -> list[str]:
-    """Returns the deck's makeup, a line for each part of it."""
-    other = deck["cards"] - deck["lands"] - deck["ramp"] - deck["draw"]
-    parts = [
-        (
-            "Lands",
-            deck["lands"],
-            f"{deck['tapped']} enter tapped, {deck['fetches']} find another "
-            "land",
-        ),
-        ("Ramp", deck["ramp"], "mana rocks, mana creatures and land ramp"),
-        ("Card draw", deck["draw"], "draw spells and draw engines"),
-        (
-            "Other spells",
-            other,
-            f"all nonland cards cost {deck['avg']:.2f} mana on average",
-        ),
-    ]
-    names = " and ".join(deck.get("commander_names") or []) or "none found"
-    cost = (
-        f"mana values {classify.costs_text(deck)}, cast one at a time"
-        if classify.is_pair(deck)
-        else f"mana value {deck['commander']}"
-        + ("" if deck.get("commander_known", True) else ", assumed")
-    )
-    return [
-        f"  {part:<13}{count:>3}   {what}" for part, count, what in parts
-    ] + [f"  {'Commander':<13}      {names} ({cost})"]
-
-
-def _listing(entry: classify.Entry) -> str:
-    """Returns one card as the report lists it: "Evolving Wilds (fetch)"."""
-    text: str = entry["name"]
-    text += f" x{entry['qty']}" if entry["qty"] > 1 else ""
-    if entry["kind"] == "land" and entry["fetch"]:
-        text += " (tapped, fetch)" if entry["tapped"] else " (fetch)"
-    return text
-
-
-def clear_progress() -> None:
-    """Blanks the progress line on a terminal, so the next line starts clean."""
-    if sys.stderr.isatty():
-        sys.stderr.write("\r" + " " * PROGRESS_WIDTH + "\r")
-
-
-def show_progress(played: int, total: int) -> None:
-    """Rewrites one line on the terminal: how many batches have been played.
-
-    Only on a terminal (not in report.txt or a redirected run).
-    """
-    sys.stderr.write(f"\rPlaying sims: {played} of {total} batches ")
-    sys.stderr.flush()
-
-
-@dataclasses.dataclass
-class Deck:
-    """One deck to check, and where its results go.
-
-    Attributes:
-        source: A file path, a link, or staging.PASTE for a pasted list.
-        out_dir: The folder its results are written to.
-        listing: The list's text when it came from a paste or a link, saved
-            as decklist.txt with the results; "" for a file.
-        untitled: Whether out_dir still needs the deck's name put first,
-            which isn't known until the list is read (see name_folder).
-    """
-
-    source: str
-    out_dir: str
-    listing: str = ""
-    untitled: bool = False
-
-    @property
-    def label(self) -> str:
-        """Says what the deck is, for the report: its file, link or paste."""
-        if self.source == staging.PASTE:
-            return "pasted list"
-        if decklinks.is_link(self.source):
-            return self.source
-        return os.path.abspath(self.source)
-
-    @property
-    def short_name(self) -> str:
-        """Names a deck that has no name or commander, for the page titles."""
-        if self.source == staging.PASTE or decklinks.is_link(self.source):
-            return self.label
-        return os.path.splitext(os.path.basename(self.source))[0]
-
-
-def remind_enter() -> None:
-    """Says to press Enter when a paste has come and nothing since."""
-    print("Press Enter to check the deck.", file=sys.stderr, flush=True)
-
-
-def ask_for_paste() -> str:
-    """Asks for a decklist to be pasted into the terminal and reads it.
-
-    Raises:
-        SystemExit: Nothing was pasted.
-    """
-    # Always shown (PyCharm's Run window isn't a terminal unless set to
-    # emulate one), on stderr so a piped list's output stays clean.
-    print(
-        "Paste your decklist and press Enter. (Typing it in by hand? End it "
-        "with two empty lines.)\n"
-        "To have the report link to the deck online, put its web address on a "
-        "line of its own above the cards.",
-        file=sys.stderr,
-        flush=True,
-    )
-    # A terminal's paste ends at the Enter after it; a piped list at its
-    # end.
-    lines = (
-        staging.until_enter(sys.stdin, hint=remind_enter)
-        if sys.stdin.isatty()
-        else sys.stdin
-    )
-    text = staging.read_paste(lines)
-    if not text:
-        raise SystemExit("Nothing was pasted, so there's no deck to check.")
-    return text
-
-
-def nothing_to_check(folder: str, menu: bool = False) -> str:
-    """Says how to give a deck when none was given and the folder is empty.
-
-    Args:
-        folder: The staging folder, which holds no decklists.
-        menu: Run from the check-decks menu: name its choices, not commands.
-    """
-    if menu:
-        return (
-            f"There are no decklists (.txt, .dek or .csv) in the decks "
-            f"folder ({folder}).\nSave your deck's text export there and pick "
-            f"1 again, or pick 2 to check a file somewhere else, or 3 to "
-            f"paste a list."
-        )
-    return (
-        f"No deck to check: there are no decklists (.txt, .dek or .csv) in "
-        f"{folder}.\nAny of these works:\n"
-        f"  put exported decklists in that folder, then run: python "
-        f"analyze.py\n"
-        f"  name a file:   python analyze.py "
-        f'"C:\\path\\to\\mydeck.txt"\n'
-        f"  give a link:   python analyze.py "
-        f"https://archidekt.com/decks/123456\n"
-        f"  paste a list:  python analyze.py --paste"
-    )
-
-
-def plan_decks(args: argparse.Namespace) -> list[Deck]:
-    """Works out which decks to check and where each one's results go.
-
-    No deck given: every decklist in the staging folder, or, when it holds
-    none and someone is at the keyboard, a pasted list. A pasted list is
-    read here, before any deck is checked.
-
-    Raises:
-        SystemExit: There's no deck to check; the message says how to give
-            one.
-    """
-    sources = list(args.decklists)
-    # "-" is the older way to ask for a paste; it still works.
-    if args.paste and staging.PASTE not in sources:
-        sources.append(staging.PASTE)
-    from_staging = not sources
-    if from_staging:
-        sources = staging.staged(args.decks)
-        if not sources:
-            if args.menu or not sys.stdin.isatty():
-                raise SystemExit(nothing_to_check(args.decks, args.menu))
-            print(nothing_to_check(args.decks) + "\n")
-            sources = [staging.PASTE]
-        else:
-            print(
-                f"Checking {len(sources)} deck"
-                f"{'s' if len(sources) > 1 else ''} from {args.decks}\n"
-            )
-    check_options(args, len(sources))
-    pasted = ask_for_paste() if staging.PASTE in sources else ""
-    names = staging.folder_names(sources)
-    decks = []
-    for source, name in zip(sources, names, strict=True):
-        if args.out and len(sources) == 1:
-            out_dir = args.out
-        elif args.out:
-            out_dir = os.path.join(args.out, name)
-        elif (
-            from_staging or source == staging.PASTE or decklinks.is_link(source)
-        ):
-            out_dir = os.path.join(staging.RESULTS, name)
-        else:
-            # A file you name: its results go next to it.
-            out_dir = os.path.join(
-                os.path.dirname(os.path.abspath(source)), name
-            )
-        decks.append(
-            Deck(
-                source,
-                out_dir,
-                pasted if source == staging.PASTE else "",
-                untitled=(source == staging.PASTE or decklinks.is_link(source))
-                and not (args.out and len(sources) == 1),
-            )
-        )
-    return decks
-
-
-def check_options(args: argparse.Namespace, deck_count: int) -> None:
-    """Stops before any deck is checked if an option can't be used.
-
-    Raises:
-        SystemExit: --commander or --as with several decks (they name one
-            deck's cards), or an overrides file that isn't there.
-    """
-    if args.commander and deck_count > 1:
-        raise SystemExit(
-            f"--commander names one deck's commander, but {deck_count} decks "
-            f"are being checked. Mark the commander in each list instead (a "
-            f"'Commander' line above it, or *CMDR* after it), or check that "
-            f"deck on its own."
-        )
-    if args.as_ and deck_count > 1:
-        raise SystemExit(
-            f"--as names one deck's cards, but {deck_count} decks are being "
-            f"checked. Put the fixes in a file for --overrides instead, or "
-            f"check that deck on its own."
-        )
-    if args.overrides and not os.path.isfile(args.overrides):
-        raise SystemExit(
-            f"There's no overrides file '{args.overrides}' (looked in "
-            f"{os.getcwd()}). Give the file's full path."
-        )
-
-
-def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
-    """Reads a deck's list from its file, link or paste.
-
-    A link's list is kept in deck.listing, to be saved as decklist.txt with
-    the results, so it can be edited and run again as a file.
-
-    Args:
-        deck: The deck to read.
-        menu: Run from the check-decks menu: name its choices, not commands.
-
-    Returns:
-        The list as read.
-
-    Raises:
-        SystemExit: The file or link can't be read; the message says what to
-            do.
-    """
-    if deck.source == staging.PASTE or decklinks.is_link(deck.source):
-        name = ""
-        if deck.source != staging.PASTE:
-            try:
-                deck.listing, name = decklinks.fetch(deck.source)
-            except ValueError as error:
-                raise SystemExit(str(error)) from error
-        parsed = deckfile.one_copy_each(deckfile.parse(deck.listing))
-        if name:
-            parsed["name"] = name
-        if deck.source != staging.PASTE:
-            parsed["url"] = deck.source.strip()
-        return parsed
-    if not os.path.isfile(deck.source):
-        where = os.path.dirname(os.path.abspath(deck.source))
-        if menu:
-            raise SystemExit(
-                f"There's no file {deck.source!r} (looked in {where}). Pick "
-                f"2 again and drag the file into the window to get its path "
-                f"right, or pick 3 to paste the list."
-            )
-        raise SystemExit(
-            f"There's no file {deck.source!r} (looked in {where}). Give the "
-            f"file's full path, put it in the decks folder, or paste the "
-            f"list: python analyze.py --paste"
-        )
-    return deckfile.read(deck.source)
-
-
-def name_folder(
-    deck: Deck,
-    parsed: deckfile.ParsedList,
-    commander: list[str],
-    cards: dict[str, scryfall.Card],
-) -> None:
-    """Starts a paste's or link's results folder with the deck's name.
-
-    That's the name the list or site gives the deck, or else its commander's
-    (a two-faced card's front, both of a pair). A deck with neither keeps the
-    name it had.
-    """
-    if not deck.untitled:
-        return
-    leaders = " and ".join(
-        (cards[name]["name"] if name in cards else name).split(" // ")[0]
-        for name in commander
-    )
-    folder, name = os.path.split(deck.out_dir)
-    deck.out_dir = os.path.join(
-        folder, staging.titled(name, parsed.get("name") or "", leaders)
-    )
-    deck.untitled = False
-
 
 def main() -> None:
     """Checks every deck asked for, one after another."""
     console.utf8_output()
-    args = parse_args()
+    args = options.read(__doc__)
     if args.explain:
         explain_cards(args.explain, args.offline)
         return
     if args.redraw:
         redraw(args.redraw, args.open)
         return
-    decks = plan_decks(args)
+    decks = staging.decks_to_check(args)
     problems: list[str] = []
     for number, deck in enumerate(decks, start=1):
         if len(decks) > 1:
@@ -871,28 +123,6 @@ def main() -> None:
         sys.exit(1)
 
 
-def explain_cards(names: list[str], offline: bool) -> None:
-    """Prints how the sorter reads each named card (--explain).
-
-    Args:
-        names: Card names, as a decklist would spell them.
-        offline: Use cached cards only.
-
-    Raises:
-        SystemExit: No card was found.
-    """
-    found = scryfall.lookup(names, offline=offline)
-    for number, name in enumerate(names):
-        if name not in found:
-            continue
-        if number:
-            print()
-        for line in explain.card_lines(found[name]):
-            print(line)
-    if not found:
-        raise SystemExit("No card found to explain: check the spelling.")
-
-
 def skip_reason(error: BaseException) -> str:
     """Says why a deck was skipped, in one line.
 
@@ -911,96 +141,19 @@ def skip_reason(error: BaseException) -> str:
     )
 
 
-def as_overrides(lines: list[str], names: list[str]) -> dict[str, str]:
-    """Reads --as "Name=kind" fixes into the sorter's overrides.
-
-    Args:
-        lines: "Name=kind" or "Name=spell 6", as given.
-        names: The deck's card names, to catch a misspelled name.
-
-    Returns:
-        {lowercase card name: "kind flags"}, as classify.build takes them.
-
-    Raises:
-        SystemExit: A line without "=", a name not in the deck, or a kind
-            the sims don't have.
-    """
-    overrides = {}
-    in_deck = {name.lower() for name in names}
-    for line in lines:
-        name, equals, spec = (part.strip() for part in line.rpartition("="))
-        if not equals or not name:
-            raise SystemExit(f"--as needs Name=kind, got '{line}'")
-        if name.lower() not in in_deck:
-            raise SystemExit(f"--as names '{name}', which isn't in the deck")
-        kind = (spec.lower().split() or [""])[0]
-        if kind not in cardsort.KINDS:
-            raise SystemExit(
-                f"--as {line}: the kind must be one of "
-                f"{', '.join(cardsort.KINDS)}"
-            )
-        overrides[name.lower()] = spec
-    return overrides
-
-
-def open_report(path: str) -> None:
-    """Opens a report in the browser; says where it is if that fails."""
-    if not webbrowser.open(pathlib.Path(path).resolve().as_uri()):
-        print(f"Open {path} in your browser to see the report.")
-
-
-def check_deck(deck: Deck, args: argparse.Namespace) -> None:
+def check_deck(deck: staging.Deck, args: options.Options) -> None:
     """Reads one deck, reports on it, runs the sims and writes the files."""
-    log = Tee()
-    parsed = read_decklist(deck, args.menu)
-    if parsed.get("copies"):
-        log(
-            f"Note: every card in this list is there {parsed['copies']} times "
-            f"(the whole deck {parsed['copies']} times over), so it's read as "
-            f"one copy of each."
-        )
-    names = deckfile.all_names(parsed) + list(args.commander or [])
-    cards, _ = look_up_cards(names, args.offline, log)
-    commander = commanders.find_commander(parsed, cards, args.commander)
-    if parsed.get("commander_from"):
-        log(
-            f"Commander: {commander[0]}, taken from the "
-            f"{parsed['commander_from']} line (it's out of A-Z order and every "
-            f"card fits its colors). If that's wrong, use --commander."
-        )
-    name_folder(deck, parsed, commander, cards)
-    overrides = cardsort.read_overrides(args.overrides)
-    overrides.update(as_overrides(args.as_, names))
-    entries, deck_profile = classify.build(parsed, cards, commander, overrides)
-
-    log(f"Deck: {deck.label}")
-    log.section("Rules and bracket")
-    checked, legal = report_legality(
-        args, cards, commander, entries, parsed, log
-    )
-    too_few = deck_profile["cards"] < classify.MIN_CARDS
-    deck_profile = report_size(deck_profile, checked, args.classify_only, log)
-    report_sorting(deck_profile, entries, args.no_commander_ability, log)
-    companion = commanders.find_companion(parsed, cards, commander)
-    found = deck_results.DeckResults(
-        source=deck.label,
-        short_name=deck.short_name,
-        commander=commander,
-        listing=decklist.build(parsed, cards, commander, companion, entries),
-        entries=entries,
-        profile=deck_profile,
-        checked=checked,
-        legal=legal,
-    )
+    log = text_report.Tee()
+    found, cards = sort_deck(deck, args, log)
     results.save_deck(
         deck.out_dir, found, cards, deck.listing, options=sys.argv[1:]
     )
-    if not args.classify_only and not too_few:
-        found.rows = play_sims(deck_profile, args, log)
+    if not args.classify_only and found.profile["cards"] >= classify.MIN_CARDS:
+        found.rows = play_sims(found.profile, args, log)
         results.save_sims(deck.out_dir, found.rows)
     results.write_pages(deck.out_dir, found)
     results.save_text(deck.out_dir, found, log.lines)
-    if checked.illegal:
+    if found.checked.illegal:
         print(
             "\nThis deck isn't legal in Commander: the top of the report says "
             "why, and how to fix it."
@@ -1016,8 +169,152 @@ def check_deck(deck: Deck, args: argparse.Namespace) -> None:
         open_report(os.path.join(deck.out_dir, result_pages.REPORT))
 
 
+def sort_deck(
+    deck: staging.Deck, args: options.Options, log: text_report.Tee
+) -> tuple[deck_results.DeckResults, dict[str, scryfall.Card]]:
+    """Reads a deck, checks it against the rules and sorts its cards.
+
+    Returns:
+        (what the check has found so far, {name as listed: card}).
+    """
+    parsed = staging.read_decklist(deck, args.menu)
+    if parsed.get("copies"):
+        log(
+            f"Note: every card in this list is there {parsed['copies']} times "
+            f"(the whole deck {parsed['copies']} times over), so it's read as "
+            f"one copy of each."
+        )
+    names = deckfile.all_names(parsed) + list(args.commander or [])
+    cards = look_up_cards(names, args.offline, log)
+    commander = commanders.find_commander(parsed, cards, args.commander)
+    if parsed.get("commander_from"):
+        log(
+            f"Commander: {commander[0]}, taken from the "
+            f"{parsed['commander_from']} line (it's out of A-Z order and every "
+            f"card fits its colors). If that's wrong, use --commander."
+        )
+    staging.name_folder(deck, parsed, commander, cards)
+    fixes = cardsort.read_overrides(args.overrides)
+    fixes.update(options.card_fixes(args.as_, names))
+    entries, listed = classify.build(parsed, cards, commander, fixes)
+    companion = commanders.find_companion(parsed, cards, commander)
+
+    log(f"Deck: {deck.label}")
+    log.section("Rules and bracket")
+    checked, legal = check_rules(
+        parsed, cards, commander, companion, entries, args, log
+    )
+    played = classify.fit_to(listed)
+    text_report.log_size(
+        listed, played, checked.extra != 0, not args.classify_only, log
+    )
+    if args.no_commander_ability:
+        classify.turn_off_ability(played)
+    text_report.log_sorting(played, entries, args.no_commander_ability, log)
+    found = deck_results.DeckResults(
+        source=deck.label,
+        short_name=deck.short_name,
+        commander=commander,
+        listing=decklist.build(parsed, cards, commander, companion, entries),
+        entries=entries,
+        profile=played,
+        checked=checked,
+        legal=legal,
+    )
+    return found, cards
+
+
+def look_up_cards(
+    names: list[str], offline: bool, log: text_report.Tee
+) -> dict[str, scryfall.Card]:
+    """Fetches the deck's cards, stopping with a message if it can't.
+
+    Args:
+        names: Every card name in the list.
+        offline: Use the card cache only.
+        log: The report.
+
+    Returns:
+        {name as listed: card}, without the names that weren't found.
+
+    Raises:
+        SystemExit: Scryfall can't be reached, too many cards are missing
+            from the cache, or no card was found at all.
+    """
+    try:
+        cards = scryfall.lookup(names, offline=offline, log=log)
+    except scryfall.UnreachableError as error:
+        raise SystemExit(
+            f"{error}\nCheck your internet connection and run it again. "
+            f"(--offline runs with the cached cards only, skipping the rest.)"
+        ) from None
+    unknown = {name for name in names if name not in cards}
+    if offline and unknown and len(unknown) * 2 > len(set(names)):
+        raise SystemExit(
+            f"{len(unknown)} of {len(set(names))} cards aren't in the card "
+            f"cache yet, too many to check the deck without them. Run once "
+            f"without --offline to fetch them from Scryfall."
+        )
+    if not set(names) - unknown:
+        raise SystemExit(
+            "None of the cards in this list were found on Scryfall. Is it a "
+            'decklist (one card per line, like "1 Sol Ring")?'
+        )
+    return cards
+
+
+def check_rules(
+    parsed: deckfile.ParsedList,
+    cards: dict[str, scryfall.Card],
+    commander: list[str],
+    companion: list[str],
+    entries: list[classify.Entry],
+    args: options.Options,
+    log: text_report.Tee,
+) -> tuple[rule_check.RuleCheck, legality.Result | None]:
+    """Checks a deck against Commander's rules and lists, and reports it.
+
+    Returns:
+        (the rules it breaks, legality.check's result or None without lists).
+    """
+    commander_cards = [cards[name] for name in commander if name in cards]
+    rules = deckbuilding.deck_rules(commander_cards)
+    lists = legality.load_lists(
+        offline=args.offline, refresh=args.refresh_lists, log=log
+    )
+    legal = None
+    if lists:
+        legal = legality.check(
+            [card["name"] for card in commander_cards]
+            + [entry["name"] for entry in entries],
+            lists,
+            [cards[name]["name"] for name in companion],
+        )
+    checked = rule_check.check(
+        parsed,
+        cards,
+        commander,
+        entries,
+        rules,
+        legal,
+        args.offline,
+        legality.fetched_day(lists["fetched"]) if lists else None,
+    )
+    text_report.log_rules(
+        checked,
+        rules["said"],
+        companion,
+        legal,
+        lists["fetched"] if lists else "",
+        log,
+    )
+    return checked, legal
+
+
 def play_sims(
-    deck_profile: classify.Profile, args: argparse.Namespace, log: Tee
+    deck_profile: classify.Profile,
+    args: options.Options,
+    log: text_report.Tee,
 ) -> list[sim_rows.Row]:
     """Runs the deck through the sims, reporting each answer as it comes.
 
@@ -1039,10 +336,38 @@ def play_sims(
         batches=args.batches,
         workers=args.workers,
         until_sure=args.until_sure,
-        progress=show_progress if sys.stderr.isatty() else None,
+        progress=console.show_progress if sys.stderr.isatty() else None,
     )
-    clear_progress()
+    console.clear_progress()
     return rows
+
+
+def open_report(path: str) -> None:
+    """Opens a report in the browser; says where it is if that fails."""
+    if not webbrowser.open(pathlib.Path(path).resolve().as_uri()):
+        print(f"Open {path} in your browser to see the report.")
+
+
+def explain_cards(names: list[str], offline: bool) -> None:
+    """Prints how the sorter reads each named card (--explain).
+
+    Args:
+        names: Card names, as a decklist would spell them.
+        offline: Use cached cards only.
+
+    Raises:
+        SystemExit: No card was found.
+    """
+    found = scryfall.lookup(names, offline=offline)
+    for number, name in enumerate(names):
+        if name not in found:
+            continue
+        if number:
+            print()
+        for line in explain.card_lines(found[name]):
+            print(line)
+    if not found:
+        raise SystemExit("No card found to explain: check the spelling.")
 
 
 def redraw(folders: list[str], show: bool) -> None:

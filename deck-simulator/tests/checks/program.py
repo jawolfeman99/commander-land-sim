@@ -1,19 +1,68 @@
-"""Checks the program fails cleanly and does the same on every machine."""
+"""Checks the program as a whole: it runs, and it fails cleanly.
 
-import argparse
+It has to go from a decklist to a report, do the same on every machine, and
+say what's wrong when something is.
+"""
+
 import contextlib
+import dataclasses
 import io
 import os
+import shutil
 import sys
 import tempfile
 import threading
 import types
 import urllib.request
+from collections.abc import Iterator, Sequence
 from typing import Any
+from unittest import mock
 
 import analyze
-from modules import console, decklinks, run_sims, safe_write, sim_run
+from modules import (
+    abilities,
+    console,
+    deck_results,
+    decklinks,
+    legality,
+    options,
+    questions,
+    result_pages,
+    results,
+    run_sims,
+    safe_write,
+    scryfall,
+    sim_run,
+    staging,
+)
 from tests.checks import support
+
+# What a check leaves in its results folder: without the sims, and with them.
+SORTED_FILES = {
+    result_pages.REPORT,
+    result_pages.DECKLIST,
+    result_pages.LIST_FILE,
+    result_pages.TEXT_FILE,
+    f"{results.DATA}/{results.DECK}",
+    f"{results.DATA}/{results.CLASSIFICATION}",
+}
+EVERY_FILE = SORTED_FILES | {
+    result_pages.SIMS,
+    f"{results.DATA}/{results.SIMS}",
+    f"{results.DATA}/{results.SIMS_TABLE}",
+}
+ERRORS = f"{results.DATA}/{results.ERRORS}"
+PLAYED = ["your-deck", "landsim"]
+ONLY_CAST = {"partner": {"cost": 3}}
+# A few words from each part of what's printed, in order.
+PRINTED = (
+    "legal in Commander",
+    "Follows Commander's deck-building rules",
+    "HOW THE SIMS COUNT YOUR DECK",
+    "WHAT EACH SIM FOUND",
+    "[your-deck]",
+    "[landsim]",
+)
 
 
 def check_console() -> int:
@@ -44,13 +93,176 @@ def check_console() -> int:
     return 0
 
 
+def check_run() -> int:
+    """Checks analyze.py from a decklist to its report, as you'd run it.
+
+    The numbers and the pages have checks of their own. This one is that each
+    step gets what it needs from the one before: the options and fixes reach
+    the sorting and the sims, the files are all there, --redraw draws the same
+    pages, a sim that fails is named and its error kept, and --sort-only
+    leaves no old numbers behind.
+    """
+    deck = os.path.join(support.DECKS, "bumbleflower.txt")
+    pair = os.path.join(support.DECKS, "haldan_pako_partners.txt")
+    banned = os.path.join(support.DECKS, "banned_and_game_changers.txt")
+    with tempfile.TemporaryDirectory() as folder, _saved_cards(folder):
+        fixes = os.path.join(folder, "fixes.txt")
+        results.write_text(fixes, "Abzan Falconer = engine\n")
+        out = os.path.join(folder, "results")
+        # On every run, so a check that fails doesn't play for minutes.
+        quick = ["--offline", "--workers", "1", "--batches", "2", "--games"]
+        quick += ["60", "--out", out, "--sims", "landsim"]
+        said = _run(
+            deck, "--as", "Sol Ring=rock", "--overrides", fixes, *quick,
+            "your-deck",
+        )  # fmt: skip
+        files, pages, found = _files(out), _pages(out), results.load(out)
+        redrawn = _run("--redraw", out)
+        checks = [
+            ("every file is there", files == EVERY_FILE),
+            ("--sims plays just those", _played(found) == PLAYED),
+            ("--as fixes a card", _kind(found, "Sol Ring") == "rock"),
+            ("--overrides too", _kind(found, "Abzan Falconer") == "engine"),
+            ("the commander draws", _ability(found) == {"draws": 1}),
+            ("every part is printed, in order", _in_order(said, PRINTED)),
+            ("report.txt has what was printed", _was_printed(out, said)),
+            ("the page is this deck's", found.title in pages[0]),
+            ("--redraw says so", "Drew report.html" in redrawn),
+            ("--redraw draws the same pages", _pages(out) == pages),
+        ]
+        landsim = questions.QUESTIONS["landsim"]
+        broken = dataclasses.replace(landsim, ask=_breaks)
+        with mock.patch.dict(questions.QUESTIONS, {"landsim": broken}):
+            said = _run(
+                pair, *quick, "your-deck", "--no-commander-ability",
+                "--batches", "1",
+            )  # fmt: skip
+        again = results.load(out)
+        checks += [
+            ("a failed sim is named", "Couldn't run on this deck: l" in said),
+            ("its error is kept", _files(out) == EVERY_FILE | {ERRORS}),
+            # Haldan and Pako draw together: now they're only cast.
+            ("--no-commander-ability", _ability(again) == ONLY_CAST),
+            ("two commanders", "3 and 5, cast one at a time" in _flat(said)),
+            # One batch has nothing to compare with, so no margin of error.
+            ("--batches", _has_margin(found) and not _has_margin(again)),
+        ]
+        said = _run(banned, "--sort-only", *quick)
+        checks += [
+            ("--sort-only leaves no old numbers", _files(out) == SORTED_FILES),
+            ("a deck that isn't legal is told", "isn't legal in" in said),
+        ]
+        said = _run(deck, *quick, "--until-sure")
+        sure = "60 games per sim at most, stopping once sure" in said
+        checks.append(("--until-sure", sure and _has_margin(results.load(out))))
+        said = _run("--explain", "Sol Ring", "--offline")
+        checks.append(("--explain explains", "Sol Ring" in said))
+    return support.tally("a whole run", checks)
+
+
+@contextlib.contextmanager
+def _saved_cards(folder: str) -> Iterator[None]:
+    """Has copies of the tests' cards and banned list stand in for yours."""
+    with (
+        mock.patch.object(
+            scryfall, "CACHE", shutil.copy(support.CARDS, folder)
+        ),
+        mock.patch.object(
+            legality, "LISTS", shutil.copy(support.LISTS, folder)
+        ),
+    ):
+        yield
+
+
+def _run(*words: str) -> str:
+    """Runs analyze.py with these words after it; returns what it printed."""
+    output = io.StringIO()
+    with (
+        mock.patch.object(sys, "argv", ["analyze.py", *words]),
+        contextlib.redirect_stdout(output),
+        contextlib.redirect_stderr(io.StringIO()),
+    ):
+        analyze.main()
+    return output.getvalue()
+
+
+def _breaks(run: sim_run.SimRun) -> Any:
+    """Stands in for a question with a bug in it."""
+    raise KeyError(f"a bug, at {run}")
+
+
+def _files(folder: str) -> set[str]:
+    """Lists the files in a results folder, as "data/deck.json"."""
+    return {
+        os.path.relpath(os.path.join(where, name), folder).replace(os.sep, "/")
+        for where, _, names in os.walk(folder)
+        for name in names
+    }
+
+
+def _pages(folder: str) -> list[str]:
+    """Returns the text of a results folder's three pages."""
+    return [
+        _read(os.path.join(folder, name))
+        for name in (
+            result_pages.REPORT,
+            result_pages.DECKLIST,
+            result_pages.SIMS,
+        )
+    ]
+
+
+def _read(path: str) -> str:
+    """Returns a file's text."""
+    with open(path, encoding="utf-8") as text_file:
+        return text_file.read()
+
+
+def _played(found: deck_results.DeckResults) -> list[str]:
+    """Lists the questions a check asked."""
+    return [row["folder"] for row in found.rows or []]
+
+
+def _ability(found: deck_results.DeckResults) -> abilities.CommanderAbility:
+    """Returns what the sims played the commander as doing."""
+    return found.profile["commander_ability"]
+
+
+def _kind(found: deck_results.DeckResults, name: str) -> str:
+    """Returns what a card was sorted as."""
+    return str(next(e["kind"] for e in found.entries if e["name"] == name))
+
+
+def _has_margin(found: deck_results.DeckResults) -> bool:
+    """Says whether the first question's answer has a margin of error."""
+    return found.rows is not None and found.rows[0]["margin"] != ""
+
+
+def _flat(said: str) -> str:
+    """Puts what was printed on one line, so where it wrapped won't matter."""
+    return " ".join(said.split())
+
+
+def _in_order(said: str, parts: Sequence[str]) -> bool:
+    """Says whether every part is in what was printed, in this order."""
+    places = [said.find(part) for part in parts]
+    return -1 not in places and places == sorted(places)
+
+
+def _was_printed(folder: str, said: str) -> bool:
+    """Says whether report.txt is what was printed, under its heading."""
+    text = _read(os.path.join(folder, result_pages.TEXT_FILE))
+    return text.split("\n\n", 1)[1].strip() in said
+
+
 def check_failure_paths() -> int:
     """Checks the ways a run fails cleanly.
 
     A sim file that errors while loading isn't kept half-loaded; an
     Archidekt reply of the wrong shape gives a message, not a traceback;
     one deck that hits a bug is skipped and the next one still checked;
-    --commander and --as are refused with several decks.
+    --commander and --as are refused with several decks. And options.py's
+    list of options has every one, with the name the code reads it by.
     """
     checks = []
     with tempfile.TemporaryDirectory() as folder:
@@ -77,12 +289,7 @@ def check_failure_paths() -> int:
 
     checked: list[str] = []
 
-    def plan_decks(args: argparse.Namespace) -> list[analyze.Deck]:
-        """Gives two decks whatever was asked."""
-        del args
-        return [analyze.Deck("a.txt", "a"), analyze.Deck("b.txt", "b")]
-
-    def check_deck(deck: analyze.Deck, args: argparse.Namespace) -> None:
+    def check_deck(deck: staging.Deck, args: options.Options) -> None:
         """Hits a bug on the first deck, checks the second."""
         del args
         if not checked:
@@ -90,19 +297,20 @@ def check_failure_paths() -> int:
             raise KeyError("a bug")
         checked.append(deck.source)
 
-    saved = analyze.parse_args, analyze.plan_decks, analyze.check_deck
-    analyze.parse_args = lambda: argparse.Namespace(explain=[], redraw=[])
-    analyze.plan_decks = plan_decks
-    analyze.check_deck = check_deck
+    plain = options.read(None, [])
+    decks = [staging.Deck("a.txt", "a"), staging.Deck("b.txt", "b")]
     output = io.StringIO()
     code: str | int | None = 0
-    try:
-        with contextlib.redirect_stdout(output):
+    with (
+        mock.patch.object(options, "read", return_value=plain),
+        mock.patch.object(staging, "decks_to_check", return_value=decks),
+        mock.patch.object(analyze, "check_deck", check_deck),
+        contextlib.redirect_stdout(output),
+    ):
+        try:
             analyze.main()
-    except SystemExit as error:
-        code = error.code
-    finally:
-        analyze.parse_args, analyze.plan_decks, analyze.check_deck = saved
+        except SystemExit as error:
+            code = error.code
     checks.append(
         (
             "bug skips one deck",
@@ -111,18 +319,21 @@ def check_failure_paths() -> int:
             and "Checked 1 of 2" in output.getvalue(),
         )
     )
-    for option, settings in (
-        ("--commander", {"commander": ["Atraxa"], "as_": []}),
-        ("--as", {"commander": None, "as_": ["Sol Ring=rock"]}),
-    ):
-        options = argparse.Namespace(overrides=None, **settings)
+    for option in (["--commander", "Atraxa"], ["--as", "Sol Ring=rock"]):
+        args = options.read(None, option)
         try:
-            analyze.check_options(options, 2)
+            options.check(args, 2)
             refused = False
         except SystemExit:
             refused = True
-        analyze.check_options(options, 1)
-        checks.append((f"{option} with two decks", refused))
+        options.check(args, 1)
+        checks.append((f"{option[0]} with two decks", refused))
+    checks.append(
+        (
+            "every option has its line in Options",
+            vars(plain).keys() == options.Options.__annotations__.keys(),
+        )
+    )
     return support.tally("failure paths", checks)
 
 

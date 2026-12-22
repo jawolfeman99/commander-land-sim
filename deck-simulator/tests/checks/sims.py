@@ -7,7 +7,6 @@ import re
 from typing import Any
 from unittest import mock
 
-import analyze
 import modules
 from modules import (
     card_changes,
@@ -18,6 +17,7 @@ from modules import (
     health,
     mana_budget,
     notes,
+    options,
     question,
     questions,
     run_sims,
@@ -154,13 +154,13 @@ def check_whole_deck() -> int:
     checks.append(
         (
             "--as read",
-            analyze.as_overrides(["exsanguinate = spell 6"], names)
+            options.card_fixes(["exsanguinate = spell 6"], names)
             == {"exsanguinate": "spell 6"},
         )
     )
     for bad in ("Nope=rock", "Sol Ring=wizard", "Sol Ring"):
         try:
-            analyze.as_overrides([bad], names)
+            options.card_fixes([bad], names)
             refused = False
         except SystemExit:
             refused = True
@@ -606,9 +606,9 @@ def check_mana_budget() -> int:
         "one commander": {"tapped": 6, "fetches": 4, "random_search": True},
         "two commanders": {"cmdr_ability": pair, "commander": 5},
     }
-    for label, options in decks.items():
-        plain = curve.deck_test(games=200, **options)
-        counted = curve.deck_test(games=200, mana_budget=True, **options)
+    for label, settings in decks.items():
+        plain = curve.deck_test(games=200, **settings)
+        counted = curve.deck_test(games=200, mana_budget=True, **settings)
         extra = counted.keys() - plain.keys()
         checks += [
             (

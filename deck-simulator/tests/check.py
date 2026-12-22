@@ -46,6 +46,7 @@ from tests.checks import (
     cards,
     command_zone,
     decks,
+    guides,
     legal,
     lists,
     program,
@@ -54,6 +55,12 @@ from tests.checks import (
     sims,
 )
 
+
+def check_guides() -> int:
+    """Checks every file, check and link the guides name is there."""
+    return guides.check([*CHECKS, *SAVED])
+
+
 # Each check by the name to run it by, in the order they run.
 CHECKS: dict[str, Callable[[], int]] = {
     "reader": lists.check_reader,
@@ -61,6 +68,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "staging": lists.check_staging,
     "paste": lists.check_paste_enter,
     "basics": cards.check_few_basics,
+    "run": program.check_run,
     "failures": program.check_failure_paths,
     "rows": sims.check_rows,
     "whole-deck": sims.check_whole_deck,
@@ -89,6 +97,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "charts": report.check_charts,
     "report": report.check_report,
     "results": results_folder.check_results,
+    "guides": check_guides,
 }
 # These compare with a file in expected/, which --update saves again.
 SAVED: dict[str, Callable[[bool], int]] = {

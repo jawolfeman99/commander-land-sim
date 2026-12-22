@@ -12,9 +12,9 @@ and in under a second.
 
 What's read: modules/deckfile.py (parse, both text and .dek), the steps
 analyze.py runs on what it reads (one copy each, the card names, the
-commander guess), the paste reader and results folder names
-(modules/staging.py), the deck link reader (modules/decklinks.py: the link, and
-the text as an Archidekt deck's card names and categories), reading the
+commander guess), the paste reader (modules/paste.py), results folder names
+(modules/staging.py), the deck link reader (modules/decklinks.py: the link,
+and the text as an Archidekt deck's card names and categories), reading the
 text as a file (deckfile.read) and as an overrides file, and an override's
 kind and mana value (cardsort.apply_override). The same seed
 always makes the same inputs, so a failure can be replayed.
@@ -41,6 +41,7 @@ from modules import (  # noqa: E402
     console,
     deckfile,
     decklinks,
+    paste,
     staging,
 )
 
@@ -137,7 +138,7 @@ def read_all(text: str) -> None:
     commanders.listed_first_or_last(parsed, {})
     deckfile.parse_dek(text)
     assert all(isinstance(name, str) and name for name in names)
-    pasted = staging.read_paste(text.splitlines(keepends=True))
+    pasted = paste.read(text.splitlines(keepends=True))
     deckfile.parse(pasted)
     folders = [
         *staging.folder_names([text, text]),

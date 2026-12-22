@@ -45,7 +45,7 @@ python3 analyze.py     # Mac and Linux
 Other ways to give it a deck, without the `decks` folder:
 
 ```
-py analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file (results go next to it)
+py analyze.py "C:\Users\you\Documents\Atraxa.txt"         # any file, or several (results go next to each)
 py analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
 py analyze.py --paste                                      # paste the list, then press Enter
 ```
@@ -54,16 +54,6 @@ py analyze.py --paste                                      # paste the list, the
 any.)
 
 ## What it does
-
-Export your lists from Moxfield, Archidekt or Arena as text, save them in the `decks` folder and run, from
-this folder:
-
-```
-python3 analyze.py                                              # every deck in decks/
-python3 analyze.py mydeck.txt other.txt                         # these files
-python3 analyze.py https://archidekt.com/decks/123456/my_deck   # a public Archidekt deck
-python3 analyze.py --paste                                      # paste a list
-```
 
 It looks up every card on Scryfall (then keeps them for 30 days, so a reworded card catches up), sorts them into lands, ramp,
 draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw,
@@ -229,9 +219,8 @@ attacking early, which the sims can't see.
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
 | `results/` | One folder per deck, with the report, the decklist and every sim's numbers as pages, and the raw data in `data/`. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
-| `modules/` | The code: `deckfile` reads a list, `scryfall` looks cards up, `classify` sorts them (its rules are in `cardtext`, `land_cards`, `ramp_cards`, `draw_cards`, `cardsort`, `notes`, `commanders`, `abilities` and `deckbuilding`) and checks the deck's rules, `legality` checks bans and brackets, `run_sims` plays the episode sims (each question is a file in `questions/`, with its verdict, tables and charts), `health` judges the vital signs, `mana_budget` compares what your cards cost with the mana you've had, `html_report` writes the report page. |
-| `tests/` | The tests (see below), their decklists and expected results, and `sisko/`. |
-| `analyze.py` | The command: `python analyze.py --help` lists every option. |
+| `analyze.py`, `modules/` | The code. `python analyze.py --help` lists every option. |
+| `tests/` | The tests, their decklists and expected results, and `sisko/` (below). |
 | `check-decks.bat`, `check-decks.command` | Double-click starters for Windows and Mac/Linux. |
 | `ARCHITECTURE.md` | How the code fits together, for anyone changing it. |
 | `pyproject.toml` | `python -m pip install -e .` here adds a `commander-sim` command; also the code style settings. |
@@ -247,16 +236,7 @@ cd tests/sisko
 python3 sisko.py deck --swap "Suture Priest=Warleader's Call" --compare
 ```
 
-## Tests
+## Changing the code
 
-Run from this folder. None needs the internet except `every_card.py` and `tag_check.py`.
-
-```
-python tests/check.py      # the list reader, card sorter, sims and report (--list names the checks)
-python tests/check.py plan # just one of them
-python tests/engines.py    # every episode sim still plays the same games
-python tests/fuzz.py       # junk decklists never crash or hang
-```
-
-[ARCHITECTURE.md](ARCHITECTURE.md) follows one deck through the code and says what each test guards and how to make
-common changes.
+[ARCHITECTURE.md](ARCHITECTURE.md) follows one deck through the code, and says which file to edit for each kind of
+change, how to test it and where to look when something's wrong.

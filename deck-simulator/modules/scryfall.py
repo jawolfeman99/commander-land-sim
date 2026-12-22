@@ -206,6 +206,9 @@ def slim(card: Card) -> Card:
         "color_identity": card.get("color_identity", []),
         "produced_mana": card.get("produced_mana", []),
         "keywords": card.get("keywords", []),
+        # These two go stale here: legality.py's lists, fetched daily, say
+        # what's banned and which cards are Game Changers.
+        # deckbuilding.not_legal uses the second, for cards never legal.
         "game_changer": card.get("game_changer", False),
         "commander_legal": (card.get("legalities") or {}).get("commander"),
         "released_at": card.get("released_at"),

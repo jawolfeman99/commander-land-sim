@@ -7,8 +7,7 @@ import tempfile
 import threading
 import time
 
-import analyze
-from modules import deckfile, decklinks, staging
+from modules import deckfile, decklinks, paste, staging
 from tests.checks import support
 
 # Reader-only cases: list text -> (blocks, commander header) it must give.
@@ -263,10 +262,10 @@ def _check_titles(results: support.Results) -> int:
         # The folder --out names, or a file's, stays as it is.
         (False, named, "pasted__1405"),
     ):
-        deck = analyze.Deck(
+        deck = staging.Deck(
             staging.PASTE, os.path.join("r", "pasted__1405"), untitled=untitled
         )
-        analyze.name_folder(deck, parsed, pair, cards)
+        staging.name_folder(deck, parsed, pair, cards)
         if deck.out_dir != os.path.join("r", expected):
             results.fail(f"folder {deck.out_dir}, expected {expected}")
     return len(TITLE_CASES) + len(NAME_CASES) + len(ADDRESS_CASES) + 4
@@ -280,7 +279,7 @@ def check_staging() -> int:
     """
     results = support.Results("staging")
     for lines, expected in PASTE_CASES:
-        got = staging.read_paste(lines)
+        got = paste.read(lines)
         if got != expected:
             results.fail(f"paste {lines!r}: got {got!r}, expected {expected!r}")
     when = datetime.datetime(2026, 12, 18, 14, 5)
@@ -328,7 +327,7 @@ def timed_paste(bursts: list[tuple[float, str]]) -> tuple[list[str], int]:
     writer.start()
     with os.fdopen(read_end, encoding="utf-8") as stream:
         got = list(
-            staging.until_enter(
+            paste.until_enter(
                 stream,
                 hint=lambda: hints.append(1),
                 enter_pause=0.2,

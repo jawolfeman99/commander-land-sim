@@ -3,8 +3,8 @@
 Each question's own file reads its numbers and says, in words a new player
 can follow, what they mean for this deck and whether anything is worth
 changing. This is what those verdicts share. A difference counts only when
-it's bigger than its margin of error (or, for a single run with no margin,
-than a small amount); otherwise it's no difference.
+it's bigger than its margin of error and big enough to matter (half a mana,
+say); otherwise it's no difference.
 
 Typical use:
 

@@ -392,6 +392,17 @@ MIN_CARDS = 60  # fewer than this isn't a Commander deck to simulate
 SCALED_COUNTS: tuple[KindCount, ...] = ("lands", *RAMP_COUNTS, *DRAW_COUNTS)
 
 
+def turn_off_ability(deck: Profile) -> None:
+    """Makes your commander do nothing once it's cast, as in the videos.
+
+    Two commanders are still cast one at a time.
+    """
+    partner = deck["commander_ability"].get("partner")
+    deck["commander_ability"] = (
+        {"partner": {"cost": partner["cost"]}} if partner else {}
+    )
+
+
 def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     """Scales a deck to a number of cards, keeping each kind's share.
 

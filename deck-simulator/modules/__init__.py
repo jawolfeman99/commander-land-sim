@@ -1,22 +1,8 @@
 """Reads any Commander decklist and runs it through the episode sims.
 
-Modules, in the order a deck passes through them:
-
-    deckfile   reads a decklist file (Moxfield, Archidekt, Arena, MTGO, ...)
-    scryfall   fetches each card's data from Scryfall, with a local cache
-    classify   sorts the cards into the sims' kinds and checks deck rules
-               (its rules: cardtext, land_cards, ramp_cards, draw_cards,
-               cardsort, notes, commanders, abilities, deckbuilding)
-    legality   flags banned cards and Game Changers, and the bracket
-    run_sims   asks every question about the deck, each in a file of its
-               own in questions/ (question says what's in one)
-    html_report  writes report.html from the questions' verdicts and
-               sections, with charts' drawings
-    results    saves it all in the deck's folder, and reads it back
-
-analyze.py in the simulator's folder ties them together. Alongside them:
-safe_write writes files that later runs depend on, and console makes every
-script's output UTF-8 so card names print on any console.
+analyze.py takes a deck through these modules one step at a time.
+ARCHITECTURE.md follows it, from the list to the report, and says which module
+to edit for each kind of change.
 """
 
 import os
@@ -44,5 +30,9 @@ if sys.version_info < MIN_PYTHON:
 SIM_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The project folder above it, holding the episode folders whose sims it runs.
 PROJECT_ROOT = os.path.dirname(SIM_ROOT)
+# Drop decklists here; python analyze.py with no deck checks them all.
+DECKS = os.path.join(SIM_ROOT, "decks")
+# Where results go for staged, linked and pasted decks.
+RESULTS = os.path.join(SIM_ROOT, "results")
 # Card data and the banned list, saved between runs (git ignores it).
 CACHE = os.path.join(SIM_ROOT, "cache")
