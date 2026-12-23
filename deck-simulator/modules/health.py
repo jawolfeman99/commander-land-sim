@@ -197,7 +197,7 @@ def shortfall(
     """
     total = 0.0
     for seen in compare([result], benchmark):
-        if seen.yours.status != HEALTHY:
+        if seen.off:
             past = seen.yours.value - seen.green_to
             total += past / (seen.sign.watch - seen.sign.healthy)
     return total
@@ -278,6 +278,11 @@ class Comparison:
     def yours(self) -> Reading:
         """The first deck's number: your deck, as it is now."""
         return self.readings[0]
+
+    @property
+    def off(self) -> bool:
+        """Whether your deck isn't healthy here."""
+        return self.yours.status != HEALTHY
 
     def show(self, value: float) -> str:
         """Formats another number to go beside these, such as a limit."""

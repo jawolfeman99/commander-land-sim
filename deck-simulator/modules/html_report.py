@@ -313,7 +313,7 @@ def _intro(rows: sim_rows.Rows) -> list[str]:
             "what's in it, and how each card was sorted.</p>" + glossary
         ]
     contents = []
-    if _vitals(rows) is not None:
+    if your_deck.vital_signs(rows):
         contents.append(
             '<li><a href="#health">Your deck\u2019s health</a>: five vital '
             "signs, each checked against a plain, balanced deck.</li>"
@@ -354,26 +354,11 @@ def _intro(rows: sim_rows.Rows) -> list[str]:
     ]
 
 
-def _vitals(
-    rows: sim_rows.Rows,
-) -> tuple[sim_rows.GameStats, sim_rows.GameStats] | None:
-    """Returns (your deck's, the benchmark deck's) vital signs, if played."""
-    planned = plan.QUESTION.details_in(rows)
-    if planned:
-        return planned["yours"], planned["standard"]
-    whole = your_deck.QUESTION.details_in(rows)
-    if whole:
-        return whole["yours"], whole["typical"]
-    return None
-
-
 def _short_answer(found: deck_results.DeckResults) -> list[str]:
     """Returns the one-paragraph answer at the top of the page."""
-    vitals = _vitals(found.by_folder)
-    if vitals is None:
+    signs = your_deck.vital_signs(found.by_folder).values()
+    if not signs:
         return []
-    yours, benchmark = vitals
-    signs = health.compare([yours], benchmark)
     work, look = (
         [seen.sign.name.lower() for seen in signs if seen.yours.status == off]
         for off in (health.WORK, health.WATCH)
@@ -416,10 +401,9 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
 def _health_section(found: deck_results.DeckResults) -> list[str]:
     """Returns "Your deck's health": each vital sign with its meter."""
     rows = found.by_folder
-    vitals = _vitals(rows)
-    if vitals is None:
+    signs = your_deck.vital_signs(rows).values()
+    if not signs:
         return []
-    yours, benchmark = vitals
     whole = your_deck.QUESTION.details_in(rows)
     # For two commanders, its commander's turn is the turn both are out.
     pair = classify.is_pair(found.profile)
@@ -445,7 +429,7 @@ def _health_section(found: deck_results.DeckResults) -> list[str]:
         )
         + ".</p>",
     ]
-    for seen in health.compare([yours], benchmark):
+    for seen in signs:
         text = _sign_words(seen, pair)
         if seen.sign.key == "empty_t8" and whole:
             text += ' <a href="#budget">Why?</a>'
@@ -476,7 +460,7 @@ def _sign_words(seen: health.Comparison, pair: bool) -> str:
             f" That's past {color}'s limit, but by no more than luck can move "
             f"it, so it counts as {color}."
         )
-    if seen.yours.status != health.HEALTHY:
+    if seen.off:
         text += f" What usually helps: {seen.sign.fix}."
     return text
 
@@ -566,9 +550,13 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
             )
         )
     if not act:
+        off = any(seen.off for seen in your_deck.vital_signs(rows).values())
         parts.append(
-            "<p>Nothing stands out to change: your deck sets up about as "
-            "well as the benchmark deck or better.</p>"
+            "<p>Nothing here stands out on its own: what's worth a look is "
+            'in <a href="#health">your deck\u2019s health</a>.</p>'
+            if off
+            else "<p>Nothing stands out to change: your deck sets up about "
+            "as well as the benchmark deck or better.</p>"
         )
     for status in (advice.GOOD, advice.CLOSE):
         topics = [

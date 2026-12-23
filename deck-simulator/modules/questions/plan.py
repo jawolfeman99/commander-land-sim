@@ -191,10 +191,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         )
     )
     best = tried[:SHOWN]
-    healthy = sum(
-        seen.yours.status == health.HEALTHY
-        for seen in health.compare([yours], standard)
-    )
+    healthy = sum(not seen.off for seen in health.compare([yours], standard))
     return question.Answer(
         f"your deck: {healthy} of {len(health.SIGNS)} vital signs healthy "
         f"(shortfall {shortfall:.2f}); "
@@ -328,7 +325,7 @@ def _size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
 def _no_plan(details: Details, checked: rule_check.RuleCheck) -> str:
     """Says why no plan is recommended."""
     signs = health.compare([details["yours"]], details["standard"])
-    if all(seen.yours.status == health.HEALTHY for seen in signs):
+    if not any(seen.off for seen in signs):
         nothing = "Nothing else" if checked.extra else "Nothing"
         return (
             f"<p>{nothing}: every vital sign is healthy. Of "

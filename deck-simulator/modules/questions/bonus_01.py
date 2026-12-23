@@ -18,6 +18,7 @@ from modules import (
     sim_run,
     sim_tables,
 )
+from modules.questions import your_deck
 
 # On time: cast by the turn its cost says in at least this share of games.
 ON_CURVE = 0.6
@@ -90,8 +91,12 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
 def _verdict(
     details: Details, margin: advice.Margin, rows: sim_rows.Rows
 ) -> advice.Finding:
-    """Whether your commander comes down on time."""
-    del margin, rows
+    """Whether your commander comes down on time.
+
+    That's by the turn its cost says, and about when it does in the benchmark
+    deck.
+    """
+    del margin
     cost, by_turn = details["commander"], details["by_turn"]
     text = (
         f"Your {cost}-mana commander comes down on turn "
@@ -102,28 +107,26 @@ def _verdict(
     turn = min((turn for turn in by_turn if turn >= cost), default=None)
     if turn is None:
         late = details["turn"] > cost + LATE_TURNS
-        if late:
-            return advice.finding(
-                advice.LOOK,
-                "Your commander often comes down late",
-                text + f", later than turn {cost}. More ramp gets it out "
-                "sooner.",
-            )
+        text += f", later than turn {cost}." if late else "."
+    else:
+        late = by_turn[turn] < ON_CURVE
+        text += f", and by turn {turn} in {by_turn[turn]:.0%} of games."
+    fix = " More cheap ramp gets it out sooner."
+    if late:
         return advice.finding(
-            advice.GOOD,
-            "Your commander usually comes down on time",
-            text + ".",
+            advice.LOOK, "Your commander often comes down late", text + fix
         )
-    on_time = by_turn[turn]
-    text += f", and by turn {turn} in {on_time:.0%} of games."
-    if on_time >= ON_CURVE:
+    behind = your_deck.vital_signs(rows).get("cmdr_turn")
+    if behind and behind.off:
+        turns = behind.yours.value - behind.benchmark
         return advice.finding(
-            advice.GOOD, "Your commander usually comes down on time", text
+            advice.LOOK,
+            "Your commander comes down later than in the benchmark deck",
+            f"{text} The benchmark deck gets it out {turns:.1f} turns sooner."
+            + fix,
         )
     return advice.finding(
-        advice.LOOK,
-        "Your commander often comes down late",
-        text + " More cheap ramp gets it out sooner.",
+        advice.GOOD, "Your commander usually comes down on time", text
     )
 
 

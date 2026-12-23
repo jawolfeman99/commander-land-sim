@@ -22,10 +22,6 @@ from modules import (
 )
 from modules.questions import your_deck
 
-# An empty hand by turn 8 in more games than the benchmark deck by this much
-# is worth a look.
-MORE_EMPTY = 0.05
-
 
 class Details(TypedDict):
     """Your draw cards (how many) next to none."""
@@ -71,14 +67,13 @@ def _verdict(
         f"out by turn 8 in {saved * 100:.0f} more games out of 100 than "
         "with none."
     )
-    whole = your_deck.QUESTION.details_in(rows)
-    if whole:
-        yours, typical = whole["yours"], whole["typical"]
+    empty = your_deck.vital_signs(rows).get("empty_t8")
+    if empty:
         text = (
-            f"Your hand is empty by turn 8 in {yours['empty_t8']:.0%} of "
-            f"games (the benchmark deck: {typical['empty_t8']:.0%}). " + text
+            f"{empty.says()} Benchmark deck: {empty.show(empty.benchmark)}. "
+            + text
         )
-        if yours["empty_t8"] > typical["empty_t8"] + MORE_EMPTY:
+        if empty.off:
             return advice.finding(
                 advice.LOOK,
                 "You run out of cards more than the benchmark deck",

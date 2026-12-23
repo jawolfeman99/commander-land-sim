@@ -15,6 +15,7 @@ from modules import (
     advice,
     charts,
     deck_results,
+    health,
     mana_budget,
     question,
     sim_rows,
@@ -23,7 +24,7 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import trade_offs
+from modules.questions import plan, trade_offs
 
 
 class Details(TypedDict):
@@ -216,6 +217,26 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             )
         ),
     ]
+
+
+def vital_signs(
+    rows: sim_rows.Rows,
+) -> dict[health.SignKey, health.Comparison]:
+    """Returns your deck's vital signs, or none if it wasn't played whole.
+
+    The top of the report and every topic that touches on one read it here,
+    so they can't say different things about it. The plan plays the same
+    games, so its numbers do when it's asked on its own.
+    """
+    whole = QUESTION.details_in(rows)
+    planned = plan.QUESTION.details_in(rows)
+    if whole:
+        yours, benchmark = whole["yours"], whole["typical"]
+    elif planned:
+        yours, benchmark = planned["yours"], planned["standard"]
+    else:
+        return {}
+    return {seen.sign.key: seen for seen in health.compare([yours], benchmark)}
 
 
 def budget_section(found: deck_results.DeckResults) -> list[str]:

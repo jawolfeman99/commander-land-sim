@@ -388,6 +388,26 @@ def plan_row(worth: float) -> sim_rows.Row:
     )
 
 
+def plan_rows(played: list[sim_rows.Row], worth: float) -> list[sim_rows.Row]:
+    """Returns the played rows with plan_row's plan, and the deck it's for."""
+    planned = plan_row(worth)
+    details = {row["folder"]: row["details"] for row in played}["your-deck"]
+    made = planned["details"]
+    single_run: sim_rows.GameStats = {"by_batch": {}}
+    whole = details | {
+        "yours": details["yours"] | made["yours"] | single_run,
+        "typical": details["typical"] | made["standard"] | single_run,
+    }
+    return [
+        planned
+        if row["folder"] == "plan"
+        else row | {"details": whole}
+        if row["folder"] == "your-deck"
+        else row
+        for row in played
+    ]
+
+
 def colors_verdict(cost: float, margin: float) -> str:
     """Returns the verdict on lands whose colors cost this much mana."""
     yours, perfect = support.game_stats(20.0), support.game_stats(20.0)
@@ -509,6 +529,8 @@ def check_report() -> int:
     checks += _other_pages(played)
     checks += _same_tables(played)
     checks += _widest_signs()
+    checks += _one_answer(played)
+    checks += _too_few_lands()
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -638,7 +660,7 @@ def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
 
 def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     """Checks the plan's warning about what the sims miss of a commander."""
-    rows = [plan_row(0.5) if row["folder"] == "plan" else row for row in played]
+    rows = plan_rows(played, 0.5)
     note = f"{ODD} Name has an ability that costs 7 mana"
     warned = build(
         rows, commander_missed=[note], commander_ability_notes=[note]
@@ -647,9 +669,7 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     title = "This plan may be off for your commander"
     big = "you may want fewer bigger spells"
     better = "you're better off than this shows"
-    healthy = [
-        plan_row(100.0) if row["folder"] == "plan" else row for row in played
-    ]
+    no_plan = plan_rows(played, 100.0)
     return [
         ("no warning for a commander the sims play", title not in build(rows)),
         (f"a warning when they miss some of it: {page.problems}",
@@ -661,7 +681,7 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
          "It may be off, though" in page.text
          and "so this may be off too" in page.text),
         ("no warning without a plan",
-         title not in build(healthy, commander_missed=[note])),
+         title not in build(no_plan, commander_missed=[note])),
         ("a commander that uses spare mana wants fewer big spells",
          big in build(rows, commander_sink=True) and big not in warned),
         ("and is better off than its mana budget shows",
@@ -847,6 +867,115 @@ def _widest_signs() -> list[tuple[str, bool]]:
         ("a table too wide to fit is still written",
          "A name" in text_report.table_text(too_wide)[0]),
     ]  # fmt: skip
+
+
+def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks a topic never calls fine what the health check calls off.
+
+    Knuckles the Echidna's report opened with too few lands, then said its
+    land count "looks right" and "Nothing stands out to change".
+    """
+
+    def with_off(*off: str) -> sim_rows.Rows:
+        """Returns the rows with only these vital signs off, and far off."""
+        rows = {row["folder"]: row for row in played}
+        details = rows["your-deck"]["details"]
+        signs = {
+            sign.key: details["typical"][sign.key]
+            + (2 * sign.watch if sign.key in off else 0.0)
+            for sign in health.SIGNS
+        }
+        yours = details["yours"] | signs | {"by_batch": {}}
+        typical = details["typical"] | {"by_batch": {}}
+        played_whole = details | {"yours": yours, "typical": typical}
+        return rows | {
+            "your-deck": rows["your-deck"] | {"details": played_whole}
+        }
+
+    checks = []
+    for key, folder in (
+        ("stuck_t4", "land-sweep"),
+        ("cmdr_turn", "bonus-01"),
+        ("empty_t8", "card-draw"),
+    ):
+        verdict = questions.QUESTIONS[folder].verdict_in(with_off(key))
+        assert verdict is not None
+        checks.append(
+            (
+                f"{key} is off, so {folder} says so: {verdict['title']}",
+                verdict["status"] in (advice.TRY, advice.LOOK),
+            )
+        )
+    # Fast start has no topic of its own.
+    for off, wanted in ((), True), (("idle_t2_t4",), False):
+        rows = with_off(*off)
+        page = build([rows["your-deck"], rows["card-draw"]])
+        checks.append(
+            (
+                f"with {off or 'nothing'} off, nothing to change: {wanted}",
+                ("Nothing stands out to change" in page) == wanted,
+            )
+        )
+    return checks
+
+
+def _too_few_lands() -> list[tuple[str, bool]]:
+    """Checks what a deck stuck on 2 lands too often is told about lands.
+
+    These are Knuckles the Echidna's: 32 lands, stuck in 4.7% of games, and
+    green up to 3.6%.
+    """
+    stuck = {31: 0.055, 32: 0.047, 33: 0.040, 34: 0.034, 35: 0.029}
+    benchmark = support.game_stats(0.016)
+
+    def verdict(best: int, spent: float) -> advice.Finding:
+        """Returns the verdict if this land count spends this much mana."""
+        by_lands = {
+            lands: support.game_stats(26.6) | {"stuck_t4": share}
+            for lands, share in stuck.items()
+        }
+        by_lands[best]["spent_t1_t8"] = spent
+        rows = [
+            sim_row(
+                "your-deck",
+                {
+                    "yours": by_lands[32],
+                    "typical": benchmark,
+                    "typical_deck": {},
+                },
+            ),
+            sim_row(
+                "land-sweep",
+                {"lands": 32, "best": best, "cost": 3, "by_lands": by_lands},
+                0.1,
+            ),
+        ]
+        found = questions.QUESTIONS["land-sweep"].verdict_in(
+            {row["folder"]: row for row in rows}
+        )
+        assert found is not None
+        return found
+
+    near, fewer, more = verdict(35, 27.0), verdict(31, 28.0), verdict(35, 28.0)
+    return [
+        (
+            f"it names the fewest lands that are enough: {near['text']}",
+            "4.7% of games. Benchmark deck: 1.6%. With 2 more lands (34) it's "
+            "3.4%."
+            in near["text"]
+            and near["status"] == advice.LOOK,
+        ),
+        (
+            f"it never says to cut lands: {fewer['text']}",
+            fewer["title"] == near["title"]
+            and "31 lands would spend more mana, but get you stuck even more"
+            in fewer["text"],
+        ),
+        (
+            f"more lands that spend more mana are worth a try: {more['title']}",
+            more["title"] == "Try 35 lands instead of 32",
+        ),
+    ]
 
 
 def _new_question(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
