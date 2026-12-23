@@ -1,11 +1,13 @@
 """ramp: is your ramp right for your commander?
 
 The ramp video's question: your deck plays next to the same deck with half
-its ramp, more of its other spells in their place. The value is how much more
-mana it spends by turn 8 with all of it.
+its ramp, more of its other spells in their place. The half that's left keeps
+the Sol Ring, which nobody cuts first: without it, most of what your ramp
+seemed to be worth would be that one card. The value is how much more mana your
+deck spends by turn 8 with all of it.
 """
 
-from typing import TypedDict
+from typing import Any, TypedDict
 
 from modules import (
     advice,
@@ -26,12 +28,27 @@ class Details(TypedDict):
         half: How many the other deck plays.
         yours: How your deck plays.
         with_half: How it plays with half.
+        sol_kept: Whether that half has the Sol Ring.
     """
 
     ramp: int
     half: int
     yours: sim_rows.GameStats
     with_half: sim_rows.GameStats
+    sol_kept: bool
+
+
+def halved(ramp: dict[Any, int], sol: Any) -> dict[Any, int]:
+    """Returns half of a deck's ramp: its Sol Ring, then a share of the rest.
+
+    Args:
+        ramp: The deck's ramp, {the engine's kind: count}.
+        sol: The engine's kind for Sol Ring.
+    """
+    half = sum(ramp.values()) // 2
+    kept = min(ramp[sol], half)
+    rest = {kind: count for kind, count in ramp.items() if kind != sol}
+    return {sol: kept} | classify.share_out(rest, half - kept)
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
@@ -41,9 +58,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     ramp = run.ramp_counts(sim)
     settings = run.deck_settings() | {"draw": deck["draw"]}
     yours = sim.deck_test(ramp=ramp, **settings)
-    half = sim.deck_test(
-        ramp={kind: count // 2 for kind, count in ramp.items()}, **settings
-    )
+    half_ramp = halved(ramp, sim.SOL)
+    half = sim.deck_test(ramp=half_ramp, **settings)
     return question.Answer(
         f"{deck['ramp']} ramp: commander turn {yours['cmdr_turn']:.2f}, 5 "
         f"mana on T4 {yours['p_5_mana_t4']:.0%}, mana spent T1-8 "
@@ -54,9 +70,10 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         value_label="mana spent T1-8, your ramp minus half of it",
         details=Details(
             ramp=deck["ramp"],
-            half=sum(count // 2 for count in ramp.values()),
+            half=sum(half_ramp.values()),
             yours=sim_rows.game_stats(yours),
             with_half=sim_rows.game_stats(half),
+            sol_kept=half_ramp[sim.SOL] > 0,
         ),
         question=f"Is {deck['ramp']} ramp right for "
         + (
@@ -83,16 +100,20 @@ def _verdict(
         )
     gain = yours["spent_t1_t8"] - half["spent_t1_t8"]
     sooner = half["cmdr_turn"] - yours["cmdr_turn"]
+    left = f"{details['half']}"
+    if details["sol_kept"]:
+        left += ", Sol Ring included"
+    amount = f"{abs(gain):.1f}"
     more = "more" if gain >= 0 else "less"
+    mana = "about as much" if amount == "0.0" else f"{amount} {more}"
     commander = (
         f"bring your commander out {sooner:.1f} turns sooner"
         if sooner >= advice.SOONER
         else "don't bring your commander out any sooner"
     )
     text = (
-        f"Next to half as many ({details['half']}), your {count} ramp cards "
-        f"mean {abs(gain):.1f} {more} mana spent on spells by turn 8, and "
-        f"{commander}."
+        f"Next to half as many ({left}), your {count} ramp cards "
+        f"mean {mana} mana spent on spells by turn 8, and {commander}."
     )
     clear = advice.is_clear(gain, margin, advice.SMALL_MANA)
     if clear and gain > 0:
@@ -106,10 +127,15 @@ def _verdict(
             "Trying a few of your ramp cards as card draw or spells may "
             "help, more so with a cheap commander.",
         )
+    if sooner >= advice.SMALL_TURNS:
+        return advice.finding(
+            advice.GOOD, "Your ramp gets your commander out sooner", text
+        )
     return advice.finding(
         advice.LOOK,
         "Your ramp makes little difference",
-        text + " Cheaper ramp (1-2 mana) usually helps more.",
+        text + " If you want room for something else, a few of those cards "
+        "are the place to look.",
     )
 
 

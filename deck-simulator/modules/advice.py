@@ -14,7 +14,7 @@ Typical use:
 
 from typing import TypedDict
 
-from modules import sim_rows
+from modules import health, sim_rows
 
 # A finding's status, best news first in the page's colors: something to
 # try, something worth a look, something that looks good, too close to call.
@@ -33,6 +33,9 @@ STATUS_ORDER = [TRY, LOOK, GOOD, CLOSE]
 SMALL_MANA = 0.5
 # Turns sooner the commander must come out for a verdict to say so.
 SOONER = 0.05
+# Turns sooner that are worth having, even if you spend no more mana: as late
+# as a commander can be and still be healthy.
+SMALL_TURNS = health.sign_for("cmdr_turn").healthy
 
 
 class Finding(TypedDict):

@@ -126,6 +126,9 @@ games (`--games 100000`) to narrow it. `--batches 1` plays the single run the vi
 The sims play your real spell curve, not the typical one from the videos, so a deck full of cheap spells runs out of
 things to cast sooner than the videos' decks would.
 
+To see what your ramp is worth, the sims take half of it out. The half that's left keeps your Sol Ring, since nobody
+cuts that first. Ramp counts as pulling its weight if it means more mana spent, or a commander that's out sooner.
+
 Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
 enters draws once. The report says what it counted. In the videos the commander did nothing once cast;

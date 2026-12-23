@@ -30,6 +30,7 @@ from modules.questions import (
     best_change,
     landsim,
     plan,
+    ramp,
     trade_offs,
     your_deck,
 )
@@ -266,6 +267,60 @@ def check_whole_deck() -> int:
             refused = True
         checks.append((f"--as {bad!r} refused", refused))
     return support.tally("whole deck", checks)
+
+
+def check_ramp() -> int:
+    """Checks the ramp question: your ramp against half of it.
+
+    The half is exactly half, and keeps the Sol Ring: Sonic the Hedgehog's 6
+    ramp cards were compared with 2 and no Sol Ring, and most of what ramp
+    seemed to be worth was that one card. Ramp that only gets the commander
+    out sooner is still worth having.
+    """
+    checks: list[tuple[str, bool]] = []
+    for owned, half in (
+        ({"sol": 1, "rock": 5}, {"sol": 1, "rock": 2}),
+        ({"sol": 1, "rock": 6}, {"sol": 1, "rock": 2}),
+        ({"sol": 0, "rock": 3, "dork": 4}, {"sol": 0, "rock": 1, "dork": 2}),
+        ({"sol": 1, "rock": 1}, {"sol": 1, "rock": 0}),
+        ({"sol": 1, "rock": 0}, {"sol": 0, "rock": 0}),
+    ):
+        left = ramp.halved(owned, "sol")
+        checks.append((f"half of {owned} is {left}", left == half))
+    for mana, turns, wanted in (
+        (2.0, 0.0, "Your ramp pulls its weight"),
+        (-2.0, 0.5, "You may have more ramp than your deck can use"),
+        (0.0, 0.3, "Your ramp gets your commander out sooner"),
+        (0.0, 0.1, "Your ramp makes little difference"),
+    ):
+        yours, less = support.game_stats(5.0), support.game_stats(5.0)
+        yours["spent_t1_t8"] += mana
+        less["cmdr_turn"] += turns
+        rows = {
+            "ramp": sim_rows.Row(
+                folder="ramp",
+                question="",
+                answer="",
+                value="",
+                value_label="",
+                margin=0.1,
+                games="",
+                details=ramp.Details(
+                    ramp=6, half=3, yours=yours, with_half=less, sol_kept=True
+                ),
+            )
+        }
+        finding = ramp.QUESTION.verdict_in(rows)
+        said = f"{finding['title']}. {finding['text']}" if finding else ""
+        checks.append(
+            (
+                f"{mana} more mana, {turns} turns sooner: {said}",
+                said.startswith(f"{wanted}. ")
+                and "half as many (3, Sol Ring included)" in said
+                and "0.0" not in said,
+            )
+        )
+    return support.tally("ramp", checks)
 
 
 def check_fixing() -> int:
