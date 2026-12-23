@@ -289,6 +289,14 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
                 missed=True,
             )
         )
+    if plays_free_cards(card):
+        found.append(
+            Note(
+                f"{name} can get cards into play for free, which the sims "
+                "don't play (your deck gets more done than they show)",
+                missed=True,
+            )
+        )
     sink = mana_sink(card)
     if sink:
         found.append(
@@ -348,6 +356,15 @@ SINK_COST = 3
 SINK_UNUSED = "mana you'd spend on it as unused"
 
 
+def _paid_abilities(text: str) -> list[tuple[str, str]]:
+    """Returns the abilities a text lets you pay mana for: (cost, effect)."""
+    return [
+        (cost, effect)
+        for cost, effect in PAID_ABILITY.findall(text) + MAY_PAY.findall(text)
+        if MANA_SYMBOL.search(cost)
+    ]
+
+
 def mana_sink(card: Card) -> str:
     """Names a commander's abilities that use up a lot of mana, or "".
 
@@ -363,7 +380,7 @@ def mana_sink(card: Card) -> str:
     text = cardtext.text_of(cardtext.playable_face(card))
     costs = [
         cost
-        for cost, effect in PAID_ABILITY.findall(text) + MAY_PAY.findall(text)
+        for cost, effect in _paid_abilities(text)
         if not MAKES_MANA.search(effect)
         and not ELSEWHERE.search(f"{cost}: {effect}")
     ]
@@ -478,6 +495,66 @@ FROM_GRAVEYARD = re.compile(
     r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
     r"[^.:]*\bfrom your graveyard to (?:your hand|the battlefield)"
 )
+
+
+# A commander that plays your cards for you: Pantlaza's discover, cascade
+# (Maelstrom Wanderer's own, or The First Sliver's gift), Etali's "you may
+# cast any number of spells ... without paying their mana costs". Not one that
+# watches for cascade (The First Doctor) or that casts only itself.
+FREE_SPELLS = re.compile(
+    r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
+    r"|\byou may (?:cast|play) (?!this\b)[^.]*"
+    r"\bwithout paying (?:its|their) mana costs?\b"
+)
+
+
+# Kaalia's "you may put an Angel, Demon, or Dragon creature card from your hand
+# onto the battlefield", Gishath's "put any number of Dinosaur creature cards
+# from among them onto the battlefield".
+INTO_PLAY = re.compile(
+    r"(?<!player may )(?<!opponent may )(?<!they may )"
+    r"\bputs? (?:[^.]*\bcards?|it|them)\b[^.]*\bonto the battlefield\b"
+)
+
+
+# Not what comes from a graveyard (see FROM_GRAVEYARD), what goes to an
+# opponent, or something small, which saves little mana.
+NOT_INTO_PLAY = re.compile(
+    r"\bgraveyards?\b|\bthis card\b|\bthe(?:y control|ir hand)\b"
+    r"|\b(?:mana value|power) [0-3] or less"
+)
+
+
+# Lands put into play are ramp, which has notes of its own (notes.py).
+LAND_CARD = re.compile(
+    r"\b(?:land|plains|island|swamp|mountain|forest|gate) cards?\b"
+)
+OTHER_CARD = re.compile(r"\b(?:nonland|creature|permanent|artifact) cards?\b")
+
+
+def plays_free_cards(card: Card) -> bool:
+    """Says whether a commander gets cards into play without their cost.
+
+    An ability that takes a lot of mana (Mayael the Anima) doesn't count:
+    mana_sink's note is about it already.
+    """
+    text = cardtext.text_of(cardtext.playable_face(card))
+    sink = mana_sink(card)
+    for line in text.split("\n"):
+        if FROM_GRAVEYARD.search(line) or (sink and _paid_abilities(line)):
+            continue
+        if FREE_SPELLS.search(line):
+            return True
+        if "card" not in line or (
+            LAND_CARD.search(line) and not OTHER_CARD.search(line)
+        ):
+            continue
+        if any(
+            INTO_PLAY.search(sentence) and not NOT_INTO_PLAY.search(sentence)
+            for sentence in line.split(".")
+        ):
+            return True
+    return False
 
 
 def _commander_note(card: Card, kind: str) -> str:

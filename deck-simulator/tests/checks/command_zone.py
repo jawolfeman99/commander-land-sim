@@ -253,6 +253,84 @@ COMMANDER_CASES = [
         {},
         "Cheap Dragon can cost less than its mana value (affinity)",
     ),
+    # Cards in play without paying for them: discover (Pantlaza), cascade
+    # (The First Sliver), a free spell (Etali) or a creature (Kaalia).
+    (
+        "Free Finder",
+        "Whenever this creature or another Dinosaur you control enters, you "
+        "may discover X, where X is that creature's toughness.",
+        ["Discover"],
+        {},
+        "Free Finder can get cards into play for free",
+    ),
+    (
+        "Cascade Giver",
+        "Cascade\nSliver spells you cast have cascade.",
+        ["Cascade"],
+        {},
+        "Cascade Giver can get cards into play for free",
+    ),
+    (
+        "Free Caster",
+        "Whenever this creature attacks, exile the top card of each player's "
+        "library, then you may cast any number of spells from among those "
+        "cards without paying their mana costs.",
+        [],
+        {},
+        "Free Caster can get cards into play for free",
+    ),
+    (
+        "Angel Bringer",
+        "Whenever this creature attacks an opponent, you may put an Angel "
+        "creature card from your hand onto the battlefield tapped.",
+        [],
+        {},
+        "Angel Bringer can get cards into play for free",
+    ),
+    # Not a land, an opponent's card or a small one, and not a card that only
+    # watches for cascade (The First Doctor).
+    (
+        "Gate Finder",
+        "Whenever this creature deals combat damage to a player, look at the "
+        "top nine cards of your library. You may put a Gate card from among "
+        "them onto the battlefield.",
+        [],
+        {},
+        "Gate Finder's ability isn't played",
+    ),
+    (
+        "Kind Host",
+        "When this creature enters, each opponent may put a legendary "
+        "creature card from their hand onto the battlefield.",
+        [],
+        {},
+        "Kind Host's ability isn't played",
+    ),
+    (
+        "Small Bringer",
+        "Whenever this creature attacks, you may put a creature card with "
+        "mana value 3 or less from your hand onto the battlefield.",
+        [],
+        {},
+        "Small Bringer's ability isn't played",
+    ),
+    (
+        "Cascade Watcher",
+        "Whenever you cast a spell with cascade, put a +1/+1 counter on "
+        "target creature.",
+        [],
+        {},
+        "Cascade Watcher's ability isn't played",
+    ),
+    # Free cards for a lot of mana (Mayael): the note on that mana says it.
+    (
+        "Paid Bringer",
+        "{3}{R}{G}{W}, {T}: Look at the top five cards of your library. You "
+        "may put a creature card from among them onto the battlefield.",
+        [],
+        {},
+        "Paid Bringer has an ability that costs 6 mana",
+    ),
     # Mana the sims have no card for (Vivi Ornitier, Kinnan).
     (
         "Odd Mana",

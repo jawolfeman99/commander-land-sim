@@ -1189,6 +1189,24 @@
   ],
   "type_line": "Land"
  },
+ "Ajani's Response": {
+  "cmc": 5.0,
+  "faces": [
+   {
+    "mana_cost": "{4}{W}",
+    "oracle_text": "This spell costs {3} less to cast if it targets a tapped creature.\nDestroy target creature.",
+    "power": null,
+    "type_line": "Instant"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{W}",
+  "name": "Ajani's Response",
+  "oracle_text": "This spell costs {3} less to cast if it targets a tapped creature.\nDestroy target creature.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Instant"
+ },
  "Akiri, Line-Slinger": {
   "cmc": 2.0,
   "faces": [
@@ -5828,6 +5846,24 @@
   ],
   "type_line": "Land"
  },
+ "Count Nefaria": {
+  "cmc": 7.0,
+  "faces": [
+   {
+    "mana_cost": "{6}{B}",
+    "oracle_text": "This spell costs {3} less to cast if you've sacrificed a permanent this turn.\nFlying",
+    "power": "6",
+    "type_line": "Legendary Creature — Human Villain"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{6}{B}",
+  "name": "Count Nefaria",
+  "oracle_text": "This spell costs {3} less to cast if you've sacrificed a permanent this turn.\nFlying",
+  "power": "6",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Villain"
+ },
  "Coveted Jewel": {
   "cmc": 6.0,
   "faces": [
@@ -6053,6 +6089,24 @@
   "power": "4",
   "produced_mana": [],
   "type_line": "Legendary Creature — Gorgon Wizard"
+ },
+ "Dargo, the Shipwrecker": {
+  "cmc": 7.0,
+  "faces": [
+   {
+    "mana_cost": "{6}{R}",
+    "oracle_text": "As an additional cost to cast this spell, you may sacrifice any number of artifacts and/or creatures. This spell costs {2} less to cast for each permanent sacrificed this way and {2} less to cast for each other artifact or creature you've sacrificed this turn.\nTrample\nPartner (You can have two commanders if both have partner.)",
+    "power": "7",
+    "type_line": "Legendary Creature — Giant Pirate"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{6}{R}",
+  "name": "Dargo, the Shipwrecker",
+  "oracle_text": "As an additional cost to cast this spell, you may sacrifice any number of artifacts and/or creatures. This spell costs {2} less to cast for each permanent sacrificed this way and {2} less to cast for each other artifact or creature you've sacrificed this turn.\nTrample\nPartner (You can have two commanders if both have partner.)",
+  "power": "7",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Giant Pirate"
  },
  "Darigaaz's Caldera": {
   "cmc": 0.0,
@@ -6473,24 +6527,6 @@
   "power": null,
   "produced_mana": [],
   "type_line": "Sorcery // Instant"
- },
- "Distorted Curiosity": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{2}{U}",
-    "oracle_text": "Corrupted — This spell costs {2} less to cast if an opponent has three or more poison counters.\nDraw two cards.",
-    "power": null,
-    "type_line": "Sorcery"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{2}{U}",
-  "name": "Distorted Curiosity",
-  "oracle_text": "Corrupted — This spell costs {2} less to cast if an opponent has three or more poison counters.\nDraw two cards.",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Sorcery"
  },
  "Disturbing Mirth": {
   "cmc": 2.0,
@@ -6978,6 +7014,24 @@
   "produced_mana": [],
   "type_line": "Instant"
  },
+ "Embrace the Unknown": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{R}",
+  "name": "Embrace the Unknown",
+  "oracle_text": "Exile the top two cards of your library. Until the end of your next turn, you may play those cards.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
  "Emeria's Call // Emeria, Shattered Skyclave": {
   "cmc": 7.0,
   "faces": [
@@ -7065,24 +7119,6 @@
   "power": "0",
   "produced_mana": [],
   "type_line": "Creature — Merfolk Wizard"
- },
- "Encounter the Unknown": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{1}{R}{R}",
-    "oracle_text": "Choose one —\n• Come in Peace — Exile the top two cards of your library. Until the end of your next turn, you may play those cards.\n• Shoot to Kill — Encounter the Unknown deals 2 damage to each creature and each player.",
-    "power": null,
-    "type_line": "Instant"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{1}{R}{R}",
-  "name": "Encounter the Unknown",
-  "oracle_text": "Choose one —\n• Come in Peace — Exile the top two cards of your library. Until the end of your next turn, you may play those cards.\n• Shoot to Kill — Encounter the Unknown deals 2 damage to each creature and each player.",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Instant"
  },
  "Encroaching Dragonstorm": {
   "cmc": 4.0,
@@ -7301,20 +7337,20 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Assassin"
  },
- "Exclude": {
+ "Execute": {
   "cmc": 3.0,
   "faces": [
    {
-    "mana_cost": "{2}{U}",
-    "oracle_text": "Counter target creature spell.\nDraw a card.",
+    "mana_cost": "{2}{B}",
+    "oracle_text": "Destroy target white creature. It can't be regenerated.\nDraw a card.",
     "power": null,
     "type_line": "Instant"
    }
   ],
   "layout": "normal",
-  "mana_cost": "{2}{U}",
-  "name": "Exclude",
-  "oracle_text": "Counter target creature spell.\nDraw a card.",
+  "mana_cost": "{2}{B}",
+  "name": "Execute",
+  "oracle_text": "Destroy target white creature. It can't be regenerated.\nDraw a card.",
   "power": null,
   "produced_mana": [],
   "type_line": "Instant"
@@ -7375,6 +7411,24 @@
   "mana_cost": "{1}{G}",
   "name": "Explore",
   "oracle_text": "You may play an additional land this turn.\nDraw a card.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
+ "Explosive Singularity": {
+  "cmc": 10.0,
+  "faces": [
+   {
+    "mana_cost": "{8}{R}{R}",
+    "oracle_text": "As an additional cost to cast this spell, you may tap any number of untapped creatures you control. This spell costs {1} less to cast for each creature tapped this way.\nExplosive Singularity deals 10 damage to any target.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{8}{R}{R}",
+  "name": "Explosive Singularity",
+  "oracle_text": "As an additional cost to cast this spell, you may tap any number of untapped creatures you control. This spell costs {1} less to cast for each creature tapped this way.\nExplosive Singularity deals 10 damage to any target.",
   "power": null,
   "produced_mana": [],
   "type_line": "Sorcery"
@@ -8965,24 +9019,6 @@
   "produced_mana": [],
   "type_line": "Creature — Troll Warlock // Sorcery"
  },
- "Grim Reaper's Sprint": {
-  "cmc": 5.0,
-  "faces": [
-   {
-    "mana_cost": "{4}{R}",
-    "oracle_text": "Morbid — This spell costs {3} less to cast if a creature died this turn.\nEnchant creature\nWhen this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase.\nEnchanted creature gets +2/+2 and has haste.",
-    "power": null,
-    "type_line": "Enchantment — Aura"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{4}{R}",
-  "name": "Grim Reaper's Sprint",
-  "oracle_text": "Morbid — This spell costs {3} less to cast if a creature died this turn.\nEnchant creature\nWhen this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase.\nEnchanted creature gets +2/+2 and has haste.",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Enchantment — Aura"
- },
  "Griselbrand": {
   "cmc": 8.0,
   "faces": [
@@ -9521,6 +9557,24 @@
   ],
   "type_line": "Legendary Creature — Squirrel Druid"
  },
+ "Hazoret's Monument": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{3}",
+    "oracle_text": "Red creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, you may discard a card. If you do, draw a card.",
+    "power": null,
+    "type_line": "Legendary Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}",
+  "name": "Hazoret's Monument",
+  "oracle_text": "Red creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, you may discard a card. If you do, draw a card.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Legendary Artifact"
+ },
  "Heart of Yavimaya": {
   "cmc": 0.0,
   "faces": [
@@ -9540,6 +9594,30 @@
    "G"
   ],
   "type_line": "Land"
+ },
+ "Hearth Elemental // Stoke Genius": {
+  "cmc": 6.0,
+  "faces": [
+   {
+    "mana_cost": "{5}{R}",
+    "oracle_text": "This spell costs {X} less to cast, where X is the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure.",
+    "power": "4",
+    "type_line": "Creature — Elemental"
+   },
+   {
+    "mana_cost": "{1}{R}",
+    "oracle_text": "Discard your hand, then draw two cards. (Then exile this card. You may cast the creature later from exile.)",
+    "power": null,
+    "type_line": "Sorcery — Adventure"
+   }
+  ],
+  "layout": "adventure",
+  "mana_cost": "{5}{R} // {1}{R}",
+  "name": "Hearth Elemental // Stoke Genius",
+  "oracle_text": "This spell costs {X} less to cast, where X is the number of cards in your graveyard that are instant cards, sorcery cards, and/or have an Adventure. // Discard your hand, then draw two cards. (Then exile this card. You may cast the creature later from exile.)",
+  "power": "4",
+  "produced_mana": [],
+  "type_line": "Creature — Elemental // Sorcery — Adventure"
  },
  "Hearthhull, the Worldseed": {
   "cmc": 4.0,
@@ -9601,23 +9679,23 @@
   ],
   "type_line": "Legendary Creature — Frog Druid"
  },
- "Heliod, Sun-Crowned": {
+ "Helmut Zemo, Mastermind": {
   "cmc": 3.0,
   "faces": [
    {
-    "mana_cost": "{2}{W}",
-    "oracle_text": "Indestructible\nAs long as your devotion to white is less than five, Heliod isn't a creature.\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\n{1}{W}: Another target creature gains lifelink until end of turn.",
-    "power": "5",
-    "type_line": "Legendary Enchantment Creature — God"
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Whenever Helmut Zemo attacks, you may cast target instant or sorcery card with mana value less than or equal to his power from your graveyard. If that spell would be put into your graveyard, exile it instead. If you cast a spell this way, put a +1/+1 counter on Helmut Zemo.",
+    "power": "2",
+    "type_line": "Legendary Creature — Human Noble Villain"
    }
   ],
   "layout": "normal",
-  "mana_cost": "{2}{W}",
-  "name": "Heliod, Sun-Crowned",
-  "oracle_text": "Indestructible\nAs long as your devotion to white is less than five, Heliod isn't a creature.\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\n{1}{W}: Another target creature gains lifelink until end of turn.",
-  "power": "5",
+  "mana_cost": "{2}{U}",
+  "name": "Helmut Zemo, Mastermind",
+  "oracle_text": "Whenever Helmut Zemo attacks, you may cast target instant or sorcery card with mana value less than or equal to his power from your graveyard. If that spell would be put into your graveyard, exile it instead. If you cast a spell this way, put a +1/+1 counter on Helmut Zemo.",
+  "power": "2",
   "produced_mana": [],
-  "type_line": "Legendary Enchantment Creature — God"
+  "type_line": "Legendary Creature — Human Noble Villain"
  },
  "Hengegate Pathway // Mistgate Pathway": {
   "cmc": 0.0,
@@ -9687,24 +9765,6 @@
   "power": null,
   "produced_mana": [],
   "type_line": "Artifact"
- },
- "Here Comes a New Hero!": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{X}{2}{U}",
-    "oracle_text": "Target player draws X cards. Create a token that's a copy of up to one target creature with mana value X or less.",
-    "power": null,
-    "type_line": "Sorcery"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{X}{2}{U}",
-  "name": "Here Comes a New Hero!",
-  "oracle_text": "Target player draws X cards. Create a token that's a copy of up to one target creature with mana value X or less.",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Sorcery"
  },
  "Hexhaven Invigorator": {
   "cmc": 4.0,
@@ -9889,6 +9949,24 @@
   "power": "4",
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Monk // Legendary Enchantment"
+ },
+ "Honest Rutstein": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{1}{B}{G}",
+    "oracle_text": "When Honest Rutstein enters, return target creature card from your graveyard to your hand.\nCreature spells you cast cost {1} less to cast.",
+    "power": "3",
+    "type_line": "Legendary Creature — Human Warlock"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{B}{G}",
+  "name": "Honest Rutstein",
+  "oracle_text": "When Honest Rutstein enters, return target creature card from your graveyard to your hand.\nCreature spells you cast cost {1} less to cast.",
+  "power": "3",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Warlock"
  },
  "Hostile Hostel // Creeping Inn": {
   "cmc": 0.0,
@@ -10348,6 +10426,24 @@
   "produced_mana": [],
   "type_line": "Enchantment — Class"
  },
+ "Interpret the Signs": {
+  "cmc": 6.0,
+  "faces": [
+   {
+    "mana_cost": "{5}{U}",
+    "oracle_text": "Scry 3, then reveal the top card of your library. Draw cards equal to that card's mana value. (To scry 3, look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{U}",
+  "name": "Interpret the Signs",
+  "oracle_text": "Scry 3, then reveal the top card of your library. Draw cards equal to that card's mana value. (To scry 3, look at the top three cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
  "Invasion of Pyrulea // Gargantuan Slabhorn": {
   "cmc": 2.0,
   "faces": [
@@ -10467,24 +10563,6 @@
   "power": null,
   "produced_mana": [],
   "type_line": "Enchantment — Saga"
- },
- "Iron Lad, Young Avenger": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{2}{U/R}",
-    "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNoncreature spells you cast cost {1} less to cast.",
-    "power": "2",
-    "type_line": "Legendary Artifact Creature — Human Hero"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{2}{U/R}",
-  "name": "Iron Lad, Young Avenger",
-  "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nNoncreature spells you cast cost {1} less to cast.",
-  "power": "2",
-  "produced_mana": [],
-  "type_line": "Legendary Artifact Creature — Human Hero"
  },
  "Iron Myr": {
   "cmc": 2.0,
@@ -11354,24 +11432,6 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Faerie Detective // Sorcery — Adventure"
  },
- "Keskit, the Flesh Sculptor": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{2}{B}",
-    "oracle_text": "{T}, Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard.\nPartner (You can have two commanders if both have partner.)",
-    "power": "1",
-    "type_line": "Legendary Creature — Phyrexian Human Artificer"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{2}{B}",
-  "name": "Keskit, the Flesh Sculptor",
-  "oracle_text": "{T}, Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard.\nPartner (You can have two commanders if both have partner.)",
-  "power": "1",
-  "produced_mana": [],
-  "type_line": "Legendary Creature — Phyrexian Human Artificer"
- },
  "Kessig Naturalist // Lord of the Ulvenwald": {
   "cmc": 2.0,
   "faces": [
@@ -11592,6 +11652,24 @@
    "W"
   ],
   "type_line": "Creature — Elf Druid"
+ },
+ "Kodama of the East Tree": {
+  "cmc": 6.0,
+  "faces": [
+   {
+    "mana_cost": "{4}{G}{G}",
+    "oracle_text": "Reach\nWhenever another permanent you control enters, if it wasn't put onto the battlefield with this ability, you may put a permanent card with equal or lesser mana value from your hand onto the battlefield.\nPartner (You can have two commanders if both have partner.)",
+    "power": "6",
+    "type_line": "Legendary Creature — Spirit"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{4}{G}{G}",
+  "name": "Kodama of the East Tree",
+  "oracle_text": "Reach\nWhenever another permanent you control enters, if it wasn't put onto the battlefield with this ability, you may put a permanent card with equal or lesser mana value from your hand onto the battlefield.\nPartner (You can have two commanders if both have partner.)",
+  "power": "6",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Spirit"
  },
  "Kolvori, God of Kinship // The Ringhart Crest": {
   "cmc": 4.0,
@@ -12417,23 +12495,23 @@
   ],
   "type_line": "Land"
  },
- "Magus of the Unseen": {
-  "cmc": 2.0,
+ "Magnetic Mountain": {
+  "cmc": 3.0,
   "faces": [
    {
-    "mana_cost": "{1}{U}",
-    "oracle_text": "{1}{U}, {T}: Untap target artifact an opponent controls and gain control of it until end of turn. It gains haste until end of turn. When you lose control of the artifact, tap it.",
-    "power": "1",
-    "type_line": "Creature — Human Wizard"
+    "mana_cost": "{1}{R}{R}",
+    "oracle_text": "Blue creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped blue creatures they control and pay {4} for each creature chosen this way. If the player does, untap those creatures.",
+    "power": null,
+    "type_line": "Enchantment"
    }
   ],
   "layout": "normal",
-  "mana_cost": "{1}{U}",
-  "name": "Magus of the Unseen",
-  "oracle_text": "{1}{U}, {T}: Untap target artifact an opponent controls and gain control of it until end of turn. It gains haste until end of turn. When you lose control of the artifact, tap it.",
-  "power": "1",
+  "mana_cost": "{1}{R}{R}",
+  "name": "Magnetic Mountain",
+  "oracle_text": "Blue creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped blue creatures they control and pay {4} for each creature chosen this way. If the player does, untap those creatures.",
+  "power": null,
   "produced_mana": [],
-  "type_line": "Creature — Human Wizard"
+  "type_line": "Enchantment"
  },
  "Malakir Rebirth // Malakir Mire": {
   "cmc": 1.0,
@@ -12569,24 +12647,6 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Vampire Assassin"
  },
- "Marketback Walker": {
-  "cmc": 0.0,
-  "faces": [
-   {
-    "mana_cost": "{X}{X}",
-    "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nWhen this creature dies, draw a card for each +1/+1 counter on it.",
-    "power": "0",
-    "type_line": "Artifact Creature — Construct"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{X}{X}",
-  "name": "Marketback Walker",
-  "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nWhen this creature dies, draw a card for each +1/+1 counter on it.",
-  "power": "0",
-  "produced_mana": [],
-  "type_line": "Artifact Creature — Construct"
- },
  "Marsh Flats": {
   "cmc": 0.0,
   "faces": [
@@ -12622,6 +12682,24 @@
   "power": "3",
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Cleric"
+ },
+ "Martyr's Cry": {
+  "cmc": 2.0,
+  "faces": [
+   {
+    "mana_cost": "{W}{W}",
+    "oracle_text": "Exile all white creatures. For each creature exiled this way, its controller draws a card.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{W}{W}",
+  "name": "Martyr's Cry",
+  "oracle_text": "Exile all white creatures. For each creature exiled this way, its controller draws a card.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
  },
  "Masked Bandits": {
   "cmc": 6.0,
@@ -13931,6 +14009,24 @@
   ],
   "type_line": "Legendary Land"
  },
+ "Octavia, Living Thesis": {
+  "cmc": 10.0,
+  "faces": [
+   {
+    "mana_cost": "{8}{U}{U}",
+    "oracle_text": "This spell costs {8} less to cast if you have eight or more instant and/or sorcery cards in your graveyard.\nWard {8}\nMagecraft — Whenever you cast or copy an instant or sorcery spell, target creature has base power and toughness 8/8 until end of turn.",
+    "power": "8",
+    "type_line": "Legendary Creature — Elemental Octopus"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{8}{U}{U}",
+  "name": "Octavia, Living Thesis",
+  "oracle_text": "This spell costs {8} less to cast if you have eight or more instant and/or sorcery cards in your graveyard.\nWard {8}\nMagecraft — Whenever you cast or copy an instant or sorcery spell, target creature has base power and toughness 8/8 until end of turn.",
+  "power": "8",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Elemental Octopus"
+ },
  "Ojer Kaslem, Deepest Growth // Temple of Cultivation": {
   "cmc": 5.0,
   "faces": [
@@ -14492,6 +14588,24 @@
   "produced_mana": [],
   "type_line": "Sorcery"
  },
+ "Perennial Behemoth": {
+  "cmc": 5.0,
+  "faces": [
+   {
+    "mana_cost": "{5}",
+    "oracle_text": "You may play lands from your graveyard.\nUnearth {G}{G} ({G}{G}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+    "power": "2",
+    "type_line": "Artifact Creature — Beast"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}",
+  "name": "Perennial Behemoth",
+  "oracle_text": "You may play lands from your graveyard.\nUnearth {G}{G} ({G}{G}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+  "power": "2",
+  "produced_mana": [],
+  "type_line": "Artifact Creature — Beast"
+ },
  "Perilous Landscape": {
   "cmc": 0.0,
   "faces": [
@@ -14573,6 +14687,24 @@
    "B"
   ],
   "type_line": "Artifact"
+ },
+ "Pilfered Plans": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{1}{U}{B}",
+    "oracle_text": "Target player mills two cards. Draw two cards.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}{B}",
+  "name": "Pilfered Plans",
+  "oracle_text": "Target player mills two cards. Draw two cards.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
  },
  "Pinnacle Monk // Mystic Peak": {
   "cmc": 5.0,
@@ -14703,24 +14835,6 @@
   ],
   "type_line": "Land"
  },
- "Pointed Discussion": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{2}{B}",
-    "oracle_text": "You draw two cards, lose 2 life, then create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
-    "power": null,
-    "type_line": "Sorcery"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{2}{B}",
-  "name": "Pointed Discussion",
-  "oracle_text": "You draw two cards, lose 2 life, then create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Sorcery"
- },
  "Polluted Delta": {
   "cmc": 0.0,
   "faces": [
@@ -14779,24 +14893,6 @@
    "U"
   ],
   "type_line": "Land"
- },
- "Pothole Mole": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{2}{G}",
-    "oracle_text": "When this creature enters, mill three cards, then you may return a land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
-    "power": "2",
-    "type_line": "Creature — Mole"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{2}{G}",
-  "name": "Pothole Mole",
-  "oracle_text": "When this creature enters, mill three cards, then you may return a land card from your graveyard to your hand. (To mill three cards, put the top three cards of your library into your graveyard.)",
-  "power": "2",
-  "produced_mana": [],
-  "type_line": "Creature — Mole"
  },
  "Priest of Forgotten Gods": {
   "cmc": 2.0,
@@ -15182,30 +15278,6 @@
   "produced_mana": [],
   "type_line": "Creature — Turtle Druid"
  },
- "Queen of Ice // Rage of Winter": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{2}{U}",
-    "oracle_text": "Whenever this creature deals combat damage to a creature, tap that creature. It doesn't untap during its controller's next untap step.",
-    "power": "2",
-    "type_line": "Creature — Human Noble Wizard"
-   },
-   {
-    "mana_cost": "{1}{U}",
-    "oracle_text": "Tap target creature. It doesn't untap during its controller's next untap step. (Then exile this card. You may cast the creature later from exile.)",
-    "power": null,
-    "type_line": "Sorcery — Adventure"
-   }
-  ],
-  "layout": "adventure",
-  "mana_cost": "{2}{U} // {1}{U}",
-  "name": "Queen of Ice // Rage of Winter",
-  "oracle_text": "Whenever this creature deals combat damage to a creature, tap that creature. It doesn't untap during its controller's next untap step. // Tap target creature. It doesn't untap during its controller's next untap step. (Then exile this card. You may cast the creature later from exile.)",
-  "power": "2",
-  "produced_mana": [],
-  "type_line": "Creature — Human Noble Wizard // Sorcery — Adventure"
- },
  "Questing Druid // Seek the Beast": {
   "cmc": 2.0,
   "faces": [
@@ -15395,23 +15467,65 @@
   ],
   "type_line": "Land — Desert"
  },
- "Raul, Trouble Shooter": {
-  "cmc": 3.0,
+ "Ratcatcher Trainee // Pest Problem": {
+  "cmc": 2.0,
   "faces": [
    {
-    "mana_cost": "{1}{U}{B}",
-    "oracle_text": "Once during each of your turns, you may cast a spell from among cards in your graveyard that were milled this turn.\n{T}: Each player mills a card. (They each put the top card of their library into their graveyard.)",
-    "power": "1",
-    "type_line": "Legendary Creature — Zombie Mutant Rogue"
+    "mana_cost": "{1}{R}",
+    "oracle_text": "During your turn, this creature has first strike.",
+    "power": "2",
+    "type_line": "Creature — Human Peasant"
+   },
+   {
+    "mana_cost": "{2}{R}",
+    "oracle_text": "Create two 1/1 black Rat creature tokens with \"This token can't block.\" (Then exile this card. You may cast the creature later from exile.)",
+    "power": null,
+    "type_line": "Instant — Adventure"
+   }
+  ],
+  "layout": "adventure",
+  "mana_cost": "{1}{R} // {2}{R}",
+  "name": "Ratcatcher Trainee // Pest Problem",
+  "oracle_text": "During your turn, this creature has first strike. // Create two 1/1 black Rat creature tokens with \"This token can't block.\" (Then exile this card. You may cast the creature later from exile.)",
+  "power": "2",
+  "produced_mana": [],
+  "type_line": "Creature — Human Peasant // Instant — Adventure"
+ },
+ "Raubahn, Bull of Ala Mhigo": {
+  "cmc": 2.0,
+  "faces": [
+   {
+    "mana_cost": "{1}{R}",
+    "oracle_text": "Ward—Pay life equal to Raubahn's power.\nWhenever Raubahn attacks, attach up to one target Equipment you control to target attacking creature.",
+    "power": "2",
+    "type_line": "Legendary Creature — Human Warrior"
    }
   ],
   "layout": "normal",
-  "mana_cost": "{1}{U}{B}",
-  "name": "Raul, Trouble Shooter",
-  "oracle_text": "Once during each of your turns, you may cast a spell from among cards in your graveyard that were milled this turn.\n{T}: Each player mills a card. (They each put the top card of their library into their graveyard.)",
-  "power": "1",
+  "mana_cost": "{1}{R}",
+  "name": "Raubahn, Bull of Ala Mhigo",
+  "oracle_text": "Ward—Pay life equal to Raubahn's power.\nWhenever Raubahn attacks, attach up to one target Equipment you control to target attacking creature.",
+  "power": "2",
   "produced_mana": [],
-  "type_line": "Legendary Creature — Zombie Mutant Rogue"
+  "type_line": "Legendary Creature — Human Warrior"
+ },
+ "Ravenous Cosmozoan": {
+  "cmc": 6.0,
+  "faces": [
+   {
+    "mana_cost": "{5}{R}",
+    "oracle_text": "This spell costs {1} less to cast for each noncreature, nonland card in your graveyard.\nFlying, haste",
+    "power": "3",
+    "type_line": "Creature — Fish"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{5}{R}",
+  "name": "Ravenous Cosmozoan",
+  "oracle_text": "This spell costs {1} less to cast for each noncreature, nonland card in your graveyard.\nFlying, haste",
+  "power": "3",
+  "produced_mana": [],
+  "type_line": "Creature — Fish"
  },
  "Razor Golem": {
   "cmc": 6.0,
@@ -15712,6 +15826,24 @@
   "power": "3",
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Soldier"
+ },
+ "Rhonas's Monument": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{3}",
+    "oracle_text": "Green creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, target creature you control gets +2/+2 and gains trample until end of turn.",
+    "power": null,
+    "type_line": "Legendary Artifact"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}",
+  "name": "Rhonas's Monument",
+  "oracle_text": "Green creature spells you cast cost {1} less to cast.\nWhenever you cast a creature spell, target creature you control gets +2/+2 and gains trample until end of turn.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Legendary Artifact"
  },
  "Ripjaw Raptor": {
   "cmc": 4.0,
@@ -16162,24 +16294,6 @@
   "produced_mana": [],
   "type_line": "Legendary Planeswalker — Rowan // Legendary Planeswalker — Will"
  },
- "Ruby Medallion": {
-  "cmc": 2.0,
-  "faces": [
-   {
-    "mana_cost": "{2}",
-    "oracle_text": "Red spells you cast cost {1} less to cast.",
-    "power": null,
-    "type_line": "Artifact"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{2}",
-  "name": "Ruby Medallion",
-  "oracle_text": "Red spells you cast cost {1} less to cast.",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Artifact"
- },
  "Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence": {
   "cmc": 3.0,
   "faces": [
@@ -16347,6 +16461,24 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Halfling Peasant"
  },
+ "Samut, the Driving Force": {
+  "cmc": 6.0,
+  "faces": [
+   {
+    "mana_cost": "{3}{R}{G}{W}",
+    "oracle_text": "First strike, vigilance, haste\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nOther creatures you control get +X/+0, where X is your speed.\nNoncreature spells you cast cost {X} less to cast, where X is your speed.",
+    "power": "4",
+    "type_line": "Legendary Creature — Human Warrior Cleric"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{R}{G}{W}",
+  "name": "Samut, the Driving Force",
+  "oracle_text": "First strike, vigilance, haste\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your turns when an opponent loses life. Max speed is 4.)\nOther creatures you control get +X/+0, where X is your speed.\nNoncreature spells you cast cost {X} less to cast, where X is your speed.",
+  "power": "4",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Human Warrior Cleric"
+ },
  "Sanar, Unfinished Genius // Wild Idea": {
   "cmc": 2.0,
   "faces": [
@@ -16446,24 +16578,6 @@
   "power": "2",
   "produced_mana": [],
   "type_line": "Legendary Creature — Human Detective"
- },
- "Sarkhan, Soul Aflame": {
-  "cmc": 3.0,
-  "faces": [
-   {
-    "mana_cost": "{1}{U}{R}",
-    "oracle_text": "Dragon spells you cast cost {1} less to cast.\nWhenever a Dragon you control enters, you may have Sarkhan become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types.",
-    "power": "2",
-    "type_line": "Legendary Creature — Human Shaman"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{1}{U}{R}",
-  "name": "Sarkhan, Soul Aflame",
-  "oracle_text": "Dragon spells you cast cost {1} less to cast.\nWhenever a Dragon you control enters, you may have Sarkhan become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types.",
-  "power": "2",
-  "produced_mana": [],
-  "type_line": "Legendary Creature — Human Shaman"
  },
  "Sarulf's Packmate": {
   "cmc": 4.0,
@@ -16649,24 +16763,6 @@
    "G"
   ],
   "type_line": "Creature — Human Werewolf // Creature — Werewolf"
- },
- "Scour the Laboratory": {
-  "cmc": 6.0,
-  "faces": [
-   {
-    "mana_cost": "{4}{U}{U}",
-    "oracle_text": "Delirium — This spell costs {2} less to cast if there are four or more card types among cards in your graveyard.\nDraw three cards.",
-    "power": null,
-    "type_line": "Instant"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{4}{U}{U}",
-  "name": "Scour the Laboratory",
-  "oracle_text": "Delirium — This spell costs {2} less to cast if there are four or more card types among cards in your graveyard.\nDraw three cards.",
-  "power": null,
-  "produced_mana": [],
-  "type_line": "Instant"
  },
  "Sea Gate Restoration // Sea Gate, Reborn": {
   "cmc": 7.0,
@@ -16995,24 +17091,6 @@
   "produced_mana": [],
   "type_line": "Legendary Enchantment Creature — Snake Druid"
  },
- "Shriekwood Devourer": {
-  "cmc": 7.0,
-  "faces": [
-   {
-    "mana_cost": "{5}{G}{G}",
-    "oracle_text": "Trample\nWhenever you attack with one or more creatures, untap up to X lands, where X is the greatest power among those creatures.",
-    "power": "7",
-    "type_line": "Creature — Treefolk"
-   }
-  ],
-  "layout": "normal",
-  "mana_cost": "{5}{G}{G}",
-  "name": "Shriekwood Devourer",
-  "oracle_text": "Trample\nWhenever you attack with one or more creatures, untap up to X lands, where X is the greatest power among those creatures.",
-  "power": "7",
-  "produced_mana": [],
-  "type_line": "Creature — Treefolk"
- },
  "Sidequest: Hunt the Mark // Yiazmat, Ultimate Mark": {
   "cmc": 5.0,
   "faces": [
@@ -17036,6 +17114,24 @@
   "power": null,
   "produced_mana": [],
   "type_line": "Enchantment // Legendary Creature — Dragon"
+ },
+ "Siege of Towers": {
+  "cmc": 2.0,
+  "faces": [
+   {
+    "mana_cost": "{1}{R}",
+    "oracle_text": "Replicate {1}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nTarget Mountain becomes a 3/1 creature. It's still a land.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{R}",
+  "name": "Siege of Towers",
+  "oracle_text": "Replicate {1}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nTarget Mountain becomes a 3/1 creature. It's still a land.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
  },
  "Silvar, Devourer of the Free": {
   "cmc": 5.0,
@@ -17115,20 +17211,20 @@
   ],
   "type_line": "Artifact"
  },
- "Sleep Paralysis": {
-  "cmc": 4.0,
+ "Sleep Magic": {
+  "cmc": 1.0,
   "faces": [
    {
-    "mana_cost": "{3}{U}",
-    "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+    "mana_cost": "{U}",
+    "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nWhen enchanted creature is dealt damage, sacrifice this Aura.",
     "power": null,
     "type_line": "Enchantment — Aura"
    }
   ],
   "layout": "normal",
-  "mana_cost": "{3}{U}",
-  "name": "Sleep Paralysis",
-  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.",
+  "mana_cost": "{U}",
+  "name": "Sleep Magic",
+  "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nWhen enchanted creature is dealt damage, sacrifice this Aura.",
   "power": null,
   "produced_mana": [],
   "type_line": "Enchantment — Aura"
