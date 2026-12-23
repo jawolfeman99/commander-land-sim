@@ -25,7 +25,13 @@ from modules import (
     sim_run,
     whole_deck,
 )
-from modules.questions import best_change, landsim, plan, trade_offs
+from modules.questions import (
+    best_change,
+    landsim,
+    plan,
+    trade_offs,
+    your_deck,
+)
 from tests.checks import support
 
 
@@ -711,6 +717,24 @@ def check_mana_budget() -> int:
              mana_budget.lean(deck, middle) == wanted),
             (f"{had} mana for 40, empty {empty:.0%}: {said}", words in said),
         ]  # fmt: skip
+    # Why a deck gets less done early: the reason has to fit the deck.
+    cheap_words, big_words = "a deck of cheaper spells", "wait longer to cast"
+    for had, wanted, unwanted in (
+        (50, cheap_words, big_words),
+        (30, big_words, cheap_words),
+    ):
+        slow = budget_stats(40, had, 0.4) | {"spent_t1_t8": 2.0}
+        details = your_deck.Details(
+            yours=slow, typical=middle, typical_deck=whole_deck.TYPICAL
+        )
+        verdict = your_deck.QUESTION.verdict
+        said = verdict(details, 0.1, {})["text"] if verdict else ""
+        checks.append(
+            (
+                f"{had} mana for 40, less done early: {said}",
+                wanted in said and unwanted not in said,
+            )
+        )
     typical = whole_deck.TYPICAL
     cheap = support.deck_profile(avg=2.8, lands=36, ramp=11, draw=6)
     pricey = support.deck_profile(avg=3.9, lands=34, ramp=4, draw=6)

@@ -103,11 +103,45 @@ def _verdict(
     return advice.finding(
         advice.LOOK,
         "Your deck gets less done early than the benchmark deck",
-        f"It spends {spent}. A spell counts its cost, so a deck of cheaper "
-        "spells spends less even when it casts as many: if your hand often "
-        "runs out (see the empty-hand chart), more card draw helps; if "
-        "not, the lands, ramp and swap results below show what does."
-        f"{commander}",
+        f"It spends {spent}. {_why_less(yours, typical)}{commander}",
+    )
+
+
+def _why_less(yours: sim_rows.GameStats, typical: sim_rows.GameStats) -> str:
+    """Says why a deck spends less mana early, and what helps.
+
+    A big deck waits for its mana; a fast one casts as many spells, but they
+    cost less.
+    """
+    lean = mana_budget.lean(yours, typical)
+    if lean in ("big", "bit big"):
+        words = (
+            "Your cards ask for a lot of mana: by turn "
+            f"{mana_budget.TURN} you've had enough to pay for "
+            f"{mana_budget.covered(yours):.0%} of what they cost (the "
+            f"benchmark deck: {mana_budget.covered(typical):.0%}), so you "
+            "wait longer to cast them. "
+        )
+        late, theirs = yours["spent_t1_t12"], typical["spent_t1_t12"]
+        if late - theirs >= advice.SMALL_MANA:
+            words += (
+                "Later on you pull ahead, with "
+                f"{advice.mana(late)} mana spent by turn 12 to its "
+                f"{advice.mana(theirs)}. "
+            )
+        return words + (
+            "The lands, ramp and swap results below show what speeds it up."
+        )
+    cheaper = (
+        "A spell counts its cost, so a deck of cheaper spells spends less "
+        "even when it casts as many. "
+        if lean in ("fast", "bit fast")
+        else ""
+    )
+    return cheaper + (
+        "If your hand often runs out (see the empty-hand chart), more card "
+        "draw helps; if not, the lands, ramp and swap results below show "
+        "what does."
     )
 
 
