@@ -81,8 +81,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 7. **Writing the report** (`results.py`). It saves everything the check found in the folder's `data/` and draws the
    pages from that: `report.html` (`html_report.py`), and `decklist.html` and `sims.html` (`result_pages.py`). Each is
    one file with no scripts, sharing a look (`page_shell.py`) and charts drawn as inline SVG (`charts.py`). The pages
-   put the questions' own verdicts, tables and sections together. A verdict (Try this / Worth a look / Looks good / Too
-   close to call) counts a difference in mana only when it beats both its margin of error and half a mana (`advice.py`).
+   put the questions' own verdicts, tables and sections together. A question lays each table out once, so the report,
+   `sims.html` and `report.txt` show the same numbers. A verdict (Try this / Worth a look / Looks good / Too close to
+   call) counts a difference in mana only when it beats both its margin of error and half a mana (`advice.py`).
 
 Every card and rule passes from step to step as a typed dictionary or class, so a misspelled name fails the type check
 (`mypy`) instead of a report.
@@ -151,6 +152,7 @@ run as you go (`python tests/check.py report`, say).
 | The top of the report, the order of its sections, the glossary | `html_report.py` | `report` |
 | The vital signs, "Fast or big?" | `health.py`, `mana_budget.py` | `plan trade-offs budget report` |
 | `decklist.html` and `sims.html` | `result_pages.py` | `report` |
+| What a number is called in the questions' tables, and its decimals | `sim_tables.py` | `report` |
 | The pages' colors, boxes and tables, or how a kind of chart is drawn | `page_shell.py`, `charts.py` | `charts report` |
 | What's printed on the screen and in `report.txt` | `text_report.py` | `run` |
 | What's saved in `data/` | `deck_results.py`, `results.py` | `results` |

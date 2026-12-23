@@ -151,9 +151,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
             ["Your deck", "Benchmark deck"],
             [details["yours"], details["typical"]],
         ),
-        sim_tables.Table(
-            *mana_budget.table(details["yours"], details["typical"])
-        ),
+        mana_budget.table(details["yours"], details["typical"]),
     ]
 
 
@@ -197,23 +195,25 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         '<p class="note">Lower is better: an empty hand means nothing '
         "left to cast but what you draw.</p>",
         charts.number_table(
-            [
-                "Turn",
-                "Mana spent: yours",
-                "benchmark",
-                "Empty hand: yours",
-                "benchmark",
-            ],
-            [
+            sim_tables.Table(
                 [
-                    turn,
-                    f"{spent_yours[index]:.2f}",
-                    f"{spent_typical[index]:.2f}",
-                    f"{empty_yours[index]:.0%}",
-                    f"{empty_typical[index]:.0%}",
-                ]
-                for index, turn in enumerate(turns)
-            ],
+                    "Turn",
+                    "Mana spent: yours",
+                    "benchmark",
+                    "Empty hand: yours",
+                    "benchmark",
+                ],
+                [
+                    [
+                        turn,
+                        f"{spent_yours[index]:.1f}",
+                        f"{spent_typical[index]:.1f}",
+                        f"{empty_yours[index]:.0%}",
+                        f"{empty_typical[index]:.0%}",
+                    ]
+                    for index, turn in enumerate(turns)
+                ],
+            )
         ),
     ]
 
@@ -269,7 +269,6 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         ),
     ]
     spells, setup, unused = mana_budget.spending(yours)
-    head, lines = mana_budget.table(yours, benchmark)
     parts += [
         charts.dots(
             f"How much of your cards' cost you can pay by turn {turn}",
@@ -309,7 +308,7 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         "turn, so a hand can run out well before the lines meet. Mana from "
         "rocks, mana creatures and your commander counts; one-time mana "
         "(Treasure, Dark Ritual) doesn't, since the sims don't play it.</p>",
-        charts.number_table(head, lines),
+        charts.number_table(mana_budget.table(yours, benchmark)),
     ]
     return parts
 

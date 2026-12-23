@@ -284,7 +284,11 @@ def _chart_marks() -> list[tuple[str, bool]]:
         for tag, values in scale.tags
         if tag == "text" and values["class"].startswith("value")
     ]
-    table = Page(charts.number_table(["Turn", ODD], [["1", ODD], ["2", "x"]]))
+    table = Page(
+        charts.number_table(
+            sim_tables.Table(["Turn", ODD], [["1", ODD], ["2", "x"]], note=ODD)
+        )
+    )
     return [
         (
             "bars: only your deck's is highlighted",
@@ -503,6 +507,7 @@ def check_report() -> int:
     checks += _too_cheap(played)
     checks += _problem_boxes(played)
     checks += _other_pages(played)
+    checks += _same_tables(played)
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -766,6 +771,48 @@ def _other_pages(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             ),
         ),
     ]
+
+
+def _same_tables(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the report's tables are the sims page's own.
+
+    A question lays its numbers out once: laid out again for the report, they
+    came with other names and decimals.
+    """
+
+    def tables(source: str) -> set[str]:
+        """Returns every table on a page, or in a part of one."""
+        return set(re.findall(r"<table>.*?</table>", source, re.DOTALL))
+
+    def yours(source: str) -> list[list[str]]:
+        """Returns a table's lines, up to your deck's number."""
+        lines = re.findall(r"<tr>(.*?)</tr>", source)
+        return [re.findall(r"<td.*?>(.*?)</td>", line)[:2] for line in lines]
+
+    found = found_with(played)
+    report = html_report.build(found)
+    boxes = result_pages.sims_page(found).split('<div class="sim">')
+    box_of = {
+        row["folder"]: next(
+            box for box in boxes if sim_tables.plain(row["question"]) in box
+        )
+        for row in played
+    }
+    [plan] = tables(report.split('id="plan"')[1].split("<h2")[0])
+    return [
+        *(
+            (
+                f"{folder}'s table is the same on both pages",
+                bool(tables(box_of[folder]) & tables(report)),
+            )
+            for folder in (
+                "your-deck", "land-sweep", "best-change", "trade-offs",
+                "colors", "landsim",
+            )
+        ),
+        ("the plan's numbers are the same on both pages",
+         yours(plan) in map(yours, tables(box_of["plan"]))),
+    ]  # fmt: skip
 
 
 def _new_question(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:

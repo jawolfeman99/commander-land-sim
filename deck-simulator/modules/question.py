@@ -94,7 +94,8 @@ class Question(Generic[D]):
         shape: The class of its details, which sims.json is read back by.
         ask: Plays the deck and answers. It must make the same calls into
             its sim whatever their results are (see sim_run).
-        tables: Lays its details out as tables.
+        tables: Lays its details out as tables. A section that has a table
+            of the same numbers shows this one.
         verdict: Says in plain words what its details mean for the deck, and
             whether anything is worth changing; None if it gives no advice.
             It gets the details, the value's margin of error and every row

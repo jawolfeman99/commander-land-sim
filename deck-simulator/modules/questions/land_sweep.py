@@ -173,25 +173,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         '<p class="note">Too few lands and you get stuck; too many and '
         "you draw lands instead of spells. The best count spends the "
         "most mana.</p>",
-        charts.number_table(
-            [
-                "Lands",
-                "Mana spent T1-8",
-                "T1-12",
-                "Stuck on 2 lands T4",
-                "Missed land drops T1-6",
-            ],
-            [
-                [
-                    str(count),
-                    f"{result['spent_t1_t8']:.2f}",
-                    f"{result['spent_t1_t12']:.2f}",
-                    f"{result['stuck_t4']:.1%}",
-                    f"{result['missed_t1_t6']:.2f}",
-                ]
-                for count, result in zip(counts, results, strict=True)
-            ],
-        ),
+        *map(charts.number_table, _tables(details)),
     ]
 
 

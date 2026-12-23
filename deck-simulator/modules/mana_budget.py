@@ -18,7 +18,7 @@ Typical use:
 import dataclasses
 from typing import Literal
 
-from modules import classify, health, sim_rows, whole_deck
+from modules import classify, health, sim_rows, sim_tables, whole_deck
 
 # The turn the budget is judged on, as the vital signs are.
 TURN = 8
@@ -174,8 +174,8 @@ def spending(stats: sim_rows.GameStats) -> tuple[int, int, int]:
 
 def table(
     yours: sim_rows.GameStats, benchmark: sim_rows.GameStats
-) -> tuple[list[str], list[list[str]]]:
-    """Returns the budget turn by turn, as a table's headings and rows."""
+) -> sim_tables.Table:
+    """Lays out the budget turn by turn."""
     head = [
         "Turn",
         "Your cards need",
@@ -193,4 +193,4 @@ def table(
         ]
         for turn in range(1, sim_rows.TURNS + 1)
     ]
-    return head, rows
+    return sim_tables.Table(head, rows)

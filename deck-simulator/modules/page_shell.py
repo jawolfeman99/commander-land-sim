@@ -12,7 +12,7 @@ Typical use:
 import html
 from collections.abc import Iterable, Sequence
 
-from modules import advice
+from modules import advice, sim_tables
 
 STYLE = """
 /* Always dark (night mode), whatever the computer's setting. */
@@ -224,6 +224,15 @@ def table(
     for index, cells in enumerate(lines):
         rows.append(_row("td", cells, numbers, index == yours))
     return "\n".join(["<table>" + rows[0], *rows[1:], "</table>"])
+
+
+def sim_table(numbers: sim_tables.Table) -> str:
+    """Returns a table of a question's numbers, with its note under it."""
+    first = len(numbers.head) if numbers.words else 1
+    drawn = table(numbers.head, numbers.lines, first, numbers.yours)
+    if numbers.note:
+        drawn += f'\n<p class="note">{html.escape(numbers.note)}</p>'
+    return drawn
 
 
 def _row(

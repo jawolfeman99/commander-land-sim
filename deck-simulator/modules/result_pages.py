@@ -250,11 +250,7 @@ def _sim(asked: question.Question[Any], rows: sim_rows.Rows) -> list[str]:
     if not tables:
         answer = sim_tables.plain(row["answer"])
         parts.append(f"<p>{html.escape(answer[:1].upper() + answer[1:])}</p>")
-    for table in tables:
-        numbers = len(table.head) if table.words else 1
-        parts.append(
-            page_shell.table(table.head, table.lines, numbers, table.yours)
-        )
+    parts += map(page_shell.sim_table, tables)
     key = asked.key_number_in(rows)
     if key:
         parts.append(f'<p class="note">{html.escape(key)}</p>')

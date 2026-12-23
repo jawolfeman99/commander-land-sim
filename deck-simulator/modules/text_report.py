@@ -315,6 +315,8 @@ def table_text(table: sim_tables.Table) -> list[str]:
             )
         if number == 0:
             lines.append("    " + "-" * (first + sum(widths) + 3 * len(widths)))
+    if table.note:
+        lines += ["", f"    {table.note}"]
     return lines
 
 

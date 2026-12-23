@@ -159,8 +159,8 @@ def _gain(
     return trade["result"][key] - yours[key]
 
 
-def _tables(details: Details) -> list[sim_tables.Table]:
-    """Your deck changed each way: its vital signs, and its mana."""
+def _signs_table(details: Details) -> sim_tables.Table:
+    """Lays out how your deck plays changed each way."""
     decks = [
         ("Your deck now", details["yours"]),
         *(
@@ -168,10 +168,11 @@ def _tables(details: Details) -> list[sim_tables.Table]:
             for trade in details["ways"]
         ),
     ]
-    spent = [
-        [name, *(f"{deck[key]:.1f}" for _, deck in decks)]
-        for key, name, _ in SPENT
-    ]
+    return sim_tables.signs(decks, details["standard"])
+
+
+def _tables(details: Details) -> list[sim_tables.Table]:
+    """Your deck changed each way: the swaps, and how it plays."""
     return [
         sim_tables.Table(
             ["Version", "What it changes"],
@@ -184,10 +185,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
             ],
             words=True,
         ),
-        sim_tables.signs(decks),
-        sim_tables.Table(
-            ["Higher is better", *(name for name, _ in decks)], spent
-        ),
+        _signs_table(details),
     ]
 
 
@@ -296,38 +294,12 @@ def section(found: deck_results.DeckResults) -> list[str]:
             f"<strong>Better:</strong> {gains}.<br>"
             f"<strong>Worse:</strong> {costs}.</li>"
         )
-    decks = [yours, *(trade["result"] for trade in details["ways"])]
-    lines = [
-        [
-            health.measured(seen.sign),
-            *(
-                f"{reading.label.icon} {reading.text}"
-                for reading in seen.readings
-            ),
-        ]
-        for seen in health.compare(decks, benchmark)
-    ]
-    for key, name, _ in SPENT:
-        lines.append(
-            [
-                f"{name} (higher is better)",
-                *(f"{deck[key]:.1f}" for deck in decks),
-            ]
-        )
     return [
         *parts,
         "</ul>",
-        page_shell.table(
-            [
-                "",
-                "Your deck now",
-                *(WAY_NAMES[trade["way"]] for trade in details["ways"]),
-            ],
-            lines,
-        ),
-        '<p class="note">\u2713 healthy, ! worth a look, \u2715 needs work. '
-        "The sims can't tell how strong a card is, only what it costs, so "
-        "which cards to swap is up to you.</p>",
+        page_shell.sim_table(_signs_table(details)),
+        '<p class="note">The sims can\'t tell how strong a card is, only what '
+        "it costs, so which cards to swap is up to you.</p>",
     ]
 
 

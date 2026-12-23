@@ -353,8 +353,3 @@ def _extra_decimals(
         ):
             return extra
     return MOST_EXTRA
-
-
-def measured(sign: Sign) -> str:
-    """Names a vital sign with what its number counts, for a table."""
-    return f"{sign.name}: {sign.measure[0].lower()}{sign.measure[1:]}"

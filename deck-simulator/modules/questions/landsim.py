@@ -82,13 +82,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         f'<p class="note">On turn 4 you have 4 or more mana in '
         f"{on_curve[3]:.0%} of games. This early video's sim counts all "
         "ramp as 2-mana rocks.</p>",
-        charts.number_table(
-            ["Turn", "Games with enough mana"],
-            [
-                [turn, f"{chance:.0%}"]
-                for turn, chance in zip(turns, on_curve, strict=True)
-            ],
-        ),
+        *map(charts.number_table, _tables(details)),
     ]
 
 

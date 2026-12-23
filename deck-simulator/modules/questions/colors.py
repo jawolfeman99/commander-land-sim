@@ -215,17 +215,28 @@ def _verdict(
     )
 
 
-def _tables(details: Details) -> list[sim_tables.Table]:
-    """Your colors: the cost of missing one, and what makes each."""
+def _cost_table(details: Details) -> sim_tables.Table:
+    """Lays out what missing a color costs you."""
     games = sim_tables.compare(
         ["Your lands", "If every land made every color"],
         [details["yours"], details["perfect"]],
-        ("cmdr_turn", "spent_t1_t8", "spent_t1_t12"),
+        ("spent_t1_t8", "spent_t1_t12", "cmdr_turn"),
     )
-    stuck = [f"{cards:.1f}" for cards in details["stuck_t5"]]
-    games.lines.append(["Cards in hand with no color for, turn 5", *stuck])
+    if details["pair"]:
+        games.lines[-1][0] = "Both commanders cast by turn (average)"
+    games.lines.append(
+        [
+            "Cards in hand on turn 5 you can't make the colors for",
+            *(f"{cards:.2f}" for cards in details["stuck_t5"]),
+        ]
+    )
+    return games
+
+
+def _tables(details: Details) -> list[sim_tables.Table]:
+    """Your colors: the cost of missing one, and what makes each."""
     return [
-        games,
+        _cost_table(details),
         sim_tables.Table(
             ["Color", "Lands that make it", "Cards that need it"],
             [
@@ -255,8 +266,6 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     by_turn = details["colors_by_turn"]
     turns = sorted(by_turn)
     every = _every_color(len(colors))
-    yours, perfect = details["yours"], details["perfect"]
-    commander = "Both commanders out" if details["pair"] else "Commander out"
     return [
         '<div class="charts2"><div>',
         "<h3>Lands and cards of each color</h3>",
@@ -295,25 +304,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         "A fetch land counts for every color it can find. Lands that enter "
         "tapped count as untapped here, since what that costs is measured "
         "on its own.</p>",
-        charts.number_table(
-            ["", "Your lands", "If every land made every color"],
-            [
-                [
-                    "Mana spent by turn 8",
-                    f"{yours['spent_t1_t8']:.2f}",
-                    f"{perfect['spent_t1_t8']:.2f}",
-                ],
-                [
-                    f"{commander}, average turn",
-                    f"{yours['cmdr_turn']:.2f}",
-                    f"{perfect['cmdr_turn']:.2f}",
-                ],
-                [
-                    "Cards in hand on turn 5 you can't make the colors for",
-                    *(f"{stuck:.2f}" for stuck in details["stuck_t5"]),
-                ],
-            ],
-        ),
+        charts.number_table(_cost_table(details)),
     ]
 
 

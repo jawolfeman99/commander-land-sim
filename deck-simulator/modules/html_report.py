@@ -38,6 +38,7 @@ from modules import (
     result_pages,
     rule_check,
     sim_rows,
+    sim_tables,
     wording,
 )
 from modules.questions import plan, trade_offs, your_deck
@@ -726,13 +727,15 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
         )
         parts.append(
             charts.number_table(
-                ["Kind", "Your deck", "Benchmark deck"],
-                [
-                    [kind, str(mine), str(theirs)]
-                    for kind, mine, theirs in zip(
-                        kinds, yours, typical_counts, strict=True
-                    )
-                ],
+                sim_tables.Table(
+                    ["Kind", "Your deck", "Benchmark deck"],
+                    [
+                        [kind, str(mine), str(theirs)]
+                        for kind, mine, theirs in zip(
+                            kinds, yours, typical_counts, strict=True
+                        )
+                    ],
+                )
             )
         )
     else:
@@ -772,11 +775,13 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
     )
     parts.append(
         charts.number_table(
-            ["Mana value", "Spells"],
-            [
-                [label, str(count)]
-                for label, count in zip(labels, counts, strict=True)
-            ],
+            sim_tables.Table(
+                ["Mana value", "Spells"],
+                [
+                    [label, str(count)]
+                    for label, count in zip(labels, counts, strict=True)
+                ],
+            )
         )
     )
     parts += ["</div>", "</div>"]

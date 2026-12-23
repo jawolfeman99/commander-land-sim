@@ -20,7 +20,7 @@ import html
 import math
 from collections.abc import Callable, Sequence
 
-from modules import page_shell
+from modules import page_shell, sim_tables
 
 # The drawing's size in SVG units; the page scales it to fit.
 WIDTH = 640
@@ -576,9 +576,9 @@ def _legend(names: Sequence[str]) -> list[str]:
     return parts
 
 
-def number_table(headers: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
+def number_table(numbers: sim_tables.Table) -> str:
     """Returns a chart's numbers as a table that folds out under it."""
     return (
         '<details class="numbers"><summary>Show the numbers</summary>'
-        f"{page_shell.table(headers, rows, numbers=len(headers))}</details>"
+        f"{page_shell.sim_table(numbers)}</details>"
     )

@@ -236,7 +236,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     ]
     return [
         sim_tables.Table(["Plan", "What it changes"], changes, words=True),
-        sim_tables.signs(decks),
+        sim_tables.signs(decks, details["standard"]),
     ]
 
 
@@ -289,32 +289,12 @@ def section(found: deck_results.DeckResults) -> list[str]:
         "the deck again.</p>",
         "<h3>What the plan does</h3>",
     ]
-    after = best["result"]
-    table_rows = [
-        [
-            health.measured(seen.sign),
-            *(
-                f"{reading.text} ({reading.label.icon} {reading.label.word})"
-                for reading in seen.readings
-            ),
-            seen.show(seen.benchmark),
-        ]
-        for seen in health.compare([yours, after], benchmark)
+    decks = [
+        ("Your deck now", yours),
+        ("With the plan", best["result"]),
+        ("Benchmark deck", benchmark),
     ]
-    table_rows.append(
-        [
-            "Mana spent by turn 8 (higher is better)",
-            f"{yours['spent_t1_t8']:.1f}",
-            f"{after['spent_t1_t8']:.1f}",
-            f"{benchmark['spent_t1_t8']:.1f}",
-        ]
-    )
-    parts.append(
-        page_shell.table(
-            ["Vital sign", "Your deck now", "With the plan", "Benchmark"],
-            table_rows,
-        )
-    )
+    parts.append(page_shell.sim_table(sim_tables.signs(decks, benchmark)))
     others = details["plans"][1:]
     if others:
         parts += [

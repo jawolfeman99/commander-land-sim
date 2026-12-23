@@ -123,13 +123,15 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             top=max(*with_draw, *no_draw, 0.1),
         ),
         charts.number_table(
-            ["Turn", "Empty hand: with your draw", "with none"],
-            [
-                [turn, f"{drawing:.0%}", f"{none:.0%}"]
-                for turn, drawing, none in zip(
-                    turns, with_draw, no_draw, strict=True
-                )
-            ],
+            sim_tables.Table(
+                ["Turn", "Empty hand: with your draw", "with none"],
+                [
+                    [turn, f"{drawing:.0%}", f"{none:.0%}"]
+                    for turn, drawing, none in zip(
+                        turns, with_draw, no_draw, strict=True
+                    )
+                ],
+            )
         ),
     ]
 

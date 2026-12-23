@@ -170,13 +170,13 @@ def _verdict(
 
 
 def _gain(value: float) -> str:
-    """Writes mana gained or lost: +0.3, -0.1 or 0.0."""
-    text = f"{value:+.1f}"
-    return "0.0" if text in ("+0.0", "-0.0") else text
+    """Writes mana gained or lost: +0.32, -0.08 or 0.00."""
+    text = f"{value:+.2f}"
+    return "0.00" if text in ("+0.00", "-0.00") else text
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:
-    """The best swaps."""
+    """Every swap, the best first."""
     return [
         sim_tables.Table(
             ["Swap", "Extra mana by turn 8", "By turn 12"],
@@ -186,7 +186,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
                     _gain(swap["t8"]),
                     _gain(swap["t12"]),
                 ]
-                for swap in details["swaps"][:SHOWN_SWAPS]
+                for swap in details["swaps"]
             ],
         )
     ]
@@ -203,18 +203,12 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             "Mana spent by turn 8 after each swap, next to your deck",
             [swap["swap"] for swap in shown],
             [swap["t8"] for swap in shown],
-            lambda value: f"{value:+.2f}",
+            _gain,
         ),
         '<p class="note">Each bar is the change in mana spent by turn 8 '
         "after swapping one card. Right of the line helps, left hurts. "
         "Gains under about 0.1 mana are within luck.</p>",
-        charts.number_table(
-            ["Swap", "Mana by turn 8", "Mana by turn 12"],
-            [
-                [swap["swap"], f"{swap['t8']:+.2f}", f"{swap['t12']:+.2f}"]
-                for swap in swaps
-            ],
-        ),
+        *map(charts.number_table, _tables(details)),
     ]
 
 

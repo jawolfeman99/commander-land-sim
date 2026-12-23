@@ -3,7 +3,8 @@
 A row's answer packs every number into one line, for a spreadsheet. Each
 question's own file lays the same numbers (its details) out as tables a person
 can read, your deck beside what it's compared with. This is what those tables
-share. The sims page (result_pages.sims_page) and report.txt both show them.
+share. The report, the sims page and report.txt all show the same ones, so a
+number has one name and one number of decimals wherever it's read.
 
 Typical use:
 
@@ -13,6 +14,7 @@ Typical use:
 """
 
 import re
+from collections.abc import Sequence
 from typing import NamedTuple
 
 from modules import health, sim_rows
@@ -27,19 +29,22 @@ class Table(NamedTuple):
         words: Whether every column holds words; if not, the ones after the
             first hold numbers.
         yours: Which line is your deck's, among other versions of it.
+        note: What to know to read it, shown under it.
     """
 
     head: list[str]
     lines: list[list[str]]
     words: bool = False
     yours: int | None = None
+    note: str = ""
 
 
-# What a game summary's numbers are called, and how they're written.
+# What a game summary's numbers are called, and how they're written. Decks a
+# land apart are stuck on 2 lands about as often: 2.4% of games, or 1.7%.
 STATS: dict[sim_rows.StatKey, tuple[str, str]] = {
     "cmdr_turn": ("Commander cast on turn (average)", ".2f"),
     "no_spell_t1_t4": ("No spell cast by turn 4", ".0%"),
-    "stuck_t4": ("Stuck on 2 lands on turn 4", ".0%"),
+    "stuck_t4": ("Stuck on 2 lands on turn 4", ".1%"),
     "missed_t1_t6": ("Land drops missed, turns 1-6", ".2f"),
     "spent_t1_t6": ("Mana spent, turns 1-6", ".1f"),
     "spent_t1_t8": ("Mana spent, turns 1-8", ".1f"),
@@ -106,17 +111,40 @@ def by_lands(by_count: dict[int, sim_rows.GameStats], yours: int) -> Table:
     )
 
 
-def signs(decks: list[tuple[str, sim_rows.GameStats]]) -> Table:
-    """Lays out the vital signs of some decks side by side."""
+def signs(
+    decks: Sequence[tuple[str, sim_rows.GameStats]],
+    benchmark: sim_rows.GameStats,
+) -> Table:
+    """Lays out how healthy some decks are, and the mana each one spends.
+
+    Args:
+        decks: Each deck's name, and how it plays.
+        benchmark: How the benchmark deck plays, which they're judged by.
+    """
+    played = [deck for _, deck in decks]
+    lines = [
+        [
+            f"{seen.sign.name}: "
+            f"{seen.sign.measure[0].lower()}{seen.sign.measure[1:]}",
+            *(
+                f"{reading.label.icon} {reading.text}"
+                for reading in seen.readings
+            ),
+        ]
+        for seen in health.compare(played, benchmark)
+    ]
+    spent = compare([], played, ("spent_t1_t8", "spent_t1_t12"))
+    lines += [
+        [f"{name} (higher is better)", *numbers]
+        for name, *numbers in spent.lines
+    ]
+    marks = (
+        f"{label.icon} {label.word.lower()}" for label in health.LABELS.values()
+    )
     return Table(
         ["Vital sign (lower is better)", *(name for name, _ in decks)],
-        [
-            [
-                sign.measure,
-                *(health.show(sign, deck[sign.key]) for _, deck in decks),
-            ]
-            for sign in health.SIGNS
-        ],
+        lines,
+        note=", ".join(marks) + ".",
     )
 
 
