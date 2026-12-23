@@ -17,7 +17,6 @@ import datetime
 import os
 import re
 import sys
-import unicodedata
 
 import modules
 from modules import deckfile, decklinks, options, paste, scryfall, wording
@@ -256,12 +255,7 @@ def _safe(name: str, length: int) -> str:
     is Lim_Dul. Such a name works in every system's paths and commands.
     """
     # No name is longer than this.
-    letters = name[:1000].replace("\u00c6", "Ae").replace("\u00e6", "ae")
-    letters = "".join(
-        letter
-        for letter in unicodedata.normalize("NFKD", letters)
-        if not unicodedata.combining(letter)
-    )
+    letters = wording.without_accents(name[:1000])
     plain = re.sub(r"[^A-Za-z0-9]+", "_", letters).strip("_")
     return plain[: max(length, 0)].rstrip("_")
 
