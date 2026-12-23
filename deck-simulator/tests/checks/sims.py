@@ -24,6 +24,7 @@ from modules import (
     run_sims,
     sim_rows,
     sim_run,
+    sim_tables,
     whole_deck,
 )
 from modules.questions import (
@@ -845,6 +846,31 @@ def _luck_checks() -> list[tuple[str, bool]]:
             lucky.yours.text == "turn 3.8",
         )
     )
+    # Sonic the Hedgehog's plan: stuck on 2 lands in 3.8% of games is green,
+    # though green goes up to 3.6%, so the plan's table has to say why.
+    typical, now, planned = (
+        support.game_stats(5.0) | {"stuck_t4": stuck}
+        for stuck in (0.016, 0.045, 0.038)
+    )
+    for deck, gaps in (
+        (typical, (0, 0)),
+        (now, (0.029, 0.029)),
+        (planned, (0.021, 0.023)),
+    ):
+        deck["by_batch"] = {"stuck_t4": [0.016 + gap for gap in gaps]}
+    table = sim_tables.signs(
+        [("Your deck now", now), ("With the plan", planned)], typical
+    )
+    cells = next(line for line in table.lines if "stuck on 2 lands" in line[0])
+    checks += [
+        (f"a star on what luck keeps green: {cells}",
+         cells[1:] == ["! 4.5%", "\u2713 3.8%*"]),
+        (f"and what it means, once: {table.note}",
+         table.note.count("* Past green's limit, but by no more than luck")
+         == 1),
+        ("no star, nothing to explain",
+         "*" not in sim_tables.signs([("Your deck", now)], typical).note),
+    ]  # fmt: skip
     return checks
 
 

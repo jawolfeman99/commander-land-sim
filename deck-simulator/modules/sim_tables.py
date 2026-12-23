@@ -117,21 +117,26 @@ def signs(
 ) -> Table:
     """Lays out how healthy some decks are, and the mana each one spends.
 
+    A number that only luck keeps in its color gets a star, and the note says
+    why.
+
     Args:
         decks: Each deck's name, and how it plays.
         benchmark: How the benchmark deck plays, which they're judged by.
     """
     played = [deck for _, deck in decks]
+    compared = health.compare(played, benchmark)
     lines = [
         [
             f"{seen.sign.name}: "
             f"{seen.sign.measure[0].lower()}{seen.sign.measure[1:]}",
             *(
                 f"{reading.label.icon} {reading.number}"
+                + "*" * (reading.luck != "")
                 for reading in seen.readings
             ),
         ]
-        for seen in health.compare(played, benchmark)
+        for seen in compared
     ]
     spent = compare([], played, ("spent_t1_t8", "spent_t1_t12"))
     lines += [
@@ -141,10 +146,16 @@ def signs(
     marks = (
         f"{label.icon} {label.word.lower()}" for label in health.LABELS.values()
     )
+    stars = {
+        reading.luck: f" * {reading.luck[0].upper()}{reading.luck[1:]}."
+        for seen in compared
+        for reading in seen.readings
+        if reading.luck
+    }
     return Table(
         ["Vital sign (lower is better)", *(name for name, _ in decks)],
         lines,
-        note=", ".join(marks) + ".",
+        note=", ".join(marks) + "." + "".join(stars.values()),
     )
 
 

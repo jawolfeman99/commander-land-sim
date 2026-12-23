@@ -258,6 +258,17 @@ class Reading:
         """The status's icon, word and color."""
         return LABELS[self.status]
 
+    @property
+    def luck(self) -> str:
+        """Says why a number past its color's limit keeps it, or ""."""
+        if not self.close:
+            return ""
+        color = self.label.color
+        return (
+            f"past {color}'s limit, but by no more than luck can move it, so "
+            f"it counts as {color}"
+        )
+
 
 @dataclasses.dataclass(frozen=True)
 class Comparison:

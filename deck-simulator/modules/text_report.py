@@ -316,7 +316,16 @@ def table_text(table: sim_tables.Table) -> list[str]:
         if number == 0:
             lines.append("    " + "-" * (first + sum(widths) + 3 * len(widths)))
     if table.note:
-        lines += ["", f"    {table.note}"]
+        inset = " " * 4
+        lines += [
+            "",
+            *textwrap.wrap(
+                table.note,
+                WIDTH,
+                initial_indent=inset,
+                subsequent_indent=inset,
+            ),
+        ]
     return lines
 
 
