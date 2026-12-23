@@ -615,7 +615,7 @@ def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         "name": f"{ODD} Archon", "kind": "engine", "mv": 8, "qty": 1,
         "why": "draws more than once",
         "not_modeled": "costs 8, played as a 3-mana card that draws an extra "
-        "card every turn",
+        "card every turn", "too_cheap": True,
     }  # fmt: skip
     found = found_with(played)
     found.entries = [*ENTRIES, engine]

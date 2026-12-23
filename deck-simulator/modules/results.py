@@ -257,6 +257,9 @@ def _read(folder: str, name: str) -> Any:
 
 def _restored(deck: dict[str, Any], rows: Any) -> deck_results.DeckResults:
     """Turns deck.json and sims.json back into what was saved."""
+    if any("too_cheap" not in card for card in deck["cards"]):
+        # An older version's: the report would list some cards wrong.
+        raise KeyError("too_cheap")
     entries = [
         {key: value for key, value in card.items() if key != "card"}
         for card in deck["cards"]

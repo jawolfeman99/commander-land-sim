@@ -32,7 +32,6 @@ from modules import (
     hands,
     health,
     legality,
-    notes,
     page_shell,
     question,
     questions,
@@ -607,13 +606,8 @@ def _card_checks(found: deck_results.DeckResults) -> list[str]:
                 )
             )
         parts += _legality(found.legal)
-    odd: dict[str, list[str]] = {}
-    pricier: dict[str, list[str]] = {}
-    for entry in found.entries:
-        why = entry.get("not_modeled")
-        if why:
-            group = pricier if notes.flatters(why) else odd
-            group.setdefault(why, []).append(entry["name"])
+    odd = classify.not_modeled(found.entries, too_cheap=False)
+    pricier = classify.not_modeled(found.entries, too_cheap=True)
     abilities = found.profile.get("commander_ability_notes", [])
     if odd or abilities:
         parts.append("<h3>What the sims can't see</h3>")

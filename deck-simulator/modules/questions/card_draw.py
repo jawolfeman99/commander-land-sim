@@ -139,8 +139,7 @@ def _pricey_draw(entries: list[classify.Entry]) -> list[str]:
     pricey = [
         str(entry["name"])
         for entry in entries
-        if entry.get("kind") in notes.SIM_DRAW
-        and notes.flatters(entry.get("not_modeled", ""))
+        if entry.get("kind") in notes.SIM_DRAW and entry.get("too_cheap")
     ]
     if not pricey:
         return []

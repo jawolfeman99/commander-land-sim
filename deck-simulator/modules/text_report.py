@@ -17,7 +17,6 @@ from modules import (
     console,
     deckfile,
     legality,
-    notes,
     question,
     result_pages,
     rule_check,
@@ -195,23 +194,16 @@ def log_sorting(
                 "  So a plan the sims suggest may be off: weigh it against how "
                 "your games really go."
             )
-    odd: dict[str, list[str]] = {}
-    pricier: dict[str, list[str]] = {}
-    for entry in entries:
-        why = entry["not_modeled"]
-        if why:
-            where = pricier if notes.flatters(why) else odd
-            where.setdefault(why, []).append(entry["name"])
     for heading, cards in (
         (
             "  The sims have no card for these, so your deck is a bit faster "
             "than they show:",
-            odd,
+            classify.not_modeled(entries, too_cheap=False),
         ),
         (
             "  These cost more than the sims charge, so your deck is a bit "
             "slower than they show:",
-            pricier,
+            classify.not_modeled(entries, too_cheap=True),
         ),
     ):
         if cards:

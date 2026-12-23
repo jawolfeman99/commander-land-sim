@@ -89,7 +89,7 @@ def card_lines(card: scryfall.Card) -> list[str]:
         ),
         f"  Sorted as: {sorted_as(result)} ({result['why']})",
     ]
-    note = notes.not_modeled(card, kind)
+    note = notes.not_modeled(card, kind).text
     lines.append(f"  What the sims don't play: {note or 'nothing'}")
     if kind == "land":
         colors = land_cards.land_colors(card)

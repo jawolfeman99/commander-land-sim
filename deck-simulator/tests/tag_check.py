@@ -65,7 +65,7 @@ def main() -> None:
     ours = {}
     for name, card in cards.items():
         kind = cardsort.classify_card(card)["kind"]
-        ours[name] = (kind, notes.not_modeled(card, kind))
+        ours[name] = (kind, notes.not_modeled(card, kind).text)
     nonland = [
         name
         for name in cards

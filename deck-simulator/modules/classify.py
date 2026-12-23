@@ -23,6 +23,7 @@ Typical use:
     entries, deck = classify.build(parsed, cards, commander, overrides)
 """
 
+from collections.abc import Iterable
 from typing import Any, Literal, TypedDict
 
 from modules import (
@@ -191,7 +192,9 @@ def build(
             if spec:
                 cardsort.apply_override(entry, spec)
                 overridden.add(name)
-            entry["not_modeled"] = notes.not_modeled(card, entry["kind"])
+            note = notes.not_modeled(card, entry["kind"])
+            entry["not_modeled"] = note.text
+            entry["too_cheap"] = note.too_cheap
             if entry["kind"] == "land":
                 entry["makes"] = land_cards.land_colors(card)
             entries.append(entry)
@@ -373,6 +376,24 @@ def count_totals(deck: Profile) -> None:
 def other_spells(deck: Profile) -> int:
     """Counts the cards that aren't lands, ramp or card draw."""
     return sum(deck["curve"].values())
+
+
+def not_modeled(
+    entries: Iterable[Entry], too_cheap: bool
+) -> dict[str, list[str]]:
+    """Groups the cards the sims can't play as they work: {note: names}.
+
+    Args:
+        entries: The deck's cards, as build sorted them.
+        too_cheap: Whether to return the cards the sims charge too little
+            for, or the ones that do something they leave out.
+    """
+    groups: dict[str, list[str]] = {}
+    for entry in entries:
+        note = entry.get("not_modeled")
+        if note and entry.get("too_cheap", False) == too_cheap:
+            groups.setdefault(note, []).append(entry["name"])
+    return groups
 
 
 def costs_text(deck: Profile) -> str:

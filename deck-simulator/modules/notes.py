@@ -5,14 +5,16 @@ two or more mana, extra land drops, lands and creatures from the graveyard,
 or spells that lower their own cost, and they charge every draw card the same
 few prices. not_modeled says what a card does and what it's played as instead,
 shown next to the card in decklist.html and the report, so you know where your
-deck is faster than the sims show, or slower (flatters says which).
+deck is faster than the sims show, or slower (Note.too_cheap says which).
 
 Typical use:
 
-    notes.not_modeled(card, kind)   # "" if the sims play it as it works
+    note = notes.not_modeled(card, kind)
+    note.text        # "" if the sims play it as it works
 """
 
 import re
+from typing import NamedTuple
 
 from modules import cardsort, cardtext, land_cards, ramp_cards, scryfall
 
@@ -56,9 +58,6 @@ LANDCYCLING = re.compile(
 ONE_SHOT_TYPES = ("Instant", "Sorcery")
 
 
-PLAYED_AS = {"spell": "a plain spell", "land": "1 mana"}
-
-
 # The sims' ramp: (mana value, mana it adds, how it's described).
 SIM_RAMP = {
     "sol": (1, 2, "Sol Ring"),
@@ -77,65 +76,80 @@ SIM_DRAW = {
 }
 
 
-# "costs 3 and adds 1, played as a 2-mana rock that adds 1".
-PRICES = re.compile(
-    r"^costs (\d+)(?: and adds (\d+))?, "
-    r"played as a (\d+)-mana [^.]*?(?:adds (\d+))?$"
-)
+class Note(NamedTuple):
+    """What a card does that the sims don't play.
 
-
-def flatters(note: str) -> bool:
-    """Says whether the sims play a card as better than it is.
-
-    Args:
-        note: What not_modeled said about it.
-
-    Returns:
-        Whether they charge less than it costs, for no less mana than it
-        makes. Every other note is about something they leave out.
+    Attributes:
+        does: What it does: "makes Treasure", "costs 8". "" if the sims play
+            the card as it works.
+        played_as: What they play it as instead: "a plain spell".
+        too_cheap: Whether they charge less than it costs, for no less mana
+            than it makes. Every other note is about something they leave
+            out.
     """
-    prices = PRICES.match(note)
-    if not prices:
-        return False
-    cost, adds, sim_cost, sim_adds = (int(n or 0) for n in prices.groups())
-    return cost > sim_cost and adds <= sim_adds
+
+    does: str = ""
+    played_as: str = ""
+    too_cheap: bool = False
+
+    @property
+    def text(self) -> str:
+        """Says it all, or "": "makes Treasure, played as a plain spell"."""
+        return f"{self.does}, played as {self.played_as}" if self.does else ""
 
 
-def not_modeled(card: Card, kind: str) -> str:
+def not_modeled(card: Card, kind: str) -> Note:
     """Says why the sims can't play a card the way it works.
 
     Args:
         card: The card.
         kind: Its kind, from classify_card or an override.
+    """
+    if kind == "land":
+        return _land_note(cardtext.text_of(card))
+    if kind in cardsort.RAMP:
+        return _ramp_note(card, kind)
+    does = left_out(card, kind) or _discount(card, kind)
+    if does:
+        return Note(
+            does, "a plain spell" if kind == "spell" else "card draw only"
+        )
+    return _draw_note(card, kind)
+
+
+def left_out(card: Card, kind: str) -> str:
+    """Names the mana, lands or creatures a card gets you that the sims don't.
+
+    Args:
+        card: The card.
+        kind: Its kind.
 
     Returns:
-        What the card does and what it's played as, or "" if the sims play
-        it as it works.
+        What it does, such as "makes Treasure", or "". Always "" for ramp
+        and lands, whose mana the sims do play.
     """
+    if kind == "land" or kind in cardsort.RAMP:
+        return ""
     text = cardtext.text_of(card)
-    front_type = cardtext.front_face(card)["type_line"]
-    if kind == "land":
-        return _land_note(text)
-    if kind in cardsort.RAMP:
-        return _ramp_note(card, kind, text)
-    played_as = PLAYED_AS.get(kind, "card draw only")
-    # The sims pay a plain spell's full cost. Card draw has one low price
-    # whatever it costs, so only a keyword takes off more than that.
-    discount = own_discount(card) if kind == "spell" else keyword_discount(card)
     return (
-        _one_shot_note(text, front_type, played_as)
-        or _land_mana_note(text, kind, played_as)
-        or _other_mana_note(text, played_as)
-        or _graveyard_note(text, played_as)
-        or (
-            f"{discount}, which the sims don't play, played as {played_as}"
-            if discount
-            else _draw_note(card, kind)
-        )
+        _one_shot_mana(text, cardtext.front_face(card)["type_line"])
+        or _land_mana(text)
+        or _other_mana(text)
+        or _graveyard(text)
     )
 
 
-def _draw_note(card: Card, kind: str) -> str:
+def _discount(card: Card, kind: str) -> str:
+    """Says how a card can cost less than the sims pay for it, or "".
+
+    They pay a plain spell's full cost. Card draw has one low price whatever
+    it costs, so only a keyword takes off more than that.
+    """
+    discount = own_discount(card) if kind == "spell" else keyword_discount(card)
+    return f"{discount}, which the sims don't play" if discount else ""
+
+
+def _draw_note(card: Card, kind: str) -> Note:
     """Says when a draw card costs more than the sims charge for it.
 
     Archon of Cruelty costs 8, but every draw engine is a 3-mana card to
@@ -143,7 +157,9 @@ def _draw_note(card: Card, kind: str) -> str:
     """
     cost = cardtext.card_mana_value(card)
     sim_cost, label = SIM_DRAW.get(kind, (cost, ""))
-    return f"costs {cost}, played as {label}" if cost > sim_cost else ""
+    if cost <= sim_cost:
+        return Note()
+    return Note(f"costs {cost}", label, too_cheap=True)
 
 
 # A land that costs you a land to play: the Lairs' "When this land enters,
@@ -156,7 +172,7 @@ COSTS_A_LAND = re.compile(
 )
 
 
-def _land_note(text: str) -> str:
+def _land_note(text: str) -> Note:
     """Says how a land differs from the 1 untapped mana the sims give it.
 
     It makes more mana, takes back a land you have, or finds a land only for
@@ -166,66 +182,62 @@ def _land_note(text: str) -> str:
     """
     most, grows = ramp_cards.tap_mana(text)
     if grows:
-        return "land that makes more mana as the game goes on, played as 1 mana"
+        return Note("land that makes more mana as the game goes on", "1 mana")
     if most >= 2:
-        return "land that makes 2 or more mana, played as 1 mana"
+        return Note("land that makes 2 or more mana", "1 mana")
     if COSTS_A_LAND.search(text):
-        return (
-            "land that takes one of your lands back as it enters, played as "
-            "a land of its own"
+        return Note(
+            "land that takes one of your lands back as it enters",
+            "a land of its own",
         )
     if (
         cardtext.LAND_SEARCH.search(text)
         and "onto the battlefield" in text
         and not land_cards.free_land_search(text)
     ):
-        return (
-            "land that finds another land for mana, played as a land that "
-            "doesn't fetch"
+        return Note(
+            "land that finds another land for mana", "a land that doesn't fetch"
         )
-    return ""
+    return Note()
 
 
-def _ramp_note(card: Card, kind: str, text: str) -> str:
+def _ramp_note(card: Card, kind: str) -> Note:
     """Says how a rock or mana creature differs from the sims' version.
 
     Land ramp, and a card with multikicker (Everflowing Chalice, whose cost
     and mana grow together), are played as they work.
     """
+    text = cardtext.text_of(card)
     if kind not in SIM_RAMP or "multikicker" in text:
-        return ""
-    if ramp_cards.tap_mana(text)[1]:
-        return (
-            "makes more mana as the game goes on, "
-            f"played as {SIM_RAMP[kind][2]}"
-        )
-    cost, adds, label = SIM_RAMP[kind]
-    real_cost, real_adds = (
-        cardtext.card_mana_value(card),
-        max(ramp_cards.tap_mana(text)[0], 1),
+        return Note()
+    sim_cost, sim_adds, label = SIM_RAMP[kind]
+    most, grows = ramp_cards.tap_mana(text)
+    if grows:
+        return Note("makes more mana as the game goes on", label)
+    cost, adds = cardtext.card_mana_value(card), max(most, 1)
+    if (cost, adds) == (sim_cost, sim_adds):
+        return Note()
+    return Note(
+        f"costs {cost} and adds {adds}",
+        label,
+        too_cheap=cost > sim_cost and adds <= sim_adds,
     )
-    if (real_cost, real_adds) != (cost, adds):
-        return f"costs {real_cost} and adds {real_adds}, played as {label}"
-    return ""
 
 
-def _one_shot_note(text: str, front_type: str, played_as: str) -> str:
+def _one_shot_mana(text: str, front_type: str) -> str:
     """Names mana the sims can't spend: rituals, Treasure, cost reducers."""
     if any(
         word in front_type for word in ONE_SHOT_TYPES
     ) and cardtext.mana_made(text):
-        return f"one-shot mana (a ritual), played as {played_as}"
+        return "one-shot mana (a ritual)"
     if TREASURE.search(text):
-        return f"makes Treasure, played as {played_as}"
+        return "makes Treasure"
     if MANA_TOKENS.search(text):
-        return (
-            "makes mana tokens (Gold, Powerstone, Vibranium), "
-            f"played as {played_as}"
-        )
+        return "makes mana tokens (Gold, Powerstone, Vibranium)"
     if LANDCYCLING.search(text):
-        return f"can be cycled for a land, played as {played_as}"
+        return "can be cycled for a land"
     if makes_cheaper(text):
-        return f"makes spells cheaper, played as {played_as}"
+        return "makes spells cheaper"
     return ""
 
 
@@ -321,19 +333,17 @@ LANDS_BACK = re.compile(
 )
 
 
-def _land_mana_note(text: str, kind: str, played_as: str) -> str:
+def _land_mana(text: str) -> str:
     """Names mana from lands the sims don't play: found, untapped, extra."""
     # Lands found some other way: Sword of the Animist on each attack,
     # Knight of the White Orchid when behind. Land ramp the sims play already
     # (Rampant Growth) was sorted as such before this.
-    if kind not in ("growth", "cultivate", "land") and re.search(
+    if re.search(
         r"search your library for "
         r"[^.]*\bland cards?\b[^.]*onto the battlefield",
         text,
     ):
-        return (
-            f"finds lands in a way the sims don't play, played as {played_as}"
-        )
+        return "finds lands in a way the sims don't play"
     # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
     if re.search(
         r"\buntap (?:up to )?(?:"
@@ -342,7 +352,7 @@ def _land_mana_note(text: str, kind: str, played_as: str) -> str:
         r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b",
         text,
     ):
-        return f"makes mana by untapping lands, played as {played_as}"
+        return "makes mana by untapping lands"
     # More land drops (Azusa, Burgeoning, Sakura-Tribe Scout) and Lander
     # tokens (a basic land later, for {2}).
     if re.search(
@@ -351,10 +361,10 @@ def _land_mana_note(text: str, kind: str, played_as: str) -> str:
         r"|put a land card from your hand onto the battlefield",
         text,
     ):
-        return f"plays extra lands, which the sims don't, played as {played_as}"
+        return "plays extra lands, which the sims don't"
     if re.search(r"\bcreate (?:a|an|one|two|\w+) lander tokens?", text):
-        return f"makes Lander tokens (a land later), played as {played_as}"
-    if kind not in ("growth", "cultivate") and any(
+        return "makes Lander tokens (a land later)"
+    if any(
         re.search(
             r"\bput (?:a|that|those|all|up to \w+|\w+) land cards?"
             r"[^.]* onto the battlefield",
@@ -363,14 +373,9 @@ def _land_mana_note(text: str, kind: str, played_as: str) -> str:
         and not cardtext.SOMEONE_ELSE.search(sentence.split("put")[0][-30:])
         for sentence in re.split(r"[.\n]", text)
     ):
-        return (
-            f"finds lands in a way the sims don't play, played as {played_as}"
-        )
+        return "finds lands in a way the sims don't play"
     if LANDS_BACK.search(text):
-        return (
-            "gets lands back from your graveyard, which the sims don't play, "
-            f"played as {played_as}"
-        )
+        return "gets lands back from your graveyard, which the sims don't play"
     return ""
 
 
@@ -400,10 +405,12 @@ TO_GRAVEYARD = re.compile(
     r"\bsearch your library for [^.]*\bput (?:it|them|that card|those cards) "
     r"into your graveyard"
 )
-BRINGS_BACK = "brings creatures back from the graveyard"
+CREATURES_BACK = (
+    "brings creatures back from the graveyard, which the sims don't play"
+)
 
 
-def _graveyard_note(text: str, played_as: str) -> str:
+def _graveyard(text: str) -> str:
     """Names reanimation: Griselbrand for Animate Dead's 2 mana.
 
     The sims pay full price for every creature.
@@ -413,18 +420,16 @@ def _graveyard_note(text: str, played_as: str) -> str:
         CREATURE_BACK.search(sentence) and not NOT_FOR_YOU.search(sentence)
         for sentence in sentences
     ):
-        return (
-            f"{BRINGS_BACK}, which the sims don't play, played as {played_as}"
-        )
+        return CREATURES_BACK
     if TO_GRAVEYARD.search(text):
         return (
             "puts cards you choose into your graveyard, which the sims don't "
-            f"use, played as {played_as}"
+            "use"
         )
     return ""
 
 
-def _other_mana_note(text: str, played_as: str) -> str:
+def _other_mana(text: str) -> str:
     """Names any other mana a card makes that the sims don't play."""
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
     # Guide from your hand) or a trigger (Carpet of Flowers). Not a filter
@@ -438,5 +443,5 @@ def _other_mana_note(text: str, played_as: str) -> str:
         r"|one mana)",
         text,
     ):
-        return f"makes mana in a way the sims don't play, played as {played_as}"
+        return "makes mana in a way the sims don't play"
     return ""

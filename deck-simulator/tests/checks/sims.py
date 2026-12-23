@@ -16,7 +16,6 @@ from modules import (
     deck_colors,
     health,
     mana_budget,
-    notes,
     options,
     question,
     questions,
@@ -534,7 +533,7 @@ def check_plan() -> int:
          "Arcane Signet" not in card_changes.add_words(
              "rock", 2, "G", {"arcane signet"})),
     ]  # fmt: skip
-    return support.tally("plan", checks + _examples() + _flatters())
+    return support.tally("plan", checks + _examples())
 
 
 def check_trade_offs() -> int:
@@ -820,23 +819,6 @@ def _margins_in_readme() -> list[tuple[str, bool]]:
             (f"README: {sign.name} is {wanted}, not {found}", found == wanted)
         )
     return checks
-
-
-def _flatters() -> list[tuple[str, bool]]:
-    """Checks which notes say the sims play a card too cheaply."""
-    cases = {
-        "costs 8, played as a 3-mana card that draws an extra card every "
-        "turn": True,
-        "costs 3 and adds 1, played as a 2-mana rock that adds 1": True,
-        "costs 3 and adds 3, played as a 2-mana rock that adds 1": False,
-        "costs 0 and adds 1, played as a 2-mana rock that adds 1": False,
-        "makes Treasure, played as a plain spell": False,
-        "": False,
-    }
-    return [
-        (f"flatters: {note!r}", notes.flatters(note) == answer)
-        for note, answer in cases.items()
-    ]
 
 
 def _examples() -> list[tuple[str, bool]]:

@@ -489,6 +489,24 @@ NOTE_CASES = [
 ]
 
 
+# Whether the sims charge too little for a card: (its kind, its mana value,
+# its rules text, the answer).
+PRICE_CASES = [
+    ("engine", 8, "At the beginning of your upkeep, draw a card.", True),
+    ("rock", 3, "{T}: Add {G}.", True),
+    # Sorted with --as: 3 mana for what Sol Ring makes for 1.
+    ("sol", 3, "{T}: Add {C}{C}.", True),
+    # It makes more mana for its cost, or costs less.
+    ("rock", 3, "{T}: Add {C}{C}{C}.", False),
+    ("rock", 0, "{T}: Add {G}.", False),
+    # The note is about something they leave out, whatever the card costs.
+    ("spell", 8, "When this artifact enters, create a Treasure token.", False),
+    ("engine", 8, "Whenever you draw a card, create a Treasure token.", False),
+    # Played as it works.
+    ("rock", 2, "{T}: Add {G}.", False),
+]
+
+
 def check_made_up_cards() -> int:
     """Checks the made-up cards."""
     results = support.Results("made-up cards")
@@ -507,10 +525,17 @@ def check_made_up_cards() -> int:
             results.fail(f"{name!r}: {got} ({result['why']}), expected {kind}")
     for name, type_line, mana_value, text, note in NOTE_CASES:
         card = support.made_up_card(name, type_line, mana_value, text)
-        got = notes.not_modeled(card, cardsort.classify_card(card)["kind"])
+        got = notes.not_modeled(card, cardsort.classify_card(card)["kind"]).text
         if not got.startswith(note) or (got and not note):
             results.fail(f"note for {name!r}: {got!r}, expected {note!r}...")
-    return results.finish(len(CARD_CASES) + len(NOTE_CASES), "sorted right")
+    for kind, mana_value, text, too_cheap in PRICE_CASES:
+        card = support.made_up_card("Priced", "Artifact", mana_value, text)
+        said = notes.not_modeled(card, kind)
+        if said.too_cheap != too_cheap:
+            results.fail(f"too cheap: {said} for a {kind}: {text!r}")
+    return results.finish(
+        len(CARD_CASES) + len(NOTE_CASES) + len(PRICE_CASES), "sorted right"
+    )
 
 
 # Overrides: (spec, the entry's kind, mana value, tapped after it), or None

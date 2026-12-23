@@ -189,6 +189,12 @@ def _unreadable() -> list[tuple[str, bool]]:
                 lambda saved: saved[0]["details"].pop("typical_deck"),
             ),
             (results.DECK, "no 'groups'", lambda saved: saved.pop("groups")),
+            # From before it said which cards the sims charge too little for.
+            (
+                results.DECK,
+                "no 'too_cheap'",
+                lambda saved: saved["cards"][0].pop("too_cheap"),
+            ),
         ]
         for name, why, change in changes:
             path = os.path.join(data, name)

@@ -67,7 +67,7 @@ def card_row(card: scryfall.Card) -> str:
     """
     result = cardsort.classify_card(card)
     kind = result["kind"]
-    note = notes.not_modeled(card, kind)
+    note = notes.not_modeled(card, kind).text
     zone = command_zone(card)
     colors = (land_cards.land_colors(card) or "C") if kind == "land" else ""
     shown = kind + "".join(

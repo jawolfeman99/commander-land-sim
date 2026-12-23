@@ -546,9 +546,7 @@ def _commander_note(card: Card, kind: str) -> str:
     """Says what a commander does that the sims don't play, or "".
 
     The Ur-Dragon's eminence makes your spells cheaper; Vivi Ornitier and
-    Kinnan make mana the sims have no card for. A rock's cost, the mana it
-    adds and its own discount (affinity) are said by commander_ability, so
-    those notes are left out.
+    Kinnan make mana the sims have no card for.
     """
     text = cardtext.text_of(card)
     if notes.makes_cheaper(text):
@@ -556,15 +554,12 @@ def _commander_note(card: Card, kind: str) -> str:
             "makes your spells cheaper, which the sims don't play (your deck "
             "is faster than they show)"
         )
-    note = notes.not_modeled(card, kind).split(", played ")[0]
-    if note.startswith(notes.BRINGS_BACK) and FROM_GRAVEYARD.search(text):
+    does = notes.left_out(card, kind)
+    if does == notes.CREATURES_BACK and FROM_GRAVEYARD.search(text):
         # card_ability says it already.
         return ""
-    if not note or note.startswith(("costs ", "makes more mana", "can cost")):
+    if not does:
         return ""
-    if "the sims" in note:
-        return f"{note} (your deck is faster than they show)"
-    return (
-        f"{note}, which the sims don't play (your deck is faster than they "
-        "show)"
-    )
+    # Some of the words say already that it's the sims that don't play it.
+    who = "" if "the sims" in does else ", which the sims don't play"
+    return f"{does}{who} (your deck is faster than they show)"
