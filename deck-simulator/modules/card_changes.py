@@ -333,6 +333,19 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
     plain = [entry for entry in spells if not entry.get("not_modeled")]
     if not plain:
         plain, helpers = helpers, []
+    some = (
+        f"{wording.count_word(count)} of your "
+        f"{wording.count_word(len(spells))} spells that cost {cost}"
+    )
+    short = count - len(plain)
+    if short > 0:
+        # Not enough of the others: some of the helpers have to go too.
+        return (
+            f"{some}: {_names(plain)} first, then the "
+            f"{wording.count_word(short)} you'd miss least of the rest, which "
+            "get you mana, lands or creatures the sims don't count "
+            f"({_names(helpers)})"
+        )
     keep = (
         f"; keep {_names(helpers, None)} if you can, since "
         f"{'they get' if len(helpers) > 1 else 'it gets'} you mana, lands or "
@@ -340,18 +353,9 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         if helpers
         else ""
     )
-    if helpers and len(plain) <= count:
-        # No others to choose from: cut those, then the helpers.
-        return (
-            f"{wording.count_word(count)} of your "
-            f"{wording.count_word(len(spells))} spells that cost {cost}, "
-            f"{_names(plain)} first{keep}"
-        )
-    return (
-        f"{wording.count_word(count)} of your "
-        f"{wording.count_word(len(spells))} spells that cost {cost}, the ones "
-        f"you like least ({_names(plain)}){keep}"
-    )
+    if not short:
+        return f"{some}, {_names(plain)} first{keep}"
+    return f"{some}, the ones you like least ({_names(plain)}){keep}"
 
 
 def add_words(add: AddKind, count: int, colors: str, have: set[str]) -> str:
