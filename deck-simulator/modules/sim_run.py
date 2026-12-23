@@ -99,7 +99,7 @@ class SimRun:
             it's cast counts it; landsim and two-land-hand have no commander,
             and bonus-01 only asks when it's cast.
         mix_ramp: Ramp count for the sims that play the videos' typical mix
-            (slow-hand, solring, tapped, five-lands, missing-color, colors),
+            (slow-hand, solring, five-lands, missing-color, colors),
             which goes up to 24 of each (curve.RAMP_ORDER).
         mix_draw: Draw count for those sims, capped the same way.
         batch_games: The games of the batch being played.

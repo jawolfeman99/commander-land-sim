@@ -2,13 +2,20 @@
 
 The tapped lands video's question: your deck plays next to the same deck with
 every land untapped. The value is the mana your tapped lands cost over the
-first 6 turns. Its sim plays the videos' typical mix of ramp and draw, as many
-cards of each as your deck has.
+first 6 turns. The video's sim only knows its typical mix of ramp and draw, so
+your deck plays on the curve engine, as it does everywhere else.
 """
 
 from typing import TypedDict
 
-from modules import advice, question, sim_rows, sim_run, sim_tables
+from modules import (
+    advice,
+    question,
+    sim_rows,
+    sim_run,
+    sim_tables,
+    whole_deck,
+)
 
 
 class Details(TypedDict):
@@ -26,16 +33,9 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         return question.Answer(
             "none of your lands enter tapped: nothing to measure"
         )
-    sim = run.load("tapped", "tapped")
-    settings = run.deck_settings() | {
-        "ramp": run.mix_ramp,
-        "draw": run.mix_draw,
-        "avg": deck["avg"],
-    }
-    with_tapped = sim.deck_test(
-        tapped=min(deck["tapped"], deck["lands"]), **settings
-    )
-    all_untapped = sim.deck_test(tapped=0, **settings)
+    sim = run.load("curve", "curve")
+    with_tapped = whole_deck.play(run, sim)
+    all_untapped = whole_deck.play(run, sim, {"tapped": 0})
     return question.Answer(
         f"mana spent T1-6 {with_tapped['spent_t1_t6']:.1f} vs "
         f"{all_untapped['spent_t1_t6']:.1f} all untapped; commander turn "
@@ -44,8 +44,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         value_label="mana spent T1-6, your lands minus all untapped",
         details=Details(
             tapped=deck["tapped"],
-            with_tapped=sim_rows.game_stats(with_tapped),
-            all_untapped=sim_rows.game_stats(all_untapped),
+            with_tapped=with_tapped,
+            all_untapped=all_untapped,
         ),
         question=f"What do your {deck['tapped']} tapped lands cost?",
     )

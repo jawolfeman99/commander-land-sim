@@ -109,9 +109,15 @@ def check_rows() -> int:
     checks += [
         (
             f"{folder} has the same numbers for your deck as your-deck",
-            rows[folder]["details"]["yours"] == yours,
+            rows[folder]["details"][name] == yours,
         )
-        for folder in ("plan", "trade-offs")
+        for folder, name in (
+            ("plan", "yours"),
+            ("trade-offs", "yours"),
+            ("tapped", "with_tapped"),
+            ("ramp", "yours"),
+            ("card-draw", "with_draw"),
+        )
     ]
     swept = rows["land-sweep"]["details"]["by_lands"]
     checks += [

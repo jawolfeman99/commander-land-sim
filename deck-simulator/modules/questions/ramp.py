@@ -4,7 +4,9 @@ The ramp video's question: your deck plays next to the same deck with half
 its ramp, more of its other spells in their place. The half that's left keeps
 the Sol Ring, which nobody cuts first: without it, most of what your ramp
 seemed to be worth would be that one card. The value is how much more mana your
-deck spends by turn 8 with all of it.
+deck spends by turn 8 with all of it. The video's sim only knows its typical
+card draw and no tapped lands, so your deck plays on the curve engine, as it
+does everywhere else.
 """
 
 from typing import Any, TypedDict
@@ -17,6 +19,7 @@ from modules import (
     sim_rows,
     sim_run,
     sim_tables,
+    whole_deck,
 )
 
 
@@ -54,25 +57,23 @@ def halved(ramp: dict[Any, int], sol: Any) -> dict[Any, int]:
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with its ramp, and with half of it."""
     deck = run.deck
-    sim = run.load("ramp", "ramp")
-    ramp = run.ramp_counts(sim)
-    settings = run.deck_settings() | {"draw": deck["draw"]}
-    yours = sim.deck_test(ramp=ramp, **settings)
-    half_ramp = halved(ramp, sim.SOL)
-    half = sim.deck_test(ramp=half_ramp, **settings)
+    sim = run.load("curve", "curve")
+    half_ramp = halved(run.ramp_counts(sim), sim.SOL)
+    yours = whole_deck.play(run, sim)
+    half = whole_deck.play(run, sim, {"ramp": half_ramp})
     return question.Answer(
-        f"{deck['ramp']} ramp: commander turn {yours['cmdr_turn']:.2f}, 5 "
-        f"mana on T4 {yours['p_5_mana_t4']:.0%}, mana spent T1-8 "
-        f"{yours['spent_t1_t8']:.1f}, T1-10 {yours['spent_t1_t10']:.1f}. Half "
-        f"the ramp: {half['cmdr_turn']:.2f}, {half['p_5_mana_t4']:.0%}, "
-        f"{half['spent_t1_t8']:.1f}, {half['spent_t1_t10']:.1f}",
+        f"{deck['ramp']} ramp: commander turn {yours['cmdr_turn']:.2f}, mana "
+        f"spent T1-8 {yours['spent_t1_t8']:.1f}, T1-10 "
+        f"{yours['spent_t1_t10']:.1f}. Half the ramp: "
+        f"{half['cmdr_turn']:.2f}, {half['spent_t1_t8']:.1f}, "
+        f"{half['spent_t1_t10']:.1f}",
         value=yours["spent_t1_t8"] - half["spent_t1_t8"],
         value_label="mana spent T1-8, your ramp minus half of it",
         details=Details(
             ramp=deck["ramp"],
             half=sum(half_ramp.values()),
-            yours=sim_rows.game_stats(yours),
-            with_half=sim_rows.game_stats(half),
+            yours=yours,
+            with_half=half,
             sol_kept=half_ramp[sim.SOL] > 0,
         ),
         question=f"Is {deck['ramp']} ramp right for "

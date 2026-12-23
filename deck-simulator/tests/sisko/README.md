@@ -82,8 +82,8 @@ down half a turn later.
 turns. The three Capenna lands don't thin the deck enough to matter. Keep a 1-land Sol Ring hand, a 2-land hand with
 a rock, and a 3-land hand with nothing before turn 4. Mulligan a 5-land hand (19.8 vs 22.0 mana spent by turn 8). On
 average Sisko's 7-mana, five-color ability is first payable around turn 7 (27% by turn 5, 52% by turn 6). With a 2-mana
-commander and this deck's cheap spells, half your ramp would actually spend a little more mana by turn 8 (25.2 vs
-23.7): the extra spells give the mana somewhere to go. Ramp here is for speed and colors, not size. The lands fix
+commander and this deck's cheap spells, half your ramp would actually spend a little more mana by turn 8 (23.4 vs
+22.1): the extra spells give the mana somewhere to go. Ramp here is for speed and colors, not size. The lands fix
 five colors well: if every one of them made every color, you'd spend only 0.4 more mana by turn 8 (22.5 vs 22.1), and
 you can make all five colors by turn 4 in 92% of games.
 

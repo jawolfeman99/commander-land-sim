@@ -2,8 +2,8 @@
 
 The card draw video's question: your deck plays next to the same deck with no
 draw cards, more of its other spells in their place. The value is the chance
-your hand is empty by turn 8. The video's sim counts a little differently from
-curve.py, so its numbers compare with each other, not with your-deck's.
+your hand is empty by turn 8. The video's sim plays no tapped lands, so your
+deck plays on the curve engine, as it does everywhere else.
 """
 
 import html
@@ -19,6 +19,7 @@ from modules import (
     sim_rows,
     sim_run,
     sim_tables,
+    whole_deck,
 )
 from modules.questions import your_deck
 
@@ -34,12 +35,10 @@ class Details(TypedDict):
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with its draw, and with none."""
     deck = run.deck
-    sim = run.load("card-draw", "draw")
-    draw = run.draw_counts(sim)
-    settings = run.deck_settings() | {"ramp": run.ramp_counts(sim)}
-    with_draw = sim.deck_test(draw=draw, **settings)
+    sim = run.load("curve", "curve")
+    with_draw = whole_deck.play(run, sim)
     # The draw cards' slots go to more of your other spells, not blanks.
-    no_draw = sim.deck_test(draw=dict.fromkeys(draw, 0), **settings)
+    no_draw = whole_deck.play(run, sim, {"draw": {}})
     return question.Answer(
         f"empty hand by T8: {with_draw['empty_t8']:.0%} (with no draw: "
         f"{no_draw['empty_t8']:.0%}); mana spent T1-10 "
@@ -48,8 +47,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         value_label="chance of an empty hand by turn 8",
         details=Details(
             draw=deck["draw"],
-            with_draw=sim_rows.game_stats(with_draw),
-            no_draw=sim_rows.game_stats(no_draw),
+            with_draw=with_draw,
+            no_draw=no_draw,
         ),
         question=f"What are your {deck['draw']} draw cards worth?",
     )
@@ -102,9 +101,6 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     no_draw = details["no_draw"]["empty_by_turn"]
     return [
         *_pricey_draw(found.entries),
-        '<p class="note">This chart comes from the card draw video\'s '
-        "sim, which counts a little differently from the charts above: "
-        "compare its two lines with each other.</p>",
         charts.lines(
             "Chance your hand is empty, with and without your card draw",
             turns,

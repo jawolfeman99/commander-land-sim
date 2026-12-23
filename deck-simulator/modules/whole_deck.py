@@ -1,9 +1,9 @@
 """Plays your whole deck as it is, on the curve engine.
 
-The questions about your deck itself (your-deck, land-sweep, best-change,
-plan, trade-offs) all play it here: as it is, with a few cards changed, or
-next to the videos' typical deck, which the report calls the benchmark deck.
-Every deck plays the same shuffles.
+The questions about your deck itself all play it here: as it is, with a few
+cards changed, or next to the videos' typical deck, which the report calls the
+benchmark deck. Every deck plays the same shuffles, so your deck has the same
+numbers in each.
 
 Typical use:
 
