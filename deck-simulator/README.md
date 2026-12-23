@@ -179,9 +179,10 @@ The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
 the numbers show. Cards that bring lands (Life from the Loam) or creatures (Animate Dead) back from the
-graveyard are named too, and so are the ones that set that up (Entomb): the sims pay full price for every creature. A
-plan that cuts spells says to keep all of these. Card draw goes the other way: the sims charge every card of a kind the same price (3 mana for any card that draws every turn, even
-Archon of Cruelty), so the report lists the ones that cost more.
+graveyard are named too, and so are the ones that set that up (Entomb): the sims pay full price for every creature.
+Spells that can cost less than they say (Ghalta, Primal Hunger; Blasphemous Act) are named as well. A plan that cuts
+spells says to keep all of these. Card draw goes the other way: the sims charge every card of a kind the same price (3
+mana for any card that draws every turn, even Archon of Cruelty), so the report lists the ones that cost more.
 
 ### What green, yellow and red mean
 

@@ -1,12 +1,11 @@
 """Names what a card does that the sims don't play.
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
-two or more mana, extra land drops, or lands and creatures from the
-graveyard, and they
-charge every draw card the same few prices. not_modeled says what a card
-does and what it's played as instead, shown next to the card in decklist.html
-and the report, so you know where your deck is faster than the sims show, or
-slower (flatters says which).
+two or more mana, extra land drops, lands and creatures from the graveyard,
+or spells that lower their own cost, and they charge every draw card the same
+few prices. not_modeled says what a card does and what it's played as instead,
+shown next to the card in decklist.html and the report, so you know where your
+deck is faster than the sims show, or slower (flatters says which).
 
 Typical use:
 
@@ -26,6 +25,10 @@ Card = scryfall.Card
 COST_REDUCER = re.compile(
     r"\bspells?\b[^.]*\bcosts? (?:\{[^}]+\})+ less to cast"
 )
+
+
+# A sentence about what the card itself costs, not other spells.
+OWN_COST = re.compile(r"^\s*this\b|\bthis spell costs\b")
 
 
 GIVES_DISCOUNT = re.compile(
@@ -121,15 +124,16 @@ def not_modeled(card: Card, kind: str) -> str:
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind, text)
     played_as = PLAYED_AS.get(kind, "card draw only")
-    discount = own_discount(card)
+    # The sims pay a plain spell's full cost. Card draw has one low price
+    # whatever it costs, so only a keyword takes off more than that.
+    discount = own_discount(card) if kind == "spell" else keyword_discount(card)
     return (
         _one_shot_note(text, front_type, played_as)
         or _land_mana_note(text, kind, played_as)
         or _other_mana_note(text, played_as)
         or _graveyard_note(text, played_as)
         or (
-            f"can cost less than its mana value ({discount.lower()}), "
-            f"played at its full cost as {played_as}"
+            f"{discount}, which the sims don't play, played as {played_as}"
             if discount
             else _draw_note(card, kind)
         )
@@ -233,31 +237,90 @@ def _one_shot_note(text: str, front_type: str, played_as: str) -> str:
 def makes_cheaper(text: str) -> bool:
     """Says whether a card's text makes other spells cost less.
 
-    "This spell costs {1} less" (Embercleave) is just its own cost, which
-    the sims already use (see own_discount). Spells that gain affinity,
-    convoke or improvise (Witherbloom, the Balancer; Fallaji Wayfarer) and
-    life paid for mana (K'rrik, Son of Yawgmoth) count.
+    "This spell costs {1} less" (Embercleave), or "If ..., this spell costs
+    {6} less" (Avatar of Might), is just its own cost (see own_discount).
+    Spells that gain affinity, convoke or improvise (Witherbloom, the
+    Balancer; Fallaji Wayfarer) and life paid for mana (K'rrik, Son of
+    Yawgmoth) count.
     """
     return bool(GIVES_DISCOUNT.search(text)) or any(
         COST_REDUCER.search(sentence)
         for sentence in re.split(r"[.\n]", text)
-        if not sentence.strip().startswith("this")
+        if not OWN_COST.search(sentence)
     )
 
 
 # Keywords that let a card cost less than its mana value, which the sims
-# always pay in full.
+# don't play.
 DISCOUNTS = ("Affinity", "Convoke", "Improvise", "Delve")
 
 
-def own_discount(card: Card) -> str:
-    """Names the keyword that lets a card cost less than its mana value."""
+# "This spell costs {X} less to cast, where X is the total power of creatures
+# you control" (Ghalta, Primal Hunger), "{1} less to cast for each attacking
+# creature" (Embercleave), "{6} less to cast if ..." (Avatar of Might). Not
+# what a flashback costs ("less to cast this way").
+LOWERS_ITS_COST = re.compile(
+    r"\bthis spell costs ((?:\{[^}]+\})+) less to cast(?! this way)"
+    r"( for each\b)?"
+)
+
+
+# A discount that doesn't grow has to be at least this much to say so: Price
+# of Fame's {2} less, only for some targets, changes little.
+BIG_DISCOUNT = 3
+
+
+COSTS_LESS = "can cost less than its mana value"
+
+
+def keyword_discount(card: Card) -> str:
+    """Says which keyword lets a card cost less than its mana value, or "".
+
+    Returns:
+        Such as "can cost less than its mana value (affinity)".
+    """
     keywords = set(
         cardtext.playable_face(card).get("keywords")
         or card.get("keywords")
         or []
     )
-    return next((word for word in DISCOUNTS if word in keywords), "")
+    return next(
+        (
+            f"{COSTS_LESS} ({word.lower()})"
+            for word in DISCOUNTS
+            if word in keywords
+        ),
+        "",
+    )
+
+
+def own_discount(card: Card) -> str:
+    """Says how a card can cost less than its mana value, or "".
+
+    Returns:
+        keyword_discount's words, or "can cost less than its mana value" for
+        a card whose text says so (see LOWERS_ITS_COST).
+    """
+    keyword = keyword_discount(card)
+    if keyword:
+        return keyword
+    face = cardtext.playable_face(card)
+    # A spell with {X} in its cost is played at X = 0, so it never costs less.
+    if "{X}" in (face.get("mana_cost") or ""):
+        return ""
+    # Extus's other side, Awaken the Blood Avatar, is another spell.
+    front = cardtext.text_of(face).split(" // ")[0]
+    lowers = LOWERS_ITS_COST.search(front)
+    if not lowers:
+        return ""
+    amount, for_each = lowers.groups()
+    if (
+        for_each
+        or "{x}" in amount
+        or cardtext.cost_value(amount) >= BIG_DISCOUNT
+    ):
+        return COSTS_LESS
+    return ""
 
 
 # Lands from the graveyard: back onto the battlefield (Splendid Reclamation),

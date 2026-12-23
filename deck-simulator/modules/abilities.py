@@ -312,9 +312,8 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
         # Witherbloom, the Balancer's affinity: often far less than 8.
         found.append(
             Note(
-                f"{name} can cost less than its mana value "
-                f"({discount.lower()}), which the sims don't play: they cast "
-                "it at full cost, so it comes down later than in real games",
+                f"{name} {discount}, which the sims don't play: they cast it "
+                "at full cost, so it comes down later than in real games",
                 missed=True,
             )
         )

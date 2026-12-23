@@ -48,6 +48,7 @@ Agent of the Iron Throne	spell		background background
 Aggressive Mining	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Agna Qel'a	land			U
 Airship Engine Room	land tapped			UR
+Ajani's Response	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Akiri, Line-Slinger	spell		commander partner	
 Akoum Refuge	land tapped			BR
 Akoum Warrior // Akoum Teeth	land tapped			R
@@ -257,7 +258,7 @@ Contaminant Grafter	engine	plays extra lands, which the sims don't, played as ca
 Contaminated Landscape	land tapped fetch			WUB
 Conversion Apparatus	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
 Coral Atoll	land tapped	land that makes 2 or more mana, played as 1 mana		U
-Count Nefaria	spell		commander	
+Count Nefaria	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
 Coveted Jewel	draw3	makes mana in a way the sims don't play, played as card draw only		
 Cradle Clearcutter	spell	makes mana in a way the sims don't play, played as a plain spell		
 Cragcrown Pathway // Timbercrown Pathway	land			RG
@@ -268,7 +269,7 @@ Crypt of Agadeem	land tapped	land that makes more mana as the game goes on, play
 Cryptolith Fragment // Aurora of Emrakul	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Cultivator Colossus	value	plays extra lands, which the sims don't, played as card draw only		
 Damia, Sage of Stone	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander	
-Dargo, the Shipwrecker	spell		commander partner	
+Dargo, the Shipwrecker	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander partner	
 Darigaaz's Caldera	land	land that takes one of your lands back as it enters, played as a land of its own		BRG
 Darkbore Pathway // Slitherbore Pathway	land			BG
 Darkmoss Bridge	land tapped			BG
@@ -326,6 +327,7 @@ Evie Frye	spell		commander partner with Jacob Frye
 Expansion // Explosion	draw3			
 Experimental Synthesizer	cantrip			
 Explore	cantrip	plays extra lands, which the sims don't, played as card draw only		
+Explosive Singularity	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Eye of Ojer Taq // Apex Observatory	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Eye of Ugin	spell	makes spells cheaper, played as a plain spell		
 Fable of the Mirror-Breaker // Reflection of Kiki-Jiki	spell	makes Treasure, played as a plain spell		
@@ -421,6 +423,7 @@ Havenwood Battleground	land tapped	land that makes 2 or more mana, played as 1 m
 Hazel of the Rootbloom	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1	commander	
 Hazoret's Monument	spell	makes spells cheaper, played as a plain spell		
 Heart of Yavimaya	land	land that takes one of your lands back as it enters, played as a land of its own		G
+Hearth Elemental // Stoke Genius	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Hearthhull, the Worldseed	engine	plays extra lands, which the sims don't, played as card draw only	commander	
 Heed the Mists	draw3	costs 5, played as a 4-mana spell that draws three		
 Helga, Skittish Seer	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
@@ -620,7 +623,7 @@ Oasis Ritualist	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1
 Oath of Eorl	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Ob Nixilis Reignited	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Oboro, Palace in the Clouds	land			U
-Octavia, Living Thesis	spell		commander	
+Octavia, Living Thesis	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
 Ojer Kaslem, Deepest Growth // Temple of Cultivation	spell		commander	
 Okaun, Eye of Chaos	spell		commander partner with Zndrsplt, Eye of Wisdom	
 Olivia, Crimson Bride	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
@@ -688,6 +691,7 @@ Rakshasa's Bargain	draw2	costs 6, played as a 2-mana spell that draws two
 Ral, Monsoon Mage // Ral, Leyline Prodigy	spell	makes spells cheaper, played as a plain spell	commander	
 Ramunap Ruins	land			R
 Raubahn, Bull of Ala Mhigo	spell		commander	
+Ravenous Cosmozoan	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Razorgrass Ambush // Razorgrass Field	land			W
 Realm of Koh	land			B
 Reconnaissance Partition	engine	finds lands in a way the sims don't play, played as card draw only		

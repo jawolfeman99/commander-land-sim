@@ -435,6 +435,57 @@ NOTE_CASES = [
         "onto the battlefield.",
         "finds lands in a way the sims don't play",
     ),
+    # A spell that lowers its own cost (Ghalta, Primal Hunger; Embercleave;
+    # Avatar of Might, whose "if" comes first), not other spells' cost.
+    (
+        "Big Hunger",
+        "Creature \u2014 Dinosaur",
+        12,
+        "This spell costs {X} less to cast, where X is the total power of "
+        "creatures you control.",
+        "can cost less than its mana value, which",
+    ),
+    (
+        "Attack Sword",
+        "Artifact \u2014 Equipment",
+        6,
+        "This spell costs {1} less to cast for each attacking creature you "
+        "control.",
+        "can cost less than its mana value, which",
+    ),
+    (
+        "Late Avatar",
+        "Creature \u2014 Avatar",
+        8,
+        "If an opponent controls at least four more creatures than you, this "
+        "spell costs {6} less to cast.",
+        "can cost less than its mana value, which",
+    ),
+    # Too little to matter, or only when cast again from the graveyard.
+    (
+        "Small Discount",
+        "Creature \u2014 Bird",
+        4,
+        "If you attacked this turn, this spell costs {1} less to cast.",
+        "",
+    ),
+    (
+        "Cheap Flashback",
+        "Sorcery",
+        3,
+        "Flashback {8}{R}{R}. This spell costs {X} less to cast this way, "
+        "where X is the greatest mana value among your commanders.",
+        "",
+    ),
+    # Card draw has one low price already, whatever it costs.
+    (
+        "Shrinking Draw",
+        "Sorcery",
+        7,
+        "This spell costs {1} less to cast for each creature that attacked "
+        "this turn.\nDraw three cards.",
+        "costs 7, played as a 4-mana spell",
+    ),
 ]
 
 

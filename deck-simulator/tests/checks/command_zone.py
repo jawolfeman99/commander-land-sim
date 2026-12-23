@@ -253,6 +253,15 @@ COMMANDER_CASES = [
         {},
         "Cheap Dragon can cost less than its mana value (affinity)",
     ),
+    # So does its own text (Ghalta, Primal Hunger).
+    (
+        "Shrinking Elder",
+        "This spell costs {X} less to cast, where X is the total power of "
+        "creatures you control.\nTrample",
+        ["Trample"],
+        {},
+        "Shrinking Elder can cost less than its mana value, which",
+    ),
     # Cards in play without paying for them: discover (Pantlaza), cascade
     # (The First Sliver), a free spell (Etali) or a creature (Kaalia).
     (
