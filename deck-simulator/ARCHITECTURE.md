@@ -199,6 +199,8 @@ two differ).
 
 **How a vital sign is judged or written.** `health.compare`, and nowhere else: it gives each deck's number its text,
 status and color together, and the limits beside it. The meters, the plan and the trade-offs only print what it says.
+A color only gets worse when a number is past its limit by more than luck can move it, which `_luck` works out from the
+batches each deck's numbers keep (`by_batch` in `sim_rows.GameStats`).
 
 **The bracket rules change.** Update `RULES_DATE`, `FAST_MANA`, `BRACKET_LIMITS` and `BRACKET_NAMES` in `legality.py`
 (the comment there links the announcement).

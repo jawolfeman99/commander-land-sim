@@ -4,6 +4,7 @@ import dataclasses
 import functools
 import os
 import re
+from collections.abc import Sequence
 from typing import Any
 from unittest import mock
 
@@ -653,6 +654,7 @@ def check_trade_offs() -> int:
          health.show(health.SIGNS[0], 0.028) == "2.8%"),
         ("a bigger one doesn't", health.show(health.SIGNS[0], 0.0999) == "10%"),
         *_rounding_checks(),
+        *_luck_checks(),
         ("a plan whose big spells sit in hand is dropped",
          plan.gets_stuck(big, before, after | {"spent_t1_t8": 9.0})),
         ("a plan that casts them isn't",
@@ -661,18 +663,66 @@ def check_trade_offs() -> int:
     return support.tally("trade-offs", checks + _margins_in_readme())
 
 
-def judged(key: str, value: float, benchmark: float) -> health.Comparison:
+def judged(
+    key: health.SignKey,
+    value: float,
+    benchmark: float,
+    batches: Sequence[float] = (),
+) -> health.Comparison:
     """Judges one vital sign of a made-up deck.
 
     Args:
         key: Which vital sign.
         value: The deck's number for it.
         benchmark: The benchmark deck's.
+        batches: The deck's number in each batch, for how far luck moves it;
+            the benchmark deck's is the same in all of them.
     """
-    signs = health.compare(
-        [support.game_stats(value)], support.game_stats(benchmark)
-    )
+    yours, typical = support.game_stats(value), support.game_stats(benchmark)
+    if batches:
+        yours["by_batch"] = {key: list(batches)}
+        typical["by_batch"] = {key: [benchmark] * len(batches)}
+    signs = health.compare([yours], typical)
     return next(seen for seen in signs if seen.sign.key == key)
+
+
+def _luck_checks() -> list[tuple[str, bool]]:
+    """Checks that a color only gets worse when luck can't explain it.
+
+    Knuckles the Echidna: the commander is 0.204 turns behind the benchmark
+    deck and green goes up to 0.2, but other shuffles make it 0.19 as often.
+    """
+    # Four batches a tenth of a turn apart: give or take 0.1.
+    wide = (-0.05, -0.05, 0.05, 0.05)
+    checks = []
+    for past, luck, wanted, close in (
+        (0.204, wide, health.HEALTHY, True),
+        (0.204, (), health.WATCH, False),
+        (0.4, wide, health.WATCH, False),
+        (0.55, wide, health.WATCH, True),
+        (0.8, wide, health.WORK, False),
+        (0.15, wide, health.HEALTHY, False),
+    ):
+        value = 3.56 + past
+        seen = judged(
+            "cmdr_turn", value, 3.56, [value + moved for moved in luck]
+        )
+        checks.append(
+            (
+                f"{past} turns behind, in {len(luck)} batches: "
+                f"{seen.yours.status}, close: {seen.yours.close}",
+                (seen.yours.status, seen.yours.close) == (wanted, close),
+            )
+        )
+    lucky = judged("cmdr_turn", 3.764, 3.56, [3.714, 3.714, 3.814, 3.814])
+    checks.append(
+        (
+            f"a number luck keeps green has no extra decimals: "
+            f"{lucky.yours.text}",
+            lucky.yours.text == "turn 3.8",
+        )
+    )
+    return checks
 
 
 def _rounding_checks() -> list[tuple[str, bool]]:

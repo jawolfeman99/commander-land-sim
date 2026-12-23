@@ -470,6 +470,12 @@ def _sign_words(seen: health.Comparison, pair: bool) -> str:
         f'<span class="phone"> Green up to {seen.show(seen.green_to)}'
         f", red past {seen.show(seen.red_past)}.</span>"
     )
+    if seen.yours.close:
+        color = seen.yours.label.color
+        text += (
+            f" That's past {color}'s limit, but by no more than luck can move "
+            f"it, so it counts as {color}."
+        )
     if seen.yours.status != health.HEALTHY:
         text += f" What usually helps: {seen.sign.fix}."
     return text

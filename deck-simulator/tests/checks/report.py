@@ -790,6 +790,13 @@ def _same_tables(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         lines = re.findall(r"<tr>(.*?)</tr>", source)
         return [re.findall(r"<td.*?>(.*?)</td>", line)[:2] for line in lines]
 
+    # The best plan is worth making here, whatever two batches say.
+    played = [
+        row | {"details": row["details"] | {"worth": 0.0}}
+        if row["folder"] == "plan"
+        else row
+        for row in played
+    ]
     found = found_with(played)
     report = html_report.build(found)
     boxes = result_pages.sims_page(found).split('<div class="sim">')

@@ -15,6 +15,9 @@ import math
 import statistics
 from typing import Any
 
+# Where an averaged result keeps the batches it's the average of.
+BATCHES = "batches"
+
 # Two-sided 95% t values by degrees of freedom (batches minus one); a
 # handful of batches needs a wider margin than the normal 1.96.
 T_95 = {
@@ -65,9 +68,17 @@ def margin(values: list[Any]) -> float | None:
 
 
 def combine(batches: list[list[Any]]) -> list[Any]:
-    """Averages each game-playing call's results across the batches."""
+    """Averages each game-playing call's results across the batches.
+
+    A game summary also keeps each batch's own, under BATCHES, so a question
+    can say how far luck moves any number in it.
+    """
     if len(batches) == 1:
         return batches[0]
-    return [
-        average([batch[i] for batch in batches]) for i in range(len(batches[0]))
-    ]
+    combined = []
+    for results in zip(*batches, strict=True):
+        averaged = average(list(results))
+        if isinstance(averaged, dict):
+            averaged[BATCHES] = list(results)
+        combined.append(averaged)
+    return combined

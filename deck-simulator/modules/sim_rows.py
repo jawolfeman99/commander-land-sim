@@ -63,6 +63,9 @@ class GameStats(TypedDict, total=False):
         need_by_turn: What your commander and the cards you've drawn cost, by
             turn 1, 2, 3 and so on.
         had_by_turn: All the mana you've had by then, spent or not.
+        by_batch: Each batch's own average, for the numbers above that are
+            one number: how much they differ shows how far luck moves it.
+            Only from the whole-deck sims, and only if there were batches.
     """
 
     cmdr_turn: float
@@ -81,6 +84,7 @@ class GameStats(TypedDict, total=False):
     empty_by_turn: list[float]
     need_by_turn: list[float]
     had_by_turn: list[float]
+    by_batch: dict[StatKey, list[float]]
 
 
 def game_stats(result: Mapping[str, Any]) -> GameStats:

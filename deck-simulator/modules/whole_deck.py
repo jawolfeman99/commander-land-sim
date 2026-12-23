@@ -15,7 +15,7 @@ Typical use:
 
 from typing import Any, TypedDict
 
-from modules import sim_rows, sim_run
+from modules import batch_math, sim_rows, sim_run
 
 
 class TypicalDeck(TypedDict):
@@ -88,16 +88,22 @@ def play(
 
 
 def _stats(result: dict[str, Any]) -> sim_rows.GameStats:
-    """Reads a game summary, and adds up idle_t2_t4 from its turns.
+    """Reads a game summary, each batch's too, and adds up idle_t2_t4.
 
     That's the share of turns 2-4 in which nothing is cast. Ramp, card
     draw and the commander count, unlike no_spell_t1_t4, which
     counts only the deck's other spells.
     """
     turns = [result[f"idle_t{turn}"] for turn in (2, 3, 4)]
-    return sim_rows.game_stats(
+    stats = sim_rows.game_stats(
         {**result, "idle_t2_t4": sum(turns) / len(turns)}
     )
+    batches = [_stats(batch) for batch in result.get(batch_math.BATCHES, [])]
+    if batches:
+        stats["by_batch"] = {
+            key: [batch[key] for batch in batches] for key in sim_rows.STAT_KEYS
+        }
+    return stats
 
 
 def play_typical(

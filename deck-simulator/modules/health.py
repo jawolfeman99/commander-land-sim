@@ -11,8 +11,10 @@ keeps any deck's hand fuller.
 
 A vital sign is healthy when it's no worse than the benchmark deck's by
 more than its HEALTHY margin, needs a look up to its WATCH margin, and
-needs work past that. The plan (questions/plan.py) tries changes to the deck
-and keeps the one that closes the most of its shortfall (shortfall()).
+needs work past that. A number past a limit by no more than luck can move it
+keeps the better color: other shuffles could have put it on either side. The
+plan (questions/plan.py) tries changes to the deck and keeps the one that
+closes the most of its shortfall (shortfall()).
 
 The margins are a judgment, not a rule of the game, so a sign a little past
 healthy can be a fair trade: questions/trade_offs.py plays a few, and says
@@ -29,7 +31,7 @@ import dataclasses
 from collections.abc import Sequence
 from typing import Literal, NamedTuple
 
-from modules import sim_rows
+from modules import batch_math, sim_rows
 
 # A vital sign's status.
 HEALTHY, WATCH, WORK = "healthy", "watch", "work"
@@ -236,12 +238,15 @@ class Reading:
         text: The number as the page writes it, such as "turn 4.8".
         number: The same without its unit, for a table that names it: "4.8".
         status: HEALTHY, WATCH or WORK.
+        close: Whether it's past that status's limit, but by no more than
+            luck can move it.
     """
 
     value: float
     text: str
     number: str
     status: str
+    close: bool
 
     @property
     def label(self) -> Label:
@@ -303,61 +308,80 @@ def compare(
         decks: How each deck plays, yours first.
         benchmark: How the benchmark deck plays.
     """
-    return [
-        _compare(sign, [deck[sign.key] for deck in decks], benchmark[sign.key])
-        for sign in SIGNS
-    ]
+    return [_compare(sign, decks, benchmark) for sign in SIGNS]
 
 
 def _compare(
-    sign: Sign, values: Sequence[float], benchmark: float
+    sign: Sign,
+    decks: Sequence[sim_rows.GameStats],
+    benchmark: sim_rows.GameStats,
 ) -> Comparison:
-    """Judges one vital sign's values (see compare)."""
-    green_to, red_past = benchmark + sign.healthy, benchmark + sign.watch
-    extra = _extra_decimals(sign, values, (green_to, red_past))
-
-    def read(value: float) -> Reading:
-        """Judges one deck's value."""
-        if value <= green_to:
-            status = HEALTHY
-        else:
-            status = WATCH if value <= red_past else WORK
-        return Reading(
-            value,
-            text=show(sign, value, extra),
-            number=_number(sign, value, extra),
-            status=status,
-        )
-
+    """Judges one vital sign of some decks (see compare)."""
+    typical = benchmark[sign.key]
+    limits = (typical + sign.healthy, typical + sign.watch)
+    # Each deck's number, and how many of the limits it's clearly past.
+    judged = []
+    for deck in decks:
+        value, luck = deck[sign.key], _luck(sign, deck, benchmark)
+        judged.append((value, sum(value - luck > limit for limit in limits)))
+    extra = _extra_decimals(
+        sign,
+        [(value, limit) for value, past in judged for limit in limits[:past]],
+    )
     return Comparison(
         sign=sign,
-        readings=tuple(read(value) for value in values),
-        benchmark=benchmark,
-        green_to=green_to,
-        red_past=red_past,
+        readings=tuple(
+            Reading(
+                value,
+                text=show(sign, value, extra),
+                number=_number(sign, value, extra),
+                status=(HEALTHY, WATCH, WORK)[past],
+                close=any(value > limit for limit in limits[past:]),
+            )
+            for value, past in judged
+        ),
+        benchmark=typical,
+        green_to=limits[0],
+        red_past=limits[1],
         extra=extra,
     )
+
+
+def _luck(
+    sign: Sign, deck: sim_rows.GameStats, benchmark: sim_rows.GameStats
+) -> float:
+    """Returns how far luck can move a deck's gap to the benchmark deck.
+
+    It's the gap's 95% margin of error, from how much it differs between the
+    batches; both decks play the same shuffles in each. 0 for a single run,
+    which can't tell.
+    """
+    yours, typical = (
+        played.get("by_batch", {}).get(sign.key, [])
+        for played in (deck, benchmark)
+    )
+    gaps = [mine - theirs for mine, theirs in zip(yours, typical, strict=True)]
+    return batch_math.margin(gaps) or 0.0
 
 
 # The most decimals added to tell a value from the limit it's past.
 MOST_EXTRA = 2
 
 
-def _extra_decimals(
-    sign: Sign, values: Sequence[float], limits: tuple[float, float]
-) -> int:
+def _extra_decimals(sign: Sign, past: Sequence[tuple[float, float]]) -> int:
     """Counts the decimals to add so rounding doesn't hide a color's reason.
 
     A commander on turn 4.83 is yellow when green goes up to turn 4.78, but
     with one decimal both say "turn 4.8".
 
+    Args:
+        sign: The vital sign.
+        past: Each value with a limit it's past.
+
     Returns:
         How many tell every value from the limits it's past: 0 for most, and
         no more than MOST_EXTRA.
     """
-    past = [
-        (value, limit) for value in values for limit in limits if value > limit
-    ]
     for extra in range(MOST_EXTRA):
         if all(
             show(sign, value, extra) != show(sign, limit, extra)

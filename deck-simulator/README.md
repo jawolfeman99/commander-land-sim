@@ -198,6 +198,9 @@ that deck or better, yellow a little worse, and red a lot worse. Each bar shows 
 | Cards to play | Games with an empty hand by turn 8 | 5 points over | 15 points over |
 | Mana put to use | Mana left unused in turns 1-8 | 1 mana more | 2.5 mana more |
 
+A number just past a line keeps the better color when luck alone could have put it there, so yellow and red mean the
+sims are sure. The report says so next to a number like that.
+
 These limits are a judgment, not a rule of Magic. A little yellow is fine if you like what you get for it: bigger spells cost
 you some fast starts but give you more to do late. "Room to play with" shows that trade for your own deck, and which
 sign has the most room before it turns yellow.
