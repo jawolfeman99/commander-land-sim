@@ -13,7 +13,7 @@ sorting) and Entry (one line of the deck).
 
 Typical use:
 
-    text = cardtext.text_of(cardtext.playable_face(card))
+    text = cardtext.text_of(card)
     cardtext.number("three")                  # 3
 """
 
@@ -195,11 +195,12 @@ def mana_made(text: str) -> int:
 def text_of(card: Card) -> str:
     """Returns a card's rules text as the sorting rules read it.
 
-    Lowercase, with the card's own name as "this", the reminder text in
-    parentheses dropped (Dredge's "if you would draw a card" isn't card draw)
-    and keyword actions spelled out (see spell_out).
+    The text it's cast with (see playable_face), in lowercase, with the
+    card's own name as "this", the reminder text in parentheses dropped
+    (Dredge's "if you would draw a card" isn't card draw) and keyword actions
+    spelled out (see spell_out).
     """
-    text = re.sub(r"\s*\([^)]*\)", "", card["oracle_text"])
+    text = re.sub(r"\s*\([^)]*\)", "", playable_face(card)["oracle_text"])
     # Matched as written (capitalized, whole words) so a card named "Hundred"
     # keeps the "one hundred" in its text.
     for raw_part in [card["name"], *card["name"].split(" // ")]:
@@ -317,18 +318,19 @@ def cost_value(mana_cost: str | None) -> int:
 COLORED_SYMBOL = re.compile(r"\{([WUBRG])(?:/([WUBRG]))?(?:/P)?\}")
 
 
+def front_face(card: Card) -> Card:
+    """Returns a card's front: its first face or half, or the card itself."""
+    return card["faces"][0] if card.get("faces") else card
+
+
 def pips(card: Card) -> list[str]:
     """Returns the colors that pay for each colored symbol in a card's cost.
 
     ["G", "G"] for {2}{G}{G}, and ["WU"] for {1}{W/U}: either color pays. A
     card with two faces or halves is read by its first.
     """
-    cost = (
-        card["faces"][0]["mana_cost"]
-        if card.get("faces")
-        else card["mana_cost"]
-    )
-    return ["".join(found) for found in COLORED_SYMBOL.findall(cost or "")]
+    cost = front_face(card)["mana_cost"] or ""
+    return ["".join(found) for found in COLORED_SYMBOL.findall(cost)]
 
 
 # An X spell (Walking Ballista, Endless One) is cast for about 3 more.
@@ -351,12 +353,7 @@ def card_mana_value(card: Card) -> int:
         ]
         if halves:
             return min(halves)
-    front_cost = (
-        card["faces"][0]["mana_cost"]
-        if card.get("faces")
-        else card["mana_cost"]
-    )
-    if "{X}" in (front_cost or ""):
+    if "{X}" in (front_face(card)["mana_cost"] or ""):
         return int(card["cmc"]) + X_CAST
     return int(card["cmc"])
 
@@ -370,7 +367,7 @@ def playable_face(card: Card) -> Card:
     """The card as it's cast: front face only for transforming cards."""
     if card.get("layout") not in FRONT_FACE_ONLY or not card.get("faces"):
         return card
-    front = card["faces"][0]
+    front = front_face(card)
     return dict(
         card, type_line=front["type_line"], oracle_text=front["oracle_text"]
     )

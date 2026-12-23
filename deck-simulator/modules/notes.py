@@ -112,13 +112,8 @@ def not_modeled(card: Card, kind: str) -> str:
         What the card does and what it's played as, or "" if the sims play
         it as it works.
     """
-    card = cardtext.playable_face(card)
     text = cardtext.text_of(card)
-    front_type = (
-        card["faces"][0]["type_line"]
-        if card.get("faces")
-        else card["type_line"]
-    )
+    front_type = cardtext.front_face(card)["type_line"]
     if kind == "land":
         return _land_note(text)
     if kind in cardsort.RAMP:
@@ -279,11 +274,7 @@ def keyword_discount(card: Card) -> str:
     Returns:
         Such as "can cost less than its mana value (affinity)".
     """
-    keywords = set(
-        cardtext.playable_face(card).get("keywords")
-        or card.get("keywords")
-        or []
-    )
+    keywords = set(card.get("keywords") or [])
     return next(
         (
             f"{COSTS_LESS} ({word.lower()})"
@@ -304,12 +295,11 @@ def own_discount(card: Card) -> str:
     keyword = keyword_discount(card)
     if keyword:
         return keyword
-    face = cardtext.playable_face(card)
     # A spell with {X} in its cost is played at X = 0, so it never costs less.
-    if "{X}" in (face.get("mana_cost") or ""):
+    if "{X}" in (card.get("mana_cost") or ""):
         return ""
     # Extus's other side, Awaken the Blood Avatar, is another spell.
-    front = cardtext.text_of(face).split(" // ")[0]
+    front = cardtext.text_of(card).split(" // ")[0]
     lowers = LOWERS_ITS_COST.search(front)
     if not lowers:
         return ""

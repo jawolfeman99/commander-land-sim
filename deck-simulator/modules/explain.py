@@ -75,13 +75,12 @@ def card_lines(card: scryfall.Card) -> list[str]:
     Returns:
         Lines for people, the first naming the card.
     """
-    face = cardtext.playable_face(card)
     result = cardsort.classify_card(card)
     kind = result["kind"]
-    text = cardtext.text_of(face)
+    text = cardtext.text_of(card)
     lines = [
         f"{card['name']}: {card['type_line']}, mana value "
-        f"{cardtext.card_mana_value(face)}",
+        f"{cardtext.card_mana_value(card)}",
         "  Its text as the sorter reads it (lowercase, its own name as "
         '"this", reminder text dropped, keyword actions spelled out):',
         *(

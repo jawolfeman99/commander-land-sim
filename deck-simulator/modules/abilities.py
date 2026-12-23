@@ -163,9 +163,7 @@ def _unplayed(cards: list[Card], found: list[Note]) -> list[Note]:
         )
         and any(
             ("." in line or ":" in line) and not KEYWORD_LINE.match(line)
-            for line in cardtext.text_of(cardtext.playable_face(card)).split(
-                "\n"
-            )
+            for line in cardtext.text_of(card).split("\n")
         )
     ]
 
@@ -213,12 +211,8 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
     ability: Ability = {}
     found: list[Note] = []
     kind = cardsort.classify_card(card)["kind"]
-    name = card["name"]
-    draw_lines = [
-        line
-        for line in cardtext.text_of(cardtext.playable_face(card)).split("\n")
-        if "draw" in line
-    ]
+    name, text = card["name"], cardtext.text_of(card)
+    draw_lines = [line for line in text.split("\n") if "draw" in line]
     if (
         kind in ("engine", "value")
         and draw_lines
@@ -246,7 +240,7 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
         found.append(Note(f"{name} draws a card when it's cast"))
     elif kind in ("sol", "rock", "dork") and re.search(
         r'\bha(?:ve|s) "\{t\}: add',
-        cardtext.text_of(cardtext.playable_face(card)),
+        text,
     ):
         # Jaheira: 'Tokens you control have "{T}: Add {G}."'
         found.append(
@@ -256,9 +250,7 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
             )
         )
     elif kind in ("sol", "rock", "dork"):
-        most, grows = ramp_cards.tap_mana(
-            cardtext.text_of(cardtext.playable_face(card))
-        )
+        most, grows = ramp_cards.tap_mana(text)
         # Mana that grows with the board (Helga's "X, where X is its
         # power") starts at 1.
         mana = 2 if kind == "sol" else 1 if grows else max(1, most)
@@ -280,7 +272,7 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
     note = _commander_note(card, kind)
     if note:
         found.append(Note(f"{name} {note}", missed=True))
-    if FROM_GRAVEYARD.search(cardtext.text_of(cardtext.playable_face(card))):
+    if FROM_GRAVEYARD.search(text):
         found.append(
             Note(
                 f"{name} gets cards back from your graveyard, which the sims "
@@ -376,7 +368,7 @@ def mana_sink(card: Card) -> str:
         to 5 mana" (Kenrith) or, with {X} in the cost, "an ability that costs
         as much mana as you like".
     """
-    text = cardtext.text_of(cardtext.playable_face(card))
+    text = cardtext.text_of(card)
     costs = [
         cost
         for cost, effect in _paid_abilities(text)
@@ -431,9 +423,7 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
         (the ability, the notes saying what was counted and what wasn't).
     """
     for background, commander in ((other, main), (main, other)):
-        granted = GRANTED.search(
-            cardtext.text_of(cardtext.playable_face(background))
-        )
+        granted = GRANTED.search(cardtext.text_of(background))
         if commanders.is_background(background) and granted:
             gift = re.findall(r'"([^"]+)"', granted.group(0))
             card: Card = dict(
@@ -456,16 +446,12 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
         exile_line = next(
             (
                 line
-                for line in cardtext.text_of(
-                    cardtext.playable_face(exiler)
-                ).split("\n")
+                for line in cardtext.text_of(exiler).split("\n")
                 if EXILES_TOP.search(line)
             ),
             "",
         )
-        if exile_line and PLAYS_EXILED.search(
-            cardtext.text_of(cardtext.playable_face(player))
-        ):
+        if exile_line and PLAYS_EXILED.search(cardtext.text_of(player)):
             each_turn = re.match(r"(?:whenever|at the beginning)", exile_line)
             what = "an extra card each turn" if each_turn else "a card once"
             counted: Ability = {"draws": 1} if each_turn else {"cast_draw": 1}
@@ -537,7 +523,7 @@ def plays_free_cards(card: Card) -> bool:
     An ability that takes a lot of mana (Mayael the Anima) doesn't count:
     mana_sink's note is about it already.
     """
-    text = cardtext.text_of(cardtext.playable_face(card))
+    text = cardtext.text_of(card)
     sink = mana_sink(card)
     for line in text.split("\n"):
         if FROM_GRAVEYARD.search(line) or (sink and _paid_abilities(line)):
@@ -564,7 +550,7 @@ def _commander_note(card: Card, kind: str) -> str:
     adds and its own discount (affinity) are said by commander_ability, so
     those notes are left out.
     """
-    text = cardtext.text_of(cardtext.playable_face(card))
+    text = cardtext.text_of(card)
     if notes.makes_cheaper(text):
         return (
             "makes your spells cheaper, which the sims don't play (your deck "

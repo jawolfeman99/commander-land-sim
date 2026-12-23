@@ -16,13 +16,26 @@ import itertools
 import re
 from collections.abc import Iterable, Sequence
 
-from modules import deckfile, scryfall
+from modules import cardtext, deckfile, scryfall
 
 Card = scryfall.Card
 
 
 # One commander, or a pair (partners, a Background, Doctor's companion).
 MAX_COMMANDERS = 2
+
+
+def is_meld_result(card: Card) -> bool:
+    """Tells whether a card is what two others meld into (Brisela).
+
+    It only exists on the battlefield: no mana cost, never in the command
+    zone.
+    """
+    return (
+        card.get("layout") == "meld"
+        and not card.get("mana_cost")
+        and "Creature" in card["type_line"]
+    )
 
 
 def can_command(card: Card) -> bool:
@@ -33,16 +46,8 @@ def can_command(card: Card) -> bool:
     face counts: Westvale Abbey becomes a legendary creature, but it starts
     the game as a land, so it can't be a commander.
     """
-    type_line = (
-        card["faces"][0]["type_line"]
-        if card.get("faces")
-        else card["type_line"]
-    )
-    text = (
-        card["faces"][0]["oracle_text"]
-        if card.get("faces")
-        else card["oracle_text"]
-    )
+    front = cardtext.front_face(card)
+    type_line, text = front["type_line"], front["oracle_text"]
     # Grist, the Hunger Tide: "As long as Grist isn't on the battlefield, it's
     # a 1/1 Insect creature in addition to its other types": a legendary
     # creature in the command zone.
@@ -51,22 +56,12 @@ def can_command(card: Card) -> bool:
     )
     # Since Edge of Eternities (2025): a legendary Vehicle or Spacecraft with
     # a printed power and toughness (Esika's Chariot, Starship Enterprise).
-    power = (
-        card["faces"][0].get("power")
-        if card.get("faces") and card["faces"][0].get("power")
-        else card.get("power")
-    )
+    power = front.get("power") or card.get("power")
     vehicle = (
         bool(re.search(r"\b(?:Vehicle|Spacecraft)\b", type_line))
         and power is not None
     )
-    # A meld result (Brisela, Titania, Gaea Incarnate) only exists on the
-    # battlefield: no mana cost, never in the command zone.
-    if (
-        card.get("layout") == "meld"
-        and not card.get("mana_cost")
-        and "Creature" in type_line
-    ):
+    if is_meld_result(card):
         return False
     return (
         "Legendary" in type_line
@@ -97,11 +92,6 @@ TYPE_PAIRINGS: dict[str, tuple[str, tuple[str, ...], bool, str]] = {
 UNKNOWN_PAIRING = "unknown pairing"
 
 
-def front_face(card: Card) -> Card:
-    """Returns the face a card is in the command zone with (its front)."""
-    return card["faces"][0] if card.get("faces") else card
-
-
 def fits_type(
     card: Card, card_type: str, subtypes: Sequence[str], exact: bool
 ) -> bool:
@@ -113,7 +103,7 @@ def fits_type(
         subtypes: Subtypes it must have, one word each.
         exact: It may have no other subtypes.
     """
-    types, _, subs = front_face(card)["type_line"].partition("\u2014")
+    types, _, subs = cardtext.front_face(card)["type_line"].partition("\u2014")
     words, sub_words = types.split(), subs.split()
     if "Legendary" not in words or (card_type and card_type not in words):
         return False
@@ -171,7 +161,7 @@ def pairings(card: Card) -> list[tuple[str, ...]]:
         ("doctor",).
     """
     found: list[tuple[str, ...]] = []
-    for raw_line in front_face(card)["oracle_text"].split("\n"):
+    for raw_line in cardtext.front_face(card)["oracle_text"].split("\n"):
         reminder = " ".join(re.findall(r"\(([^)]*)\)", raw_line))
         line = re.sub(r"\s*\([^)]*\)", "", raw_line).strip()
         ability = read_pairing(line, reminder)
@@ -240,11 +230,7 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
     a pairing ability that matches.
     """
     for card in commander_cards:
-        if (
-            card.get("layout") == "meld"
-            and not card.get("mana_cost")
-            and "Creature" in card["type_line"]
-        ):
+        if is_meld_result(card):
             return (
                 f"{card['name']} can't be a commander: it's a meld result, "
                 f"which only exists on the battlefield once two cards meld"
@@ -254,12 +240,8 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
             and not is_background(card)
             and not chosen_by_other(card, commander_cards)
         ):
-            front = (
-                card["faces"][0]["type_line"]
-                if card.get("faces")
-                else card["type_line"]
-            )
-            front = front.split(" \u2014")[0].lower()
+            front_type = cardtext.front_face(card)["type_line"]
+            front = front_type.split(" \u2014")[0].lower()
             return (
                 f"{card['name']} can't be a commander: its front face is a "
                 f"{front}, not a legendary creature (or a legendary Vehicle or "

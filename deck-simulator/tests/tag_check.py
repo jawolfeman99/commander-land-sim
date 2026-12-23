@@ -115,9 +115,7 @@ def main() -> None:
             for name in sorted(names):
                 kind, note = ours[name]
                 card_tags = " ".join(tag for tag in TAGS if name in tags[tag])
-                text = cardtext.text_of(
-                    cardtext.playable_face(cards[name])
-                ).replace("\n", " / ")
+                text = cardtext.text_of(cards[name]).replace("\n", " / ")
                 sorted_as = kind + (f" [{note}]" if note else "")
                 out.write(
                     f"{name} | sorted: {sorted_as} | tags: {card_tags}\n"

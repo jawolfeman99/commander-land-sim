@@ -175,9 +175,7 @@ def tap_for_few_basics(
         if (
             entry["listed_as"] not in overridden
             and not entry["tapped"]
-            and NEEDS_BASICS.search(
-                cardtext.text_of(cardtext.playable_face(card))
-            )
+            and NEEDS_BASICS.search(cardtext.text_of(card))
         ):
             entry["tapped"] = True
             entry["why"] = (

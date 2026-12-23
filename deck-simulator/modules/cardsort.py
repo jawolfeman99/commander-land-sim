@@ -111,10 +111,7 @@ def classify_card(card: Card) -> cardtext.Sorted:
     ):
         return two_halves(card)
     card = cardtext.playable_face(card)
-    type_line = card["type_line"]
-    front_type = (
-        card["faces"][0]["type_line"] if card.get("faces") else type_line
-    )
+    front_type = cardtext.front_face(card)["type_line"]
     mana_value = cardtext.card_mana_value(card)
     text = cardtext.text_of(card)
     result: cardtext.Sorted = {

@@ -328,7 +328,7 @@ def pick_coverage(cards: dict[str, scryfall.Card]) -> list[str]:
             for name in plain_normal
             if re.search(
                 pattern,
-                cardtext.text_of(cardtext.playable_face(cards[name])),
+                cardtext.text_of(cards[name]),
                 re.IGNORECASE,
             )
         ]
