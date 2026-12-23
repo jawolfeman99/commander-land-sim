@@ -287,6 +287,32 @@ def check_fixing() -> int:
         )
         for mana_cost, needs in cards.items()
     ]
+    # Beluna Grandsquall // Seek Thrills: her Adventure is a spell of its own,
+    # so its colors aren't part of what she costs.
+    adventurer = support.made_up_card("Beluna", "Creature", 3, "Trample.") | {
+        "mana_cost": "{G}{U}{R} // {2}{G}{U}{R}",
+        "color_identity": ["G", "R", "U"],
+        "layout": "adventure",
+        "faces": [
+            {
+                "name": name,
+                "type_line": type_line,
+                "mana_cost": mana_cost,
+                "oracle_text": "Trample.",
+            }
+            for name, type_line, mana_cost in (
+                ("Beluna", "Creature", "{G}{U}{R}"),
+                ("Seek Thrills", "Sorcery", "{2}{G}{U}{R}"),
+            )
+        ],
+    }
+    needs = classify.profile([], [adventurer])["pips"]
+    checks.append(
+        (
+            f"an Adventure commander needs only her own colors: {needs}",
+            needs == 3,
+        )
+    )
     return support.tally("fixing", checks)
 
 

@@ -23,7 +23,6 @@ Typical use:
     entries, deck = classify.build(parsed, cards, commander, overrides)
 """
 
-import re
 from typing import Any, Literal, TypedDict
 
 from modules import (
@@ -112,7 +111,8 @@ class Profile(_Counts, total=False):
         avg: The nonland cards' average mana value.
         curve: The other spells, {mana value: count}.
         commander: The commander's mana value (the costlier one's, for two).
-        pips: The colored mana it needs.
+        pips: How much colored mana it needs (the most either one does, for
+            two), and at least 1.
         ramp: All the ramp (count_totals adds it up), and draw all the draw.
         commander_known: False if the cost is only assumed.
         commander_names: The commanders' names.
@@ -301,13 +301,6 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
     commander_cost = max(
         (int(card["cmc"]) for card in commander_cards), default=None
     )
-    colored_pips = max(
-        (
-            len(re.findall(r"\{[WUBRG](?:/[WUBRGP])?\}", card["mana_cost"]))
-            for card in commander_cards
-        ),
-        default=1,
-    )
     # The commanders' color identity.
     colors = "".join(
         color
@@ -317,6 +310,10 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
     land_colors = lands_by_color(lands, colors)
     spells = [entry for entry in entries if entry["kind"] != "land"]
     ability, ability_notes = abilities.commander_ability(commander_cards)
+    commander_pips = [
+        pay_with(cardtext.pips(card), colors, land_colors)
+        for card in abilities.cast_order(commander_cards)
+    ]
     deck: Profile = {
         "cards": sum(entry["qty"] for entry in entries),
         "lands": sum(entry["qty"] for entry in lands),
@@ -350,11 +347,8 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
             )
             for card in abilities.cast_order(commander_cards)
         ],
-        "commander_pips": [
-            pay_with(cardtext.pips(card), colors, land_colors)
-            for card in abilities.cast_order(commander_cards)
-        ],
-        "pips": max(1, colored_pips),
+        "commander_pips": commander_pips,
+        "pips": max([1, *(len(colored) for colored in commander_pips)]),
         "commander_ability": ability,
         "commander_ability_notes": [note.text for note in ability_notes],
         "colors": colors,
