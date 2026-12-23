@@ -127,7 +127,7 @@ def signs(
             f"{seen.sign.name}: "
             f"{seen.sign.measure[0].lower()}{seen.sign.measure[1:]}",
             *(
-                f"{reading.label.icon} {reading.text}"
+                f"{reading.label.icon} {reading.number}"
                 for reading in seen.readings
             ),
         ]

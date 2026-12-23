@@ -201,6 +201,15 @@ def shortfall(
     return total
 
 
+def _number(sign: Sign, value: float, extra: int) -> str:
+    """Formats a vital sign's value without its unit: "71%" or "3.5"."""
+    if sign.percent:
+        # A small percentage has a decimal, since green can end at 2.7%.
+        digits = (0 if value >= 0.0995 else 1) + extra
+        return f"{value:.{digits}%}"
+    return f"{value:.{1 + extra}f}"
+
+
 def show(sign: Sign, value: float, extra: int = 0) -> str:
     """Formats a vital sign's value: "71%", "turn 3.5" or "10.8 mana".
 
@@ -212,14 +221,10 @@ def show(sign: Sign, value: float, extra: int = 0) -> str:
         value: Its value.
         extra: How many more decimals than usual to show.
     """
-    if sign.percent:
-        # A small percentage has a decimal, since green can end at 2.7%.
-        digits = (0 if value >= 0.0995 else 1) + extra
-        return f"{value:.{digits}%}"
-    number = f"{value:.{1 + extra}f}"
+    number = _number(sign, value, extra)
     if sign.unit == "turn":
         return f"turn {number}"
-    return f"{number} {sign.unit}"
+    return f"{number} {sign.unit}".rstrip()
 
 
 @dataclasses.dataclass(frozen=True)
@@ -229,11 +234,13 @@ class Reading:
     Attributes:
         value: The number itself.
         text: The number as the page writes it, such as "turn 4.8".
+        number: The same without its unit, for a table that names it: "4.8".
         status: HEALTHY, WATCH or WORK.
     """
 
     value: float
     text: str
+    number: str
     status: str
 
     @property
@@ -315,7 +322,12 @@ def _compare(
             status = HEALTHY
         else:
             status = WATCH if value <= red_past else WORK
-        return Reading(value, show(sign, value, extra), status)
+        return Reading(
+            value,
+            text=show(sign, value, extra),
+            number=_number(sign, value, extra),
+            status=status,
+        )
 
     return Comparison(
         sign=sign,

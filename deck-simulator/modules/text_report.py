@@ -28,6 +28,8 @@ from modules import (
 WIDTH = 88
 # A column of words is this wide.
 TEXT_COLUMN = 60
+# The least room its first column gets, even if a line then runs too long.
+NAME_COLUMN = 12
 
 
 class Tee:
@@ -271,16 +273,12 @@ def table_text(table: sim_tables.Table) -> list[str]:
     """Lines a table up in plain text, wrapping long names and headings."""
     count = len(table.head)
     rows = [table.head, *table.lines]
-    # The numbers' columns are as wide as they need, up to 16; the first
-    # column gets what's left.
+    # The numbers' columns are as wide as they need, with headings wrapped at
+    # about 16 letters, or 11; the first column gets what's left.
     most = 16 if count <= 4 else 11
-    words = [
-        any(" " in row[i] and len(row[i]) > most for row in table.lines)
-        for i in range(1, count)
-    ]
     widths = [
         TEXT_COLUMN
-        if words[i - 1]
+        if table.words
         else max(
             *(len(row[i]) for row in table.lines),
             *map(len, table.head[i].split()),
@@ -290,7 +288,7 @@ def table_text(table: sim_tables.Table) -> list[str]:
     ]
     first = min(
         max(len(row[0]) for row in rows),
-        WIDTH - 4 - sum(widths) - 3 * len(widths),
+        max(NAME_COLUMN, WIDTH - 4 - sum(widths) - 3 * len(widths)),
     )
     lines = []
     for number, row in enumerate(rows):
@@ -306,10 +304,12 @@ def table_text(table: sim_tables.Table) -> list[str]:
                     + part[0].ljust(first)
                     + "".join(
                         "   "
-                        + (text.ljust(width) if left else text.rjust(width))
-                        for text, width, left in zip(
-                            part[1:], widths, words, strict=True
+                        + (
+                            text.ljust(width)
+                            if table.words
+                            else text.rjust(width)
                         )
+                        for text, width in zip(part[1:], widths, strict=True)
                     )
                 ).rstrip()
             )

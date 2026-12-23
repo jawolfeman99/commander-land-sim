@@ -508,6 +508,7 @@ def check_report() -> int:
     checks += _problem_boxes(played)
     checks += _other_pages(played)
     checks += _same_tables(played)
+    checks += _widest_signs()
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -812,6 +813,32 @@ def _same_tables(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ),
         ("the plan's numbers are the same on both pages",
          yours(plan) in map(yours, tables(box_of["plan"]))),
+    ]  # fmt: skip
+
+
+def _widest_signs() -> list[tuple[str, bool]]:
+    """Checks the vital signs fit in report.txt with their longest numbers.
+
+    Those are of five decks, each a hair past green: "10.201" next to 10.2.
+    A cell a letter too long once stopped a whole run there.
+    """
+    benchmark, slow = support.game_stats(10.0), support.game_stats(10.0)
+    for sign in health.SIGNS:
+        benchmark[sign.key] = 0.1 if sign.percent else 10.0
+        slow[sign.key] = benchmark[sign.key] + sign.healthy + 0.00101
+    table = sim_tables.signs([("Benchmark deck", slow)] * 5, benchmark)
+    lines = text_report.table_text(table)
+    names = " ".join(line[4:24].strip() for line in lines)
+    too_wide = sim_tables.Table(["A name", *"BCDEF"], [["1", *["x" * 30] * 5]])
+    return [
+        ("the longest vital signs fit",
+         max(map(len, lines)) <= text_report.WIDTH),
+        ("and leave room for their names",
+         all(f"{sign.name}: " in names for sign in health.SIGNS)),
+        ("and stay on one line each",
+         all(any(cell in line for line in lines) for *_, cell in table.lines)),
+        ("a table too wide to fit is still written",
+         "A name" in text_report.table_text(too_wide)[0]),
     ]  # fmt: skip
 
 
