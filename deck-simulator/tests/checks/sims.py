@@ -450,6 +450,10 @@ def check_plan() -> int:
          judged("empty_t8", 0.4, 0.3).yours.status == health.WATCH),
         ("much worse needs work",
          judged("empty_t8", 0.6, 0.3).yours.status == health.WORK),
+        # Subtracting the benchmark first gives 2.500000000000001, not 2.5.
+        ("exactly at the yellow limit is still yellow",
+         judged("wasted_t1_t8", 7.291666666666667 + 2.5, 7.291666666666667)
+         .yours.status == health.WATCH),
         ("no shortfall at the benchmark",
          health.shortfall(benchmark, benchmark) == 0.0),
         ("a land cut names the basic",
@@ -572,6 +576,7 @@ def check_trade_offs() -> int:
         ("a small share has a decimal",
          health.show(health.SIGNS[0], 0.028) == "2.8%"),
         ("a bigger one doesn't", health.show(health.SIGNS[0], 0.0999) == "10%"),
+        *_rounding_checks(),
         ("a plan whose big spells sit in hand is dropped",
          plan.gets_stuck(big, before, after | {"spent_t1_t8": 9.0})),
         ("a plan that casts them isn't",
@@ -592,6 +597,31 @@ def judged(key: str, value: float, benchmark: float) -> health.Comparison:
         [support.game_stats(value)], support.game_stats(benchmark)
     )
     return next(seen for seen in signs if seen.sign.key == key)
+
+
+def _rounding_checks() -> list[tuple[str, bool]]:
+    """Checks that a yellow number never reads the same as green's limit."""
+    checks = []
+    for value, wanted in (
+        # Pantlaza: turn 4.83 is yellow, and green goes up to turn 4.78.
+        (4.826, "turn 4.83"),
+        # Told apart only by a third decimal.
+        (4.7764, "turn 4.776"),
+        # Plainly past it, or not past it at all.
+        (4.95, "turn 5.0"),
+        (4.77, "turn 4.8"),
+    ):
+        seen = judged("cmdr_turn", value, 4.575)
+        limit = seen.show(seen.green_to)
+        off = seen.yours.status != health.HEALTHY
+        checks.append(
+            (
+                f"turn {value} is {seen.yours.text}, green up to {limit}",
+                seen.yours.text == wanted
+                and not (off and seen.yours.text == limit),
+            )
+        )
+    return checks
 
 
 def budget_stats(need: float, had: float, empty: float) -> sim_rows.GameStats:

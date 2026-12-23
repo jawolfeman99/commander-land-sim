@@ -194,23 +194,32 @@ def shortfall(
     A healthy deck's shortfall is 0.
     """
     total = 0.0
-    for sign in SIGNS:
-        worse = result[sign.key] - benchmark[sign.key] - sign.healthy
-        if worse > 0:
-            total += worse / (sign.watch - sign.healthy)
+    for seen in compare([result], benchmark):
+        if seen.yours.status != HEALTHY:
+            past = seen.yours.value - seen.green_to
+            total += past / (seen.sign.watch - seen.sign.healthy)
     return total
 
 
-def show(sign: Sign, value: float) -> str:
+def show(sign: Sign, value: float, extra: int = 0) -> str:
     """Formats a vital sign's value: "71%", "turn 3.5" or "10.8 mana".
 
-    A small percentage has a decimal, since green can end at 2.7%.
+    A number shown with its color or its limits comes from compare instead,
+    which knows how many decimals it needs.
+
+    Args:
+        sign: The vital sign.
+        value: Its value.
+        extra: How many more decimals than usual to show.
     """
     if sign.percent:
-        return f"{value:.0%}" if value >= 0.0995 else f"{value:.1%}"
+        # A small percentage has a decimal, since green can end at 2.7%.
+        digits = (0 if value >= 0.0995 else 1) + extra
+        return f"{value:.{digits}%}"
+    number = f"{value:.{1 + extra}f}"
     if sign.unit == "turn":
-        return f"turn {value:.1f}"
-    return f"{value:.1f} {sign.unit}"
+        return f"turn {number}"
+    return f"{number} {sign.unit}"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -243,6 +252,7 @@ class Comparison:
         benchmark: The benchmark deck's number.
         green_to: The highest number that's still healthy.
         red_past: The highest number that only needs a look.
+        extra: How many more decimals than usual its numbers have.
     """
 
     sign: Sign
@@ -250,6 +260,7 @@ class Comparison:
     benchmark: float
     green_to: float
     red_past: float
+    extra: int
 
     @property
     def yours(self) -> Reading:
@@ -258,7 +269,7 @@ class Comparison:
 
     def show(self, value: float) -> str:
         """Formats another number to go beside these, such as a limit."""
-        return show(self.sign, value)
+        return show(self.sign, value, self.extra)
 
     def says(self, pair: bool = False) -> str:
         """Says your deck's number as a sentence.
@@ -296,15 +307,15 @@ def _compare(
 ) -> Comparison:
     """Judges one vital sign's values (see compare)."""
     green_to, red_past = benchmark + sign.healthy, benchmark + sign.watch
+    extra = _extra_decimals(sign, values, (green_to, red_past))
 
     def read(value: float) -> Reading:
         """Judges one deck's value."""
-        worse = value - benchmark
-        if worse <= sign.healthy:
+        if value <= green_to:
             status = HEALTHY
         else:
-            status = WATCH if worse <= sign.watch else WORK
-        return Reading(value, show(sign, value), status)
+            status = WATCH if value <= red_past else WORK
+        return Reading(value, show(sign, value, extra), status)
 
     return Comparison(
         sign=sign,
@@ -312,7 +323,36 @@ def _compare(
         benchmark=benchmark,
         green_to=green_to,
         red_past=red_past,
+        extra=extra,
     )
+
+
+# The most decimals added to tell a value from the limit it's past.
+MOST_EXTRA = 2
+
+
+def _extra_decimals(
+    sign: Sign, values: Sequence[float], limits: tuple[float, float]
+) -> int:
+    """Counts the decimals to add so rounding doesn't hide a color's reason.
+
+    A commander on turn 4.83 is yellow when green goes up to turn 4.78, but
+    with one decimal both say "turn 4.8".
+
+    Returns:
+        How many tell every value from the limits it's past: 0 for most, and
+        no more than MOST_EXTRA.
+    """
+    past = [
+        (value, limit) for value in values for limit in limits if value > limit
+    ]
+    for extra in range(MOST_EXTRA):
+        if all(
+            show(sign, value, extra) != show(sign, limit, extra)
+            for value, limit in past
+        ):
+            return extra
+    return MOST_EXTRA
 
 
 def measured(sign: Sign) -> str:
