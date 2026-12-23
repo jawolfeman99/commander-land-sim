@@ -74,7 +74,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             "Chance you have at least as much mana as the turn number",
             turns,
             [("Your deck", on_curve)],
-            lambda value: f"{value:.0%}",
+            charts.PERCENT,
             y_label="% of games with enough mana",
             caption="Turn",
             top=1.0,

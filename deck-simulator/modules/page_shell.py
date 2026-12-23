@@ -1,10 +1,16 @@
-"""What every results page shares: its look, its top, and its verdict boxes.
+"""What every results page shares: its look, its boxes and its tables.
 
 Each page is one file with no scripts and nothing fetched from the web, so it
 opens offline.
+
+Typical use:
+
+    page_shell.page("Deck check", ["<h1>Deck check</h1>", *parts])
+    page_shell.table(["Lands", "Mana spent"], [["36", "26.1"]])
 """
 
 import html
+from collections.abc import Iterable, Sequence
 
 from modules import advice
 
@@ -138,19 +144,44 @@ a.card:hover { color: var(--series-1); text-decoration-color: currentcolor; }
 """
 
 
-def head(title: str) -> list[str]:
-    """Returns the page's start, up to its open body."""
-    return [
-        "<!DOCTYPE html>",
-        '<html lang="en">',
-        "<head>",
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f"<title>{html.escape(title)}</title>",
-        f"<style>{STYLE}</style>",
-        "</head>",
-        "<body>",
-    ]
+def page(title: str, parts: Iterable[str]) -> str:
+    """Returns a whole page: its head, then these parts as its body."""
+    return "\n".join(
+        [
+            "<!DOCTYPE html>",
+            '<html lang="en">',
+            "<head>",
+            '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, '
+            'initial-scale=1">',
+            f"<title>{html.escape(title)}</title>",
+            f"<style>{STYLE}</style>",
+            "</head>",
+            "<body>",
+            *parts,
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+
+
+def box(css: str, badge: str, title: str, body: str, anchor: str = "") -> str:
+    """Returns a box with a colored badge: a finding, or a vital sign.
+
+    Args:
+        css: The class for its color ("good"), and "item" for a short one.
+        badge: What the badge says, its icon first.
+        title: What the box is about, in bold, or "".
+        body: The rest of it, as HTML.
+        anchor: The box's id, to link to it.
+    """
+    id_ = f' id="{anchor}"' if anchor else ""
+    name = f'<span class="title">{html.escape(title)}</span>' if title else ""
+    return (
+        f'<div class="finding {css}"{id_}>'
+        f'<span class="badge">{badge}</span>{name}{body}</div>'
+    )
 
 
 def finding(verdict: advice.Finding, anchor: str = "") -> str:
@@ -160,23 +191,48 @@ def finding(verdict: advice.Finding, anchor: str = "") -> str:
         verdict: The verdict.
         anchor: The box's id, for the "Findings by topic" list to link to.
     """
-    icon, word = advice.STATUS_LABELS[verdict["status"]]
-    id_ = f' id="{anchor}"' if anchor else ""
-    return (
-        f'<div class="finding {verdict["status"]}"{id_}>'
-        f'<span class="badge">{icon} {word}</span>'
-        f'<span class="title">{html.escape(verdict["title"])}</span>'
-        f"<p>{html.escape(verdict['text'])}</p></div>"
+    return box(
+        verdict["status"],
+        " ".join(advice.STATUS_LABELS[verdict["status"]]),
+        verdict["title"],
+        f"<p>{html.escape(verdict['text'])}</p>",
+        anchor,
     )
 
 
-def table(head: list[str], lines: list[list[str]]) -> str:
-    """Returns a table of words, then numbers."""
-    names = "".join(f"<th>{html.escape(name)}</th>" for name in head)
-    body = "".join(
-        f"<tr><td>{html.escape(cells[0])}</td>"
-        + "".join(f'<td class="num">{html.escape(c)}</td>' for c in cells[1:])
-        + "</tr>"
-        for cells in lines
-    )
-    return f"<table><tr>{names}</tr>{body}</table>"
+class Html(str):
+    """Text that's HTML already (a link, bold words): a table keeps it so."""
+
+    __slots__ = ()
+
+
+def table(
+    head: Sequence[str],
+    lines: Sequence[Sequence[str]],
+    numbers: int = 1,
+    yours: int | None = None,
+) -> str:
+    """Returns a table.
+
+    Args:
+        head: The column names.
+        lines: The lines' cells: plain text, or Html.
+        numbers: The first column that holds numbers.
+        yours: Which line is your deck's, if one is.
+    """
+    rows = [_row("th", head, numbers)]
+    for index, cells in enumerate(lines):
+        rows.append(_row("td", cells, numbers, index == yours))
+    return "\n".join(["<table>" + rows[0], *rows[1:], "</table>"])
+
+
+def _row(
+    tag: str, cells: Sequence[str], numbers: int, yours: bool = False
+) -> str:
+    """Returns one line of a table."""
+    parts = ['<tr class="yours">' if yours else "<tr>"]
+    for column, cell in enumerate(cells):
+        css = ' class="num"' if column >= numbers else ""
+        words = cell if isinstance(cell, Html) else html.escape(cell)
+        parts.append(f"<{tag}{css}>{words}</{tag}>")
+    return "".join([*parts, "</tr>"])

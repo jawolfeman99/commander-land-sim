@@ -117,7 +117,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
                 (f"With your {details['draw']} draw", with_draw),
                 ("With none", no_draw),
             ],
-            lambda value: f"{value:.0%}",
+            charts.PERCENT,
             y_label="% of games, empty hand",
             caption="Turn",
             top=max(*with_draw, *no_draw, 0.1),

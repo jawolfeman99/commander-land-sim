@@ -22,7 +22,6 @@ Typical use, in the hand's own file:
     )
 """
 
-import html
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any, TypedDict, TypeVar
 
@@ -30,6 +29,7 @@ from modules import (
     advice,
     charts,
     classify,
+    page_shell,
     question,
     sim_rows,
     sim_run,
@@ -189,29 +189,34 @@ def section(
     ]
     if not hands:
         return []
-    table = [
-        "<table><tr><th>Opening hand</th><th>Keep or mulligan?</th>"
-        "<th>Mana by turn 8 if you keep</th>"
-        "<th>after a mulligan</th></tr>"
-    ]
+    lines = []
     for number, (name, hand, margin) in enumerate(hands, start=1):
         call = keep_or_mulligan(hand, margin)
         word = "Too close to call" if call == "Either" else call
-        table.append(
-            f"<tr><td>{number}. {html.escape(name)}"
-            "</td>"
-            f"<td><strong>{word}</strong></td>"
-            f'<td class="num">{hand["keep"]:.1f}</td>'
-            f'<td class="num">{hand["mulligan"]:.1f}</td></tr>'
+        lines.append(
+            [
+                f"{number}. {name}",
+                page_shell.Html(f"<strong>{word}</strong>"),
+                f"{hand['keep']:.1f}",
+                f"{hand['mulligan']:.1f}",
+            ]
         )
-    table.append("</table>")
     return [
         f"<h2>{HEADING}</h2>",
         "<p>Some starting hands look risky. For each, your deck played it "
         "out both ways: keeping it, and taking a mulligan (a new 7, then "
         "a card to the bottom). Keep the hand when keeping spends more "
         "mana by turn 8.</p>",
-        *table,
+        page_shell.table(
+            [
+                "Opening hand",
+                "Keep or mulligan?",
+                "Mana by turn 8 if you keep",
+                "after a mulligan",
+            ],
+            lines,
+            numbers=2,
+        ),
         charts.grouped_bars(
             "Mana spent by turn 8: keep or mulligan each hand",
             [f"Hand {number}" for number in range(1, len(hands) + 1)],
@@ -219,8 +224,8 @@ def section(
                 ("Keep", [hand["keep"] for _, hand, _ in hands]),
                 ("Mulligan", [hand["mulligan"] for _, hand, _ in hands]),
             ],
-            lambda value: f"{value:.1f}",
-            tick_fmt=lambda value: f"{value:.0f}",
+            charts.ONE_PLACE,
+            tick_fmt=charts.WHOLE,
             y_label="Mana spent, turns 1-8",
             caption="  ".join(
                 f"Hand {number}: {name}"

@@ -175,7 +175,6 @@ def build(found: deck_results.DeckResults) -> str:
     rows = found.by_folder
     commander = " and ".join(found.profile.get("commander_names", []))
     parts = [
-        *page_shell.head(f"Deck check: {commander or found.short_name}"),
         f"<h1>Deck check{': ' + html.escape(commander) if commander else ''}"
         "</h1>",
         f'<p class="sub">{html.escape(found.source)}</p>',
@@ -204,11 +203,10 @@ def build(found: deck_results.DeckResults) -> str:
         *_question_sections(found),
         *hands.section(questions.QUESTIONS.values(), rows),
         *_glossary(),
-        "</body>",
-        "</html>",
-        "",
     ]
-    return "\n".join(parts)
+    return page_shell.page(
+        f"Deck check: {commander or found.short_name}", parts
+    )
 
 
 def _checked_line(checked: rule_check.RuleCheck) -> list[str]:
@@ -451,14 +449,14 @@ def _health_section(found: deck_results.DeckResults) -> list[str]:
         if seen.sign.key == "empty_t8" and whole:
             text += ' <a href="#budget">Why?</a>'
         label = seen.yours.label
-        parts += [
-            f'<div class="finding sign {SIGN_CLASS[seen.yours.status]}">'
-            f'<span class="badge">{label.icon} {label.word}</span>'
-            f'<span class="title">{html.escape(seen.sign.name)}</span>'
-            f"<p>{text}</p>",
-            _sign_meter(seen),
-            "</div>",
-        ]
+        parts.append(
+            page_shell.box(
+                f"sign {SIGN_CLASS[seen.yours.status]}",
+                f"{label.icon} {label.word}",
+                seen.sign.name,
+                f"<p>{text}</p>\n{_sign_meter(seen)}\n",
+            )
+        )
     return parts
 
 
@@ -551,13 +549,14 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
         "its section, which explains it with a chart.</p>",
     ]
     for asked, finding in act:
-        icon, word = advice.STATUS_LABELS[finding["status"]]
         parts.append(
-            f'<div class="finding item {finding["status"]}">'
-            f'<span class="badge">{icon} {word}</span>'
-            f'<span class="title">{html.escape(finding["title"])}</span>'
-            f'<a class="more" href="#{_anchor(asked.folder)}">'
-            f"{html.escape(asked.heading)} \u2193</a></div>"
+            page_shell.box(
+                f"item {finding['status']}",
+                " ".join(advice.STATUS_LABELS[finding["status"]]),
+                finding["title"],
+                f'<a class="more" href="#{_anchor(asked.folder)}">'
+                f"{html.escape(asked.heading)} \u2193</a>",
+            )
         )
     if not act:
         parts.append(
@@ -571,11 +570,9 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
             if finding["status"] == status
         ]
         if topics:
-            icon, word = advice.STATUS_LABELS[status]
+            badge = " ".join(advice.STATUS_LABELS[status])
             parts.append(
-                f'<div class="finding item {status}">'
-                f'<span class="badge">{icon} {word}</span>'
-                f"{', '.join(topics)}</div>"
+                page_shell.box(f"item {status}", badge, "", ", ".join(topics))
             )
     return parts
 
@@ -722,7 +719,7 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
                 "Cards of each kind: your deck and the benchmark deck",
                 kinds,
                 [("Your deck", yours), ("Benchmark deck", typical_counts)],
-                lambda value: f"{value:.0f}",
+                charts.WHOLE,
                 y_label="Number of cards",
                 caption="Kind of card",
             )
@@ -744,7 +741,7 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
                 "Cards of each kind",
                 kinds,
                 yours,
-                lambda value: f"{value:.0f}",
+                charts.WHOLE,
                 y_label="Number of cards",
                 caption="Kind of card",
             )
@@ -764,7 +761,7 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
             "Other spells by mana value",
             labels,
             counts,
-            lambda value: f"{value:.0f}",
+            charts.WHOLE,
             y_label="Number of spells",
             caption="Mana value",
             tips=[

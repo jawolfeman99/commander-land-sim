@@ -150,7 +150,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             "Chance your commander has been cast, by turn",
             [f"by turn {turn}" for turn in turns],
             [by_turn[turn] for turn in turns],
-            lambda value: f"{value:.0%}",
+            charts.PERCENT,
             y_label="% of games, commander out",
             caption="Counting the colored mana it needs",
         ),

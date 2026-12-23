@@ -26,11 +26,13 @@ class Table(NamedTuple):
         lines: Its lines, a cell for each column.
         words: Whether every column holds words; if not, the ones after the
             first hold numbers.
+        yours: Which line is your deck's, among other versions of it.
     """
 
     head: list[str]
     lines: list[list[str]]
     words: bool = False
+    yours: int | None = None
 
 
 # What a game summary's numbers are called, and how they're written.
@@ -90,15 +92,17 @@ def by_lands(by_count: dict[int, sim_rows.GameStats], yours: int) -> Table:
     keys = tuple(
         key for key in keys if all(key in deck for deck in by_count.values())
     )
+    counts = sorted(by_count)
     return Table(
         ["Lands", *(STATS[key][0] for key in keys)],
         [
             [
                 f"{lands} (yours)" if lands == yours else str(lands),
-                *(format(deck[key], STATS[key][1]) for key in keys),
+                *(format(by_count[lands][key], STATS[key][1]) for key in keys),
             ]
-            for lands, deck in sorted(by_count.items())
+            for lands in counts
         ],
+        yours=counts.index(yours),
     )
 
 

@@ -124,45 +124,6 @@ def _checked(found: deck_results.DeckResults) -> str:
     return f'<p class="sub">Checked {html.escape(when)}</p>'
 
 
-def _cells(tag: str, line: list[str], numbers: int) -> str:
-    """Returns one line's cells; from the one numbered numbers, numbers."""
-    return "".join(
-        (f'<{tag} class="num">' if i >= numbers else f"<{tag}>")
-        + f"{cell}</{tag}>"
-        for i, cell in enumerate(line)
-    )
-
-
-def _table(
-    head: list[str],
-    lines: list[list[str]],
-    numbers: int,
-    first: list[str] | None = None,
-) -> list[str]:
-    """Returns a table.
-
-    Args:
-        head: The column names.
-        lines: The cells, as text.
-        numbers: The first column that holds numbers.
-        first: Each line's first cell as HTML, such as a link, in place of
-            its text.
-    """
-    rows = []
-    for number, line in enumerate(lines):
-        cells = [html.escape(cell) for cell in line]
-        if first:
-            cells[0] = first[number]
-        yours = ' class="yours"' if "(yours)" in line[0] else ""
-        rows.append(f"<tr{yours}>{_cells('td', cells, numbers)}</tr>")
-    names = [html.escape(name) for name in head]
-    return [
-        f"<table><tr>{_cells('th', names, numbers)}</tr>",
-        *rows,
-        "</table>",
-    ]
-
-
 def _card(line: decklist.Line) -> str:
     """Returns a card's name, linked to its page on Scryfall."""
     name = html.escape(line.name)
@@ -223,10 +184,11 @@ def _by_kind(deck: decklist.Decklist) -> list[str]:
             continue
         count = sum(line.count for line in lines)
         lines.sort(key=lambda line: (line.mana_value, line.name.lower()))
-        copies = [f" x{line.count}" * (line.count > 1) for line in lines]
         rows = [
             [
-                line.name,
+                page_shell.Html(
+                    _card(line) + f" x{line.count}" * (line.count > 1)
+                ),
                 str(line.mana_value),
                 str((line.entry or {}).get("why", "")),
                 _notes(line.entry or {}),
@@ -248,14 +210,10 @@ def _by_kind(deck: decklist.Decklist) -> list[str]:
             f'<h3>{title} ({count}) <span class="kind {css}">{kind}</span>'
             "</h3>",
             f'<p class="note">{html.escape(does)}</p>',
-            *_table(
+            page_shell.table(
                 [head[i] for i in keep],
                 [[row[i] for i in keep] for row in rows],
-                len(head),
-                [
-                    _card(line) + extra
-                    for line, extra in zip(lines, copies, strict=True)
-                ],
+                numbers=len(head),
             ),
         ]
     return parts
@@ -264,9 +222,9 @@ def _by_kind(deck: decklist.Decklist) -> list[str]:
 def decklist_page(found: deck_results.DeckResults) -> str:
     """Builds decklist.html, from what a check found."""
     deck = found.listing
-    return "\n".join(
+    return page_shell.page(
+        f"Decklist: {found.title}",
         [
-            *page_shell.head(f"Decklist: {found.title}"),
             f"<h1>Decklist: {html.escape(found.title)}</h1>",
             f'<p class="sub">{deck.count} cards, by card type, cheapest '
             "first. Click a card to see it on Scryfall.</p>",
@@ -274,10 +232,7 @@ def decklist_page(found: deck_results.DeckResults) -> str:
             files_bar(DECKLIST, deck.url, found.rows is not None),
             *_by_type(deck),
             *_by_kind(deck),
-            "</body>",
-            "</html>",
-            "",
-        ]
+        ],
     )
 
 
@@ -297,7 +252,9 @@ def _sim(asked: question.Question[Any], rows: sim_rows.Rows) -> list[str]:
         parts.append(f"<p>{html.escape(answer[:1].upper() + answer[1:])}</p>")
     for table in tables:
         numbers = len(table.head) if table.words else 1
-        parts += _table(table.head, table.lines, numbers)
+        parts.append(
+            page_shell.table(table.head, table.lines, numbers, table.yours)
+        )
     key = asked.key_number_in(rows)
     if key:
         parts.append(f'<p class="note">{html.escape(key)}</p>')
@@ -308,7 +265,6 @@ def sims_page(found: deck_results.DeckResults) -> str:
     """Builds sims.html, from what a check found."""
     rows = found.by_folder
     parts = [
-        *page_shell.head(f"Every sim's numbers: {found.title}"),
         f"<h1>Every sim's numbers: {html.escape(found.title)}</h1>",
         _checked(found),
         files_bar(SIMS, found.listing.url),
@@ -328,4 +284,4 @@ def sims_page(found: deck_results.DeckResults) -> str:
         parts.append(f"<h2>{html.escape(topic)}</h2>")
         for asked in answered:
             parts += _sim(asked, rows)
-    return "\n".join([*parts, "</body>", "</html>", ""])
+    return page_shell.page(f"Every sim's numbers: {found.title}", parts)
