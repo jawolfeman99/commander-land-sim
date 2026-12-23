@@ -290,6 +290,7 @@ def read_case(
     names = deckfile.all_names(parsed) + list(named or [])
     companion = commanders.find_companion(parsed, cards, commander)
     leaders = [cards[name] for name in commander if name in cards]
+    problem = commanders.commander_problem(leaders)
     counts = classify.fit_to(profile)
     legal = legality.check(
         [
@@ -314,7 +315,7 @@ def read_case(
         },
         "commanders": {
             "commander": commander,
-            "commander_problem": commanders.commander_problem(leaders),
+            "commander_problem": problem.text if problem else "",
             "companion": companion,
             "deck_rules": deckbuilding.deck_rules(leaders)["said"],
             **{

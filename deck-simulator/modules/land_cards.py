@@ -112,13 +112,14 @@ def sort_land(
     """
     type_line = card["type_line"]
     is_land = "Land" in front_type
+    two_sided = ""
     if (
         not is_land
         and card.get("layout") == "modal_dfc"
         and "Land" in type_line.split(" // ")[-1]
     ):
         is_land = True
-        result["why"] = "spell // land, counted as a land"
+        two_sided = "spell // land, counted as a land"
     if is_land and not (
         cardtext.MANA_ABILITY.search(text)
         or free_land_search(text)
@@ -138,10 +139,13 @@ def sort_land(
         )
     if is_land:
         tapped, fetch, why = land_flags(card)
-        result.update(kind="land", tapped=tapped, fetch=fetch)
-        if result["why"] == "other spell":
-            result["why"] = why
-        return result
+        return dict(
+            result,
+            kind="land",
+            tapped=tapped,
+            fetch=fetch,
+            why=two_sided or why,
+        )
     return None
 
 

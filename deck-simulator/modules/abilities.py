@@ -105,7 +105,7 @@ def commander_ability(
         return {}, []
     if len(cards) < 2:
         own, found = card_ability(cards[0])
-        return as_answer(own), found + _unplayed(cards, found)
+        return as_answer(own), found or _unplayed(cards[0])
     costlier, cheaper = cards[0], cards[1]
     # Said with the commander first and its Background second.
     first, second = (
@@ -113,10 +113,9 @@ def commander_ability(
         if commanders.is_background(costlier)
         else (costlier, cheaper)
     )
-    first_own, found = _own_ability(first)
-    together, together_notes = pair_ability(first, second)
+    first_own, first_notes = _own_ability(first)
     second_own, second_notes = _own_ability(second)
-    found += second_notes
+    together, together_notes, about = pair_ability(first, second)
     costlier_own, cheaper_own = (
         (first_own, second_own)
         if first is costlier
@@ -129,15 +128,16 @@ def commander_ability(
     ability["partner"] = partner
     if together:
         ability["together"] = together
-    unplayed = _unplayed([first, second], found + together_notes)
-    found.append(
-        Note(
-            f"{first['name']} and {second['name']} are cast one at a time "
-            f'({int(first["cmc"])} and {int(second["cmc"])} mana); "commander '
-            'on turn" is the turn both are out'
-        )
+    both_out = Note(
+        f"{first['name']} and {second['name']} are cast one at a time "
+        f'({int(first["cmc"])} and {int(second["cmc"])} mana); "commander '
+        'on turn" is the turn both are out'
     )
-    return ability, found + together_notes + unplayed
+    found = [*first_notes, *second_notes, both_out, *together_notes]
+    for card, own_notes in ((first, first_notes), (second, second_notes)):
+        if not own_notes and card["name"] not in about:
+            found += _unplayed(card)
+    return ability, found
 
 
 # Lines of rules text that are only keywords, however they're punctuated:
@@ -145,25 +145,22 @@ def commander_ability(
 KEYWORD_LINE = re.compile(r"(?:ward|partner|companion|protection)\b")
 
 
-def _unplayed(cards: list[Card], found: list[Note]) -> list[Note]:
-    """Says which commanders have an ability that none of the notes is about.
+def _unplayed(card: Card) -> list[Note]:
+    """Says a commander's ability isn't played, if it has one.
 
-    Krenko, Mob Boss's Goblins and Purphoros's damage change no mana or
-    cards, so the sims cast them and that's all.
+    It's for a commander with no other note: Krenko, Mob Boss's Goblins and
+    Purphoros's damage change no mana or cards, so the sims cast them and
+    that's all.
     """
+    if not any(
+        ("." in line or ":" in line) and not KEYWORD_LINE.match(line)
+        for line in cardtext.text_of(card).split("\n")
+    ):
+        return []
     return [
         Note(
             f"{card['name']}'s ability isn't played: once it's cast, it does "
             "nothing in the sims"
-        )
-        for card in cards
-        if not any(
-            card["name"] in note.text.replace(f"(given to {card['name']})", "")
-            for note in found
-        )
-        and any(
-            ("." in line or ":" in line) and not KEYWORD_LINE.match(line)
-            for line in cardtext.text_of(card).split("\n")
         )
     ]
 
@@ -294,7 +291,7 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
         found.append(
             Note(
                 f"{name} has {sink}, which the sims never use: they count "
-                f"{SINK_UNUSED}, so a plan that cuts lands "
+                "mana you'd spend on it as unused, so a plan that cuts lands "
                 "or ramp, or adds bigger spells, may be wrong for your deck",
                 missed=True,
             )
@@ -342,9 +339,6 @@ MAKES_MANA = re.compile(
 # How much mana an ability has to cost to count as somewhere to spend it. A
 # Dragon's "{B}: +1/+0" changes little about how many lands you want.
 SINK_COST = 3
-# What the sims make of that mana, in the note about it. The report looks for
-# these words to warn about bigger spells too.
-SINK_UNUSED = "mana you'd spend on it as unused"
 
 
 def _paid_abilities(text: str) -> list[tuple[str, str]]:
@@ -409,7 +403,9 @@ PLAYS_EXILED = re.compile(
 )
 
 
-def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
+def pair_ability(
+    main: Card, other: Card
+) -> tuple[Ability, list[Note], list[str]]:
     """Reads what two commanders do only once both are out.
 
     A Background gives its abilities to your commander (Candlekeep Sage's
@@ -420,7 +416,9 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
     you exiled") draws a card each time.
 
     Returns:
-        (the ability, the notes saying what was counted and what wasn't).
+        (the ability, the notes saying what was counted and what wasn't, the
+        names of the commanders the notes are about: a gift's are about the
+        Background).
     """
     for background, commander in ((other, main), (main, other)):
         granted = GRANTED.search(cardtext.text_of(background))
@@ -428,20 +426,14 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
             gift = re.findall(r'"([^"]+)"', granted.group(0))
             card: Card = dict(
                 commander,
-                name=background["name"],
+                name=f"{background['name']} (given to {commander['name']})",
                 oracle_text="\n".join(gift),
                 card_faces=None,
                 faces=None,
                 keywords=[],
             )
             ability, found = card_ability(card)
-            giver = f"{background['name']} (given to {commander['name']})"
-            return ability, [
-                note._replace(
-                    text=note.text.replace(background["name"], giver, 1)
-                )
-                for note in found
-            ]
+            return ability, found, [background["name"]] if found else []
     for exiler, player in ((main, other), (other, main)):
         exile_line = next(
             (
@@ -463,8 +455,9 @@ def pair_ability(main: Card, other: Card) -> tuple[Ability, list[Note]]:
                         f"lets you play: counted as {what} once both are out"
                     )
                 ],
+                [exiler["name"], player["name"]],
             )
-    return {}, []
+    return {}, [], []
 
 
 # A commander that makes your graveyard a second hand: Muldrotha and Karador

@@ -225,12 +225,15 @@ def check_pairings() -> int:
             support.made_up_card(name, type_line, 3, text)
             for name, type_line, text in (first, second)
         ]
-        got = commanders.commander_problem(cards)
+        problem = commanders.commander_problem(cards)
+        got = problem.text if problem else ""
         if not got.startswith(answer) or (not answer and got):
             results.fail(
                 f"{first[0]} + {second[0]}: {got!r}, expected "
                 f"{answer or 'no problem'!r}"
             )
+        if problem and problem.sure == answer.startswith("can't check"):
+            results.fail(f"{first[0]} + {second[0]}: sure? {problem}")
     return results.finish(len(PAIRING_CASES))
 
 
@@ -486,7 +489,8 @@ def _check_sinks(results: support.Results) -> int:
 
 
 # Made-up commander pairs and what they do: (first, second, the ability
-# read), each card (name, type line, mana value, rules text).
+# read, whose ability the notes say isn't played), each card (name, type
+# line, mana value, rules text).
 PAIR_ABILITY_CASES = [
     # One exiles cards the other lets you play (Pako and Haldan): a card a
     # turn once both are out.
@@ -506,6 +510,7 @@ PAIR_ABILITY_CASES = [
             "exiled with Top Exiler.",
         ),
         {"partner": {"cost": 3}, "together": {"draws": 1}},
+        [],
     ),
     # A Background's gift is the commander's (Folk Hero, Candlekeep Sage).
     (
@@ -523,6 +528,27 @@ PAIR_ABILITY_CASES = [
             'attacks, draw a card."',
         ),
         {"partner": {"cost": 2}, "together": {"draws": 1}},
+        [],
+    ),
+    # A commander that's a Background itself, and takes another one (Faceless
+    # One): the gift is still the other one's.
+    (
+        (
+            "Faceless Hero",
+            "Legendary Enchantment Creature \u2014 Background",
+            5,
+            "If this creature is your commander, choose a color before the "
+            "game begins.\nChoose a Background",
+        ),
+        (
+            "Bookish Past",
+            "Legendary Enchantment \u2014 Background",
+            2,
+            'Commander creatures you own have "Whenever this creature '
+            'attacks, draw a card."',
+        ),
+        {"partner": {"cost": 2}, "together": {"draws": 1}},
+        ["Faceless Hero"],
     ),
     # A Background costlier than its commander: the commander (and its own
     # ability) is the cheaper one, cast at its own cost.
@@ -540,6 +566,7 @@ PAIR_ABILITY_CASES = [
             "Commander creatures you own get +1/+1.",
         ),
         {"partner": {"mana": 1, "cost": 2}},
+        ["Pricey Past"],
     ),
     # Plain partners keep their own: the costlier one's, then the other's.
     (
@@ -556,6 +583,7 @@ PAIR_ABILITY_CASES = [
             "Partner\n{T}: Add {G}.",
         ),
         {"draws": 1, "partner": {"cost": 2, "mana": 1}},
+        [],
     ),
 ]
 
@@ -567,11 +595,17 @@ def check_pair_abilities() -> int:
         How many failed.
     """
     results = support.Results("commander pairs")
-    for first, second, ability in PAIR_ABILITY_CASES:
+    for first, second, ability, unplayed in PAIR_ABILITY_CASES:
         got, found = abilities.commander_ability(
             [support.made_up_card(*first), support.made_up_card(*second)]
         )
-        if got != ability:
+        said = [
+            name
+            for name in (first[0], second[0])
+            for note in found
+            if note.text.startswith(f"{name}'s ability isn't played")
+        ]
+        if got != ability or said != unplayed:
             results.fail(f"{first[0]} + {second[0]}: {got} {found}")
     # Seven lands in hand, lands below: the 3-mana partner comes down on
     # turn 3, the 5-mana one on turn 5, which is the pair's turn.

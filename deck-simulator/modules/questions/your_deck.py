@@ -12,7 +12,6 @@ what the benchmark deck is.
 from typing import TypedDict
 
 from modules import (
-    abilities,
     advice,
     charts,
     deck_results,
@@ -251,7 +250,7 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
                 f"<p>What makes it {'fast' if faster else 'big'}, next to the "
                 f"benchmark deck: {wording.join_words(causes)}.</p>"
             )
-    if any(abilities.SINK_UNUSED in note for note in found.missed):
+    if found.profile.get("commander_sink"):
         parts.append(
             "<p>Your commander's own ability can use mana your cards don't "
             "need. The sims don't play that, so in real games you're better "

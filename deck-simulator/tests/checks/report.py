@@ -8,7 +8,6 @@ from typing import Any
 from unittest import mock
 
 from modules import (
-    abilities,
     advice,
     card_changes,
     charts,
@@ -640,7 +639,6 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     )
     page = Page(warned)
     title = "This plan may be off for your commander"
-    sink = f"Sisko has an ability: {abilities.SINK_UNUSED}"
     big = "you may want fewer bigger spells"
     better = "you're better off than this shows"
     healthy = [
@@ -659,9 +657,9 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("no warning without a plan",
          title not in build(healthy, commander_missed=[note])),
         ("a commander that uses spare mana wants fewer big spells",
-         big in build(rows, commander_missed=[sink]) and big not in warned),
+         big in build(rows, commander_sink=True) and big not in warned),
         ("and is better off than its mana budget shows",
-         better in build(rows, commander_missed=[sink])
+         better in build(rows, commander_sink=True)
          and better not in warned),
     ]  # fmt: skip
 

@@ -11,7 +11,6 @@ import html
 from typing import Literal, TypedDict
 
 from modules import (
-    abilities,
     card_changes,
     classify,
     deck_results,
@@ -281,7 +280,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
             f"That stays green up to {room.show(room.green_to)}, so you can "
             f"afford {room.sign.afford}.</p>"
         )
-    if any(abilities.SINK_UNUSED in note for note in found.missed):
+    if found.profile.get("commander_sink"):
         parts.append(
             "<p>Your commander's own ability can use spare mana, which the "
             "sims don't play, so you may want fewer bigger spells than this "

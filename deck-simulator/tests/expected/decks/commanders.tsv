@@ -62,6 +62,7 @@ commander_back_face	commander_missed	["Westvale Abbey // Ormendahl, Profane Prin
 commander_back_face	commander_names	["Westvale Abbey // Ormendahl, Profane Prince"]
 commander_back_face	commander_pips	[""]
 commander_back_face	commander_problem	Westvale Abbey // Ormendahl, Profane Prince can't be a commander: its front face is a land, not a legendary creature (or a legendary Vehicle or Spacecraft with power and toughness)
+commander_back_face	commander_sink	true
 commander_meld_result	commander	["Brisela, Voice of Nightmares"]
 commander_meld_result	commander_ability_notes	["Brisela, Voice of Nightmares's ability isn't played: once it's cast, it does nothing in the sims"]
 commander_meld_result	commander_colors	["W"]
@@ -85,6 +86,7 @@ companion_arena	commander_known	true
 companion_arena	commander_missed	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings creatures back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 companion_arena	commander_names	["Kenrith, the Returned King"]
 companion_arena	commander_pips	["W"]
+companion_arena	commander_sink	true
 companion_arena	companion	["Lurrus of the Dream-Den"]
 companion_last_block	commander	["Teysa Karlov"]
 companion_last_block	commander_ability_notes	["Teysa Karlov's ability isn't played: once it's cast, it does nothing in the sims"]
@@ -364,6 +366,7 @@ rulebreaker_whtz_250	commander_known	true
 rulebreaker_whtz_250	commander_missed	["Whtz, the Bibliophile's draw costs mana each time, so it isn't counted", "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 rulebreaker_whtz_250	commander_names	["Whtz, the Bibliophile"]
 rulebreaker_whtz_250	commander_pips	["WU"]
+rulebreaker_whtz_250	commander_sink	true
 rulebreaker_whtz_250	deck_rules	["Whtz, the Bibliophile: no maximum deck size"]
 selvala_parley	commander	["Selvala, Explorer Returned"]
 selvala_parley	commander_ability	{"draws": 1}
@@ -382,6 +385,7 @@ sisko_moxfield	commander_known	true
 sisko_moxfield	commander_missed	["Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 sisko_moxfield	commander_names	["Captain Benjamin Sisko"]
 sisko_moxfield	commander_pips	["W"]
+sisko_moxfield	commander_sink	true
 top64_finds	commander	["Zur, Eternal Schemer"]
 top64_finds	commander_ability_notes	["Zur, Eternal Schemer's ability isn't played: once it's cast, it does nothing in the sims"]
 top64_finds	commander_colors	["WUB"]

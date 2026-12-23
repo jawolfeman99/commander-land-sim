@@ -9,12 +9,13 @@ command zone. find_commander and find_companion pick them out of a list.
 
 Typical use:
 
-    commanders.commander_problem([first, second])  # "" if they can
+    commanders.commander_problem([first, second])  # None if they can
 """
 
 import itertools
 import re
 from collections.abc import Iterable, Sequence
+from typing import NamedTuple
 
 from modules import cardtext, deckfile, scryfall
 
@@ -219,19 +220,27 @@ def chosen_by_other(card: Card, commander_cards: Sequence[Card]) -> bool:
     )
 
 
-# How commander_problem's answer starts when it can't tell.
-CANT_CHECK = "can't check that"
+class Problem(NamedTuple):
+    """Why cards can't be your commander(s).
+
+    Attributes:
+        text: The reason, without a capital or a full stop.
+        sure: False if this code can't tell, so they may be fine.
+    """
+
+    text: str
+    sure: bool = True
 
 
-def commander_problem(commander_cards: Sequence[Card]) -> str:
-    """Says why these can't be the commander(s) as listed, or "" if they can.
+def commander_problem(commander_cards: Sequence[Card]) -> Problem | None:
+    """Says why these can't be the commander(s) as listed; None if they can.
 
     Checks each card can lead (front face only) and that two commanders have
     a pairing ability that matches.
     """
     for card in commander_cards:
         if is_meld_result(card):
-            return (
+            return Problem(
                 f"{card['name']} can't be a commander: it's a meld result, "
                 f"which only exists on the battlefield once two cards meld"
             )
@@ -242,34 +251,35 @@ def commander_problem(commander_cards: Sequence[Card]) -> str:
         ):
             front_type = cardtext.front_face(card)["type_line"]
             front = front_type.split(" \u2014")[0].lower()
-            return (
+            return Problem(
                 f"{card['name']} can't be a commander: its front face is a "
                 f"{front}, not a legendary creature (or a legendary Vehicle or "
                 f"Spacecraft with power and toughness)"
             )
     if len(commander_cards) > MAX_COMMANDERS:
-        return "a deck has at most two commanders"
+        return Problem("a deck has at most two commanders")
     if len(commander_cards) < MAX_COMMANDERS:
         if commander_cards and is_background(commander_cards[0]):
-            return (
+            return Problem(
                 f"{commander_cards[0]['name']} is a Background: it needs a "
                 f'commander that says "Choose a Background"'
             )
-        return ""
+        return None
     first, second = commander_cards
     for card, other in ((first, second), (second, first)):
         if any(lets_join(card, ability, other) for ability in pairings(card)):
-            return ""
+            return None
     for card in commander_cards:
         for ability in pairings(card):
             if ability[0] == UNKNOWN_PAIRING:
-                return (
-                    f"{CANT_CHECK} {first['name']} and {second['name']} "
+                return Problem(
+                    f"can't check that {first['name']} and {second['name']} "
                     f"can be commanders together: {card['name']}'s "
                     f'"{ability[1]}" pairs commanders in a way this code '
-                    f"can't read"
+                    f"can't read",
+                    sure=False,
                 )
-    return (
+    return Problem(
         f"{first['name']} and {second['name']} can't be commanders together: "
         f"two commanders need Partner, Partner with each other, Friends "
         f"forever, the same Partner\u2014group, a creature that chooses a "

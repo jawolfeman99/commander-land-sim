@@ -248,8 +248,8 @@ def _commander_problems(
     )
     if not problem:
         return []
-    text = problem[0].upper() + problem[1:] + "."
-    if problem.startswith(commanders.CANT_CHECK):
+    text = problem.text[0].upper() + problem.text[1:] + "."
+    if not problem.sure:
         return [Problem(text, "Read both cards to be sure.", illegal=False)]
     return [
         Problem(

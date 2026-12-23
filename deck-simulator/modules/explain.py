@@ -127,7 +127,9 @@ def _commander_lines(card: scryfall.Card) -> list[str]:
         return []
     lines = ["  As a commander:"]
     problem = commanders.commander_problem([card])
-    lines.append(f"    command zone: {problem or 'fine on its own'}")
+    lines.append(
+        f"    command zone: {problem.text if problem else 'fine on its own'}"
+    )
     pairs = [
         " ".join(part for part in ability if part)
         for ability in commanders.pairings(card)

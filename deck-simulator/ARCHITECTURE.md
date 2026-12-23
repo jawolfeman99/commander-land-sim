@@ -159,7 +159,7 @@ run as you go (`python tests/check.py report`, say).
 | Where decks come from, their results folders, pasting | `staging.py`, `decklinks.py`, `paste.py` | `staging links paste failures` |
 | The formats a list can be in | `deckfile.py` | `reader decks`, then `tests/fuzz.py` |
 | How cards are sorted | `land_cards.py`, `ramp_cards.py`, `draw_cards.py` | everything |
-| What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `commanders pairs decks` |
+| What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `cards commanders pairs decks` |
 | Who can lead a deck, the deck-building rules, how a broken one is worded | `commanders.py`, `deckbuilding.py`, `rule_check.py` | `pairings rules legal decks` |
 | Bans, Game Changers and brackets | `legality.py` | `brackets legal` |
 
