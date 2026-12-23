@@ -19,7 +19,6 @@ Typical use:
     page = html_report.build(found)
 """
 
-import functools
 import html
 from typing import Any
 
@@ -377,21 +376,24 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
     vitals = _vitals(found.by_folder)
     if vitals is None:
         return []
-    statuses = health.statuses(*vitals)
-    work = [sign.name.lower() for sign, s in statuses if s == health.WORK]
-    look = [sign.name.lower() for sign, s in statuses if s == health.WATCH]
-    healthy = len(statuses) - len(work) - len(look)
+    yours, benchmark = vitals
+    signs = health.compare([yours], benchmark)
+    work, look = (
+        [seen.sign.name.lower() for seen in signs if seen.yours.status == off]
+        for off in (health.WORK, health.WATCH)
+    )
+    healthy = len(signs) - len(work) - len(look)
     if not work and not look:
         css = "good"
         text = (
-            f"<strong>Your deck runs smoothly:</strong> all {len(statuses)} "
+            f"<strong>Your deck runs smoothly:</strong> all {len(signs)} "
             "vital signs are healthy. From here, changes are about your own "
             "taste and plan for the game, which these sims can't judge."
         )
     else:
         css = "work" if work else "look"
         text = (
-            f"<strong>{healthy} of {len(statuses)} vital signs are "
+            f"<strong>{healthy} of {len(signs)} vital signs are "
             "healthy.</strong>"
         )
         if work:
@@ -447,49 +449,57 @@ def _health_section(found: deck_results.DeckResults) -> list[str]:
         )
         + ".</p>",
     ]
-    for sign, status in health.statuses(yours, benchmark):
-        icon, word = health.STATUS_LABELS[status]
-        mine, theirs = yours[sign.key], benchmark[sign.key]
-        healthy_to = theirs + sign.healthy
-        watch_to = theirs + sign.watch
-        # The track starts at zero (or near the benchmark for the
-        # commander's turn) and runs past both values.
-        start = 0.0 if sign.percent else max(0.0, theirs - 2 * sign.watch)
-        end = max(mine, watch_to) + (watch_to - start) * 0.35
-        if sign.percent:
-            end = min(end, 1.0)
-        zones = [
-            (start, healthy_to, "z-good"),
-            (healthy_to, watch_to, "z-look"),
-            (watch_to, max(end, watch_to + 0.01), "z-work"),
-        ]
-        text = f"<strong>{html.escape(health.says(sign, mine, pair))}</strong> "
-        text += f"Benchmark deck: {health.show(sign, theirs)}."
-        # The bar's own words are too small to read on a phone.
-        text += (
-            f'<span class="phone"> Green up to {health.show(sign, healthy_to)}'
-            f", red past {health.show(sign, watch_to)}.</span>"
-        )
-        if status != health.HEALTHY:
-            text += f" What usually helps: {sign.fix}."
-        if sign.key == "empty_t8" and whole:
+    for seen in health.compare([yours], benchmark):
+        text = _sign_words(seen, pair)
+        if seen.sign.key == "empty_t8" and whole:
             text += ' <a href="#budget">Why?</a>'
+        label = seen.yours.label
         parts += [
-            f'<div class="finding sign {SIGN_CLASS[status]}">'
-            f'<span class="badge">{icon} {word}</span>'
-            f'<span class="title">{html.escape(sign.name)}</span>'
+            f'<div class="finding sign {SIGN_CLASS[seen.yours.status]}">'
+            f'<span class="badge">{label.icon} {label.word}</span>'
+            f'<span class="title">{html.escape(seen.sign.name)}</span>'
             f"<p>{text}</p>",
-            charts.meter(
-                f"{sign.name}: your deck {health.show(sign, mine)}, "
-                f"benchmark deck {health.show(sign, theirs)}",
-                zones,
-                mine,
-                theirs,
-                functools.partial(health.show, sign),
-            ),
+            _sign_meter(seen),
             "</div>",
         ]
     return parts
+
+
+def _sign_words(seen: health.Comparison, pair: bool) -> str:
+    """Says how your deck does on a vital sign, and what helps if it's off."""
+    text = (
+        f"<strong>{html.escape(seen.says(pair))}</strong> "
+        f"Benchmark deck: {seen.show(seen.benchmark)}."
+        # The bar's own words are too small to read on a phone.
+        f'<span class="phone"> Green up to {seen.show(seen.green_to)}'
+        f", red past {seen.show(seen.red_past)}.</span>"
+    )
+    if seen.yours.status != health.HEALTHY:
+        text += f" What usually helps: {seen.sign.fix}."
+    return text
+
+
+def _sign_meter(seen: health.Comparison) -> str:
+    """Draws a vital sign's meter: green, yellow and red, and your deck."""
+    sign, yours, benchmark = seen.sign, seen.yours, seen.benchmark
+    # The track starts at zero (or near the benchmark for the commander's
+    # turn) and runs past both values.
+    start = 0.0 if sign.percent else max(0.0, benchmark - 2 * sign.watch)
+    end = max(yours.value, seen.red_past) + (seen.red_past - start) * 0.35
+    if sign.percent:
+        end = min(end, 1.0)
+    return charts.meter(
+        f"{sign.name}: your deck {yours.text}, "
+        f"benchmark deck {seen.show(benchmark)}",
+        [
+            (start, seen.green_to, "z-good"),
+            (seen.green_to, seen.red_past, "z-look"),
+            (seen.red_past, max(end, seen.red_past + 0.01), "z-work"),
+        ],
+        yours.value,
+        benchmark,
+        seen.show,
+    )
 
 
 def _limits_box() -> list[str]:

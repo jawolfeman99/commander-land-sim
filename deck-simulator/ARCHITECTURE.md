@@ -194,6 +194,9 @@ bug it's for. Then `check.py --save-cards` (looks its cards up) and `check.py --
 **A vital sign's limits.** `SIGNS` in `health.py`, and the README's table of them (`check.py trade-offs` fails if the
 two differ).
 
+**How a vital sign is judged or written.** `health.compare`, and nowhere else: it gives each deck's number its text,
+status and color together, and the limits beside it. The meters, the plan and the trade-offs only print what it says.
+
 **The bracket rules change.** Update `RULES_DATE`, `FAST_MANA`, `BRACKET_LIMITS` and `BRACKET_NAMES` in `legality.py`
 (the comment there links the announcement).
 

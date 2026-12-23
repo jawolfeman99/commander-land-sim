@@ -47,12 +47,6 @@ SPENT: list[tuple[Literal["spent_t1_t8", "spent_t1_t12"], str, float]] = [
     ("spent_t1_t8", "Mana spent by turn 8", 0.3),
     ("spent_t1_t12", "Mana spent by turn 12", 0.5),
 ]
-# Each status as the color the page shows it in.
-COLORS = {
-    health.HEALTHY: "green",
-    health.WATCH: "yellow",
-    health.WORK: "red",
-}
 # A sign has room if it's at least this share of its healthy margin away from
 # turning yellow.
 ROOM = 0.5
@@ -227,31 +221,27 @@ def trade_words(
     """
     better: list[str] = []
     worse: list[str] = []
-    for sign in health.SIGNS:
-        old, new = before[sign.key], after[sign.key]
-        colors = [
-            COLORS[health.status(sign, value, benchmark[sign.key])]
-            for value in (old, new)
-        ]
-        turned = colors[0] != colors[1]
-        shown = health.show(sign, old), health.show(sign, new)
-        if shown[0] == shown[1]:
+    for seen in health.compare([before, after], benchmark):
+        sign = seen.sign
+        old, new = seen.readings
+        if old.text == new.text:
             continue
-        if turned or abs(new - old) >= sign.notice:
+        turned = old.status != new.status
+        if turned or abs(new.value - old.value) >= sign.notice:
             # The unit once: "5.2 to 4.6 mana", "turn 6.0 to 5.7".
-            words = shown[0].removesuffix(f" {sign.unit}")
-            words += f" to {shown[1].removeprefix(f'{sign.unit} ')}"
+            words = old.text.removesuffix(f" {sign.unit}")
+            words += f" to {new.text.removeprefix(f'{sign.unit} ')}"
             if turned:
-                words += f", {colors[0]} to {colors[1]}"
-            if new < old:
+                words += f", {old.label.color} to {new.label.color}"
+            if new.value < old.value:
                 better.append(f"{sign.better} ({words})")
             else:
                 worse.append(f"{sign.worse} ({words})")
     for key, name, notice in SPENT:
-        old, new = before[key], after[key]
-        if abs(new - old) >= notice:
-            words = f"{name[0].lower()}{name[1:]} ({old:.1f} to {new:.1f})"
-            if new > old:
+        was, now = before[key], after[key]
+        if abs(now - was) >= notice:
+            words = f"{name[0].lower()}{name[1:]} ({was:.1f} to {now:.1f})"
+            if now > was:
                 better.append(f"more {words}")
             else:
                 worse.append(f"less {words}")
@@ -260,18 +250,18 @@ def trade_words(
 
 def roomiest(
     yours: sim_rows.GameStats, benchmark: sim_rows.GameStats
-) -> health.Sign | None:
+) -> health.Comparison | None:
     """Returns the sign that can get the most worse and stay healthy.
 
     None if every sign is near its margin, or past it.
     """
 
-    def room(sign: health.Sign) -> float:
+    def room(seen: health.Comparison) -> float:
         """Returns how far the sign is from its margin, in margins."""
-        limit = benchmark[sign.key] + sign.healthy
-        return (limit - yours[sign.key]) / sign.healthy
+        return (seen.green_to - seen.yours.value) / seen.sign.healthy
 
-    best = max((sign for sign in health.SIGNS if sign.afford), key=room)
+    signs = health.compare([yours], benchmark)
+    best = max((seen for seen in signs if seen.sign.afford), key=room)
     return best if room(best) >= ROOM else None
 
 
@@ -290,11 +280,11 @@ def section(found: deck_results.DeckResults) -> list[str]:
     ]
     room = roomiest(yours, benchmark)
     if room:
-        limit = health.show(room, benchmark[room.key] + room.healthy)
         parts.append(
-            f"<p>Your deck has the most room in <strong>{room.name}</strong>. "
-            f"{html.escape(health.says(room, yours[room.key]))} That "
-            f"stays green up to {limit}, so you can afford {room.afford}.</p>"
+            "<p>Your deck has the most room in "
+            f"<strong>{room.sign.name}</strong>. {html.escape(room.says())} "
+            f"That stays green up to {room.show(room.green_to)}, so you can "
+            f"afford {room.sign.afford}.</p>"
         )
     if any(abilities.SINK_UNUSED in note for note in found.missed):
         parts.append(
@@ -317,14 +307,16 @@ def section(found: deck_results.DeckResults) -> list[str]:
             f"<strong>Worse:</strong> {costs}.</li>"
         )
     decks = [yours, *(trade["result"] for trade in details["ways"])]
-    lines = []
-    for sign in health.SIGNS:
-        cells = [health.measured(sign)]
-        for deck in decks:
-            status = health.status(sign, deck[sign.key], benchmark[sign.key])
-            icon = health.STATUS_LABELS[status][0]
-            cells.append(f"{icon} {health.show(sign, deck[sign.key])}")
-        lines.append(cells)
+    lines = [
+        [
+            health.measured(seen.sign),
+            *(
+                f"{reading.label.icon} {reading.text}"
+                for reading in seen.readings
+            ),
+        ]
+        for seen in health.compare(decks, benchmark)
+    ]
     for key, name, _ in SPENT:
         lines.append(
             [

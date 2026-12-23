@@ -428,7 +428,6 @@ def check_plan() -> int:
                 ),
             ),
         ]
-    empty_hand = next(sign for sign in health.SIGNS if sign.key == "empty_t8")
     entries: list[classify.Entry] = [
         {"name": "Forest", "kind": "land", "mv": 0},
         {"name": "Temple of Plenty", "kind": "land", "mv": 0, "tapped": True},
@@ -446,11 +445,11 @@ def check_plan() -> int:
     benchmark = support.game_stats(0.3)
     checks += [
         ("same as the benchmark is healthy",
-         health.status(empty_hand, 0.3, 0.3) == health.HEALTHY),
+         judged("empty_t8", 0.3, 0.3).yours.status == health.HEALTHY),
         ("a little worse is worth a look",
-         health.status(empty_hand, 0.4, 0.3) == health.WATCH),
+         judged("empty_t8", 0.4, 0.3).yours.status == health.WATCH),
         ("much worse needs work",
-         health.status(empty_hand, 0.6, 0.3) == health.WORK),
+         judged("empty_t8", 0.6, 0.3).yours.status == health.WORK),
         ("no shortfall at the benchmark",
          health.shortfall(benchmark, benchmark) == 0.0),
         ("a land cut names the basic",
@@ -567,7 +566,7 @@ def check_trade_offs() -> int:
             "more early turns with nothing cast (11% to 13%, green to "
             "yellow)"]),
         ("the most room is in the sign furthest from yellow",
-         room is not None and room.key == "stuck_t4"),
+         room is not None and room.sign.key == "stuck_t4"),
         ("no room at the edge of yellow",
          trade_offs.roomiest(tight, benchmark) is None),
         ("a small share has a decimal",
@@ -579,6 +578,20 @@ def check_trade_offs() -> int:
          not plan.gets_stuck(big, after, before)),
     ]  # fmt: skip
     return support.tally("trade-offs", checks + _margins_in_readme())
+
+
+def judged(key: str, value: float, benchmark: float) -> health.Comparison:
+    """Judges one vital sign of a made-up deck.
+
+    Args:
+        key: Which vital sign.
+        value: The deck's number for it.
+        benchmark: The benchmark deck's.
+    """
+    signs = health.compare(
+        [support.game_stats(value)], support.game_stats(benchmark)
+    )
+    return next(seen for seen in signs if seen.sign.key == key)
 
 
 def budget_stats(need: float, had: float, empty: float) -> sim_rows.GameStats:

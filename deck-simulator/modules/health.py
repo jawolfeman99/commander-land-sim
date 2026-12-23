@@ -20,21 +20,39 @@ what each one gains and gives up.
 
 Typical use:
 
-    status = health.status(sign, yours[sign.key], benchmark[sign.key])
-    words = health.show(sign, yours[sign.key])
+    for seen in health.compare([yours, changed], benchmark):
+        for reading in seen.readings:
+            print(seen.sign.name, reading.text, reading.label.color)
 """
 
 import dataclasses
-from typing import Literal
+from collections.abc import Sequence
+from typing import Literal, NamedTuple
 
 from modules import sim_rows
 
-# A vital sign's status, each shown with its icon and word.
+# A vital sign's status.
 HEALTHY, WATCH, WORK = "healthy", "watch", "work"
-STATUS_LABELS = {
-    HEALTHY: ("\u2713", "Healthy"),
-    WATCH: ("!", "Worth a look"),
-    WORK: ("\u2715", "Needs work"),
+
+
+class Label(NamedTuple):
+    """How the pages show a status.
+
+    Attributes:
+        icon: Shown beside its number.
+        word: What it's called.
+        color: The color it's drawn in, for sentences.
+    """
+
+    icon: str
+    word: str
+    color: str
+
+
+LABELS = {
+    HEALTHY: Label("\u2713", "Healthy", "green"),
+    WATCH: Label("!", "Worth a look", "yellow"),
+    WORK: Label("\u2715", "Needs work", "red"),
 }
 
 
@@ -166,14 +184,6 @@ SIGNS = [
 ]
 
 
-def status(sign: Sign, yours: float, benchmark: float) -> str:
-    """Says whether a vital sign is healthy, worth a look or needs work."""
-    worse = yours - benchmark
-    if worse <= sign.healthy:
-        return HEALTHY
-    return WATCH if worse <= sign.watch else WORK
-
-
 def shortfall(
     result: sim_rows.GameStats, benchmark: sim_rows.GameStats
 ) -> float:
@@ -203,31 +213,108 @@ def show(sign: Sign, value: float) -> str:
     return f"{value:.1f} {sign.unit}"
 
 
-def statuses(
-    yours: sim_rows.GameStats, benchmark: sim_rows.GameStats
-) -> list[tuple[Sign, str]]:
-    """Returns each vital sign with its status."""
+@dataclasses.dataclass(frozen=True)
+class Reading:
+    """One deck's number for a vital sign, ready to show.
+
+    Attributes:
+        value: The number itself.
+        text: The number as the page writes it, such as "turn 4.8".
+        status: HEALTHY, WATCH or WORK.
+    """
+
+    value: float
+    text: str
+    status: str
+
+    @property
+    def label(self) -> Label:
+        """The status's icon, word and color."""
+        return LABELS[self.status]
+
+
+@dataclasses.dataclass(frozen=True)
+class Comparison:
+    """A vital sign of decks shown together, next to the benchmark deck's.
+
+    Attributes:
+        sign: The vital sign.
+        readings: Each deck's number, in the order they were given.
+        benchmark: The benchmark deck's number.
+        green_to: The highest number that's still healthy.
+        red_past: The highest number that only needs a look.
+    """
+
+    sign: Sign
+    readings: tuple[Reading, ...]
+    benchmark: float
+    green_to: float
+    red_past: float
+
+    @property
+    def yours(self) -> Reading:
+        """The first deck's number: your deck, as it is now."""
+        return self.readings[0]
+
+    def show(self, value: float) -> str:
+        """Formats another number to go beside these, such as a limit."""
+        return show(self.sign, value)
+
+    def says(self, pair: bool = False) -> str:
+        """Says your deck's number as a sentence.
+
+        Args:
+            pair: Whether the deck has two commanders; their turn is then the
+                turn both are out.
+        """
+        sentence = self.sign.says
+        if pair and self.sign.key == "cmdr_turn":
+            sentence = "Both your commanders are out by {}, on average."
+        return sentence.format(self.yours.text)
+
+
+def compare(
+    decks: Sequence[sim_rows.GameStats], benchmark: sim_rows.GameStats
+) -> list[Comparison]:
+    """Judges every vital sign of some decks against the benchmark deck's.
+
+    This is the only place that gives a number its color, and it writes the
+    number too, so the two always agree on the page.
+
+    Args:
+        decks: How each deck plays, yours first.
+        benchmark: How the benchmark deck plays.
+    """
     return [
-        (sign, status(sign, yours[sign.key], benchmark[sign.key]))
+        _compare(sign, [deck[sign.key] for deck in decks], benchmark[sign.key])
         for sign in SIGNS
     ]
+
+
+def _compare(
+    sign: Sign, values: Sequence[float], benchmark: float
+) -> Comparison:
+    """Judges one vital sign's values (see compare)."""
+    green_to, red_past = benchmark + sign.healthy, benchmark + sign.watch
+
+    def read(value: float) -> Reading:
+        """Judges one deck's value."""
+        worse = value - benchmark
+        if worse <= sign.healthy:
+            status = HEALTHY
+        else:
+            status = WATCH if worse <= sign.watch else WORK
+        return Reading(value, show(sign, value), status)
+
+    return Comparison(
+        sign=sign,
+        readings=tuple(read(value) for value in values),
+        benchmark=benchmark,
+        green_to=green_to,
+        red_past=red_past,
+    )
 
 
 def measured(sign: Sign) -> str:
     """Names a vital sign with what its number counts, for a table."""
     return f"{sign.name}: {sign.measure[0].lower()}{sign.measure[1:]}"
-
-
-def says(sign: Sign, value: float, pair: bool = False) -> str:
-    """Says your deck's number for a vital sign as a sentence.
-
-    Args:
-        sign: The vital sign.
-        value: Your deck's number.
-        pair: Whether the deck has two commanders; their turn is then the
-            turn both are out.
-    """
-    sentence = sign.says
-    if pair and sign.key == "cmdr_turn":
-        sentence = "Both your commanders are out by {}, on average."
-    return sentence.format(show(sign, value))

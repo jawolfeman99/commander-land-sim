@@ -196,8 +196,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     )
     best = tried[:SHOWN]
     healthy = sum(
-        status == health.HEALTHY
-        for _, status in health.statuses(yours, standard)
+        seen.yours.status == health.HEALTHY
+        for seen in health.compare([yours], standard)
     )
     return question.Answer(
         f"your deck: {healthy} of {len(health.SIGNS)} vital signs healthy "
@@ -298,17 +298,17 @@ def section(found: deck_results.DeckResults) -> list[str]:
         "<h3>What the plan does</h3>",
     ]
     after = best["result"]
-    table_rows = []
-    for sign in health.SIGNS:
-        cells = [health.measured(sign)]
-        for values in (yours, after):
-            status = health.status(sign, values[sign.key], benchmark[sign.key])
-            icon, word = health.STATUS_LABELS[status]
-            cells.append(
-                f"{health.show(sign, values[sign.key])} ({icon} {word})"
-            )
-        cells.append(health.show(sign, benchmark[sign.key]))
-        table_rows.append(cells)
+    table_rows = [
+        [
+            health.measured(seen.sign),
+            *(
+                f"{reading.text} ({reading.label.icon} {reading.label.word})"
+                for reading in seen.readings
+            ),
+            seen.show(seen.benchmark),
+        ]
+        for seen in health.compare([yours, after], benchmark)
+    ]
     table_rows.append(
         [
             "Mana spent by turn 8 (higher is better)",
@@ -359,8 +359,8 @@ def _size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
 
 def _no_plan(details: Details, checked: rule_check.RuleCheck) -> str:
     """Says why no plan is recommended."""
-    signs = health.statuses(details["yours"], details["standard"])
-    if all(status == health.HEALTHY for _, status in signs):
+    signs = health.compare([details["yours"]], details["standard"])
+    if all(seen.yours.status == health.HEALTHY for seen in signs):
         nothing = "Nothing else" if checked.extra else "Nothing"
         return (
             f"<p>{nothing}: every vital sign is healthy. Of "
