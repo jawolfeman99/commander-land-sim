@@ -61,8 +61,17 @@ Full experiment runs take minutes and use every core (`multiprocessing.Pool`), s
 - **The simulator stays in `deck-simulator/`.** Outside it, the project is the original's, except opt-in options in the
   episode sims, the random-search research (`data_random_search/`, `random_search_check.md`), `.gitattributes`,
   `.github/` and this file. Keep it that way: a change out there only if the simulator can't work without it.
-- **One feature per commit**, with its tests, its new expected results and its line in the guides. If a change to one
-  question or page needs edits in many files, something has two homes: fix that first, in a commit of its own.
+- **The cleanest fix, not the quickest.** Before editing, find the one file the change belongs in ("Where to make a
+  change" in `ARCHITECTURE.md`). A feature should take one code file, plus its test, its expected results and its line
+  in the guides. If the same edit is needed in a second code file, the fact has two homes: give it one first, in a
+  commit of its own that changes no output, then make the change there. Never get around that by copying a step into
+  each caller or passing a new argument through them. A second file is fine when it has its own part in the change (a
+  rule, and the page that shows it). If a change still isn't clean, say so before offering to commit it.
+- **Easy to debug.** One function works out a result and hands it back finished, in a named type (`health.Comparison`
+  has each number's text and color), so callers only show it. Work out a number, a limit or a rule once: two ways to
+  get it will disagree one day. Keep every decision traceable: a card's with `--explain`, a number's in `data/`. Every
+  fix has a test that fails without it.
+- **One feature per commit**, with its tests, its new expected results and its line in the guides.
 - **Refactors keep the numbers.** A change to the code's shape must not change any output. Record the scripts' output
   with fixed seeds before (`check.py`, `analyze.py` on the test decks, `sisko.py deck --json`) and compare after. A
   sim's results only change in a commit that says so.
