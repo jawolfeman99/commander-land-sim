@@ -89,28 +89,23 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
     for, green ramp in a green deck.
     """
     deck = run.deck
-    spells = {cost: n for cost, n in (run.spell_curve or {}).items() if n}
     ramp = {kind: n for kind, n in run.ramp_counts(sim).items() if n}
     ramp.pop(sim.SOL, None)
     cuts: dict[str, card_changes.Cut] = {}
-    # The engine's tapped lands and fetches are separate groups; a land cut
-    # takes a plain untapped land.
-    if deck["lands"] > deck["tapped"] + deck["fetches"]:
+    if card_changes.plain_lands(deck) > 0:
         cuts["land"] = {"what": "land"}
     if deck["tapped"] >= PAIR:
         cuts["tapped"] = {"what": "tapped"}
     if ramp:
         kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))
         cuts["ramp"] = {"what": "ramp", "kind": kind}
-    if spells:
-        by_count = sorted(spells, key=lambda mv: (-spells[mv], mv))
-        cuts["common"] = {"what": "spell", "cost": by_count[0]}
-        cheap = [mv for mv in by_count if mv <= card_changes.CHEAP]
-        if cheap:
-            cuts["cheap"] = {"what": "spell", "cost": cheap[0]}
-        priciest = max(spells)
-        if priciest >= card_changes.PRICEY:
-            cuts["priciest"] = {"what": "spell", "cost": priciest}
+    for name, costs in (
+        ("common", card_changes.common_costs(deck["curve"])),
+        ("cheap", card_changes.cheap_costs(deck["curve"])),
+        ("priciest", card_changes.pricey_costs(deck["curve"])),
+    ):
+        if costs:
+            cuts[name] = {"what": "spell", "cost": costs[0]}
     green = "G" in (deck.get("colors") or "")
     pairs: list[tuple[str, card_changes.AddKind]] = [
         ("land", "draw2"),

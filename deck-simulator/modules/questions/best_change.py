@@ -68,13 +68,11 @@ def cuts(run: sim_run.SimRun) -> list[tuple[str, card_changes.Cut]]:
     """
     deck = run.deck
     found: list[tuple[str, card_changes.Cut]] = []
-    if deck["lands"] > deck["tapped"] + deck["fetches"]:
+    if card_changes.plain_lands(deck) > 0:
         found.append(("a land", {"what": "land"}))
-    curve = run.spell_curve or {}
-    spells = {cost: count for cost, count in curve.items() if count}
-    if spells:
-        priciest = max(spells)
-        common = max(spells, key=lambda mv: (spells[mv], -mv))
+    costs = card_changes.common_costs(deck["curve"])
+    if costs:
+        common, priciest = costs[0], max(costs)
         found.append(
             (
                 f"your priciest spell ({priciest} mana)",

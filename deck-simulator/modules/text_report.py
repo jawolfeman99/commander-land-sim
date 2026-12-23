@@ -239,7 +239,6 @@ def log_sorting(
 
 def _counts(deck: classify.Profile) -> list[str]:
     """Returns the deck's makeup, a line for each part of it."""
-    other = deck["cards"] - deck["lands"] - deck["ramp"] - deck["draw"]
     parts = [
         (
             "Lands",
@@ -251,7 +250,7 @@ def _counts(deck: classify.Profile) -> list[str]:
         ("Card draw", deck["draw"], "draw spells and draw engines"),
         (
             "Other spells",
-            other,
+            classify.other_spells(deck),
             f"all nonland cards cost {deck['avg']:.2f} mana on average",
         ),
     ]

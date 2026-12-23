@@ -132,6 +132,38 @@ RAMP_NAMES = {
 SHOWN_NAMES = 6
 
 
+def plain_lands(deck: classify.Profile) -> int:
+    """Counts the lands a swap may cut: untapped ones that don't fetch.
+
+    The engine deals the tapped lands and the fetches as groups of their own,
+    so a deck needs at least as many lands as both.
+    """
+    return deck["lands"] - deck["tapped"] - deck["fetches"]
+
+
+def common_costs(curve: dict[int, int]) -> list[int]:
+    """Returns what a deck's spells cost, its most common cost first.
+
+    On a tie the cheaper one goes first.
+
+    Args:
+        curve: The deck's other spells, {mana value: count}.
+    """
+    spells = {cost: count for cost, count in curve.items() if count}
+    return sorted(spells, key=lambda cost: (-spells[cost], cost))
+
+
+def cheap_costs(curve: dict[int, int]) -> list[int]:
+    """Returns the costs up to CHEAP, the deck's most common first."""
+    return [cost for cost in common_costs(curve) if cost <= CHEAP]
+
+
+def pricey_costs(curve: dict[int, int]) -> list[int]:
+    """Returns the costs from PRICEY up, the priciest first."""
+    pricey = [cost for cost in common_costs(curve) if cost >= PRICEY]
+    return sorted(pricey, reverse=True)
+
+
 def changes(
     run: sim_run.SimRun, sim: sim_run.SimModule, steps: list[Step]
 ) -> whole_deck.Changes | None:
@@ -144,7 +176,7 @@ def changes(
     """
     deck = run.deck
     lands, tapped = deck["lands"], deck["tapped"]
-    curve = dict(run.spell_curve or {})
+    curve = dict(deck["curve"])
     ramp, draw = run.ramp_counts(sim), run.draw_counts(sim)
     for step in steps:
         cut, add, count = step["cut"], step["add"], step["count"]
@@ -167,12 +199,9 @@ def changes(
             ramp[add] += count
         else:
             draw[add] += count
-    too_few = (
-        min([*curve.values(), *ramp.values(), 0]) < 0
-        or tapped < 0
-        or lands < tapped + deck["fetches"]
-    )
-    if too_few:
+    # What's left of each group a step can cut from.
+    plain = plain_lands({**deck, "lands": lands, "tapped": tapped})
+    if min([*curve.values(), *ramp.values(), tapped, plain]) < 0:
         return None
     return {
         "lands": lands,

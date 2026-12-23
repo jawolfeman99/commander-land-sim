@@ -9,6 +9,7 @@ from typing import TypedDict
 
 from modules import (
     advice,
+    card_changes,
     charts,
     classify,
     deck_results,
@@ -47,15 +48,12 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """
     deck = run.deck
     sim = run.load("curve", "curve")
-    spells = dict(run.spell_curve or {})
-    cost = max(spells, key=lambda mv: (spells[mv], -mv))
+    cost = card_changes.common_costs(deck["curve"])[0]
     by_land_count = {}
     for change in range(-SWEEP, SWEEP + 1):
-        changed = dict(spells)
+        changed = dict(deck["curve"])
         changed[cost] -= change
-        too_few_lands = deck["lands"] + change <= (
-            deck["tapped"] + deck["fetches"]
-        )
+        too_few_lands = card_changes.plain_lands(deck) + change <= 0
         # The deck as it is always plays, whatever its lands.
         if changed[cost] < 0 or (change and too_few_lands):
             continue

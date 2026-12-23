@@ -9,7 +9,7 @@ on the sims page.
 
 from typing import TypedDict
 
-from modules import question, sim_rows, sim_run, sim_tables
+from modules import card_changes, question, sim_rows, sim_run, sim_tables
 
 
 class Details(TypedDict):
@@ -36,8 +36,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             curve[3] = curve.get(3, 0) + 1
         elif land_count > deck["lands"]:
             # The new land replaces your priciest spell.
-            priciest = max(cost for cost, count in curve.items() if count)
-            curve[priciest] -= 1
+            curve[max(card_changes.common_costs(curve))] -= 1
         by_land_count[land_count] = sim.deck_test(
             lands=land_count,
             ramp=run.ramp_counts(sim),

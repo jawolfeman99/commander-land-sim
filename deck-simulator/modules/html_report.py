@@ -266,8 +266,6 @@ def _spells_line(found: deck_results.DeckResults) -> list[str]:
 def _deck_line(found: deck_results.DeckResults) -> list[str]:
     """Returns one line on what the deck is made of, commander included."""
     profile, checked = found.profile, found.checked
-    other = profile["cards"] - profile["lands"] - profile["ramp"]
-    other -= profile["draw"]
     colors = wording.join_words(
         [deck_colors.COLOR_NAMES[color] for color in profile.get("colors", "")]
     )
@@ -276,7 +274,7 @@ def _deck_line(found: deck_results.DeckResults) -> list[str]:
         wording.plural(profile["lands"], "land"),
         f"{profile['ramp']} ramp",
         f"{profile['draw']} card draw",
-        wording.plural(other, "other spell"),
+        wording.plural(classify.other_spells(profile), "other spell"),
     ]
     if "fitted_from" in profile:
         # Scaled for the sims: the kinds add up to their 99, not to the list.
@@ -713,22 +711,18 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
     profile = found.profile
     whole = your_deck.QUESTION.details_in(found.by_folder)
     kinds = ["Lands", "Ramp", "Card draw", "Other spells"]
-    other = profile["cards"] - profile["lands"] - profile["ramp"]
-    other -= profile["draw"]
-    yours = [profile["lands"], profile["ramp"], profile["draw"], other]
+    yours = [
+        profile["lands"],
+        profile["ramp"],
+        profile["draw"],
+        classify.other_spells(profile),
+    ]
     parts = ["<h2>Your deck</h2>", '<div class="charts2">', "<div>"]
     parts.append("<h3>What it's made of</h3>")
     if whole:
         typical = whole["typical_deck"]
-        typical_counts = [
-            typical["lands"],
-            typical["ramp"],
-            typical["draw"],
-            deckfile.SIM_LIBRARY
-            - typical["lands"]
-            - typical["ramp"]
-            - typical["draw"],
-        ]
+        typical_counts = [typical["lands"], typical["ramp"], typical["draw"]]
+        typical_counts.append(deckfile.SIM_LIBRARY - sum(typical_counts))
         parts.append(
             charts.grouped_bars(
                 "Cards of each kind: your deck and the benchmark deck",

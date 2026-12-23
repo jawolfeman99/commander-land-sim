@@ -81,7 +81,6 @@ def describe(deck: classify.Profile) -> str:
     commander = (
         ", ".join(deck.get("commander_names") or []) or "no commander found"
     )
-    other_spells = deck["cards"] - deck["lands"] - deck["ramp"] - deck["draw"]
     assumed = "" if deck.get("commander_known", True) else ", assumed"
     return (
         f"{deck['lands']} lands ({deck['tapped']} enter tapped, "
@@ -90,7 +89,8 @@ def describe(deck: classify.Profile) -> str:
         f"ramp {deck['growth']}, Cultivates {deck['cult']}), {deck['draw']} "
         f"draw (cantrips {deck['cantrip']}, draw-twos {deck['draw2']}, "
         f"draw-threes {deck['draw3']}, engines {deck['engine']}, value "
-        f"creatures {deck['value']}), {other_spells} other spells, nonland "
+        f"creatures {deck['value']}), "
+        f"{classify.other_spells(deck)} other spells, nonland "
         f"average mana value {deck['avg']:.2f}. "
         + (
             f"Commanders: {commander} (mana values {classify.costs_text(deck)}"

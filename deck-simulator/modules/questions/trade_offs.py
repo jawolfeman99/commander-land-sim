@@ -84,13 +84,8 @@ def ways(curve: dict[int, int]) -> list[tuple[Way, list[card_changes.Step]]]:
     Args:
         curve: The deck's other spells, {mana value: count}.
     """
-    cheap = sorted(
-        (mv for mv in curve if mv <= card_changes.CHEAP),
-        key=lambda mv: (-curve[mv], mv),
-    )
-    pricey = sorted(
-        (mv for mv in curve if mv >= card_changes.PRICEY), reverse=True
-    )
+    cheap = card_changes.cheap_costs(curve)
+    pricey = card_changes.pricey_costs(curve)
     wanted: list[tuple[Way, list[int], card_changes.AddKind]] = [
         ("bigger", cheap, "big"),
         ("cheaper", pricey, "spell"),
@@ -139,7 +134,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
                 run, sim, card_changes.changes(run, sim, steps)
             ),
         }
-        for way, steps in ways(run.spell_curve or {})
+        for way, steps in ways(run.deck["curve"])
     ]
     first = played[0]
     return question.Answer(

@@ -370,6 +370,11 @@ def count_totals(deck: Profile) -> None:
     deck["draw"] = sum(deck[kind] for kind in DRAW_COUNTS)
 
 
+def other_spells(deck: Profile) -> int:
+    """Counts the cards that aren't lands, ramp or card draw."""
+    return sum(deck["curve"].values())
+
+
 def costs_text(deck: Profile) -> str:
     """Says what the commander costs: "5", or "3 and 5" for two."""
     costs = deck.get("commander_costs") or [deck["commander"]]
