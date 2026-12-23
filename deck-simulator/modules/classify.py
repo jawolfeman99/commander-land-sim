@@ -407,7 +407,7 @@ def not_modeled(
     for entry in entries:
         note = entry.get("not_modeled")
         if note and entry.get("too_cheap", False) == too_cheap:
-            groups.setdefault(note, []).append(entry["name"])
+            groups.setdefault(note, []).append(cardtext.called(entry))
     return groups
 
 

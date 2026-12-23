@@ -15,7 +15,14 @@ Typical use:
 
 from typing import Any, Literal, TypedDict
 
-from modules import classify, land_cards, sim_run, whole_deck, wording
+from modules import (
+    cardtext,
+    classify,
+    land_cards,
+    sim_run,
+    whole_deck,
+    wording,
+)
 
 # A spell this expensive or more is one a cheap spell can replace.
 PRICEY = 5
@@ -249,7 +256,7 @@ def _names(
     entries: list[dict[str, Any]], most: int | None = SHOWN_NAMES
 ) -> str:
     """Joins card names: "A, B and C", with "and N more" past most."""
-    names: list[str] = sorted({str(entry["name"]) for entry in entries})
+    names: list[str] = sorted({cardtext.called(entry) for entry in entries})
     if not names:
         return ""
     shown = names[:most]
@@ -322,12 +329,12 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
                 f"like least ({_names(ramp)})"
             )
         by_cost = sorted(
-            ramp, key=lambda e: (-int(e.get("mv") or 0), e["name"])
+            ramp, key=lambda e: (-int(e.get("mv") or 0), cardtext.called(e))
         )
         return (
             f"{wording.count_word(count)} of your {kind[1]}, the priciest "
             "first: "
-            + ", ".join(str(e["name"]) for e in by_cost[:SHOWN_NAMES])
+            + ", ".join(cardtext.called(e) for e in by_cost[:SHOWN_NAMES])
             + (" and more" if len(by_cost) > SHOWN_NAMES else "")
         )
     spells = [

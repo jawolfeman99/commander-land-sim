@@ -68,6 +68,7 @@ import webbrowser
 
 from modules import (
     cardsort,
+    cardtext,
     classify,
     commanders,
     console,
@@ -289,6 +290,10 @@ def check_rules(
             + [entry["name"] for entry in entries],
             lists,
             [cards[name]["name"] for name in companion],
+            {
+                card["name"]: cardtext.shown_name(card["name"], name)
+                for name, card in cards.items()
+            },
         )
     checked = rule_check.check(
         parsed,

@@ -63,6 +63,11 @@ class Line:
     entry: classify.Entry | None = None
     found: bool = True
 
+    @property
+    def called(self) -> str:
+        """Returns what to call the card in the report."""
+        return cardtext.shown_name(self.name, self.listed_as)
+
 
 @dataclasses.dataclass(frozen=True)
 class Group:
@@ -152,7 +157,9 @@ def build(
     order = [leads, COMPANION, *dict(TYPE_ORDER).values(), OTHER, NOT_FOUND]
     groups = [Group(title, held[title]) for title in order if held.get(title)]
     for group in groups[bool(commander) :]:
-        group.lines.sort(key=lambda card: (card.mana_value, card.name.lower()))
+        group.lines.sort(
+            key=lambda card: (card.mana_value, card.called.lower())
+        )
     return Decklist(groups, parsed.get("name", ""), parsed.get("url", ""))
 
 

@@ -13,6 +13,7 @@ from typing import Any
 
 from modules import (
     advice,
+    cardtext,
     classify,
     console,
     deckfile,
@@ -262,7 +263,7 @@ def _counts(deck: classify.Profile) -> list[str]:
 
 def _listing(entry: classify.Entry) -> str:
     """Returns one card as the report lists it: "Evolving Wilds (fetch)"."""
-    text: str = entry["name"]
+    text = cardtext.called(entry)
     text += f" x{entry['qty']}" if entry["qty"] > 1 else ""
     if entry["kind"] == "land" and entry["fetch"]:
         text += " (tapped, fetch)" if entry["tapped"] else " (fetch)"

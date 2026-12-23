@@ -379,10 +379,7 @@ def _search_one(
     query = urllib.parse.quote(f'"{exact}"')
     response = get_json(f"{API}/cards/search?q={query}&unique=cards")
     if response and response.get("total_cards") == 1:
-        card = slim(response["data"][0])
-        if card["name"].lower() != name.lower():
-            log(f"  {name!r} is read as {card['name']!r}")
-        cache[name] = card | {"fetched_at": today}
+        cache[name] = slim(response["data"][0]) | {"fetched_at": today}
         return
     if name in cache:
         log(f"  Scryfall no longer finds {name!r}: using the saved copy")

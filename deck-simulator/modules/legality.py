@@ -24,7 +24,7 @@ Typical use:
 
 import datetime
 import os
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from typing import Any, TypedDict
 
 import modules
@@ -213,7 +213,10 @@ def _log_changes(saved: Lists, fresh: Lists, log: scryfall.Log) -> None:
 
 
 def check(
-    names: Iterable[str], lists: Lists, companions: Iterable[str] = ()
+    names: Iterable[str],
+    lists: Lists,
+    companions: Iterable[str] = (),
+    called: Mapping[str, str] | None = None,
 ) -> Result:
     """Checks a deck against the banned and Game Changer lists.
 
@@ -223,10 +226,13 @@ def check(
         companions: Scryfall names of the companion(s) outside the deck. A
             banned card is banned there too, and BANNED_AS_COMPANION cards
             only there.
+        called: {Scryfall name: what to call it} for cards the deck's list
+            has under another name (cardtext.shown_name).
 
     Returns:
         What's banned, what's a Game Changer, and the bracket.
     """
+    called = called or {}
     banned_list = set(lists["banned"])
     changer_list = set(lists["game_changers"])
     companion_set = set(companions)
@@ -250,6 +256,10 @@ def check(
         if most is None
         or most_fast is None
         or (len(changers) <= most and len(fast) <= most_fast)
+    )
+    banned, banned_companion, changers, fast, both = (
+        [called.get(name, name) for name in found]
+        for found in (banned, banned_companion, changers, fast, both)
     )
     return {
         "banned": banned,

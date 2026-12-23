@@ -6,7 +6,19 @@ import json
 import os
 import tempfile
 
-from modules import cardsort, classify, deckfile, explain, notes, scryfall
+from modules import (
+    card_changes,
+    cardsort,
+    cardtext,
+    classify,
+    deckbuilding,
+    deckfile,
+    decklist,
+    explain,
+    legality,
+    notes,
+    scryfall,
+)
 from tests import card_rows, every_card
 from tests.checks import support
 
@@ -565,6 +577,87 @@ def check_overrides() -> int:
         if got != (kind, mana_value, tapped):
             results.fail(f"{spec!r}: got {got}")
     return results.finish(len(OVERRIDE_CASES))
+
+
+# (Scryfall's name, the list's, what the report calls the card).
+NAME_CASES = [
+    ("Sol Ring", "sol ring", "Sol Ring"),
+    (
+        "The Reaver Cleaver",
+        "Knuckles's Gloves",
+        "Knuckles's Gloves (The Reaver Cleaver)",
+    ),
+    # Only its front face, or spelled another way.
+    (
+        "Witch Enchanter // Witch-Blessed Meadow",
+        "Witch Enchanter",
+        "Witch Enchanter // Witch-Blessed Meadow",
+    ),
+    ("Fire // Ice", "Fire/Ice", "Fire // Ice"),
+    ("Éomer, King of Rohan", "Eomer King of Rohan",
+     "Éomer, King of Rohan"),
+    # Both sides of a reversible printing, which is read as its front.
+    ("Okaun, Eye of Chaos", "Okaun, Eye of Chaos // Okaun, Eye of Chaos",
+     "Okaun, Eye of Chaos"),
+]  # fmt: skip
+
+
+def check_names() -> int:
+    """Checks the report calls cards what their list does.
+
+    Sonic the Hedgehog's report said to keep The Reaver Cleaver, which the
+    list has as Knuckles's Gloves.
+    """
+    real, listed, shown = NAME_CASES[1]
+    checks = [
+        (f"{theirs!r} is called {called!r}",
+         cardtext.shown_name(name, theirs) == called)
+        for name, theirs, called in NAME_CASES
+    ]  # fmt: skip
+    legal = {"color_identity": ["R"], "commander_legal": "legal"}
+    boss = support.made_up_card("Boss", "Legendary Creature", 2, "") | legal
+    gloves = (
+        support.made_up_card(
+            real, "Artifact", 3, "Create that many Treasure tokens."
+        )
+        | legal
+        | {"commander_legal": "not_legal", "released_at": "2017-12-08"}
+    )
+    cards = {"Boss": boss | {"color_identity": ["G"]}, listed: gloves}
+    # Listed again by its real name, it's a second copy.
+    cards[real] = gloves
+    parsed = deckfile.parse(f"Commander\n1 Boss\n\nDeck\n1 {listed}\n1 {real}")
+    entries, _ = classify.build(parsed, cards, ["Boss"])
+    entry = entries[0]
+    line = (
+        decklist.build(parsed, cards, ["Boss"], [], entries).groups[1].lines[0]
+    )
+    lists: legality.Lists = {
+        "fetched": "", "banned": [], "game_changers": [real],
+    }  # fmt: skip
+    cut: card_changes.Cut = {"what": "ramp", "kind": entry["kind"]}
+    places = {
+        "the decklist": line.called,
+        "Card checks": classify.not_modeled([entry], False).popitem()[1][0],
+        "the plan": card_changes.cut_words(cut, 1, [entry]),
+        "a card outside your colors": deckbuilding.outside_colors(
+            [entry], cards, ["Boss"]
+        )[0],
+        "a second copy": deckbuilding.duplicates(entries, cards)[0][0],
+        "a card that's never legal": deckbuilding.not_legal([listed], cards)[0],
+        "a card not out yet": deckbuilding.unreleased(
+            [listed], cards, "2017-12-01"
+        )[0][0],
+        "a Game Changer": legality.check(
+            [real], lists, called={real: cardtext.called(entry)}
+        )["game_changers"][0],
+    }
+    checks += [
+        (f"{place}: {name}", name.startswith(shown))
+        for place, name in places.items()
+    ]
+    checks.append(("its link is to the real card", line.name == real))
+    return support.tally("names", checks)
 
 
 def check_few_basics() -> int:

@@ -67,6 +67,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "links": lists.check_links,
     "staging": lists.check_staging,
     "paste": lists.check_paste_enter,
+    "names": cards.check_names,
     "basics": cards.check_few_basics,
     "run": program.check_run,
     "failures": program.check_failure_paths,

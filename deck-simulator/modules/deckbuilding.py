@@ -278,11 +278,13 @@ def unreleased(
         today: The date as YYYY-MM-DD; today's date if not given.
 
     Returns:
-        [[Scryfall name, release date]], sorted by name.
+        [[what to call it, release date]], sorted by name.
     """
     today = today or datetime.date.today().isoformat()
     found = {
-        cards[name]["name"]: cards[name]["released_at"]
+        cardtext.shown_name(cards[name]["name"], name): cards[name][
+            "released_at"
+        ]
         for name in names
         if name in cards
         and cards[name].get("commander_legal") == "not_legal"
@@ -302,19 +304,16 @@ def not_legal(
     (see unreleased).
 
     Returns:
-        Their Scryfall names, sorted.
+        What to call them, sorted.
     """
     names = list(names)
     upcoming = {name for name, _ in unreleased(names, cards, today)}
-    return sorted(
-        {
-            cards[name]["name"]
-            for name in names
-            if name in cards
-            and cards[name].get("commander_legal") == "not_legal"
-            and cards[name]["name"] not in upcoming
-        }
-    )
+    never = {
+        cardtext.shown_name(cards[name]["name"], name)
+        for name in names
+        if name in cards and cards[name].get("commander_legal") == "not_legal"
+    }
+    return sorted(never - upcoming)
 
 
 def commander_copies(name: str, parsed: deckfile.ParsedList | None) -> int:
@@ -355,13 +354,18 @@ def duplicates(
             leaves out of entries.
 
     Returns:
-        [(name, copies, copies allowed)], sorted by name.
+        [(what to call it, copies, copies allowed)], sorted by name.
     """
     totals: dict[str, int] = {}
     card_of: dict[str, Card] = {}
+    called: dict[str, str] = {}
     for entry in entries:
-        totals[entry["name"]] = totals.get(entry["name"], 0) + entry["qty"]
-        card_of[entry["name"]] = cards[entry["listed_as"]]
+        real = entry["name"]
+        totals[real] = totals.get(real, 0) + entry["qty"]
+        card_of[real] = cards[entry["listed_as"]]
+        # Listed under both its names, it's called by both.
+        if called.get(real, real) == real:
+            called[real] = cardtext.called(entry)
     for name in commander:
         if name not in cards:
             continue
@@ -372,8 +376,8 @@ def duplicates(
     for name, copies in sorted(totals.items()):
         allowed = copies_allowed(card_of[name])
         if allowed is not None and copies > allowed:
-            found.append((name, copies, allowed))
-    return found
+            found.append((called.get(name, name), copies, allowed))
+    return sorted(found)
 
 
 def outside_colors(
@@ -394,7 +398,7 @@ def outside_colors(
         rules: The commander's deck rules, if already read.
 
     Returns:
-        The Scryfall names of the cards outside the colors.
+        What to call the cards outside the colors.
     """
     allowed: set[str] = set()
     for name in commander:
@@ -451,4 +455,4 @@ def outside_colors(
                 and set(entry["card_colors"]) <= allowed | chosen
             )
         ]
-    return [entry["name"] for entry in outside]
+    return [cardtext.called(entry) for entry in outside]

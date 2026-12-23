@@ -83,7 +83,7 @@ and which opening hands to keep, with a glossary at the end. Links at the top le
 | File | What's in it |
 |---|---|
 | `report.html` | Start here. |
-| `decklist.html` | Your deck by card type (commander, planeswalkers, creatures...), then how the sims count each card and why. Click a card to see it on Scryfall. |
+| `decklist.html` | Your deck by card type (commander, planeswalkers, creatures...), then how the sims count each card and why. Click a card to see it on Scryfall. A card that also goes by another name shows both: "Knuckles's Gloves (The Reaver Cleaver)". |
 | `sims.html` | Every question the sims answered: the verdict, then its numbers in a table. |
 | `decklist.txt`, `report.txt` | The same deck and answers as plain text. `decklist.txt` can be checked again. |
 | `data/` | The raw numbers for spreadsheets (`classification.csv`, `sims.csv`) and programs (`deck.json`, `sims.json`), a pasted or linked list as it came, with its printings and sideboard, and `errors.txt` if a sim failed. |

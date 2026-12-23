@@ -20,7 +20,7 @@ Typical use:
 import re
 from typing import Any
 
-from modules import scryfall
+from modules import scryfall, wording
 
 Card = scryfall.Card
 
@@ -202,6 +202,34 @@ def mana_made(text: str) -> int:
         amounts = counts(rf"^({COUNT}) mana\b", clause)
         most = max(most, symbols, *amounts)
     return most
+
+
+def shown_name(name: str, listed_as: str) -> str:
+    """Returns what to call a card in the report.
+
+    Some printings go by another name: Knuckles's Gloves is The Reaver
+    Cleaver. Whoever reads the report looks for the name in their list, so it
+    comes first: "Knuckles's Gloves (The Reaver Cleaver)". A list that has
+    only a card's front face, or spells it its own way (Fire/Ice, Lim-Dul's
+    Vault), isn't calling it something else.
+
+    Args:
+        name: Scryfall's name.
+        listed_as: The name in the list.
+    """
+    real, listed = (
+        re.sub(r"[^a-z0-9]+", "", wording.without_accents(text).lower())
+        for text in (name, listed_as)
+    )
+    if listed in real or real in listed:
+        return name
+    return f"{listed_as} ({name})"
+
+
+def called(entry: Entry) -> str:
+    """Returns what to call a sorted card in the report (see shown_name)."""
+    name = str(entry["name"])
+    return shown_name(name, entry.get("listed_as", name))
 
 
 def text_of(card: Card) -> str:

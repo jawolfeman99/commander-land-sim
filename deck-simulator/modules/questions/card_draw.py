@@ -11,6 +11,7 @@ from typing import TypedDict
 
 from modules import (
     advice,
+    cardtext,
     charts,
     classify,
     deck_results,
@@ -130,7 +131,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
 def _pricey_draw(entries: list[classify.Entry]) -> list[str]:
     """Returns the note that some card draw costs more than the sims charge."""
     pricey = [
-        str(entry["name"])
+        cardtext.called(entry)
         for entry in entries
         if entry.get("kind") in notes.SIM_DRAW and entry.get("too_cheap")
     ]

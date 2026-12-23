@@ -126,7 +126,7 @@ def _checked(found: deck_results.DeckResults) -> str:
 
 def _card(line: decklist.Line) -> str:
     """Returns a card's name, linked to its page on Scryfall."""
-    name = html.escape(line.name)
+    name = html.escape(line.called)
     if not line.found:
         return name
     page = html.escape(scryfall.card_page(line.name))
@@ -183,7 +183,7 @@ def _by_kind(deck: decklist.Decklist) -> list[str]:
         if not lines:
             continue
         count = sum(line.count for line in lines)
-        lines.sort(key=lambda line: (line.mana_value, line.name.lower()))
+        lines.sort(key=lambda line: (line.mana_value, line.called.lower()))
         rows = [
             [
                 page_shell.Html(
