@@ -37,16 +37,13 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         elif land_count > deck["lands"]:
             # The new land replaces your priciest spell.
             curve[max(card_changes.common_costs(curve))] -= 1
-        by_land_count[land_count] = sim.deck_test(
-            lands=land_count,
-            ramp=run.ramp_counts(sim),
-            draw=run.draw_counts(sim),
-            commander=deck["commander"],
-            games=run.games,
-            curve=curve,
-            random_search=True,
-            cmdr_ability=run.cmdr_ability,
-        )
+        settings = run.deck_settings() | {
+            "lands": land_count,
+            "ramp": run.ramp_counts(sim),
+            "draw": run.draw_counts(sim),
+            "curve": curve,
+        }
+        by_land_count[land_count] = sim.deck_test(**settings)
     return question.Answer(
         "  ".join(
             f"{land_count} lands: spent T1-8 "

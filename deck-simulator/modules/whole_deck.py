@@ -76,21 +76,15 @@ def play(
         How the deck plays.
     """
     deck = run.deck
-    options: dict[str, Any] = {
-        "lands": deck["lands"],
+    settings = run.deck_settings() | {
         "ramp": run.ramp_counts(sim),
         "draw": run.draw_counts(sim),
-        "curve": run.spell_curve,
-        "commander": deck["commander"],
-        "games": run.games,
         "tapped": deck["tapped"],
         "fetches": deck["fetches"],
-        "random_search": True,
-        "cmdr_ability": run.cmdr_ability,
         "mana_budget": True,
     }
-    options.update(changes or {})
-    return _stats(sim.deck_test(**options))
+    settings.update(changes or {})
+    return _stats(sim.deck_test(**settings))
 
 
 def _stats(result: dict[str, Any]) -> sim_rows.GameStats:
@@ -110,15 +104,12 @@ def play_typical(
     run: sim_run.SimRun, sim: sim_run.SimModule
 ) -> sim_rows.GameStats:
     """Plays the videos' typical deck with your commander, same shuffles."""
-    return _stats(
-        sim.deck_test(
-            lands=TYPICAL["lands"],
-            ramp=sim.ramp_mix(TYPICAL["ramp"]),
-            draw=sim.draw_mix(TYPICAL["draw"]),
-            commander=run.deck["commander"],
-            games=run.games,
-            random_search=True,
-            cmdr_ability=run.cmdr_ability,
-            mana_budget=True,
-        )
-    )
+    settings = run.deck_settings() | {
+        "lands": TYPICAL["lands"],
+        "ramp": sim.ramp_mix(TYPICAL["ramp"]),
+        "draw": sim.draw_mix(TYPICAL["draw"]),
+        # The videos' own spells, not yours.
+        "curve": None,
+        "mana_budget": True,
+    }
+    return _stats(sim.deck_test(**settings))

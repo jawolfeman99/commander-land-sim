@@ -37,18 +37,16 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     colors, main = lands["colors"], lands["main"]
     missing = "".join(color for color in colors if color != main)
     cost = deck_colors.commander_cost(deck)
+    settings = run.mix_settings()
+    # The sims with real colors don't play what a commander does.
+    del settings["cmdr_ability"]
     result = sim.hand_test(
         lands=(main,) * HAND[0],
-        deck_lands=deck["lands"],
-        ramp=run.mix_ramp,
-        draw=run.mix_draw,
-        avg=deck["avg"],
-        commander=deck["commander"],
         colors=colors,
         duals=0,
         split=lands["split"],
         land_list=lands["land_list"],
-        games=run.games,
+        **settings,
         **cost,
     )
     keep, mulligan = result["keep"], result["mulligan"]

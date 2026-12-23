@@ -39,15 +39,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     deck = run.deck
     sim = run.load("ramp", "ramp")
     ramp = run.ramp_counts(sim)
-    settings = {
-        "lands": deck["lands"],
-        "draw": deck["draw"],
-        "commander": deck["commander"],
-        "games": run.games,
-        "random_search": True,
-        "curve": run.spell_curve,
-        "cmdr_ability": run.cmdr_ability,
-    }
+    settings = run.deck_settings() | {"draw": deck["draw"]}
     yours = sim.deck_test(ramp=ramp, **settings)
     half = sim.deck_test(
         ramp={kind: count // 2 for kind, count in ramp.items()}, **settings

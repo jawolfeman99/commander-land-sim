@@ -15,8 +15,9 @@ A new question starts as a file like this one, named after its folder:
 
     def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         sim = run.load("my-video", "mysim")
-        tapped = sim.deck_test(tapped=4, games=run.games)["spent_t1_t8"]
-        untapped = sim.deck_test(tapped=0, games=run.games)["spent_t1_t8"]
+        settings = run.deck_settings()
+        tapped = sim.deck_test(tapped=4, **settings)["spent_t1_t8"]
+        untapped = sim.deck_test(tapped=0, **settings)["spent_t1_t8"]
         return question.Answer(
             f"mana spent T1-8 {tapped:.1f} vs {untapped:.1f}",
             value=tapped - untapped,

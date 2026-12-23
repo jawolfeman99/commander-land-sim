@@ -90,7 +90,8 @@ Every card and rule passes from step to step as a typed dictionary or class, so 
 ## What the sims are told about your deck
 
 The videos' sims play a typical deck. To play yours, each takes options that are off unless `analyze.py` gives them, so
-the videos' own numbers never move:
+the videos' own numbers never move. The ones most of them share come from `deck_settings()` in `sim_run.py`, or
+`mix_settings()` for the opening hands:
 
 | About your deck | How the sims take it |
 |---|---|

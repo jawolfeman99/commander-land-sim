@@ -26,22 +26,12 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             "you have no lands that fetch a land: nothing to measure"
         )
     sim = run.load("bonus-04-deck-thinning", "thin")
-    ramp = sim.ramp_custom(
-        sol=deck["sol"],
-        rocks=deck["rocks"],
-        dorks=deck["dorks"],
-        growth=deck["growth"],
-        cult=deck["cult"],
-    )
-    settings = {
-        "lands": deck["lands"],
-        "ramp": ramp,
+    settings = run.deck_settings() | {
+        "ramp": run.ramp_counts(sim),
         "draw": deck["draw"],
-        "commander": deck["commander"],
-        "games": run.games,
-        "curve": run.spell_curve,
-        "cmdr_ability": run.cmdr_ability,
     }
+    # This video's sim always searches at random, so it doesn't ask.
+    del settings["random_search"]
     with_fetches = sim.deck_test(
         fetches=min(deck["fetches"], deck["lands"]), **settings
     )

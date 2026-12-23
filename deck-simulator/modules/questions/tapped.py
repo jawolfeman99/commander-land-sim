@@ -27,16 +27,10 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             "none of your lands enter tapped: nothing to measure"
         )
     sim = run.load("tapped", "tapped")
-    settings = {
-        "lands": deck["lands"],
+    settings = run.deck_settings() | {
         "ramp": run.mix_ramp,
         "draw": run.mix_draw,
         "avg": deck["avg"],
-        "curve": run.spell_curve,
-        "commander": deck["commander"],
-        "games": run.games,
-        "random_search": True,
-        "cmdr_ability": run.cmdr_ability,
     }
     with_tapped = sim.deck_test(
         tapped=min(deck["tapped"], deck["lands"]), **settings

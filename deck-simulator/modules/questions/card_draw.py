@@ -40,15 +40,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     deck = run.deck
     sim = run.load("card-draw", "draw")
     draw = run.draw_counts(sim)
-    settings = {
-        "lands": deck["lands"],
-        "ramp": run.ramp_counts(sim),
-        "commander": deck["commander"],
-        "games": run.games,
-        "curve": run.spell_curve,
-        "random_search": True,
-        "cmdr_ability": run.cmdr_ability,
-    }
+    settings = run.deck_settings() | {"ramp": run.ramp_counts(sim)}
     with_draw = sim.deck_test(draw=draw, **settings)
     # The draw cards' slots go to more of your other spells, not blanks.
     no_draw = sim.deck_test(draw=dict.fromkeys(draw, 0), **settings)

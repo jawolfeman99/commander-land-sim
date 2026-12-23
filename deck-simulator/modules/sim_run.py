@@ -13,8 +13,8 @@ same calls whatever their results are.
 Typical use:
 
     run = sim_run.new_run(profile, games=20000)
-    sim = run.load("ramp", "ramp")
-    sim.deck_test(lands=run.deck["lands"], games=run.games)
+    sim = run.load("tapped", "tapped")
+    sim.deck_test(tapped=run.deck["tapped"], **run.deck_settings())
 """
 
 import dataclasses
@@ -143,6 +143,23 @@ class SimRun:
             sim.DRAW3: deck["draw3"],
             sim.CANTRIP: deck["cantrip"],
             sim.VALUE: deck["value"],
+        }
+
+    def deck_settings(self) -> dict[str, Any]:
+        """Returns the settings shared by the sims that play your own deck.
+
+        A question adds your ramp and draw the way its sim takes them: by
+        kind (ramp_counts, draw_counts), or just how many.
+        """
+        return {
+            "lands": self.deck["lands"],
+            "curve": self.spell_curve,
+            "commander": self.deck["commander"],
+            "games": self.games,
+            # A search finds a random land, as in a real game. The older
+            # videos' sims take the next one in the library unless told.
+            "random_search": True,
+            "cmdr_ability": self.cmdr_ability,
         }
 
     def mix_settings(self) -> dict[str, Any]:

@@ -44,30 +44,27 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck until your commander is out."""
     deck = run.deck
     sim = run.load("bonus-01-turn3-commander", "t3cmdr")
-    ramp = sim.ramp_custom(
-        sol=deck["sol"],
-        dorks=deck["dorks"],
-        rocks=deck["rocks"],
-        growth=deck["growth"],
-        cult=deck["cult"],
-    )
-    result = sim.deck_test(
-        lands=deck["lands"],
-        ramp=ramp,
-        draw=deck["draw"],
-        commander=deck["commander"],
-        pips=deck["pips"],
-        colors=True,
-        games=run.games,
-        curve=run.spell_curve,
-        random_search=True,
+    settings = run.deck_settings() | {
+        # Not run.ramp_counts: it lists rocks before mana creatures, and the
+        # order the deck is built in decides the shuffles.
+        "ramp": sim.ramp_custom(
+            sol=deck["sol"],
+            dorks=deck["dorks"],
+            rocks=deck["rocks"],
+            growth=deck["growth"],
+            cult=deck["cult"],
+        ),
+        "draw": deck["draw"],
+        "pips": deck["pips"],
+        "colors": True,
         # Two commanders are cast one at a time; abilities aren't in it.
-        cmdr_ability=(
+        "cmdr_ability": (
             {"partner": run.cmdr_ability["partner"]}
             if run.cmdr_ability and "partner" in run.cmdr_ability
             else None
         ),
-    )
+    }
+    result = sim.deck_test(**settings)
     by_turn = "  ".join(
         f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (3, 4, 5, 6)
     )
