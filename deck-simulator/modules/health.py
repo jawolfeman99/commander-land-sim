@@ -149,7 +149,7 @@ SIGNS = [
         worse="your commander comes down later",
         percent=False,
         unit="turn",
-        fix="more cheap ramp (Sol Ring, 2-mana rocks, Llanowar Elves)",
+        fix="more cheap ramp (Sol Ring, 2-mana rocks)",
     ),
     Sign(
         key="empty_t8",

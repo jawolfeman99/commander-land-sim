@@ -320,6 +320,17 @@ def check_ramp() -> int:
                 and "0.0" not in said,
             )
         )
+    # Sonic the Hedgehog, who isn't green, was told to play Llanowar Elves.
+    one_color = {
+        name
+        for by_color in card_changes.EXAMPLES.values()
+        for color, names in by_color.items()
+        if color
+        for name in names
+    }
+    advised = " ".join(sign.fix for sign in health.SIGNS)
+    named = [name for name in one_color if name in advised]
+    checks.append((f"advice every deck can take: not {named}", not named))
     return support.tally("ramp", checks)
 
 

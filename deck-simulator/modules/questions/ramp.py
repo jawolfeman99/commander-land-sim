@@ -94,9 +94,8 @@ def _verdict(
         return advice.finding(
             advice.LOOK,
             "You have no ramp",
-            "Ramp (Sol Ring, mana rocks, mana creatures, Rampant Growth) "
-            "gives you extra mana early. Most Commander decks play 8-10 "
-            "pieces.",
+            "Ramp (Sol Ring, mana rocks and the like) gives you extra mana "
+            "early. Most Commander decks play 8-10 pieces.",
         )
     gain = yours["spent_t1_t8"] - half["spent_t1_t8"]
     sooner = half["cmdr_turn"] - yours["cmdr_turn"]
