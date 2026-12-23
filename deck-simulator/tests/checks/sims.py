@@ -128,6 +128,8 @@ def check_whole_deck() -> int:
         )[0]
 
     sweep = play("land-sweep")["answer"]
+    # One land that doesn't enter tapped or fetch.
+    one_plain = play("land-sweep", lands=36, tapped=30, fetches=5)["answer"]
     flooded = play(
         "best-change", 400, lands=50, tapped=0, fetches=0, curve={3: 35}
     )
@@ -148,6 +150,10 @@ def check_whole_deck() -> int:
             "every land tapped: the deck still plays",
             "12* lands"
             in play("land-sweep", lands=12, tapped=10, fetches=2)["answer"],
+        ),
+        (
+            f"the last land it can cut is cut, and no more: {one_plain}",
+            "35 lands" in one_plain and "34 lands" not in one_plain,
         ),
         (
             "no other spells: skipped",

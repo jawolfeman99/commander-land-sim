@@ -43,8 +43,8 @@ class Details(TypedDict):
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with each land count.
 
-    A change that would leave fewer spells of that cost than none, or fewer
-    lands than its tapped lands and fetches, is skipped.
+    A change that takes more spells of that cost, or more plain lands, than
+    the deck has is skipped.
     """
     deck = run.deck
     sim = run.load("curve", "curve")
@@ -53,7 +53,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     for change in range(-SWEEP, SWEEP + 1):
         changed = dict(deck["curve"])
         changed[cost] -= change
-        too_few_lands = card_changes.plain_lands(deck) + change <= 0
+        too_few_lands = card_changes.plain_lands(deck) + change < 0
         # The deck as it is always plays, whatever its lands.
         if changed[cost] < 0 or (change and too_few_lands):
             continue
