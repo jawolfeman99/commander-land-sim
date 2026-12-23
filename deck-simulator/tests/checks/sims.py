@@ -29,6 +29,7 @@ from modules import (
 )
 from modules.questions import (
     best_change,
+    bonus_01,
     landsim,
     plan,
     ramp,
@@ -515,6 +516,83 @@ def check_fixing() -> int:
         )
     )
     return support.tally("fixing", checks)
+
+
+def check_timing() -> int:
+    """Checks commander timing counts the colors your lands really make.
+
+    Sonic the Hedgehog's report said turn 3.8 and "colors counted", with every
+    land making every color. With his lands it's turn 4.2.
+    """
+    colors = {"colors": "WUR", "commander_pips": ["WUR"], "commander": 4}
+
+    def timed(**changes: Any) -> sim_rows.Rows:
+        """Asks both questions about when a changed deck's commander is out."""
+        deck = support.deck_profile(**colors | changes)
+        asked = ["bonus-01", "colors"][: 1 + (len(deck["colors"]) > 1)]
+        rows = run_sims.run_all(deck, 400, asked, lambda _: None, batches=1)
+        return {row["folder"]: row for row in rows}
+
+    basics = timed(land_colors={"W": 12, "U": 12, "R": 12})
+    perfect = timed(land_colors={"WUR": 36})
+    red = {"colors": "R", "commander_pips": ["RR"]}
+    mountains = timed(**red, land_colors={"R": 36})
+    wastes = timed(**red, land_colors={"R": 24, "": 12})
+    colorless = timed(colors="", commander_pips=[""], land_colors={"": 36})
+    turns = [
+        rows["bonus-01"]["details"]["turn"]
+        for rows in (perfect, basics, mountains, wastes, colorless)
+    ]
+    saying = [
+        bonus_01.QUESTION.verdict_in(rows) or {"text": ""}
+        for rows in (basics, colorless)
+    ]
+    whole = {
+        "yours": support.game_stats(4.0), "typical": support.game_stats(4.0),
+        "typical_deck": {"lands": 36, "ramp": 8, "draw": 10, "avg": 3.2},
+    }  # fmt: skip
+    row = basics["bonus-01"]
+    late = row["details"] | {"turn": 5.0, "by_turn": {4: 0.3}}
+    # The health check's turn 4.0 is another sim's: it isn't what decides.
+    fixes = [
+        bonus_01.QUESTION.verdict_in(
+            {
+                "bonus-01": row | {"details": late | {"perfect_turn": turn}},
+                "your-deck": row | {"folder": "your-deck", "details": whole},
+            }
+        )
+        or {"text": ""}
+        for turn in (4.7, 4.9)
+    ]
+    return support.tally(
+        "timing",
+        [
+            (f"one-color lands are later than perfect ones: {turns}",
+             turns[0] + 0.2 < turns[1]),
+            (f"colorless lands hold back a one-color deck: {turns}",
+             turns[2] + 0.05 < turns[3]),
+            (f"a colorless commander needs no colors: {turns}",
+             turns[4] < turns[3]),
+            (
+                "the colors question has the same turn",
+                basics["colors"]["details"]["yours"]["cmdr_turn"] == turns[1],
+            ),
+            (
+                "and the same one for perfect lands",
+                basics["colors"]["details"]["perfect"]["cmdr_turn"]
+                == basics["bonus-01"]["details"]["perfect_turn"],
+            ),
+            (f"it says it counts them: {saying[0]['text']}",
+             "the colors your lands make" in saying[0]["text"]),
+            (f"or not, with none: {saying[1]['text']}",
+             "color" not in saying[1]["text"]),
+            (f"held back by colors, fix the lands: {fixes[0]['text']}",
+             "Lands that make more of your colors" in fixes[0]["text"]),
+            (f"if not, play ramp: {fixes[1]['text']}",
+             "Lands that make" not in fixes[1]["text"]
+             and "ramp" in fixes[1]["text"]),
+        ],
+    )  # fmt: skip
 
 
 def check_missing_color() -> int:

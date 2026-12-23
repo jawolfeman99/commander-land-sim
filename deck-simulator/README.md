@@ -160,6 +160,9 @@ Under half a mana is good enough; over a full mana, more lands like Command Towe
 try. It counts your cards' and your commander's own colored costs, and every land as untapped (tapped lands have their
 own question).
 
+"Your commander" plays those same games, so its turn counts the colors your lands really make. The health check's
+"Commander on time" leaves colors out, for your deck and the benchmark deck alike, so it's usually a little sooner.
+
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If
 a new commander's rule isn't one it understands, it says so and skips the color and size checks instead of guessing.

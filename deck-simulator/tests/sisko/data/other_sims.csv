@@ -13,7 +13,7 @@ slow-hand,Three lands and nothing to cast before turn 4: keep?,keep: spent T1-8 
 solring,One land and Sol Ring: keep?,"keep: spent T1-8 25.7, stuck T4 22%; mulligan: 22.0, 3%",3.6946,"mana spent T1-8, keep minus mulligan",,
 tapped,What do your 7 tapped lands cost?,mana spent T1-6 15.5 vs 15.8 all untapped; commander turn 1.95 vs 1.92,-0.2849,"mana spent T1-6, your lands minus all untapped",,
 five-lands,Five lands and two spells: keep?,keep: spent T1-8 19.8; mulligan: 22.0,-2.2514,"mana spent T1-8, keep minus mulligan",,
-bonus-01,When does your 2-mana commander come down (colors counted)?,by T3: 100%  by T4: 100%  by T5: 100%  by T6: 100%; average turn 2.00,2.0019,average turn your commander comes down,,
+bonus-01,When does your 2-mana commander come down (colors counted)?,by T3: 99%  by T4: 99%  by T5: 100%  by T6: 100%; average turn 2.09,2.088,average turn your commander comes down,,
 bonus-04,Do your 3 land-fetching lands thin the deck enough to matter?,spells drawn T1-8 6.42 vs 6.39 without them,0.0293,"spells drawn T1-8, with your fetch lands minus without",,
 missing-color,"Three lands of one color, none of your other: keep?",skipped: your deck has fewer than 3 lands that make only your main color,,,,
 colors,Does your mana base fix your colors well enough?,"mana spent T1-8 21.8 vs 22.2 if every land made every color; commander turn 2.09 vs 2.00; all 5 colors by T4 92%; lands that make each color: W 21, U 16, B 15, R 16, G 20",-0.4209,"mana spent T1-8, your lands minus lands that make every color",,

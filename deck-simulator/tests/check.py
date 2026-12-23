@@ -75,6 +75,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "whole-deck": sims.check_whole_deck,
     "ramp": sims.check_ramp,
     "fixing": sims.check_fixing,
+    "timing": sims.check_timing,
     "missing-color": sims.check_missing_color,
     "same": program.check_same_everywhere,
     "overrides": cards.check_overrides,

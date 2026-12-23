@@ -148,7 +148,7 @@ run as you go (`python tests/check.py report`, say).
 | To change | Edit | Check |
 |---|---|---|
 | A question: what it plays, its numbers, verdict, table, chart or words | its file in `questions/` | `rows report` |
-| What questions share: playing your deck, playing it with its lands' real colors, swapping cards, keep or mulligan | `whole_deck.py`, `deck_colors.py`, `card_changes.py`, `hands.py` | `rows fixing plan trade-offs report` |
+| What questions share: playing your deck, playing it with its lands' real colors, swapping cards, keep or mulligan | `whole_deck.py`, `deck_colors.py`, `card_changes.py`, `hands.py` | `rows fixing timing plan trade-offs report` |
 | The top of the report, the order of its sections, the glossary | `html_report.py` | `report` |
 | The vital signs, "Fast or big?" | `health.py`, `mana_budget.py` | `plan trade-offs budget report` |
 | `decklist.html` and `sims.html` | `result_pages.py` | `report` |

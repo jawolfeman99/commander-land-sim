@@ -1,9 +1,10 @@
 """bonus-01: when does your commander come down, colors counted?
 
 The turn-3 commander video's question: the turn your commander is cast, with
-the colored mana its cost asks for. For two commanders it's the turn both are
-out, cast one at a time. Their abilities aren't in it. The value is the
-average turn.
+the colored mana its cost asks for. The video's sim counts every land as
+making every color, so your deck plays with its real lands' colors, as it does
+in the colors question (see deck_colors.play). For two commanders it's the
+turn both are out, cast one at a time. The value is the average turn.
 """
 
 from typing import TypedDict
@@ -12,6 +13,7 @@ from modules import (
     advice,
     charts,
     classify,
+    deck_colors,
     deck_results,
     question,
     sim_rows,
@@ -33,39 +35,23 @@ class Details(TypedDict):
     Attributes:
         commander: Its mana value (the costlier one's, for two).
         turn: The average turn.
+        perfect_turn: The same if every land made every color.
         by_turn: {turn: the chance it's out by then}.
+        colors: Your deck's colors, such as "GU", or "" for none to wait for.
     """
 
+    colors: str
     commander: int
     turn: float
+    perfect_turn: float
     by_turn: dict[int, float]
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck until your commander is out."""
     deck = run.deck
-    sim = run.load("bonus-01-turn3-commander", "t3cmdr")
-    settings = run.deck_settings() | {
-        # Not run.ramp_counts: it lists rocks before mana creatures, and the
-        # order the deck is built in decides the shuffles.
-        "ramp": sim.ramp_custom(
-            sol=deck["sol"],
-            dorks=deck["dorks"],
-            rocks=deck["rocks"],
-            growth=deck["growth"],
-            cult=deck["cult"],
-        ),
-        "draw": deck["draw"],
-        "pips": deck["pips"],
-        "colors": True,
-        # Two commanders are cast one at a time; abilities aren't in it.
-        "cmdr_ability": (
-            {"partner": run.cmdr_ability["partner"]}
-            if run.cmdr_ability and "partner" in run.cmdr_ability
-            else None
-        ),
-    }
-    result = sim.deck_test(**settings)
+    result = deck_colors.play(run)
+    perfect = deck_colors.play(run, perfect=True)
     by_turn = "  ".join(
         f"by T{turn}: {result[f'cmdr_by_t{turn}']:.0%}" for turn in (3, 4, 5, 6)
     )
@@ -74,8 +60,10 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         value=result["cmdr_turn"],
         value_label="average turn your commander comes down",
         details=Details(
+            colors=deck.get("colors", ""),
             commander=deck["commander"],
             turn=result["cmdr_turn"],
+            perfect_turn=perfect["cmdr_turn"],
             by_turn={turn: result[f"cmdr_by_t{turn}"] for turn in (3, 4, 5, 6)},
         ),
         question=(
@@ -94,7 +82,8 @@ def _verdict(
     """Whether your commander comes down on time.
 
     That's by the turn its cost says, and about when it does in the benchmark
-    deck.
+    deck. If it would be sooner with perfect lands, the colors are what your
+    commander waits for.
     """
     del margin
     cost, by_turn = details["commander"], details["by_turn"]
@@ -102,6 +91,10 @@ def _verdict(
         f"Your {cost}-mana commander comes down on turn "
         f"{details['turn']:.1f} on average"
     )
+    if details["colors"]:
+        text = (
+            f"Counting the colors your lands make, {text[0].lower()}{text[1:]}"
+        )
     # The sim tracks a few turns (3 to 6); a cheaper commander is judged by
     # the first of them, a pricier one by its average turn.
     turn = min((turn for turn in by_turn if turn >= cost), default=None)
@@ -111,19 +104,24 @@ def _verdict(
     else:
         late = by_turn[turn] < ON_CURVE
         text += f", and by turn {turn} in {by_turn[turn]:.0%} of games."
+    timing = your_deck.vital_signs(rows).get("cmdr_turn")
     fix = " More cheap ramp gets it out sooner."
+    if details["turn"] - details["perfect_turn"] >= advice.SMALL_TURNS:
+        fix = (
+            " Lands that make more of your colors get it out sooner, and so "
+            "does cheap ramp."
+        )
     if late:
         return advice.finding(
             advice.LOOK, "Your commander often comes down late", text + fix
         )
-    behind = your_deck.vital_signs(rows).get("cmdr_turn")
-    if behind and behind.off:
-        turns = behind.yours.value - behind.benchmark
+    if timing and timing.off:
+        turns = timing.yours.value - timing.benchmark
         return advice.finding(
             advice.LOOK,
             "Your commander comes down later than in the benchmark deck",
-            f"{text} The benchmark deck gets it out {turns:.1f} turns sooner."
-            + fix,
+            f"{text} With colors left out of both, the benchmark deck gets "
+            f"it out {turns:.1f} turns sooner." + fix,
         )
     return advice.finding(
         advice.GOOD, "Your commander usually comes down on time", text
@@ -145,7 +143,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
 
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """When your commander comes down, by turn."""
-    del found
+    timing = your_deck.vital_signs(found.by_folder).get("cmdr_turn")
     by_turn = details["by_turn"]
     turns = sorted(by_turn)
     return [
@@ -157,6 +155,16 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             y_label="% of games, commander out",
             caption="Counting the colored mana it needs",
         ),
+        '<p class="note">'
+        + (
+            "This counts the colors your lands really make. The health check "
+            f"says {timing.yours.text} because it leaves colors out, for your "
+            "deck and the benchmark deck alike. "
+            if timing and details["colors"]
+            else ""
+        )
+        + "Lands that enter tapped count as untapped here, since what that "
+        "costs is measured on its own.</p>",
     ]
 
 
