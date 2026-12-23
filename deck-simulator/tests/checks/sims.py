@@ -160,7 +160,7 @@ def check_whole_deck() -> int:
         ),
         (
             "no basic land: none cut",
-            [cut[1] for cut in no_basics] == ["spell", "spell"],
+            [cut["what"] for _, cut in no_basics] == ["spell", "spell"],
         ),
     ]
     names = ["Sol Ring", "Exsanguinate"]

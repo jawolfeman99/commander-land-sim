@@ -1,10 +1,10 @@
 """Changes to a deck: what comes out, what goes in, and how to say it.
 
-The plan and "Room to play with" both play your deck with a few cards swapped.
-A Step is one such swap: two lands out and two draw spells in, say. changes()
-turns steps into the deck to play; the rest puts them in words, from a table's
-"two lands for draw engines" to the plan's own advice, with the names of your
-cards.
+The one-card swaps, the plan and "Room to play with" all play your deck with a
+few cards swapped. A Step is one such swap: two lands out and two draw spells
+in, say. changes() turns steps into the deck to play; the rest puts them in
+words, from a table's "two lands for draw engines" to the plan's own advice,
+with the names of your cards.
 
 Typical use:
 

@@ -10,6 +10,7 @@ from typing import TypedDict
 
 from modules import (
     advice,
+    card_changes,
     charts,
     deck_results,
     question,
@@ -19,9 +20,8 @@ from modules import (
     whole_deck,
 )
 
-# What can come in: (label, what it does to the deck: "lands", or a ramp or
-# draw kind of curve.py).
-ADDS = [
+# What can come in, and what the answer calls it.
+ADDS: list[tuple[str, card_changes.AddKind]] = [
     ("a land", "lands"),
     ("a 2-mana rock", "rock"),
     ("a 1-mana mana creature", "dork"),
@@ -59,61 +59,33 @@ class Details(TypedDict):
     swaps: list[Swap]
 
 
-def cuts(run: sim_run.SimRun) -> list[tuple[str, str, int]]:
-    """Returns the cards that may go: (label, "land" or "spell", cost).
+def cuts(run: sim_run.SimRun) -> list[tuple[str, card_changes.Cut]]:
+    """Returns the cards that may go, each with what the answer calls it.
 
     A basic land (if the deck has one that isn't tapped or a fetch), the
     priciest spell, and a spell of the most common cost (the cheapest, on a
     tie) if that's a different cost.
     """
     deck = run.deck
-    found = []
+    found: list[tuple[str, card_changes.Cut]] = []
     if deck["lands"] > deck["tapped"] + deck["fetches"]:
-        found.append(("a land", "land", 0))
+        found.append(("a land", {"what": "land"}))
     curve = run.spell_curve or {}
     spells = {cost: count for cost, count in curve.items() if count}
     if spells:
         priciest = max(spells)
         common = max(spells, key=lambda mv: (spells[mv], -mv))
         found.append(
-            (f"your priciest spell ({priciest} mana)", "spell", priciest)
+            (
+                f"your priciest spell ({priciest} mana)",
+                {"what": "spell", "cost": priciest},
+            )
         )
         if common != priciest:
-            found.append((f"a {common}-drop", "spell", common))
+            found.append(
+                (f"a {common}-drop", {"what": "spell", "cost": common})
+            )
     return found
-
-
-def _swapped(
-    run: sim_run.SimRun,
-    sim: sim_run.SimModule,
-    cut: tuple[str, str, int],
-    add: str,
-) -> whole_deck.Changes | None:
-    """Returns the deck's changes for one swap, or None if it's no change.
-
-    Args:
-        run: The run.
-        sim: The curve engine.
-        cut: From cuts().
-        add: The kind added (see ADDS).
-    """
-    _, cut_kind, cost = cut
-    if cut_kind == "land" and add == "lands":
-        return None
-    lands = run.deck["lands"]
-    curve = dict(run.spell_curve or {})
-    ramp, draw = run.ramp_counts(sim), run.draw_counts(sim)
-    if cut_kind == "land":
-        lands -= 1
-    else:
-        curve[cost] -= 1
-    if add == "lands":
-        lands += 1
-    elif add in ramp:
-        ramp[add] += 1
-    else:
-        draw[add] += 1
-    return {"lands": lands, "curve": curve, "ramp": ramp, "draw": draw}
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
@@ -121,9 +93,13 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     sim = run.load("curve", "curve")
     yours = whole_deck.play(run, sim)
     gains = []
-    for cut in cuts(run):
-        for label, add in ADDS:
-            changes = _swapped(run, sim, cut, add)
+    for gone, cut in cuts(run):
+        for new, add in ADDS:
+            if cut["what"] == "land" and add == "lands":
+                continue
+            changes = card_changes.changes(
+                run, sim, [{"cut": cut, "add": add, "count": 1}]
+            )
             if changes is None:
                 continue
             result = whole_deck.play(run, sim, changes)
@@ -131,7 +107,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
                 (
                     result["spent_t1_t8"] - yours["spent_t1_t8"],
                     result["spent_t1_t12"] - yours["spent_t1_t12"],
-                    f"cut {cut[0]} for {label}",
+                    f"cut {gone} for {new}",
                 )
             )
     gains.sort(key=lambda gain: -gain[0])
