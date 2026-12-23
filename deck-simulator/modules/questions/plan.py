@@ -107,7 +107,6 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
     ):
         if costs:
             cuts[name] = {"what": "spell", "cost": costs[0]}
-    green = "G" in (deck.get("colors") or "")
     pairs: list[tuple[str, card_changes.AddKind]] = [
         ("land", "draw2"),
         ("land", "engine"),
@@ -119,10 +118,13 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
         ("common", "rock"),
         ("cheap", "big"),
         ("ramp", "big"),
+        ("common", "dork"),
     ]
-    if green:
-        pairs.append(("common", "dork"))
-    return [(cuts[cut], add) for cut, add in pairs if cut in cuts]
+    return [
+        (cuts[cut], add)
+        for cut, add in pairs
+        if cut in cuts and card_changes.fits_colors(add, deck)
+    ]
 
 
 def combinations(possible: list[Move]) -> list[list[card_changes.Step]]:

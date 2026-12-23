@@ -1,9 +1,10 @@
 """best-change: which one card swap helps your deck most?
 
-Every cut in cuts() is tried with every card in ADDS, each deck played whole
-(tapped lands and all) on the same shuffles as yours. The value is the best
-swap's gain in mana spent by turn 8. Picking the best of many adds a little
-luck to it, so a gain inside its margin of error isn't one to act on.
+Every cut in cuts() is tried with every card in ADDS that your colors have,
+each deck played whole (tapped lands and all) on the same shuffles as yours.
+The value is the best swap's gain in mana spent by turn 8. Picking the best of
+many adds a little luck to it, so a gain inside its margin of error isn't one
+to act on.
 """
 
 from typing import TypedDict
@@ -95,6 +96,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         for new, add in ADDS:
             if cut["what"] == "land" and add == "lands":
                 continue
+            if not card_changes.fits_colors(add, run.deck):
+                continue
             changes = card_changes.changes(
                 run, sim, [{"cut": cut, "add": add, "count": 1}]
             )
@@ -154,10 +157,10 @@ def _verdict(
         return advice.finding(
             advice.GOOD,
             "No single card swap clearly helps",
-            f"Of the {len(swaps)} one-card swaps tried (a land, mana rock, "
-            "mana creature, land ramp or card draw in, a land or a spell "
-            "out), none spends clearly more mana by turn 8. That's one card "
-            "at a time: changing several at once can still help.",
+            f"Of the {len(swaps)} one-card swaps tried (a land, ramp or card "
+            "draw in, a land or a spell out), none spends clearly more mana "
+            "by turn 8. That's one card at a time: changing several at once "
+            "can still help.",
         )
     return advice.finding(
         advice.TRY,

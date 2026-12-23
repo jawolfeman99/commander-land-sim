@@ -128,7 +128,9 @@ def check_whole_deck() -> int:
     The sweep plays 3 fewer to 3 more lands and always the deck itself, even
     when every land enters tapped; a deck with no other spells skips it.
     best-change cuts a land from a flooded deck, and never a tapped land or
-    a fetch.
+    a fetch. It only adds what the deck's colors have: mana creatures and land
+    ramp in green, and no draw-two spell in a colorless deck. A deck whose
+    commander wasn't found isn't a colorless one.
     """
 
     def play(folder: str, games: int = 200, **changes: Any) -> sim_rows.Row:
@@ -146,6 +148,21 @@ def check_whole_deck() -> int:
     one_plain = play("land-sweep", lands=36, tapped=30, fetches=5)["answer"]
     flooded = play(
         "best-change", 400, lands=50, tapped=0, fetches=0, curve={3: 35}
+    )
+    # What the swaps put in: with green, without, colorless, and not known.
+    green, not_green, colorless, unknown = (
+        {
+            swap["swap"].partition(" for ")[2]
+            for swap in play(
+                "best-change", 20, colors=colors, commander_known=known
+            )["details"]["swaps"]
+        }
+        for colors, known in (
+            ("WUG", True),
+            ("WUR", True),
+            ("", True),
+            ("", False),
+        )
     )
     no_basics = best_change.cuts(
         sim_run.new_run(support.deck_profile(lands=6, tapped=4, fetches=2), 100)
@@ -210,6 +227,23 @@ def check_whole_deck() -> int:
             "50 lands: the best swap cuts a land",
             flooded["answer"].startswith("cut a land for")
             and float(flooded["value"]) > 0,
+        ),
+        (
+            f"only green adds mana creatures and land ramp: {not_green}",
+            green - not_green
+            == {
+                "a 1-mana mana creature",
+                "a land ramp spell (Rampant Growth)",
+            }
+            and "a 2-mana rock" in not_green,
+        ),
+        (
+            f"no cheap colorless card draws two: {colorless}",
+            not_green - colorless == {"a draw-two spell"},
+        ),
+        (
+            f"colors not known: only what every color has: {unknown}",
+            unknown == not_green,
         ),
         (
             "no basic land: none cut",

@@ -15,7 +15,7 @@ Typical use:
 
 from typing import Any, Literal, TypedDict
 
-from modules import classify, sim_run, whole_deck, wording
+from modules import classify, land_cards, sim_run, whole_deck, wording
 
 # A spell this expensive or more is one a cheap spell can replace.
 PRICEY = 5
@@ -77,7 +77,9 @@ BASICS = {
 # from the most-played ones that aren't Game Changers. Cards already in the
 # deck are left out. tests/check.py plan sorts each one, so a card that does
 # something else can't be suggested. Green and white have hardly any cards
-# that draw exactly two, so theirs draw three or more.
+# that draw exactly two, so theirs draw three or more. A kind is only tried in
+# a deck with a card here in its colors (fits_colors): 1-mana mana creatures
+# are all green, and no cheap colorless card draws two.
 EXAMPLES: dict[AddKind, dict[str, list[str]]] = {
     "draw2": {
         "B": ["Night's Whisper", "Sign in Blood"],
@@ -136,6 +138,23 @@ def plain_lands(deck: classify.Profile) -> int:
     their own, so a deck needs at least as many lands as both.
     """
     return deck["lands"] - deck["tapped"] - deck["untapped_fetches"]
+
+
+def fits_colors(add: AddKind, deck: classify.Profile) -> bool:
+    """Tells whether a deck's colors have cards of a kind to add.
+
+    EXAMPLES says which colors do. Every deck can add the kinds that aren't in
+    it: lands and plain spells.
+    """
+    by_color = EXAMPLES.get(add)
+    if by_color is None or "" in by_color:
+        return True
+    colors = deck.get("colors", "")
+    if not colors and not deck.get("commander_known"):
+        # No commander was found, so its colors could be any: it's only sure
+        # to have what every color has.
+        return by_color.keys() >= set(land_cards.WUBRG)
+    return any(color in by_color for color in colors)
 
 
 def common_costs(curve: dict[int, int]) -> list[int]:
