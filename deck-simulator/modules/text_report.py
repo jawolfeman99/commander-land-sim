@@ -198,8 +198,8 @@ def log_sorting(
             )
     for heading, cards in (
         (
-            "  The sims have no card for these, so your deck is a bit faster "
-            "than they show:",
+            "  The sims have no card for these, so your deck is faster than "
+            "they show:",
             classify.not_modeled(entries, too_cheap=False),
         ),
         (

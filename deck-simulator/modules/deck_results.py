@@ -10,9 +10,21 @@ Typical use:
     details = ramp.QUESTION.details_in(found.by_folder)
 """
 
+import collections
 import dataclasses
 
-from modules import classify, decklist, legality, rule_check, sim_rows
+from modules import (
+    classify,
+    decklist,
+    legality,
+    rule_check,
+    sim_rows,
+    wording,
+)
+
+# The report warns you when at least this share of your spells do something
+# the sims don't play: past it, the deck is clearly faster than its numbers.
+MANY = 0.25
 
 
 @dataclasses.dataclass
@@ -59,3 +71,25 @@ class DeckResults:
     def missed(self) -> list[str]:
         """What your commander does that can put the sims' advice off."""
         return self.profile.get("commander_missed", [])
+
+    @property
+    def undersold(self) -> str:
+        """Says how many of your spells the sims undersell, if it's MANY.
+
+        They play a card that makes Treasure, say, as a plain spell. "" for a
+        deck with only a few of those.
+        """
+        spells = [entry for entry in self.entries if entry["kind"] != "land"]
+        does: collections.Counter[str] = collections.Counter()
+        for entry in spells:
+            if entry.get("does") and not entry.get("too_cheap"):
+                does[entry["does"]] += entry["qty"]
+        total = sum(entry["qty"] for entry in spells)
+        if not does or does.total() < MANY * total:
+            return ""
+        [(most, count)] = does.most_common(1)
+        return (
+            f"{does.total()} of your {wording.plural(total, 'spell')} do more "
+            f"than the sims count. Most often: \u201c{most}\u201d ({count} of "
+            "them)."
+        )

@@ -273,7 +273,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
         f"{details['tried']} small changes to your deck (up to "
         f"{details['most_cards']} cards each) and played every one. This one "
         "brought your vital signs closest to healthy:</p>",
-        *_warning(found.missed),
+        *_warning(found),
         '<ol class="plan">',
         *(
             f"<li>{html.escape(_step_words(steps, found))}</li>"
@@ -342,17 +342,21 @@ def _no_plan(details: Details, checked: rule_check.RuleCheck) -> str:
     )
 
 
-def _warning(missed: list[str]) -> list[str]:
+def _warning(found: deck_results.DeckResults) -> list[str]:
     """Returns the box saying the plan may be off, and why, or nothing."""
-    if not missed:
+    why = [f"{missed}." for missed in found.missed]
+    if found.undersold:
+        why.append(found.undersold)
+    if not why:
         return []
+    whose = "deck" if found.undersold else "commander"
     return [
         page_shell.finding(
             {
                 "status": advice.LOOK,
-                "title": "This plan may be off for your commander",
-                "text": ". ".join(missed) + ". Weigh the plan against how "
-                "your games really go.",
+                "title": f"This plan may be off for your {whose}",
+                "text": " ".join(why) + " Weigh the plan against how your "
+                "games really go.",
             }
         )
     ]

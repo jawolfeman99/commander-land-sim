@@ -9,6 +9,7 @@ the top "Fast or big?" (your mana budget, from mana_budget.py) and the box on
 what the benchmark deck is.
 """
 
+import html
 from typing import TypedDict
 
 from modules import (
@@ -271,6 +272,11 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
                 f"<p>What makes it {'fast' if faster else 'big'}, next to the "
                 f"benchmark deck: {wording.join_words(causes)}.</p>"
             )
+    if found.undersold:
+        parts.append(
+            f"<p>{html.escape(found.undersold)} So in real games you can pay "
+            "for more of your cards than this shows.</p>"
+        )
     if found.profile.get("commander_sink"):
         parts.append(
             "<p>Your commander's own ability can use mana your cards don't "

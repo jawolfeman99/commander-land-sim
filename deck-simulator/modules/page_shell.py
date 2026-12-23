@@ -55,6 +55,7 @@ p { margin: 0.4rem 0 0.8rem; }
 .work .badge { color: var(--work); }
 .answer { border: 2px solid var(--line); border-radius: 8px;
   font-size: 1.1rem; margin: 1rem 0; padding: 0.8rem 1rem; }
+.answer p { margin: 0.6rem 0 0; }
 .answer.good { border-color: var(--good); }
 .answer.look { border-color: var(--look); }
 .answer.work { border-color: var(--work); }

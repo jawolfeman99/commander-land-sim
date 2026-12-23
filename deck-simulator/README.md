@@ -186,6 +186,9 @@ spells names the others first, and says to keep these if there are enough others
 sims charge every card of a kind the same price (3 mana for any card that draws every turn, even Archon of Cruelty), so
 the report lists the ones that cost more.
 
+When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and
+in "Fast or big?": "41 of your 67 spells do more than the sims count. Most often: “makes Treasure” (38 of them)."
+
 ### What green, yellow and red mean
 
 Each vital sign is compared with the benchmark deck, which has your commander and gets the same shuffles. Green means about as good as

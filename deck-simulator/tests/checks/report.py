@@ -1,5 +1,6 @@
 """Checks report.html and its charts, from made-up rows and played ones."""
 
+import dataclasses
 import datetime
 import html.parser
 import re
@@ -525,6 +526,7 @@ def check_report() -> int:
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
     checks += _too_cheap(played)
+    checks += _undersold(played)
     checks += _problem_boxes(played)
     checks += _other_pages(played)
     checks += _same_tables(played)
@@ -655,6 +657,49 @@ def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("a pricey draw card is listed", title in page.text),
         ("the card draw section names it", said in page.text),
         ("neither without one", title not in plain and said not in plain),
+    ]
+
+
+def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks a deck full of cards the sims undersell says so up front.
+
+    38 of Knuckles the Echidna's 67 spells make Treasure, and its report only
+    listed them far down the page.
+    """
+    treasure: classify.Entry = {
+        "name": "Big Score", "kind": "spell", "mv": 4, "qty": 1,
+        "not_modeled": "makes Treasure, played as a plain spell",
+        "does": "makes Treasure",
+    }  # fmt: skip
+    ritual = treasure | {
+        "not_modeled": "one-shot mana, played as a plain spell",
+        "does": "one-shot mana",
+    }
+    dear = treasure | {"does": "costs 8", "too_cheap": True}
+    plain = treasure | {"not_modeled": "", "does": ""}
+    forest = plain | {"kind": "land"}
+    rows = plan_rows(played, 0.5)
+
+    def page(entries: list[classify.Entry]) -> str:
+        """Returns the words of a report on a deck of these cards."""
+        found = dataclasses.replace(found_with(rows), entries=entries)
+        return Page(html_report.build(found)).text
+
+    many = page([treasure] * 2 + [ritual, dear] + [plain] * 6 + [forest] * 9)
+    few = page([treasure] * 2 + [dear] * 3 + [plain] * 5)
+    said = (
+        "3 of your 10 spells do more than the sims count. Most often: "
+        "\u201cmakes Treasure\u201d (2 of them)."
+    )
+    first = many.index("Your deck\u2019s health")
+    return [
+        ("it's in the short answer", said in many[:first]),
+        (
+            f"and by the plan and the mana budget: {many.count(said)} in all",
+            many.count(said) == 3
+            and "This plan may be off for your deck" in many,
+        ),
+        ("a deck with few of them has no warning", "spells do" not in few),
     ]
 
 

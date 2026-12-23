@@ -201,6 +201,7 @@ def build(
                 overridden.add(name)
             note = notes.not_modeled(card, entry["kind"])
             entry["not_modeled"] = note.text
+            entry["does"] = note.does
             entry["too_cheap"] = note.too_cheap
             if entry["kind"] == "land":
                 entry["makes"] = land_cards.land_colors(card)

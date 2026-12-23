@@ -395,6 +395,12 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
                     " It may be off, though: the sims don't play everything "
                     "your commander does."
                 )
+    if found.undersold:
+        text += (
+            "<p><strong>Your deck is faster than this report "
+            f"shows.</strong> {html.escape(found.undersold)} "
+            '<a href="#checks">Card checks</a> lists them.</p>'
+        )
     return [f'<div class="answer {css}">{text}</div>']
 
 
