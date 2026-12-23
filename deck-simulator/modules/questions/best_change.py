@@ -182,8 +182,8 @@ def _verdict(
             "No single card swap clearly helps",
             f"Of the {len(swaps)} one-card swaps tried (a land, mana rock, "
             "mana creature, land ramp or card draw in, a land or a spell "
-            "out), none spends clearly more mana by turn 8. Your mix of "
-            "lands, ramp and draw is balanced.",
+            "out), none spends clearly more mana by turn 8. That's one card "
+            "at a time: changing several at once can still help.",
         )
     return advice.finding(
         advice.TRY,

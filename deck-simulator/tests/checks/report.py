@@ -406,6 +406,19 @@ def colors_verdict(cost: float, margin: float) -> str:
     return finding["status"] if finding else ""
 
 
+def swap_words(gain: float) -> str:
+    """Returns what's said of a best single swap that gains this much mana."""
+    details = best_change.Details(
+        yours=26.0,
+        smallest_gain=best_change.SMALLEST_GAIN,
+        swaps=[{"swap": "cut a Forest for a 2-mana rock", "t8": gain,
+                "t12": gain}],
+    )  # fmt: skip
+    row = sim_row("best-change", details, 0.1)
+    finding = best_change.QUESTION.verdict_in({"best-change": row})
+    return f"{finding['title']}. {finding['text']}" if finding else ""
+
+
 # A deck's cards for the made-up reports, one with a name to escape.
 ENTRIES: list[classify.Entry] = [
     {"name": f"{ODD} Name", "qty": 1, "mv": 4, "kind": "other"},
@@ -514,6 +527,11 @@ def check_report() -> int:
          colors_verdict(2.0, 0.1) == advice.TRY),
         ("a cost inside its margin isn't one",
          colors_verdict(2.0, 2.5) == advice.GOOD),
+        ("a clear swap is named", "2-mana rock" in swap_words(2.0)),
+        # The land count and the plan may still find a change that helps.
+        ("no clear swap doesn't mean nothing helps",
+         "changing several at once can still help" in swap_words(0.2)
+         and "balanced" not in swap_words(0.2)),
         ("no verdict for an empty row", not any(
             asked.verdict_in({row["folder"]: row for row in empty})
             for asked in questions.QUESTIONS.values())),
