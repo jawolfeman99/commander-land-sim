@@ -345,12 +345,13 @@ def check_fixing() -> int:
     """Checks the colors question: your lands against perfect ones.
 
     The video's own lands, listed one by one, play the video's own games.
+    Your deck plays its own kinds of ramp and card draw, not the video's mix.
     Lands that all make every color cost nothing, and fewer of them cost
     more. The perfect deck's Rampant Growths still find a land, so it never
     loses to a deck of basics. A commander pays its own cost, not one mana
     of each of its colors, which a 3-mana five-color one couldn't.
     """
-    sim_run.load("curve", "curve")
+    engine = sim_run.load("curve", "curve")
     fixing = sim_run.load("colors", "fixing")
     listed = [
         card[2]
@@ -360,6 +361,13 @@ def check_fixing() -> int:
     video, same = (
         fixing.deck_test(colors="GUR", duals=6, games=150, land_list=lands)
         for lands in (None, listed)
+    )
+    counted, by_kind = (
+        fixing.deck_test(colors="GUR", games=150, ramp=ramp, draw=draw)
+        for ramp, draw in (
+            (8, 10),
+            (engine.ramp_mix(8), engine.draw_mix(10)),
+        )
     )
 
     def play(**changes: Any) -> sim_rows.Row:
@@ -391,6 +399,30 @@ def check_fixing() -> int:
     some, none = cost({"UG": 12, "U": 12, "G": 12}), cost({"U": 18, "G": 18})
     ramped = cost({"U": 18, "G": 18}, growth=8, cult=6, ramp=20)
     no_green = cost({"W": 18, "B": 18})
+    # Six cards that draw every turn, or six that draw once: the videos'
+    # typical mix of six is the same cards for both.
+    none_drawn = dict.fromkeys(("cantrip", "draw2", "draw3", "engine"), 0)
+    drawn = [
+        play(
+            colors="GU",
+            commander_pips=["GU"],
+            land_colors={"UG": 36},
+            **none_drawn | {kind: 6},
+        )["details"]["yours"]["spent_t1_t12"]
+        for kind in ("engine", "cantrip")
+    ]
+    # A mostly red deck, with card draw that's all red or all blue. (Sonic the
+    # Hedgehog's is mostly red, and was paid for in blue.)
+    red_draw, blue_draw = (
+        play(
+            colors="UR",
+            commander_pips=["R"],
+            land_colors={"R": 30, "U": 6},
+            spell_colors={"U": 5, "R": 40},
+            draw_colors={color: 6},
+        )["details"]["yours"]["spent_t1_t12"]
+        for color in "RU"
+    )
     five = dict.fromkeys("WUBRG", 7) | {"WUBRG": 1}
     cheap = play(
         colors="WUBRG", commander_pips=["W"], land_colors=five, commander=3
@@ -411,6 +443,15 @@ def check_fixing() -> int:
     }
     checks = [
         ("the video's lands, listed, play its games", video == same),
+        ("and its ramp and draw, by kind, do too", counted == by_kind),
+        (
+            f"your own kind of card draw is played: {drawn}",
+            drawn[0] > drawn[1] + 0.5,
+        ),
+        (
+            f"and paid for in its own color: {red_draw}, {blue_draw}",
+            red_draw > blue_draw + 0.2,
+        ),
         (
             "spells split by weight",
             fixing.weighted_split(5, "GU", [3, 1]) == list("GGGGU"),

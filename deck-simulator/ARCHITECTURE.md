@@ -96,7 +96,7 @@ the videos' own numbers never move. The ones most of them share come from `deck_
 
 | About your deck | How the sims take it |
 |---|---|
-| Its spell curve | `curve=` in the sims that play whole games; without it they play their typical one. The opening-hand sims take its average cost (`avg=`). |
+| Its spell curve | `curve=` in the sims that play whole games; without it they play their typical one. The opening-hand sims take its average cost (`avg=`). `fixing.py` takes its ramp and card draw by kind too. |
 | Its tapped lands, and the ones that find a land | `tapped=` and `fetches=` in `curve.py`. A land that does both (Evolving Wilds) is played as a tapped one. |
 | What its commander does once cast | `cmdr_ability=` in the engines (`curve.py`, `draw.py`, `ramp.py`) and the sims that play on them, but not the two with real colors: cards and mana each turn, and cards when it's cast (`abilities.CommanderAbility`) |
 | Its second commander | `partner` in the same dictionary, and `together` for what the two do only as a pair. Each is cast on its own, the costlier first, and the commander's turn is the turn both are out. |
@@ -148,7 +148,7 @@ run as you go (`python tests/check.py report`, say).
 | To change | Edit | Check |
 |---|---|---|
 | A question: what it plays, its numbers, verdict, table, chart or words | its file in `questions/` | `rows report` |
-| What questions share: playing your deck, swapping cards, keep or mulligan | `whole_deck.py`, `card_changes.py`, `hands.py` | `rows plan trade-offs report` |
+| What questions share: playing your deck, playing it with its lands' real colors, swapping cards, keep or mulligan | `whole_deck.py`, `deck_colors.py`, `card_changes.py`, `hands.py` | `rows fixing plan trade-offs report` |
 | The top of the report, the order of its sections, the glossary | `html_report.py` | `report` |
 | The vital signs, "Fast or big?" | `health.py`, `mana_budget.py` | `plan trade-offs budget report` |
 | `decklist.html` and `sims.html` | `result_pages.py` | `report` |

@@ -17,6 +17,7 @@ import argparse
 import csv
 import os
 import sys
+from collections.abc import Collection
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -92,11 +93,19 @@ def profile(deck: list[str]) -> classify.Profile:
         [{"makes": land_makes(name), "qty": 1} for name in lands],
         land_cards.WUBRG,
     )
-    spells: list[classify.Entry] = [
-        {"pips": cardtext.pips(sisko.CARDS[name]), "qty": 1}
-        for name in deck
-        if not sisko.is_land(name)
-    ]
+
+    def needs(card_names: Collection[str]) -> dict[str, int]:
+        """Counts the copies of these cards that need each color."""
+        return classify.spells_by_color(
+            [
+                {"pips": cardtext.pips(sisko.CARDS[name]), "qty": 1}
+                for name in deck
+                if name in card_names
+            ],
+            land_cards.WUBRG,
+            land_colors,
+        )
+
     deck_profile: classify.Profile = {
         "cards": len(deck),
         "lands": len(lands),
@@ -127,9 +136,9 @@ def profile(deck: list[str]) -> classify.Profile:
             )
         ],
         "land_colors": land_colors,
-        "spell_colors": classify.spells_by_color(
-            spells, land_cards.WUBRG, land_colors
-        ),
+        "spell_colors": needs(set(deck) - set(lands)),
+        "ramp_colors": needs(SOL + ROCKS + DORKS + GROWTH),
+        "draw_colors": needs(ENGINES + DRAW2 + DRAW3),
         "pips": 1,
         "ramp": 0,
         "draw": 0,

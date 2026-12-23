@@ -170,13 +170,17 @@ def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="norma
     return out
 
 
-def make_deck(lands=36, ramp=8, draw=10, avg=None, rocks_for_lands=0, **color_kw):
+def make_deck(lands=36, ramp=8, draw=10, avg=None, rocks_for_lands=0, curve=None, **color_kw):
     """rocks_for_lands: cut that many basics for that many more 2-mana rocks
-    (Arcane Signet), on top of the ramp."""
-    rm, dm = ramp_mix(ramp), draw_mix(draw)
+    (Arcane Signet), on top of the ramp. Added for the deck simulator: ramp
+    and draw can be a dict of kinds ({ROCK: 5, SOL: 1}) in place of a count,
+    and curve is the other spells ({mana value: count}) in place of avg."""
+    rm = dict(ramp) if isinstance(ramp, dict) else ramp_mix(ramp)
+    dm = draw if isinstance(draw, dict) else draw_mix(draw)
     rm[ROCK] = rm.get(ROCK, 0) + rocks_for_lands
     lands -= rocks_for_lands
-    curve = curve_for(avg, lands, rm, dm) if avg is not None else None
+    if avg is not None:
+        curve = curve_for(avg, lands, rm, dm)
     return color_deck(build_deck(lands, rm, dm, curve), **color_kw)
 
 
@@ -216,7 +220,7 @@ def deck_test(colors="GUR", lands=36, ramp=8, draw=10, avg=None, commander=5,
     """Whole games with the mulligan rule. cmdr_colors: your commander's
     pips (default one of each color). partner (added for the deck
     simulator): a second commander, (its mana value, its pips); see
-    colorsim.play."""
+    colorsim.play. ramp, draw and color_kw's curve: see make_deck."""
     rng = random.Random(seed)
     search = random.Random(seed + 7919)
     deck = make_deck(lands, ramp, draw, avg, rocks_for_lands, colors=colors, **color_kw)
@@ -229,6 +233,7 @@ def deck_test(colors="GUR", lands=36, ramp=8, draw=10, avg=None, commander=5,
         t.game(play(h, lib, commander, cmdr_colors=cmdr_colors, deck_colors=colors,
                     turns=turns, search_rng=search, partner=partner), m)
     r = t.result()
+    ramp, draw = (sum(n.values()) if isinstance(n, dict) else n for n in (ramp, draw))
     land_cards = [c for c in deck if is_land(c)]
     r.update({"colors": colors, "lands": lands, "ramp": ramp + rocks_for_lands,
               "rocks_for_lands": rocks_for_lands, "draw": draw, "commander": commander,

@@ -514,8 +514,8 @@ def _mix_note(run: sim_run.SimRun) -> str:
         return ""
     curve = sim_run.load("curve", "curve")
     return (
-        f"Note: slow-hand, solring, five-lands, missing-color and "
-        f"colors play at most {len(curve.RAMP_ORDER)} ramp and "
+        f"Note: the opening hands played with the videos' typical ramp and "
+        f"draw have at most {len(curve.RAMP_ORDER)} ramp and "
         f"{len(curve.DRAW_ORDER)} draw cards; your deck has "
         f"{deck['ramp']} and {deck['draw']}, so they play {run.mix_ramp} "
         f"and {run.mix_draw}."

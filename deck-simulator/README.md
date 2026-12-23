@@ -158,8 +158,7 @@ lands' colors cost you: how much less mana you spend by turn 8 and how much late
 report's "Your colors" section shows it, with how many lands make each color next to how many of your cards need it.
 Under half a mana is good enough; over a full mana, more lands like Command Tower or Breeding Pool are the thing to
 try. It counts your cards' and your commander's own colored costs, and every land as untapped (tapped lands have their
-own question). Your draw, and your ramp if you play green, are the videos' typical mix, as many cards as yours; without
-green your ramp is all mana rocks.
+own question).
 
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If

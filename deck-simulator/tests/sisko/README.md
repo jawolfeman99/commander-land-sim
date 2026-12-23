@@ -84,7 +84,7 @@ a rock, and a 3-land hand with nothing before turn 4. Mulligan a 5-land hand (19
 average Sisko's 7-mana, five-color ability is first payable around turn 7 (27% by turn 5, 52% by turn 6). With a 2-mana
 commander and this deck's cheap spells, half your ramp would actually spend a little more mana by turn 8 (23.4 vs
 22.1): the extra spells give the mana somewhere to go. Ramp here is for speed and colors, not size. The lands fix
-five colors well: if every one of them made every color, you'd spend only 0.4 more mana by turn 8 (22.5 vs 22.1), and
+five colors well: if every one of them made every color, you'd spend only 0.4 more mana by turn 8 (22.2 vs 21.8), and
 you can make all five colors by turn 4 in 92% of games.
 
 ## What this model assumes

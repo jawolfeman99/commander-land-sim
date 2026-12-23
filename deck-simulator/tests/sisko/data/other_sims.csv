@@ -16,5 +16,5 @@ five-lands,Five lands and two spells: keep?,keep: spent T1-8 19.8; mulligan: 22.
 bonus-01,When does your 2-mana commander come down (colors counted)?,by T3: 100%  by T4: 100%  by T5: 100%  by T6: 100%; average turn 2.00,2.0019,average turn your commander comes down,,
 bonus-04,Do your 3 land-fetching lands thin the deck enough to matter?,spells drawn T1-8 6.42 vs 6.39 without them,0.0293,"spells drawn T1-8, with your fetch lands minus without",,
 missing-color,"Three lands of one color, none of your other: keep?",skipped: your deck has fewer than 3 lands that make only your main color,,,,
-colors,Does your mana base fix your colors well enough?,"mana spent T1-8 22.1 vs 22.5 if every land made every color; commander turn 2.09 vs 2.00; all 5 colors by T4 92%; lands that make each color: W 21, U 16, B 15, R 16, G 20",-0.3905,"mana spent T1-8, your lands minus lands that make every color",,
+colors,Does your mana base fix your colors well enough?,"mana spent T1-8 21.8 vs 22.2 if every land made every color; commander turn 2.09 vs 2.00; all 5 colors by T4 92%; lands that make each color: W 21, U 16, B 15, R 16, G 20",-0.4209,"mana spent T1-8, your lands minus lands that make every color",,
 bonus-01,When can you pay 7 mana with all five colors (Sisko's ability)?,by T4: 8%  by T5: 27%  by T6: 52%; average turn 6.81,0.2675,,,

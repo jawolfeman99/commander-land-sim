@@ -140,6 +140,8 @@ class Profile(_Counts, total=False):
             {"GU": 6, "G": 15, "U": 14, "": 1}.
         spell_colors: How many nonland cards need each of your colors:
             {"G": 30, "U": 21}. A gold card counts for each of its colors.
+        ramp_colors: The same for its ramp alone, and draw_colors for its
+            card draw.
         fitted_from: The deck's own card count, if fit_to scaled it.
     """
 
@@ -155,6 +157,8 @@ class Profile(_Counts, total=False):
     colors: str
     land_colors: dict[str, int]
     spell_colors: dict[str, int]
+    ramp_colors: dict[str, int]
+    draw_colors: dict[str, int]
     fitted_from: int
 
 
@@ -370,6 +374,16 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         "colors": colors,
         "land_colors": land_colors,
         "spell_colors": spells_by_color(spells, colors, land_colors),
+        "ramp_colors": spells_by_color(
+            [entry for entry in spells if entry["kind"] in cardsort.RAMP],
+            colors,
+            land_colors,
+        ),
+        "draw_colors": spells_by_color(
+            [entry for entry in spells if entry["kind"] in cardsort.DRAW],
+            colors,
+            land_colors,
+        ),
         "ramp": 0,
         "draw": 0,
     }

@@ -1,18 +1,20 @@
 """Your deck's colors, as the sims with real colored mana take them.
 
-Two questions play with colors: the missing-color hand, and whether your
-lands fix your colors. Both need what each of your lands makes, and the
-colored mana your commanders' own costs ask for.
+The questions about colors need what each of your lands makes, and the
+colored mana your commanders' own costs ask for. The ones about your own deck
+all play it here, so it has the same numbers in each.
 
 Typical use:
 
     lands = deck_colors.colored_lands(run.deck)
     cost = deck_colors.commander_cost(run.deck)
+    yours = deck_colors.play(run)
+    perfect = deck_colors.play(run, perfect=True)
 """
 
-from typing import TypedDict
+from typing import Any, TypedDict
 
-from modules import classify
+from modules import classify, sim_run
 
 COLOR_NAMES = {
     "W": "white",
@@ -43,6 +45,17 @@ class ColoredLands(TypedDict):
     split: list[float]
 
 
+def _land_list(deck: classify.Profile) -> list[str]:
+    """Returns the colors each of a deck's lands makes, one string per land.
+
+    Scaled to the deck's land count: the sims play 99 cards.
+    """
+    scaled = classify.share_out(deck.get("land_colors") or {}, deck["lands"])
+    return [
+        made for made, count in sorted(scaled.items()) for _ in range(count)
+    ]
+
+
 def colored_lands(deck: classify.Profile) -> ColoredLands:
     """Describes the deck's lands in the missing color sim's terms.
 
@@ -51,21 +64,17 @@ def colored_lands(deck: classify.Profile) -> ColoredLands:
     one the most lands make; the spells' colors are split the same way.
     """
     colors = deck["colors"]
-    scaled = classify.share_out(deck.get("land_colors") or {}, deck["lands"])
-    land_list = [
-        made for made, count in sorted(scaled.items()) for _ in range(count)
-    ]
+    land_list = _land_list(deck)
     weight = {
-        color: sum(count for made, count in scaled.items() if color in made)
-        for color in colors
+        color: sum(color in made for made in land_list) for color in colors
     }
     main = max(colors, key=lambda color: weight[color])
     return {
         "colors": colors,
         "land_list": land_list,
         "main": main,
-        "main_lands": scaled.get(main, 0),
-        "duals": scaled.get(colors, 0),
+        "main_lands": land_list.count(main),
+        "duals": land_list.count(colors),
         "split": [max(weight[color], 0.01) for color in colors],
     }
 
@@ -82,6 +91,93 @@ class CommanderCost(TypedDict):
 
     cmdr_colors: str
     partner: tuple[int, str] | None
+
+
+def _all_one_color(land_list: list[str]) -> list[str]:
+    """Turns a deck's lands into ones that all make every color.
+
+    When any land pays for anything, a deck plays like a one-color deck, so
+    every land here makes "G" and the deck is all green. Land search
+    (Rampant Growth) only takes lands that make one color, the basics: "GG"
+    is a land that makes green too but that it can't find, so it finds a
+    land exactly as often as in your deck. With every land making every
+    color outright it would find none, and the perfect deck would lose. A
+    colorless deck's search finds lands that make no color: Wastes.
+    """
+    basic = 1 if any(land_list) else 0
+    return ["G" if len(made) == basic else "GG" for made in land_list]
+
+
+def _main_color(needs: dict[str, int], otherwise: str) -> str:
+    """Returns the color most cards need, or another if none need any."""
+    if not any(needs.values()):
+        return otherwise
+    return max(needs, key=lambda color: needs[color])
+
+
+def play(run: sim_run.SimRun, perfect: bool = False) -> dict[str, Any]:
+    """Plays your deck with the colors your lands make.
+
+    It's your own ramp, card draw and spell curve, on the color fixing
+    video's sim. That pays for all your colored ramp in one color, and for
+    all your card draw in one: the color most of those cards need. A fetch
+    land makes any color it can find, every land counts as untapped, and your
+    commander's ability isn't in it. Every call plays the same shuffles, so a
+    gap comes from the lands' colors alone.
+
+    Args:
+        run: The deck, and how many games to play.
+        perfect: Whether to play it as if every land made every color. A
+            deck with no colors has nothing else to play.
+
+    Returns:
+        The averages the sim gives: the curve engine's, the chance your
+        commander is out by each turn (cmdr_by_t4) or you can make all your
+        colors (colors_by_t4), and cards stuck in hand (color_stuck_t5).
+    """
+    deck = run.deck
+    sim = run.load("colors", "fixing")
+    kinds = run.load("curve", "curve")
+    cost = commander_cost(deck)
+    settings = {
+        "lands": deck["lands"],
+        "ramp": run.ramp_counts(kinds),
+        "draw": run.draw_counts(kinds),
+        "curve": run.spell_curve,
+        "commander": deck["commander"],
+        "games": run.games,
+    }
+    if perfect or not deck.get("colors"):
+        partner = cost["partner"]
+        return dict(
+            sim.deck_test(
+                colors="G",
+                land_list=_all_one_color(_land_list(deck)),
+                cmdr_colors="G" * len(cost["cmdr_colors"]),
+                partner=(partner[0], "G" * len(partner[1]))
+                if partner
+                else None,
+                **settings,
+            )
+        )
+    lands = colored_lands(deck)
+    colors = lands["colors"]
+    needs = deck.get("spell_colors") or {}
+    split: list[float] = [needs.get(color, 0) for color in colors]
+    if not any(split):
+        split = lands["split"]
+    main = _main_color(needs, lands["main"])
+    return dict(
+        sim.deck_test(
+            colors=colors,
+            land_list=lands["land_list"],
+            split=split,
+            ramp_color=_main_color(deck.get("ramp_colors") or {}, main),
+            draw_color=_main_color(deck.get("draw_colors") or {}, main),
+            **cost,
+            **settings,
+        )
+    )
 
 
 def commander_cost(deck: classify.Profile) -> CommanderCost:
