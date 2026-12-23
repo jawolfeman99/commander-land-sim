@@ -121,6 +121,16 @@ def read_json(path: str) -> Any:
         return json.load(data_file)
 
 
+def read_judgments() -> list[list[str]]:
+    """Reads judgments.tsv: [card, how it sorts, note, why] for each line."""
+    with open(JUDGMENTS, encoding="utf-8") as judged:
+        return [
+            line.rstrip("\n").split("\t")
+            for line in judged
+            if line.strip() and not line.startswith("#")
+        ]
+
+
 def made_up_card(
     name: str, type_line: str, mana_value: int, text: str
 ) -> scryfall.Card:

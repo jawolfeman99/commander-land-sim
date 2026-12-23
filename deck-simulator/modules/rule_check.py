@@ -22,6 +22,7 @@ from modules import (
     deckfile,
     legality,
     scryfall,
+    wording,
 )
 
 Card = scryfall.Card
@@ -111,11 +112,6 @@ def basis(checked: RuleCheck) -> str:
     )
 
 
-def cards_word(count: int) -> str:
-    """Returns "1 card" or "3 cards"."""
-    return f"{count} card{'' if count == 1 else 's'}"
-
-
 def check(
     parsed: deckfile.ParsedList,
     cards: dict[str, Card],
@@ -202,7 +198,7 @@ def _size_problems(listed: str, extra: int, arena: bool) -> list[Problem]:
             Problem(
                 f"{listed}, {extra} too many: a Commander deck is exactly "
                 f"{DECK_SIZE}, your commander included.",
-                f"Cut {cards_word(extra)}.",
+                f"Cut {wording.plural(extra, 'card')}.",
             )
         ]
     if arena:
@@ -219,7 +215,7 @@ def _size_problems(listed: str, extra: int, arena: bool) -> list[Problem]:
         Problem(
             f"{listed}, {-extra} short: a Commander deck is exactly "
             f"{DECK_SIZE}, your commander included.",
-            f"Add {cards_word(-extra)}.",
+            f"Add {wording.plural(-extra, 'card')}.",
         )
     ]
 

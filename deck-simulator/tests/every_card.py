@@ -83,6 +83,7 @@ from modules import (  # noqa: E402
     scryfall,
 )
 from tests import card_rows  # noqa: E402
+from tests.checks import support  # noqa: E402
 
 # The download's format: 2 keeps all of scryfall.slim's fields (the crash
 # check reads what analyze.py reads); an older download is fetched again.
@@ -91,14 +92,8 @@ FORMAT = 2
 WORK = os.path.join(HERE, "every_card")
 CARDS = os.path.join(WORK, "cards.json.gz")
 BASELINE = os.path.join(WORK, "baseline.tsv")
-# The coverage cards check.py sorts (committed).
-COVERAGE = os.path.join(HERE, "coverage_cards.json")
-# The other pinned cards (committed): the most-played cards, and cards whose
-# sorting judgments.tsv explains that no other file holds.
-POPULAR = os.path.join(HERE, "popular_cards.json")
-JUDGED = os.path.join(HERE, "judged_cards.json")
-JUDGMENTS = os.path.join(HERE, "judgments.tsv")
-PINNED: tuple[str, ...] = (COVERAGE, POPULAR, JUDGED)
+# The cards check.py sorts, with their text (committed).
+PINNED: tuple[str, ...] = (support.COVERAGE, support.POPULAR, support.JUDGED)
 # Plain spells kept as coverage because their text looks like what the
 # sorter counts: each pattern keeps a few, so a rule that starts matching
 # them shows up.
@@ -341,7 +336,7 @@ def save_coverage(cards: dict[str, scryfall.Card]) -> None:
     """Writes the chosen coverage cards to coverage_cards.json."""
     chosen = pick_coverage(cards)
     safe_write.json_file(
-        COVERAGE,
+        support.COVERAGE,
         {
             name: {field: cards[name].get(field) for field in card_rows.FIELDS}
             for name in chosen
@@ -351,8 +346,9 @@ def save_coverage(cards: dict[str, scryfall.Card]) -> None:
         sort_keys=True,
     )
     print(
-        f"wrote {len(chosen)} coverage cards to {os.path.relpath(COVERAGE)};"
-        " now run check.py --update and read what changed"
+        f"wrote {len(chosen)} coverage cards to "
+        f"{os.path.relpath(support.COVERAGE)}; now run check.py --update and "
+        "read what changed"
     )
 
 
@@ -528,23 +524,18 @@ def refresh_pinned(cards: dict[str, scryfall.Card]) -> None:
     print("now run check.py and read what moved (check.py --update keeps it)")
 
 
-def judged_names() -> list[str]:
-    """Returns the card names in judgments.tsv."""
-    with open(JUDGMENTS, encoding="utf-8") as judged:
-        return [
-            line.split("\t", 1)[0]
-            for line in judged
-            if line.strip() and not line.startswith("#")
-        ]
-
-
 def save_judged(cards: dict[str, scryfall.Card]) -> None:
     """Writes judged_cards.json: judged cards no other pinned file holds."""
-    elsewhere = set(read_pinned(COVERAGE)) | set(read_pinned(POPULAR))
-    names = [name for name in judged_names() if name not in elsewhere]
+    elsewhere = {
+        name
+        for path in (support.COVERAGE, support.POPULAR)
+        for name in read_pinned(path)
+    }
+    judged = [fields[0] for fields in support.read_judgments()]
+    names = [name for name in judged if name not in elsewhere]
     missing = [name for name in names if name not in cards]
     safe_write.json_file(
-        JUDGED,
+        support.JUDGED,
         {name: pinned_copy(cards[name]) for name in names if name in cards},
         indent=1,
         ensure_ascii=False,
@@ -552,7 +543,7 @@ def save_judged(cards: dict[str, scryfall.Card]) -> None:
     )
     print(
         f"wrote {len(names) - len(missing)} judged cards to "
-        f"{os.path.relpath(JUDGED)}"
+        f"{os.path.relpath(support.JUDGED)}"
         + (f"; not found: {', '.join(missing)}" if missing else "")
     )
 

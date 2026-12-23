@@ -16,7 +16,7 @@ promises.
 """
 
 from collections.abc import Mapping
-from typing import Any, Literal, TypedDict
+from typing import Any, Literal, TypedDict, get_args
 
 # One number per game that a game summary (curve.Tally.result) holds and the
 # report reads.
@@ -34,22 +34,11 @@ StatKey = Literal[
     "empty_t8",
     "mulls",
 ]
-STAT_KEYS: tuple[StatKey, ...] = (
-    "cmdr_turn",
-    "idle_t2_t4",
-    "no_spell_t1_t4",
-    "stuck_t4",
-    "missed_t1_t6",
-    "spent_t1_t6",
-    "spent_t1_t8",
-    "spent_t1_t10",
-    "spent_t1_t12",
-    "wasted_t1_t8",
-    "empty_t8",
-    "mulls",
-)
+STAT_KEYS: tuple[StatKey, ...] = get_args(StatKey)
 # Every sim plays this many turns (the ramp video's fewer).
 TURNS = 12
+# What the charts and tables call them.
+TURN_LABELS = [str(turn) for turn in range(1, TURNS + 1)]
 
 
 class GameStats(TypedDict, total=False):

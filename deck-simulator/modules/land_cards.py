@@ -17,15 +17,6 @@ from modules import cardtext, scryfall
 Card = scryfall.Card
 
 
-def sentences(text: str) -> list[str]:
-    """Splits rules text at periods and line breaks."""
-    return [
-        sentence.strip()
-        for sentence in re.split(r"[.\n]", text)
-        if sentence.strip()
-    ]
-
-
 def free_land_search(text: str) -> bool:
     """Tells whether a land finds another land for no mana.
 
@@ -69,7 +60,7 @@ def land_flags(card: Card) -> tuple[bool, bool, str]:
     fetch = free_land_search(text)
     tapped = False
     why = "untapped land"
-    for sentence in sentences(text):
+    for sentence in cardtext.sentences(text):
         if "onto the battlefield tapped" in sentence and not fetch:
             continue  # a land it finds later, for mana
         if (

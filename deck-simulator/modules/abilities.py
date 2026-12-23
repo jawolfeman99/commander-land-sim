@@ -529,7 +529,7 @@ def plays_free_cards(card: Card) -> bool:
             continue
         if any(
             INTO_PLAY.search(sentence) and not NOT_INTO_PLAY.search(sentence)
-            for sentence in line.split(".")
+            for sentence in cardtext.sentences(line)
         ):
             return True
     return False

@@ -23,8 +23,8 @@ Typical use:
     entries, deck = classify.build(parsed, cards, commander, overrides)
 """
 
-from collections.abc import Iterable
-from typing import Any, Literal, TypedDict
+from collections.abc import Iterable, Mapping
+from typing import Any, Literal, TypedDict, TypeVar
 
 from modules import (
     abilities,
@@ -428,6 +428,24 @@ def turn_off_ability(deck: Profile) -> None:
     )
 
 
+_Key = TypeVar("_Key")
+
+
+def share_out(counts: Mapping[_Key, int], size: int) -> dict[_Key, int]:
+    """Scales counts to add up to size, keeping each one's share.
+
+    Each is rounded down, then the largest remainders round up until the
+    total is right.
+    """
+    listed = sum(counts.values()) or 1
+    exact = {key: count * size / listed for key, count in counts.items()}
+    shares = {key: int(share) for key, share in exact.items()}
+    by_remainder = sorted(exact, key=lambda key: shares[key] - exact[key])
+    for key in by_remainder[: size - sum(shares.values())]:
+        shares[key] += 1
+    return shares
+
+
 def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     """Scales a deck to a number of cards, keeping each kind's share.
 
@@ -455,12 +473,7 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
             for mana_value, count in deck["curve"].items()
         }
     )
-    exact = {key: count * size / deck["cards"] for key, count in groups.items()}
-    fitted = {key: int(share) for key, share in exact.items()}
-    # The largest remainders round up.
-    by_remainder = sorted(exact, key=lambda key: fitted[key] - exact[key])
-    for key in by_remainder[: size - sum(fitted.values())]:
-        fitted[key] += 1
+    fitted = share_out(groups, size)
     small = deck.copy()
     small["cards"] = size
     small["fitted_from"] = deck["cards"]

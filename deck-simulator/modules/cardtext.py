@@ -155,6 +155,23 @@ SOMEONE_ELSE = re.compile(
 )
 
 
+def someone_else(text: str, place: int) -> bool:
+    """Says whether the words right before a place name another player.
+
+    "Its controller draws two cards" isn't a draw of yours.
+    """
+    return bool(SOMEONE_ELSE.search(text[max(0, place - 30) : place]))
+
+
+def sentences(text: str) -> list[str]:
+    """Splits rules text at periods and line breaks."""
+    return [
+        sentence.strip()
+        for sentence in re.split(r"[.\n]", text)
+        if sentence.strip()
+    ]
+
+
 def counts(pattern: str, text: str, yours: bool = False) -> list[int]:
     """Finds every count a pattern matches in rules text.
 
@@ -169,12 +186,7 @@ def counts(pattern: str, text: str, yours: bool = False) -> list[int]:
     found = [
         number(match.group(1))
         for match in re.finditer(pattern, text)
-        if not (
-            yours
-            and SOMEONE_ELSE.search(
-                text[max(0, match.start() - 30) : match.start()]
-            )
-        )
+        if not (yours and someone_else(text, match.start()))
     ]
     return [value for value in found if value is not None]
 

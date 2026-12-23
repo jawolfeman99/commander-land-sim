@@ -18,6 +18,7 @@ from modules import (
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 
 # This many lands fewer and more than the deck has are tried.
@@ -109,13 +110,13 @@ def _verdict(
             "Playing up to 3 lands more or fewer barely changes how much "
             "you get to cast in your first 8 turns.",
         )
-    change = best - lands
+    count = abs(best - lands)
     swap = (
-        f"cut {change} of your {cost}-mana spells for {change} more "
-        f"land{'s' if change > 1 else ''}"
-        if change > 0
-        else f"cut {-change} land{'s' if change < -1 else ''} for "
-        f"{-change} more {cost}-mana spell{'s' if change < -1 else ''}"
+        f"cut {count} of your {cost}-mana spells for "
+        f"{wording.plural(count, 'more land')}"
+        if best > lands
+        else f"cut {wording.plural(count, 'land')} for "
+        f"{wording.plural(count, f'more {cost}-mana spell')}"
     )
     return advice.finding(
         advice.TRY,

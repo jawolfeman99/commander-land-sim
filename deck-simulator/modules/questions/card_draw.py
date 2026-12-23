@@ -102,7 +102,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
 
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """How often your hand runs out, turn by turn, with your draw and none."""
-    turns = [str(turn) for turn in range(1, sim_rows.TURNS + 1)]
+    turns = sim_rows.TURN_LABELS
     with_draw = details["with_draw"]["empty_by_turn"]
     no_draw = details["no_draw"]["empty_by_turn"]
     return [

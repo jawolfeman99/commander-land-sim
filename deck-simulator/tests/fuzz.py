@@ -44,6 +44,7 @@ from modules import (  # noqa: E402
     paste,
     staging,
 )
+from tests.checks import support  # noqa: E402
 
 # Longer than any line a real list has, so a slow regex shows.
 LONG = 20_000
@@ -114,7 +115,7 @@ def random_text(rng: random.Random) -> str:
             : rng.randrange(500)
         ]
     if style == 2:
-        decks = sorted(glob.glob(os.path.join(HERE, "decks", "*.txt")))
+        decks = sorted(glob.glob(os.path.join(support.DECKS, "*.txt")))
         with open(rng.choice(decks), encoding="utf-8-sig") as deck:
             text = list(deck.read())
         for _ in range(rng.randrange(1, 40)):

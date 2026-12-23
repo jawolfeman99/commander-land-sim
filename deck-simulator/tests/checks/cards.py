@@ -726,16 +726,6 @@ def check_pinned_check() -> int:
     return 0
 
 
-def read_judgments() -> list[list[str]]:
-    """Reads judgments.tsv: [card, how it sorts, note, why] for each line."""
-    with open(support.JUDGMENTS, encoding="utf-8") as judged:
-        return [
-            line.rstrip("\n").split("\t")
-            for line in judged
-            if line.strip() and not line.startswith("#")
-        ]
-
-
 def check_judgments() -> int:
     """Checks the cards sorted a certain way on purpose (judgments.tsv).
 
@@ -746,9 +736,9 @@ def check_judgments() -> int:
         How many failed.
     """
     cards: dict[str, scryfall.Card] = {}
-    for path in (support.COVERAGE, support.POPULAR, support.JUDGED):
+    for path in every_card.PINNED:
         cards.update(support.read_json(path))
-    judgments = read_judgments()
+    judgments = support.read_judgments()
     results = support.Results("judgments")
     for fields in judgments:
         if len(fields) != 4:

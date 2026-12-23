@@ -151,7 +151,7 @@ run as you go (`python tests/check.py report`, say).
 | The top of the report, the order of its sections, the glossary | `html_report.py` | `report` |
 | The vital signs, "Fast or big?" | `health.py`, `mana_budget.py` | `plan trade-offs budget report` |
 | `decklist.html` and `sims.html` | `result_pages.py` | `report` |
-| The pages' colors and layout, or how a kind of chart is drawn | `page_shell.py`, `charts.py` | `charts report` |
+| The pages' colors, boxes and tables, or how a kind of chart is drawn | `page_shell.py`, `charts.py` | `charts report` |
 | What's printed on the screen and in `report.txt` | `text_report.py` | `run` |
 | What's saved in `data/` | `deck_results.py`, `results.py` | `results` |
 | An option | `options.py`, and wherever it's used | `run failures` |
@@ -227,7 +227,7 @@ they go by. What the sorter made of those cards is in `tests/expected/`:
 - **55 test decks** (`tests/decks/`), each sent in to catch a bug. `expected/decks/` has a file for each topic (cards,
   notes, commanders, counts, rules) and a line for each fact about a deck, so teaching the simulator something new
   about decks changes one of them.
-- **941 coverage cards**, a few for each way the sorter files a card (`expected/coverage.tsv`).
+- **Over 900 coverage cards**, a few for each way the sorter files a card (`expected/coverage.tsv`).
 - **2,973 popular cards**: EDHREC's most-played cards, and the lands and mana artifacts it lists
   (`expected/popular.tsv`). Each was checked by hand.
 

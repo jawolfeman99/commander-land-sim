@@ -161,7 +161,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """How a game goes, turn by turn, next to the benchmark deck."""
     del found
     yours, typical = details["yours"], details["typical"]
-    turns = [str(turn) for turn in range(1, sim_rows.TURNS + 1)]
+    turns = sim_rows.TURN_LABELS
     spent_yours, spent_typical = (
         yours["spent_by_turn"],
         typical["spent_by_turn"],
@@ -293,7 +293,7 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         "<h3>What your cards need, and the mana you've had</h3>",
         charts.lines(
             "Mana your cards need and mana you've had, by turn",
-            [str(number) for number in range(1, sim_rows.TURNS + 1)],
+            sim_rows.TURN_LABELS,
             [
                 ("Your cards need", yours["need_by_turn"]),
                 ("Mana you've had", yours["had_by_turn"]),

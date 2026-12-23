@@ -50,16 +50,8 @@ def colored_lands(deck: classify.Profile) -> ColoredLands:
     to the deck's land count (the sims play 99 cards). The main color is the
     one the most lands make; the spells' colors are split the same way.
     """
-    colors, counts = deck["colors"], deck.get("land_colors") or {}
-    listed = sum(counts.values()) or 1
-    exact = {
-        made: count * deck["lands"] / listed for made, count in counts.items()
-    }
-    scaled = {made: int(share) for made, share in exact.items()}
-    # The largest remainders round up.
-    by_remainder = sorted(exact, key=lambda made: scaled[made] - exact[made])
-    for made in by_remainder[: deck["lands"] - sum(scaled.values())]:
-        scaled[made] += 1
+    colors = deck["colors"]
+    scaled = classify.share_out(deck.get("land_colors") or {}, deck["lands"])
     land_list = [
         made for made, count in sorted(scaled.items()) for _ in range(count)
     ]

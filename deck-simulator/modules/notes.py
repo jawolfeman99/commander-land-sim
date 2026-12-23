@@ -252,7 +252,7 @@ def makes_cheaper(text: str) -> bool:
     """
     return bool(GIVES_DISCOUNT.search(text)) or any(
         COST_REDUCER.search(sentence)
-        for sentence in re.split(r"[.\n]", text)
+        for sentence in cardtext.sentences(text)
         if not OWN_COST.search(sentence)
     )
 
@@ -364,16 +364,14 @@ def _land_mana(text: str) -> str:
         return "plays extra lands, which the sims don't"
     if re.search(r"\bcreate (?:a|an|one|two|\w+) lander tokens?", text):
         return "makes Lander tokens (a land later)"
-    if any(
-        re.search(
+    for sentence in cardtext.sentences(text):
+        found = re.search(
             r"\bput (?:a|that|those|all|up to \w+|\w+) land cards?"
             r"[^.]* onto the battlefield",
             sentence,
         )
-        and not cardtext.SOMEONE_ELSE.search(sentence.split("put")[0][-30:])
-        for sentence in re.split(r"[.\n]", text)
-    ):
-        return "finds lands in a way the sims don't play"
+        if found and not cardtext.someone_else(sentence, found.start()):
+            return "finds lands in a way the sims don't play"
     if LANDS_BACK.search(text):
         return "gets lands back from your graveyard, which the sims don't play"
     return ""
@@ -415,10 +413,9 @@ def _graveyard(text: str) -> str:
 
     The sims pay full price for every creature.
     """
-    sentences = re.split(r"[.\n]", text)
     if CREATURE_BACK_LATER.search(text) or any(
         CREATURE_BACK.search(sentence) and not NOT_FOR_YOU.search(sentence)
-        for sentence in sentences
+        for sentence in cardtext.sentences(text)
     ):
         return CREATURES_BACK
     if TO_GRAVEYARD.search(text):

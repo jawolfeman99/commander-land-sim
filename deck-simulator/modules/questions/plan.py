@@ -30,6 +30,7 @@ from modules import (
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 
 # Each change is tried with this many cards, and two changes of PAIR cards
@@ -198,12 +199,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         f"your deck: {healthy} of {len(health.SIGNS)} vital signs healthy "
         f"(shortfall {shortfall:.2f}); "
         + "; ".join(
-            " and ".join(
-                f"cut {step['count']} {card_changes.cut_name(step['cut'])} "
-                f"for {step['add']}"
-                for step in plan["steps"]
-            )
-            + f": shortfall {plan['shortfall']:.2f}"
+            f"{card_changes.steps_name(plan['steps'])}: shortfall "
+            f"{plan['shortfall']:.2f}"
             for plan in best
         )
         + f" ({len(tried) + stuck} plans tried)",
@@ -227,8 +224,8 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     """The best plans, and the vital signs each one leaves."""
     changes = []
     for number, best in enumerate(details["plans"], start=1):
-        words = ", and ".join(card_changes.short_step(s) for s in best["steps"])
-        changes.append([f"Plan {number}", f"Swap {words}"])
+        swaps = card_changes.short_steps(best["steps"])
+        changes.append([f"Plan {number}", f"Swap {swaps}"])
     decks = [
         ("Your deck now", details["yours"]),
         *(
@@ -323,11 +320,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
         parts += [
             '<p class="note">Other changes that work about as well: '
             + "; ".join(
-                html.escape(
-                    ", and ".join(
-                        card_changes.short_step(s) for s in p["steps"]
-                    )
-                )
+                html.escape(card_changes.short_steps(p["steps"]))
                 for p in others
             )
             + ".</p>"
@@ -339,7 +332,7 @@ def _size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
     """Returns the step before the plan: get the deck to 100 cards."""
     if not checked.extra:
         return []
-    cards = rule_check.cards_word(abs(checked.extra))
+    cards = wording.plural(abs(checked.extra), "card")
     step = f"cut {cards}" if checked.extra > 0 else f"add {cards}"
     swaps = (
         " The changes below swap one card for another, so they won't fix that."

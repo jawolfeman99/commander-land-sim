@@ -49,7 +49,6 @@ TAGS = [
     "impulse-draw",
     "card-advantage",
 ]
-RAMP_KINDS = {"sol", "rock", "dork", "growth", "cultivate"}
 
 
 def tagged(tag: str) -> set[str]:
@@ -93,10 +92,12 @@ def main() -> None:
         "ramp_missed": [
             n
             for n in nonland
-            if n in mana and ours[n][0] not in RAMP_KINDS and not ours[n][1]
+            if n in mana and ours[n][0] not in cardsort.RAMP and not ours[n][1]
         ],
         "ramp_extra": [
-            n for n in nonland if ours[n][0] in RAMP_KINDS and n not in any_mana
+            n
+            for n in nonland
+            if ours[n][0] in cardsort.RAMP and n not in any_mana
         ],
         "draw_missed": [
             n for n in nonland if n in draw and ours[n][0] not in cardsort.DRAW

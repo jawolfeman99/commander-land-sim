@@ -212,8 +212,16 @@ def changes(
     }
 
 
-def cut_name(cut: Cut) -> str:
-    """Names a plan's cut in the text report: "land", "rock", "3-drop"."""
+def steps_name(steps: list[Step]) -> str:
+    """Names a plan in a sim's answer: "cut 2 3-drop for lands and ..."."""
+    return " and ".join(
+        f"cut {step['count']} {_cut_name(step['cut'])} for {step['add']}"
+        for step in steps
+    )
+
+
+def _cut_name(cut: Cut) -> str:
+    """Names what a step cuts: "land", "rock", "3-drop"."""
     if cut["what"] == "spell":
         return f"{cut['cost']}-drop"
     if cut["what"] == "ramp":
@@ -378,6 +386,11 @@ def add_words(add: AddKind, count: int, colors: str, have: set[str]) -> str:
     return f"{words}, like {', '.join(examples[:-1])} or {examples[-1]}"
 
 
+def short_steps(steps: list[Step]) -> str:
+    """Says a plan briefly: "two lands for 2-mana rocks, and one ..."."""
+    return ", and ".join(_short_step(step) for step in steps)
+
+
 def short_swaps(steps: list[Step]) -> str:
     """Says swaps for one kind of card briefly, naming that kind once.
 
@@ -387,13 +400,13 @@ def short_swaps(steps: list[Step]) -> str:
     Returns:
         Such as "one 8-mana spell and three 7-mana spells for 2-mana spells".
     """
-    parts = [short_step(step).split(" for ")[0] for step in steps]
+    parts = [_short_step(step).split(" for ")[0] for step in steps]
     total = sum(step["count"] for step in steps)
     new = ADD_WORDS[steps[0]["add"]]
     return f"{wording.join_words(parts)} for {new[total > 1]}"
 
 
-def short_step(step: Step) -> str:
+def _short_step(step: Step) -> str:
     """Says one step of a plan briefly: "two lands for 2-mana rocks"."""
     count, cut, add = step["count"], step["cut"], step["add"]
     # Whether there's one card or several picks the word for it.

@@ -132,9 +132,7 @@ def you_draw(text: str) -> bool:
     """
     return bool(
         any(
-            not cardtext.SOMEONE_ELSE.search(
-                text[max(0, match.start() - 30) : match.start()]
-            )
+            not cardtext.someone_else(text, match.start())
             for match in YOU_DRAW_FIXED.finditer(text)
         )
         or cardtext.counts(
@@ -258,9 +256,7 @@ def sort_draw(
         if (
             cards_drawn(text) >= 3
             or any(
-                not cardtext.SOMEONE_ELSE.search(
-                    text[max(0, match.start() - 30) : match.start()]
-                )
+                not cardtext.someone_else(text, match.start())
                 for match in re.finditer(
                     r"\bdraws? (?:cards equal to|a card for each)", text
                 )

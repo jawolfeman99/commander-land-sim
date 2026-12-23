@@ -22,6 +22,8 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from modules import deckfile
+
 ARCHIDEKT = re.compile(
     r"^https?://(?:www\.)?archidekt\.com/(?:api/)?decks/(\d{1,12})(?:[/?#]|$)",
     re.IGNORECASE,
@@ -173,7 +175,7 @@ def archidekt_text(deck: dict[str, Any]) -> str:
         quantity = entry.get("quantity")
         if not isinstance(quantity, int) or isinstance(quantity, bool):
             quantity = 1
-        quantity = max(1, min(quantity, 999))
+        quantity = max(1, min(quantity, deckfile.MAX_COPIES))
         if command_zone & set(categories):
             section = "Commander"
         elif entry.get("companion"):

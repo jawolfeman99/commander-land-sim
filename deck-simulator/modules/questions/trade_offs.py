@@ -138,12 +138,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     first = played[0]
     return question.Answer(
         "; ".join(
-            " and ".join(
-                f"cut {step['count']} {card_changes.cut_name(step['cut'])} "
-                f"for {step['add']}"
-                for step in trade["steps"]
-            )
-            + f": mana spent T1-8 {_gain(trade, yours, 'spent_t1_t8'):+.1f}, "
+            f"{card_changes.steps_name(trade['steps'])}: mana spent T1-8 "
+            f"{_gain(trade, yours, 'spent_t1_t8'):+.1f}, "
             f"T1-12 {_gain(trade, yours, 'spent_t1_t12'):+.1f}, nothing cast "
             f"T2-4 {trade['result']['idle_t2_t4']:.1%} (yours "
             f"{yours['idle_t2_t4']:.1%})"

@@ -20,7 +20,7 @@ import sys
 import unicodedata
 
 import modules
-from modules import deckfile, decklinks, options, paste, scryfall
+from modules import deckfile, decklinks, options, paste, scryfall, wording
 
 # Decklist files the staging folder holds: text exports, MTGO's .dek and
 # CSV exports.
@@ -95,8 +95,8 @@ def decks_to_check(args: options.Options) -> list[Deck]:
             sources = [PASTE]
         else:
             print(
-                f"Checking {len(sources)} deck"
-                f"{'s' if len(sources) > 1 else ''} from {args.decks}\n"
+                f"Checking {wording.plural(len(sources), 'deck')} from "
+                f"{args.decks}\n"
             )
     options.check(args, len(sources))
     pasted = paste.ask() if PASTE in sources else ""
