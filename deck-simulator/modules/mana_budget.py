@@ -68,7 +68,7 @@ def caught_up(stats: sim_rows.GameStats) -> int | None:
 
 def hand_words(yours: sim_rows.GameStats, benchmark: sim_rows.GameStats) -> str:
     """Says how often your hand runs out, and whether the budget is why."""
-    empty = next(sign for sign in health.SIGNS if sign.key == "empty_t8")
+    empty = health.sign_for("empty_t8")
     mine, theirs = yours["empty_t8"], benchmark["empty_t8"]
     often = (
         f"empty by turn {TURN} in {health.show(empty, mine)} of games (the "

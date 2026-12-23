@@ -186,6 +186,11 @@ SIGNS = [
 ]
 
 
+def sign_for(key: SignKey) -> Sign:
+    """Returns the vital sign with this key."""
+    return next(sign for sign in SIGNS if sign.key == key)
+
+
 def shortfall(
     result: sim_rows.GameStats, benchmark: sim_rows.GameStats
 ) -> float:
