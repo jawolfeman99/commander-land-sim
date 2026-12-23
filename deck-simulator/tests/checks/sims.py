@@ -111,6 +111,14 @@ def check_rows() -> int:
         )
         for folder in ("plan", "trade-offs")
     ]
+    swept = rows["land-sweep"]["details"]["by_lands"]
+    checks += [
+        (
+            f"{lands} lands play the same in curve as in land-sweep",
+            played == swept[lands],
+        )
+        for lands, played in rows["curve"]["details"]["by_lands"].items()
+    ]
     return support.tally("sim rows", checks)
 
 

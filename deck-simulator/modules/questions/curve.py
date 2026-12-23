@@ -1,15 +1,22 @@
 """curve: would one land more or less suit your curve?
 
-The mana curve video's question, with your deck's own spells. A land cut
-becomes a 3-drop; a land added replaces your priciest spell. The value is the
+The mana curve video's question, with your deck's own spells. The value is the
 mana one land fewer spends by turn 8, next to your count. land-sweep asks the
-same more widely, so the report's own page shows that one; these numbers are
-on the sims page.
+same more widely, and plays the decks for both, so the report's own page shows
+that one; these numbers are on the sims page.
 """
 
 from typing import TypedDict
 
-from modules import card_changes, question, sim_rows, sim_run, sim_tables
+from modules import (
+    card_changes,
+    classify,
+    question,
+    sim_rows,
+    sim_run,
+    sim_tables,
+)
+from modules.questions import land_sweep
 
 
 class Details(TypedDict):
@@ -27,23 +34,8 @@ class Details(TypedDict):
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with one land fewer, its own and one more."""
     deck = run.deck
-    sim = run.load("curve", "curve")
-    by_land_count = {}
-    for land_count in (deck["lands"] - 1, deck["lands"], deck["lands"] + 1):
-        curve = dict(deck["curve"]) or {3: 1}
-        if land_count < deck["lands"]:
-            # The cut land becomes a 3-drop.
-            curve[3] = curve.get(3, 0) + 1
-        elif land_count > deck["lands"]:
-            # The new land replaces your priciest spell.
-            curve[max(card_changes.common_costs(curve))] -= 1
-        settings = run.deck_settings() | {
-            "lands": land_count,
-            "ramp": run.ramp_counts(sim),
-            "draw": run.draw_counts(sim),
-            "curve": curve,
-        }
-        by_land_count[land_count] = sim.deck_test(**settings)
+    by_land_count = land_sweep.by_lands(run, 1)
+    cost = card_changes.common_costs(deck["curve"])[0]
     return question.Answer(
         "  ".join(
             f"{land_count} lands: spent T1-8 "
@@ -54,16 +46,17 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         value=by_land_count[deck["lands"] - 1]["spent_t1_t8"]
         - by_land_count[deck["lands"]]["spent_t1_t8"],
         value_label="mana spent T1-8, one land fewer minus your count",
-        details=Details(
-            lands=deck["lands"],
-            by_lands={
-                land_count: sim_rows.game_stats(result)
-                for land_count, result in by_land_count.items()
-            },
-        ),
+        details=Details(lands=deck["lands"], by_lands=by_land_count),
         question=f"Your curve (average {deck['avg']:.2f}): one land more or "
-        "less?",
+        f"less (swapped for {cost}-drops)?",
     )
+
+
+def _needs(deck: classify.Profile) -> str:
+    """Says why it can't be asked: it swaps a land and a spell."""
+    if card_changes.plain_lands(deck) > 0:
+        return land_sweep.needs_spells(deck)
+    return "your deck has no plain land to swap for a spell"
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:
@@ -78,4 +71,5 @@ QUESTION = question.Question(
     shape=Details,
     ask=_ask,
     tables=_tables,
+    needs=_needs,
 )

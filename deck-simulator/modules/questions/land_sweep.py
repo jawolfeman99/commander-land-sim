@@ -43,26 +43,42 @@ class Details(TypedDict):
     by_lands: dict[int, sim_rows.GameStats]
 
 
-def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
-    """Plays your deck with each land count.
+def by_lands(run: sim_run.SimRun, most: int) -> dict[int, sim_rows.GameStats]:
+    """Plays your deck with up to this many lands fewer and more.
 
-    A change that takes more spells of that cost, or more plain lands, than
-    the deck has is skipped.
+    Each land is swapped for a spell of the deck's most common cost. A change
+    that takes more of those spells, or more plain lands, than the deck has
+    is skipped.
+
+    Args:
+        run: The run.
+        most: The most lands to add or cut.
+
+    Returns:
+        How it plays with each land count, its own included.
     """
     deck = run.deck
     sim = run.load("curve", "curve")
     cost = card_changes.common_costs(deck["curve"])[0]
-    by_land_count = {}
-    for change in range(-SWEEP, SWEEP + 1):
+    played = {}
+    for change in range(-most, most + 1):
         changed = dict(deck["curve"])
         changed[cost] -= change
         too_few_lands = card_changes.plain_lands(deck) + change < 0
         # The deck as it is always plays, whatever its lands.
         if changed[cost] < 0 or (change and too_few_lands):
             continue
-        by_land_count[deck["lands"] + change] = whole_deck.play(
+        played[deck["lands"] + change] = whole_deck.play(
             run, sim, {"lands": deck["lands"] + change, "curve": changed}
         )
+    return played
+
+
+def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
+    """Plays your deck with each land count."""
+    deck = run.deck
+    cost = card_changes.common_costs(deck["curve"])[0]
+    by_land_count = by_lands(run, SWEEP)
     best = max(
         by_land_count, key=lambda lands: by_land_count[lands]["spent_t1_t8"]
     )
@@ -90,7 +106,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     )
 
 
-def _needs_spells(deck: classify.Profile) -> str:
+def needs_spells(deck: classify.Profile) -> str:
     """Says why it can't be asked: it swaps spells for lands."""
     if deck["curve"]:
         return ""
@@ -237,5 +253,5 @@ QUESTION = question.Question(
     about="land count",
     heading="Lands",
     section=_section,
-    needs=_needs_spells,
+    needs=needs_spells,
 )
