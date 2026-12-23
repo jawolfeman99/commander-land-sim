@@ -405,5 +405,4 @@ QUESTION = question.Question(
     ask=_ask,
     tables=_tables,
     shows_value=False,
-    share=card_changes.SHARE,
 )

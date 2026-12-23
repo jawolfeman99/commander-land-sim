@@ -310,7 +310,5 @@ QUESTION = question.Question(
     shape=Details,
     ask=_ask,
     tables=_tables,
-    # The plan's games, so "your deck now" has the same numbers in both.
-    share=card_changes.SHARE,
     needs=_needs,
 )

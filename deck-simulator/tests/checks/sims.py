@@ -100,11 +100,16 @@ def check_rows() -> int:
             if any(len(cell) > 16 for line in table.lines for cell in line[1:])
         ]
     wanted = sim_rows.GameStats.__annotations__.keys()
-    for folder in ("your-deck", "plan"):
-        missing = wanted - rows[folder]["details"]["yours"].keys()
-        checks.append(
-            (f"{folder} has every stat: no {sorted(missing)}", not missing)
+    yours = rows["your-deck"]["details"]["yours"]
+    missing = wanted - yours.keys()
+    checks.append((f"every stat is saved: no {sorted(missing)}", not missing))
+    checks += [
+        (
+            f"{folder} has the same numbers for your deck as your-deck",
+            rows[folder]["details"]["yours"] == yours,
         )
+        for folder in ("plan", "trade-offs")
+    ]
     return support.tally("sim rows", checks)
 
 

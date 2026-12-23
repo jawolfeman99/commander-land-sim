@@ -25,7 +25,7 @@ folder above this one, unchanged except for a few options this simulator turns o
    For 2, type the file's full path or drag the file into the window, then press Enter (a public Archidekt deck's
    link works too). For 3, paste the list you copied and press Enter.
 
-Each deck takes a minute or two (a new deck's first run also looks up its cards), and its report opens in your
+Each deck takes one to three minutes (a new deck's first run also looks up its cards), and its report opens in your
 browser. Then the menu comes back. The reports stay in `results/Atraxa/` (one folder per deck), or next to a file
 you named.
 
@@ -111,7 +111,8 @@ How cards are sorted (the sims only know these kinds):
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3; `spell 6` sets it) |
 
-- `--games 3000` for a quick look, `--sims ramp tapped curve` to run only some
+- `--games 3000` for a quick look, `--games 10000` for half the wait and nearly the same answers (the default is
+  20,000), `--sims ramp tapped curve` to run only some
 - `--commander "Name"` if it doesn't find your commander (one deck at a time), `--sort-only` to check the sorting first
 - `--explain "Card Name"` shows how a card was read: the text the rules see, its kind and the rule that decided, what
   the sims don't play, and a hint when the text looks like draw or mana that wasn't counted

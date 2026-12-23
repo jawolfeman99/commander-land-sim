@@ -250,7 +250,7 @@ too, if they send you the folder.
 | A number in the report | `data/sims.json`: every sim's answer and all the numbers behind its charts, by turn. `data/deck.json`: every card, how it was sorted and why, and the options the check was run with. |
 | How a page looks or reads | Change it, then `python analyze.py --redraw results/mydeck`. |
 | A card | `python analyze.py --explain "Card"`: the text the rules read, and which rule decided. |
-| It's slow | `python -m cProfile -s cumtime analyze.py mydeck.txt --workers 1 --batches 1 --games 500` lists where the time goes, in about half a minute. Most of it is `curve.play`, then the search for a way to pay in `colorsim.py`. |
+| It's slow | `python -m cProfile -s cumtime analyze.py mydeck.txt --workers 1 --batches 1 --games 200` lists where the time goes, in about half a minute. Most of it is `curve.play`, then the search for a way to pay in `colorsim.py`. |
 
 ## Safety
 

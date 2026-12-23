@@ -113,9 +113,6 @@ class Question(Generic[D]):
         hand: The sample hand it deals: (lands, other cards) it takes from
             the deck. None if it plays whole games.
         hand_name: Names that hand ("1 land and Sol Ring").
-        share: It plays one game for this many of the games asked for. The
-            plan plays dozens of whole decks, and plans that close to each
-            other count as a tie anyway.
         needs: Says why it can't play a deck, or "" if it can, past what
             cannot_run checks for every question.
     """
@@ -136,7 +133,6 @@ class Question(Generic[D]):
     shows_value: bool = True
     hand: tuple[int, int] | None = None
     hand_name: Callable[[D], str] | None = None
-    share: int = 1
     needs: Callable[[classify.Profile], str] | None = None
 
     def cannot_run(self, deck: classify.Profile) -> str:

@@ -121,12 +121,11 @@ def _play_batch(job: Job) -> Outcome:
         stopped the question.
     """
     folder, deck, games, batch_games, seed = job
-    asked = questions.QUESTIONS[folder]
-    run = sim_run.new_run(deck, max(1, games // asked.share))
-    run.batch_games = max(1, batch_games // asked.share)
+    run = sim_run.new_run(deck, games)
+    run.batch_games = batch_games
     run.batch_seed = seed
     try:
-        asked.ask(run)
+        questions.QUESTIONS[folder].ask(run)
     except Exception as error:
         # One odd deck shouldn't stop the other sims.
         return _failure(error)
@@ -222,7 +221,6 @@ def _answered(
         return _failed(folder, _failure(error))
     # Only a number with a name has a margin; a single run has none.
     measured = bool(answer.value_label) and len(played) > 1
-    games = max(1, batch_games // asked.share) * len(played)
     return {
         "folder": folder,
         "question": answer.question or asked.text,
@@ -230,7 +228,7 @@ def _answered(
         "value": _value(answer),
         "value_label": answer.value_label,
         "margin": round(margin, 4) if measured and margin is not None else "",
-        "games": games if measured else "",
+        "games": batch_games * len(played) if measured else "",
         "details": answer.details,
     }
 

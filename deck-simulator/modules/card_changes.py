@@ -23,9 +23,6 @@ PRICEY = 5
 # spell that costs BIG mana.
 CHEAP = 3
 BIG = 6
-# The questions that play dozens of changed decks play this share of the games
-# (see question.Question.share).
-SHARE = 4
 
 
 class _CutWhat(TypedDict):
