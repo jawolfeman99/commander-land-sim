@@ -31,6 +31,7 @@ atraxa_arena	rocks	4
 atraxa_arena	sol	1
 atraxa_arena	spell_colors	{"B": 5, "G": 28, "U": 15, "W": 8}
 atraxa_arena	tapped	8
+atraxa_arena	untapped_fetches	5
 atraxa_arena	value	2
 background_alone	avg	1.5
 background_alone	cards	32
@@ -177,6 +178,7 @@ cedh_fast_mana	ramp	10
 cedh_fast_mana	rocks	7
 cedh_fast_mana	sol	2
 cedh_fast_mana	spell_colors	{"B": 5, "R": 4, "U": 6, "W": 1}
+cedh_fast_mana	untapped_fetches	4
 commander_back_face	avg	2.3333333333333335
 commander_back_face	cards	33
 commander_back_face	colors	B
@@ -412,6 +414,7 @@ lands_arixmethes	ramp	2
 lands_arixmethes	sol	1
 lands_arixmethes	spell_colors	{"G": 13, "U": 3}
 lands_arixmethes	tapped	18
+lands_arixmethes	untapped_fetches	2
 lutri_commander	avg	1.8333333333333333
 lutri_commander	cantrip	4
 lutri_commander	cards	43
@@ -489,6 +492,7 @@ maular_rulebreaker	rocks	3
 maular_rulebreaker	sol	1
 maular_rulebreaker	spell_colors	{"G": 51}
 maular_rulebreaker	tapped	2
+maular_rulebreaker	untapped_fetches	1
 mechanics_sweep	avg	3.4285714285714284
 mechanics_sweep	cantrip	1
 mechanics_sweep	cards	53
@@ -525,6 +529,7 @@ mothman_sideboard	rocks	1
 mothman_sideboard	sol	1
 mothman_sideboard	spell_colors	{"B": 13, "G": 32, "U": 20}
 mothman_sideboard	tapped	7
+mothman_sideboard	untapped_fetches	3
 not_legal_cards	avg	3.5
 not_legal_cards	cards	34
 not_legal_cards	colors	RG

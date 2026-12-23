@@ -79,6 +79,7 @@ class _Counts(TypedDict):
     lands: int
     tapped: int
     fetches: int
+    untapped_fetches: int
     sol: int
     rocks: int
     dorks: int
@@ -104,6 +105,9 @@ class Profile(_Counts, total=False):
         cards: Cards in the deck, without the commander.
         lands: Its lands; tapped and fetches are how many of them enter
             tapped and fetch a land.
+        untapped_fetches: The fetches that don't enter tapped (Misty
+            Rainforest). Evolving Wilds is in both counts above, so the sims
+            that play both play it as a tapped land, once.
         sol: Sol Ring and the like; the other kinds of ramp are rocks,
             dorks (mana creatures), growth (Rampant Growth) and cult
             (Cultivate).
@@ -325,6 +329,11 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
         "lands": sum(entry["qty"] for entry in lands),
         "tapped": sum(entry["qty"] for entry in lands if entry["tapped"]),
         "fetches": sum(entry["qty"] for entry in lands if entry["fetch"]),
+        "untapped_fetches": sum(
+            entry["qty"]
+            for entry in lands
+            if entry["fetch"] and not entry["tapped"]
+        ),
         "sol": count("sol"),
         "rocks": count("rock"),
         "dorks": count("dork"),
@@ -484,7 +493,11 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     }
     for kind in SCALED_COUNTS:
         small[kind] = fitted[kind]
-    flags: tuple[Literal["tapped", "fetches"], ...] = ("tapped", "fetches")
+    flags: tuple[Literal["tapped", "fetches", "untapped_fetches"], ...] = (
+        "tapped",
+        "fetches",
+        "untapped_fetches",
+    )
     for flag in flags:
         small[flag] = min(
             small["lands"],
@@ -492,6 +505,10 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
             if deck["lands"]
             else 0,
         )
+    # Rounding both up can't make more of them than there are lands.
+    small["untapped_fetches"] = min(
+        small["untapped_fetches"], small["lands"] - small["tapped"]
+    )
     count_totals(small)
     return small
 

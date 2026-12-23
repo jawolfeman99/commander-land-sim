@@ -96,7 +96,7 @@ the videos' own numbers never move. The ones most of them share come from `deck_
 | About your deck | How the sims take it |
 |---|---|
 | Its spell curve | `curve=` in the sims that play whole games; without it they play their typical one. The opening-hand sims take its average cost (`avg=`). |
-| Its tapped lands, and the ones that find a land | `tapped=` and `fetches=` in `curve.py` |
+| Its tapped lands, and the ones that find a land | `tapped=` and `fetches=` in `curve.py`. A land that does both (Evolving Wilds) is played as a tapped one. |
 | What its commander does once cast | `cmdr_ability=` in the engines (`curve.py`, `draw.py`, `ramp.py`) and the sims that play on them, but not the two with real colors: cards and mana each turn, and cards when it's cast (`abilities.CommanderAbility`) |
 | Its second commander | `partner` in the same dictionary, and `together` for what the two do only as a pair. Each is cast on its own, the costlier first, and the commander's turn is the turn both are out. |
 | The colors of its lands | `land_list=` in the two sims with real colors (`missingcolor.py`, `fixing.py`), in place of the video's duals and basics |

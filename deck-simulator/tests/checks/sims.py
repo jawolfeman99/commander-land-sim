@@ -14,6 +14,7 @@ from modules import (
     cardtext,
     classify,
     deck_colors,
+    deckfile,
     health,
     mana_budget,
     options,
@@ -135,7 +136,40 @@ def check_whole_deck() -> int:
     no_basics = best_change.cuts(
         sim_run.new_run(support.deck_profile(lands=6, tapped=4, fetches=2), 100)
     )
+    # Evolving Wilds enters tapped and fetches, and it's still one land: these
+    # 36 have 30 that enter tapped and 12 that fetch.
+    saved = support.read_json(support.CARDS)
+    wilds = classify.build(
+        deckfile.parse(
+            "10 Evolving Wilds\n20 Simic Guildgate\n2 Misty Rainforest\n"
+            "4 Forest\n63 Beast Within"
+        ),
+        saved,
+        [],
+    )[1]
+    # Half tapped, half fetches, scaled to 39 lands: 19.5 of each.
+    halves = classify.fit_to(
+        support.deck_profile(
+            cards=66, lands=26, tapped=13, fetches=13, curve={3: 26}
+        )
+    )
     checks = [
+        (
+            "scaled up, no more tapped lands and fetches than lands",
+            halves["lands"] == 39 and card_changes.plain_lands(halves) == 0,
+        ),
+        (
+            f"a land that enters tapped and fetches is one land: {wilds}",
+            (wilds["lands"], wilds["tapped"], wilds["fetches"]) == (36, 30, 12)
+            and card_changes.plain_lands(wilds) == 4,
+        ),
+        *(
+            (
+                f"a deck full of them plays, {folder}",
+                bool(play(folder, 20, **wilds)["details"]),
+            )
+            for folder in ("your-deck", "land-sweep", "best-change", "plan")
+        ),
         (
             "your deck and the typical deck",
             "/ typical" in play("your-deck")["answer"],

@@ -147,13 +147,17 @@ def made_up_card(
 
 
 def deck_profile(**changes: Any) -> classify.Profile:
-    """Returns a made-up deck's profile, with these changes to it."""
+    """Returns a made-up deck's profile, with these changes to it.
+
+    Its fetches enter untapped, unless the changes say how many do.
+    """
     profile: classify.Profile = {
         "lands": 36, "tapped": 4, "fetches": 2, "cards": 99, "ramp": 8,
         "draw": 6, "sol": 1, "rocks": 4, "dorks": 1, "growth": 2, "cult": 0,
         "engine": 2, "draw2": 2, "draw3": 1, "cantrip": 1, "value": 0,
         "curve": {2: 15, 3: 20, 4: 10}, "avg": 3.0, "commander": 4,
         "pips": 1, "commander_ability": {},
+        "untapped_fetches": changes.get("fetches", 2),
     }  # fmt: skip
     unknown = changes.keys() - classify.Profile.__annotations__.keys()
     if unknown:

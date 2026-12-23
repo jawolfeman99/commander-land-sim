@@ -80,7 +80,7 @@ def play(
         "ramp": run.ramp_counts(sim),
         "draw": run.draw_counts(sim),
         "tapped": deck["tapped"],
-        "fetches": deck["fetches"],
+        "fetches": deck["untapped_fetches"],
         "mana_budget": True,
     }
     settings.update(changes or {})

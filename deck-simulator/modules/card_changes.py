@@ -135,10 +135,10 @@ SHOWN_NAMES = 6
 def plain_lands(deck: classify.Profile) -> int:
     """Counts the lands a swap may cut: untapped ones that don't fetch.
 
-    The engine deals the tapped lands and the fetches as groups of their own,
-    so a deck needs at least as many lands as both.
+    The engine deals the tapped lands and the untapped fetches as groups of
+    their own, so a deck needs at least as many lands as both.
     """
-    return deck["lands"] - deck["tapped"] - deck["fetches"]
+    return deck["lands"] - deck["tapped"] - deck["untapped_fetches"]
 
 
 def common_costs(curve: dict[int, int]) -> list[int]:

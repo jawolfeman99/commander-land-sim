@@ -102,6 +102,8 @@ def profile(deck: list[str]) -> classify.Profile:
         "lands": len(lands),
         "tapped": sum(1 for name in lands if sisko.LAND_INFO[name][1]),
         "fetches": sum(1 for name in lands if name in sisko.SACRIFICE_LANDS),
+        # The lands it can find all enter tapped, so they're counted above.
+        "untapped_fetches": 0,
         "sol": copies_of(SOL),
         "rocks": copies_of(ROCKS),
         "dorks": copies_of(DORKS),
