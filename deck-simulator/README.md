@@ -42,6 +42,8 @@ py analyze.py          # Windows ("python" may only open the Microsoft Store)
 python3 analyze.py     # Mac and Linux
 ```
 
+If Windows says `py` is "not recognized", type `python` in its place, here and in the commands below.
+
 Other ways to give it a deck, without the `decks` folder:
 
 ```
