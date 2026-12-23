@@ -237,6 +237,11 @@ def spell_curve(entries: list[Entry]) -> dict[int, int]:
     return curve
 
 
+def colors_made(land: Entry, colors: str) -> str:
+    """Returns which of a deck's colors a land makes, such as "GU" or ""."""
+    return "".join(color for color in land.get("makes", "") if color in colors)
+
+
 def lands_by_color(lands: list[Entry], colors: str) -> dict[str, int]:
     """Counts lands by the deck colors they make: {"GU": 6, "G": 15, "": 1}.
 
@@ -246,9 +251,7 @@ def lands_by_color(lands: list[Entry], colors: str) -> dict[str, int]:
     """
     counts: dict[str, int] = {}
     for entry in lands:
-        key = "".join(
-            color for color in entry.get("makes", "") if color in colors
-        )
+        key = colors_made(entry, colors)
         counts[key] = counts.get(key, 0) + entry["qty"]
     return counts
 

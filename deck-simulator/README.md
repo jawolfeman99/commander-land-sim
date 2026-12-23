@@ -157,8 +157,9 @@ your deck with your real lands, then with lands that all make every color, on th
 lands' colors cost you: how much less mana you spend by turn 8 and how much later your commander comes down. The
 report's "Your colors" section shows it, with how many lands make each color next to how many of your cards need it.
 Under half a mana is good enough; over a full mana, more lands like Command Tower or Breeding Pool are the thing to
-try. It counts your cards' and your commander's own colored costs, and every land as untapped (tapped lands have their
-own question).
+try. Lands that make none of your colors (Rogue's Passage) are the first to swap for them, then ones that make only one.
+It counts your cards' and your commander's own colored costs, and every land as untapped (tapped lands have their own
+question).
 
 "Your commander" plays those same games, so its turn counts the colors your lands really make. The health check's
 "Commander on time" leaves colors out, for your deck and the benchmark deck alike, so it's usually a little sooner.

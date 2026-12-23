@@ -8,10 +8,12 @@ question has the rest (see deck_colors.play). The value is the mana your
 colors cost you by turn 8.
 """
 
+import html
 from typing import TypedDict
 
 from modules import (
     advice,
+    cardtext,
     charts,
     classify,
     deck_colors,
@@ -37,6 +39,7 @@ class Details(TypedDict):
         colors: Your deck's colors, such as "GU".
         lands: How many lands it plays.
         every: How many of them make every one of your colors.
+        colorless: How many of them make none of your colors.
         lands_by_color: {color: the lands that make it}.
         cards_by_color: {color: the nonland cards that need it}.
         pair: Whether it has two commanders; the commander's turn is then
@@ -51,6 +54,7 @@ class Details(TypedDict):
     colors: str
     lands: int
     every: int
+    colorless: int
     lands_by_color: dict[str, int]
     cards_by_color: dict[str, int]
     pair: bool
@@ -95,6 +99,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             colors=colors,
             lands=deck["lands"],
             every=lands["duals"],
+            colorless=lands["land_list"].count(""),
             lands_by_color=lands_by_color,
             cards_by_color={color: needs.get(color, 0) for color in colors},
             pair=pair,
@@ -116,6 +121,25 @@ def _needs_two_colors(deck: classify.Profile) -> str:
             "colors to fix"
         )
     return ""
+
+
+def _lands_to_swap(details: Details) -> str:
+    """Says which lands to swap for ones that fix your colors, worst first.
+
+    A land that makes none of your colors holds them back the most. Swapping
+    Sonic the Hedgehog's 2 worst for lands of two colors brought his commander
+    out twice as much sooner as swapping 2 that made one color.
+    """
+    count = details["colorless"]
+    if not count:
+        return "Swap out ones that make only one."
+    one = count == 1
+    return (
+        f"Swap out the {wording.count_word(count)} that "
+        f"{'makes' if one else 'make'} none of them first (if you can spare "
+        f"what else {'it does' if one else 'they do'}), then ones that make "
+        "only one."
+    )
 
 
 def _verdict(
@@ -154,15 +178,15 @@ def _verdict(
         return advice.finding(
             advice.LOOK,
             "Your lands hold your colors back a little",
-            text + " A few more lands that make two or more of your colors, "
-            "in place of ones that make only one, would help a little.",
+            f"{text} A few more lands that make two or more of your colors "
+            f"would help a little. {_lands_to_swap(details)}",
         )
     return advice.finding(
         advice.TRY,
         "Play more lands that make two or more of your colors",
-        text + " Lands like Command Tower or Breeding Pool, in place of ones "
-        "that make only one color, close the gap. Start with the color the "
-        "chart below shows short of lands.",
+        f"{text} Lands that make two or more of your colors close the gap. "
+        f"{_lands_to_swap(details)} Start with the color the chart below "
+        "shows short of lands.",
     )
 
 
@@ -209,9 +233,25 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     ]
 
 
+def _no_colors(details: Details, entries: list[classify.Entry]) -> str:
+    """Names the lands that make none of your colors, or returns ""."""
+    if not details["colorless"]:
+        return ""
+    names = [
+        cardtext.called(entry)
+        for entry in entries
+        if entry["kind"] == "land"
+        and not classify.colors_made(entry, details["colors"])
+    ]
+    return (
+        f"{details['colorless']} "
+        f"{'makes' if details['colorless'] == 1 else 'make'} none of them "
+        f"({'; '.join(names)}). "
+    )
+
+
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """Which color is short of lands, and when you can make them all."""
-    del found
     colors = details["colors"]
     names = [deck_colors.COLOR_NAMES[color].capitalize() for color in colors]
     by_turn = details["colors_by_turn"]
@@ -251,6 +291,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         f'<p class="note">{details["every"]} of your '
         f"{wording.plural(details['lands'], 'land')} make {every} of your "
         "colors. "
+        f"{html.escape(_no_colors(details, found.entries))}"
         "A color with many cards and few lands is the one to add lands for. "
         "A fetch land counts for every color it can find. Lands that enter "
         "tapped count as untapped here, since what that costs is measured "

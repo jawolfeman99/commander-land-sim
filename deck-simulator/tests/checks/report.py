@@ -409,14 +409,15 @@ def plan_rows(played: list[sim_rows.Row], worth: float) -> list[sim_rows.Row]:
     ]
 
 
-def colors_verdict(cost: float, margin: float) -> str:
-    """Returns the verdict on lands whose colors cost this much mana."""
+def colors_details(cost: float = 0.0, colorless: int = 0) -> colors.Details:
+    """Returns a deck whose lands' colors cost this much mana."""
     yours, perfect = support.game_stats(20.0), support.game_stats(20.0)
     perfect["spent_t1_t8"] += cost
-    details = colors.Details(
+    return colors.Details(
         colors="GU",
         lands=36,
         every=1,
+        colorless=colorless,
         lands_by_color={"G": 18, "U": 19},
         cards_by_color={"G": 30, "U": 30},
         pair=False,
@@ -425,9 +426,13 @@ def colors_verdict(cost: float, margin: float) -> str:
         stuck_t5=(0.2, 0.0),
         colors_by_turn=dict.fromkeys((2, 3, 4, 5, 6), 0.9),
     )
-    row = sim_row("colors", details, margin)
+
+
+def colors_verdict(cost: float, margin: float, colorless: int = 0) -> str:
+    """Returns the verdict on lands whose colors cost this much mana."""
+    row = sim_row("colors", colors_details(cost, colorless), margin)
     finding = colors.QUESTION.verdict_in({"colors": row})
-    return finding["status"] if finding else ""
+    return f"{finding['status']}: {finding['text']}" if finding else ""
 
 
 def swap_words(gain: float) -> str:
@@ -446,7 +451,8 @@ def swap_words(gain: float) -> str:
 # A deck's cards for the made-up reports, one with a name to escape.
 ENTRIES: list[classify.Entry] = [
     {"name": f"{ODD} Name", "qty": 1, "mv": 4, "kind": "other"},
-    {"name": "Forest", "kind": "land", "mv": 0},
+    {"name": "Forest", "kind": "land", "mv": 0, "makes": "G"},
+    {"name": "Rogue's Passage", "kind": "land", "mv": 0, "makes": ""},
 ]
 
 
@@ -549,13 +555,22 @@ def check_report() -> int:
             hands.HandDetails(keep=20.0, mulligan=29.9), 0.5)
          == "Mulligan"),
         ("colors that cost little are good enough",
-         colors_verdict(0.2, 0.1) == advice.GOOD),
+         colors_verdict(0.2, 0.1).startswith(advice.GOOD)),
         ("colors that cost some are worth a look",
-         colors_verdict(0.7, 0.1) == advice.LOOK),
+         colors_verdict(0.7, 0.1).startswith(advice.LOOK)),
         ("colors that cost a lot need better lands",
-         colors_verdict(2.0, 0.1) == advice.TRY),
+         colors_verdict(2.0, 0.1).startswith(advice.TRY)),
+        # Sonic the Hedgehog's Rogue's Passage and four more.
+        ("lands that make none of your colors go first",
+         all("Swap out the five that make none of them first" in
+             colors_verdict(cost, 0.1, 5) for cost in (0.7, 2.0))),
+        ("with none of those, ones that make one color",
+         "Swap out ones that make only one" in colors_verdict(0.7, 0.1)),
+        ("the colors section names them",
+         "5 make none of them (Rogue&#x27;s Passage). A color with"
+         in build([sim_row("colors", colors_details(colorless=5))])),
         ("a cost inside its margin isn't one",
-         colors_verdict(2.0, 2.5) == advice.GOOD),
+         colors_verdict(2.0, 2.5).startswith(advice.GOOD)),
         ("a clear swap is named", "2-mana rock" in swap_words(2.0)),
         # The land count and the plan may still find a change that helps.
         ("no clear swap doesn't mean nothing helps",
@@ -677,7 +692,7 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     }
     dear = treasure | {"does": "costs 8", "too_cheap": True}
     plain = treasure | {"not_modeled": "", "does": ""}
-    forest = plain | {"kind": "land"}
+    forest = plain | {"kind": "land", "makes": "G"}
     rows = plan_rows(played, 0.5)
 
     def page(entries: list[classify.Entry]) -> str:
