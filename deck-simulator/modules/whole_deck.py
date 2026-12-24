@@ -90,9 +90,9 @@ def play(
 def _stats(result: dict[str, Any]) -> sim_rows.GameStats:
     """Reads a game summary, each batch's too, and adds up idle_t2_t4.
 
-    That's the share of turns 2-4 in which nothing is cast. Ramp, card
-    draw and the commander count, unlike no_spell_t1_t4, which
-    counts only the deck's other spells.
+    That's the share of turns 2-4 in which nothing is cast. Ramp, card draw
+    and the commander count, unlike in no_spell_t1_t4, which counts only the
+    deck's other spells.
     """
     turns = [result[f"idle_t{turn}"] for turn in (2, 3, 4)]
     stats = sim_rows.game_stats(

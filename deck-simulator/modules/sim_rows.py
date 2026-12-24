@@ -51,7 +51,9 @@ class GameStats(TypedDict, total=False):
     Attributes:
         cmdr_turn: The turn your commander is cast (both, for two).
         idle_t2_t4: Share of turns 2-4 in which you cast nothing at all.
-        no_spell_t1_t4: Chance of casting no other spell by turn 4.
+        no_spell_t1_t4: Chance of casting nothing but ramp, card draw and
+            your commander by turn 4. Saved, but not shown: idle_t2_t4 counts
+            those too, so it doesn't make a deck that draws early look slow.
         stuck_t4: Chance of being on 2 lands on turn 4.
         missed_t1_t6: Land drops missed in turns 1-6.
         spent_t1_t6: Mana spent in turns 1-6; the next three, to 8, 10, 12.

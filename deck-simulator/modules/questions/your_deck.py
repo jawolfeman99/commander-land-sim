@@ -49,7 +49,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     typical = whole_deck.play_typical(run, sim)
     stats: list[tuple[str, sim_rows.StatKey, str]] = [
         ("commander on turn", "cmdr_turn", "{:.2f}"),
-        ("no spell T1-4", "no_spell_t1_t4", "{:.0%}"),
+        ("T2-4 with nothing cast", "idle_t2_t4", "{:.1%}"),
         ("on 2 lands T4", "stuck_t4", "{:.0%}"),
         ("missed land drops T1-6", "missed_t1_t6", "{:.2f}"),
         ("mana spent T1-8", "spent_t1_t8", "{:.1f}"),

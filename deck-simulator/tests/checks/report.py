@@ -546,6 +546,7 @@ def check_report() -> int:
     checks += _plan_warnings(played)
     checks += _too_cheap(played)
     checks += _commander_notes(played)
+    checks += _early_turns()
     checks += _guesses(played)
     checks += _undersold(played)
     checks += _problem_boxes(played)
@@ -695,6 +696,22 @@ def _commander_notes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("and aren't among what the sims miss",
          missed not in page[listed : page.find(draws)]),
         ("no heading without a note", title not in Page(build(played)).text),
+    ]  # fmt: skip
+
+
+def _early_turns() -> list[tuple[str, bool]]:
+    """Checks the tables count early turns as the health check does.
+
+    "No spell cast by turn 4" left out ramp, card draw and the commander: it
+    said Tails' deck cast nothing in 14% of games.
+    """
+    stats = support.game_stats(0.021)
+    lines = dict(sim_tables.compare(["Yours"], [stats]).lines)
+    return [
+        ("turns with nothing cast are the Fast start's",
+         lines.get(health.sign_for("idle_t2_t4").measure) == "2.1%"),
+        ("and nothing else counts them",
+         not any("spell cast" in name for name in lines)),
     ]  # fmt: skip
 
 

@@ -43,7 +43,8 @@ class Table(NamedTuple):
 # land apart are stuck on 2 lands about as often: 2.4% of games, or 1.7%.
 STATS: dict[sim_rows.StatKey, tuple[str, str]] = {
     "cmdr_turn": ("Commander cast on turn (average)", ".2f"),
-    "no_spell_t1_t4": ("No spell cast by turn 4", ".0%"),
+    # The health check's Fast start, by the same name.
+    "idle_t2_t4": (health.sign_for("idle_t2_t4").measure, ".1%"),
     "stuck_t4": ("Stuck on 2 lands on turn 4", ".1%"),
     "missed_t1_t6": ("Land drops missed, turns 1-6", ".2f"),
     "spent_t1_t6": ("Mana spent, turns 1-6", ".1f"),
