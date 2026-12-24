@@ -15,6 +15,7 @@ Typical use:
 """
 
 import re
+from collections.abc import Callable
 from typing import NamedTuple
 
 from modules import (
@@ -126,16 +127,30 @@ def left_out(card: Card, kind: str) -> str:
         return ""
     text = cardtext.text_of(card)
     front_type = cardtext.front_face(card)["type_line"]
-    if does := _gets_you(text, front_type):
-        ways = luck.outcomes(text)
-        if all(_gets_you(way.text, front_type) for way in ways):
-            return does
-        return SOMETIMES + does
-    return FREE_CARDS if plays_free_cards(card) else ""
+    if does := _with_luck(text, lambda way: _gets_you(way, front_type)):
+        return does
+    if plays_free_cards(card):
+        return FREE_CARDS
+    # On card draw, the land comes in place of a card the sims count (Risen
+    # Reef).
+    return _with_luck(text, _plays_found_land) if kind == "spell" else ""
 
 
 # Starts a note about what a card does only when luck is with you.
 SOMETIMES = "sometimes (by luck) "
+
+
+def _with_luck(text: str, names: Callable[[str], str]) -> str:
+    """Names what some rules text gets you, and says if that takes luck.
+
+    Args:
+        text: Rules text in lowercase.
+        names: Names what a text gets you, or "".
+    """
+    does = names(text)
+    if not does or all(names(way.text) for way in luck.outcomes(text)):
+        return does
+    return SOMETIMES + does
 
 
 def _gets_you(text: str, front_type: str) -> str:
@@ -411,6 +426,27 @@ LANDS_BACK = re.compile(
 )
 
 
+FINDS_LANDS = "finds lands in a way the sims don't play"
+# A land named first and put into play after: "Reveal cards ... until you
+# reveal a land card. Put that card onto the battlefield tapped" (The
+# Regalia), "If it's a land card, you may put it onto the battlefield"
+# (Thrasios, Triton Hero).
+LAND_THEN_PLAYED = re.compile(
+    r"\b(?:reveal|exile)s? an? (?:basic )?land card\. "
+    r"(?:you may )?put (?:that card|it) onto the battlefield"
+    r"|\bif (?:it's|that card is) an? (?:basic )?land(?: card)?, "
+    r"(?:you may )?put (?:it|that card) onto the battlefield"
+)
+
+
+def _plays_found_land(text: str) -> str:
+    """Says if some rules text puts a land it comes across into play."""
+    found = LAND_THEN_PLAYED.search(text)
+    if found and not cardtext.someone_else(text, found.start()):
+        return FINDS_LANDS
+    return ""
+
+
 def _land_mana(text: str) -> str:
     """Names mana from lands the sims don't play: found, untapped, extra."""
     # Lands found some other way: Sword of the Animist on each attack,
@@ -422,7 +458,7 @@ def _land_mana(text: str) -> str:
         r"(?:[^.\n]*\. put\b)?[^.\n]*onto the battlefield",
         text,
     ):
-        return "finds lands in a way the sims don't play"
+        return FINDS_LANDS
     # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
     if re.search(
         r"\buntap (?:up to )?(?:"
@@ -458,7 +494,7 @@ def _land_mana(text: str) -> str:
             sentence,
         )
         if found and not cardtext.someone_else(sentence, found.start()):
-            return "finds lands in a way the sims don't play"
+            return FINDS_LANDS
     if LANDS_BACK.search(text):
         return "gets lands back from your graveyard, which the sims don't play"
     return ""

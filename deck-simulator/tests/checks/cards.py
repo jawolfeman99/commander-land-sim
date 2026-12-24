@@ -474,6 +474,45 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # The land is named a sentence before it's put into play (The Regalia).
+    (
+        "Royal Car",
+        "Artifact \u2014 Vehicle",
+        4,
+        "Whenever Royal Car attacks, reveal cards from the top of your library "
+        "until you reveal a land card. Put that card onto the battlefield "
+        "tapped and the rest on the bottom of your library in a random order.",
+        "finds lands in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Scope",
+        "Artifact",
+        1,
+        "Whenever equipped creature attacks, look at the top card of your "
+        "library. If it's a land card, you may put it onto the battlefield "
+        "tapped.",
+        "sometimes (by luck) finds lands",
+    ),
+    (
+        "Their Land",
+        "Sorcery",
+        3,
+        "Exile target creature. Its controller reveals cards from the top of "
+        "their library until they reveal a land card. Put that card onto the "
+        "battlefield under their control.",
+        "",
+    ),
+    # The land comes in place of a card the sims count (Risen Reef).
+    (
+        "Reef",
+        "Creature",
+        3,
+        "Whenever another creature you control enters, look at the top card of "
+        "your library. If it's a land card, you may put it onto the "
+        "battlefield. If you don't put the card onto the battlefield, put it "
+        "into your hand.",
+        "",
+    ),
     # Luck decides if you get any (Setzer), not how many (Hoarding Ogre).
     (
         "Gambler",
