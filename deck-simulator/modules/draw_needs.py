@@ -8,6 +8,9 @@ turn. Many only draw when something happens:
     what no sim plays    combat, your opponents, life totals, your creatures
                          dying, doing something twice in a turn, luck
 
+A draw spell can depend on something too: how many it counts ("draw a card for
+each creature you control").
+
 Your deck answers the first two. This counts the cards that feed the engine,
 and one with too few isn't counted as a draw engine. Nothing answers the last,
 so the report names those cards and says that their count is a guess. Your
@@ -17,7 +20,7 @@ Typical use:
 
     need = draw_needs.need_of("Whenever you gain life, draw a card.")
     draw_needs.feeds(card, need)       # 0, 1, or REPEATS if it keeps doing it
-    draw_needs.check_engines(entries, cards, deck, overridden)
+    draw_needs.check_draws(entries, cards, deck, overridden)
     draw_needs.as_commander(card, deck).kind   # "engine", "value" or "spell"
 """
 
@@ -150,10 +153,20 @@ _THINGS = {
 }
 
 
-# What the report says about the draw engines that wait for one of _UNSEEN.
+# What the report says about the card draw that depends_on something.
 GUESS = (
-    "The sims count each of these as one extra card a turn. What they really "
-    "draw depends on things no sim plays, so you may draw more or less"
+    "The sims count each of these as a set number of cards (one extra card a "
+    "turn for a card that keeps drawing). What they really draw depends on "
+    "things no sim plays, so you may draw more or less"
+)
+# A draw that counts something, as it's printed: "draw a card for each creature
+# you control", "draw cards equal to its power", "draw X cards, where X is the
+# number of Vampires you control". X alone is the mana you pay, and you know
+# how many opponents you have (Inspired Sphinx).
+_COUNTS = re.compile(
+    r"\b[Dd]raws? (a card for each (?!opponent\b(?! who\b))[^.,\n]+"
+    r"|cards equal to (?!the number of opponents you have)[^.,\n]+"
+    r"|X cards(?: and [^.,\n]*)?, where X is [^.,\n]+)"
 )
 # What the sims don't play, by what a triggered ability says it waits for:
 # whether your creatures get through, and what anyone else does or has. No
@@ -488,6 +501,22 @@ def unseen(card: scryfall.Card) -> str:
     return " and ".join(name for name in (*_UNSEEN, _LUCK) if name in waits)
 
 
+def depends_on(card: scryfall.Card, kind: str) -> str:
+    """Names what makes a card's draw a guess, or "" if nothing does.
+
+    Args:
+        card: The card.
+        kind: The kind the sims play it as.
+    """
+    if kind == "engine":
+        return unseen(card)
+    # A cantrip draws the one card it's counted as.
+    if kind not in cardsort.DRAW or kind == "cantrip":
+        return ""
+    counts = _COUNTS.search(card["oracle_text"])
+    return f'how many it counts ("{counts.group(1)}")' if counts else ""
+
+
 def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
     """Returns what a draw engine needs from its deck, and its kind without.
 
@@ -579,15 +608,18 @@ class Counted(NamedTuple):
 def as_commander(
     card: scryfall.Card, deck: cardtext.DeckCards | None = None
 ) -> Counted:
-    """Says how the sims count a commander that's a draw engine.
+    """Says how the sims count a commander that draws.
 
     Miles "Tails" Prower draws for each flying Vehicle. With 9 cards that
     make one he draws two or three by turn 12, not one each turn.
 
     Args:
-        card: The commander, which cardsort sorts as a draw engine.
+        card: The commander, which cardsort sorts as a draw engine or as a
+            creature that draws when it enters.
         deck: Its deck. With none, it's counted as if the deck feeds it.
     """
+    if cardsort.classify_card(card)["kind"] == "value":
+        return _with_guess(card, "value", "draws a card when it's cast")
     each_turn = "draws an extra card each turn after it's cast"
     waits_for = needs(card)[0]
     if deck and waits_for:
@@ -609,28 +641,28 @@ def as_commander(
                     else "too few to count"
                 ),
             )
-    if depends_on := unseen(card):
-        return Counted(
-            "engine",
-            f"{each_turn} (a guess: what it really draws depends on "
-            f"{depends_on})",
-            guess=True,
-        )
-    return Counted("engine", each_turn)
+    return _with_guess(card, "engine", each_turn)
 
 
-def check_engines(
+def _with_guess(card: scryfall.Card, kind: str, why: str) -> Counted:
+    """Counts a commander as this kind, and says if that's a guess."""
+    if unsure := depends_on(card, kind):
+        why += f" (a guess: what it really draws depends on {unsure})"
+    return Counted(kind, why, guess=bool(unsure))
+
+
+def check_draws(
     entries: list[cardtext.Entry],
     cards: dict[str, scryfall.Card],
     deck: cardtext.DeckCards,
     overridden: set[str],
 ) -> None:
-    """Sorts again the draw engines a deck doesn't feed.
+    """Checks what the deck's card draw depends on.
 
     Miles "Tails" Prower draws once for each Vehicle you play, so he's a draw
     engine in a deck full of them and a plain creature in one with a single
-    Vehicle. An engine that draws from what no sim plays stays one, and gets
-    that as its "waits_on".
+    Vehicle. A card whose draw depends on what no sim plays stays as it is,
+    and gets that as its "waits_on".
 
     Args:
         entries: The deck's entries, as classify.build makes them; changed in
@@ -640,9 +672,13 @@ def check_engines(
         overridden: Names as listed that an override sorted.
     """
     for entry in entries:
-        if entry["kind"] == "engine" and entry["listed_as"] not in overridden:
-            card = cards[entry["listed_as"]]
+        if entry["listed_as"] in overridden:
+            continue
+        card = cards[entry["listed_as"]]
+        if entry["kind"] == "engine":
             _check(entry, card, unfed(card, deck))
+        else:
+            entry["waits_on"] = depends_on(card, entry["kind"])
 
 
 def _check(
@@ -651,7 +687,7 @@ def _check(
     """Sorts a draw engine again without what its deck is short of."""
     left, again = _sorted_without(card, lambda each: need_of(each) in short)
     if again["kind"] == "engine":
-        entry["waits_on"] = unseen(left)
+        entry["waits_on"] = depends_on(left, "engine")
         return
     entry.update(again)
     entry["why"] = "; ".join(
@@ -670,7 +706,7 @@ def guess_note(entry: cardtext.Entry) -> str:
 
 
 def guesses(entries: Iterable[cardtext.Entry]) -> dict[str, list[str]]:
-    """Groups the draw engines whose draw is a guess: {note: names}."""
+    """Groups the cards whose draw is a guess: {note: names}."""
     groups: dict[str, list[str]] = {}
     for entry in entries:
         if note := guess_note(entry):

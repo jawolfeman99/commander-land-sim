@@ -88,7 +88,7 @@ Arbalest Engineers	spell	makes mana tokens (Gold, Powerstone, Vibranium), played
 Arbiter of Woe	value	costs 6, played as a 2-mana creature that draws a card		
 Arbor Elf	spell	makes mana by untapping lands, played as a plain spell		
 Arboreal Grazer	spell	plays extra lands, which the sims don't, played as a plain spell		
-Arcane Endeavor	draw3	can get cards into play for free, which the sims don't play, played as card draw only		
+Arcane Endeavor	draw3	can get cards into play for free, which the sims don't play, played as card draw only			how many it counts ("cards equal to that result")
 Arcane Proxy	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Arcane Sanctum	land tapped			WUB
 Arcane Signet	rock			
@@ -149,14 +149,14 @@ Battle Angels of Tyr	engine	makes Treasure, played as card draw only			combat
 Battlefield Forge	land			WR
 Baylen, the Haymaker	engine	makes mana in a way the sims don't play, played as card draw only	commander	
 Bayou	land			BG
-Be'lakor, the Dark Master	value	costs 6, played as a 2-mana creature that draws a card	commander	
+Be'lakor, the Dark Master	value	costs 6, played as a 2-mana creature that draws a card	commander		how many it counts ("X cards and you lose X life, where X is the number of Demons you control")
 Beamsaw Prospector	spell	makes Lander tokens (a land later), played as a plain spell		
 Beanstalk Giant // Fertile Footsteps	growth	costs 3, played as a 2-mana spell that finds a land		
 Beanstalk Wurm // Plant Beans	spell	plays extra lands, which the sims don't, played as a plain spell		
 Bebop, Skull & Crossbones	engine		commander partner with Rocksteady, Mutant Marauder		combat
 Bebop, Warthog Warrior	spell	can be cycled for a land, played as a plain spell	commander	
 Beck // Call	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Become the Avalanche	draw3	costs 6, played as a 4-mana spell that draws three		
+Become the Avalanche	draw3	costs 6, played as a 4-mana spell that draws three			how many it counts ("a card for each creature you control with power 4 or greater")
 Beledros Witherbloom	spell	makes mana by untapping lands, played as a plain spell	commander	
 Beluna Grandsquall // Seek Thrills	spell	makes spells cheaper, played as a plain spell	commander	
 Bennie Bracks, Zoologist	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
@@ -277,7 +277,7 @@ Darkwater Catacombs	land			UB
 Dawn's Reflection	dork	costs 4 and adds 1, played as a 1-mana creature that adds 1		
 Dawnhart Rejuvenator	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Dazzling Theater // Prop Room	spell	makes spells cheaper, played as a plain spell		
-Death Begets Life	draw3	costs 8, played as a 4-mana spell that draws three		
+Death Begets Life	draw3	costs 8, played as a 4-mana spell that draws three			how many it counts ("a card for each permanent destroyed this way")
 Decadent Dragon // Expensive Taste	spell	makes Treasure, played as a plain spell		
 Deceptive Landscape	land tapped fetch			WBG
 Demonic Lore	draw3			
@@ -316,7 +316,7 @@ Emeritus of Ideation // Ancestral Recall	draw3	costs 5, played as a 4-mana spell
 Emrakul, the Exigent Doom	spell	makes mana by untapping lands, played as a plain spell	commander	
 Enclave Cryptologist	engine			
 Encroaching Dragonstorm	cultivate	costs 4, played as a 3-mana spell that finds two lands		
-Enter the Infinite	draw3	costs 12, played as a 4-mana spell that draws three		
+Enter the Infinite	draw3	costs 12, played as a 4-mana spell that draws three			how many it counts ("cards equal to the number of cards in your library")
 Erinis, Gloom Stalker	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander chooses background	
 Escape to the Wilds	draw3	plays extra lands, which the sims don't, played as card draw only		
 Esika, God of the Tree // The Prismatic Bridge	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
@@ -345,7 +345,7 @@ Fetid Heath	land			WB
 Fiery Gambit	spell	sometimes (by luck) makes mana by untapping lands, played as a plain spell		
 Fire Nation Palace	land			R
 Fire-Lit Thicket	land			RG
-First Family	draw3			
+First Family	draw3				how many it counts ("X cards and gain X life, where X is the number of colors among permanents you control and spells you've cast this turn")
 Fisher's Talent	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Flagstones of Trokair	land	land that finds another land for mana, played as a land that doesn't fetch		W
 Flamewar, Brash Veteran // Flamewar, Streetwise Operative	spell		commander	
@@ -413,7 +413,7 @@ Haldan, Avid Arcanist	spell		commander partner with Pako, Arcane Retriever
 Hall of the Bandit Lord	land tapped			C
 Hanweir Battlements	land			C
 Hargilde, Kindly Runechanter	spell	makes mana in a way the sims don't play, played as a plain spell	commander partner group friends forever	
-Harmonized Crescendo	draw3	costs 6, played as a 4-mana spell that draws three		
+Harmonized Crescendo	draw3	costs 6, played as a 4-mana spell that draws three			how many it counts ("a card for each permanent you control of that type")
 Harold and Bob, First Numens	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1	commander	
 Haunted One	spell		background background	
 Haunted Ridge	land			BR
@@ -424,7 +424,7 @@ Hazoret's Monument	spell	makes spells cheaper, played as a plain spell
 Heart of Yavimaya	land	land that takes one of your lands back as it enters, played as a land of its own		G
 Hearth Elemental // Stoke Genius	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Hearthhull, the Worldseed	engine	plays extra lands, which the sims don't, played as card draw only	commander	
-Heed the Mists	draw3	costs 5, played as a 4-mana spell that draws three		
+Heed the Mists	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("cards equal to the milled card's mana value")
 Helga, Skittish Seer	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Helmut Zemo, Mastermind	spell		commander	
 Hengegate Pathway // Mistgate Pathway	land			WU
@@ -459,7 +459,7 @@ Inquisitor Eisenhorn	engine	costs 4, played as a 3-mana card that draws an extra
 Inspiring Refrain	draw2	costs 6, played as a 2-mana spell that draws two		
 Interdimensional Web Watch	draw2	makes mana in a way the sims don't play, played as card draw only		
 Interdisciplinary Mascot	value	costs 8, played as a 2-mana creature that draws a card		
-Interpret the Signs	draw3	costs 6, played as a 4-mana spell that draws three		
+Interpret the Signs	draw3	costs 6, played as a 4-mana spell that draws three			how many it counts ("cards equal to that card's mana value")
 Invasion of Pyrulea // Gargantuan Slabhorn	cantrip	costs 2 and draws only with luck, played as a 1-mana spell that draws a card		
 Invasion of Tolvada // The Broken Sky	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Invasion of Vryn // Overloaded Mage-Ring	draw2	costs 4, played as a 2-mana spell that draws two		
@@ -496,7 +496,7 @@ Kabira Crossroads	land tapped			W
 Kabira Takedown // Kabira Plateau	land tapped			W
 Kamber, the Plunderer	spell		commander partner with Laurine, the Diversion	
 Kami of Whispered Hopes	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
-Karn, Gilded Guardian	value	costs 10, played as a 2-mana creature that draws a card	commander	
+Karn, Gilded Guardian	value	costs 10, played as a 2-mana creature that draws a card	commander		how many it counts ("a card for each color among other artifacts you control")
 Karoo	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Kaslem's Stonetree // Kaslem's Strider	spell	finds lands in a way the sims don't play, played as a plain spell		
 Kastral, the Windcrested	engine	brings cards back from the graveyard, which the sims don't play, played as card draw only	commander		combat
@@ -518,7 +518,7 @@ Kodama of the East Tree	spell	can get cards into play for free, which the sims d
 Kolvori, God of Kinship // The Ringhart Crest	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
 Konstrari Annex	land			RG
 Koskun Keep	land			BRG
-Krang, Master Mind	value	costs 8, played as a 2-mana creature that draws a card	commander	
+Krang, Master Mind	value	costs 8, played as a 2-mana creature that draws a card	commander		how many it counts ("cards equal to the difference")
 Kraum, Ludevic's Opus	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner		your opponents
 Krav, the Unredeemed	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner with Regna, the Redeemer		your creatures dying
 Krosan Verge	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WG
@@ -540,7 +540,7 @@ Liliana's Contract	draw3	costs 5, played as a 4-mana spell that draws three
 Lindblum, Industrial Regency // Mage Siege	land tapped			R
 Lithoform Blight	cantrip	makes mana in a way the sims don't play, played as card draw only		
 Livaan, Cultist of Tiamat	spell		commander chooses background	
-Live Long and Prosper	draw3	costs 7, played as a 4-mana spell that draws three		
+Live Long and Prosper	draw3	costs 7, played as a 4-mana spell that draws three			how many it counts ("cards equal to the number of cards in your hand")
 Llanowar Tribe	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
 Loot, Exuberant Explorer	spell	plays extra lands, which the sims don't, played as a plain spell	commander	
 Lord of Change	value	costs 7, played as a 2-mana creature that draws a card		
@@ -582,7 +582,7 @@ Molten Man, Inferno Incarnate	growth	costs 3, played as a 2-mana spell that find
 Mona Lisa, Science Geek	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Monica Rambeau // Photon, Living Light	spell		commander	
 Monument to Endurance	engine	makes Treasure, played as card draw only			you discard a card
-Moonshae Pixie // Pixie Dust	value	costs 4, played as a 2-mana creature that draws a card		
+Moonshae Pixie // Pixie Dust	value	costs 4, played as a 2-mana creature that draws a card			how many it counts ("cards equal to the number of opponents who were dealt combat damage this turn")
 Moonsnare Prototype	rock	costs 1 and adds 1, played as a 2-mana rock that adds 1		
 Mossfire Valley	land			RG
 Mosswood Dreadknight // Dread Whispers	cantrip	costs 2, played as a 1-mana spell that draws a card		
@@ -656,7 +656,7 @@ Pinnacle Monk // Mystic Peak	land			R
 Pippin, Warden of Isengard	spell		commander partner with Merry, Warden of Isengard	
 Pir, Imaginative Rascal	spell		commander partner with Toothy, Imaginary Friend	
 Pirate's Pillage	draw2	makes Treasure, played as card draw only		
-Plagon, Lord of the Beach	value	costs 3, played as a 2-mana creature that draws a card	commander	
+Plagon, Lord of the Beach	value	costs 3, played as a 2-mana creature that draws a card	commander		how many it counts ("a card for each creature you control with toughness greater than its power")
 Plaza of Harmony	land			WUBRG
 Polluted Delta	land fetch			UB
 Port Town	land			WU
@@ -728,7 +728,7 @@ Rowan Kenrith	spell		commander partner with Will Kenrith
 Rowan, Scholar of Sparks // Will, Scholar of Frost	spell	makes spells cheaper, and draws with a minus ability, which the sims don't play, played as a plain spell		
 Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence	spell		commander	
 Rush of Inspiration // Crackling Falls	land tapped			UR
-Rush of Knowledge	draw3	costs 5, played as a 4-mana spell that draws three		
+Rush of Knowledge	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("cards equal to the greatest mana value among permanents you control")
 Sachi, Daughter of Seshiro	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1	commander	
 Sage of Ancient Lore // Werewolf of Ancient Hunger	value	costs 5, played as a 2-mana creature that draws a card		
 Sakura-Tribe Elder	growth			
@@ -813,7 +813,7 @@ The Everflowing Well // The Myriad Pools	draw2	costs 3, played as a 2-mana spell
 The Fourth Doctor	spell		commander doctor	
 The Fugitive Doctor	value	costs 5, played as a 2-mana creature that draws a card	commander doctor	
 The Inner Light	spell	makes Treasure, played as a plain spell		
-The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only		
+The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only			how many it counts ("X cards and you lose X life, where X is the greatest mana value among cards exiled this way")
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, played as card draw only		
 The Naked Time	growth			
 The Pride of Hull Clade	engine	costs 11, played as a 3-mana card that draws an extra card every turn	commander		combat

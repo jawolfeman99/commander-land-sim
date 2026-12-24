@@ -247,16 +247,13 @@ def card_ability(
                 missed=True,
             )
         )
-    elif kind == "engine":
+    elif kind in ("engine", "value"):
         counted = draw_needs.as_commander(card, deck)
         if counted.kind == "engine":
             ability["draws"] = 1
         elif counted.kind == "value":
             ability["cast_draw"] = 1
         found.append(Note(f"{name} {counted.why}", missed=counted.guess))
-    elif kind == "value":
-        ability["cast_draw"] = ability.get("cast_draw", 0) + 1
-        found.append(Note(f"{name} draws a card when it's cast"))
     elif kind in cardsort.MANA_RAMP and re.search(
         r'\bha(?:ve|s) "\{t\}: add',
         text,

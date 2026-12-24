@@ -410,7 +410,7 @@ Cultivator's Caravan	rock	costs 3 and adds 1, played as a 2-mana rock that adds 
 Curiosity	engine				combat
 Curse of Opulence	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 Cursed Mirror	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Cut a Deal	draw3			
+Cut a Deal	draw3				how many it counts ("a card for each opponent who drew a card this way")
 Cycle of Renewal	growth	costs 3, played as a 2-mana spell that finds a land		
 Daily Bugle Building	land			WUBRG
 Dakmor Salvage	land tapped			B
@@ -478,7 +478,7 @@ Dining Room	land tapped			RG
 Dire Mimic	spell	makes mana in a way the sims don't play, played as a plain spell		
 Disciple of Freyalise // Garden of Freyalise	land			G
 Dismal Backwater	land tapped			UB
-Distant Melody	draw3			
+Distant Melody	draw3				how many it counts ("a card for each permanent you control of that type")
 Doc Aurlock, Grizzled Genius	spell	makes spells cheaper, played as a plain spell	commander	
 Domri, Anarch of Bolas	spell	makes mana in a way the sims don't play, played as a plain spell		
 Doran, Besieged by Time	spell	makes spells cheaper, played as a plain spell	commander	
@@ -823,7 +823,7 @@ Hallowed Fountain	land			WU
 Hammerheim	land			R
 Hanweir Battlements	land			C
 Harmonize	draw3			
-Harmonized Crescendo	draw3	costs 6, played as a 4-mana spell that draws three		
+Harmonized Crescendo	draw3	costs 6, played as a 4-mana spell that draws three			how many it counts ("a card for each permanent you control of that type")
 Harrow	growth	costs 3, played as a 2-mana spell that finds a land		
 Hashep Oasis	land			G
 Haunted Fengraf	land			C
@@ -917,7 +917,7 @@ Inquisitive Glimmer	spell	makes spells cheaper, played as a plain spell
 Insatiable Avarice	draw3			
 Insidious Roots	spell	makes mana in a way the sims don't play, played as a plain spell		
 Insomnia, Crown City	land tapped			WB
-Inspiring Call	draw3			
+Inspiring Call	draw3				how many it counts ("a card for each creature you control with a +1/+1 counter on it")
 Inspiring Vantage	land			WR
 Inspirit, Flagship Vessel	spell		commander	
 Intelligence Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1053,7 +1053,7 @@ Lantern of Revealing	rock	costs 3 and adds 1, played as a 2-mana rock that adds 
 Lantern-Lit Graveyard	land			BR
 Lapis Orb of Dragonkind	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Laser Screwdriver	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Last March of the Ents	draw3	can get cards into play for free, which the sims don't play, played as card draw only		
+Last March of the Ents	draw3	can get cards into play for free, which the sims don't play, played as card draw only			how many it counts ("cards equal to the greatest toughness among creatures you control")
 Lathiel, the Bounteous Dawn	spell		commander	
 Lathliss, Dragon Queen	spell		commander	
 Lathril, Blade of the Elves	spell		commander	
@@ -1353,7 +1353,7 @@ Pawn of Ulamog	spell	makes mana in a way the sims don't play, played as a plain 
 Pearl Medallion	spell	makes spells cheaper, played as a plain spell		
 Peat Bog	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Peculiar Lighthouse	land			UR
-Peer into the Abyss	draw3	costs 7, played as a 4-mana spell that draws three		
+Peer into the Abyss	draw3	costs 7, played as a 4-mana spell that draws three			how many it counts ("cards equal to half the number of cards in their library and loses half their life")
 Pelakka Predation // Pelakka Caverns	land tapped			B
 Pendelhaven	land			G
 Pentad Prism	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -1405,7 +1405,7 @@ Priest of Fell Rites	spell	brings cards back from the graveyard, which the sims 
 Priest of Forgotten Gods	engine	makes mana in a way the sims don't play, played as card draw only			your creatures dying
 Priest of Titania	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Primal Beyond	land			WUBRG
-Prime Speaker Zegana	value	costs 6, played as a 2-mana creature that draws a card	commander	
+Prime Speaker Zegana	value	costs 6, played as a 2-mana creature that draws a card	commander		how many it counts ("cards equal to its power")
 Primevals' Glorious Rebirth	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Prismari Campus	land tapped			UR
 Prismari Charm	cantrip	costs 2, played as a 1-mana spell that draws a card		
@@ -1506,7 +1506,7 @@ Restless Ridgeline	land tapped			RG
 Restless Spire	land tapped			UR
 Restless Vents	land tapped			BR
 Restless Vinestalk	land tapped			UG
-Return of the Wildspeaker	draw3	costs 5, played as a 4-mana spell that draws three		
+Return of the Wildspeaker	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("cards equal to the greatest power among non-Human creatures you control")
 Revel in Riches	spell	makes Treasure, played as a plain spell		
 Revitalizing Repast // Old-Growth Grove	land tapped			BG
 Reyav, Master Smith	spell		commander	
@@ -1521,7 +1521,7 @@ Rise of the Dark Realms	spell	brings cards back from the graveyard, which the si
 Rise of the Witch-king	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Risen Reef	engine				this creature or another Elemental you control enters
 Rishadan Port	land			C
-Rishkar's Expertise	draw3	can get cards into play for free, which the sims don't play, played as card draw only		
+Rishkar's Expertise	draw3	can get cards into play for free, which the sims don't play, played as card draw only			how many it counts ("cards equal to the greatest power among creatures you control")
 Rishkar, Peema Renegade	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
 Rite of Flame	spell	one-shot mana (a ritual), played as a plain spell		
 Rites of Flourishing	engine	plays extra lands, which the sims don't, played as card draw only		
@@ -1659,7 +1659,7 @@ Shadowy Backstreet	land tapped			WB
 Shadrix Silverquill	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
 Shalai and Hallar	spell		commander	
 Shalai, Voice of Plenty	spell		commander	
-Shamanic Revelation	draw3	costs 5, played as a 4-mana spell that draws three		
+Shamanic Revelation	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("a card for each creature you control")
 Shambling Vent	land tapped			WB
 Shang-Chi, Master of Kung Fu	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Shanid, Sleepers' Scourge	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
@@ -1879,7 +1879,7 @@ Swiftwater Cliffs	land tapped			UR
 Sword of Feast and Famine	spell	makes mana by untapping lands, played as a plain spell		
 Sword of the Animist	spell	finds lands in a way the sims don't play, played as a plain spell		
 Sylvan Library	engine			
-Syphon Mind	draw3			
+Syphon Mind	draw3				how many it counts ("a card for each card discarded this way")
 Syr Konrad, the Grim	spell		commander	
 Sythis, Harvest's Hand	engine		commander		you cast an enchantment spell
 Szarel, Genesis Shepherd	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	

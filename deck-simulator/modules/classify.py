@@ -224,7 +224,7 @@ def build(
         leaders,
     )
     land_cards.tap_for_few_basics(entries, cards, overridden)
-    draw_needs.check_engines(entries, cards, deck, overridden)
+    draw_needs.check_draws(entries, cards, deck, overridden)
     partners.mark(entries, cards)
     for entry in entries:
         card = cards[entry["listed_as"]]

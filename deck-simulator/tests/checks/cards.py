@@ -1769,6 +1769,43 @@ UNFED_CASES = [
     ),
 ]  # fmt: skip
 
+# Card draw that counts something: (its type, what it says, what the report
+# says its draw depends on). X alone is mana, and you know your opponents.
+COUNT_CASES = [
+    (
+        "Sorcery",
+        "Draw a card for each creature you control.\nFerocious \u2014 You "
+        "gain 4 life for each creature you control.",
+        'how many it counts ("a card for each creature you control")',
+    ),
+    (
+        "Creature",
+        "When this creature enters, draw cards equal to its power.",
+        'how many it counts ("cards equal to its power")',
+    ),
+    (
+        "Creature",
+        "When this creature enters, you draw X cards and you lose X life, "
+        "where X is the number of Vampires you control.",
+        'how many it counts ("X cards and you lose X life, where X is the '
+        'number of Vampires you control")',
+    ),
+    (
+        "Sorcery",
+        "Draw a card for each opponent who lost life this turn.",
+        'how many it counts ("a card for each opponent who lost life this '
+        'turn")',
+    ),
+    (
+        "Creature",
+        "When this creature enters, draw cards equal to the number of "
+        "opponents you have.",
+        "",
+    ),
+    ("Sorcery", "Target player draws X cards.", ""),
+    ("Sorcery", "Draw three cards.", ""),
+    ("Sorcery", "Destroy each creature.", ""),
+]
 # What a draw engine says, and what the report says its draw depends on.
 GUESS_CASES = [
     (
@@ -1939,6 +1976,13 @@ FED_COMMANDER_CASES: list[
      "draws an extra card each turn after it's cast"),
     ("30 that don't fly", FLYING_DRAW, SHIP, "", 30, {}, "if it has flying"),
     ("30 that fly", FLYING_DRAW, SHIP, "Flying", 30, {"draws": 1}, ""),
+    # Duskana, the Rage Mother: none without a 2/2.
+    ("one for each 2/2",
+     "When this creature enters, draw a card for each creature you control "
+     "with base power and toughness 2/2.",
+     "Instant", "", 1, {"cast_draw": 1},
+     "draws a card when it's cast (a guess: what it really draws depends on "
+     "how many it counts"),
     ("two things it draws from",
      "Whenever a Vehicle or Elf you control enters, draw a card.",
      "Creature \u2014 Elf", "", 30, {"draws": 1}, ""),
@@ -2040,6 +2084,20 @@ def check_unfed_engines() -> int:
             support.made_up_card("Engine, Prince of Tests", FOX[0], 3, text)
         )
         checks.append((f"{text[:60]}: depends on {got!r}", got == wanted))
+    for type_line, text, wanted in COUNT_CASES:
+        cards = {"Counter": support.made_up_card("Counter", type_line, 3, text)}
+        specs: list[tuple[dict[str, str], str]] = [
+            ({}, wanted),
+            ({"counter": "draw3"}, ""),
+        ]
+        for fix, says in specs:
+            entries, _ = classify.build(
+                deckfile.parse("1 Counter\n"), cards, [], fix
+            )
+            got = entries[0].get("waits_on", "")
+            checks.append(
+                (f"{text[:60]}, {fix}: depends on {got!r}", got == says)
+            )
     for need, colors, wanted_times in (
         ("multicolored", ["U", "W"], 1),
         ("multicolored", ["U"], 0),
