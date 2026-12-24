@@ -157,6 +157,23 @@ CARD_CASES = [
         "You may discard two cards. If you do, draw two cards.",
         "spell",
     ),
+    # Looting either way it's worded (Smuggler's Copter).
+    (
+        "Copter",
+        "Artifact \u2014 Vehicle",
+        2,
+        "Whenever this Vehicle attacks or blocks, you may draw a card. If you "
+        "do, discard a card.",
+        "spell",
+    ),
+    (
+        "Shipwreck",
+        "Creature \u2014 Human Pirate",
+        3,
+        "When this creature enters, you may draw a card. If you do, discard "
+        "a card.",
+        "spell",
+    ),
     # A card that uses itself up draws once (Relic of Progenitus, the
     # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
     # every turn.

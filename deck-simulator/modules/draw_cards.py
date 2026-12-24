@@ -222,6 +222,13 @@ def draw_text(text: str) -> str:
     text = re.sub(
         r"\b(discard [^.\n]*)\. (if you do, (?:you )?draw)", r"\1, \2", text
     )
+    # So is "you may draw a card. If you do, discard a card" (Smuggler's
+    # Copter), read as "draw a card, then discard a card".
+    text = re.sub(
+        rf"\b(draw {cardtext.COUNT} cards?)\. if you do, (discard)",
+        r"\1, then \2",
+        text,
+    )
     # Others discarding isn't looting: Syphon Mind's "Each other player
     # discards a card. You draw a card for each card discarded this way"
     # draws one for each opponent.

@@ -138,7 +138,7 @@ Balmor, Battlemage Captain	spell		commander
 Bandit's Haul	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Bant Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WUG
 Barad-dûr	land			B
-Baral, Chief of Compliance	engine	makes spells cheaper, played as card draw only	commander	
+Baral, Chief of Compliance	spell	makes spells cheaper, played as a plain spell	commander	
 Barbarian Ring	land			R
 Bard, King of Dale	spell		commander	
 Barkchannel Pathway // Tidechannel Pathway	land			UG
@@ -941,7 +941,6 @@ Jasmine Dragon Tea Shop	land			WUBRG
 Jegantha, the Wellspring	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Jennifer Walters // The Sensational She-Hulk	spell		commander	
 Jeska's Will	draw3	one-shot mana (a ritual), played as card draw only		
-Jeskai Ascendancy	engine				you cast a noncreature spell
 Jeskai Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Jet Medallion	spell	makes spells cheaper, played as a plain spell		
 Jetmir's Garden	land tapped			WRG

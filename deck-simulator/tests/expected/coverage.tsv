@@ -14,7 +14,6 @@ Abby, Merciless Soldier	spell		commander partner group survivors
 Abdel Adrian, Gorion's Ward	spell		commander chooses background	
 Aberrant Return	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Abigale, Poet Laureate // Heroic Stanza	spell		commander	
-Abomination of Gudul	engine	costs 6, played as a 3-mana card that draws an extra card every turn			combat
 Abraded Bluffs	land tapped			WR
 Abstergo Entertainment	land			WUBRG
 Abstruse Interference	spell	one-shot mana (a ritual), played as a plain spell		
@@ -139,7 +138,7 @@ Ballroom	land tapped			WB
 Bandit's Talent	engine				your opponents
 Bant Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WUG
 Barad-dûr	land			B
-Baral, Chief of Compliance	engine	makes spells cheaper, played as card draw only	commander	
+Baral, Chief of Compliance	spell	makes spells cheaper, played as a plain spell	commander	
 Barbarian Ring	land			R
 Bard Class	engine	makes spells cheaper, played as card draw only			you cast a legendary spell
 Barkchannel Pathway // Tidechannel Pathway	land			UG
