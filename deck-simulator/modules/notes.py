@@ -498,3 +498,152 @@ def _other_mana(text: str) -> str:
     ):
         return "makes mana in a way the sims don't play"
     return ""
+
+
+# An ability you pay for: its cost (before the colon, with a mana symbol in
+# it) and what it does. Also one inside quotes, given to other permanents.
+PAID_ABILITY = re.compile(r'(?:^|")([^:"\n]*): ([^"\n]*)', re.M)
+
+
+# "Whenever this attacks, you may pay {8}. If you do, ..." (Lorthos).
+MAY_PAY = re.compile(r"\byou may pay ((?:\{[^}]+\})+)([^\n]*)")
+
+
+# One mana symbol of a cost, lowercase: not {t} (tap) or {e} (energy).
+MANA_SYMBOL = re.compile(r"\{(?:\d+|[wubrgcsx])(?:/[wubrgcp])*\}")
+
+
+# Abilities you use before the commander is out, or after it's gone: Derevi's
+# "Put this onto the battlefield from the command zone".
+ELSEWHERE = re.compile(
+    r"\bthis(?: card)?\b[^.]*\bfrom (?:your |the )?"
+    r"(?:graveyard|hand|command zone|exile)\b|\bdiscard this\b"
+)
+
+
+# Mana made with mana ("{1}, {t}: add {w}{u}") is no way to spend it.
+MAKES_MANA = re.compile(
+    r"\badds? (?:\{|" + cardtext.COUNT + r" mana\b|an amount of)"
+)
+
+
+# How much mana an ability has to cost to count as somewhere to spend it. A
+# Dragon's "{B}: +1/+0" changes little about how many lands you want.
+SINK_COST = 3
+
+
+def _paid_abilities(text: str) -> list[tuple[str, str]]:
+    """Returns the abilities a text lets you pay mana for: (cost, effect)."""
+    return [
+        (cost, effect)
+        for cost, effect in PAID_ABILITY.findall(text) + MAY_PAY.findall(text)
+        if MANA_SYMBOL.search(cost)
+    ]
+
+
+def mana_sink(card: Card) -> str:
+    """Names a commander's abilities that use up a lot of mana, or "".
+
+    Captain Benjamin Sisko's "{2}{W}{U}{B}{R}{G}, {T}: Exile the top five
+    cards" is where his deck's late mana goes. The sims never pay for it, so
+    they see mana with nothing to spend it on.
+
+    Returns:
+        Words such as "an ability that costs 7 mana", "abilities that cost up
+        to 5 mana" (Kenrith) or, with {X} in the cost, "an ability that costs
+        as much mana as you like".
+    """
+    text = cardtext.text_of(card)
+    costs = [
+        cost
+        for cost, effect in _paid_abilities(text)
+        if not MAKES_MANA.search(effect)
+        and not ELSEWHERE.search(f"{cost}: {effect}")
+    ]
+    symbols = ["".join(MANA_SYMBOL.findall(cost)).upper() for cost in costs]
+    if any("{X}" in cost for cost in symbols):
+        return "an ability that costs as much mana as you like"
+    big = [
+        value
+        for value in map(cardtext.cost_value, symbols)
+        if value >= SINK_COST
+    ]
+    if not big:
+        return ""
+    if len(big) == 1:
+        return f"an ability that costs {big[0]} mana"
+    return f"abilities that cost up to {max(big)} mana"
+
+
+# A commander that makes your graveyard a second hand: Muldrotha and Karador
+# cast from it, Lier gives its cards flashback, Meren takes cards back. Not a
+# card that brings back only itself, or that counts or watches for spells
+# "cast from your graveyard"; lands have a note of their own (LANDS_BACK).
+FROM_GRAVEYARD = re.compile(
+    r"(?<!whenever you )\b(?:play|cast)\b(?! (?:this|it|from|lands from)\b)"
+    r"[^.]*\bfrom (?:among (?:the )?cards in )?your graveyard"
+    r"|\bcards? in your graveyard (?:has|have|gains?) "
+    r"(?:flashback|escape|unearth|retrace|jump-start|disturb)\b"
+    r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
+    r"[^.:]*\bfrom your graveyard to (?:your hand|the battlefield)"
+)
+
+
+# A commander that plays your cards for you: Pantlaza's discover, cascade
+# (Maelstrom Wanderer's own, or The First Sliver's gift), Etali's "you may
+# cast any number of spells ... without paying their mana costs". Not one that
+# watches for cascade (The First Doctor) or that casts only itself.
+FREE_SPELLS = re.compile(
+    r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
+    r"|\byou may (?:cast|play) (?!this\b)[^.]*"
+    r"\bwithout paying (?:its|their) mana costs?\b"
+)
+
+
+# Kaalia's "you may put an Angel, Demon, or Dragon creature card from your hand
+# onto the battlefield", Gishath's "put any number of Dinosaur creature cards
+# from among them onto the battlefield".
+INTO_PLAY = re.compile(
+    r"(?<!player may )(?<!opponent may )(?<!they may )"
+    r"\bputs? (?:[^.]*\bcards?|it|them)\b[^.]*\bonto the battlefield\b"
+)
+
+
+# Not what comes from a graveyard (see FROM_GRAVEYARD), what goes to an
+# opponent, or something small, which saves little mana.
+NOT_INTO_PLAY = re.compile(
+    r"\bgraveyards?\b|\bthis card\b|\bthe(?:y control|ir hand)\b"
+    r"|\b(?:mana value|power) [0-3] or less"
+)
+
+
+# Lands put into play are ramp, which has notes of its own (notes.py).
+LAND_CARD = re.compile(
+    r"\b(?:land|plains|island|swamp|mountain|forest|gate) cards?\b"
+)
+OTHER_CARD = re.compile(r"\b(?:nonland|creature|permanent|artifact) cards?\b")
+
+
+def plays_free_cards(card: Card) -> bool:
+    """Says whether a commander gets cards into play without their cost.
+
+    An ability that takes a lot of mana (Mayael the Anima) doesn't count:
+    mana_sink's note is about it already.
+    """
+    text = cardtext.text_of(card)
+    sink = mana_sink(card)
+    for line in text.split("\n"):
+        if FROM_GRAVEYARD.search(line) or (sink and _paid_abilities(line)):
+            continue
+        if FREE_SPELLS.search(line):
+            return True
+        if "card" not in line or (
+            LAND_CARD.search(line) and not OTHER_CARD.search(line)
+        ):
+            continue
+        if any(
+            INTO_PLAY.search(sentence) and not NOT_INTO_PLAY.search(sentence)
+            for sentence in cardtext.sentences(line)
+        ):
+            return True
+    return False

@@ -137,7 +137,7 @@ class Profile(_Counts, total=False):
             guess at, which can put their plan off. Only there if there are
             any.
         commander_sink: Whether one has an ability to spend a lot of mana on
-            (abilities.mana_sink), which the sims never do. Only there if so.
+            (notes.mana_sink), which the sims never do. Only there if so.
         colors: Your colors (the commanders' color identity), such as "GU".
         land_colors: How many lands make which of them:
             {"GU": 6, "G": 15, "U": 14, "": 1}.
@@ -410,7 +410,7 @@ def profile(
     missed = [note.text for note in ability_notes if note.missed]
     if missed:
         deck["commander_missed"] = missed
-    if any(abilities.mana_sink(card) for card in commander_cards):
+    if any(notes.mana_sink(card) for card in commander_cards):
         deck["commander_sink"] = True
     count_totals(deck)
     return deck

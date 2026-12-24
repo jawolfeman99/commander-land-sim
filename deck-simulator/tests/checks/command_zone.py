@@ -3,7 +3,7 @@
 import random
 import types
 
-from modules import abilities, commanders, deckbuilding, sim_run
+from modules import abilities, commanders, deckbuilding, notes, sim_run
 from tests.checks import support
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -476,7 +476,7 @@ def _check_sinks(results: support.Results) -> int:
         card = support.made_up_card(
             "Sink", "Legendary Creature \u2014 Elf", 4, text
         )
-        got = abilities.mana_sink(card)
+        got = notes.mana_sink(card)
         # Only what changes your mana or cards puts the plan off.
         missed = [
             note
