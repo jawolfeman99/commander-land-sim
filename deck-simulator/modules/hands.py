@@ -101,7 +101,9 @@ def hand_question(
                 advice.CLOSE, f"{name(details)}: keep or mulligan", numbers
             )
         return advice.finding(
-            advice.GOOD, f"{name(details)}: {call.lower()}", numbers
+            advice.GOOD if call == "Keep" else advice.TRY,
+            f"{name(details)}: {call.lower()}",
+            numbers,
         )
 
     return question.Question(

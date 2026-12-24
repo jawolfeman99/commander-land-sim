@@ -555,6 +555,7 @@ def check_report() -> int:
         ("a clear loss is a mulligan", hands.keep_or_mulligan(
             hands.HandDetails(keep=20.0, mulligan=29.9), 0.5)
          == "Mulligan"),
+        *_hand_marks(),
         ("colors that cost little are good enough",
          colors_verdict(0.2, 0.1).startswith(advice.GOOD)),
         ("colors that cost some are worth a look",
@@ -1006,6 +1007,29 @@ def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             (
                 f"{tapped} tapped, colors {colored}: {note[:300]}",
                 says in note and not_says not in note,
+            )
+        )
+    return checks
+
+
+def _hand_marks() -> list[tuple[str, bool]]:
+    """Checks a hand to mulligan isn't marked "Looks good"."""
+    checks = []
+    for keep, status in (
+        (30.0, advice.GOOD),
+        (20.0, advice.TRY),
+        (25.0, advice.CLOSE),
+    ):
+        hand = hands.StuckHandDetails(
+            keep=keep, mulligan=25.0, stuck_t4=(0.1, 0.1)
+        )
+        finding = questions.QUESTIONS["two-land-hand"].verdict_in(
+            {"two-land-hand": sim_row("two-land-hand", hand, 0.5)}
+        )
+        checks.append(
+            (
+                f"{finding and finding['title']} is marked {status}",
+                finding is not None and finding["status"] == status,
             )
         )
     return checks
