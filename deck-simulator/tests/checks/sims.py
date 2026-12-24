@@ -270,6 +270,10 @@ def check_whole_deck() -> int:
                 ("solring", {"sol": 0}, True),
                 ("solring", {"sol": 1}, False),
                 ("two-land-hand", {"ramp": 0}, True),
+                # A deck of 1-mana spells was told to keep four pricey ones.
+                ("slow-hand", {"curve": {1: 40}}, True),
+                ("slow-hand", {"curve": {1: 40, 4: 2, 8: 1}}, True),
+                ("slow-hand", {"curve": {1: 40, 4: 2, 8: 2}}, False),
             )
         ),
         (
