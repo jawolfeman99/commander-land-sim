@@ -46,7 +46,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "curve"))
 sys.path.insert(0, os.path.join(HERE, "..", "missing-color"))
 from curve import (CULT, DORK, DRAWS, GROWTH, LAND, ROCK, SOL, SPELL,  # noqa: E402
                    TAPLAND, Tally, avg_mv, build_deck, curve_for, draw_mix, ramp_mix)
-from colorsim import (TURNS, is_land, mulligan, pay_plan, play)  # noqa: E402
+from colorsim import (TURNS, drop_colors, is_land, mulligan, pay_plan, play)  # noqa: E402
 
 PIPS = ("single", "normal", "CC", "CCC")
 
@@ -90,7 +90,7 @@ def weighted_split(k, colors, weights):
 
 def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="normal",
                gold=0.1, ramp_color=None, draw_color=None, seed=0,
-               land_list=None, split=None):
+               land_list=None, split=None, colorless=None):
     """Give curve.build_deck's 99 cards a mana base and pips (see the top of
     the file).
 
@@ -99,7 +99,8 @@ def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="norma
     colors each land makes, one string per land ("GU" for a dual, "" for
     Rogue's Passage), in place of tower, duals, tapped_duals and basics;
     split is the weight of each color among the one-color spells (default
-    even)."""
+    even). colorless is the share of the cards that need no color, by kind
+    (default none): see colorsim.drop_colors."""
     n = len(colors)
     if pips not in PIPS:
         raise ValueError(f"pips must be one of {PIPS}")
@@ -167,7 +168,7 @@ def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="norma
             out.append((c[0], c[1], draw_color))
     if len(out) != len(deck):
         raise ValueError("lost a card")
-    return out
+    return drop_colors(out, colorless, rng)
 
 
 def make_deck(lands=36, ramp=8, draw=10, avg=None, rocks_for_lands=0, curve=None, **color_kw):

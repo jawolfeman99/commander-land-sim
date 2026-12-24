@@ -103,7 +103,7 @@ the videos' own numbers never move. The ones most of them share come from `deck_
 | What its commander does once cast | `cmdr_ability=` in the engines (`curve.py`, `draw.py`, `ramp.py`) and the sims that play on them, but not the two with real colors: cards and mana each turn, and cards when it's cast (`abilities.CommanderAbility`) |
 | Its second commander | `partner` in the same dictionary, and `together` for what the two do only as a pair. Each is cast on its own, the costlier first, and the commander's turn is the turn both are out. |
 | The colors of its lands | `land_list=` in the two sims with real colors (`missingcolor.py`, `fixing.py`), in place of the video's duals and basics |
-| How many cards need each color | `split=` in the same two |
+| How many cards need each color, and how many need none | `split=` and `colorless=` in the same two |
 | The colored mana in its commanders' own costs | `cmdr_colors=` and `partner=` in the same two: one white for Sisay, Weatherlight Captain, not one of each color |
 | What its cards cost next to its mana | `mana_budget=` in `curve.py`, which adds both up for "Fast or big?" |
 

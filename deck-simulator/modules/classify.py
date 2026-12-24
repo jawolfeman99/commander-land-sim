@@ -23,7 +23,7 @@ Typical use:
     entries, deck = classify.build(parsed, cards, commander, overrides)
 """
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from typing import Any, Literal, TypedDict, TypeVar
 
 from modules import (
@@ -145,6 +145,9 @@ class Profile(_Counts, total=False):
             {"G": 30, "U": 21}. A gold card counts for each of its colors.
         ramp_colors: The same for its ramp alone, and draw_colors for its
             card draw.
+        colorless: The share that needs none of your colors (Solemn
+            Simulacrum) of its other spells ("spell"), of its ramp that
+            isn't a rock ("ramp") and of its card draw ("draw").
         fitted_from: The deck's own card count, if fit_to scaled it.
     """
 
@@ -162,6 +165,7 @@ class Profile(_Counts, total=False):
     spell_colors: dict[str, int]
     ramp_colors: dict[str, int]
     draw_colors: dict[str, int]
+    colorless: dict[str, float]
     fitted_from: int
 
 
@@ -307,6 +311,25 @@ def spells_by_color(
     return counts
 
 
+def colorless_share(
+    entries: list[Entry], kinds: Collection[str], colors: str
+) -> float:
+    """Returns the share of a deck's cards that need none of its colors.
+
+    Args:
+        entries: The deck's cards.
+        kinds: The kinds of card to count.
+        colors: The deck's colors.
+    """
+    needs = [
+        any(set(pip) & set(colors) for pip in entry.get("pips", []))
+        for entry in entries
+        if entry["kind"] in kinds
+        for _ in range(entry["qty"])
+    ]
+    return needs.count(False) / len(needs) if needs else 0.0
+
+
 def profile(
     entries: list[Entry],
     commander_cards: list[Card],
@@ -404,6 +427,13 @@ def profile(
             colors,
             land_colors,
         ),
+        "colorless": {
+            "spell": colorless_share(entries, ["spell"], colors),
+            "ramp": colorless_share(
+                entries, ["dork", *cardsort.LAND_RAMP], colors
+            ),
+            "draw": colorless_share(entries, cardsort.DRAW, colors),
+        },
         "ramp": 0,
         "draw": 0,
     }

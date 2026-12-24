@@ -144,6 +144,7 @@ def play(run: sim_run.SimRun, perfect: bool = False) -> dict[str, Any]:
         "ramp": run.ramp_counts(kinds),
         "draw": run.draw_counts(kinds),
         "curve": run.spell_curve,
+        "colorless": deck.get("colorless"),
         "commander": deck["commander"],
         "games": run.games,
     }

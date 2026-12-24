@@ -450,6 +450,18 @@ def check_fixing() -> int:
     some, none = cost({"UG": 12, "U": 12, "G": 12}), cost({"U": 18, "G": 18})
     ramped = cost({"U": 18, "G": 18}, growth=8, cult=6, ramp=20)
     no_green = cost({"W": 18, "B": 18})
+    # Captain Rex Nebula's deck is half colorless artifacts, which were all
+    # charged a color.
+    artifacts = cost(
+        {"U": 18, "G": 18}, colorless={"spell": 0.9, "ramp": 0, "draw": 0.5}
+    )
+    half = fixing.make_deck(
+        colors="GU", colorless={"spell": 0.5, "ramp": 1.0, "draw": 0}
+    )
+    needs_none = {
+        kind: [card[2] == "" for card in half if card[0] == kind]
+        for kind in (engine.SPELL, engine.GROWTH, engine.DRAW2)
+    }
     # Six cards that draw every turn, or six that draw once: the videos'
     # typical mix of six is the same cards for both.
     none_drawn = dict.fromkeys(("cantrip", "draw2", "draw3", "engine"), 0)
@@ -514,6 +526,31 @@ def check_fixing() -> int:
         ),
         (f"land search finds lands in both: {ramped:.2f}", ramped > 0),
         (f"a deck without green: {no_green:.2f}", no_green > 0),
+        (
+            f"colorless cards don't wait for a color: {artifacts:.2f}",
+            artifacts < none / 2,
+        ),
+        (
+            f"half the spells need no color, all the ramp and no draw: "
+            f"{needs_none}",
+            sum(needs_none[engine.SPELL]) == len(needs_none[engine.SPELL]) // 2
+            and all(needs_none[engine.GROWTH])
+            and not any(needs_none[engine.DRAW2]),
+        ),
+        (
+            "an artifact and a card of another color need none of yours",
+            classify.colorless_share(
+                [
+                    {"kind": "spell", "qty": 2, "pips": []},
+                    {"kind": "spell", "qty": 1, "pips": ["B"]},
+                    {"kind": "spell", "qty": 3, "pips": ["GB"]},
+                    {"kind": "rock", "qty": 9, "pips": []},
+                ],
+                ["spell"],
+                "GU",
+            )
+            == 0.5,
+        ),
         (
             f"a cheap five-color commander: {cheap['answer']}",
             "commander turn" in cheap["answer"],
@@ -653,15 +690,19 @@ def check_missing_color() -> int:
     commanders each pay their own cost too, not their color identity.
     """
 
-    def turns(**changes: Any) -> tuple[float, float]:
-        """Returns the commander's turn, keeping and after a mulligan."""
-        answer = run_sims.run_all(
+    def play(**changes: Any) -> sim_rows.Row:
+        """Asks the question of a changed deck."""
+        return run_sims.run_all(
             support.deck_profile(**changes),
             400,
             ["missing-color"],
             lambda _: None,
             batches=1,
-        )[0]["answer"]
+        )[0]
+
+    def turns(**changes: Any) -> tuple[float, float]:
+        """Returns the commander's turn, keeping and after a mulligan."""
+        answer = play(**changes)["answer"]
         found = re.search(r" turn ([\d.]+),.*mulligan: \d+%, ([\d.]+)", answer)
         if not found:
             raise ValueError(f"no commander turns in {answer!r}")
@@ -684,6 +725,16 @@ def check_missing_color() -> int:
     }
     one_each = turns(commander_pips=["R", "U"], **two)
     three_each = turns(commander_pips=["RRR", "UUU"], **two)
+    rex: dict[str, Any] = {
+        "colors": "WR",
+        "commander": 3,
+        "commander_pips": ["RW"],
+        "land_colors": {"R": 18, "W": 18},
+    }
+    colored, artifacts = (
+        float(play(colorless={"spell": share}, **rex)["value"])
+        for share in (0.0, 0.6)
+    )
     costs = {
         "one commander": (
             {"commander_pips": ["W"], **five},
@@ -712,6 +763,11 @@ def check_missing_color() -> int:
             f"two commanders with more colored mana in their costs come "
             f"down later: {one_each}, {three_each}",
             one_each[0] < three_each[0] and one_each[1] < three_each[1],
+        ),
+        (
+            f"three lands of one color are a better keep with colorless "
+            f"cards: {artifacts:.1f}, {colored:.1f}",
+            artifacts > colored + 0.5,
         ),
     ]
     checks += [

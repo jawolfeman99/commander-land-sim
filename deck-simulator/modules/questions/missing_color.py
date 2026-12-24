@@ -46,6 +46,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         duals=0,
         split=lands["split"],
         land_list=lands["land_list"],
+        colorless=deck.get("colorless"),
         **settings,
         **cost,
     )

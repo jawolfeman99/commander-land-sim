@@ -77,7 +77,7 @@ def makes(c, deck_colors):
 
 def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                ramp_color=None, draw_color=None, seed=0, tapped=0, fetches=0,
-               land_list=None):
+               land_list=None, colorless=None):
     """Give curve.build_deck's 99 cards colors.
 
     colors      the commander's colors, e.g. "GU"
@@ -98,6 +98,8 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                 dual, "WG" in a four-color deck, "" for Rogue's Passage), in
                 place of duals, basics, tapped and fetches (added for analyze.py, which reads
                 them from a real deck). split still sets the spells' colors.
+    colorless   the share of the cards that need no color, by kind (added for
+                the deck simulator; see drop_colors). Default: none.
     """
     n = len(colors)
     split = list(split or [1] * n)
@@ -159,7 +161,23 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
             out.append((c[0], c[1], draw_color))
     if len(out) != len(deck):
         raise ValueError("lost a card")
-    return out
+    return drop_colors(out, colorless, rng)
+
+
+def drop_colors(deck, colorless, rng):
+    """Take the colored pips off some of a deck's cards (added for the deck
+    simulator). In the videos every spell needs a color; a real deck has
+    artifacts that need none. colorless is the share that don't of the other
+    spells, the ramp that isn't a rock, and the card draw:
+    {"spell": 0.5, "ramp": 0, "draw": 0.2}. Without it the deck stays as it
+    is."""
+    groups = {"spell": (SPELL,), "ramp": (DORK, GROWTH, CULT), "draw": DRAWS}
+    deck = list(deck)
+    for kinds, share in (colorless or {}).items():
+        cards = [i for i, c in enumerate(deck) if c[0] in groups[kinds]]
+        for i in rng.sample(cards, round(share * len(cards))):
+            deck[i] = (deck[i][0], deck[i][1], "")
+    return deck
 
 
 def plain_deck(deck):
