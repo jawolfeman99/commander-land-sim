@@ -538,6 +538,7 @@ def check_report() -> int:
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
     checks += _too_cheap(played)
+    checks += _commander_notes(played)
     checks += _guesses(played)
     checks += _undersold(played)
     checks += _problem_boxes(played)
@@ -666,6 +667,26 @@ def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("a scaled deck says both counts",
          "121 cards, your commander included. The sims play 99"
          in scaled.text),
+    ]  # fmt: skip
+
+
+def _commander_notes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks what a commander does isn't listed as something the sims miss.
+
+    Miles "Tails" Prower's card a turn was, under "a deck with many of them
+    plays better than its numbers here". It was in the numbers already.
+    """
+    draws = f"{ODD} Fox draws an extra card each turn after it's cast"
+    source = build(played, commander_ability_notes=[draws])
+    page = Page(source).text
+    title, missed = "Your commander in the sims", "What the sims can't see"
+    listed = page.find(title)
+    return [
+        ("a commander's notes have their own heading",
+         -1 < listed < page.find(draws) and draws not in source),
+        ("and aren't among what the sims miss",
+         missed not in page[listed : page.find(draws)]),
+        ("no heading without a note", title not in Page(build(played)).text),
     ]  # fmt: skip
 
 

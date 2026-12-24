@@ -604,19 +604,22 @@ def _card_checks(found: deck_results.DeckResults) -> list[str]:
     odd = classify.not_modeled(found.entries, too_cheap=False)
     pricier = classify.not_modeled(found.entries, too_cheap=True)
     abilities = found.profile.get("commander_ability_notes", [])
-    if odd or abilities:
-        parts.append("<h3>What the sims can't see</h3>")
-        parts.append(
+    if abilities:
+        # Each note says whether the sims count what it's about.
+        parts += [
+            "<h3>Your commander in the sims</h3><ul>",
+            *(f"<li>{html.escape(note)}</li>" for note in abilities),
+            "</ul>",
+        ]
+    if odd:
+        parts += [
+            "<h3>What the sims can't see</h3>",
             '<p class="note">The sims only know lands, ramp, card draw and '
             "other spells. These cards do more than that, so a deck with "
-            "many of them plays better than its numbers here.</p><ul>"
-        )
-        parts += _note_items(odd)
-        parts += [
-            f"<li>Your commander: {html.escape(note)}</li>"
-            for note in abilities
+            "many of them plays better than its numbers here.</p><ul>",
+            *_note_items(odd),
+            "</ul>",
         ]
-        parts.append("</ul>")
     if pricier:
         parts += [
             "<h3>What the sims play too cheaply</h3>",
