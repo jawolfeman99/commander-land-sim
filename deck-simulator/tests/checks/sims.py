@@ -410,6 +410,21 @@ def check_ramp() -> int:
                 and "0.0" not in said,
             )
         )
+    # A deck with one ramp card was told "half as many (0)".
+    for count, words in (
+        (1, "With your 1 ramp card instead of none, you spend"),
+        (2, "With your 2 ramp cards instead of half as many (1), you spend"),
+    ):
+        few = ramp.Details(
+            ramp=count,
+            half=count // 2,
+            yours=support.game_stats(5.0),
+            with_half=support.game_stats(5.0),
+            sol_kept=False,
+        )
+        assert ramp.QUESTION.verdict
+        said = ramp.QUESTION.verdict(few, 0.1, {})["text"]
+        checks.append((f"{count} ramp: {said}", said.startswith(words)))
     # Sonic the Hedgehog, who isn't green, was told to play Llanowar Elves.
     one_color = {
         name
@@ -1319,6 +1334,9 @@ def check_mana_budget() -> int:
              "pricier spells (3.9 mana on average, to 3.2)",
              "fewer lands (34 to 36)",
              "less ramp (4 cards to 8)"]),
+        ("one card is a card",
+         mana_budget.causes(pricey | {"ramp": 1}, typical, "big")[-1]
+         == "less ramp (1 card to 8)"),
         ("the turn your mana catches up",
          mana_budget.caught_up(middle) == mana_budget.TURN),
         ("a deck whose mana never does",

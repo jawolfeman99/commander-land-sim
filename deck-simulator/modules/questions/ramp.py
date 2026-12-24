@@ -22,6 +22,7 @@ from modules import (
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 from modules.questions import plan, your_deck
 
@@ -120,20 +121,23 @@ def _verdict(
         )
     gain = yours["spent_t1_t8"] - half["spent_t1_t8"]
     sooner = half["cmdr_turn"] - yours["cmdr_turn"]
-    left = f"{details['half']}"
-    if details["sol_kept"]:
-        left += ", Sol Ring included"
+    # Half of one card is none.
+    left = "none"
+    if details["half"]:
+        kept = ", Sol Ring included" if details["sol_kept"] else ""
+        left = f"half as many ({details['half']}{kept})"
     amount = f"{abs(gain):.1f}"
     more = "more" if gain >= 0 else "less"
     mana = "about as much" if amount == "0.0" else f"{amount} {more}"
     commander = (
-        f"bring your commander out {sooner:.1f} turns sooner"
+        f"comes out {sooner:.1f} turns sooner"
         if sooner >= advice.SOONER
-        else "don't bring your commander out any sooner"
+        else "doesn't come out any sooner"
     )
     text = (
-        f"Next to half as many ({left}), your {count} ramp cards "
-        f"mean {mana} mana spent on spells by turn 8, and {commander}."
+        f"With your {wording.plural(count, 'ramp card')} instead of {left}, "
+        f"you spend {mana} mana on spells by turn 8, and your commander "
+        f"{commander}."
     )
     clear = advice.is_clear(gain, margin, advice.SMALL_MANA)
     if clear and gain > 0:
@@ -148,7 +152,7 @@ def _verdict(
             "Your deck could use more cheap ramp",
             f"{text} Your deck gets going slowly, though, and "
             f"{health.sign_for('cmdr_turn').fix} is what usually helps, so "
-            "add some rather than cut these.",
+            "add some rather than cut any.",
         )
     if clear:
         return advice.finding(
@@ -156,14 +160,13 @@ def _verdict(
             "You may have more ramp than your deck can use",
             text + " Each ramp card takes the place of a spell, and the "
             "extra mana only helps if you have spells to spend it on. "
-            "Trying a few of your ramp cards as card draw or spells may "
-            "help, more so with a cheap commander.",
+            "Playing card draw or spells instead of some of it may help, more "
+            "so with a cheap commander.",
         )
     return advice.finding(
         advice.LOOK,
         "Your ramp makes little difference",
-        text + " If you want room for something else, a few of those cards "
-        "are the place to look.",
+        text + " If you want room for something else, look at your ramp first.",
     )
 
 
@@ -171,7 +174,10 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     """Your ramp next to half of it."""
     return [
         sim_tables.compare(
-            [f"Your {details['ramp']} ramp", f"Only {details['half']}"],
+            [
+                f"Your {details['ramp']} ramp",
+                f"Only {details['half'] or 'none'}",
+            ],
             [details["yours"], details["with_half"]],
         )
     ]

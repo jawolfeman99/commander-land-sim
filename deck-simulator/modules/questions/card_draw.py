@@ -56,7 +56,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             with_draw=with_draw,
             no_draw=no_draw,
         ),
-        question=f"What are your {deck['draw']} draw cards worth?",
+        question=f"What are your draw cards ({deck['draw']}) worth?",
     )
 
 
@@ -126,7 +126,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     """Your card draw next to none."""
     return [
         sim_tables.compare(
-            [f"Your {details['draw']} draw cards", "None"],
+            [f"Your draw cards ({details['draw']})", "None"],
             [details["with_draw"], details["no_draw"]],
         )
     ]

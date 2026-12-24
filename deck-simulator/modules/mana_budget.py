@@ -18,7 +18,7 @@ Typical use:
 import dataclasses
 from typing import Literal
 
-from modules import classify, health, sim_rows, sim_tables, whole_deck
+from modules import classify, health, sim_rows, sim_tables, whole_deck, wording
 
 # The turn the budget is judged on, as the vital signs are.
 TURN = 8
@@ -152,7 +152,7 @@ def causes(
             2,
             "more ramp",
             "less ramp",
-            f"{profile['ramp']} cards to {benchmark['ramp']}",
+            f"{wording.plural(profile['ramp'], 'card')} to {benchmark['ramp']}",
         ),
         # Every card you draw is one more to pay for.
         _Cause(
@@ -161,7 +161,7 @@ def causes(
             2,
             "more card draw",
             "less card draw",
-            f"{profile['draw']} cards to {benchmark['draw']}",
+            f"{wording.plural(profile['draw'], 'card')} to {benchmark['draw']}",
         ),
     ]
     return [
