@@ -291,9 +291,7 @@ mothman_sideboard	Reanimate	brings creatures back from the graveyard, which the 
 mothman_sideboard	The Great Henge	makes mana in a way the sims don't play, played as card draw only
 mothman_sideboard	The Water Crystal	makes spells cheaper, played as a plain spell
 not_legal_cards	Ring of Unity	makes mana in a way the sims don't play, played as a plain spell
-pairing_background	Beast Whisperer	costs 4, played as a 3-mana card that draws an extra card every turn
 pairing_background	Golgari Rot Farm	land that makes 2 or more mana, played as 1 mana
-pairing_background	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
 pairing_friends_forever	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 pairing_friends_forever	Fact or Fiction	costs 4, played as a 2-mana spell that draws two
 pairing_friends_forever	Jeska's Will	one-shot mana (a ritual), played as card draw only

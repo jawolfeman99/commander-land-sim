@@ -23,6 +23,7 @@ from modules import (
     classify,
     commanders,
     deckbuilding,
+    draw_needs,
     land_cards,
     notes,
     scryfall,
@@ -89,6 +90,8 @@ def card_lines(card: scryfall.Card) -> list[str]:
         ),
         f"  Sorted as: {sorted_as(result)} ({result['why']})",
     ]
+    if kind == "engine":
+        lines += _draw_need_lines(card)
     note = notes.not_modeled(card, kind).text
     lines.append(f"  What the sims don't play: {note or 'nothing'}")
     if kind == "land":
@@ -107,6 +110,17 @@ def card_lines(card: scryfall.Card) -> list[str]:
         f'--as "{card["name"]}=KIND" (kinds: {", ".join(cardsort.KINDS)})'
     )
     return lines
+
+
+def _draw_need_lines(card: scryfall.Card) -> list[str]:
+    """Says what a draw engine waits for."""
+    needs, unfed = draw_needs.needs(card)
+    return [
+        f"  It draws when {need.words}: {sorted_as(unfed)} in a deck where "
+        f"fewer than 1 card in {draw_needs.CARDS_PER_FEEDER} does that (one "
+        f"that keeps doing it counts as {draw_needs.REPEATS})"
+        for need in needs
+    ]
 
 
 def _hints(kind: str, text: str) -> list[str]:

@@ -34,6 +34,7 @@ from modules import (
     deckbuilding,
     deckfile,
     draw_cards,
+    draw_needs,
     land_cards,
     notes,
     ramp_cards,
@@ -203,14 +204,18 @@ def build(
             if spec:
                 cardsort.apply_override(entry, spec)
                 overridden.add(name)
-            note = notes.not_modeled(card, entry["kind"])
-            entry["not_modeled"] = note.text
-            entry["does"] = note.does
-            entry["too_cheap"] = note.too_cheap
-            if entry["kind"] == "land":
-                entry["makes"] = land_cards.land_colors(card)
             entries.append(entry)
+    # What depends on the rest of the deck.
     land_cards.tap_for_few_basics(entries, cards, overridden)
+    draw_needs.check_engines(entries, cards, commander, overridden)
+    for entry in entries:
+        card = cards[entry["listed_as"]]
+        note = notes.not_modeled(card, entry["kind"])
+        entry["not_modeled"] = note.text
+        entry["does"] = note.does
+        entry["too_cheap"] = note.too_cheap
+        if entry["kind"] == "land":
+            entry["makes"] = land_cards.land_colors(card)
     return entries, profile(
         entries, [cards[name] for name in commander if name in cards]
     )
@@ -539,6 +544,7 @@ SORTER = (
     ramp_cards,
     draw_cards,
     cardsort,
+    draw_needs,
     notes,
     commanders,
     abilities,

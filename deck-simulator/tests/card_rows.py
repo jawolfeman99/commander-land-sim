@@ -1,10 +1,11 @@
 """Describes how the sorter sees each card, one line per card, and compares.
 
 A card's line is its kind, the note on what the sims can't play, its place in
-the command zone and, for a land, its colors: everything about one card that a
-change to the sorter's modules can move. check.py compares the coverage cards'
-lines with expected/coverage.tsv, and every_card.py compares every
-Commander-legal card's lines with a baseline saved before a change.
+the command zone, a land's colors and what a draw engine waits for: everything
+about one card that a change to the sorter's modules can move. check.py
+compares the coverage cards' lines with expected/coverage.tsv, and
+every_card.py compares every Commander-legal card's lines with a baseline
+saved before a change.
 
 Typical use:
 
@@ -16,7 +17,14 @@ Typical use:
 import collections
 import os
 
-from modules import cardsort, commanders, land_cards, notes, scryfall
+from modules import (
+    cardsort,
+    commanders,
+    draw_needs,
+    land_cards,
+    notes,
+    scryfall,
+)
 
 # The Scryfall fields the sorter reads; a card file keeps only these.
 FIELDS = (
@@ -59,8 +67,10 @@ def card_row(card: scryfall.Card) -> str:
     """Returns a card's line: "kind<TAB>note<TAB>command zone<TAB>colors".
 
     A land's kind says whether it enters tapped and whether it fetches:
-    "land tapped fetch" (Evolving Wilds). every_card.py breaks one rule at
-    a time (broken_sorter) to find the cards that rule decides.
+    "land tapped fetch" (Evolving Wilds). A draw engine that waits for
+    something has one more: "<TAB>you gain life". every_card.py
+    breaks one rule at a time (broken_sorter) to find the cards that rule
+    decides.
 
     Args:
         card: The card's Scryfall data.
@@ -73,7 +83,11 @@ def card_row(card: scryfall.Card) -> str:
     shown = kind + "".join(
         f" {flag}" for flag in ("tapped", "fetch") if result.get(flag)
     )
-    return f"{shown}\t{note}\t{zone}\t{colors}"
+    waits = []
+    if kind == "engine":
+        waits = [need.words for need in draw_needs.needs(card)[0]]
+    row = f"{shown}\t{note}\t{zone}\t{colors}"
+    return row + ("\t" + "; ".join(waits) if waits else "")
 
 
 def sort_cards(cards: dict[str, scryfall.Card]) -> dict[str, str]:
@@ -113,12 +127,13 @@ def write_rows(path: str, rows: dict[str, str], plain: bool = False) -> None:
 
 def show(line: str) -> str:
     """Shows a line for people: "land WU (note) [commander]"."""
-    kind, note, zone, colors = [*line.split("\t"), "", "", ""][:4]
+    kind, note, zone, colors, waits = [*line.split("\t"), "", "", "", ""][:5]
     return (
         kind
         + (f" {colors}" if colors else "")
         + (f" ({note})" if note else "")
         + (f" [{zone}]" if zone else "")
+        + (f", draws from: {waits}" if waits else "")
     )
 
 
@@ -135,7 +150,9 @@ def what_moved(before: str, after: str) -> str:
         return f"{was[0]} -> {now[0]}"
     if was[2:3] != now[2:3]:
         return "command zone"
-    return "land colors" if was[3:] != now[3:] else "note"
+    if was[3:4] != now[3:4]:
+        return "land colors"
+    return "what it draws from" if was[4:] != now[4:] else "note"
 
 
 def changed(expected: dict[str, str], actual: dict[str, str]) -> list[str]:

@@ -566,7 +566,7 @@ card_layouts	Valakut Awakening	land tapped
 card_layouts_more	All Good Things...	spell
 card_layouts_more	Beanstalk Giant	growth
 card_layouts_more	Bloodline Recollector	spell
-card_layouts_more	Caretaker's Talent	engine
+card_layouts_more	Caretaker's Talent	spell
 card_layouts_more	Case of the Locked Hothouse	spell
 card_layouts_more	Combat Thresher	value
 card_layouts_more	Dreamtail Heron	engine
@@ -1402,7 +1402,7 @@ mechanics_sweep	Cityscape Leveler	spell
 mechanics_sweep	Command Tower	land
 mechanics_sweep	Crypt Ghast	spell
 mechanics_sweep	Follow the Bodies	spell
-mechanics_sweep	Forensic Gadgeteer	engine
+mechanics_sweep	Forensic Gadgeteer	spell
 mechanics_sweep	Forest	land x6
 mechanics_sweep	Island	land x6
 mechanics_sweep	King Macar, the Gold-Cursed	spell
@@ -1523,7 +1523,7 @@ not_legal_cards	Rusko, Clockmaker	spell
 not_legal_cards	Sol Ring	sol
 pairing_background	Arcane Signet	rock
 pairing_background	Assassin's Trophy	spell
-pairing_background	Beast Whisperer	engine
+pairing_background	Beast Whisperer	spell
 pairing_background	Beast Within	spell
 pairing_background	Command Tower	land
 pairing_background	Cultivate	cultivate
@@ -1532,7 +1532,7 @@ pairing_background	Forest	land x16
 pairing_background	Golgari Rot Farm	land tapped
 pairing_background	Golgari Signet	rock
 pairing_background	Grim Backwoods	land
-pairing_background	Guardian Project	engine
+pairing_background	Guardian Project	spell
 pairing_background	Llanowar Elves	dork
 pairing_background	Llanowar Wastes	land
 pairing_background	Night's Whisper	draw2
@@ -1790,7 +1790,7 @@ rulebreaker_whtz_250	Pongify	spell
 rulebreaker_whtz_250	Preordain	cantrip
 rulebreaker_whtz_250	Propaganda	spell
 rulebreaker_whtz_250	Psychosis Crawler	spell
-rulebreaker_whtz_250	Puresteel Paladin	engine
+rulebreaker_whtz_250	Puresteel Paladin	spell
 rulebreaker_whtz_250	Rapid Hybridization	spell
 rulebreaker_whtz_250	Reality Shift	spell
 rulebreaker_whtz_250	Relic of Legends	rock

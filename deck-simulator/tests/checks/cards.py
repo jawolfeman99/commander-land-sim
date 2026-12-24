@@ -14,6 +14,7 @@ from modules import (
     deckbuilding,
     deckfile,
     decklist,
+    draw_needs,
     explain,
     legality,
     notes,
@@ -773,6 +774,280 @@ def check_few_basics() -> int:
     return results.finish(len(cases))
 
 
+# Draw engines a deck may be short of cards for: (what the case is, the
+# engine's text, the other card's type line and text, how many the deck plays
+# of it, the commander's type line and text, an override, the kind it's sorted
+# as).
+VEHICLE_DRAW = (
+    "Whenever a Vehicle you control enters, draw a card if it has flying. "
+    "Otherwise, put a flying counter on it."
+)
+EQUIPMENT_DRAW = (
+    "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
+)
+ARTIFACT_DRAW = "Whenever another artifact you control enters, draw a card."
+# Half the cards that make Treasure don't say it's an artifact.
+TREASURE = "Create a Treasure token."
+MAKE_AN_ELF = "Create a 1/1 green Elf creature token."
+SMALL_DRAW = (
+    "Whenever one or more other creatures you control with power 2 or less "
+    "enter, draw a card."
+)
+HISTORIC_DRAW = "Whenever you cast a historic spell, draw a card."
+LIFE_DRAW = "Whenever you gain life, draw a card."
+HEAL = "You gain 3 life."
+DILEMMA_DRAW = "Whenever you face a dilemma, draw a card."
+# The choices go with the ability that offers them.
+DISCARD_DRAW = (
+    "Whenever you discard a card, choose one that hasn't been chosen this "
+    "turn \u2014\n\u2022 Draw a card.\n\u2022 Each opponent loses 3 life."
+)
+SACRIFICE_DRAW = "Whenever you sacrifice a creature, draw a card."
+SHIP = "Legendary Artifact \u2014 Vehicle"
+FOX = ("Legendary Creature \u2014 Fox", "")
+UNFED_CASES = [
+    ("1 Vehicle", VEHICLE_DRAW, SHIP, "", 1, FOX, "", "spell"),
+    ("no Vehicles", VEHICLE_DRAW, "Instant", "", 1, FOX, "", "spell"),
+    ("9 Vehicles", VEHICLE_DRAW, SHIP, "", 9, FOX, "", "spell"),
+    ("12 Vehicles", VEHICLE_DRAW, SHIP, "", 12, FOX, "", "engine"),
+    (
+        "9 Vehicles and a commander that's one",
+        VEHICLE_DRAW, SHIP, "", 9, (SHIP, ""), "", "engine",
+    ),
+    (
+        "a creature commander is one creature",
+        "Whenever you cast a creature spell, draw a card.",
+        "Instant", "", 1, FOX, "", "spell",
+    ),
+    (
+        "its commander keeps making them",
+        ARTIFACT_DRAW, "Instant", "", 1,
+        (FOX[0], "Whenever you attack, create a Treasure token."), "", "engine",
+    ),
+    (
+        "its commander makes one",
+        ARTIFACT_DRAW, "Instant", "", 1,
+        (FOX[0], "When this creature enters, create a Treasure token."),
+        "", "spell",
+    ),
+    ("sorted by hand", VEHICLE_DRAW, SHIP, "", 1, FOX, "engine", "engine"),
+    ("any of three types", EQUIPMENT_DRAW, SHIP, "", 12, FOX, "", "engine"),
+    ("tokens", ARTIFACT_DRAW, "Instant", TREASURE, 12, FOX, "", "engine"),
+    ("a Clue", ARTIFACT_DRAW, "Instant", "Investigate.", 12, FOX, "", "engine"),
+    (
+        "tokens aren't cast",
+        "Whenever you cast an artifact spell, draw a card.",
+        "Instant", TREASURE, 12, FOX, "", "spell",
+    ),
+    (
+        "a token of another type",
+        ARTIFACT_DRAW, "Instant",
+        "Create a 1/1 green Elf creature token. Destroy target artifact.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "both words of a type",
+        "Whenever an artifact creature you control enters, draw a card.",
+        SHIP, "", 12, FOX, "", "spell",
+    ),
+    (
+        "a plural",
+        "Whenever one or more Elves you control enter, draw a card.",
+        "Creature \u2014 Elf Druid", "", 12, FOX, "", "engine",
+    ),
+    (
+        "one creature can hit every turn",
+        "Whenever a creature you control deals combat damage to a player, "
+        "draw a card.",
+        "Creature \u2014 Elf", "", 1, FOX, "", "engine",
+    ),
+    (
+        "what it does besides",
+        f"When this creature enters, draw a card.\n{VEHICLE_DRAW}",
+        SHIP, "", 1, FOX, "", "value",
+    ),
+    (
+        "a token isn't nontoken",
+        "Whenever a nontoken creature you control enters, draw a card.",
+        "Instant", MAKE_AN_ELF, 12, FOX, "", "spell",
+    ),
+    (
+        "two tokens aren't nontoken",
+        "Whenever a nontoken creature you control enters, draw a card.",
+        "Instant", "Create two 1/1 green Elf creature tokens.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "any token",
+        "Whenever a token you control enters, draw a card.",
+        "Instant", "Create two Food tokens.", 12, FOX, "", "engine",
+    ),
+    (
+        "small creatures",
+        SMALL_DRAW, "Instant", MAKE_AN_ELF, 12, FOX, "", "engine",
+    ),
+    (
+        "creatures too big",
+        SMALL_DRAW, "Instant",
+        "Create a 4/4 green Beast creature token.", 12, FOX, "", "spell",
+    ),
+    (
+        "their tokens",
+        SMALL_DRAW, "Instant",
+        "Destroy target artifact. Its controller creates a 1/1 red Goblin "
+        "creature token.", 12, FOX, "", "spell",
+    ),
+    (
+        "creature spells of the chosen type",
+        "Whenever you cast a creature spell of the chosen type, draw a card.",
+        "Instant", "", 12, FOX, "", "spell",
+    ),
+    (
+        "noncreature spells",
+        "Whenever you cast a noncreature spell, draw a card.",
+        "Creature \u2014 Elf", "", 98, FOX, "", "spell",
+    ),
+    ("historic", HISTORIC_DRAW, "Artifact", "", 12, FOX, "", "engine"),
+    (
+        "you don't cast a land",
+        HISTORIC_DRAW, "Legendary Land", "", 12, FOX, "", "spell",
+    ),
+    (
+        "spells that cost too little",
+        "Whenever you cast a spell with mana value 5 or greater, draw a card.",
+        "Instant", "", 12, FOX, "", "spell",
+    ),
+    ("12 heal once", LIFE_DRAW, "Instant", HEAL, 12, FOX, "", "engine"),
+    ("3 heal once", LIFE_DRAW, "Instant", HEAL, 3, FOX, "", "spell"),
+    # A card that heals every turn counts as five that do it once.
+    ("3 keep healing", LIFE_DRAW, FOX[0], "Lifelink", 3, FOX, "", "engine"),
+    ("1 keeps healing", LIFE_DRAW, FOX[0], "Lifelink", 1, FOX, "", "spell"),
+    (
+        "its commander keeps healing",
+        LIFE_DRAW, "Instant", "", 1, (FOX[0], "Lifelink"), "", "engine",
+    ),
+    (
+        "heals by itself",
+        f"Lifelink\n{LIFE_DRAW}", "Instant", "", 1, FOX, "", "engine",
+    ),
+    (
+        "waits for life too",
+        LIFE_DRAW, "Enchantment",
+        "Whenever you gain life, put a +1/+1 counter on target creature.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "doubles the life you gain",
+        LIFE_DRAW, "Enchantment",
+        "If you would gain life, you gain twice that much life instead.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "their life",
+        LIFE_DRAW, "Instant", "Its controller gains 4 life.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "dilemmas",
+        DILEMMA_DRAW, "Instant",
+        "Choose one \u2014\n\u2022 Scry 1.\n\u2022 Destroy target land.",
+        12, FOX, "", "engine",
+    ),
+    (
+        "a choice of targets isn't a dilemma",
+        DILEMMA_DRAW, "Instant", "Choose two target creatures. Tap them.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "cycling",
+        DISCARD_DRAW, "Land",
+        "Cycling {2} ({2}, Discard this card: Draw a card.)",
+        12, FOX, "", "engine",
+    ),
+    (
+        "their discards",
+        DISCARD_DRAW, "Sorcery", "Each opponent discards a card.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "sacrifice every turn",
+        SACRIFICE_DRAW, "Enchantment", "Sacrifice a creature: Scry 1.",
+        3, FOX, "", "engine",
+    ),
+    (
+        "sacrifice something else",
+        SACRIFICE_DRAW, "Creature \u2014 Human Pirate",
+        "When this creature enters, create a Treasure token. (It's an "
+        "artifact with \"{T}, Sacrifice this token: Add one mana of any "
+        "color.\")",
+        12, FOX, "", "spell",
+    ),
+    (
+        "sacrifice Treasure",
+        "Whenever you sacrifice an artifact, draw a card.",
+        "Instant", TREASURE, 12, FOX, "", "engine",
+    ),
+]  # fmt: skip
+
+
+def check_unfed_engines() -> int:
+    """Checks a card that draws for each Vehicle needs a deck of Vehicles.
+
+    Sonic the Hedgehog's deck counted Miles "Tails" Prower as a card every
+    turn, with one Vehicle to draw from.
+    """
+    checks = []
+    for need, colors, wanted_times in (
+        ("multicolored", ["U", "W"], 1),
+        ("multicolored", ["U"], 0),
+        ("blue", ["U", "W"], 1),
+        ("blue", ["W"], 0),
+        ("colorless", [], 1),
+    ):
+        spell = support.made_up_card("Other", "Instant", 3, "")
+        spell["colors"] = colors
+        times = draw_needs.feeds(
+            spell, draw_needs.Need(f"you cast a {need} spell", "cast", need)
+        )
+        checks.append((f"{need} {colors}: {times}", times == wanted_times))
+    for (
+        label,
+        text,
+        type_line,
+        does,
+        count,
+        leader,
+        spec,
+        wanted,
+    ) in UNFED_CASES:
+        cards = {
+            name: support.made_up_card(name, line, 3, words)
+            for name, line, words in (
+                ("Engine", FOX[0], text),
+                ("Other", type_line, does),
+                ("Plains", "Basic Land \u2014 Plains", "({T}: Add {W}.)"),
+                ("Leader", *leader),
+            )
+        }
+        for card in cards.values():
+            card["color_identity"] = []
+        parsed = deckfile.parse(
+            f"1 Leader\n1 Engine\n{count} Other\n{98 - count} Plains\n"
+        )
+        entries, deck = classify.build(
+            parsed, cards, ["Leader"], {"engine": spec} if spec else None
+        )
+        engine = next(entry for entry in entries if entry["name"] == "Engine")
+        checks.append(
+            (
+                f"{label}: {engine['kind']}, {engine['why']}",
+                (engine["kind"], deck["engine"])
+                == (wanted, int(wanted == "engine")),
+            )
+        )
+    return support.tally("unfed engines", checks)
+
+
 # Made-up cards and what analyze.py --explain must say about each:
 # (name, type line, mana value, rules text, colors it makes, lines it must
 # have, each the start of a line once stripped).
@@ -794,6 +1069,20 @@ EXPLAIN_CASES = [
         "draw that many cards.",
         [],
         ["Sorted as: spell", "Its text mentions card draw"],
+    ),
+    # A draw engine in the right deck only.
+    (
+        "Tails",
+        "Creature \u2014 Fox",
+        3,
+        VEHICLE_DRAW,
+        [],
+        [
+            "Sorted as: engine",
+            "It draws when a Vehicle you control enters: spell in a deck "
+            "where fewer than 1 card in 10 does that",
+            "What the sims don't play: nothing",
+        ],
     ),
     (
         "Slow Grove",

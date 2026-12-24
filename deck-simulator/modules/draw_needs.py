@@ -1,0 +1,466 @@
+"""What a draw engine waits for, and whether your deck gives it that.
+
+The sims play a draw engine (a card that keeps drawing) as one extra card each
+turn. Many only draw when something happens:
+
+    a type of card       "Whenever a Vehicle you control enters, draw a card"
+    a thing you do       "Whenever you gain life", "Whenever you face a dilemma"
+
+This counts the deck's cards that feed the engine, and one with too few isn't
+counted as a draw engine.
+
+Typical use:
+
+    need = draw_needs.need_of("Whenever you gain life, draw a card.")
+    draw_needs.feeds(card, need)       # 0, 1, or REPEATS if it keeps doing it
+    draw_needs.check_engines(entries, cards, commander, overridden)
+"""
+
+import re
+from collections.abc import Callable
+from typing import NamedTuple
+
+from modules import cardsort, cardtext, draw_cards, scryfall, wording
+
+# An engine needs at least one in this many of the deck's cards to feed it.
+# You see 19 cards by turn 12, some before the engine is out, so with fewer it
+# draws one or two: no better than a draw-two spell.
+CARDS_PER_FEEDER = 10
+
+# A card that feeds an engine turn after turn (a lifelink creature) counts as
+# this many that do it once (a healing spell). Drawn at a random time, next to
+# an engine cast on turn 3 at the earliest, it adds 5.1 times as many draws by
+# turn 12.
+REPEATS = 5
+
+_COLORS = {"white": "W", "blue": "U", "black": "B", "red": "R", "green": "G"}
+# A type as a card prints it: card types in lowercase, the rest capitalized,
+# and what else a card can be ("historic").
+_TYPE = (
+    r"(?:(?:non)?(?:artifact|battle|creature|enchantment|instant|land"
+    r"|legendary|planeswalker|sorcery|token)s?|(?:non-)?[A-Z][\w'-]+"
+    rf"|{'|'.join(_COLORS)}|colorless|historic|multicolored|permanent)"
+)
+_BETWEEN = r"(?:, (?:or )?| or | and/or )(?:an? )?"
+# "Vehicle", "artifact creature", "Aura, Equipment, or Vehicle".
+_TYPES = rf"{_TYPE}(?: {_TYPE})*(?:{_BETWEEN}{_TYPE}(?: {_TYPE})*)*"
+_LIMIT = re.compile(r"(mana value|power|toughness) (\d+) or (greater|less)")
+
+
+# An ability that works once for each card of a type: "Whenever a Vehicle you
+# control enters" (Miles "Tails" Prower), "Whenever a creature you control
+# dies". Not attacks and damage, which one creature can do every turn.
+_ENTERS = re.compile(
+    r"\b[Ww]henever [^.\n]*?\b(?:an?|another|one or more)(?: other)?"
+    rf" ({_TYPES}) you control(?: with ([^.,\n]*?))?"
+    r" (?:enters?|dies?)\b(?! or\b)"
+)
+# "Whenever you cast an Aura, Equipment, or Vehicle spell" (Sram), "Whenever
+# you cast a spell with mana value 5 or greater" (Up the Beanstalk). Not "your
+# second spell each turn" or "a spell that targets a creature": a card's type
+# and cost don't say if it is one. "A creature spell of the chosen type" at
+# least has to be a creature.
+_CAST = re.compile(
+    r"\b[Ww]henever [^.\n]*?\byou cast (?:or copy )?(?:an?|another|your first)"
+    rf"(?: ({_TYPES}))? spells?(?: with ([^.,\n]*)| (?:of|that) [^.,\n]*)?"
+    r"(?: each turn)?,"
+)
+# "Whenever you sacrifice a creature" (Dina), "a permanent" (Korvold).
+_SACRIFICE = re.compile(
+    r"\b[Ww]henever you sacrifice (?:an?|another|one or more)(?: other)?"
+    rf" ({_TYPES})(?: with ([^.,\n]*))?"
+)
+_CARD_TRIGGERS = {"enters": _ENTERS, "cast": _CAST, "sacrifice": _SACRIFICE}
+
+
+class _Thing(NamedTuple):
+    """A thing you do that an ability can wait for.
+
+    Attributes:
+        waits: Finds an ability that waits for it, in lowercase.
+        does: Finds an ability that does it, in lowercase, as _effects
+            leaves it.
+    """
+
+    waits: re.Pattern[str]
+    does: re.Pattern[str]
+
+
+_THINGS = {
+    "you gain life": _Thing(
+        re.compile(
+            r"\bwhenever you gain life\b"
+            r"|\bif you gained (?:\w+ or more )?life this turn\b"
+        ),
+        re.compile(
+            r"\b(?:you\b[^.]*\bgain|(?:target|each) player gains) "
+            r"(?!control)[^.]*\blife\b|\blifelink\b|\bfood tokens?\b"
+        ),
+    ),
+    # You face a dilemma as you choose modes, printed as a list of bullets.
+    # Outpost Siege's "As this enchantment enters, choose Khans or Dragons"
+    # has a list too, but those aren't modes.
+    "you face a dilemma": _Thing(
+        re.compile(r"\bwhenever you face a dilemma\b"),
+        re.compile(
+            r"^(?!as this )(?:.*\W)?choose\b.*\n\u2022|^spree\b|^tiered\b"
+        ),
+    ),
+    "you discard a card": _Thing(
+        re.compile(r"\bwhenever you discard\b"),
+        re.compile(
+            r"\bdiscard\b|\beach player\b[^.]*\bdiscards\b|cycling\b"
+            r"|\bconnives?\b"
+        ),
+    ),
+}
+
+
+class Need(NamedTuple):
+    """What a draw ability works once for each of.
+
+    Attributes:
+        words: What it waits for, in the card's words: "a Vehicle you control
+            enters", "you gain life".
+        how: "enters" if it needs cards or tokens to enter (or die), "cast" if
+            it needs you to cast them, "sacrifice", or a key of _THINGS.
+        types: The types it needs, as printed: "Aura, Equipment, or Vehicle".
+            "" if any will do.
+        limit: The mana value, power or toughness it needs, or "".
+    """
+
+    words: str
+    how: str
+    types: str = ""
+    limit: str = ""
+
+
+def need_of(ability: str) -> Need | None:
+    """Returns what an ability works once for each of, or None.
+
+    Args:
+        ability: One ability of a card, as it's printed.
+    """
+    for thing, (waits, _) in _THINGS.items():
+        if waits.search(ability.lower()):
+            return Need(thing, thing)
+    for how, pattern in _CARD_TRIGGERS.items():
+        if found := pattern.search(ability):
+            types, limit = (part or "" for part in found.groups())
+            limit = limit if _LIMIT.search(limit) else ""
+            words = re.split(r"[Ww]henever ", found.group(0))[-1].rstrip(",")
+            # "Whenever you cast a spell": all of them do.
+            return Need(words, how, types, limit) if types or limit else None
+    return None
+
+
+def _is_word(word: str, type_line: str, colors: list[str]) -> bool:
+    """Tells whether a card is one word of a type: "Elves", "nonland"."""
+    word = word.lower()
+    if word.startswith("non"):
+        return not _is_word(word[3:].lstrip("-"), type_line, colors)
+    if word in _COLORS:
+        return _COLORS[word] in colors
+    if word in ("colorless", "multicolored"):
+        return len(colors) > 1 if word == "multicolored" else not colors
+    types = type_line.lower().split()
+    if word == "permanent":
+        return "instant" not in types and "sorcery" not in types
+    if word == "historic":
+        return bool({"legendary", "artifact", "saga"} & set(types))
+    return any(
+        word in (kind, f"{kind}s", f"{kind[:-1]}ies", f"{kind[:-1]}ves")
+        for kind in types
+    )
+
+
+def _is_type(types: str, type_line: str, colors: list[str]) -> bool:
+    """Tells whether a card is one of the types: "Elf or artifact creature"."""
+    return not types or any(
+        all(_is_word(word, type_line, colors) for word in each.split())
+        for each in re.split(_BETWEEN, types)
+    )
+
+
+def _within(limit: str, sizes: dict[str, str]) -> bool:
+    """Tells whether a card's numbers are within "power 2 or less".
+
+    One that isn't a number (a token's power is X) gets the benefit of the
+    doubt.
+    """
+    found = _LIMIT.search(limit)
+    size = sizes.get(found.group(1), "") if found else ""
+    if not found or not size.isdigit():
+        return True
+    if found.group(3) == "greater":
+        return int(size) >= int(found.group(2))
+    return int(size) <= int(found.group(2))
+
+
+def _is_one(card: scryfall.Card, need: Need) -> bool:
+    """Tells whether a card is what an ability needs."""
+    sizes = {
+        "mana value": str(cardtext.card_mana_value(card)),
+        "power": str(card.get("power")),
+        "toughness": str(card.get("toughness")),
+    }
+    return _within(need.limit, sizes) and any(
+        _is_type(need.types, face["type_line"], card.get("colors") or [])
+        for face in card.get("faces") or [card]
+        # You play a land; you don't cast it.
+        if need.how != "cast" or "Land" not in face["type_line"]
+    )
+
+
+# Tokens printed with only a name (Treasure, Food, a Clue) are artifacts by
+# the rules of the game, all but the Roles, which are Auras.
+_NAMED_TOKEN = re.compile(r"\b(?!Role\b)[A-Z][\w'-]+ tokens?\b")
+
+
+def _makes_one(ability: str, need: Need) -> bool:
+    """Tells whether an ability, as printed, makes a token another needs."""
+    # Pongify's "its controller creates" and a gift's "they create" are theirs.
+    for words in re.findall(
+        r"(?<!they )\b[Cc]reate [^.\n]*\btokens?\b", ability
+    ):
+        type_line = f"{words} token"
+        if _NAMED_TOKEN.search(words):
+            type_line += " Artifact"
+        elif "Role token" in words:
+            type_line += " Enchantment Aura"
+        size = re.search(r"(\w+)/(\w+)", words)
+        power, toughness = size.groups() if size else ("", "")
+        sizes = {"mana value": "0", "power": power, "toughness": toughness}
+        colors = [_COLORS[word] for word in words.split() if word in _COLORS]
+        if _within(need.limit, sizes) and _is_type(
+            need.types, type_line, colors
+        ):
+            return True
+    return False
+
+
+def _sacrifices(card: scryfall.Card, ability: str, need: Need) -> bool:
+    """Tells whether an ability has you sacrifice what another waits for.
+
+    You sacrifice Treasure and the like to use them.
+    """
+    to_use = _NAMED_TOKEN.search(ability) or "acrifice this token" in ability
+    if to_use and _makes_one(ability, need):
+        return True
+    return any(
+        _is_one(card, need)
+        if words.startswith(("this", "it"))
+        else "permanent" in words or _is_type(need.types, words, [])
+        for words in re.findall(
+            r"(?<!they )(?<!player may )(?<!opponent may )"
+            r"\b[Ss]acrifice (?!this token)([^.:,\n]*)",
+            ability,
+        )
+    )
+
+
+def _repeats(type_line: str, ability: str) -> bool:
+    """Tells whether an ability works turn after turn.
+
+    Args:
+        type_line: The type line of the card, or of its face with the ability.
+        ability: The ability, in lowercase.
+    """
+    if any(kind in type_line for kind in ("Instant", "Sorcery", "Saga")):
+        return False
+    if re.search(r"\bwhenever\b|\bat the beginning of\b", ability):
+        return True
+    return not re.search(
+        r"\bwhen\b|\b(?:sacrifice|exile|discard) this (?!token)|cycling\b"
+        r"|\bas (?:an additional cost|this)\b",
+        ability,
+    )
+
+
+def _effects(ability: str) -> str:
+    """Returns what an ability does, without what it waits for.
+
+    "Whenever you gain life," doesn't gain any, and neither does "If you would
+    gain life, you gain twice that much life instead" (Rhox Faithmender).
+    """
+    return re.sub(
+        r"\b[Ii]f [^,.\n]*\bwould\b[^.\n]*"
+        r"|\b(?:[Ww]henever|[Ww]hen|[Ii]f) [^,.\n]*,",
+        "",
+        ability,
+    )
+
+
+def feeds(card: scryfall.Card, need: Need) -> int:
+    """Says how well a card feeds an ability.
+
+    Args:
+        card: The card.
+        need: What the ability needs, as need_of gives it.
+
+    Returns:
+        0 if it doesn't, 1 if it does once, REPEATS if it keeps doing it.
+    """
+    best = int(need.how in ("enters", "cast") and _is_one(card, need))
+    for face in card.get("faces") or [card]:
+        # "Investigate" makes a Clue, which only its reminder says.
+        text = re.sub(
+            r"\b[Ii]nvestigate\b", "create a Clue token", face["oracle_text"]
+        )
+        for ability in cardtext.abilities(text):
+            does = _effects(ability)
+            if need.how == "enters":
+                fed = _makes_one(does, need)
+            elif need.how == "sacrifice":
+                fed = _sacrifices(card, does, need)
+            elif need.how in _THINGS:
+                fed = bool(_THINGS[need.how].does.search(does.lower()))
+            else:
+                fed = False
+            if fed and _repeats(face["type_line"], ability.lower()):
+                return REPEATS
+            best = max(best, int(fed))
+    return best
+
+
+def _draws(text: str) -> bool:
+    """Tells whether part of an ability, as printed, draws cards."""
+    text = cardtext.spell_out(text.lower())
+    return draw_cards.you_draw(text) or bool(
+        draw_cards.TOP_TO_HAND.search(text)
+    )
+
+
+def _draw_part(card: scryfall.Card, ability: str) -> str:
+    """Returns the part of a card's ability that draws cards, or "".
+
+    Its first line, and the choices under it that draw: Hollowmurk Siege's
+    Sultai draws for counters, whatever its Abzan does in combat.
+    """
+    # "Whenever Gregor, Shrewd Magistrate deals": a comma that ends nothing.
+    for name in card["name"].split(" // "):
+        ability = ability.replace(name, "this card")
+    first, *choices = ability.split("\n")
+    chosen = [choice for choice in choices if _draws(choice)]
+    return "\n".join([first, *chosen]) if chosen or _draws(first) else ""
+
+
+def _sorted_without(
+    card: scryfall.Card, drops: Callable[[str], bool]
+) -> cardtext.Sorted:
+    """Sorts a card as if it didn't have some of its draw abilities.
+
+    Args:
+        card: The card.
+        drops: Picks the abilities that go, by the part of them that draws.
+    """
+
+    def kept(text: str) -> str:
+        return "\n".join(
+            ability
+            for ability in cardtext.abilities(text)
+            if not ((part := _draw_part(card, ability)) and drops(part))
+        )
+
+    faces = [
+        face | {"oracle_text": kept(face["oracle_text"])}
+        for face in card.get("faces") or []
+    ]
+    text = " // ".join(face["oracle_text"] for face in faces) or kept(
+        card["oracle_text"]
+    )
+    return cardsort.classify_card(card | {"oracle_text": text, "faces": faces})
+
+
+def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
+    """Returns what a draw engine needs from its deck, and its kind without.
+
+    Nothing for one that also draws whatever you do.
+    """
+    left = _sorted_without(card, lambda each: need_of(each) is not None)
+    if left["kind"] == "engine":
+        return [], left
+    found = [
+        need
+        for ability in cardtext.abilities(card["oracle_text"])
+        if (need := need_of(_draw_part(card, ability)))
+    ]
+    return found, left
+
+
+def unfed(
+    card: scryfall.Card,
+    deck: list[tuple[scryfall.Card, int]],
+    commanders: list[scryfall.Card],
+) -> dict[Need, int]:
+    """Finds what a draw engine needs that its deck has too little of.
+
+    A card that keeps feeding itself is enough, and so is a commander that
+    does: you always have it.
+
+    Args:
+        card: The draw engine.
+        deck: Every card of the deck, commanders too, and how many it plays.
+        commanders: Its commanders.
+
+    Returns:
+        {need: how many cards the deck has for it}.
+    """
+    size = sum(quantity for _, quantity in deck)
+    short = {}
+    for need in needs(card)[0]:
+        if any(feeds(each, need) == REPEATS for each in (card, *commanders)):
+            continue
+        fed_by = [
+            (feeds(other, need), quantity)
+            for other, quantity in deck
+            if other is not card
+        ]
+        total = sum(times * quantity for times, quantity in fed_by)
+        if total * CARDS_PER_FEEDER < size:
+            short[need] = sum(quantity for times, quantity in fed_by if times)
+    return short
+
+
+def check_engines(
+    entries: list[cardtext.Entry],
+    cards: dict[str, scryfall.Card],
+    commander: list[str],
+    overridden: set[str],
+) -> None:
+    """Sorts again the draw engines a deck doesn't feed.
+
+    Miles "Tails" Prower draws once for each Vehicle you play, so he's a draw
+    engine in a deck full of them and a plain creature in one with a single
+    Vehicle.
+
+    Args:
+        entries: The deck's entries, as classify.build makes them; changed in
+            place.
+        cards: {name as listed: card}.
+        commander: The commander name(s) as listed.
+        overridden: Names as listed that an override sorted.
+    """
+    leaders = [cards[name] for name in commander if name in cards]
+    deck = [(cards[entry["listed_as"]], entry["qty"]) for entry in entries]
+    deck += [(leader, 1) for leader in leaders]
+    for entry in entries:
+        if entry["kind"] == "engine" and entry["listed_as"] not in overridden:
+            card = cards[entry["listed_as"]]
+            _check(entry, card, unfed(card, deck, leaders))
+
+
+def _check(
+    entry: cardtext.Entry, card: scryfall.Card, short: dict[Need, int]
+) -> None:
+    """Sorts a draw engine again without what its deck is short of."""
+    again = _sorted_without(card, lambda each: need_of(each) in short)
+    if again["kind"] == "engine":
+        return
+    entry.update(again)
+    entry["why"] = "; ".join(
+        f"draws when {need.words}, and your deck has "
+        f"{wording.plural(count, 'card')} for that (not counted as a draw "
+        "engine)"
+        for need, count in short.items()
+    )

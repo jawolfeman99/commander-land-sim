@@ -109,7 +109,7 @@ How cards are sorted (the sims only know these kinds):
 | `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
 | `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |
 | `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less), even if you discard a card first to do it |
-| `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing |
+| `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing. One that draws when you do something (play a Vehicle, gain life) needs at least 1 in 10 of your cards to do it; a card that does it every turn counts as 5 |
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3; `spell 6` sets it) |
 

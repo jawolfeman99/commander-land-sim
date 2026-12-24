@@ -160,11 +160,11 @@ card_layouts_more	avg	3.6
 card_layouts_more	cards	33
 card_layouts_more	commander	4
 card_layouts_more	cult	1
-card_layouts_more	curve	{"2": 2, "3": 1, "4": 1, "5": 1}
+card_layouts_more	curve	{"2": 2, "3": 2, "4": 1, "5": 1}
 card_layouts_more	dorks	1
-card_layouts_more	draw	6
+card_layouts_more	draw	5
 card_layouts_more	draw2	2
-card_layouts_more	engine	3
+card_layouts_more	engine	2
 card_layouts_more	growth	2
 card_layouts_more	land_colors	{"": 18}
 card_layouts_more	lands	18
@@ -550,11 +550,11 @@ mechanics_sweep	cantrip	1
 mechanics_sweep	cards	53
 mechanics_sweep	colors	WUBRG
 mechanics_sweep	commander	5
-mechanics_sweep	curve	{"1": 1, "2": 1, "3": 1, "4": 2, "5": 2, "8": 1}
-mechanics_sweep	draw	8
+mechanics_sweep	curve	{"1": 1, "2": 1, "3": 2, "4": 2, "5": 2, "8": 1}
+mechanics_sweep	draw	7
 mechanics_sweep	draw3	1
-mechanics_sweep	draw_colors	{"B": 1, "G": 1, "R": 1, "U": 4, "W": 3}
-mechanics_sweep	engine	4
+mechanics_sweep	draw_colors	{"B": 1, "G": 1, "R": 1, "U": 3, "W": 3}
+mechanics_sweep	engine	3
 mechanics_sweep	growth	4
 mechanics_sweep	land_colors	{"": 1, "B": 6, "G": 6, "R": 6, "U": 6, "W": 6, "WUBRG": 1}
 mechanics_sweep	lands	32
@@ -605,12 +605,12 @@ pairing_background	cards	47
 pairing_background	colors	BG
 pairing_background	commander	3
 pairing_background	cult	1
-pairing_background	curve	{"2": 1, "3": 1}
+pairing_background	curve	{"2": 1, "3": 1, "4": 2}
 pairing_background	dorks	2
-pairing_background	draw	5
+pairing_background	draw	3
 pairing_background	draw2	1
-pairing_background	draw_colors	{"B": 2, "G": 2}
-pairing_background	engine	4
+pairing_background	draw_colors	{"B": 2, "G": 0}
+pairing_background	engine	2
 pairing_background	growth	1
 pairing_background	land_colors	{"": 1, "B": 12, "BG": 4, "G": 16}
 pairing_background	lands	33
@@ -820,7 +820,7 @@ rulebreaker_whtz_250	colors	WU
 rulebreaker_whtz_250	commander	3
 rulebreaker_whtz_250	curve	{"1": 10, "2": 10, "3": 11, "4": 7, "5": 2, "6": 1}
 rulebreaker_whtz_250	draw	9
-rulebreaker_whtz_250	draw_colors	{"U": 14, "W": 5}
+rulebreaker_whtz_250	draw_colors	{"U": 14, "W": 4}
 rulebreaker_whtz_250	engine	6
 rulebreaker_whtz_250	fitted_from	250
 rulebreaker_whtz_250	land_colors	{"U": 50, "W": 50}
