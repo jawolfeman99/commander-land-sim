@@ -71,7 +71,7 @@ Each check's results go in a folder of their own, in `results/` for decks from t
 next to a file you name. It's named after the deck, then the date and time: `Captain_Benjamin_Sisko__2026_12_21_2204`.
 Checking a deck again after a change keeps the older results, so you can compare the two reports; delete the ones
 you're done with. The deck's name is the file's, or the one the pasted list or link gives (Arena exports do), or else
-its commander's. A link's has its Archidekt number too.
+its commander's. If there's a folder by that name already, the new one ends in `__2`.
 Folder names use only letters, digits and underscores, so they work in any path or command: a space or punctuation
 becomes one underscore, and two underscores set the deck's name apart from the date.
 

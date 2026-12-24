@@ -22,6 +22,7 @@ always makes the same inputs, so a failure can be replayed.
 
 import argparse
 import contextlib
+import datetime
 import glob
 import os
 import random
@@ -141,12 +142,9 @@ def read_all(text: str) -> None:
     assert all(isinstance(name, str) and name for name in names)
     pasted = paste.read(text.splitlines(keepends=True))
     deckfile.parse(pasted)
-    folders = [
-        *staging.folder_names([text, text]),
-        staging.titled("pasted__1", text),
-    ]
-    assert all(re.fullmatch(r"[A-Za-z0-9_]+", name) for name in folders)
-    assert len(folders[-1]) <= staging.MAX_NAME
+    folder = staging.folder_name([text], datetime.datetime.now())
+    assert re.fullmatch(r"[A-Za-z0-9_]+", folder)
+    assert len(folder) <= staging.MAX_NAME
     decklinks.is_link(text)
     decklinks.archidekt_id(text)
     decklinks.cannot_read(text)

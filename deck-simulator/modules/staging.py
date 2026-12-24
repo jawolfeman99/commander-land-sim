@@ -32,6 +32,8 @@ MAX_NAME = 80
 # Goes between a results folder's parts (the deck's name, the date and time).
 # A name never has two underscores in a row, so the parts can't run together.
 SEPARATOR = "__"
+# What a deck with no name and no commander is called there.
+NO_NAME = "deck"
 
 
 @dataclasses.dataclass
@@ -40,33 +42,37 @@ class Deck:
 
     Attributes:
         source: A file path, a link, or PASTE for a pasted list.
-        out_dir: The folder its results are written to.
+        parent: The folder its results folder goes in.
+        out_dir: The folder its results are written to. "" until the list is
+            read, which can say the deck's name (see name_folder), unless
+            --out gives it.
         listing: The list's text when it came from a paste or a link, saved
             with the results as it came; "" for a file.
-        untitled: Whether out_dir still needs the deck's name put first,
-            which isn't known until the list is read (see name_folder).
     """
 
     source: str
-    out_dir: str
+    parent: str
+    out_dir: str = ""
     listing: str = ""
-    untitled: bool = False
+
+    @property
+    def is_file(self) -> bool:
+        """Tells whether the deck is a file, not a link or a paste."""
+        return self.source != PASTE and not decklinks.is_link(self.source)
 
     @property
     def label(self) -> str:
         """Says what the deck is, for the report: its file, link or paste."""
         if self.source == PASTE:
             return "pasted list"
-        if decklinks.is_link(self.source):
-            return self.source
-        return os.path.abspath(self.source)
+        return os.path.abspath(self.source) if self.is_file else self.source
 
     @property
     def short_name(self) -> str:
         """Names a deck that has no name or commander, for the page titles."""
-        if self.source == PASTE or decklinks.is_link(self.source):
-            return self.label
-        return os.path.splitext(os.path.basename(self.source))[0]
+        if self.is_file:
+            return os.path.splitext(os.path.basename(self.source))[0]
+        return self.label
 
 
 def decks_to_check(args: options.Options) -> list[Deck]:
@@ -99,29 +105,17 @@ def decks_to_check(args: options.Options) -> list[Deck]:
             )
     options.check(args, len(sources))
     pasted = paste.ask() if PASTE in sources else ""
-    names = folder_names(sources)
     decks = []
-    for source, name in zip(sources, names, strict=True):
+    for source in sources:
+        deck = Deck(source, args.out or modules.RESULTS)
+        if source == PASTE:
+            deck.listing = pasted
         if args.out and len(sources) == 1:
-            out_dir = args.out
-        elif args.out:
-            out_dir = os.path.join(args.out, name)
-        elif from_staging or source == PASTE or decklinks.is_link(source):
-            out_dir = os.path.join(modules.RESULTS, name)
-        else:
+            deck.out_dir = args.out
+        elif not args.out and deck.is_file and not from_staging:
             # A file you name: its results go next to it.
-            out_dir = os.path.join(
-                os.path.dirname(os.path.abspath(source)), name
-            )
-        decks.append(
-            Deck(
-                source,
-                out_dir,
-                pasted if source == PASTE else "",
-                untitled=(source == PASTE or decklinks.is_link(source))
-                and not (args.out and len(sources) == 1),
-            )
-        )
+            deck.parent = os.path.dirname(os.path.abspath(source))
+        decks.append(deck)
     return decks
 
 
@@ -193,7 +187,7 @@ def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
         SystemExit: The file or link can't be read; the message says what to
             do.
     """
-    if deck.source == PASTE or decklinks.is_link(deck.source):
+    if not deck.is_file:
         name = ""
         if deck.source != PASTE:
             try:
@@ -228,23 +222,45 @@ def name_folder(
     commander: list[str],
     cards: dict[str, scryfall.Card],
 ) -> None:
-    """Starts a paste's or link's results folder with the deck's name.
+    """Names a deck's results folder: the deck's name, the date and the time.
 
-    That's the name the list or site gives the deck, or else its commander's
-    (a two-faced card's front, both of a pair). A deck with neither keeps the
-    name it had.
+    A file's name is the deck's. A link's or paste's is the one the site or
+    list gives it, or else its commander's (a two-faced card's front, both of
+    a pair). Checking a deck again keeps the results it had: a name that's
+    taken gets __2, __3, ... added. The folder --out names stays as it is.
     """
-    if not deck.untitled:
+    if deck.out_dir:
         return
     leaders = " and ".join(
         (cards[name]["name"] if name in cards else name).split(" // ")[0]
         for name in commander
     )
-    folder, name = os.path.split(deck.out_dir)
-    deck.out_dir = os.path.join(
-        folder, titled(name, parsed.get("name") or "", leaders)
+    titles = (
+        [deck.short_name]
+        if deck.is_file
+        else [parsed.get("name") or "", leaders]
     )
-    deck.untitled = False
+    name = folder_name(titles, datetime.datetime.now())
+    deck.out_dir = _unused(os.path.join(deck.parent, name))
+
+
+def folder_name(titles: list[str], when: datetime.datetime) -> str:
+    """Puts a deck's name and the time of its check in a folder's name.
+
+    It holds only letters, digits and underscores (see _safe), at most
+    MAX_NAME of them.
+
+    Args:
+        titles: What the deck could be called, best first. The first with a
+            letter (A to Z) or digit in it is used, or NO_NAME.
+        when: The time of the check.
+
+    Returns:
+        Such as "Captain_Benjamin_Sisko__2026_12_18_1405".
+    """
+    time = f"{SEPARATOR}{when:%Y_%m_%d_%H%M}"
+    names = (_safe(title, MAX_NAME - len(time)) for title in titles)
+    return next(filter(None, names), NO_NAME) + time
 
 
 def _safe(name: str, length: int) -> str:
@@ -257,69 +273,13 @@ def _safe(name: str, length: int) -> str:
     # No name is longer than this.
     letters = wording.without_accents(name[:1000])
     plain = re.sub(r"[^A-Za-z0-9]+", "_", letters).strip("_")
-    return plain[: max(length, 0)].rstrip("_")
+    return plain[:length].rstrip("_")
 
 
-def titled(name: str, *titles: str) -> str:
-    """Puts a deck's name at the start of its results folder's name.
-
-    The deck number and the time stay at the end, so two decks, or two checks
-    of one deck, don't share a folder.
-
-    Args:
-        name: A paste's or link's name from folder_names.
-        titles: The deck's name, then its commander's. The first with a
-            letter (A to Z) or digit in it is used.
-
-    Returns:
-        "Captain_Benjamin_Sisko__2026_12_18_1405" for a paste,
-        "My_Deck__archidekt_42__2026_12_18_1405" for a link, or the name as
-        it was with no title.
-    """
-    ending = name.removeprefix("pasted" + SEPARATOR)
-    for title in titles:
-        start = _safe(title, MAX_NAME - len(SEPARATOR + ending))
-        if start:
-            return start + SEPARATOR + ending
-    return name
-
-
-def folder_names(
-    sources: list[str], now: datetime.datetime | None = None
-) -> list[str]:
-    """Names each deck's results folder, with no two the same.
-
-    Each ends with the time, so checking a deck again keeps the results it
-    had: Atraxa__2026_12_18_1405 for the file Atraxa.txt. An Archidekt link's
-    starts with the deck number (archidekt_123456) and a pasted list's with
-    "pasted"; once those have been read, titled() puts the deck's name first.
-    A name used twice in one run gets __2, __3, ... added. Names hold only
-    letters, digits and underscores (see _safe), at most MAX_NAME before that
-    number.
-
-    Args:
-        sources: Files, links, or PASTE for a pasted list.
-        now: The time of the check; now if not given.
-
-    Returns:
-        One folder name per source, in the same order.
-    """
-    time = SEPARATOR + f"{now or datetime.datetime.now():%Y_%m_%d_%H%M}"
-    names = []
-    seen: dict[str, int] = {}
-    for source in sources:
-        if source == PASTE:
-            name = "pasted"
-        elif decklinks.is_link(source):
-            deck_id = decklinks.archidekt_id(source)
-            name = f"archidekt_{deck_id}" if deck_id is not None else "link"
-        else:
-            # The file name is at the end; no path is longer than this.
-            name = os.path.splitext(os.path.basename(source[-1000:]))[0]
-            name = _safe(name, MAX_NAME - len(time)) or "deck"
-        name += time
-        seen[name.lower()] = seen.get(name.lower(), 0) + 1
-        if seen[name.lower()] > 1:
-            name += f"{SEPARATOR}{seen[name.lower()]}"
-        names.append(name)
-    return names
+def _unused(folder: str) -> str:
+    """Adds __2, __3, ... to a folder's path if there's one there already."""
+    path, number = folder, 1
+    while os.path.exists(path):
+        number += 1
+        path = f"{folder}{SEPARATOR}{number}"
+    return path

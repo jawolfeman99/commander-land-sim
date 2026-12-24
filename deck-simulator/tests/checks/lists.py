@@ -3,11 +3,14 @@
 import datetime
 import json
 import os
+import re
 import tempfile
 import threading
 import time
+from unittest import mock
 
-from modules import deckfile, decklinks, paste, staging
+import modules
+from modules import deckfile, decklinks, options, paste, staging
 from tests.checks import support
 
 # Reader-only cases: list text -> (blocks, commander header) it must give.
@@ -165,49 +168,36 @@ PASTE_CASES = [
 ]  # fmt: skip
 
 
-# Results folder names: (decks given, the folder each one's results go in).
+# Results folder names: (what the deck could be called, its folder's name).
 FOLDER_CASES = [
-    (["decks/Atraxa.txt", "C:/lists/Atraxa.dek", "Kratos deck.txt"],
-     ["Atraxa__2026_12_18_1405", "Atraxa__2026_12_18_1405__2",
-      "Kratos_deck__2026_12_18_1405"]),
-    (["https://archidekt.com/decks/42/x", "https://moxfield.com/decks/a",
-      staging.PASTE],
-     ["archidekt_42__2026_12_18_1405", "link__2026_12_18_1405",
-      "pasted__2026_12_18_1405"]),
-    (["what?.txt", " .txt", "x" * 200 + ".txt"],
-     ["what__2026_12_18_1405", "deck__2026_12_18_1405",
-      "x" * (staging.MAX_NAME - 17) + "__2026_12_18_1405"]),
+    (["Atraxa"], "Atraxa__2026_12_18_1405"),
+    (["Songbird, Sonic Screamer"], "Songbird_Sonic_Screamer__2026_12_18_1405"),
+    (["Atraxa, Praetors' Voice"], "Atraxa_Praetors_Voice__2026_12_18_1405"),
     # Only letters, digits and single underscores.
-    (["My Deck - v2 (final!).txt", "Lim-D\u00fbl.txt", "\u00c6ther.txt"],
-     ["My_Deck_v2_final__2026_12_18_1405", "Lim_Dul__2026_12_18_1405",
-      "Aether__2026_12_18_1405"]),
-    # Two files can end up with one name, and a file's own number isn't
-    # taken for the second of two.
-    (["Deck.txt", "a/Deck.txt", "Deck 2.txt", "Deck_2.txt"],
-     ["Deck__2026_12_18_1405", "Deck__2026_12_18_1405__2",
-      "Deck_2__2026_12_18_1405", "Deck_2__2026_12_18_1405__2"]),
-    # No letter from A to Z in the name.
-    (["\u30c7\u30c3\u30ad.txt"], ["deck__2026_12_18_1405"]),
+    (["My Deck - v2 (final!)"], "My_Deck_v2_final__2026_12_18_1405"),
+    (["Lim-D\u00fbl"], "Lim_Dul__2026_12_18_1405"),
+    (["\u00c6ther"], "Aether__2026_12_18_1405"),
+    # No name, or no letter from A to Z in it: the commander's, if any.
+    (["", "Go: Fish?"], "Go_Fish__2026_12_18_1405"),
+    (["\u30c7\u30c3\u30ad", "Atraxa"], "Atraxa__2026_12_18_1405"),
+    (["..", ""], "deck__2026_12_18_1405"),
+    # A long name is cut, and never leaves a third underscore.
+    (["x" * 200], "x" * (staging.MAX_NAME - 17) + "__2026_12_18_1405"),
+    (["x" * (staging.MAX_NAME - 18) + " y"],
+     "x" * (staging.MAX_NAME - 18) + "__2026_12_18_1405"),
 ]  # fmt: skip
 
 
-# Folder names once the deck is read: (the name before, the deck's name or
-# its commander's, the folder's name).
-TITLE_CASES = [
-    ("pasted__2026_12_18_1405", "Songbird, Sonic Screamer",
-     "Songbird_Sonic_Screamer__2026_12_18_1405"),
-    ("pasted__2026_12_18_1405", "Atraxa, Praetors' Voice",
-     "Atraxa_Praetors_Voice__2026_12_18_1405"),
-    ("pasted__2026_12_18_1405__2", "Go: Fish?",
-     "Go_Fish__2026_12_18_1405__2"),
-    ("archidekt_42__2026_12_18_1405", " My Deck ",
-     "My_Deck__archidekt_42__2026_12_18_1405"),
-    ("pasted__2026_12_18_1405", "", "pasted__2026_12_18_1405"),
-    ("pasted__2026_12_18_1405", "..", "pasted__2026_12_18_1405"),
-    ("archidekt_42", "x" * 200, "x" * 66 + "__archidekt_42"),
-    # The cut doesn't leave an underscore before the separator's two.
-    ("archidekt_42", "x" * 65 + " y", "x" * 65 + "__archidekt_42"),
-]  # fmt: skip
+# Where a deck's results folder goes: (the command's options, its parent, the
+# folder itself if --out gives it).
+LINK = "https://archidekt.com/decks/42/x"
+PARENT_CASES = [
+    ([LINK], [(modules.RESULTS, "")]),
+    # A file you name has it next to it.
+    ([os.path.join("a", "b.txt")], [(os.path.abspath("a"), "")]),
+    ([LINK, "--out", "here"], [("here", "here")]),
+    (["b.txt", LINK, "--out", "here"], [("here", ""), ("here", "")]),
+]
 
 
 # The start of a list, and the deck name it gives.
@@ -231,15 +221,11 @@ ADDRESS_CASES = {
 
 
 def _check_titles(results: support.Results) -> int:
-    """Checks where a results folder's name comes from.
+    """Checks what a results folder is named after, and where it goes.
 
     Returns:
         How many cases it checked.
     """
-    for before, title, expected in TITLE_CASES:
-        got = staging.titled(before, title)
-        if got != expected:
-            results.fail(f"{before} titled {title!r}: got {got!r}")
     for text, name in NAME_CASES.items():
         if deckfile.parse(text).get("name") != name:
             results.fail(f"deck name of {text!r}: {deckfile.parse(text)}")
@@ -259,22 +245,52 @@ def _check_titles(results: support.Results) -> int:
     listed = deckfile.parse("1 Sol Ring")
     named = deckfile.parse("//NAME: My Deck\n1 Sol Ring")
     unreadable = deckfile.parse("//NAME: \u30c7\u30c3\u30ad\n1 Sol Ring")
-    leaders = "Esika_God_of_the_Tree_and_Haldan_Avid_Arcanist__1405"
-    for untitled, parsed, expected in (
-        (True, listed, leaders),
-        (True, named, "My_Deck__1405"),
+    leaders = "Esika_God_of_the_Tree_and_Haldan_Avid_Arcanist"
+    for source, parsed, expected in (
+        (staging.PASTE, listed, leaders),
+        # Not the site's name, or the deck's number there.
+        (LINK, listed, leaders),
+        (LINK, named, "My_Deck"),
         # A name with no letter from A to Z: the commander's is used.
-        (True, unreadable, leaders),
-        # The folder --out names, or a file's, stays as it is.
-        (False, named, "pasted__1405"),
+        (LINK, unreadable, leaders),
+        ("Atraxa v2.txt", named, "Atraxa_v2"),
     ):
-        deck = staging.Deck(
-            staging.PASTE, os.path.join("r", "pasted__1405"), untitled=untitled
-        )
+        deck = staging.Deck(source, "r")
         staging.name_folder(deck, parsed, pair, cards)
-        if deck.out_dir != os.path.join("r", expected):
-            results.fail(f"folder {deck.out_dir}, expected {expected}")
-    return len(TITLE_CASES) + len(NAME_CASES) + len(ADDRESS_CASES) + 4
+        name = re.escape(os.path.join("r", expected))
+        if not re.fullmatch(name + r"__\d{4}_\d\d_\d\d_\d{4}", deck.out_dir):
+            results.fail(f"{source}: folder {deck.out_dir}, not {expected}")
+    for arguments, places in PARENT_CASES:
+        decks = staging.decks_to_check(options.read(None, arguments))
+        got = [(deck.parent, deck.out_dir) for deck in decks]
+        if got != places:
+            results.fail(f"{arguments}: results go in {got}")
+    deck = staging.Deck(LINK, "r", out_dir="here")
+    staging.name_folder(deck, named, pair, cards)
+    if deck.out_dir != "here":
+        results.fail(f"--out here: results go in {deck.out_dir}")
+    return len(NAME_CASES) + len(ADDRESS_CASES) + 5 + len(PARENT_CASES) + 1
+
+
+def _check_taken(results: support.Results) -> int:
+    """Checks that a deck never writes over another one's results.
+
+    Returns:
+        How many cases it checked.
+    """
+    parsed = deckfile.parse("1 Sol Ring")
+    expected = ["Atraxa", "Atraxa__2", "Atraxa__3"]
+    with (
+        tempfile.TemporaryDirectory() as parent,
+        mock.patch.object(staging, "folder_name", return_value="Atraxa"),
+    ):
+        for name in expected:
+            deck = staging.Deck(LINK, parent)
+            staging.name_folder(deck, parsed, [], {})
+            if deck.out_dir != os.path.join(parent, name):
+                results.fail(f"folder {deck.out_dir}, expected {name}")
+            os.makedirs(deck.out_dir, exist_ok=True)
+    return len(expected)
 
 
 def check_staging() -> int:
@@ -289,10 +305,10 @@ def check_staging() -> int:
         if got != expected:
             results.fail(f"paste {lines!r}: got {got!r}, expected {expected!r}")
     when = datetime.datetime(2026, 12, 18, 14, 5)
-    for sources, expected_names in FOLDER_CASES:
-        got_names = staging.folder_names(sources, when)
-        if got_names != expected_names:
-            results.fail(f"folders {sources}: got {got_names}")
+    for titles, expected in FOLDER_CASES:
+        got = staging.folder_name(titles, when)
+        if got != expected:
+            results.fail(f"folder of {titles}: got {got!r}")
     with tempfile.TemporaryDirectory() as folder:
         for name in ("b.txt", "A.dek", "c.csv", "README.txt", "notes.md"):
             with open(os.path.join(folder, name), "w") as staged_file:
@@ -304,7 +320,11 @@ def check_staging() -> int:
         if staging.staged(os.path.join(folder, "missing")):
             results.fail("a missing staging folder holds decks")
     return results.finish(
-        len(PASTE_CASES) + len(FOLDER_CASES) + 2 + _check_titles(results)
+        len(PASTE_CASES)
+        + len(FOLDER_CASES)
+        + 2
+        + _check_titles(results)
+        + _check_taken(results)
     )
 
 
