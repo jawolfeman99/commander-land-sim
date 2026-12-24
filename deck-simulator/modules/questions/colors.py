@@ -246,7 +246,7 @@ def _no_colors(details: Details, entries: list[classify.Entry]) -> str:
     ]
     return (
         f"{details['colorless']} "
-        f"{'makes' if details['colorless'] == 1 else 'make'} none of them "
+        f"{wording.verb(details['colorless'], 'make')} none of them "
         f"({'; '.join(names)}). "
     )
 
@@ -290,8 +290,8 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         ),
         "</div></div>",
         f'<p class="note">{details["every"]} of your '
-        f"{wording.plural(details['lands'], 'land')} make {every} of your "
-        "colors. "
+        f"{wording.plural(details['lands'], 'land')} "
+        f"{wording.verb(details['every'], 'make')} {every} of your colors. "
         f"{html.escape(_no_colors(details, found.entries))}"
         "A color with many cards and few lands is the one to add lands for. "
         "A fetch land counts for every color it can find. Lands that enter "

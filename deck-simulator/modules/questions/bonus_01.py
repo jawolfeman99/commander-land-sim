@@ -150,7 +150,7 @@ def _what_counts(details: Details, found: deck_results.DeckResults) -> str:
     """
     timing = your_deck.vital_signs(found.by_folder).get("cmdr_turn")
     tapped = found.profile["tapped"]
-    enter = "enters" if tapped == 1 else "enter"
+    enter = wording.verb(tapped, "enter")
     if not timing or not details["colors"]:
         return (
             f"This plays your {wording.plural(tapped, 'land')} that {enter} "

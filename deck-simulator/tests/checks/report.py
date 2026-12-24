@@ -32,6 +32,7 @@ from modules import (
     sim_run,
     sim_tables,
     text_report,
+    wording,
 )
 from modules.questions import best_change, bonus_01, colors, plan, trade_offs
 from tests.checks import sims, support
@@ -561,6 +562,7 @@ def check_report() -> int:
     checks += _land_count(played)
     checks += _commander_note(played)
     checks += _partner_words()
+    checks += _one_or_more(played)
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -1160,6 +1162,36 @@ def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 says in note and not_says not in note,
             )
         )
+    return checks
+
+
+def _one_or_more(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the verbs go with a count of one, and with more.
+
+    Polycule's report said "Your 1 land that fetch another land take a land".
+    """
+    rows = {row["folder"]: row for row in played}
+    thinning = questions.QUESTIONS["bonus-04"].section
+    slowed = questions.QUESTIONS["tapped"].verdict
+    assert thinning is not None
+    assert slowed is not None
+    checks = []
+    for count, fetching, entering in (
+        (1, "Your 1 land that fetches another land takes",
+         "Your 1 land that enters tapped costs you"),
+        (2, "Your 2 lands that fetch another land take",
+         "Your 2 lands that enter tapped cost you"),
+    ):  # fmt: skip
+        fetches = rows["bonus-04"]["details"] | {"fetches": count}
+        said = thinning(fetches, found_with(played))[0]
+        checks.append((f"{count}: {said}", fetching in said))
+        slow = rows["tapped"]["details"] | {"tapped": count}
+        said = slowed(slow, rows["tapped"]["margin"], rows)["text"]
+        checks.append((f"{count}: {said}", entering in said))
+    checks += [
+        (f"1 and {count}: {verb}", wording.verb(count, "do") == verb)
+        for count, verb in ((1, "does"), (0, "do"), (2, "do"))
+    ]
     return checks
 
 

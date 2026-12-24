@@ -47,7 +47,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             with_fetches=with_fetches["spell_draws_t1_t8"],
             no_fetches=no_fetches["spell_draws_t1_t8"],
         ),
-        question=f"Do your {deck['fetches']} land-fetching lands thin the "
+        question=f"{wording.verb(deck['fetches'], 'do').title()} your "
+        f"{wording.plural(deck['fetches'], 'land-fetching land')} thin the "
         "deck enough to matter?",
     )
 
@@ -71,14 +72,15 @@ def _tables(details: Details) -> list[sim_tables.Table]:
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """What thinning is worth, in words."""
     del found
+    count = details["fetches"]
     return [
-        "<p>Your "
-        f"{wording.plural(details['fetches'], 'land')} that fetch another "
-        "land take a land out of your library, so you draw a little more "
-        f"often into spells: {details['with_fetches']:.2f} spells drawn in "
-        f"your first 8 turns, next to {details['no_fetches']:.2f} without "
-        "them. "
-        "That's tiny; play them for their colors, not the thinning.</p>",
+        f"<p>Your {wording.plural(count, 'land')} that "
+        f"{wording.verb(count, 'fetch')} another land "
+        f"{wording.verb(count, 'take')} a land out of your library, so you "
+        "draw a little more often into spells: "
+        f"{details['with_fetches']:.2f} spells drawn in your first 8 turns, "
+        f"next to {details['no_fetches']:.2f} without. That's tiny; play "
+        "fetch lands for their colors, not the thinning.</p>",
     ]
 
 

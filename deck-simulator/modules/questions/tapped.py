@@ -15,6 +15,7 @@ from modules import (
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 
 
@@ -47,7 +48,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             with_tapped=with_tapped,
             all_untapped=all_untapped,
         ),
-        question=f"What do your {deck['tapped']} tapped lands cost?",
+        question=f"What {wording.verb(deck['tapped'], 'do')} your "
+        f"{wording.plural(deck['tapped'], 'tapped land')} cost?",
     )
 
 
@@ -60,8 +62,11 @@ def _verdict(
         details["all_untapped"]["spent_t1_t6"]
         - details["with_tapped"]["spent_t1_t6"]
     )
+    count = details["tapped"]
     text = (
-        f"Your {details['tapped']} lands that enter tapped cost you "
+        f"Your {wording.plural(count, 'land')} that "
+        f"{wording.verb(count, 'enter')} tapped {wording.verb(count, 'cost')} "
+        "you "
         f"{cost:.1f} mana over your first 6 turns, next to the same deck "
         "with all lands untapped."
     )

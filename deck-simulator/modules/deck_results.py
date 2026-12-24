@@ -90,8 +90,9 @@ class DeckResults:
         if not does or does.total() < MANY * total:
             return ""
         [(most, count)] = does.most_common(1)
+        verb = wording.verb(does.total(), "do")
         return (
-            f"{does.total()} of your {wording.plural(total, 'spell')} do more "
-            f"than the sims count. Most often: \u201c{most}\u201d ({count} of "
-            "them)."
+            f"{does.total()} of your {wording.plural(total, 'spell')} {verb} "
+            "more than the sims count. Most often: "
+            f"\u201c{most}\u201d ({count} of them)."
         )

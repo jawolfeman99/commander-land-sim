@@ -1,8 +1,9 @@
-"""Small words the reports share: plurals, lists of things and counts.
+"""Small words the reports share: plurals, verbs, lists and counts.
 
 Typical use:
 
     wording.plural(2, "land")                   # 2 lands
+    wording.verb(1, "enter")                    # enters
     wording.join_words(["ramp", "lands"])       # ramp and lands
     wording.count_word(2)                       # two
     wording.without_accents("Éomer")            # Eomer
@@ -20,6 +21,14 @@ COUNT_WORDS = [
 def plural(count: int, word: str) -> str:
     """Returns "1 land" or "36 lands"."""
     return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def verb(count: int, word: str) -> str:
+    """Returns a verb to go with a count: 1 land "enters", 2 lands "enter"."""
+    if count != 1:
+        return word
+    # "Does", "fetches" and "passes", but "takes".
+    return f"{word}es" if word.endswith(("o", "h", "s")) else f"{word}s"
 
 
 def join_words(words: list[str]) -> str:
