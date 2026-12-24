@@ -22,7 +22,7 @@ Land Tax	spell	none	It finds lands only while an opponent has more lands than yo
 Razorverge Thicket	land WG	none	Fast lands enter tapped only from your fourth land on, when one tapped land costs little: counted untapped. (2026-12-20)
 Turbulent Wilderness	land UG	none	Your opponents control eight lands by about turn 3 of a four-player game, so it's counted untapped. (2026-12-20)
 Frostboil Snarl	land UR	none	Lands that enter untapped when a condition holds (Snarls, check lands, shock lands) are counted untapped: in most games it holds. (2026-12-21)
-Sol Talisman	sol	costs 0 and adds 2	Suspend 3 brings it in three turns late, but it's played as Sol Ring: generous, and the note says so. (2026-12-20)
+Sol Talisman	sol	comes 3 turns after you pay for it	Suspend 3 brings it in three turns late, but it's played as Sol Ring: generous, and the note says so. (2026-12-20)
 Flywheel Racer	rock	costs 2 and adds 1, but only if	It taps for mana only while crewed into a creature; played as a rock: generous, and its note says so. (2026-12-23)
 Tablet of Compleation	rock	costs 2 and adds 1, but only if	It makes mana only after two turns of oil counters; played as a rock: generous, and its note says so. (2026-12-23)
 Gilded Lotus	spell	makes mana in a way the sims don't play	A five-mana rock comes down after the turns where ramp matters, so it's a plain spell, with a note. (2026-12-20)

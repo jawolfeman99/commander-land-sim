@@ -398,16 +398,46 @@ def front_face(card: Card) -> Card:
 PROTOTYPE = re.compile(r"^Prototype (\{[^\n\u2014]*\})", re.M)
 
 
-def paid_cost(card: Card) -> str:
-    """Returns the mana cost you pay to cast a card, such as "{2}{G}{G}".
+# "Suspend 4\u2014{U}": you pay {U}, and Ancestral Vision comes 4 turns later.
+SUSPEND = re.compile(r"^Suspend (\d+)\u2014(\{[^\n\u2014(]*\})", re.M)
 
-    A card with two faces or halves is read by its first, and one with
-    Prototype by its smaller cost, the one that gets it into play.
+
+def _suspend(card: Card) -> re.Match[str] | None:
+    """Finds the Suspend of a card with no mana cost, which has to use it.
+
+    Rift Bolt can be cast for its mana cost as well, so it isn't one.
+    """
+    if front_face(card)["mana_cost"]:
+        return None
+    return SUSPEND.search(card["oracle_text"] or "")
+
+
+def turns_late(card: Card) -> int:
+    """Returns how many turns after you pay for it a card comes, or 0."""
+    suspend = _suspend(card)
+    return int(suspend[1]) if suspend else 0
+
+
+def _cost_in_text(card: Card) -> str:
+    """Returns the cost that rules text has you pay, or "".
+
+    Prototype's smaller cost gets a card into play sooner, and a card with no
+    mana cost is paid for with its Suspend cost.
     """
     prototype = PROTOTYPE.search(card["oracle_text"] or "")
     if prototype:
         return prototype[1]
-    return front_face(card)["mana_cost"] or ""
+    suspend = _suspend(card)
+    return suspend[2] if suspend else ""
+
+
+def paid_cost(card: Card) -> str:
+    """Returns the mana cost you pay to cast a card, such as "{2}{G}{G}".
+
+    A card with two faces or halves is read by its first, and one with a cost
+    in its rules text by that (see _cost_in_text).
+    """
+    return _cost_in_text(card) or front_face(card)["mana_cost"] or ""
 
 
 def pips(card: Card) -> list[str]:
@@ -435,10 +465,10 @@ def card_mana_value(card: Card) -> int:
     counts as X_CAST in all: Scryfall counts it as 0, and the sims would cast
     a Hangarback Walker for free. Spree makes you pay for at least one of the
     card's choices, so the cheapest is added: Great Train Heist costs 2. A
-    Prototype card costs what its smaller version does (see paid_cost).
+    cost in the rules text (Prototype, Suspend) comes first.
     """
-    if PROTOTYPE.search(card["oracle_text"] or ""):
-        return cost_value(paid_cost(card))
+    if in_text := _cost_in_text(card):
+        return cost_value(in_text)
     if card.get("layout") == "split" and card.get("faces"):
         halves = [
             cost_value(face["mana_cost"])

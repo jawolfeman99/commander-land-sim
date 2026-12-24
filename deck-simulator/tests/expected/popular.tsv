@@ -1094,7 +1094,7 @@ Lorehold Campus	land tapped			WR
 Los Diablos Missile Base	land tapped			RG
 Losheel, Clockwork Scholar	engine		commander		one or more artifact creatures you control enter
 Lotho, Corrupt Shirriff	spell	makes Treasure, played as a plain spell	commander	
-Lotus Bloom	spell	makes mana in a way the sims don't play, played as a plain spell		
+Lotus Bloom	spell	makes mana in a way the sims don't play, and comes 3 turns after you pay for it, played as a plain spell		
 Lotus Blossom	spell	makes mana in a way the sims don't play, played as a plain spell		
 Lotus Cobra	spell	makes mana in a way the sims don't play, played as a plain spell		
 Lotus Field	land tapped	land that makes 2 or more mana, played as 1 mana		WUBRG
@@ -1227,7 +1227,7 @@ Mox Amber	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1
 Mox Diamond	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
 Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as a 2-mana rock that adds 1		
 Mox Opal	rock	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1		
-Mox Tantalite	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
+Mox Tantalite	rock	costs 0 and adds 1, and comes 3 turns after you pay for it, played as a 2-mana rock that adds 1		
 Mudflat Village	land			B
 Muldrotha, the Gravetide	spell		commander	
 Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
@@ -1763,7 +1763,7 @@ Sokenzan, Crucible of Defiance	land			R
 Sokka, Tenacious Tactician	spell		commander	
 Sol Grail	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Sol Ring	sol			
-Sol Talisman	sol	costs 0 and adds 2, played as Sol Ring		
+Sol Talisman	sol	comes 3 turns after you pay for it, played as Sol Ring		
 Solar Array	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Solar Transformer	rock			
 Soldevi Excavations	land	land that makes 2 or more mana, played as 1 mana		U

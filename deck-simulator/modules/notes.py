@@ -27,6 +27,7 @@ from modules import (
     ramp_cards,
     scryfall,
     sim_cards,
+    wording,
 )
 
 Card = scryfall.Card
@@ -98,6 +99,28 @@ def not_modeled(card: Card, kind: str) -> Note:
         card: The card.
         kind: Its kind, from classify_card or an override.
     """
+    note = _on_time(card, kind)
+    turns = cardtext.turns_late(card)
+    if not turns:
+        return note
+    late = f"comes {wording.plural(turns, 'turn')} after you pay for it"
+    return Note(
+        f"{note.does}, and {late}" if note.does else late,
+        note.played_as or _played_as(kind),
+        # What a spell leaves out still makes your deck faster.
+        too_cheap=kind != "spell" or not note.does,
+    )
+
+
+def _played_as(kind: str) -> str:
+    """Says what the sims play a card of this kind as."""
+    return (
+        "a plain spell" if kind == "spell" else sim_cards.CARDS[kind].played_as
+    )
+
+
+def _on_time(card: Card, kind: str) -> Note:
+    """Says the same for a card that comes as soon as you pay for it."""
     if kind == "land":
         return _land_note(cardtext.text_of(card))
     if kind in cardsort.RAMP:

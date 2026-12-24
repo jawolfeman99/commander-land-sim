@@ -166,7 +166,7 @@ run as you go (`python tests/check.py report`, say).
 | The formats a list can be in | `deckfile.py` | `reader decks`, then `tests/fuzz.py` |
 | How cards are sorted | `land_cards.py`, `ramp_cards.py`, `draw_cards.py` | everything |
 | Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards unfed coverage` |
-| What a card costs to cast (X, Spree, Prototype, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
+| What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it | `draw_needs.py` | `unfed explain coverage decks report` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |

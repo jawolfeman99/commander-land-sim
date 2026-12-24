@@ -474,6 +474,31 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Suspended, a card comes turns after it's paid for.
+    (
+        "Late Spell",
+        "Sorcery",
+        0,
+        "Suspend 3\u2014{1}{G}{G}\nDestroy all creatures.",
+        "comes 3 turns after you pay for it, played as a plain spell",
+    ),
+    (
+        "Late Draw",
+        "Sorcery",
+        0,
+        "Suspend 4\u2014{U}\nTarget player draws three cards.",
+        "comes 4 turns after you pay for it, played as a 4-mana spell that "
+        "draws three",
+    ),
+    (
+        "Late Reanimation",
+        "Sorcery",
+        0,
+        "Suspend 2\u2014{1}{W}\nReturn all creature cards from your graveyard "
+        "to the battlefield.",
+        "brings cards back from the graveyard, which the sims don't play, and "
+        "comes 2 turns after you pay for it, played as a plain spell",
+    ),
     # The land is named a sentence before it's put into play (The Regalia).
     (
         "Royal Car",
@@ -927,6 +952,10 @@ COST_CASES = [
         1,
     ),
     ("{7}", 7, PROTOTYPE_TEXT, 3),
+    # With no mana cost, Suspend is the only way to pay for a card.
+    ("", 0, "Suspend 3\u2014{1}{G}{G}\nDestroy all creatures.", 3),
+    ("", 0, "Suspend 3\u2014{0}\n{T}: Add one mana of any color.", 0),
+    ("{2}{R}", 3, "Suspend 1\u2014{R}\nIt deals 3 damage.", 3),
 ]
 
 
