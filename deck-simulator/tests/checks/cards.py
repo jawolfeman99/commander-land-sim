@@ -174,6 +174,47 @@ CARD_CASES = [
         "a card.",
         "spell",
     ),
+    # Drawing two and discarding one leaves you a card ahead, every turn
+    # (Shorikai), as it enters (Master of Winds) or for a cheap spell
+    # (Desperate Ravings). A Spree choice isn't cheap (Three Steps Ahead).
+    (
+        "Genesis",
+        "Legendary Artifact \u2014 Vehicle",
+        4,
+        "{1}, {T}: Draw two cards, then discard a card. Create a 1/1 "
+        "colorless Pilot creature token.",
+        "engine",
+    ),
+    (
+        "Mask",
+        "Artifact \u2014 Equipment",
+        2,
+        "Whenever equipped creature deals combat damage to a player, you may "
+        "draw two cards. If you do, discard a card.",
+        "engine",
+    ),
+    (
+        "Winds",
+        "Creature \u2014 Sphinx Wizard",
+        4,
+        "When this creature enters, draw two cards, then discard a card.",
+        "value",
+    ),
+    (
+        "Ravings",
+        "Instant",
+        2,
+        "Draw two cards, then discard a card at random.",
+        "cantrip",
+    ),
+    (
+        "Steps",
+        "Instant",
+        1,
+        "Spree\n+ {3} \u2014 Counter target spell.\n"
+        "+ {2} \u2014 Draw two cards, then discard a card.",
+        "spell",
+    ),
     # A card that uses itself up draws once (Relic of Progenitus, the
     # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
     # every turn.

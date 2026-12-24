@@ -85,10 +85,10 @@ YOU_DRAW_FIXED = re.compile(
 
 
 def net_draw(words: str, drawn: int | None, discarded: int | None) -> str:
-    """Rewrites looting that draws two or more beyond its discards.
+    """Rewrites drawing more than you discard as the cards you're ahead.
 
-    "Draw three cards, then discard a card" becomes "draw 2 cards"; anything
-    else is returned as written.
+    "Draw three cards, then discard a card" becomes "draw 2 cards". Looting,
+    which discards as many as it draws or more, is returned as written.
 
     Args:
         words: The matched text.
@@ -98,9 +98,10 @@ def net_draw(words: str, drawn: int | None, discarded: int | None) -> str:
     Returns:
         The text the draw rules read.
     """
-    if drawn is None or discarded is None or drawn - discarded < 2:
+    if drawn is None or discarded is None or drawn <= discarded:
         return words
-    return f"draw {drawn - discarded} cards"
+    ahead = drawn - discarded
+    return "draw a card" if ahead == 1 else f"draw {ahead} cards"
 
 
 def paid_draw(words: str, drawn: int | None, discarded: int | None) -> str:
@@ -167,6 +168,11 @@ def you_draw(text: str) -> bool:
 
 # A spell drawing one card counts as a cantrip only this cheap.
 CANTRIP_COST = 2
+
+
+# A Spree choice costs more than the card's mana value: Three Steps Ahead's
+# "+ {2} \u2014 Draw two cards, then discard a card" is no 1-mana cantrip.
+EXTRA_COST = re.compile(r"^\+ \{[^\n]*", re.M)
 
 
 # A Saga's chapter happens once. What it starts is over that turn: "Whenever
@@ -324,8 +330,9 @@ def sort_draw(
             return dict(
                 result, kind="draw2", why="puts two cards into your hand"
             )
+        cheap = EXTRA_COST.sub("", text)
         if (
-            you_draw(text) or TOP_TO_HAND.search(text)
+            you_draw(cheap) or TOP_TO_HAND.search(cheap)
         ) and mana_value <= CANTRIP_COST:
             return dict(
                 result, kind="cantrip", why="cheap spell that draws a card"
