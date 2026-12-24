@@ -71,6 +71,12 @@ Full experiment runs take minutes and use every core (`multiprocessing.Pool`), s
   has each number's text and color), so callers only show it. Work out a number, a limit or a rule once: two ways to
   get it will disagree one day. Keep every decision traceable: a card's with `--explain`, a number's in `data/`. Every
   fix has a test that fails without it.
+- **Nothing hard-coded, not even to keep it simple or make it pass.** Never type in a number, a name or a list that the
+  code can read or work out: what a sim's card costs comes from the engine (`sim_cards.py`), a limit from its constant.
+  Never add a special case for one card or deck, or a value whose only job is to turn a test green: fix the cause. A
+  fact that can't be read (it's inside a sim's play rules) is typed once, as a named constant that says where it comes
+  from, with a check that fails if it's wrong. `python tests/check.py sim-cards` also fails on a price typed into the
+  report's words. If there's no way around typing something twice, say so before offering to commit it.
 - **One feature per commit**, with its tests, its new expected results and its line in the guides.
 - **Refactors keep the numbers.** A change to the code's shape must not change any output. Record the scripts' output
   with fixed seeds before (`check.py`, `analyze.py` on the test decks, `sisko.py deck --json`) and compare after. A
