@@ -118,7 +118,9 @@ def _draw_need_lines(card: scryfall.Card) -> list[str]:
     lines = [
         f"  It draws when {need.words}: {sorted_as(unfed)} in a deck where "
         f"fewer than 1 card in {draw_needs.CARDS_PER_FEEDER} does that (one "
-        f"that keeps doing it counts as {draw_needs.REPEATS})"
+        f"that keeps doing it counts as {draw_needs.REPEATS}). As your "
+        "commander it draws each turn if 1 card in "
+        f"{draw_needs.CARDS_PER_COMMANDER_FEEDER} does"
         for need in needs
     ]
     if unseen := draw_needs.unseen(card):

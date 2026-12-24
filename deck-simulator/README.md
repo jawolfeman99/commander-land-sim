@@ -134,7 +134,9 @@ report won't tell you to cut ramp while the plan adds some, or while your comman
 
 Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
-enters draws once. The report says what it counted. In the videos the commander did nothing once cast;
+enters draws once. One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
+single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three all
+game, not one a turn. The report says what it counted. In the videos the commander did nothing once cast;
 `--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
 
 The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot

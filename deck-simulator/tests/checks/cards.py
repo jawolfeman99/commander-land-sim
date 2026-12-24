@@ -778,10 +778,11 @@ def check_few_basics() -> int:
 # engine's text, the other card's type line and text, how many the deck plays
 # of it, the commander's type line and text, an override, the kind it's sorted
 # as).
-VEHICLE_DRAW = (
+FLYING_DRAW = (
     "Whenever a Vehicle you control enters, draw a card if it has flying. "
     "Otherwise, put a flying counter on it."
 )
+VEHICLE_DRAW = "Whenever a Vehicle you control enters, draw a card."
 EQUIPMENT_DRAW = (
     "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
 )
@@ -831,6 +832,20 @@ UNFED_CASES = [
         "", "spell",
     ),
     ("sorted by hand", VEHICLE_DRAW, SHIP, "", 1, FOX, "engine", "engine"),
+    ("flying ones only", FLYING_DRAW, SHIP, "", 12, FOX, "", "spell"),
+    ("12 that fly", FLYING_DRAW, SHIP, "Flying", 12, FOX, "", "engine"),
+    (
+        "tokens that fly",
+        FLYING_DRAW, "Instant",
+        "Create a 5/5 Vehicle artifact token named Zeppelin with flying.",
+        12, FOX, "", "engine",
+    ),
+    (
+        "a size after the draw",
+        "Whenever a creature you control enters, draw a card if its power is "
+        "3 or greater.",
+        "Instant", MAKE_AN_ELF, 12, FOX, "", "spell",
+    ),
     ("any of three types", EQUIPMENT_DRAW, SHIP, "", 12, FOX, "", "engine"),
     ("tokens", ARTIFACT_DRAW, "Instant", TREASURE, 12, FOX, "", "engine"),
     ("a Clue", ARTIFACT_DRAW, "Instant", "Investigate.", 12, FOX, "", "engine"),
@@ -1069,6 +1084,98 @@ GUESS_CASES = [
 ]
 
 
+# A commander's draw, what its deck has for it, and how the sims count it:
+# (label, its rules text, the other cards' type line and rules text, how many
+# of them, the ability read, words its note must have).
+FED_COMMANDER_CASES: list[
+    tuple[str, str, str, str, int, dict[str, int], str]
+] = [
+    ("1 Vehicle", VEHICLE_DRAW, SHIP, "", 1, {},
+     "your deck has 1 card for that: too few to count"),
+    ("no Vehicles", VEHICLE_DRAW, "Instant", "", 9, {}, "has 0 cards"),
+    # A draw engine among your cards needs 10 of them.
+    ("12 Vehicles", VEHICLE_DRAW, SHIP, "", 12, {"cast_draw": 1},
+     "has 12 cards for that: too few for a card each turn, so it counts as "
+     "one card when it's cast"),
+    ("24 Vehicles", VEHICLE_DRAW, SHIP, "", 24, {"cast_draw": 1}, "one card"),
+    ("25 Vehicles", VEHICLE_DRAW, SHIP, "", 25, {"draws": 1},
+     "draws an extra card each turn after it's cast"),
+    ("30 that don't fly", FLYING_DRAW, SHIP, "", 30, {}, "if it has flying"),
+    ("30 that fly", FLYING_DRAW, SHIP, "Flying", 30, {"draws": 1}, ""),
+    ("two things it draws from",
+     "Whenever a Vehicle or Elf you control enters, draw a card.",
+     "Creature \u2014 Elf", "", 30, {"draws": 1}, ""),
+    ("one that feeds itself",
+     "Lifelink\nWhenever you gain life, draw a card.",
+     "Instant", "", 1, {"draws": 1}, ""),
+    ("a guess", "Whenever this creature attacks, draw a card.",
+     "Instant", "", 1, {"draws": 1},
+     "(a guess: what it really draws depends on combat)"),
+]  # fmt: skip
+
+
+def _fed_commanders() -> list[tuple[str, bool]]:
+    """Checks a commander that draws from your cards is counted by them.
+
+    Miles "Tails" Prower was a card every turn in a deck with 8 flying
+    Vehicles: five cards by turn 8, where he draws one or two.
+    """
+    checks = []
+    for (
+        label,
+        text,
+        type_line,
+        does,
+        count,
+        ability,
+        said,
+    ) in FED_COMMANDER_CASES:
+        for given in (False, True):
+            leader = support.made_up_card("Leader", FOX[0], 3, text)
+            leaders = ["Leader"]
+            if given:
+                # The same from a Background, on a commander with no draw.
+                leader["oracle_text"] = "Choose a Background"
+                leaders.append("Past")
+            cards = {
+                "Leader": leader,
+                "Past": support.made_up_card(
+                    "Past",
+                    "Legendary Enchantment \u2014 Background",
+                    2,
+                    f'Commander creatures you own have "{text}"',
+                ),
+                "Other": support.made_up_card("Other", type_line, 3, does),
+                "Plains": support.made_up_card(
+                    "Plains", "Basic Land \u2014 Plains", 0, "({T}: Add {W}.)"
+                ),
+            }
+            for card in cards.values():
+                card["color_identity"] = []
+                card["keywords"] = ["Flying"] if does == "Flying" else []
+            rest = 100 - len(leaders) - count
+            parsed = deckfile.parse(
+                "".join(f"1 {name}\n" for name in leaders)
+                + f"{count} Other\n{rest} Plains\n"
+            )
+            _, deck = classify.build(parsed, cards, leaders)
+            got = deck["commander_ability"]
+            if given and "\n" not in text:
+                own = got.get("together", {})
+            elif not given:
+                own = got
+            else:
+                continue
+            notes = "; ".join(deck["commander_ability_notes"])
+            checks.append(
+                (
+                    f"{label}{' from a Background' * given}: {own}, {notes}",
+                    own == ability and said in notes,
+                )
+            )
+    return checks
+
+
 def check_unfed_engines() -> int:
     """Checks a card that draws for each Vehicle needs a deck of Vehicles.
 
@@ -1116,6 +1223,7 @@ def check_unfed_engines() -> int:
         }
         for card in cards.values():
             card["color_identity"] = []
+        cards["Other"]["keywords"] = ["Flying"] if does == "Flying" else []
         parsed = deckfile.parse(
             f"1 Leader\n1 Engine\n{count} Other\n{98 - count} Plains\n"
         )
@@ -1130,7 +1238,7 @@ def check_unfed_engines() -> int:
                 == (wanted, int(wanted == "engine")),
             )
         )
-    return support.tally("unfed engines", checks)
+    return support.tally("unfed engines", checks + _fed_commanders())
 
 
 # Made-up cards and what analyze.py --explain must say about each:

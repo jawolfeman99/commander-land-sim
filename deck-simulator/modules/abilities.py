@@ -13,7 +13,7 @@ place that builds or reads it.
 
 Typical use:
 
-    ability, found = abilities.commander_ability(commander_cards)
+    ability, found = abilities.commander_ability(commander_cards, deck)
     ability.get("draws", 0)                   # 1 for a draw engine
 """
 
@@ -21,7 +21,15 @@ import re
 from collections.abc import Iterable
 from typing import NamedTuple, TypedDict, cast
 
-from modules import cardsort, cardtext, commanders, notes, ramp_cards, scryfall
+from modules import (
+    cardsort,
+    cardtext,
+    commanders,
+    draw_needs,
+    notes,
+    ramp_cards,
+    scryfall,
+)
 
 Card = scryfall.Card
 
@@ -81,6 +89,7 @@ class Note(NamedTuple):
 
 def commander_ability(
     commander_cards: Iterable[Card],
+    deck: cardtext.DeckCards | None = None,
 ) -> tuple[CommanderAbility, list[Note]]:
     """Reads what your commander does once it's cast, in the sims' terms.
 
@@ -94,6 +103,11 @@ def commander_ability(
     they do only together (a Background's gift to your commander, Pako and
     Haldan's exile-and-cast) is under "together". curve.play reads it all.
 
+    Args:
+        commander_cards: Your commander, or both.
+        deck: The deck they lead, for a commander that draws from what your
+            other cards do. With none, it draws every turn.
+
     Returns:
         ({"draws": extra cards each turn, "mana": mana each turn,
         "cast_draw": cards drawn when cast}, with only the keys that apply,
@@ -104,7 +118,7 @@ def commander_ability(
     if not cards:
         return {}, []
     if len(cards) < 2:
-        own, found = card_ability(cards[0])
+        own, found = card_ability(cards[0], deck)
         return as_answer(own), found or _unplayed(cards[0])
     costlier, cheaper = cards[0], cards[1]
     # Said with the commander first and its Background second.
@@ -113,9 +127,9 @@ def commander_ability(
         if commanders.is_background(costlier)
         else (costlier, cheaper)
     )
-    first_own, first_notes = _own_ability(first)
-    second_own, second_notes = _own_ability(second)
-    together, together_notes, about = pair_ability(first, second)
+    first_own, first_notes = _own_ability(first, deck)
+    second_own, second_notes = _own_ability(second, deck)
+    together, together_notes, about = pair_ability(first, second, deck)
     costlier_own, cheaper_own = (
         (first_own, second_own)
         if first is costlier
@@ -178,7 +192,9 @@ def cast_order(commander_cards: Iterable[Card]) -> list[Card]:
     )
 
 
-def _own_ability(card: Card) -> tuple[Ability, list[Note]]:
+def _own_ability(
+    card: Card, deck: cardtext.DeckCards | None
+) -> tuple[Ability, list[Note]]:
     """Reads one of two commanders' own ability; a Background has none.
 
     A Background's text is what it gives your commander, which
@@ -186,7 +202,7 @@ def _own_ability(card: Card) -> tuple[Ability, list[Note]]:
     """
     if commanders.is_background(card):
         return {}, []
-    return card_ability(card)
+    return card_ability(card, deck)
 
 
 def as_answer(own: Ability | dict[str, object]) -> CommanderAbility:
@@ -199,7 +215,9 @@ def as_answer(own: Ability | dict[str, object]) -> CommanderAbility:
     return cast(CommanderAbility, own)
 
 
-def card_ability(card: Card) -> tuple[Ability, list[Note]]:
+def card_ability(
+    card: Card, deck: cardtext.DeckCards | None
+) -> tuple[Ability, list[Note]]:
     """Reads what one commander does once it's cast (see commander_ability).
 
     Returns:
@@ -228,10 +246,12 @@ def card_ability(card: Card) -> tuple[Ability, list[Note]]:
             )
         )
     elif kind == "engine":
-        ability["draws"] = ability.get("draws", 0) + 1
-        found.append(
-            Note(f"{name} draws an extra card each turn after it's cast")
-        )
+        counted = draw_needs.as_commander(card, deck)
+        if counted.kind == "engine":
+            ability["draws"] = 1
+        elif counted.kind == "value":
+            ability["cast_draw"] = 1
+        found.append(Note(f"{name} {counted.why}"))
     elif kind == "value":
         ability["cast_draw"] = ability.get("cast_draw", 0) + 1
         found.append(Note(f"{name} draws a card when it's cast"))
@@ -386,7 +406,9 @@ def mana_sink(card: Card) -> str:
 
 # What a Background gives your commander: 'Commander creatures you own have
 # "When this creature enters or leaves the battlefield, draw a card."'
-GRANTED = re.compile(r"\bcommander creatures you own (?:get|have)\b[^\n]*")
+GRANTED = re.compile(
+    r"\bcommander creatures you own (?:get|have)\b[^\n]*", re.I
+)
 
 
 # One partner exiles cards that the other lets you play (Pako, Arcane
@@ -404,7 +426,7 @@ PLAYS_EXILED = re.compile(
 
 
 def pair_ability(
-    main: Card, other: Card
+    main: Card, other: Card, deck: cardtext.DeckCards | None
 ) -> tuple[Ability, list[Note], list[str]]:
     """Reads what two commanders do only once both are out.
 
@@ -421,7 +443,8 @@ def pair_ability(
         Background).
     """
     for background, commander in ((other, main), (main, other)):
-        granted = GRANTED.search(cardtext.text_of(background))
+        # As it's printed: draw_needs reads types by their capitals.
+        granted = GRANTED.search(background["oracle_text"])
         if commanders.is_background(background) and granted:
             gift = re.findall(r'"([^"]+)"', granted.group(0))
             card: Card = dict(
@@ -432,7 +455,7 @@ def pair_ability(
                 faces=None,
                 keywords=[],
             )
-            ability, found = card_ability(card)
+            ability, found = card_ability(card, deck)
             return ability, found, [background["name"]] if found else []
     for exiler, player in ((main, other), (other, main)):
         exile_line = next(

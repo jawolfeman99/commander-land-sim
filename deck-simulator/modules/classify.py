@@ -223,7 +223,7 @@ def build(
         entry["too_cheap"] = note.too_cheap
         if entry["kind"] == "land":
             entry["makes"] = land_cards.land_colors(card)
-    return entries, profile(entries, leaders)
+    return entries, profile(entries, leaders, deck)
 
 
 # Spells costing this or more share the curve's top bucket, as in the curve
@@ -305,12 +305,17 @@ def spells_by_color(
     return counts
 
 
-def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
+def profile(
+    entries: list[Entry],
+    commander_cards: list[Card],
+    cards: cardtext.DeckCards | None = None,
+) -> Profile:
     """Counts the deck by kind: what run_sims.run_all reads.
 
     Args:
         entries: The deck as build() sorted it.
         commander_cards: The commander card(s).
+        cards: The deck's cards, for what a commander draws from them.
 
     Returns:
         The profile.
@@ -337,7 +342,7 @@ def profile(entries: list[Entry], commander_cards: list[Card]) -> Profile:
     )
     land_colors = lands_by_color(lands, colors)
     spells = [entry for entry in entries if entry["kind"] != "land"]
-    ability, ability_notes = abilities.commander_ability(commander_cards)
+    ability, ability_notes = abilities.commander_ability(commander_cards, cards)
     commander_pips = [
         pay_with(cardtext.pips(card), colors, land_colors)
         for card in abilities.cast_order(commander_cards)

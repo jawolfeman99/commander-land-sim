@@ -47,7 +47,7 @@ card_layouts	commander_names	["Jodah, the Unifier"]
 card_layouts	commander_pips	["WUBRG"]
 cedh_fast_mana	commander	["Tymna the Weaver", "Kraum, Ludevic's Opus"]
 cedh_fast_mana	commander_ability	{"draws": 1, "partner": {"cost": 3, "draws": 1}}
-cedh_fast_mana	commander_ability_notes	["Kraum, Ludevic's Opus draws an extra card each turn after it's cast", "Tymna the Weaver draws an extra card each turn after it's cast", "Kraum, Ludevic's Opus and Tymna the Weaver are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out"]
+cedh_fast_mana	commander_ability_notes	["Kraum, Ludevic's Opus draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)", "Tymna the Weaver draws an extra card each turn after it's cast (a guess: what it really draws depends on combat)", "Kraum, Ludevic's Opus and Tymna the Weaver are cast one at a time (5 and 3 mana); \"commander on turn\" is the turn both are out"]
 cedh_fast_mana	commander_colors	["UR", "WB"]
 cedh_fast_mana	commander_costs	[3, 5]
 cedh_fast_mana	commander_known	true
@@ -252,7 +252,7 @@ pairing_doctor	commander_names	["The Thirteenth Doctor", "Martha Jones"]
 pairing_doctor	commander_pips	["GU", "U"]
 pairing_friends_forever	commander	["Bjorna, Nightfall Alchemist", "Cecily, Haunted Mage"]
 pairing_friends_forever	commander_ability	{"draws": 1, "partner": {"cost": 2}}
-pairing_friends_forever	commander_ability_notes	["Cecily, Haunted Mage draws an extra card each turn after it's cast", "Cecily, Haunted Mage can get cards into play for free, which the sims don't play (your deck gets more done than they show)", "Cecily, Haunted Mage and Bjorna, Nightfall Alchemist are cast one at a time (4 and 2 mana); \"commander on turn\" is the turn both are out", "Bjorna, Nightfall Alchemist's ability isn't played: once it's cast, it does nothing in the sims"]
+pairing_friends_forever	commander_ability_notes	["Cecily, Haunted Mage draws an extra card each turn after it's cast (a guess: what it really draws depends on combat)", "Cecily, Haunted Mage can get cards into play for free, which the sims don't play (your deck gets more done than they show)", "Cecily, Haunted Mage and Bjorna, Nightfall Alchemist are cast one at a time (4 and 2 mana); \"commander on turn\" is the turn both are out", "Bjorna, Nightfall Alchemist's ability isn't played: once it's cast, it does nothing in the sims"]
 pairing_friends_forever	commander_colors	["UBR", "UR"]
 pairing_friends_forever	commander_costs	[2, 4]
 pairing_friends_forever	commander_known	true
@@ -317,7 +317,7 @@ rulebreaker_everforger	commander_pips	[""]
 rulebreaker_everforger	deck_rules	["The Everforger: basic lands of any color are legal", "The Everforger: artifact creature and equipment cards of any color are legal"]
 rulebreaker_grizzlegom	commander	["Grizzlegom, Hurloon Hero"]
 rulebreaker_grizzlegom	commander_ability	{"draws": 1}
-rulebreaker_grizzlegom	commander_ability_notes	["Grizzlegom, Hurloon Hero draws an extra card each turn after it's cast"]
+rulebreaker_grizzlegom	commander_ability_notes	["Grizzlegom, Hurloon Hero draws an extra card each turn after it's cast (a guess: what it really draws depends on combat)"]
 rulebreaker_grizzlegom	commander_colors	["RG"]
 rulebreaker_grizzlegom	commander_costs	[7]
 rulebreaker_grizzlegom	commander_known	true
@@ -395,7 +395,7 @@ top64_finds	commander_names	["Zur, Eternal Schemer"]
 top64_finds	commander_pips	["WUB"]
 tovolar_flavor_name	commander	["NOT A WOLF"]
 tovolar_flavor_name	commander_ability	{"draws": 1}
-tovolar_flavor_name	commander_ability_notes	["Tovolar, Dire Overlord // Tovolar, the Midnight Scourge draws an extra card each turn after it's cast"]
+tovolar_flavor_name	commander_ability_notes	["Tovolar, Dire Overlord // Tovolar, the Midnight Scourge draws an extra card each turn after it's cast (a guess: what it really draws depends on combat)"]
 tovolar_flavor_name	commander_colors	["RG"]
 tovolar_flavor_name	commander_costs	[3]
 tovolar_flavor_name	commander_known	true

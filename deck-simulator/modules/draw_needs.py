@@ -9,13 +9,15 @@ turn. Many only draw when something happens:
 
 Your deck answers the first two. This counts the cards that feed the engine,
 and one with too few isn't counted as a draw engine. Nothing answers the last,
-so the report names those cards and says that their count is a guess.
+so the report names those cards and says that their count is a guess. Your
+commander is held to the same, but it needs more: it's out nearly every game.
 
 Typical use:
 
     need = draw_needs.need_of("Whenever you gain life, draw a card.")
     draw_needs.feeds(card, need)       # 0, 1, or REPEATS if it keeps doing it
     draw_needs.check_engines(entries, cards, deck, overridden)
+    draw_needs.as_commander(card, deck).kind   # "engine", "value" or "spell"
 """
 
 import re
@@ -42,7 +44,28 @@ CARDS_PER_FEEDER = 10
 # turn 12.
 REPEATS = 5
 
-_LIMIT = re.compile(r"(mana value|power|toughness) (\d+) or (greater|less)")
+# Your commander is out nearly every game, so a card each turn has to be close
+# to what it draws. Next to games where a 3 or 5-mana commander draws only as
+# a card that feeds it is cast, a card each turn is as far off as a single
+# card when 1 card in 4 feeds it, and further off with fewer.
+CARDS_PER_COMMANDER_FEEDER = 4
+
+# How many cards you see by turn 12, without any card draw.
+CARDS_SEEN = 19
+
+_LIMIT = re.compile(
+    r"(mana value|power|toughness)(?: is)? (\d+) or (greater|less)"
+)
+# "A creature you control with defender" (Arcades), "with flash or haste".
+_KEYWORD = re.compile(
+    r"\b(?:deathtouch|defender|double strike|first strike|flash|flying|haste"
+    r"|hexproof|indestructible|infect|lifelink|menace|reach|toxic|trample"
+    r"|vigilance)\b"
+)
+# A draw that only some of the cards it waits for give: "draw a card if it
+# has flying" (Miles "Tails" Prower), "if its power is 3 or greater" (Tribute
+# to the World Tree).
+_ONLY_IF = re.compile(r"\bdraw a card (if it(?:s| has) ([^.,\n]*))")
 
 
 # An ability that works once for each card of a type: "Whenever a Vehicle you
@@ -155,13 +178,18 @@ class Need(NamedTuple):
             it needs you to cast them, "sacrifice", or a key of _THINGS.
         types: The types it needs, as printed: "Aura, Equipment, or Vehicle".
             "" if any will do.
-        limit: The mana value, power or toughness it needs, or "".
+        limit: The mana value, power, toughness or keyword it needs, or "".
     """
 
     words: str
     how: str
     types: str = ""
     limit: str = ""
+
+
+def _can_check(limit: str) -> bool:
+    """Tells whether _within can tell which cards are within a limit."""
+    return bool(_LIMIT.search(limit) or _KEYWORD.search(limit))
 
 
 def need_of(ability: str) -> Need | None:
@@ -176,19 +204,30 @@ def need_of(ability: str) -> Need | None:
     for how, pattern in _CARD_TRIGGERS.items():
         if found := pattern.search(ability):
             types, limit = (part or "" for part in found.groups())
-            limit = limit if _LIMIT.search(limit) else ""
             words = re.split(r"[Ww]henever ", found.group(0))[-1].rstrip(",")
+            only_if = _ONLY_IF.search(ability, found.end())
+            if only_if and _can_check(only_if.group(2)):
+                words = f"{words}, {only_if.group(1)}"
+                limit = only_if.group(2)
+            limit = limit if _can_check(limit) else ""
             # "Whenever you cast a spell": all of them do.
             return Need(words, how, types, limit) if types or limit else None
     return None
 
 
-def _within(limit: str, sizes: dict[str, str]) -> bool:
-    """Tells whether a card's numbers are within "power 2 or less".
+def _within(limit: str, sizes: dict[str, str], keywords: str) -> bool:
+    """Tells whether a card is within "power 2 or less" or "flash or haste".
 
-    One that isn't a number (a token's power is X) gets the benefit of the
+    A size that isn't a number (a token's power is X) gets the benefit of the
     doubt.
+
+    Args:
+        limit: The limit, as it's printed.
+        sizes: The card's mana value, power and toughness.
+        keywords: Its keywords, in lowercase.
     """
+    if wanted := _KEYWORD.findall(limit):
+        return any(word in keywords for word in wanted)
     found = _LIMIT.search(limit)
     size = sizes.get(found.group(1), "") if found else ""
     if not found or not size.isdigit():
@@ -205,7 +244,8 @@ def _is_one(card: scryfall.Card, need: Need) -> bool:
         "power": str(card.get("power")),
         "toughness": str(card.get("toughness")),
     }
-    return _within(need.limit, sizes) and any(
+    keywords = " ".join(card.get("keywords") or []).lower()
+    return _within(need.limit, sizes, keywords) and any(
         card_types.is_type(
             need.types, face["type_line"], card.get("colors") or []
         )
@@ -223,8 +263,8 @@ _NAMED_TOKEN = re.compile(r"\b(?!Role\b)[A-Z][\w'-]+ tokens?\b")
 def _makes_one(ability: str, need: Need) -> bool:
     """Tells whether an ability, as printed, makes a token another needs."""
     # Pongify's "its controller creates" and a gift's "they create" are theirs.
-    for words in re.findall(
-        r"(?<!they )\b[Cc]reate [^.\n]*\btokens?\b", ability
+    for words, more in re.findall(
+        r"(?<!they )\b([Cc]reate [^.\n]*\btokens?\b)([^.\n\"]*)", ability
     ):
         type_line = f"{words} token"
         if _NAMED_TOKEN.search(words):
@@ -239,7 +279,8 @@ def _makes_one(ability: str, need: Need) -> bool:
             for word in words.split()
             if word in card_types.COLORS
         ]
-        if _within(need.limit, sizes) and card_types.is_type(
+        # "Tokens with flying and crew 3".
+        if _within(need.limit, sizes, more) and card_types.is_type(
             need.types, type_line, colors
         ):
             return True
@@ -430,6 +471,41 @@ def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
     return found, left
 
 
+class _Fed(NamedTuple):
+    """How well a deck feeds a card's draw.
+
+    Attributes:
+        times: How many cards feed it, one that keeps doing it as REPEATS.
+        cards: How many cards that is.
+        always: Whether you always have one that keeps feeding it: the card
+            itself, or a commander.
+    """
+
+    times: int
+    cards: int
+    always: bool
+
+
+def _fed(
+    card: scryfall.Card, waits_for: list[Need], deck: cardtext.DeckCards
+) -> _Fed:
+    """Counts what a deck has for any of the things a card's draw needs."""
+
+    def best(other: scryfall.Card) -> int:
+        return max(feeds(other, need) for need in waits_for)
+
+    fed_by = [
+        (best(other), quantity)
+        for other, quantity in deck.cards
+        if other is not card
+    ]
+    return _Fed(
+        times=sum(times * quantity for times, quantity in fed_by),
+        cards=sum(quantity for times, quantity in fed_by if times),
+        always=any(best(each) == REPEATS for each in (card, *deck.commanders)),
+    )
+
+
 def unfed(card: scryfall.Card, deck: cardtext.DeckCards) -> dict[Need, int]:
     """Finds what a draw engine needs that its deck has too little of.
 
@@ -445,19 +521,65 @@ def unfed(card: scryfall.Card, deck: cardtext.DeckCards) -> dict[Need, int]:
     """
     short = {}
     for need in needs(card)[0]:
-        if any(
-            feeds(each, need) == REPEATS for each in (card, *deck.commanders)
-        ):
-            continue
-        fed_by = [
-            (feeds(other, need), quantity)
-            for other, quantity in deck.cards
-            if other is not card
-        ]
-        total = sum(times * quantity for times, quantity in fed_by)
-        if total * CARDS_PER_FEEDER < deck.size:
-            short[need] = sum(quantity for times, quantity in fed_by if times)
+        fed = _fed(card, [need], deck)
+        if not fed.always and fed.times * CARDS_PER_FEEDER < deck.size:
+            short[need] = fed.cards
     return short
+
+
+class Counted(NamedTuple):
+    """How the sims count a commander that keeps drawing.
+
+    Attributes:
+        kind: "engine" for a card each turn, "value" for one card when it's
+            cast, "spell" for none.
+        why: What it draws and how it's counted, to follow its name.
+    """
+
+    kind: str
+    why: str
+
+
+def as_commander(
+    card: scryfall.Card, deck: cardtext.DeckCards | None = None
+) -> Counted:
+    """Says how the sims count a commander that's a draw engine.
+
+    Miles "Tails" Prower draws for each flying Vehicle. With 9 cards that
+    make one he draws two or three by turn 12, not one each turn.
+
+    Args:
+        card: The commander, which cardsort sorts as a draw engine.
+        deck: Its deck. With none, it's counted as if the deck feeds it.
+    """
+    each_turn = "draws an extra card each turn after it's cast"
+    waits_for = needs(card)[0]
+    if deck and waits_for:
+        fed = _fed(card, waits_for, deck)
+        if (
+            not fed.always
+            and fed.times * CARDS_PER_COMMANDER_FEEDER < deck.size
+        ):
+            drawn = round(fed.times * CARDS_SEEN / deck.size)
+            return Counted(
+                "value" if drawn else "spell",
+                f"draws when {' or '.join(need.words for need in waits_for)}, "
+                f"and your deck has {wording.plural(fed.cards, 'card')} for "
+                "that: "
+                + (
+                    "too few for a card each turn, so it counts as one card "
+                    "when it's cast"
+                    if drawn
+                    else "too few to count"
+                ),
+            )
+    if depends_on := unseen(card):
+        return Counted(
+            "engine",
+            f"{each_turn} (a guess: what it really draws depends on "
+            f"{depends_on})",
+        )
+    return Counted("engine", each_turn)
 
 
 def check_engines(
