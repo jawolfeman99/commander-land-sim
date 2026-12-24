@@ -556,6 +556,7 @@ def check_report() -> int:
     checks += _other_pages(played)
     checks += _same_tables(played)
     checks += _widest_signs()
+    checks += _answer_box(played)
     checks += _one_answer(played)
     checks += _too_few_lands()
     checks += _draw_words()
@@ -1084,36 +1085,60 @@ def _widest_signs() -> list[tuple[str, bool]]:
     ]  # fmt: skip
 
 
+def _with_off(played: list[sim_rows.Row], *off: str) -> sim_rows.Rows:
+    """Returns the rows with only these vital signs off, and far off."""
+    rows = {row["folder"]: row for row in played}
+    details = rows["your-deck"]["details"]
+    signs = {
+        sign.key: details["typical"][sign.key]
+        + (2 * sign.watch if sign.key in off else 0.0)
+        for sign in health.SIGNS
+    }
+    yours = details["yours"] | signs | {"by_batch": {}}
+    typical = details["typical"] | {"by_batch": {}}
+    played_whole = details | {"yours": yours, "typical": typical}
+    return rows | {"your-deck": rows["your-deck"] | {"details": played_whole}}
+
+
+def _answer_box(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the box at the top is as red as the deck, not its worst sign.
+
+    A deck with 4 of 5 vital signs healthy had a red box, as if it was bad.
+    """
+    keys = [sign.key for sign in health.SIGNS]
+    checks = []
+    for off, css, says in (
+        (0, "good", "all 5 vital signs are healthy"),
+        (1, "look", "4 of 5 vital signs are healthy"),
+        (2, "look", "3 of 5 vital signs are healthy"),
+        (3, "work", "2 of 5 vital signs are healthy"),
+        (4, "work", "1 of 5 vital signs is healthy"),
+        (5, "work", "0 of 5 vital signs are healthy"),
+    ):
+        page = build([_with_off(played, *keys[:off])["your-deck"]])
+        box = page.partition('<div class="answer ')[2].partition("</div>")[0]
+        checks.append(
+            (
+                f"{off} need work: {box[:80]}",
+                box.startswith(f'{css}"') and says in box,
+            )
+        )
+    return checks
+
+
 def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     """Checks a topic never calls fine what the health check calls off.
 
     Knuckles the Echidna's report opened with too few lands, then said its
     land count "looks right" and "Nothing stands out to change".
     """
-
-    def with_off(*off: str) -> sim_rows.Rows:
-        """Returns the rows with only these vital signs off, and far off."""
-        rows = {row["folder"]: row for row in played}
-        details = rows["your-deck"]["details"]
-        signs = {
-            sign.key: details["typical"][sign.key]
-            + (2 * sign.watch if sign.key in off else 0.0)
-            for sign in health.SIGNS
-        }
-        yours = details["yours"] | signs | {"by_batch": {}}
-        typical = details["typical"] | {"by_batch": {}}
-        played_whole = details | {"yours": yours, "typical": typical}
-        return rows | {
-            "your-deck": rows["your-deck"] | {"details": played_whole}
-        }
-
     checks = []
     for key, folder in (
         ("stuck_t4", "land-sweep"),
         ("cmdr_turn", "bonus-01"),
         ("empty_t8", "card-draw"),
     ):
-        verdict = questions.QUESTIONS[folder].verdict_in(with_off(key))
+        verdict = questions.QUESTIONS[folder].verdict_in(_with_off(played, key))
         assert verdict is not None
         checks.append(
             (
@@ -1123,7 +1148,7 @@ def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         )
     # Fast start has no topic of its own.
     for off, wanted in ((), True), (("idle_t2_t4",), False):
-        rows = with_off(*off)
+        rows = _with_off(played, *off)
         page = build([rows["your-deck"], rows["card-draw"]])
         checks.append(
             (

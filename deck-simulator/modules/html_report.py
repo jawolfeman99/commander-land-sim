@@ -382,10 +382,12 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
             "taste and plan for the game, which these sims can't judge."
         )
     else:
-        css = "work" if work else "look"
+        # One sign that needs work doesn't make a healthy deck a bad one: its
+        # own meter is red, and the box says which it is.
+        css = "work" if len(work) >= max(healthy, 1) else "look"
         text = (
-            f"<strong>{healthy} of {len(signs)} vital signs are "
-            "healthy.</strong>"
+            f"<strong>{healthy} of {len(signs)} vital signs "
+            f"{'is' if healthy == 1 else 'are'} healthy.</strong>"
         )
         if work:
             text += (
