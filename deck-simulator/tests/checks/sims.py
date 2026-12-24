@@ -572,7 +572,11 @@ def check_fixing() -> int:
     checks += [
         (
             f"{mana_cost} needs {needs}",
-            cardtext.pips({"mana_cost": mana_cost}) == needs,
+            cardtext.pips(
+                support.made_up_card("Cost", "Sorcery", 0, "")
+                | {"mana_cost": mana_cost}
+            )
+            == needs,
         )
         for mana_cost, needs in cards.items()
     ]

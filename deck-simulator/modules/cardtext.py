@@ -382,14 +382,29 @@ def front_face(card: Card) -> Card:
     return card["faces"][0] if card.get("faces") else card
 
 
+# "Prototype {2}{R} \u2014 3/2": Blitz Automaton costs 7, but you may cast it as
+# a smaller creature for this.
+PROTOTYPE = re.compile(r"^Prototype (\{[^\n\u2014]*\})", re.M)
+
+
+def paid_cost(card: Card) -> str:
+    """Returns the mana cost you pay to cast a card, such as "{2}{G}{G}".
+
+    A card with two faces or halves is read by its first, and one with
+    Prototype by its smaller cost, the one that gets it into play.
+    """
+    prototype = PROTOTYPE.search(card["oracle_text"] or "")
+    if prototype:
+        return prototype[1]
+    return front_face(card)["mana_cost"] or ""
+
+
 def pips(card: Card) -> list[str]:
     """Returns the colors that pay for each colored symbol in a card's cost.
 
-    ["G", "G"] for {2}{G}{G}, and ["WU"] for {1}{W/U}: either color pays. A
-    card with two faces or halves is read by its first.
+    ["G", "G"] for {2}{G}{G}, and ["WU"] for {1}{W/U}: either color pays.
     """
-    cost = front_face(card)["mana_cost"] or ""
-    return ["".join(found) for found in COLORED_SYMBOL.findall(cost)]
+    return ["".join(found) for found in COLORED_SYMBOL.findall(paid_cost(card))]
 
 
 # An X spell (Walking Ballista, Endless One) is cast for about 3 more.
@@ -408,8 +423,11 @@ def card_mana_value(card: Card) -> int:
     both halves together (4): the cheaper half (2) is used. An X in the cost
     counts as X_CAST in all: Scryfall counts it as 0, and the sims would cast
     a Hangarback Walker for free. Spree makes you pay for at least one of the
-    card's choices, so the cheapest is added: Great Train Heist costs 2.
+    card's choices, so the cheapest is added: Great Train Heist costs 2. A
+    Prototype card costs what its smaller version does (see paid_cost).
     """
+    if PROTOTYPE.search(card["oracle_text"] or ""):
+        return cost_value(paid_cost(card))
     if card.get("layout") == "split" and card.get("faces"):
         halves = [
             cost_value(face["mana_cost"])

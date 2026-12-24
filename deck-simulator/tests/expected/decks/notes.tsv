@@ -114,7 +114,7 @@ card_layouts	Fire/Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
 card_layouts_more	Beanstalk Giant	costs 3, played as a 2-mana spell that finds a land
 card_layouts_more	Case of the Locked Hothouse	plays extra lands, which the sims don't, played as a plain spell
-card_layouts_more	Combat Thresher	costs 7, played as a 2-mana creature that draws a card
+card_layouts_more	Combat Thresher	costs 3, played as a 2-mana creature that draws a card
 card_layouts_more	Dreamtail Heron	costs 5, played as a 3-mana card that draws an extra card every turn
 card_layouts_more	Druid Class	plays extra lands, which the sims don't, played as a plain spell
 card_layouts_more	Galvanic Giant	costs 4, played as a 2-mana spell that draws two

@@ -165,7 +165,7 @@ card_layouts	rocks	2
 card_layouts	sol	2
 card_layouts	spell_colors	{"B": 0, "G": 4, "R": 3, "U": 3, "W": 0}
 card_layouts	tapped	3
-card_layouts_more	avg	3.6
+card_layouts_more	avg	3.3333333333333335
 card_layouts_more	cards	33
 card_layouts_more	colorless	{"draw": 1.0, "ramp": 1.0, "spell": 1.0}
 card_layouts_more	commander	4

@@ -663,6 +663,13 @@ NOTE_CASES = [
 ]
 
 
+# Blitz Automaton's, which costs 7 or, as its smaller self, 3.
+PROTOTYPE_TEXT = (
+    "Prototype {2}{R} \u2014 3/2 (You may cast this spell with different mana "
+    "cost, color, and size.)\nHaste"
+)
+
+
 # What you pay for a card: (its cost, its mana value, its rules text, the
 # answer).
 COST_CASES = [
@@ -685,6 +692,7 @@ COST_CASES = [
         "\u2022 Fira \u2014 {2} \u2014 It deals 2 damage.",
         1,
     ),
+    ("{7}", 7, PROTOTYPE_TEXT, 3),
 ]
 
 
@@ -878,6 +886,9 @@ def check_made_up_cards() -> int:
         paid = cardtext.card_mana_value(card)
         if paid != cost:
             results.fail(f"{mana_cost} costs {paid}, not {cost}: {text!r}")
+    card = support.made_up_card("Cost", "Artifact", 7, PROTOTYPE_TEXT)
+    if cardtext.pips(card) != ["R"]:
+        results.fail(f"Prototype needs its own colors: {cardtext.pips(card)}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
         said = notes.not_modeled(card, kind)
@@ -890,6 +901,7 @@ def check_made_up_cards() -> int:
         + 1
         + len(FREE_CARD_CASES)
         + len(COST_CASES)
+        + 1
         + len(PRICE_CASES),
         "sorted right",
     )

@@ -111,7 +111,7 @@ How cards are sorted (the sims only know these kinds):
 | `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less), even if you discard a card first to do it |
 | `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing. One that draws when you do something (play a Vehicle, gain life) needs at least 1 in 10 of your cards to do it; a card that does it every turn counts as 5 |
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
-| `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3, and Spree adds its cheapest choice; `spell 6` sets it) |
+| `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3, Spree adds its cheapest choice, and Prototype is cast at its smaller cost; `spell 6` sets it) |
 
 - `--games 3000` for a quick look, `--games 10000` for half the wait and nearly the same answers (the default is
   20,000), `--sims ramp tapped curve` to run only some

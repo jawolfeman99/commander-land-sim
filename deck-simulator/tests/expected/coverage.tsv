@@ -248,7 +248,7 @@ Clement, the Worrywort	rock	costs 3 and adds 1, played as a 2-mana rock that add
 Cleric Class	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Cloudpost	land tapped	land that makes more mana as the game goes on, played as 1 mana		C
 Coliseum Behemoth	value	costs 7, played as a 2-mana creature that draws a card		
-Combat Thresher	value	costs 7, played as a 2-mana creature that draws a card		
+Combat Thresher	value	costs 3, played as a 2-mana creature that draws a card		
 Commit // Memory	draw3			
 Component Pouch	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Concealed Courtyard	land			WB
@@ -261,7 +261,7 @@ Conversion Apparatus	rock	costs 3 and adds 3, played as a 2-mana rock that adds 
 Coral Atoll	land tapped	land that makes 2 or more mana, played as 1 mana		U
 Count Nefaria	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
 Coveted Jewel	draw3	makes mana in a way the sims don't play, played as card draw only		
-Cradle Clearcutter	spell	makes mana in a way the sims don't play, played as a plain spell		
+Cradle Clearcutter	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Cragcrown Pathway // Timbercrown Pathway	land			RG
 Crosis's Catacombs	land	land that takes one of your lands back as it enters, played as a land of its own		UBR
 Crucible of the Spirit Dragon	land	land that makes 2 or more mana, played as 1 mana		WUBRG
