@@ -663,6 +663,31 @@ NOTE_CASES = [
 ]
 
 
+# What you pay for a card: (its cost, its mana value, its rules text, the
+# answer).
+COST_CASES = [
+    ("{2}{G}", 3, "", 3),
+    ("{X}{G}", 1, "", 4),
+    # Great Train Heist: Spree makes you pay for a choice, 1 mana at least.
+    (
+        "{R}",
+        1,
+        "Spree\n+ {2}{R} \u2014 Untap all creatures you control.\n"
+        "+ {2} \u2014 Creatures you control get +1/+0 until end of turn.\n"
+        "+ {R} \u2014 Create a Treasure token.",
+        2,
+    ),
+    # Fire Magic: the cheapest choice of a Tiered card is free.
+    (
+        "{R}",
+        1,
+        "Tiered\n\u2022 Fire \u2014 {0} \u2014 It deals 1 damage.\n"
+        "\u2022 Fira \u2014 {2} \u2014 It deals 2 damage.",
+        1,
+    ),
+]
+
+
 FINDS_LAND = (
     "Search your library for a basic land card, put it onto the battlefield "
     "tapped, then shuffle."
@@ -746,6 +771,12 @@ def check_made_up_cards() -> int:
     got = notes.not_modeled(giant, "growth").text
     if got != "costs 3, played as a 2-mana spell that finds a land":
         results.fail(f"a land found by the cheaper half: {got!r}")
+    for mana_cost, mana_value, text, cost in COST_CASES:
+        card = support.made_up_card("Cost", "Sorcery", mana_value, text)
+        card["mana_cost"] = mana_cost
+        paid = cardtext.card_mana_value(card)
+        if paid != cost:
+            results.fail(f"{mana_cost} costs {paid}, not {cost}: {text!r}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
         said = notes.not_modeled(card, kind)
@@ -756,6 +787,7 @@ def check_made_up_cards() -> int:
         + len(NOTE_CASES)
         + len(BACK_CASES)
         + 1
+        + len(COST_CASES)
         + len(PRICE_CASES),
         "sorted right",
     )

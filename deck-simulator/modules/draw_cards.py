@@ -170,11 +170,6 @@ def you_draw(text: str) -> bool:
 CANTRIP_COST = 2
 
 
-# A Spree choice costs more than the card's mana value: Three Steps Ahead's
-# "+ {2} \u2014 Draw two cards, then discard a card" is no 1-mana cantrip.
-EXTRA_COST = re.compile(r"^\+ \{[^\n]*", re.M)
-
-
 # A Saga's chapter happens once. What it starts is over that turn: "Whenever
 # a Berserker attacks this turn, you draw a card" (The Bloodsky Massacre). All
 # but the monarch's draw every turn (Oath of Eorl).
@@ -330,7 +325,8 @@ def sort_draw(
             return dict(
                 result, kind="draw2", why="puts two cards into your hand"
             )
-        cheap = EXTRA_COST.sub("", text)
+        # A choice you pay more for is no cheap draw.
+        cheap = cardtext.EXTRA_COST.sub("", text)
         if (
             you_draw(cheap) or TOP_TO_HAND.search(cheap)
         ) and mana_value <= CANTRIP_COST:

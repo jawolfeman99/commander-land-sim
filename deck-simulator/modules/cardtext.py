@@ -396,13 +396,19 @@ def pips(card: Card) -> list[str]:
 X_CAST = 3
 
 
+# A choice of a Spree card, with what it costs on top of the card's own mana
+# value: Three Steps Ahead's "+ {2} \u2014 Draw two cards, then discard a card".
+EXTRA_COST = re.compile(r"^\+ (\{[^\n\u2014]*\})[^\n]*", re.M)
+
+
 def card_mana_value(card: Card) -> int:
     """Returns what you pay to cast a card.
 
     A split card (Fire // Ice) is cast one half at a time, but Scryfall adds
     both halves together (4): the cheaper half (2) is used. An X in the cost
     counts as X_CAST in all: Scryfall counts it as 0, and the sims would cast
-    a Hangarback Walker for free.
+    a Hangarback Walker for free. Spree makes you pay for at least one of the
+    card's choices, so the cheapest is added: Great Train Heist costs 2.
     """
     if card.get("layout") == "split" and card.get("faces"):
         halves = [
@@ -412,9 +418,11 @@ def card_mana_value(card: Card) -> int:
         ]
         if halves:
             return min(halves)
+    choices = map(cost_value, EXTRA_COST.findall(card["oracle_text"] or ""))
+    cost = int(card["cmc"]) + min(choices, default=0)
     if "{X}" in (front_face(card)["mana_cost"] or ""):
-        return int(card["cmc"]) + X_CAST
-    return int(card["cmc"])
+        return cost + X_CAST
+    return cost
 
 
 # Cards that turn into their back face during the game are played as the

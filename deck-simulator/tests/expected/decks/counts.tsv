@@ -349,12 +349,12 @@ format_tappedout	ramp_colors	{"B": 0, "G": 2, "U": 0, "W": 0}
 format_tappedout	rocks	2
 format_tappedout	sol	1
 format_tappedout	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
-haldan_pako_partners	avg	2.4603174603174605
+haldan_pako_partners	avg	2.4761904761904763
 haldan_pako_partners	cantrip	3
 haldan_pako_partners	cards	98
 haldan_pako_partners	colors	URG
 haldan_pako_partners	commander	5
-haldan_pako_partners	curve	{"1": 7, "2": 31, "3": 6, "4": 3, "5": 4, "6": 1, "7": 1}
+haldan_pako_partners	curve	{"1": 6, "2": 32, "3": 6, "4": 3, "5": 4, "6": 1, "7": 1}
 haldan_pako_partners	dorks	2
 haldan_pako_partners	draw	7
 haldan_pako_partners	draw3	2
@@ -522,12 +522,12 @@ lutri_in_deck	ramp_colors	{"R": 0, "U": 0}
 lutri_in_deck	rocks	2
 lutri_in_deck	sol	1
 lutri_in_deck	spell_colors	{"R": 3, "U": 6}
-maular_rulebreaker	avg	5.383333333333334
+maular_rulebreaker	avg	5.4
 maular_rulebreaker	cards	99
 maular_rulebreaker	colors	G
 maular_rulebreaker	commander	7
 maular_rulebreaker	cult	4
-maular_rulebreaker	curve	{"1": 1, "2": 2, "3": 3, "4": 6, "5": 1, "6": 5, "7": 8, "8": 12}
+maular_rulebreaker	curve	{"2": 3, "3": 3, "4": 6, "5": 1, "6": 5, "7": 8, "8": 12}
 maular_rulebreaker	dorks	2
 maular_rulebreaker	draw	8
 maular_rulebreaker	draw3	1
@@ -853,11 +853,11 @@ selvala_parley	sol	1
 selvala_parley	spell_colors	{"G": 51, "W": 8}
 selvala_parley	tapped	3
 selvala_parley	value	1
-sisko_moxfield	avg	2.7777777777777777
+sisko_moxfield	avg	2.7936507936507935
 sisko_moxfield	cards	99
 sisko_moxfield	colors	WUBRG
 sisko_moxfield	commander	2
-sisko_moxfield	curve	{"1": 6, "2": 12, "3": 15, "4": 6, "5": 4, "6": 2}
+sisko_moxfield	curve	{"1": 5, "2": 13, "3": 15, "4": 6, "5": 4, "6": 2}
 sisko_moxfield	dorks	3
 sisko_moxfield	draw	7
 sisko_moxfield	draw2	1
