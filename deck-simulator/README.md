@@ -210,6 +210,10 @@ Solemn Simulacrum, and 3 for any card that draws every turn, even Archon of Crue
 cost more. It also lists the mana rocks and creatures that need something before they make mana (Flywheel Racer has to
 be a creature first), and says what.
 
+Pairs of partners ("Partner with": Sam, Loyal Attendant and Frodo, Adventurous Hobbit) are played: cast one, and the other
+comes to your hand if it's still in your library. The report says how many pairs your deck has. This is in the sims that
+play your whole deck, not in the ones about one hand, one card or your colors.
+
 Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
 when you're ahead of them (Padeem, Consul of Innovation) or when luck is with you: a coin flip, a die, a clash, the right
 card on top (Domri Rade). No sim plays that, so each still counts as an extra card every turn, and the report lists them

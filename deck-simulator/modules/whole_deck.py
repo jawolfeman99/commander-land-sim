@@ -96,6 +96,7 @@ def play(
         "tapped": deck["tapped"],
         "fetches": deck["untapped_fetches"],
         "mana_budget": True,
+        "partners": deck.get("partners", []),
     }
     settings.update(changes or {})
     return _stats(sim.deck_test(**settings))

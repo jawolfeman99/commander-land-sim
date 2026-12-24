@@ -104,13 +104,17 @@ def draw_mix(n):
 
 
 def build_deck(lands=36, ramp=None, draw=None, curve=None, tapped=0, fetches=0,
-               mdfcs=0, mdfc_mv=3, mdfc_tapped=True):
+               mdfcs=0, mdfc_mv=3, mdfc_tapped=True, partners=()):
     """99 cards: lands, ramp, draw, and other spells filling the rest on a
     typical curve. tapped: how many of the lands enter the battlefield tapped.
     fetches: how many of the lands are fetchlands (the rest are basics).
     mdfcs (bonus video 3): spell/land cards on top of the lands, with a spell
     side of mana value mdfc_mv. They take spell slots: the other spells fill
-    what's left. mdfc_tapped: the land side always enters tapped."""
+    what's left. mdfc_tapped: the land side always enters tapped.
+    partners (added for analyze.py): pairs of cards that find each other
+    ("Partner with"), each card given by its mana value, or by its kind if
+    it's ramp or draw: [(3, 6), (2, ENGINE)]. A spell with a partner has a
+    third part, for play: the pair's number, or its partner's kind."""
     if tapped + fetches > lands:
         raise ValueError("more tapped lands and fetchlands than lands")
     deck = ([(LAND, 0)] * (lands - tapped - fetches) + [(TAPLAND, 0)] * tapped
@@ -132,6 +136,11 @@ def build_deck(lands=36, ramp=None, draw=None, curve=None, tapped=0, fetches=0,
         rng = random.Random(0)
         while len(spells) < need:
             spells.append(spells[rng.randrange(len(spells))])
+    for pair, (a, b) in enumerate(partners):
+        for mine, other in ((a, b), (b, a)):
+            if (SPELL, mine) in spells:
+                spells[spells.index((SPELL, mine))] = (
+                    SPELL, mine, other if other in COST else pair)
     return deck + spells
 
 
@@ -343,6 +352,15 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
                 st["pos"] += 1
                 st["drawn"] += 1
 
+    def find_partner(pair):
+        """Put a spell's partner (build_deck's partners) into your hand."""
+        for i in range(st["pos"], len(lib)):
+            if (lib[i][0] == pair if pair in COST else lib[i][2:] == (pair,)):
+                hand.append(lib.pop(i))
+                st["need"] += hand[-1][1]
+                st["drawn"] += 1
+                return
+
     def fetch_land(thin=True):
         """Take a basic from the library (Rampant Growth, Cultivate, a
         fetchland). thin=False: the basic comes from outside the game."""
@@ -522,7 +540,7 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
         fits = castable_spells()
         if not fits:
             return False
-        c = max(fits, key=lambda c: (c[1], c[0] == VALUE))
+        c = max(fits, key=lambda c: (c[1], c[0] == VALUE or len(c) > 2))
         pay(c)
         st["spent"] += c[1]
         st["cast"] += 1
@@ -530,6 +548,8 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
         if c[0] == VALUE:
             draw(1)
             land_drop()
+        for pair in c[2:]:
+            find_partner(pair)
         return True
 
     def need_cards():
@@ -692,7 +712,7 @@ HAND_FILTERS = {
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
               seed=1, turns=TURNS, engine_early=True, hand=None, avg=None,
               curve=None, random_search=False, cmdr_ability=None, tapped=0,
-              fetches=0, mana_budget=False):
+              fetches=0, mana_budget=False, partners=()):
     """Whole games with the mulligan rule. avg: target nonland average mana
     value (builds the spell curve). curve: give the spell curve yourself
     instead. engine_early=False holds draw engines until your other spells
@@ -704,12 +724,14 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
     build_deck; added for analyze.py's whole-deck check, default none).
     mana_budget (added for analyze.py): also count, by each turn, what your
     commander and the cards you've drawn cost (need_t1, ...) and all the mana
-    you've had, spent or not (had_t1, ...). The games don't change."""
+    you've had, spent or not (had_t1, ...). The games don't change.
+    partners: pairs of cards that find each other (see build_deck)."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
     if avg is not None:
         curve = curve_for(avg, lands, ramp, draw)
-    deck = build_deck(lands, ramp, draw, curve, tapped=tapped, fetches=fetches)
+    deck = build_deck(lands, ramp, draw, curve, tapped=tapped, fetches=fetches,
+                      partners=partners)
     t = Tally(turns, commander)
     keep = HAND_FILTERS[hand] if hand else None
     while t.n < games:
@@ -724,7 +746,7 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
     r = t.result()
     r.update({"lands": lands, "commander": commander, "turns": turns,
               "avg": round(avg_mv(deck), 3), "target": avg})
-    r["curve"] = " ".join(f"{mv}:{sum(1 for c in deck if c == (SPELL, mv))}"
+    r["curve"] = " ".join(f"{mv}:{sum(1 for c in deck if c[:2] == (SPELL, mv))}"
                           for mv in range(1, 9))
     r["ramp"] = sum((ramp or {}).values())
     r.update({k: (draw or {}).get(k, 0) for k in DRAWS})

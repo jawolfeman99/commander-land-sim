@@ -38,6 +38,7 @@ from modules import (
     draw_needs,
     land_cards,
     notes,
+    partners,
     ramp_cards,
     scryfall,
 )
@@ -148,6 +149,9 @@ class Profile(_Counts, total=False):
         colorless: The share that needs none of your colors (Solemn
             Simulacrum) of its other spells ("spell"), of its ramp that
             isn't a rock ("ramp") and of its card draw ("draw").
+        partners: The pairs of "Partner with" cards, each card as the sims
+            play it: its mana value in the curve, or its kind if it's ramp or
+            card draw. Only there if there are any.
         fitted_from: The deck's own card count, if fit_to scaled it.
     """
 
@@ -166,6 +170,7 @@ class Profile(_Counts, total=False):
     ramp_colors: dict[str, int]
     draw_colors: dict[str, int]
     colorless: dict[str, float]
+    partners: list[tuple[int | str, int | str]]
     fitted_from: int
 
 
@@ -220,6 +225,7 @@ def build(
     )
     land_cards.tap_for_few_basics(entries, cards, overridden)
     draw_needs.check_engines(entries, cards, deck, overridden)
+    partners.mark(entries, cards)
     for entry in entries:
         card = cards[entry["listed_as"]]
         note = notes.not_modeled(card, entry["kind"])
@@ -240,15 +246,26 @@ CURVE_TOP = 8
 TYPICAL_COMMANDER = 4
 
 
-def spell_curve(entries: list[Entry]) -> dict[int, int]:
-    """Counts the plain spells by mana value: {mana value: count}.
+def _curve_cost(entry: Entry) -> int:
+    """Returns what the sims charge for a plain spell.
 
     Free spells count as 1, and CURVE_TOP or more as CURVE_TOP.
     """
+    return min(CURVE_TOP, max(1, int(entry["mv"])))
+
+
+def _played_as(entry: Entry) -> int | str:
+    """Returns how the engine's partners= names a card: cost, or kind."""
+    kind: str = entry["kind"]
+    return _curve_cost(entry) if kind == "spell" else kind
+
+
+def spell_curve(entries: list[Entry]) -> dict[int, int]:
+    """Counts the plain spells by their _curve_cost: {mana value: count}."""
     curve: dict[int, int] = {}
     for entry in entries:
         if entry["kind"] == "spell":
-            mana_value = min(CURVE_TOP, max(1, entry["mv"]))
+            mana_value = _curve_cost(entry)
             curve[mana_value] = curve.get(mana_value, 0) + entry["qty"]
     return curve
 
@@ -442,6 +459,12 @@ def profile(
         deck["commander_missed"] = missed
     if any(notes.mana_sink(card) for card in commander_cards):
         deck["commander_sink"] = True
+    pairs = [
+        (_played_as(one), _played_as(other))
+        for one, other in partners.pairs(entries)
+    ]
+    if pairs:
+        deck["partners"] = pairs
     count_totals(deck)
     return deck
 
@@ -574,6 +597,9 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     small["untapped_fetches"] = min(
         small["untapped_fetches"], small["lands"] - small["tapped"]
     )
+    if "partners" in deck:
+        kept = round(len(deck["partners"]) * size / deck["cards"])
+        small["partners"] = deck["partners"][:kept]
     count_totals(small)
     return small
 

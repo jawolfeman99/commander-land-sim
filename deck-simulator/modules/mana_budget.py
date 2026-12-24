@@ -18,7 +18,14 @@ Typical use:
 import dataclasses
 from typing import Literal
 
-from modules import classify, health, sim_rows, sim_tables, whole_deck, wording
+from modules import (
+    classify,
+    health,
+    sim_rows,
+    sim_tables,
+    whole_deck,
+    wording,
+)
 
 # The turn the budget is judged on, as the vital signs are.
 TURN = 8
@@ -129,6 +136,7 @@ def causes(
     if leans == "even":
         return []
     faster = leans in FASTER
+    draw = profile["draw"] + len(profile.get("partners", []))
     found = [
         _Cause(
             False,
@@ -157,11 +165,11 @@ def causes(
         # Every card you draw is one more to pay for.
         _Cause(
             False,
-            profile["draw"] - benchmark["draw"],
+            draw - benchmark["draw"],
             2,
             "more card draw",
             "less card draw",
-            f"{wording.plural(profile['draw'], 'card')} to {benchmark['draw']}",
+            f"{wording.plural(draw, 'card')} to {benchmark['draw']}",
         ),
     ]
     return [

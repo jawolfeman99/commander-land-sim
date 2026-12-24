@@ -19,6 +19,7 @@ from modules import (
     deckfile,
     draw_needs,
     legality,
+    partners,
     question,
     result_pages,
     rule_check,
@@ -178,6 +179,8 @@ def log_sorting(
     log.section("How the sims count your deck")
     for line in _counts(deck_profile):
         log(line)
+    if pairs := partners.words(len(deck_profile.get("partners", []))):
+        log(f"  {pairs}")
     if no_commander_ability:
         log(
             "  Your commander does nothing once it's cast "

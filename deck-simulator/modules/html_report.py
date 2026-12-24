@@ -34,6 +34,7 @@ from modules import (
     health,
     legality,
     page_shell,
+    partners,
     question,
     questions,
     result_pages,
@@ -301,6 +302,11 @@ def _deck_line(found: deck_results.DeckResults) -> list[str]:
             else f"Commander costs {profile['commander']}.</p>"
         ),
         *_spells_line(found),
+        *(
+            [f'<p class="sub">{html.escape(pairs)}</p>']
+            if (pairs := partners.words(len(profile.get("partners", []))))
+            else []
+        ),
     ]
 
 

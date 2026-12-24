@@ -113,6 +113,7 @@ bumble_moxfield_first_line	fetches	2
 bumble_moxfield_first_line	growth	1
 bumble_moxfield_first_line	land_colors	{"": 2, "G": 5, "U": 3, "UG": 6, "W": 1, "WG": 5, "WU": 6, "WUG": 9}
 bumble_moxfield_first_line	lands	37
+bumble_moxfield_first_line	partners	[[3, "engine"], [3, 4]]
 bumble_moxfield_first_line	pips	3
 bumble_moxfield_first_line	ramp	8
 bumble_moxfield_first_line	ramp_colors	{"G": 7, "U": 1, "W": 1}

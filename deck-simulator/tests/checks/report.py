@@ -560,6 +560,7 @@ def check_report() -> int:
     checks += _draw_words()
     checks += _land_count(played)
     checks += _commander_note(played)
+    checks += _partner_words()
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -1159,6 +1160,27 @@ def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 says in note and not_says not in note,
             )
         )
+    return checks
+
+
+def _partner_words() -> list[tuple[str, bool]]:
+    """Checks both reports say that pairs of partners are played."""
+    checks = []
+    for pairs in (0, 2):
+        found = found_with(None, partners=[(3, 4)] * pairs)
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            text_report.log_sorting(found.profile, [], False, text_report.Tee())
+        checks += [
+            (
+                f"{pairs} pairs: {name}",
+                ("2 pairs of partners" in said) == bool(pairs),
+            )
+            for name, said in (
+                ("page", html_report.build(found)),
+                ("text", " ".join(printed.getvalue().split())),
+            )
+        ]
     return checks
 
 

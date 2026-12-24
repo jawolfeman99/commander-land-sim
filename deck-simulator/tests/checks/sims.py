@@ -19,9 +19,11 @@ from modules import (
     health,
     mana_budget,
     options,
+    partners,
     question,
     questions,
     run_sims,
+    scryfall,
     sim_loader,
     sim_rows,
     sim_run,
@@ -331,6 +333,138 @@ def _planned(step: tuple[card_changes.Cut, Any] | None) -> dict[str, Any]:
         for cut, add in ([step] if step else [])
     ]
     return {"shortfall": 2.0, "worth": plan.WORTH, "plans": plans}
+
+
+def check_partners() -> int:
+    """Checks that casting one of a pair of partners finds the other.
+
+    A deck of 16 pairs was told that it runs out of cards: "Partner with"
+    counted for nothing.
+    """
+
+    def card(
+        name: str, partner: str, mana_value: int, does: str = ""
+    ) -> scryfall.Card:
+        """Returns a creature with "Partner with" another."""
+        text = f"Partner with {partner}" if partner else ""
+        return support.made_up_card(
+            name, "Legendary Creature", mana_value, f"{text}\n{does}"
+        ) | {"color_identity": []}
+
+    draws = "Whenever this creature attacks, draw a card."
+    cards = {
+        each["name"]: each
+        for each in (
+            card("Sam", "Frodo", 3),
+            card("Frodo", "Sam", 2, draws),
+            card("Regna", "Krav", 6),
+            card("Krav", "Regna", 5),
+            card("Alone", "Missing", 1),
+            card("Boss", "Friend", 4),
+            card("Friend", "Boss", 3),
+            card("Filler", "", 3),
+        )
+    }
+    listing = "\n".join(f"1 {name}" for name in cards if name != "Filler")
+
+    def build(
+        leaders: list[str], copies: int = 91
+    ) -> tuple[list[str], classify.Profile]:
+        """Returns the cards marked as partners, and the deck's profile."""
+        entries, deck = classify.build(
+            deckfile.parse(listing + f"\n{copies} Filler"), cards, leaders
+        )
+        return [
+            entry["name"] for entry in entries if entry.get("partner")
+        ], deck
+
+    marked, deck = build(["Boss"])
+    curve = sim_loader.load("curve", "curve")
+    spell, engine = curve.SPELL, curve.ENGINE
+    library = curve.build_deck(
+        curve={2: 30, 3: 1, 6: 32}, partners=[(3, 6), (2, engine), (3, 7)]
+    )
+
+    def drawn(first: tuple[object, ...], *others: tuple[object, ...]) -> int:
+        """Counts the cards seen by turn 2, casting one 1-mana card."""
+        lands = [(curve.LAND, 0)] * 30
+        game = curve.play([lands[0], first], [*lands, *others], 9, 2)
+        return int(game["drawn"][-1])
+
+    same = {"curve": {3: 40, 6: 5}, "games": 300}
+    plain = curve.deck_test(**same)
+    paired = curve.deck_test(**same, partners=[(3, 6)] * 5)
+    alone, together = (
+        build(leaders)[1]["commander_ability"]
+        for leaders in (["Boss"], ["Boss", "Friend"])
+    )
+    fitted = classify.fit_to(build(["Boss"], 191)[1])
+    runs = [
+        sim_run.new_run(support.deck_profile(partners=[(3, 4)] * pairs), 300)
+        for pairs in (10, 0)
+    ]
+    with_pairs, without = (
+        whole_deck.play(run, run.load("curve", "curve"))["empty_t8"]
+        for run in runs
+    )
+    checks = [
+        (
+            f"cards whose partner is in the deck: {marked}",
+            marked == ["Sam", "Frodo", "Regna", "Krav"],
+        ),
+        (
+            f"the whole deck is played with them: {with_pairs}, {without}",
+            with_pairs < without,
+        ),
+        (
+            f"played by cost, or by kind: {deck.get('partners')}",
+            deck.get("partners") == [("engine", 3), (5, 6)],
+        ),
+        (
+            "a deck cut to 99 cards keeps its share of them",
+            len(fitted["partners"]) == 1,
+        ),
+        (
+            f"a commander brings its own: {alone}",
+            alone == {"cast_draw": 1}
+            and "brings Friend" in deck["commander_ability_notes"][0],
+        ),
+        (
+            f"not one that leads the deck with it: {together}",
+            together == {"partner": {"cost": 3}},
+        ),
+        (
+            "the report counts them",
+            "2 pairs" in partners.words(2) and not partners.words(0),
+        ),
+        (
+            "in the library, a pair shares its number",
+            [each for each in library if len(each) > 2]
+            == [(spell, 2, engine), (spell, 3, 0), (spell, 6, 0)],
+        ),
+        (
+            "cast one, and the other is in your hand",
+            drawn((spell, 1, 0), (spell, 6, 0)) == 3,
+        ),
+        (
+            "a draw engine is found by its kind",
+            drawn((spell, 1, engine), (engine, 3)) == 3,
+        ),
+        (
+            "nothing comes if it's no longer in your library",
+            drawn((spell, 1, 0), (spell, 6, 1), (engine, 3)) == 2,
+        ),
+        (
+            "off, the games are the same",
+            plain == curve.deck_test(**same, partners=[]),
+        ),
+        (
+            "on, more cards for the same curve",
+            paired["drawn_t1_t8"] > plain["drawn_t1_t8"]
+            and paired["curve"] == plain["curve"],
+        ),
+    ]
+    return support.tally("partners", checks)
 
 
 def check_ramp() -> int:
@@ -1325,6 +1459,11 @@ def check_mana_budget() -> int:
              "cheaper spells (2.8 mana on average, to 3.2)",
              "more ramp (11 cards to 8)",
              "less card draw (6 cards to 10)"]),
+        ("each pair of partners is one more card you draw",
+         mana_budget.causes(
+             cheap | {"partners": [(2, 3)] * 4}, typical, "fast") == [
+                 "cheaper spells (2.8 mana on average, to 3.2)",
+                 "more ramp (11 cards to 8)"]),
         ("nothing makes it big",
          mana_budget.causes(cheap, typical, "big") == []),
         ("nor does anything make it average",

@@ -27,6 +27,7 @@ from modules import (
     commanders,
     draw_needs,
     notes,
+    partners,
     ramp_cards,
     scryfall,
     sim_cards,
@@ -295,6 +296,10 @@ def card_ability(
                 missed=True,
             )
         )
+    partner = partners.brought_by(card, deck)
+    if partner:
+        ability["cast_draw"] = ability.get("cast_draw", 0) + 1
+        found.append(Note(f"{name} brings {partner} to your hand when cast"))
     note = _commander_note(card, kind)
     if note:
         found.append(Note(f"{name} {note}", missed=True))

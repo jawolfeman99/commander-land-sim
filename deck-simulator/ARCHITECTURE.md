@@ -105,6 +105,7 @@ the videos' own numbers never move. The ones most of them share come from `deck_
 | The colors of its lands | `land_list=` in the two sims with real colors (`missingcolor.py`, `fixing.py`), in place of the video's duals and basics |
 | How many cards need each color, and how many need none | `split=` and `colorless=` in the same two |
 | The colored mana in its commanders' own costs | `cmdr_colors=` and `partner=` in the same two: one white for Sisay, Weatherlight Captain, not one of each color |
+| Pairs of partners ("Partner with") | `partners=` in `curve.py`: casting one of a pair (`partners.py`) puts the other into your hand |
 | What its cards cost next to its mana | `mana_budget=` in `curve.py`, which adds both up for "Fast or big?" |
 
 ### Batches and the margin of error
@@ -168,6 +169,7 @@ run as you go (`python tests/check.py report`, say).
 | What a card costs to cast (X, Spree, Prototype, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it | `draw_needs.py` | `unfed explain coverage decks report` |
+| "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |
 | What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `cards commanders pairs decks` |
 | What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |
 | Who can lead a deck, the deck-building rules, how a broken one is worded | `commanders.py`, `deckbuilding.py`, `rule_check.py` | `pairings rules legal decks` |
