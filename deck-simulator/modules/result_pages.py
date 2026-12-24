@@ -18,6 +18,7 @@ from modules import (
     classify,
     deck_results,
     decklist,
+    draw_needs,
     page_shell,
     question,
     questions,
@@ -160,6 +161,8 @@ def _notes(entry: classify.Entry) -> str:
         notes.append("finds another land")
     if entry.get("not_modeled"):
         notes.append(entry["not_modeled"])
+    if guess := draw_needs.guess_note(entry):
+        notes.append(f"how much it draws {guess}")
     return "; ".join(notes)
 
 

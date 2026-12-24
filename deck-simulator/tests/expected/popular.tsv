@@ -28,7 +28,7 @@ Agadeem's Awakening // Agadeem, the Undercrypt	land			B
 Agility Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Agna Qel'a	land			U
 Airship Engine Room	land tapped			UR
-Akiri, Fearless Voyager	engine		commander	
+Akiri, Fearless Voyager	engine		commander		combat
 Akoum Refuge	land tapped			BR
 Akoum Warrior // Akoum Teeth	land tapped			R
 Alchemist's Refuge	land			C
@@ -50,7 +50,7 @@ Ancient Copper Dragon	spell	makes Treasure, played as a plain spell
 Ancient Cornucopia	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Ancient Den	land			W
 Ancient Greenwarden	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
-Ancient Silver Dragon	engine	costs 8, played as a 3-mana card that draws an extra card every turn		
+Ancient Silver Dragon	engine	costs 8, played as a 3-mana card that draws an extra card every turn			combat
 Ancient Spring	land tapped	land that makes 2 or more mana, played as 1 mana		WUB
 Ancient Tomb	land	land that makes 2 or more mana, played as 1 mana		C
 Ancient Ziggurat	land			WUBRG
@@ -74,10 +74,10 @@ Arch of Orazca	land			C
 Archaeological Dig	land			WUBRG
 Archaeomancer's Map	spell	plays extra lands, which the sims don't, played as a plain spell		
 Archdruid's Charm	growth			
-Archivist of Oghma	engine			
+Archivist of Oghma	engine				your opponents
 Archmage Emeritus	engine	costs 4, played as a 3-mana card that draws an extra card every turn			you cast or copy an instant or sorcery spell
 Archmage of Runes	engine	makes spells cheaper, played as card draw only			you cast an instant or sorcery spell
-Archon of Cruelty	engine	costs 8, played as a 3-mana card that draws an extra card every turn		
+Archon of Cruelty	engine	costs 8, played as a 3-mana card that draws an extra card every turn			combat
 Archway Commons	land tapped			WUBRG
 Archway of Innovation	land			U
 Arctic Flats	land tapped			WG
@@ -102,7 +102,7 @@ Atraxa, Grand Unifier	spell		commander
 Atraxa, Praetors' Voice	spell		commander	
 Atsushi, the Blazing Sky	spell	makes Treasure, played as a plain spell	commander	
 Auntie's Hovel	land			BR
-Aurelia, the Law Above	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Aurelia, the Law Above	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 Aurelia, the Warleader	spell		commander	
 Avacyn's Pilgrim	dork			
 Avacyn, Angel of Hope	spell		commander	
@@ -159,20 +159,20 @@ Belladonna Took	engine		commander		a token you control enters
 Bender's Waterskin	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Betor, Kin to All	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
 Beyeen Veil // Beyeen Coast	land tapped			U
-Bident of Thassa	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Bident of Thassa	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Big Apple, 3 a.m.	land tapped			WUBRG
 Big Score	draw2	makes Treasure, played as card draw only		
 Billiard Room	land tapped			BR
 Birds of Paradise	dork			
 Birgi, God of Storytelling // Harnfel, Horn of Bounty	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Birnin Zana Plaza	land tapped			WG
-Bitter Work	engine			
+Bitter Work	engine				combat
 Black Dragon Gate	land tapped			WUBRG
 Black Mana Battery	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Black Market	spell	makes mana in a way the sims don't play, played as a plain spell		
 Black Market Connections	engine	makes Treasure, played as card draw only		
 Black Waltz No. 3	spell		commander	
-Black Widow, Agile Avenger	engine		commander	
+Black Widow, Agile Avenger	engine		commander		your opponents
 Blackbloom Rogue // Blackbloom Bog	land tapped			B
 Blackcleave Cliffs	land			BR
 Blasphemous Act	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
@@ -236,7 +236,7 @@ Branchloft Pathway // Boulderloft Pathway	land			WG
 Brass Infiniscope	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Brass's Bounty	spell	makes Treasure, played as a plain spell		
 Breach the Multiverse	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
-Bred for the Hunt	engine			
+Bred for the Hunt	engine				combat
 Breeding Pool	land			UG
 Breena, the Demagogue	spell		commander	
 Bretagard Stronghold	land tapped			G
@@ -263,7 +263,7 @@ Cabal Ritual	spell	one-shot mana (a ritual), played as a plain spell
 Cabal Stronghold	land	land that makes more mana as the game goes on, played as 1 mana		B
 Cabaretti Courtyard	land tapped fetch			WRG
 Cactus Preserve	land tapped			WUBRG
-Caesar, Legion's Emperor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Caesar, Legion's Emperor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
 Caged Sun	spell	makes mana in a way the sims don't play, played as a plain spell		
 Calciform Pools	land			WU
 Caldera Lake	land tapped			UR
@@ -338,11 +338,11 @@ Cloudcrest Lake	land			WU
 Cloudpost	land tapped	land that makes more mana as the game goes on, played as 1 mana		C
 Coalition Relic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Coastal Peak	land tapped			UR
-Coastal Piracy	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Coastal Piracy	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Coastal Tower	land tapped			WU
 Codsworth, Handy Helper	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Coiling Oracle	value			
-Cold-Eyed Selkie	engine			
+Cold-Eyed Selkie	engine				combat
 Coldsteel Heart	rock			
 Colossal Majesty	engine			
 Colossal Plow	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -357,7 +357,7 @@ Component Pouch	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1
 Concealed Courtyard	land			WB
 Conduit Pylons	land			WUBRG
 Conduit of Worlds	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
-Consecrated Sphinx	engine	costs 6, played as a 3-mana card that draws an extra card every turn		
+Consecrated Sphinx	engine	costs 6, played as a 3-mana card that draws an extra card every turn			your opponents
 Conservatory	land tapped			WG
 Consider	cantrip			
 Contaminated Aquifer	land tapped			UB
@@ -405,7 +405,7 @@ Culling the Weak	spell	one-shot mana (a ritual), played as a plain spell
 Cultivate	cultivate			
 Cultivator Colossus	value	plays extra lands, which the sims don't, played as card draw only		
 Cultivator's Caravan	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Curiosity	engine			
+Curiosity	engine				combat
 Curse of Opulence	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 Cursed Mirror	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Cut a Deal	draw3			
@@ -557,7 +557,7 @@ Enchantress's Presence	engine				you cast an enchantment spell
 Encroaching Wastes	land			C
 Endless Sands	land			C
 Endurance Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Enduring Curiosity	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Enduring Curiosity	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Enduring Innocence	engine				one or more other creatures you control with power 2 or less enter
 Enduring Vitality	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Energy Refractor	cantrip	costs 2, played as a 1-mana spell that draws a card		
@@ -570,7 +570,7 @@ Escape Tunnel	land tapped fetch			WUBRG
 Escape to the Wilds	draw3	plays extra lands, which the sims don't, played as card draw only		
 Esika, God of the Tree // The Prismatic Bridge	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
 Esper Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WUB
-Esper Sentinel	engine			
+Esper Sentinel	engine				your opponents
 Etali, Primal Conqueror // Etali, Primal Sickness	spell		commander	
 Etali, Primal Storm	spell		commander	
 Etched Cornfield	land			WG
@@ -679,7 +679,7 @@ Fractured Powerstone	rock
 Frontier Bivouac	land tapped			URG
 Frost Marsh	land tapped			UB
 Frostboil Snarl	land			UR
-Frostcliff Siege	engine			
+Frostcliff Siege	engine				combat
 Frostwalk Bastion	land			C
 Fungal Reaches	land			RG
 Furycalm Snarl	land			WR
@@ -727,7 +727,7 @@ Gleaming Bastion	land			WU
 Gleaming Splendor	engine	makes Treasure, played as card draw only		
 Glimmerpost	land			C
 Glimmervoid	land			WUBRG
-Glissa Sunslayer	engine		commander	
+Glissa Sunslayer	engine		commander		combat
 Glistening Sphere	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
 Glittering Massif	land tapped			WR
 Glittering Stockpile	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
@@ -836,7 +836,7 @@ Hengegate Pathway // Mistgate Pathway	land			WU
 Herald's Horn	engine	makes spells cheaper, played as card draw only		
 Heraldic Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Herd Heirloom	rock			
-Heroes in a Half Shell	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Heroes in a Half Shell	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 Hexhaven Dueling Arena	land			C
 Hexhaven Invigorator	spell	finds lands in a way the sims don't play, played as a plain spell		
 Hickory Woodlot	land tapped	land that makes 2 or more mana, played as 1 mana		G
@@ -1000,7 +1000,7 @@ Kher Keep	land			C
 Kheru Goldkeeper	spell	makes Treasure, played as a plain spell		
 Kiki-Jiki, Mirror Breaker	spell		commander	
 Kilo, Apogee Mind	spell		commander	
-Kindred Discovery	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
+Kindred Discovery	engine	costs 5, played as a 3-mana card that draws an extra card every turn			combat
 King T'Challa // Black Panther, Hope Enduring	engine		commander	
 Kinnan, Bonder Prodigy	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Kiora, Behemoth Beckoner	engine				a creature you control with power 4 or greater enters
@@ -1024,13 +1024,13 @@ Korvold, Fae-Cursed King	engine	costs 5, played as a 3-mana card that draws an e
 Koskun Keep	land			BRG
 Krenko, Tin Street Kingpin	spell		commander	
 Krosan Verge	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WG
-Kutzil, Malamet Exemplar	engine		commander	
+Kutzil, Malamet Exemplar	engine		commander		combat
 Kwain, Itinerant Meddler	engine		commander	
 Kykar, Wind's Fury	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Kyoshi Village	land tapped			WG
 Labyrinth of Skophos	land			C
 Lae'zel, Vlaakith's Champion	spell		commander chooses background	
-Laelia, the Blade Reforged	engine		commander	
+Laelia, the Blade Reforged	engine		commander		combat
 Lagomos, Hand of Hatred	spell		commander	
 Lair of the Hydra	land			G
 Lake of the Dead	land	land that makes 2 or more mana, played as 1 mana		B
@@ -1072,7 +1072,7 @@ Llanowar Reborn	land tapped			G
 Llanowar Wastes	land			BG
 Locutus of Borg	spell		commander	
 Loki's Scepter	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Loki, the Deceiver	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Loki, the Deceiver	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
 Lonely Arroyo	land tapped			WU
 Lonely Sandbar	land tapped			U
 Looming Spires	land tapped			R
@@ -1120,7 +1120,7 @@ Mana Sculpt	spell	makes mana in a way the sims don't play, played as a plain spe
 Mana Vault	spell	makes mana in a way the sims don't play, played as a plain spell		
 Manalith	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Manamorphose	cantrip	one-shot mana (a ritual), played as card draw only		
-Mangara, the Diplomat	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Mangara, the Diplomat	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat and your opponents
 Manor Gate	land tapped			WUBRG
 Marble Diamond	rock			
 Mardu Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1226,7 +1226,7 @@ Myr Reservoir	spell	makes mana in a way the sims don't play, played as a plain s
 Myriad Landscape	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Mystic Gate	land			WU
 Mystic Monastery	land tapped			WUR
-Mystic Remora	engine			
+Mystic Remora	engine				your opponents
 Mystic Sanctuary	land			U
 Mystifying Maze	land			C
 Najeela, the Blade-Blossom	spell		commander	
@@ -1248,7 +1248,7 @@ Neriv, Heart of the Storm	spell		commander
 Nesting Grounds	land			C
 Network Terminal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 New Benalia	land tapped			W
-Nezahal, Primal Tide	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander	
+Nezahal, Primal Tide	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Ni'Var Science Academy	land			U
 Nicol Bolas, Dragon-God	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Night Market	land tapped			WUBRG
@@ -1258,7 +1258,7 @@ Nimbus Maze	land			WU
 Nissa, Leyline Tamer	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		a land you control enters
 Niv-Mizzet, Ghost Counsel	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		you gain life
 Niv-Mizzet, Parun	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander	
-Niv-Mizzet, Visionary	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander	
+Niv-Mizzet, Visionary	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Niv-Mizzet, the Firemind	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander	
 Nivix, Aerie of the Firemind	land			C
 Noble Hierarch	dork			
@@ -1281,7 +1281,7 @@ Oboro, Palace in the Clouds	land			U
 Obscura Storefront	land tapped fetch			WUB
 Obsidian Obelisk	rock			
 Odric, Lunarch Marshal	spell		commander	
-Ohran Frostfang	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
+Ohran Frostfang	engine	costs 5, played as a 3-mana card that draws an extra card every turn			combat
 Ojer Taq, Deepest Foundation // Temple of Civilization	spell	can turn into a land, which the sims don't play, played as a plain spell	commander	
 Ojutai Monument	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Okina, Temple to the Grandfathers	land			G
@@ -1371,7 +1371,7 @@ Plaza of Heroes	land			WUBRG
 Plumb the Forbidden	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Polluted Delta	land fetch			UB
 Polluted Mire	land tapped			B
-Pollywog Prodigy	engine			
+Pollywog Prodigy	engine				your opponents
 Ponder	cantrip			
 Port Town	land			WU
 Port of Karfell	land tapped			U
@@ -1403,7 +1403,7 @@ Promising Vein	land	land that finds another land for mana, played as a land that
 Prophetic Prism	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Prosper, Tome-Bound	engine	makes Treasure, played as card draw only	commander	
 Prosperous Innkeeper	spell	makes Treasure, played as a plain spell		
-Psychic Frog	engine			
+Psychic Frog	engine				combat
 Public Thoroughfare	land tapped			WUBRG
 Pull from Tomorrow	draw2	costs 5, played as a 2-mana spell that draws two		
 Puresteel Paladin	engine				an Equipment you control enters
@@ -1461,7 +1461,7 @@ Razorverge Thicket	land			WG
 Read the Bones	draw2	costs 3, played as a 2-mana spell that draws two		
 Realm of Koh	land			B
 Reanimate	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
-Reconnaissance Mission	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Reconnaissance Mission	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Red Mana Battery	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Red XIII, Proud Warrior	spell		commander	
 Reef Roads	land			U
@@ -1490,7 +1490,7 @@ Revel in Riches	spell	makes Treasure, played as a plain spell
 Revitalizing Repast // Old-Growth Grove	land tapped			BG
 Reyav, Master Smith	spell		commander	
 Rhystic Cave	land			WUBRG
-Rhystic Study	engine			
+Rhystic Study	engine				your opponents
 Riftstone Portal	land			WG
 Rimewood Falls	land tapped			UG
 Ring of the Lucii	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
@@ -1625,7 +1625,7 @@ Selvala, Explorer Returned	engine	makes mana in a way the sims don't play, playe
 Selvala, Heart of the Wilds	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Sensei's Divining Top	engine			
 Sephara, Sky's Blade	spell		commander	
-Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel	engine		commander	
+Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel	engine		commander		combat
 Sequestered Stash	land			C
 Seraph Sanctuary	land			C
 Serpent's Pass	land tapped			UB
@@ -1674,7 +1674,7 @@ Shuri's Fabricator	spell	makes mana tokens (Gold, Powerstone, Vibranium), played
 Sidisi, Brood Tyrant	spell		commander	
 Sign in Blood	draw2			
 Silent Clearing	land			WB
-Silent Hallcreeper	engine			
+Silent Hallcreeper	engine				combat
 Silumgar Monument	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Silundi Vision // Silundi Isle	land tapped			U
 Silver Myr	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
@@ -1690,7 +1690,7 @@ Simic Signet	rock
 Simulacrum Shaper	growth			
 Sinister Hideout	land tapped			UB
 Sink into Stupor // Soporific Springs	land			U
-Sire of Stagnation	engine	costs 6, played as a 3-mana card that draws an extra card every turn		
+Sire of Stagnation	engine	costs 6, played as a 3-mana card that draws an extra card every turn			your opponents
 Sisay's Ring	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Sisay, Weatherlight Captain	spell		commander	
 Six	spell		commander	
@@ -1726,7 +1726,7 @@ Smoldering Crater	land tapped			R
 Smoldering Marsh	land			BR
 Smoldering Spires	land tapped			R
 Smothering Tithe	spell	makes Treasure, played as a plain spell		
-Snake Umbra	engine			
+Snake Umbra	engine				combat
 Snow-Covered Forest	land			G
 Snow-Covered Island	land			U
 Snow-Covered Mountain	land			R
@@ -1870,7 +1870,7 @@ Tainted Pact	cantrip	costs 2, played as a 1-mana spell that draws a card
 Tainted Peak	land			BR
 Tainted Wood	land			BG
 Takenuma, Abandoned Mire	land			B
-Talion, the Kindly Lord	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Talion, the Kindly Lord	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Talisman of Conviction	rock			
 Talisman of Creativity	rock			
 Talisman of Curiosity	rock			
@@ -1883,7 +1883,7 @@ Talisman of Resilience	rock
 Talisman of Unity	rock			
 Talon Gates of Madara	land			WUBRG
 Talrand, Sky Summoner	spell		commander	
-Tamiyo, Field Researcher	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Tamiyo, Field Researcher	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Tangled Florahedron // Tangled Vale	land tapped			G
 Tangled Islet	land tapped			UG
 Tanglepool Bridge	land tapped			UG
@@ -1925,7 +1925,7 @@ Teval, the Balanced Scale	spell	gets lands back from your graveyard, which the s
 Teysa Karlov	spell		commander	
 Tezzeret's Gambit	draw2	costs 4, played as a 2-mana spell that draws two		
 Thalakos Lowlands	land			WU
-Thalia and The Gitrog Monster	engine	plays extra lands, which the sims don't, played as card draw only	commander	
+Thalia and The Gitrog Monster	engine	plays extra lands, which the sims don't, played as card draw only	commander		combat
 Thalia, Heretic Cathar	spell		commander	
 Thalisse, Reverent Medium	spell		commander	
 Thassa, Deep-Dwelling	spell		commander	
@@ -1949,7 +1949,7 @@ The First Sliver	spell		commander
 The Gaffer	engine		commander		you gain life
 The Gitrog Monster	engine	plays extra lands, which the sims don't, played as card draw only	commander	
 The Gold Saucer	land			C
-The Goose Mother	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+The Goose Mother	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 The Great Henge	engine	makes mana in a way the sims don't play, played as card draw only			a nontoken creature you control enters
 The Great Mound	land			C
 The Grey Havens	land			WUBRG
@@ -1983,7 +1983,7 @@ The World Tree	land tapped			WUBRG
 Theorist's Sanctum	land			U
 Theorix Annex	land			UB
 Thespian's Stage	land			C
-Thopter Spy Network	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Thopter Spy Network	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Thorin Oakenshield	spell		commander	
 Thornglint Bridge	land tapped			WG
 Thornspire Verge	land			RG
@@ -2012,7 +2012,7 @@ Thunder Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Thundering Falls	land tapped			UR
 Tiamat	spell		commander	
 Ticket Turbotubes	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Tidus, Yuna's Guardian	engine		commander	
+Tidus, Yuna's Guardian	engine		commander		combat
 Tifa, Martial Artist	spell		commander	
 Tigereye Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Timber Gorge	land tapped			RG
@@ -2037,7 +2037,7 @@ Tooth of Ramos	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Toph, Hardheaded Teacher	spell		commander	
 Topiary Stomper	growth			
 Torbran, Thane of Red Fell	spell		commander	
-Toski, Bearer of Secrets	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Toski, Bearer of Secrets	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
 Tournament Grounds	land			WBR
 Tower of the Magistrate	land			C
 Toxrill, the Corrosive	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander	
@@ -2064,7 +2064,7 @@ Tribute to the World Tree	engine				a creature you control enters
 Triskaidekaphile	engine			
 Troll-Horn Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Tropical Island	land			UG
-Trouble in Pairs	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Trouble in Pairs	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Tundra	land			WU
 Tundra Tank	spell	makes mana in a way the sims don't play, played as a plain spell		
 Turbulent Crater	land			BR
@@ -2082,7 +2082,7 @@ Twilight Mire	land			BG
 Twilight Prophet	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Twisted Landscape	land tapped fetch			BRG
 Twitching Doll	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
-Two-Headed Hellkite	engine	costs 6, played as a 3-mana card that draws an extra card every turn		
+Two-Headed Hellkite	engine	costs 6, played as a 3-mana card that draws an extra card every turn			combat
 Tyrite Sanctum	land			C
 Ugin's Labyrinth	land	land that makes 2 or more mana, played as 1 mana		C
 Umara Wizard // Umara Skyfalls	land tapped			U
@@ -2113,7 +2113,7 @@ Urborg Volcano	land tapped			BR
 Urborg, Tomb of Yawgmoth	land			B
 Ureni of the Unwritten	spell		commander	
 Ureni, the Song Unending	spell		commander	
-Uro, Titan of Nature's Wrath	engine	plays extra lands, which the sims don't, played as card draw only	commander	
+Uro, Titan of Nature's Wrath	engine	plays extra lands, which the sims don't, played as card draw only	commander		combat
 Urza's Cave	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Urza's Factory	land			C
 Urza's Incubator	spell	makes spells cheaper, played as a plain spell		
@@ -2177,13 +2177,13 @@ Voldaren Estate	land			WUBRG
 Volrath's Stronghold	land			C
 Vorel of the Hull Clade	spell		commander	
 Vorinclex, Monstrous Raider	spell		commander	
-Vraska Joins Up	engine			
+Vraska Joins Up	engine				combat
 Vraska, Betrayal's Sting	engine	makes mana in a way the sims don't play, played as card draw only		
 Vraska, Soul of Stone	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Vulcan	land tapped			WU
 Vulshok Factory	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Wall of Omens	value			
-Wan Shi Tong, Librarian	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Wan Shi Tong, Librarian	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Wand of the Worldsoul	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Wandering Fumarole	land tapped			UR
 Wanderwine Hub	land			WU
@@ -2268,5 +2268,5 @@ Zof Consumption // Zof Bloodbog	land tapped			B
 Zopandrel, Hunger Dominus	spell		commander	
 Zur the Enchanter	spell		commander	
 Zur, Eternal Schemer	spell		commander	
-Zurgo Stormrender	engine		commander	
+Zurgo Stormrender	engine		commander		combat
 Zurgo, Thunder's Decree	spell		commander	

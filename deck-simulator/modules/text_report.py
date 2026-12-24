@@ -17,6 +17,7 @@ from modules import (
     classify,
     console,
     deckfile,
+    draw_needs,
     legality,
     question,
     result_pages,
@@ -208,6 +209,7 @@ def log_sorting(
             "slower than they show:",
             classify.not_modeled(entries, too_cheap=True),
         ),
+        (f"  {draw_needs.GUESS}:", draw_needs.guesses(entries)),
     ):
         if cards:
             log(heading)

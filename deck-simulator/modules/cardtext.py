@@ -32,7 +32,8 @@ Sorted = dict[str, Any]
 # One line of the deck as build() sorts it: classify_card's answer plus
 # "name" (Scryfall's), "listed_as" (as in the list), "qty", "mv",
 # "card_colors", "pips" (see pips), "not_modeled", "does" and "too_cheap" (a
-# notes.Note's text, does and too_cheap) and, for lands, "makes" (land_colors).
+# notes.Note's text, does and too_cheap), for lands "makes" (land_colors) and
+# for draw engines "waits_on" (draw_needs.unseen).
 Entry = dict[str, Any]
 
 

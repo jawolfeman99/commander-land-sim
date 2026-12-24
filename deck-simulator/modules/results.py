@@ -64,6 +64,7 @@ CLASSIFICATION_FIELDS = [
     "fetch",
     "why",
     "not_modeled",
+    "waits_on",
 ]
 
 

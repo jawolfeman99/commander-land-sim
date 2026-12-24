@@ -1,8 +1,10 @@
 """Checks report.html and its charts, from made-up rows and played ones."""
 
+import contextlib
 import dataclasses
 import datetime
 import html.parser
+import io
 import re
 from collections.abc import Callable
 from typing import Any
@@ -15,6 +17,7 @@ from modules import (
     classify,
     deck_results,
     decklist,
+    draw_needs,
     hands,
     health,
     html_report,
@@ -535,6 +538,7 @@ def check_report() -> int:
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
     checks += _too_cheap(played)
+    checks += _guesses(played)
     checks += _undersold(played)
     checks += _problem_boxes(played)
     checks += _other_pages(played)
@@ -684,6 +688,57 @@ def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("a pricey draw card is listed", title in page.text),
         ("the card draw section names it", said in page.text),
         ("neither without one", title not in plain and said not in plain),
+    ]
+
+
+def _guesses(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks every page says which cards' draw is a guess, and why.
+
+    Rhystic Study counted as a card every turn, and nothing said that it
+    depends on the other players.
+    """
+    study: classify.Entry = {
+        "name": f"{ODD} Study", "listed_as": ODD, "kind": "engine", "mv": 3,
+        "qty": 1, "why": "keeps drawing", "waits_on": "your opponents",
+    }  # fmt: skip
+    # As results saved before this were: the entry doesn't say.
+    older = {key: study[key] for key in study if key != "waits_on"}
+
+    def pages(entry: classify.Entry) -> dict[str, str]:
+        """Returns the words of each page about a deck with this card."""
+        found = found_with(played)
+        found.entries = [entry]
+        line = decklist.Line(1, ODD, f"{ODD} Study", 3, entry)
+        found.listing = decklist.Decklist(
+            [decklist.Group("Enchantments", [line])]
+        )
+        printed = text_report.Tee()
+        with contextlib.redirect_stdout(io.StringIO()):
+            text_report.log_sorting(
+                found.profile, found.entries, False, printed
+            )
+        return {
+            "report": Page(html_report.build(found)).text,
+            "decklist": Page(result_pages.decklist_page(found)).text,
+            "text": " ".join(" ".join(printed.lines).split()),
+        }
+
+    now, before = pages(study), pages(older)
+    note = "depends on your opponents"
+    return [
+        *(
+            (f"the {name} says a draw is a guess", note in now[name])
+            for name in now
+        ),
+        *(
+            (f"the {name} says nothing without one", note not in before[name])
+            for name in before
+        ),
+        (
+            "the report and the text say what that means",
+            draw_needs.GUESS in now["report"]
+            and draw_needs.GUESS in now["text"],
+        ),
     ]
 
 

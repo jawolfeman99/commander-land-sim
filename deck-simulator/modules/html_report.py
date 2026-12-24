@@ -29,6 +29,7 @@ from modules import (
     deck_colors,
     deck_results,
     deckfile,
+    draw_needs,
     hands,
     health,
     legality,
@@ -623,6 +624,13 @@ def _card_checks(found: deck_results.DeckResults) -> list[str]:
             "and card draw. These cards cost more than that, so a deck with "
             "many of them is slower than its numbers here.</p><ul>",
             *_note_items(pricier),
+            "</ul>",
+        ]
+    if guesses := draw_needs.guesses(found.entries):
+        parts += [
+            "<h3>What the sims can only guess</h3>",
+            f'<p class="note">{draw_needs.GUESS}.</p><ul>',
+            *_note_items(guesses),
             "</ul>",
         ]
     return ['<h2 id="checks">Card checks</h2>', *parts] if parts else []

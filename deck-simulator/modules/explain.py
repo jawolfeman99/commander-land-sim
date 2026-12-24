@@ -115,12 +115,15 @@ def card_lines(card: scryfall.Card) -> list[str]:
 def _draw_need_lines(card: scryfall.Card) -> list[str]:
     """Says what a draw engine waits for."""
     needs, unfed = draw_needs.needs(card)
-    return [
+    lines = [
         f"  It draws when {need.words}: {sorted_as(unfed)} in a deck where "
         f"fewer than 1 card in {draw_needs.CARDS_PER_FEEDER} does that (one "
         f"that keeps doing it counts as {draw_needs.REPEATS})"
         for need in needs
     ]
+    if unseen := draw_needs.unseen(card):
+        lines.append(f"  What it draws depends on {unseen}: a guess")
+    return lines
 
 
 def _hints(kind: str, text: str) -> list[str]:

@@ -989,14 +989,99 @@ UNFED_CASES = [
     ),
 ]  # fmt: skip
 
+# What a draw engine says, and what the report says its draw depends on.
+GUESS_CASES = [
+    (
+        "Whenever a creature you control deals combat damage to a player, "
+        "draw a card.",
+        "combat",
+    ),
+    (
+        "Whenever an opponent casts a spell, you may draw a card unless that "
+        "player pays {1}.",
+        "your opponents",
+    ),
+    (
+        "Whenever a source you control deals noncombat damage to an "
+        "opponent, you draw that many cards.",
+        "your opponents",
+    ),
+    (
+        "At the beginning of your upkeep, if you have 5 or less life, draw a "
+        "card.",
+        "life totals",
+    ),
+    (
+        "Whenever this creature attacks, draw a card.\n"
+        "Whenever an opponent draws a card, draw a card.",
+        "combat and your opponents",
+    ),
+    # The condition or the amount is what no sim plays.
+    (
+        "At the beginning of your end step, draw a card if your life total "
+        "is greater than your starting life total.",
+        "life totals",
+    ),
+    (
+        "At the beginning of your end step, put a counter on this creature. "
+        "If you attacked with two or more creatures this turn, draw a card.",
+        "combat",
+    ),
+    (
+        "At the beginning of your second main phase, you may pay X life, "
+        "where X is the number of opponents that were dealt combat damage "
+        "this turn. If you do, draw X cards.",
+        "combat",
+    ),
+    (
+        "At the beginning of your draw step, draw an additional card for "
+        "each opponent who has one or fewer cards in hand.",
+        "your opponents",
+    ),
+    # Commas that don't end what it waits for.
+    ("Whenever Engine, Prince of Tests attacks, draw a card.", "combat"),
+    (
+        "Whenever one or more Mutants, Ninjas, and/or Turtles you control "
+        "deal combat damage to a player, draw a card.",
+        "combat",
+    ),
+    # Only the choice that draws counts.
+    (
+        "As this enchantment enters, choose Sultai or Abzan.\n"
+        "\u2022 Sultai \u2014 Whenever a counter is put on a creature you "
+        "control, draw a card.\n"
+        "\u2022 Abzan \u2014 Whenever you attack, you gain 1 life.",
+        "",
+    ),
+    # It draws whatever happens, or from what the deck does.
+    (
+        "At the beginning of your upkeep, draw a card.\n"
+        "Whenever this creature attacks, draw a card.",
+        "",
+    ),
+    ("Whenever you cast a creature spell, draw a card.", ""),
+    # What it does besides drawing doesn't count.
+    (
+        "Whenever this creature attacks, you gain 1 life.\n"
+        "At the beginning of your upkeep, draw a card.",
+        "",
+    ),
+]
+
 
 def check_unfed_engines() -> int:
     """Checks a card that draws for each Vehicle needs a deck of Vehicles.
 
     Sonic the Hedgehog's deck counted Miles "Tails" Prower as a card every
-    turn, with one Vehicle to draw from.
+    turn, with one Vehicle to draw from. One that draws in combat, say, stays
+    a draw engine, and the report has to say that's a guess.
     """
     checks = []
+    for text, wanted in GUESS_CASES:
+        got = draw_needs.unseen(
+            support.made_up_card("Engine, Prince of Tests", FOX[0], 3, text)
+        )
+        checks.append((f"{text[:60]}: depends on {got!r}", got == wanted))
     for need, colors, wanted_times in (
         ("multicolored", ["U", "W"], 1),
         ("multicolored", ["U"], 0),
@@ -1083,6 +1168,14 @@ EXPLAIN_CASES = [
             "where fewer than 1 card in 10 does that",
             "What the sims don't play: nothing",
         ],
+    ),
+    (
+        "Coastal Raider",
+        "Creature \u2014 Human Pirate",
+        3,
+        "Whenever this creature deals combat damage to a player, draw a card.",
+        [],
+        ["Sorted as: engine", "What it draws depends on combat"],
     ),
     (
         "Slow Grove",

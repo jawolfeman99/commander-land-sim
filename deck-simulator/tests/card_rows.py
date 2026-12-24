@@ -68,7 +68,7 @@ def card_row(card: scryfall.Card) -> str:
 
     A land's kind says whether it enters tapped and whether it fetches:
     "land tapped fetch" (Evolving Wilds). A draw engine that waits for
-    something has one more: "<TAB>you gain life". every_card.py
+    something has one more: "<TAB>you gain life; combat". every_card.py
     breaks one rule at a time (broken_sorter) to find the cards that rule
     decides.
 
@@ -86,6 +86,7 @@ def card_row(card: scryfall.Card) -> str:
     waits = []
     if kind == "engine":
         waits = [need.words for need in draw_needs.needs(card)[0]]
+        waits += filter(None, [draw_needs.unseen(card)])
     row = f"{shown}\t{note}\t{zone}\t{colors}"
     return row + ("\t" + "; ".join(waits) if waits else "")
 

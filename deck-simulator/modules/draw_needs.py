@@ -5,9 +5,11 @@ turn. Many only draw when something happens:
 
     a type of card       "Whenever a Vehicle you control enters, draw a card"
     a thing you do       "Whenever you gain life", "Whenever you face a dilemma"
+    what no sim plays    combat, your opponents, life totals
 
-This counts the deck's cards that feed the engine, and one with too few isn't
-counted as a draw engine.
+Your deck answers the first two. This counts the cards that feed the engine,
+and one with too few isn't counted as a draw engine. Nothing answers the last,
+so the report names those cards and says that their count is a guess.
 
 Typical use:
 
@@ -17,7 +19,7 @@ Typical use:
 """
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import NamedTuple
 
 from modules import cardsort, cardtext, draw_cards, scryfall, wording
@@ -114,6 +116,37 @@ _THINGS = {
         ),
     ),
 }
+
+
+# What the report says about the draw engines that wait for one of _UNSEEN.
+GUESS = (
+    "The sims count each of these as one extra card a turn. What they really "
+    "draw depends on things no sim plays, so you may draw more or less"
+)
+# What the sims don't play, by what a triggered ability says it waits for:
+# whether your creatures get through, and what anyone else does or has.
+_UNSEEN = {
+    "combat": re.compile(
+        r"\battack|\bblock|\bcombat damage\b|\bdeals? damage\b|\bis dealt\b"
+    ),
+    "your opponents": re.compile(
+        r"\bopponents?\b|\banother player\b|\benchanted player\b"
+    ),
+    "life totals": re.compile(r"\blife total\b|\bor (?:less|more) life$"),
+}
+# What an ability's draw depends on, in lowercase. A list has commas of its
+# own: "Whenever one or more Mutants, Ninjas, and/or Turtles you control ...,".
+_DEPENDS_ON = re.compile(
+    r"\bwhenever ([^,\n]*(?:(?:, [\w'-]+)+, (?:and/or|and|or) [^,\n]*)?),"
+    r"|\bat the beginning of [^,.\n]*, if ([^,.\n]*)"
+    # "If you attacked with two or more creatures this turn, draw a card."
+    r"|\bif ([^,.\n]*),(?=[^.\n]*\bdraw)"
+    # "Draw a card if your life total is greater than your starting life
+    # total", "for each opponent who lost life this turn".
+    r"|\bdraws? [^.\n]*?\b(?:if|unless|for each) ([^.\n]*)"
+    r"|\bwhere x is ([^.\n]*)"
+    r"|\bactivate only if ([^.\n]*)"
+)
 
 
 class Need(NamedTuple):
@@ -347,8 +380,8 @@ def _draw_part(card: scryfall.Card, ability: str) -> str:
 
 def _sorted_without(
     card: scryfall.Card, drops: Callable[[str], bool]
-) -> cardtext.Sorted:
-    """Sorts a card as if it didn't have some of its draw abilities.
+) -> tuple[scryfall.Card, cardtext.Sorted]:
+    """Returns a card without some of its draw abilities, and its kind then.
 
     Args:
         card: The card.
@@ -369,7 +402,42 @@ def _sorted_without(
     text = " // ".join(face["oracle_text"] for face in faces) or kept(
         card["oracle_text"]
     )
-    return cardsort.classify_card(card | {"oracle_text": text, "faces": faces})
+    left = card | {"oracle_text": text, "faces": faces}
+    return left, cardsort.classify_card(left)
+
+
+def _unseen_in(ability: str) -> str:
+    """Names what an ability's draw depends on that no sim plays, or ""."""
+    clauses = [
+        clause
+        for found in _DEPENDS_ON.finditer(ability.lower())
+        for clause in found.groups("")
+    ]
+    return next(
+        (
+            name
+            for name, words in _UNSEEN.items()
+            if any(words.search(clause) for clause in clauses)
+        ),
+        "",
+    )
+
+
+def unseen(card: scryfall.Card) -> str:
+    """Names what a draw engine waits for that no sim plays.
+
+    Returns:
+        "combat", "your opponents and life totals" or the like; "" if it also
+        draws without them.
+    """
+    _, left = _sorted_without(card, lambda each: bool(_unseen_in(each)))
+    if left["kind"] == "engine":
+        return ""
+    waits = [
+        _unseen_in(_draw_part(card, ability))
+        for ability in cardtext.abilities(card["oracle_text"])
+    ]
+    return " and ".join(name for name in _UNSEEN if name in waits)
 
 
 def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
@@ -377,7 +445,7 @@ def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
 
     Nothing for one that also draws whatever you do.
     """
-    left = _sorted_without(card, lambda each: need_of(each) is not None)
+    _, left = _sorted_without(card, lambda each: need_of(each) is not None)
     if left["kind"] == "engine":
         return [], left
     found = [
@@ -432,7 +500,8 @@ def check_engines(
 
     Miles "Tails" Prower draws once for each Vehicle you play, so he's a draw
     engine in a deck full of them and a plain creature in one with a single
-    Vehicle.
+    Vehicle. An engine that draws from what no sim plays stays one, and gets
+    that as its "waits_on".
 
     Args:
         entries: The deck's entries, as classify.build makes them; changed in
@@ -454,8 +523,9 @@ def _check(
     entry: cardtext.Entry, card: scryfall.Card, short: dict[Need, int]
 ) -> None:
     """Sorts a draw engine again without what its deck is short of."""
-    again = _sorted_without(card, lambda each: need_of(each) in short)
+    left, again = _sorted_without(card, lambda each: need_of(each) in short)
     if again["kind"] == "engine":
+        entry["waits_on"] = unseen(left)
         return
     entry.update(again)
     entry["why"] = "; ".join(
@@ -464,3 +534,19 @@ def _check(
         "engine)"
         for need, count in short.items()
     )
+
+
+def guess_note(entry: cardtext.Entry) -> str:
+    """Says why a card's draw is a guess: "depends on combat", or ""."""
+    # A result saved before this was checked doesn't have it.
+    waits_on = entry.get("waits_on")
+    return f"depends on {waits_on}" if waits_on else ""
+
+
+def guesses(entries: Iterable[cardtext.Entry]) -> dict[str, list[str]]:
+    """Groups the draw engines whose draw is a guess: {note: names}."""
+    groups: dict[str, list[str]] = {}
+    for entry in entries:
+        if note := guess_note(entry):
+            groups.setdefault(note, []).append(cardtext.called(entry))
+    return groups
