@@ -867,6 +867,21 @@ def check_plan() -> int:
         ("a ramp cut of the whole kind says so",
          card_changes.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
          == "Arcane Signet and Chromatic Lantern (all your mana rocks)"),
+        # Tovolar's plan cut "all your mana rocks", and left Sol Ring in.
+        ("but not that Sol Ring goes too",
+         card_changes.cut_words(
+             {"what": "ramp", "kind": "rock"}, 2,
+             [*entries, {"name": "Sol Ring", "kind": "sol", "mv": 1}])
+         == "Arcane Signet and Chromatic Lantern (all your mana rocks "
+            "besides Sol Ring)"),
+        ("nor that it's one of those to choose from",
+         card_changes.cut_words(
+             {"what": "ramp", "kind": "rock"}, 1,
+             [{"name": "Arcane Signet", "kind": "rock", "mv": 2},
+              {"name": "Fellwar Stone", "kind": "rock", "mv": 2},
+              {"name": "Sol Ring", "kind": "sol", "mv": 1}])
+         == "one of your two mana rocks besides Sol Ring, the ones you like "
+            "least (Arcane Signet and Fellwar Stone)"),
         ("examples leave out cards in the deck",
          "Arcane Signet" not in card_changes.add_words(
              "rock", 2, "G", {"arcane signet"})),

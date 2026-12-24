@@ -333,8 +333,13 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
     if what == "ramp":
         ramp = [e for e in entries if e.get("kind") == cut["kind"]]
         kind = RAMP_NAMES.get(cut["kind"], ("ramp card", "ramp cards"))
+        # Sol Ring is a mana rock too, but a plan never cuts it.
+        kept = [e for e in entries if e.get("kind") == "sol"]
+        besides = (
+            f" besides {_names(kept)}" if kept and cut["kind"] == "rock" else ""
+        )
         if len(ramp) <= count:
-            return f"{_names(ramp)} (all your {kind[1]})"
+            return f"{_names(ramp)} (all your {kind[1]}{besides})"
         top = max(int(e.get("mv") or 0) for e in ramp)
         priciest = [e for e in ramp if int(e.get("mv") or 0) == top]
         if len(priciest) == count:
@@ -342,8 +347,8 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         if all(int(e.get("mv") or 0) == top for e in ramp):
             return (
                 f"{wording.count_word(count)} of your "
-                f"{wording.count_word(len(ramp))} {kind[1]}, the ones you "
-                f"like least ({_names(ramp)})"
+                f"{wording.count_word(len(ramp))} {kind[1]}{besides}, the "
+                f"ones you like least ({_names(ramp)})"
             )
         by_cost = sorted(
             ramp, key=lambda e: (-int(e.get("mv") or 0), cardtext.called(e))
