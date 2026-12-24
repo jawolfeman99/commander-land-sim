@@ -27,6 +27,7 @@ from modules import (
     ramp_cards,
     scryfall,
     sim_cards,
+    stages,
     wording,
 )
 
@@ -100,6 +101,10 @@ def not_modeled(card: Card, kind: str) -> Note:
         kind: Its kind, from classify_card or an override.
     """
     note = _on_time(card, kind)
+    if not note.does:
+        note = _at_a_stage(card, kind)
+    elif needs := _needs(card, kind, note):
+        note = note._replace(does=_but_only(note.does, needs))
     if turns := cardtext.turns_late(card):
         late = f"comes {wording.plural(turns, 'turn')} after you pay for it"
         note = _with_catch(note, kind, late, _played_as(kind))
@@ -108,6 +113,67 @@ def not_modeled(card: Card, kind: str) -> Note:
             note, kind, f"takes {life} life for part of its cost", LIFE_IS_FREE
         )
     return note
+
+
+def _but_only(does: str, when: str) -> str:
+    """Adds when a card does something: "makes Treasure, but only if ..."."""
+    if does.endswith(UNPLAYED):
+        return f"{does.removesuffix(UNPLAYED)}, but only {when}{UNPLAYED}"
+    return f"{does}, but only {when}"
+
+
+# A sentence, with what's said after it about when you can use it.
+_SENTENCE_END = re.compile(r"(?<=\.)\s+(?!Activate\b)|\n")
+
+
+def _needs(card: Card, kind: str, note: Note) -> str:
+    """Returns the condition for what a card's note says it does, or "".
+
+    It's found by leaving out the sentences that state one: if the card still
+    does the same without them, it needs none.
+
+    Args:
+        card: The card.
+        kind: The kind the sims play it as.
+        note: What _on_time says about it.
+    """
+    if "but only" in note.does or "luck" in note.does:
+        return ""
+    # On its own, so the text left out isn't read again from its faces.
+    alone: Card = cardtext.playable_face(card) | {"faces": []}
+    text = cardtext.without_reminders(str(alone["oracle_text"]))
+    parts = _SENTENCE_END.split(text)
+    sure = [part for part in parts if not stages.condition(part)]
+    for part in ["", *parts]:
+        needs = stages.condition(part)
+        if part and not needs:
+            continue
+        with_it = alone | {"oracle_text": "\n".join([*sure, part])}
+        if _on_time(with_it, kind).does == note.does:
+            return needs
+    return ""
+
+
+def _at_a_stage(card: Card, kind: str) -> Note:
+    """Says what more a card does once it reaches a stage (see stages).
+
+    Args:
+        card: The card, which does nothing from the start that isn't played.
+        kind: The kind the sims play it as.
+    """
+    start, later = stages.split(card["oracle_text"])
+    # A deck that can't feed its draw has it as a plain spell (Caretaker's
+    # Talent, with no tokens): that's no news of a later stage.
+    draws_first = cardsort.classify_card(card)["kind"] in cardsort.DRAW
+    for stage in later:
+        then = card | {"oracle_text": f"{start}\n{stage.text}"}
+        note = _on_time(then, kind)
+        draws = cardsort.classify_card(then)["kind"] in cardsort.DRAW
+        if not note.does and kind == "spell" and draws and not draws_first:
+            note = Note(f"draws cards{UNPLAYED}", _played_as(kind))
+        if note.does:
+            return note._replace(does=_but_only(note.does, stage.when))
+    return Note()
 
 
 # What the sims play a card with Phyrexian mana as: they don't count life.

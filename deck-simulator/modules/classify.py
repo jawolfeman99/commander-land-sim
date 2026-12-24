@@ -41,6 +41,7 @@ from modules import (
     partners,
     ramp_cards,
     scryfall,
+    stages,
 )
 
 # The deck data's shapes, as callers know them. Sorted and Entry are named
@@ -618,6 +619,7 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
 # their patterns.
 SORTER = (
     card_types,
+    stages,
     cardtext,
     land_cards,
     ramp_cards,

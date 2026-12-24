@@ -27,6 +27,7 @@ from modules import (
     land_cards,
     notes,
     scryfall,
+    stages,
 )
 
 # Words that look like what the sims count. A plain spell whose text has one
@@ -87,6 +88,11 @@ def card_lines(card: scryfall.Card) -> list[str]:
         *(
             [f"    {line}" for line in text.split("\n") if line.strip()]
             or ["    (no rules text)"]
+        ),
+        *(
+            f"  Left out, as it comes only {stage.when}: "
+            + stage.text.replace("\n", " / ")
+            for stage in stages.split(card["oracle_text"])[1]
         ),
         f"  Sorted as: {sorted_as(result)} ({result['why']})",
     ]

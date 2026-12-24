@@ -73,7 +73,7 @@ big_mana_eldrazi	Nykthos, Shrine to Nyx	land that makes more mana as the game go
 big_mana_eldrazi	Pitiless Plunderer	makes Treasure, played as a plain spell
 big_mana_eldrazi	Shrine of the Forsaken Gods	land that makes 2 or more mana, played as 1 mana
 big_mana_eldrazi	Smothering Tithe	makes Treasure, played as a plain spell
-big_mana_eldrazi	Temple of the False God	land that makes 2 or more mana, played as 1 mana
+big_mana_eldrazi	Temple of the False God	land that makes 2 or more mana, but only if you control five or more lands, played as 1 mana
 big_mana_eldrazi	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 big_mana_eldrazi	Treasure Map	makes Treasure, played as a plain spell
 big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, and draws with a minus ability, which the sims don't play, played as a plain spell
@@ -117,15 +117,15 @@ card_layouts_more	Beanstalk Giant	costs 3, played as a 2-mana spell that finds a
 card_layouts_more	Case of the Locked Hothouse	plays extra lands, which the sims don't, played as a plain spell
 card_layouts_more	Combat Thresher	costs 3, played as a 2-mana creature that draws a card
 card_layouts_more	Dreamtail Heron	costs 5, played as a 3-mana card that draws an extra card every turn
-card_layouts_more	Druid Class	plays extra lands, which the sims don't, played as a plain spell
+card_layouts_more	Druid Class	plays extra lands, which the sims don't, but only at level 2, played as a plain spell
 card_layouts_more	Galvanic Giant	costs 4, played as a 2-mana spell that draws two
 card_layouts_more	Invasion of Vryn	costs 4, played as a 2-mana spell that draws two
 card_layouts_more	Invasion of Zendikar	costs 4, played as a 3-mana spell that finds two lands
-card_layouts_more	Joraga Treespeaker	costs 1 and adds 2, played as a 1-mana creature that adds 1
+card_layouts_more	Joraga Treespeaker	makes mana in a way the sims don't play, but only at level 1, played as a plain spell
 cedh_fast_mana	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 cedh_fast_mana	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Cabal Ritual	one-shot mana (a ritual), played as a plain spell
-cedh_fast_mana	Carpet of Flowers	makes mana in a way the sims don't play, played as a plain spell
+cedh_fast_mana	Carpet of Flowers	makes mana in a way the sims don't play, but only if you haven't added mana with this ability this turn, played as a plain spell
 cedh_fast_mana	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	City of Traitors	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Dark Ritual	one-shot mana (a ritual), played as a plain spell
@@ -153,6 +153,7 @@ haldan_pako_partners	Explore	plays extra lands, which the sims don't, played as 
 haldan_pako_partners	Flamebraider	makes mana in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Generator Servant	makes mana in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Heartwood Crafter	makes mana in a way the sims don't play, played as a plain spell
+haldan_pako_partners	Hunter's Talent	draws cards, but only at level 3, which the sims don't play, played as a plain spell
 haldan_pako_partners	Orcish Lumberjack	makes mana in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Pentad Prism	makes mana in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Reckless Barbarian	makes mana in a way the sims don't play, played as a plain spell
@@ -265,7 +266,7 @@ lands_arixmethes	Ramunap Excavator	gets lands back from your graveyard, which th
 lands_arixmethes	Reshape the Earth	finds lands in a way the sims don't play, played as a plain spell
 lands_arixmethes	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
 lands_arixmethes	Tatyova, Benthic Druid	costs 5, played as a 3-mana card that draws an extra card every turn
-lands_arixmethes	Temple of the False God	land that makes 2 or more mana, played as 1 mana
+lands_arixmethes	Temple of the False God	land that makes 2 or more mana, but only if you control five or more lands, played as 1 mana
 lands_arixmethes	Tempt with Discovery	costs 4, played as a 2-mana spell that finds a land
 lands_arixmethes	Thawing Glaciers	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Urza's Cave	land that finds another land for mana, played as a land that doesn't fetch
@@ -301,16 +302,16 @@ maular_rulebreaker	Sauron, Lord of the Rings	brings cards back from the graveyar
 maular_rulebreaker	See the Unwritten	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Selvala's Stampede	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
-maular_rulebreaker	Sledge-Class Seedship	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Sledge-Class Seedship	can get cards into play for free, but only with 7 or more charge counters, which the sims don't play, played as a plain spell
 maular_rulebreaker	Smaug the Impenetrable	makes Treasure, played as a plain spell
 maular_rulebreaker	Smuggler's Surprise	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock that adds 1
 maular_rulebreaker	The Great Henge	makes mana in a way the sims don't play, played as card draw only
 maular_rulebreaker	The Skullspore Nexus	can cost less than its mana value, which the sims don't play, played as a plain spell
-maular_rulebreaker	The Ur-Dragon	makes spells cheaper, played as card draw only
+maular_rulebreaker	The Ur-Dragon	makes spells cheaper, but only as long as The Ur-Dragon is in the command zone or on the battlefield, played as card draw only
 maular_rulebreaker	Tooth and Nail	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Vaultborn Tyrant	costs 7, played as a 3-mana card that draws an extra card every turn
-maular_rulebreaker	Zacama, Primal Calamity	makes mana by untapping lands, played as a plain spell
+maular_rulebreaker	Zacama, Primal Calamity	makes mana by untapping lands, but only if you cast it, played as a plain spell
 mechanics_sweep	Cityscape Leveler	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
 mechanics_sweep	Crypt Ghast	makes mana in a way the sims don't play, played as a plain spell
 mechanics_sweep	King Macar, the Gold-Cursed	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
@@ -446,7 +447,7 @@ sisko_moxfield	Stable Wormhole	makes mana in a way the sims don't play, played a
 sisko_moxfield	The Caretaker	can get cards into play for free, which the sims don't play, played as a plain spell
 sisko_moxfield	Warp Speed	untaps lands that enter tapped, which the sims don't, played as a plain spell
 sisko_moxfield	Xenobotanist	costs 2 and adds 1, played as a 1-mana creature that adds 1
-top64_finds	Artist's Talent	makes spells cheaper, played as a plain spell
+top64_finds	Artist's Talent	makes spells cheaper, but only at level 2, played as a plain spell
 top64_finds	Focus the Mind	costs 5, played as a 2-mana spell that draws two
 top64_finds	Font of Mythos	costs 4, played as a 3-mana card that draws an extra card every turn
 top64_finds	Jeweled Lotus	makes mana in a way the sims don't play, played as a plain spell

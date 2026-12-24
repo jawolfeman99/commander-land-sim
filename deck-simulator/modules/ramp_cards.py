@@ -14,7 +14,7 @@ Typical use:
 import re
 from typing import NamedTuple
 
-from modules import card_types, cardtext, scryfall
+from modules import card_types, cardtext, scryfall, stages
 
 
 def lands_sacrificed(text: str) -> int:
@@ -236,15 +236,12 @@ def sort_ramp(
     return None
 
 
-# What a mana ability needs before it makes that much: "Activate only if you
-# control three or more artifacts" (Mox Opal), "As long as this creature is
-# renowned, it has" (Honored Hierarch), "If you control four or more creatures,
-# add {G}{G} instead" (Leafkin Druid).
-MANA_NEEDS = re.compile(
-    r"\bactivate only (if [^.]*|during an opponent's [^.]*)"
-    r"|^(as long as [^,]*),"
-    r"|\b(if [^,.]*), add [^.]* instead\b"
-)
+# The sentences of a mana ability that say what it needs before it makes that
+# much: "Activate only if you control three or more artifacts" (Mox Opal), "As
+# long as this creature is renowned, it has" (Honored Hierarch), "If you control
+# four or more creatures, add {G}{G} instead" (Leafkin Druid). Not Altar of the
+# Pantheon's "If you control a God, you gain 1 life".
+NEEDS_FIRST = re.compile(r"^activate only |^as long as |, add .* instead$")
 
 
 def mana_needs(line: str) -> str:
@@ -256,8 +253,12 @@ def mana_needs(line: str) -> str:
     Returns:
         Such as "if you control three or more artifacts".
     """
-    found = MANA_NEEDS.search(line)
-    return next(filter(None, found.groups())) if found else ""
+    needs = [
+        stages.condition(sentence)
+        for sentence in cardtext.sentences(line)
+        if NEEDS_FIRST.search(sentence)
+    ]
+    return next(filter(None, needs), "")
 
 
 # More mana for having certain cards out: "If you control an Urza's Mine and

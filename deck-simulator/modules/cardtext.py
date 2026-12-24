@@ -20,7 +20,7 @@ Typical use:
 import re
 from typing import Any, NamedTuple
 
-from modules import scryfall, wording
+from modules import scryfall, stages, wording
 
 Card = scryfall.Card
 
@@ -252,6 +252,11 @@ def called(entry: Entry) -> str:
     return shown_name(name, entry.get("listed_as", name))
 
 
+def without_reminders(text: str) -> str:
+    """Drops the reminder text in parentheses."""
+    return re.sub(r"\s*\([^)]*\)", "", text)
+
+
 def text_of(card: Card) -> str:
     """Returns a card's rules text as the sorting rules read it.
 
@@ -260,7 +265,7 @@ def text_of(card: Card) -> str:
     (Dredge's "if you would draw a card" isn't card draw) and keyword actions
     spelled out (see spell_out).
     """
-    text = re.sub(r"\s*\([^)]*\)", "", playable_face(card)["oracle_text"])
+    text = without_reminders(playable_face(card)["oracle_text"])
     # Matched as written (capitalized, whole words) so a card named "Hundred"
     # keeps the "one hundred" in its text.
     for raw_part in [card["name"], *card["name"].split(" // ")]:
@@ -529,9 +534,14 @@ FRONT_FACE_ONLY = ("transform", "flip", "meld")
 
 
 def playable_face(card: Card) -> Card:
-    """The card as it's cast: front face only for transforming cards."""
+    """Returns the card as it's cast.
+
+    That's the front face only for a transforming card, and only what it does
+    from the start for one with later stages (see stages.split).
+    """
     if card.get("layout") not in FRONT_FACE_ONLY or not card.get("faces"):
-        return card
+        start, later = stages.split(card["oracle_text"])
+        return card | {"oracle_text": start} if later else card
     front = front_face(card)
     return dict(
         card, type_line=front["type_line"], oracle_text=front["oracle_text"]

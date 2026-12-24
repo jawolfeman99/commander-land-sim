@@ -170,8 +170,7 @@ card_layouts_more	cards	33
 card_layouts_more	colorless	{"draw": 1.0, "ramp": 1.0, "spell": 1.0}
 card_layouts_more	commander	4
 card_layouts_more	cult	1
-card_layouts_more	curve	{"2": 2, "3": 2, "4": 1, "5": 1}
-card_layouts_more	dorks	1
+card_layouts_more	curve	{"1": 1, "2": 2, "3": 2, "4": 1, "5": 1}
 card_layouts_more	draw	5
 card_layouts_more	draw2	2
 card_layouts_more	engine	2
@@ -179,7 +178,7 @@ card_layouts_more	growth	2
 card_layouts_more	land_colors	{"": 18}
 card_layouts_more	lands	18
 card_layouts_more	pips	1
-card_layouts_more	ramp	4
+card_layouts_more	ramp	3
 card_layouts_more	value	1
 cedh_fast_mana	avg	1.6176470588235294
 cedh_fast_mana	cards	52
@@ -373,15 +372,15 @@ format_tappedout	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
 haldan_pako_partners	avg	2.4761904761904763
 haldan_pako_partners	cantrip	3
 haldan_pako_partners	cards	98
-haldan_pako_partners	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.03773584905660377}
+haldan_pako_partners	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.037037037037037035}
 haldan_pako_partners	colors	URG
 haldan_pako_partners	commander	5
-haldan_pako_partners	curve	{"1": 6, "2": 32, "3": 6, "4": 3, "5": 4, "6": 1, "7": 1}
+haldan_pako_partners	curve	{"1": 6, "2": 33, "3": 6, "4": 3, "5": 4, "6": 1, "7": 1}
 haldan_pako_partners	dorks	2
-haldan_pako_partners	draw	7
+haldan_pako_partners	draw	6
 haldan_pako_partners	draw3	2
-haldan_pako_partners	draw_colors	{"G": 4, "R": 0, "U": 3}
-haldan_pako_partners	engine	2
+haldan_pako_partners	draw_colors	{"G": 3, "R": 0, "U": 3}
+haldan_pako_partners	engine	1
 haldan_pako_partners	land_colors	{"": 1, "G": 8, "R": 7, "RG": 5, "U": 6, "UG": 3, "UR": 3, "URG": 2}
 haldan_pako_partners	lands	35
 haldan_pako_partners	pips	2

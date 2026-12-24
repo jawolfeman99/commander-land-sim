@@ -31,6 +31,7 @@ from modules import (
     ramp_cards,
     scryfall,
     sim_cards,
+    stages,
 )
 
 Card = scryfall.Card
@@ -183,7 +184,8 @@ def _unplayed(card: Card) -> list[Note]:
     Purphoros's damage change no mana or cards, so the sims cast them and
     that's all.
     """
-    if not any(
+    # What it does at a later stage (a Spacecraft's) is an ability too.
+    if not stages.split(card["oracle_text"])[1] and not any(
         ("." in line or ":" in line) and not KEYWORD_LINE.match(line)
         for line in cardtext.text_of(card).split("\n")
     ):

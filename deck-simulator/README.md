@@ -116,6 +116,11 @@ How cards are sorted (the sims only know these kinds):
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3, Spree adds its cheapest choice, and Prototype is cast at its smaller cost; `spell 6` sets it) |
 
+Some cards do more at a later stage: max speed, a Class's level 2, a solved Case, a Spacecraft with enough counters. That
+comes too late to count, so a card is sorted by what it does from the start (Endrider Catalyzer is a `spell`), and the
+report names the stage next to it: "but only at max speed". When a card's own words set a condition, the report quotes
+them: Temple of the False God makes 2 mana, "but only if you control five or more lands".
+
 A card with Phyrexian mana in its cost is paid for with 2 life for each of those symbols, whatever kind it is, and so is
 your commander: Dismember ({1}{B/P}{B/P}) costs 1 mana, and K'rrik, Son of Yawgmoth 4, not 7. The report says how much
 life each takes.

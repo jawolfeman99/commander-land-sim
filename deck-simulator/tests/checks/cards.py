@@ -5,6 +5,7 @@ import io
 import json
 import os
 import tempfile
+from unittest import mock
 
 from modules import (
     card_changes,
@@ -20,6 +21,7 @@ from modules import (
     notes,
     ramp_cards,
     scryfall,
+    stages,
 )
 from tests import card_rows, every_card
 from tests.checks import support
@@ -999,6 +1001,146 @@ NOTE_CASES = [
         "For each {B} in a cost, you may pay 2 life rather than pay that mana.",
         "makes spells cheaper",
     ),
+    # Max speed comes late, so what a card does then is said that way
+    # (Endrider Catalyzer, Muraganda Raceway, Racers' Scoreboard).
+    (
+        "Racer",
+        "Creature \u2014 Goblin Warrior",
+        2,
+        "Start your engines!\nMax speed \u2014 {T}: Add {R}{R}.",
+        "makes mana in a way the sims don't play, but only at max speed",
+    ),
+    (
+        "Raceway",
+        "Land",
+        0,
+        "Start your engines!\n{T}: Add {C}.\nMax speed \u2014 {T}: Add {C}{C}.",
+        "land that makes 2 or more mana, but only at max speed",
+    ),
+    (
+        "Scoreboard",
+        "Artifact",
+        4,
+        "Start your engines!\nMax speed \u2014 Spells you cast cost {1} less "
+        "to cast.",
+        "makes spells cheaper, but only at max speed",
+    ),
+    # The other ways a stage is printed: a Class, a creature that levels up
+    # (Joraga Treespeaker), a Case and a Spacecraft.
+    (
+        "Discount Class",
+        "Enchantment \u2014 Class",
+        2,
+        "(Gain the next level as a sorcery to add its ability.)\nWhen this "
+        "Class enters, you gain 2 life.\n{1}{G}: Level 2\nSpells you cast "
+        "cost {1} less to cast.\n{3}{G}: Level 3\nCreatures you control get "
+        "+1/+1.",
+        "makes spells cheaper, but only at level 2",
+    ),
+    (
+        "Leveler",
+        "Creature \u2014 Elf Druid",
+        1,
+        "Level up {1}{G}\nLEVEL 1-4\n1/2\n{T}: Add {G}{G}.\nLEVEL 5+\n1/4\n"
+        'Elves you control have "{T}: Add {G}{G}."',
+        "makes mana in a way the sims don't play, but only at level 1",
+    ),
+    (
+        "Case",
+        "Enchantment \u2014 Case",
+        2,
+        "When this Case enters, you gain 2 life.\nTo solve \u2014 You control "
+        "no creatures.\nSolved \u2014 Whenever you attack, draw a card.",
+        "draws cards, but only once solved, which the sims don't play",
+    ),
+    (
+        "Spacecraft",
+        "Artifact \u2014 Spacecraft",
+        3,
+        "Station (Tap another creature you control: Put charge counters equal "
+        "to its power on this Spacecraft.)\n3+ | Whenever you cast an "
+        "artifact spell, draw a card.\n12+ | Flying",
+        "draws cards, but only with 3 or more charge counters",
+    ),
+    # A stage this code has never heard of, explained like max speed.
+    (
+        "New Stage",
+        "Artifact",
+        4,
+        "Warm up! (It goes up once each turn. Boiling point is 6.)\n"
+        "Boiling point \u2014 Spells you cast cost {1} less to cast.",
+        "makes spells cheaper, but only at boiling point",
+    ),
+    # A named ability that's only used once isn't a stage.
+    (
+        "Exhaust",
+        "Artifact",
+        4,
+        "Exhaust \u2014 {3}: Create a Treasure token. (Activate each exhaust "
+        "ability only once.)",
+        "makes Treasure, played as",
+    ),
+    # A condition in the card's own words is quoted (Temple of the False God,
+    # Centaur Omenreader, Bolt Bend).
+    (
+        "False Temple",
+        "Land",
+        0,
+        "{T}: Add {C}{C}. Activate only if you control five or more lands.",
+        "land that makes 2 or more mana, but only if you control five or more "
+        "lands",
+    ),
+    (
+        "Omenreader",
+        "Creature \u2014 Centaur",
+        4,
+        "As long as this creature is tapped, creature spells you cast cost "
+        "{2} less to cast.",
+        "makes spells cheaper, but only as long as this creature is tapped",
+    ),
+    (
+        "Bend",
+        "Instant",
+        4,
+        "This spell costs {3} less to cast if you control a creature with "
+        "power 4 or greater.\nChange the target of target spell.",
+        "can cost less than its mana value, but only if you control a "
+        "creature with power 4 or greater, which the sims don't play",
+    ),
+    # Not when it does it anyway, or the words lean on what comes before them
+    # or say what happens in place of something.
+    (
+        "Anyway",
+        "Sorcery",
+        3,
+        "Create a Treasure token. If you control a Pirate, create two "
+        "Treasure tokens instead.",
+        "makes Treasure, played as",
+    ),
+    (
+        "Leaning",
+        "Sorcery",
+        3,
+        "You may sacrifice a creature. If you do, create a Treasure token.",
+        "makes Treasure, played as",
+    ),
+    (
+        "Manufactor",
+        "Creature \u2014 Assembly-Worker",
+        3,
+        "If you would create a Clue, instead create a Clue and a Treasure "
+        "token.",
+        "makes Treasure, played as",
+    ),
+    # One that does it from the start as well needs no such words.
+    (
+        "Head Start",
+        "Artifact",
+        4,
+        "Spells you cast cost {1} less to cast.\nMax speed \u2014 Spells you "
+        "cast cost {1} less to cast.",
+        "makes spells cheaper, played as",
+    ),
     # Each sentence is read on its own: the opponent's land in the first
     # doesn't hide yours in the second.
     (
@@ -1034,7 +1176,17 @@ NOTE_CASES = [
         8,
         "If an opponent controls at least four more creatures than you, this "
         "spell costs {6} less to cast.",
-        "can cost less than its mana value, which",
+        "can cost less than its mana value, but only if an opponent controls "
+        "at least four more creatures than you, which",
+    ),
+    # What it needs can be about your library (Mul Daya Channelers).
+    (
+        "Channelers",
+        "Creature \u2014 Elf Druid Shaman",
+        3,
+        "As long as the top card of your library is a land card, this creature "
+        'has "{T}: Add two mana of any one color."',
+        "costs 3 and adds 2, but only as long as the top card of your library",
     ),
     # Too little to matter, or only when cast again from the graveyard.
     (
@@ -1434,9 +1586,34 @@ def check_made_up_cards() -> int:
         said = notes.not_modeled(card, kind)
         if said.too_cheap != too_cheap:
             results.fail(f"too cheap: {said} for a {kind}: {text!r}")
+    # Caretaker's Talent in a deck with no tokens is a plain spell, and it's
+    # not a later stage that would make it draw.
+    talent = support.made_up_card(
+        "Talent",
+        "Enchantment \u2014 Class",
+        3,
+        "Whenever a token you control enters, draw a card.\n{W}: Level 2\n"
+        "Creature tokens you control get +2/+2.",
+    )
+    claim = notes.not_modeled(talent, "spell").text
+    if claim:
+        results.fail(f"a draw from the start isn't a later one: {claim}")
+    # A stage typed in stages.UNEXPLAINED is one real cards explain.
+    pinned = support.read_json(support.POPULAR).values()
+    with mock.patch.object(stages, "UNEXPLAINED", ()):
+        explained = {
+            stage.when
+            for card in pinned
+            for stage in stages.split(card["oracle_text"] or "")[1]
+        }
+    for name in stages.UNEXPLAINED:
+        if f"at {name.lower()}" not in explained:
+            results.fail(f"no saved card explains {name!r}: {explained}")
     return results.finish(
         len(CARD_CASES)
         + len(NOTE_CASES)
+        + len(stages.UNEXPLAINED)
+        + 1
         + len(BACK_CASES)
         + 1
         + len(FREE_CARD_CASES)
@@ -2339,6 +2516,18 @@ EXPLAIN_CASES = [
         "Draw two cards.",
         [],
         ["Sorted as: draw2", "What the sims don't play: nothing"],
+    ),
+    # What was set aside for a later stage is shown.
+    (
+        "Late Rock",
+        "Artifact",
+        2,
+        "Start your engines!\nMax speed \u2014 {T}: Add {R}{R}.",
+        ["R"],
+        [
+            "Left out, as it comes only at max speed: {T}: Add {R}{R}.",
+            "Sorted as: spell",
+        ],
     ),
     # A one-shot draw in combat isn't counted, and --explain points at it.
     (

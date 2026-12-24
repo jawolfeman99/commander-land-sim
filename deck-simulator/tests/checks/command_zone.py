@@ -424,6 +424,16 @@ COMMANDER_CASES = [
         {},
         "Token Maker's ability isn't played",
     ),
+    # All it does comes at a later stage (Dawnsire, Sunstar Dreadnought).
+    (
+        "Flagship",
+        "Station (Tap another creature you control: Put charge counters equal "
+        "to its power on this Spacecraft.)\n10+ | Whenever you attack, this "
+        "deals 100 damage to target creature.\n20+ | Flying",
+        [],
+        {},
+        "Flagship's ability isn't played",
+    ),
 ]
 
 

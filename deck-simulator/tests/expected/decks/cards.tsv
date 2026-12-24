@@ -577,7 +577,7 @@ card_layouts_more	Hanweir Battlements	land
 card_layouts_more	Invasion of Vryn	draw2
 card_layouts_more	Invasion of Zendikar	cultivate
 card_layouts_more	Island	land x8
-card_layouts_more	Joraga Treespeaker	dork
+card_layouts_more	Joraga Treespeaker	spell
 card_layouts_more	Jushi Apprentice	engine
 card_layouts_more	Phyrexian Dragon Engine	spell
 card_layouts_more	Studious First-Year	growth
@@ -788,7 +788,7 @@ haldan_pako_partners	Generator Servant	spell
 haldan_pako_partners	Heartwood Crafter	spell
 haldan_pako_partners	Hinterland Harbor	land
 haldan_pako_partners	Hunter's Insight	spell
-haldan_pako_partners	Hunter's Talent	engine
+haldan_pako_partners	Hunter's Talent	spell
 haldan_pako_partners	Invigorating Surge	spell
 haldan_pako_partners	Island	land x6
 haldan_pako_partners	Karplusan Forest	land
