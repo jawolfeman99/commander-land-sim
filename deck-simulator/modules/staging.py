@@ -263,8 +263,8 @@ def _safe(name: str, length: int) -> str:
 def titled(name: str, *titles: str) -> str:
     """Puts a deck's name at the start of its results folder's name.
 
-    The time or deck number stays at the end, so two decks (or two checks of
-    one pasted deck) don't share a folder.
+    The deck number and the time stay at the end, so two decks, or two checks
+    of one deck, don't share a folder.
 
     Args:
         name: A paste's or link's name from folder_names.
@@ -273,8 +273,8 @@ def titled(name: str, *titles: str) -> str:
 
     Returns:
         "Captain_Benjamin_Sisko__2026_12_18_1405" for a paste,
-        "My_Deck__archidekt_42" for a link, or the name as it was with no
-        title.
+        "My_Deck__archidekt_42__2026_12_18_1405" for a link, or the name as
+        it was with no title.
     """
     ending = name.removeprefix("pasted" + SEPARATOR)
     for title in titles:
@@ -289,33 +289,35 @@ def folder_names(
 ) -> list[str]:
     """Names each deck's results folder, with no two the same.
 
-    A file's folder is named after the file (Atraxa.txt: Atraxa), an
-    Archidekt link's after the deck number (archidekt_123456), and a pasted
-    list after the time it was pasted (pasted__2026_12_18_1405). Once a link
-    or paste has been read, titled() puts the deck's name first. A name used
-    twice in one run gets __2, __3, ... added. Names hold only letters,
-    digits and underscores (see _safe), at most MAX_NAME before that number.
+    Each ends with the time, so checking a deck again keeps the results it
+    had: Atraxa__2026_12_18_1405 for the file Atraxa.txt. An Archidekt link's
+    starts with the deck number (archidekt_123456) and a pasted list's with
+    "pasted"; once those have been read, titled() puts the deck's name first.
+    A name used twice in one run gets __2, __3, ... added. Names hold only
+    letters, digits and underscores (see _safe), at most MAX_NAME before that
+    number.
 
     Args:
         sources: Files, links, or PASTE for a pasted list.
-        now: The time, for a pasted list's name; now if not given.
+        now: The time of the check; now if not given.
 
     Returns:
         One folder name per source, in the same order.
     """
-    now = now or datetime.datetime.now()
+    time = SEPARATOR + f"{now or datetime.datetime.now():%Y_%m_%d_%H%M}"
     names = []
     seen: dict[str, int] = {}
     for source in sources:
         if source == PASTE:
-            name = "pasted" + SEPARATOR + now.strftime("%Y_%m_%d_%H%M")
+            name = "pasted"
         elif decklinks.is_link(source):
             deck_id = decklinks.archidekt_id(source)
             name = f"archidekt_{deck_id}" if deck_id is not None else "link"
         else:
             # The file name is at the end; no path is longer than this.
             name = os.path.splitext(os.path.basename(source[-1000:]))[0]
-            name = _safe(name, MAX_NAME) or "deck"
+            name = _safe(name, MAX_NAME - len(time)) or "deck"
+        name += time
         seen[name.lower()] = seen.get(name.lower(), 0) + 1
         if seen[name.lower()] > 1:
             name += f"{SEPARATOR}{seen[name.lower()]}"

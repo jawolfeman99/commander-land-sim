@@ -234,7 +234,7 @@ def load(folder: str) -> deck_results.DeckResults:
         raise LoadError(
             f"There's no saved check in {folder} (it has no "
             f"{os.path.join(DATA, DECK)}). Give a deck's results folder, such "
-            "as results/mydeck."
+            "as results/mydeck__2026_12_21_2204."
         )
     try:
         return _restored(_read(folder, DECK), _read(folder, SIMS))

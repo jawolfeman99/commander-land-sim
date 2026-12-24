@@ -52,7 +52,7 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 
 1. **Finding the decks** (`options.py`, `staging.py`, `paste.py`, `decklinks.py`). With no arguments, every list in
    `decks/`. Otherwise files, a public Archidekt link (read through Archidekt's API; other sites only offer text
-   exports) or a pasted list. Each deck gets a results folder. They're checked one after another, and one that can't be
+   exports) or a pasted list. Each check gets a results folder. They're checked one after another, and one that can't be
    read is skipped.
 2. **Reading the list** (`deckfile.py`). Moxfield, Archidekt, Arena, MTGO (`.dek` too), TappedOut and plain
    "1 Sol Ring" lists, with their commander, companion and sideboard sections.
@@ -185,8 +185,8 @@ in `classify.Profile`: both are saved in `data/` and read back with no other cha
 `deck_results.py`, and `results.py` saves it and reads it back. `check.py results` fails if a page can't be drawn again
 from what's saved.
 
-**The pages' look or wording.** `python analyze.py --redraw results/mydeck` draws a deck's pages again from its saved
-numbers, in about a second and without playing a game. `report.txt` stays as it was printed.
+**The pages' look or wording.** `python analyze.py --redraw results/mydeck__2026_12_21_2204` draws a deck's pages again
+from its saved numbers, in about a second and without playing a game. `report.txt` stays as it was printed.
 
 **A card is sorted wrong.** `python analyze.py --explain "Card"` shows the text the rules read and which rule decided.
 Fix the rule, not the one card. Add the card to a test deck (or a made-up card to `CARD_CASES` in
@@ -259,7 +259,7 @@ too, if they send you the folder.
 |---|---|
 | A sim "couldn't run on this deck" | `data/errors.txt`: the full error, down to the line of code. `python analyze.py mydeck.txt --sims ramp` plays only that sim. |
 | A number in the report | `data/sims.json`: every sim's answer and all the numbers behind its charts, by turn. `data/deck.json`: every card, how it was sorted and why, and the options the check was run with. |
-| How a page looks or reads | Change it, then `python analyze.py --redraw results/mydeck`. |
+| How a page looks or reads | Change it, then `python analyze.py --redraw results/mydeck__2026_12_21_2204`. |
 | A card | `python analyze.py --explain "Card"`: the text the rules read, and which rule decided. |
 | It's slow | `python -m cProfile -s cumtime analyze.py mydeck.txt --workers 1 --batches 1 --games 200` lists where the time goes, in about half a minute. Most of it is `curve.play`, then the search for a way to pay in `colorsim.py`. |
 

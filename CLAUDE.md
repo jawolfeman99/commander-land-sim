@@ -42,7 +42,7 @@ python make_charts.py                                     # data/*.csv -> charts
 cd deck-simulator                                         # the simulator's commands run from here:
 python analyze.py mydeck.txt --games 3000                 # one deck, quickly (results next to the file)
 python analyze.py --explain "Card Name"                   # how the sorter reads one card, and why
-python analyze.py --redraw results/mydeck                 # draw its pages again, after a change to them
+python analyze.py --redraw results/mydeck__2026_12_21_2204  # draw its pages again, after a change to them
 python tests/check.py                                     # every check of the simulator
 python tests/check.py report charts                       # only these (--list says what each one checks)
 python tests/engines.py                                   # every episode sim still plays the same games?

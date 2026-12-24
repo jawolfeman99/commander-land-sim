@@ -26,8 +26,8 @@ folder above this one, unchanged except for a few options this simulator turns o
    link works too). For 3, paste the list you copied and press Enter.
 
 Each deck takes one to three minutes (a new deck's first run also looks up its cards), and its report opens in your
-browser. Then the menu comes back. The reports stay in `results/Atraxa/` (one folder per deck), or next to a file
-you named.
+browser. Then the menu comes back. The reports stay in `results/`, one folder per check (`Atraxa__2026_12_21_2204`),
+or next to a file you named.
 
 **Python.** The sims need Python 3.10 or newer, and nothing else. `check-decks` finds it for you. If it isn't
 installed, on Windows it offers to install it (with your OK, using Windows' own `winget`); on a Mac it opens the
@@ -67,9 +67,11 @@ ones, and so on, alone or two together) and keeps the one that brings your deck'
 Next it swaps four cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up. Then it runs the list through
 every sim in the project folder above this one, each asking the question from its video.
 
-Each deck's results go in its own folder: `results/<deck>/` for decks from the `decks` folder, links and pastes, or
-next to a file you name. A pasted list's folder starts with the deck's name if the list gives one (Arena exports do), or else its commander's,
-then the date and time: `results/Captain_Benjamin_Sisko__2026_12_21_2204/`. A link's ends with its Archidekt number.
+Each check's results go in a folder of their own, in `results/` for decks from the `decks` folder, links and pastes, or
+next to a file you name. It's named after the deck, then the date and time: `Captain_Benjamin_Sisko__2026_12_21_2204`.
+Checking a deck again after a change keeps the older results, so you can compare the two reports; delete the ones
+you're done with. The deck's name is the file's, or the one the pasted list or link gives (Arena exports do), or else
+its commander's. A link's has its Archidekt number too.
 Folder names use only letters, digits and underscores, so they work in any path or command: a space or punctuation
 becomes one underscore, and two underscores set the deck's name apart from the date.
 
@@ -252,7 +254,7 @@ attacking early, which the sims can't see.
 | Folder or file | What it is |
 |---|---|
 | `decks/` | Your staging folder: put decklists here. Git ignores everything in it but its README. |
-| `results/` | One folder per deck, with the report, the decklist and every sim's numbers as pages, and the raw data in `data/`. Made on the first run; git ignores it. |
+| `results/` | One folder per check, with the report, the decklist and every sim's numbers as pages, and the raw data in `data/`. Made on the first run; git ignores it. |
 | `cache/` | Card data from Scryfall and the banned and Game Changer lists, saved so later runs are quick and work with `--offline`. Made on the first run; git ignores it. |
 | `analyze.py`, `modules/` | The code. `python analyze.py --help` lists every option. |
 | `tests/` | The tests, their decklists and expected results, and `sisko/` (below). |

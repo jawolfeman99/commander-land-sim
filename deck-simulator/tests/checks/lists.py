@@ -168,21 +168,26 @@ PASTE_CASES = [
 # Results folder names: (decks given, the folder each one's results go in).
 FOLDER_CASES = [
     (["decks/Atraxa.txt", "C:/lists/Atraxa.dek", "Kratos deck.txt"],
-     ["Atraxa", "Atraxa__2", "Kratos_deck"]),
+     ["Atraxa__2026_12_18_1405", "Atraxa__2026_12_18_1405__2",
+      "Kratos_deck__2026_12_18_1405"]),
     (["https://archidekt.com/decks/42/x", "https://moxfield.com/decks/a",
       staging.PASTE],
-     ["archidekt_42", "link", "pasted__2026_12_18_1405"]),
+     ["archidekt_42__2026_12_18_1405", "link__2026_12_18_1405",
+      "pasted__2026_12_18_1405"]),
     (["what?.txt", " .txt", "x" * 200 + ".txt"],
-     ["what", "deck", "x" * staging.MAX_NAME]),
+     ["what__2026_12_18_1405", "deck__2026_12_18_1405",
+      "x" * (staging.MAX_NAME - 17) + "__2026_12_18_1405"]),
     # Only letters, digits and single underscores.
     (["My Deck - v2 (final!).txt", "Lim-D\u00fbl.txt", "\u00c6ther.txt"],
-     ["My_Deck_v2_final", "Lim_Dul", "Aether"]),
+     ["My_Deck_v2_final__2026_12_18_1405", "Lim_Dul__2026_12_18_1405",
+      "Aether__2026_12_18_1405"]),
     # Two files can end up with one name, and a file's own number isn't
     # taken for the second of two.
     (["Deck.txt", "a/Deck.txt", "Deck 2.txt", "Deck_2.txt"],
-     ["Deck", "Deck__2", "Deck_2", "Deck_2__2"]),
+     ["Deck__2026_12_18_1405", "Deck__2026_12_18_1405__2",
+      "Deck_2__2026_12_18_1405", "Deck_2__2026_12_18_1405__2"]),
     # No letter from A to Z in the name.
-    (["\u30c7\u30c3\u30ad.txt"], ["deck"]),
+    (["\u30c7\u30c3\u30ad.txt"], ["deck__2026_12_18_1405"]),
 ]  # fmt: skip
 
 
@@ -195,7 +200,8 @@ TITLE_CASES = [
      "Atraxa_Praetors_Voice__2026_12_18_1405"),
     ("pasted__2026_12_18_1405__2", "Go: Fish?",
      "Go_Fish__2026_12_18_1405__2"),
-    ("archidekt_42", " My Deck ", "My_Deck__archidekt_42"),
+    ("archidekt_42__2026_12_18_1405", " My Deck ",
+     "My_Deck__archidekt_42__2026_12_18_1405"),
     ("pasted__2026_12_18_1405", "", "pasted__2026_12_18_1405"),
     ("pasted__2026_12_18_1405", "..", "pasted__2026_12_18_1405"),
     ("archidekt_42", "x" * 200, "x" * 66 + "__archidekt_42"),

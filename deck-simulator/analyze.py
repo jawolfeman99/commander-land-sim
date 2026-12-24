@@ -22,21 +22,21 @@ through every folder's sim, each asking the question from its video.
     python3 analyze.py mydeck.txt --sort-only               # sorting only
     python3 analyze.py mydeck.txt --refresh-lists           # re-fetch bans
     python3 analyze.py --explain "Thrill of Possibility"    # why that sort?
-    python3 analyze.py --redraw results/mydeck  # draw its pages again
+    python3 analyze.py --redraw results/mydeck__2026_12_21_2204
+                                    # draw its pages again
 
 It also flags banned cards and lists your Game Changers, with the lowest
 Commander bracket they allow. Those two lists come from Scryfall and are
 re-fetched daily, so bans, unbans and Game Changer changes show up on their
 own.
 
-Each deck gets a folder of results. Decks from the decks/ folder, links
-and pasted lists go in results/ (results/mydeck/,
-results/My_Deck__archidekt_123456/, results/Atraxa__<date>_<time>/). A
-link's or paste's folder starts with the deck's name, or its commander's if
-the list doesn't say. Folder names use only letters, digits and underscores.
-A file you name goes next to the file. With --out, one deck's
-results go in that folder, several decks' in folders inside it. Each folder
-holds:
+Each check gets a folder of results, named after the deck and the time:
+mydeck__<date>_<time>. Decks from the decks/ folder, links and pasted lists
+go in results/, and a file you name goes next to the file. The deck's name
+is the file's, or the one a link or paste gives, or its commander's if the
+list doesn't say. Folder names use only letters, digits and underscores.
+With --out, one deck's results go in that folder, several decks' in folders
+inside it. Each folder holds:
     report.html         start here: the report, with links to the rest
     decklist.html       the deck by card type, and how the sims count each card
     sims.html           every sim's question, answer and numbers
