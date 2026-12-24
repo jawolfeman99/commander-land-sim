@@ -164,8 +164,9 @@ try. Lands that make none of your colors (Rogue's Passage) are the first to swap
 It counts your cards' and your commander's own colored costs, and every land as untapped (tapped lands have their own
 question).
 
-"Your commander" plays those same games, so its turn counts the colors your lands really make. The health check's
-"Commander on time" leaves colors out, for your deck and the benchmark deck alike, so it's usually a little sooner.
+"Your commander" plays those same games, so its turn counts the colors your lands really make, but not that some enter
+tapped. The health check's "Commander on time" is the other way around, for your deck and the benchmark deck alike, so
+it's sooner in a deck short on colors and later in one with many tapped lands.
 
 Commanders that bend the deck-building rules are read from their text: Maular's big creatures of any color, Tolabow's
 extra spell color, Whtz's 200-card decks (scaled down to the sims' 99 cards, same share of everything), and so on. If

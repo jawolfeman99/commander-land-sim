@@ -28,7 +28,7 @@ from modules import (
     sim_tables,
     text_report,
 )
-from modules.questions import best_change, colors, plan, trade_offs
+from modules.questions import best_change, bonus_01, colors, plan, trade_offs
 from tests.checks import sims, support
 
 # When the made-up decks were checked, and the banned list's date.
@@ -539,6 +539,7 @@ def check_report() -> int:
     checks += _widest_signs()
     checks += _one_answer(played)
     checks += _too_few_lands()
+    checks += _commander_note(played)
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
     checks += [
@@ -974,6 +975,37 @@ def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             (
                 f"with {off or 'nothing'} off, nothing to change: {wanted}",
                 ("Nothing stands out to change" in page) == wanted,
+            )
+        )
+    return checks
+
+
+def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks why the health check has another turn for the commander.
+
+    Amy Rose's report said turn 3.8, and that the health check's turn 4.0 was
+    from leaving colors out. That can only make it sooner: it was her 12
+    tapped lands, which the health check counts.
+    """
+    checks = []
+    for tapped, colored, says, not_says in (
+        (12, True, "the 12 that enter tapped as untapped", "leaves them out"),
+        (1, True, "the 1 that enters tapped as untapped", "leaves them out"),
+        (0, True, "The health check leaves them out", "tapped"),
+        (12, False, "your 12 lands that enter tapped", "leaves"),
+        (0, False, "", "tapped"),
+    ):
+        rows = {row["folder"]: row for row in played}
+        details = rows["bonus-01"]["details"]
+        details = details | {"colors": "GU" if colored else ""}
+        section = bonus_01.QUESTION.section
+        assert section is not None
+        found = found_with([rows["your-deck"]], tapped=tapped)
+        note = section(details, found)[-1]
+        checks.append(
+            (
+                f"{tapped} tapped, colors {colored}: {note[:300]}",
+                says in note and not_says not in note,
             )
         )
     return checks

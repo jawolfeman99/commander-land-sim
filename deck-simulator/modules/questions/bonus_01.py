@@ -19,6 +19,7 @@ from modules import (
     sim_rows,
     sim_run,
     sim_tables,
+    wording,
 )
 from modules.questions import your_deck
 
@@ -141,11 +142,41 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     ]
 
 
+def _what_counts(details: Details, found: deck_results.DeckResults) -> str:
+    """Says what this turn counts, and why the health check's is another.
+
+    This one counts your lands' colors but not that some enter tapped; the
+    health check's is the other way around. Either can be the later one.
+    """
+    timing = your_deck.vital_signs(found.by_folder).get("cmdr_turn")
+    tapped = found.profile["tapped"]
+    enter = "enters" if tapped == 1 else "enter"
+    if not timing or not details["colors"]:
+        return (
+            f"This plays your {wording.plural(tapped, 'land')} that {enter} "
+            "tapped as untapped, since what that costs is measured on its own."
+            if tapped
+            else ""
+        )
+    if not tapped:
+        return (
+            "This counts the colors your lands really make. The health check "
+            "leaves them out, for your deck and the benchmark deck alike, so "
+            f"it says {timing.yours.text}."
+        )
+    return (
+        "This counts the colors your lands really make, but plays the "
+        f"{tapped} that {enter} tapped as untapped. The health check does the "
+        "opposite: it counts tapped lands and leaves colors out, for your "
+        f"deck and the benchmark deck alike, so it says {timing.yours.text}."
+    )
+
+
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """When your commander comes down, by turn."""
-    timing = your_deck.vital_signs(found.by_folder).get("cmdr_turn")
     by_turn = details["by_turn"]
     turns = sorted(by_turn)
+    counts = _what_counts(details, found)
     return [
         charts.bars(
             "Chance your commander has been cast, by turn",
@@ -155,16 +186,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             y_label="% of games, commander out",
             caption="Counting the colored mana it needs",
         ),
-        '<p class="note">'
-        + (
-            "This counts the colors your lands really make. The health check "
-            f"says {timing.yours.text} because it leaves colors out, for your "
-            "deck and the benchmark deck alike. "
-            if timing and details["colors"]
-            else ""
-        )
-        + "Lands that enter tapped count as untapped here, since what that "
-        "costs is measured on its own.</p>",
+        *([f'<p class="note">{counts}</p>'] if counts else []),
     ]
 
 
