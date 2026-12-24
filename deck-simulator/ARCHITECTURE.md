@@ -165,6 +165,7 @@ run as you go (`python tests/check.py report`, say).
 | Where decks come from, their results folders, pasting | `staging.py`, `decklinks.py`, `paste.py` | `staging links paste failures` |
 | The formats a list can be in | `deckfile.py` | `reader decks`, then `tests/fuzz.py` |
 | How cards are sorted | `land_cards.py`, `ramp_cards.py`, `draw_cards.py` | everything |
+| Extra mana for having certain cards (Urza's Tower), only if the deck has them | `within_reach` in `ramp_cards.py` | `limited` |
 | Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards unfed coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |

@@ -14,7 +14,7 @@ Typical use:
 import re
 from typing import NamedTuple
 
-from modules import cardtext
+from modules import card_types, cardtext, scryfall
 
 
 def lands_sacrificed(text: str) -> int:
@@ -255,6 +255,53 @@ def mana_needs(line: str) -> str:
     """
     found = MANA_NEEDS.search(line)
     return next(filter(None, found.groups())) if found else ""
+
+
+# More mana for having certain cards out: "If you control an Urza's Mine and
+# an Urza's Tower, add {C}{C} instead", "If you control creatures named Mine
+# Worker and Power Plant Worker, add {C}{C}{C} instead".
+_BONUS = re.compile(
+    r" ?\bIf you control (?:\w+ named (?P<names>[^,.\n]+)"
+    rf"|an? (?P<types>{card_types.TYPES}(?: and an? {card_types.TYPES})*)),"
+    r" add [^.\n]* instead\."
+)
+
+
+def _plays(deck: cardtext.DeckCards, wanted: str, named: bool) -> bool:
+    """Tells whether a deck has a card of this name, or of this type."""
+    return any(
+        wanted == card["name"]
+        if named
+        else card_types.is_type(
+            wanted, card["type_line"], card.get("colors") or []
+        )
+        for card, _ in deck.cards
+    )
+
+
+def within_reach(
+    card: scryfall.Card, deck: cardtext.DeckCards
+) -> scryfall.Card:
+    """Returns a card without the extra mana its deck can never make.
+
+    Urza's Tower makes three with Urza's Mine and Urza's Power Plant, and one
+    in a deck without them.
+
+    Args:
+        card: The card.
+        deck: The deck it's in.
+    """
+
+    def kept(bonus: re.Match[str]) -> str:
+        names, types = bonus.group("names", "types")
+        needs = re.split(r" and (?:an? )?", names or types)
+        return (
+            bonus.group(0)
+            if all(_plays(deck, need, named=bool(names)) for need in needs)
+            else ""
+        )
+
+    return card | {"oracle_text": _BONUS.sub(kept, card["oracle_text"])}
 
 
 class TapMana(NamedTuple):

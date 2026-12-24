@@ -228,7 +228,9 @@ def build(
     partners.mark(entries, cards)
     for entry in entries:
         card = cards[entry["listed_as"]]
-        note = notes.not_modeled(card, entry["kind"])
+        note = notes.not_modeled(
+            ramp_cards.within_reach(card, deck), entry["kind"]
+        )
         entry["not_modeled"] = note.text
         entry["does"] = note.does
         entry["too_cheap"] = note.too_cheap

@@ -2187,6 +2187,59 @@ LIMITED_CASES = [
 ]
 
 
+# A land and a creature that make more mana next to two more: (the other cards
+# in the deck, by name and type, and whether they make it).
+TOWER = (
+    "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, "
+    "add {C}{C}{C} instead."
+)
+TOWER_WORKER = (
+    "{T}: Add {C}. If you control creatures named Mine Worker and Power Plant "
+    "Worker, add {C}{C}{C} instead."
+)
+MINE = ("Urza's Mine", "Land \u2014 Urza's Mine")
+PLANT = ("Urza's Power Plant", "Land \u2014 Urza's Power-Plant")
+WORKERS = [(f"{name} Worker", "Creature") for name in ("Mine", "Power Plant")]
+REACH_CASES = [
+    ("Land", TOWER, [], False),
+    ("Land", TOWER, [MINE], False),
+    ("Land", TOWER, [MINE, PLANT], True),
+    ("Artifact Creature", TOWER_WORKER, WORKERS[:1], False),
+    ("Artifact Creature", TOWER_WORKER, WORKERS, True),
+    # What the sims can't tell stays: any land might be out.
+    ("Land", "{T}: Add {C}{C}. Activate only if you control five or more "
+     "lands.", [], True),
+]  # fmt: skip
+
+
+def _mana_within_reach() -> list[tuple[str, bool]]:
+    """Checks a card isn't called better for mana its deck can't make.
+
+    Urza's Tower was listed as making a deck without the other two faster.
+    """
+    checks = []
+    for type_line, text, others, reached in REACH_CASES:
+        cards = {
+            name: support.made_up_card(name, line, 3, words)
+            for name, line, words in (
+                ("Tower", type_line, text),
+                *((name, line, "") for name, line in others),
+            )
+        }
+        entries, _ = classify.build(
+            deckfile.parse("".join(f"1 {name}\n" for name in cards)), cards, []
+        )
+        note = entries[0]["not_modeled"]
+        faster = bool(note) and not entries[0]["too_cheap"]
+        checks.append(
+            (
+                f"{type_line} with {[name for name, _ in others]}: {note!r}",
+                faster == reached,
+            )
+        )
+    return checks
+
+
 def check_limited_colors() -> int:
     """Checks a land's colors count only if most of the deck can use them.
 
@@ -2224,7 +2277,7 @@ def check_limited_colors() -> int:
                 land["makes"] == wanted and says == (not wanted),
             )
         )
-    return support.tally("limited colors", checks)
+    return support.tally("limited colors", checks + _mana_within_reach())
 
 
 # Made-up cards and what analyze.py --explain must say about each:
