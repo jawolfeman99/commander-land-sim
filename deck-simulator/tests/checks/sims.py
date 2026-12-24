@@ -841,9 +841,33 @@ def check_timing() -> int:
         or {"text": ""}
         for turn in (4.7, 4.9)
     ]
+    # The Second Doctor and Vislor Turlough, who cost 4 each, are both out on
+    # turn 5 at best: 59% by turn 4 isn't late.
+    dues = [
+        bonus_01.QUESTION.verdict_in(
+            {
+                "bonus-01": row
+                | {
+                    "details": row["details"]
+                    | {"costs": costs, "commander": costs[-1], "turn": 4.5}
+                    | {"by_turn": {4: 0.55, 5: 0.9}}
+                }
+            }
+        )
+        or {"title": "", "text": ""}
+        for costs in ([4, 4], [3, 4], [4])
+    ]
     return support.tally(
         "timing",
         [
+            (f"two that cost 4 are due on turn 5: {dues[0]['text']}",
+             dues[0]["title"] == "Your commanders are usually out on time"
+             and "both out" in dues[0]["text"]
+             and "by turn 5 in 90%" in dues[0]["text"]),
+            (f"3 and 4 are due on turn 4: {dues[1]['title']}",
+             dues[1]["title"] == "Your commanders are often out late"),
+            (f"and so is one that costs 4: {dues[2]['title']}",
+             dues[2]["title"] == "Your commander often comes down late"),
             (f"one-color lands are later than perfect ones: {turns}",
              turns[0] + 0.2 < turns[1]),
             (f"colorless lands hold back a one-color deck: {turns}",

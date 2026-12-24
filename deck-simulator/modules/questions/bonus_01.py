@@ -30,7 +30,16 @@ ON_CURVE = 0.6
 LATE_TURNS = 0.5
 
 
-class Details(TypedDict):
+class _Costs(TypedDict, total=False):
+    """What each of your commanders costs, cheapest first.
+
+    Results saved before this was kept don't have it.
+    """
+
+    costs: list[int]
+
+
+class Details(_Costs):
     """When your commander comes down.
 
     Attributes:
@@ -48,6 +57,16 @@ class Details(TypedDict):
     by_turn: dict[int, float]
 
 
+def _due(costs: list[int]) -> int:
+    """Returns the turn your commanders can be out on, with a land each turn.
+
+    That's the turn its cost says, for one. Two are cast one at a time, so two
+    that cost 4 are both out on turn 5.
+    """
+    *cheaper, costliest = costs
+    return max([costliest, *(cost + 1 for cost in cheaper)])
+
+
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck until your commander is out."""
     deck = run.deck
@@ -63,6 +82,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         details=Details(
             colors=deck.get("colors", ""),
             commander=deck["commander"],
+            costs=deck.get("commander_costs") or [deck["commander"]],
             turn=result["cmdr_turn"],
             perfect_turn=perfect["cmdr_turn"],
             by_turn={turn: result[f"cmdr_by_t{turn}"] for turn in (3, 4, 5, 6)},
@@ -82,50 +102,65 @@ def _verdict(
 ) -> advice.Finding:
     """Whether your commander comes down on time.
 
-    That's by the turn its cost says, and about when it does in the benchmark
-    deck. If it would be sooner with perfect lands, the colors are what your
-    commander waits for.
+    That's by the turn it can be (see _due), and about when it does in the
+    benchmark deck. If it would be sooner with perfect lands, the colors are
+    what your commander waits for.
     """
     del margin
-    cost, by_turn = details["commander"], details["by_turn"]
+    costs = details.get("costs") or [details["commander"]]
+    due, by_turn = _due(costs), details["by_turn"]
+    pair = len(costs) > 1
     text = (
-        f"Your {cost}-mana commander comes down on turn "
-        f"{details['turn']:.1f} on average"
-    )
+        f"Your commanders, which cost {' and '.join(map(str, costs))}, are "
+        "both out"
+        if pair
+        else f"Your {costs[0]}-mana commander comes down"
+    ) + f" on turn {details['turn']:.1f} on average"
     if details["colors"]:
         text = (
             f"Counting the colors your lands make, {text[0].lower()}{text[1:]}"
         )
     # The sim tracks a few turns (3 to 6); a cheaper commander is judged by
     # the first of them, a pricier one by its average turn.
-    turn = min((turn for turn in by_turn if turn >= cost), default=None)
+    turn = min((turn for turn in by_turn if turn >= due), default=None)
     if turn is None:
-        late = details["turn"] > cost + LATE_TURNS
-        text += f", later than turn {cost}." if late else "."
+        late = details["turn"] > due + LATE_TURNS
+        text += f", later than turn {due}." if late else "."
     else:
         late = by_turn[turn] < ON_CURVE
         text += f", and by turn {turn} in {by_turn[turn]:.0%} of games."
     timing = your_deck.vital_signs(rows).get("cmdr_turn")
-    fix = " More cheap ramp gets it out sooner."
+    it = "them" if pair else "it"
+    fix = f" More cheap ramp gets {it} out sooner."
     if details["turn"] - details["perfect_turn"] >= advice.SMALL_TURNS:
         fix = (
-            " Lands that make more of your colors get it out sooner, and so "
-            "does cheap ramp."
+            f" Lands that make more of your colors get {it} out sooner, and "
+            "so does cheap ramp."
         )
     if late:
         return advice.finding(
-            advice.LOOK, "Your commander often comes down late", text + fix
+            advice.LOOK,
+            "Your commanders are often out late"
+            if pair
+            else "Your commander often comes down late",
+            text + fix,
         )
     if timing and timing.off:
         turns = timing.yours.value - timing.benchmark
         return advice.finding(
             advice.LOOK,
-            "Your commander comes down later than in the benchmark deck",
+            "Your commanders are out later than in the benchmark deck"
+            if pair
+            else "Your commander comes down later than in the benchmark deck",
             f"{text} With colors left out of both, the benchmark deck gets "
-            f"it out {turns:.1f} turns sooner." + fix,
+            f"{it} out {turns:.1f} turns sooner." + fix,
         )
     return advice.finding(
-        advice.GOOD, "Your commander usually comes down on time", text
+        advice.GOOD,
+        "Your commanders are usually out on time"
+        if pair
+        else "Your commander usually comes down on time",
+        text,
     )
 
 
