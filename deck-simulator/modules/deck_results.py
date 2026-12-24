@@ -25,6 +25,8 @@ from modules import (
 # The report warns you when at least this share of your spells do something
 # the sims don't play: past it, the deck is clearly faster than its numbers.
 MANY = 0.25
+# What the page says beside advice that DeckResults.missed can put off.
+INEXACT = "the sims can't play your commander exactly as it works"
 
 
 @dataclasses.dataclass

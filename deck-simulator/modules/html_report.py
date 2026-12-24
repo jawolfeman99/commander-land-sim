@@ -392,10 +392,7 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
                 "played it to check that it helps."
             )
             if found.missed:
-                text += (
-                    " It may be off, though: the sims don't play everything "
-                    "your commander does."
-                )
+                text += f" It may be off, though: {deck_results.INEXACT}."
     if found.undersold:
         text += (
             "<p><strong>Your deck is faster than this report "

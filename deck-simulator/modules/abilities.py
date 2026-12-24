@@ -79,8 +79,8 @@ class Note(NamedTuple):
 
     Attributes:
         text: What it says, starting with the commander's name.
-        missed: Whether it's about mana or cards the sims miss, so what they
-            say about your lands, ramp and draw may be off.
+        missed: Whether it's about mana or cards the sims miss or guess at,
+            so what they say about your lands, ramp and draw may be off.
     """
 
     text: str
@@ -251,7 +251,7 @@ def card_ability(
             ability["draws"] = 1
         elif counted.kind == "value":
             ability["cast_draw"] = 1
-        found.append(Note(f"{name} {counted.why}"))
+        found.append(Note(f"{name} {counted.why}", missed=counted.guess))
     elif kind == "value":
         ability["cast_draw"] = ability.get("cast_draw", 0) + 1
         found.append(Note(f"{name} draws a card when it's cast"))

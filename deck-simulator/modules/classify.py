@@ -133,8 +133,9 @@ class Profile(_Counts, total=False):
         commander_ability: What they do once cast.
         commander_ability_notes: The same in words, for the report, with
             what they do that the sims don't play.
-        commander_missed: The notes about mana or cards the sims miss, which
-            can put their plan off. Only there if there are any.
+        commander_missed: The notes about mana or cards the sims miss or
+            guess at, which can put their plan off. Only there if there are
+            any.
         commander_sink: Whether one has an ability to spend a lot of mana on
             (abilities.mana_sink), which the sims never do. Only there if so.
         colors: Your colors (the commanders' color identity), such as "GU".

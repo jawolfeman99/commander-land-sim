@@ -183,9 +183,8 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     if not found.missed:
         return []
     return [
-        '<p class="note">Your commander does things the sims don\'t '
-        'play (see <a href="#checks">Card checks</a>), so this may '
-        "be off too.</p>"
+        f'<p class="note">This may be off too: {deck_results.INEXACT} '
+        '(see <a href="#checks">Card checks</a>).</p>'
     ]
 
 

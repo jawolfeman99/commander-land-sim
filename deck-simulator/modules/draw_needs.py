@@ -537,10 +537,13 @@ class Counted(NamedTuple):
         kind: "engine" for a card each turn, "value" for one card when it's
             cast, "spell" for none.
         why: What it draws and how it's counted, to follow its name.
+        guess: Whether that's a guess: what it draws depends on what no sim
+            plays (see unseen).
     """
 
     kind: str
     why: str
+    guess: bool = False
 
 
 def as_commander(
@@ -581,6 +584,7 @@ def as_commander(
             "engine",
             f"{each_turn} (a guess: what it really draws depends on "
             f"{depends_on})",
+            guess=True,
         )
     return Counted("engine", each_turn)
 

@@ -888,7 +888,7 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
          warned.index(title) < warned.index('<ol class="plan">')),
         ("the short answer and the ramp section say it too",
          "It may be off, though" in page.text
-         and "so this may be off too" in page.text),
+         and "This may be off too" in page.text),
         ("no warning without a plan",
          title not in build(no_plan, commander_missed=[note])),
         ("a commander that uses spare mana wants fewer big spells",

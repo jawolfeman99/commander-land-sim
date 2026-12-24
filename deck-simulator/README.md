@@ -136,8 +136,10 @@ Your commander keeps working once it's cast. A commander that draws (Selvala, Ex
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
 enters draws once. One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
 single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three all
-game, not one a turn. "Your commander in the sims" in the report says what it counted. In the videos the commander did
-nothing once cast; `--no-commander-ability` plays it that way. A draw that costs mana every time (Kenrith) isn't counted.
+game, not one a turn. One that draws from combat or your opponents (Tovolar, Dire Overlord) counts as a card each turn,
+which is a guess, so the plan says it may be off. "Your commander in the sims" in the report says what it counted. In
+the videos the commander did nothing once cast; `--no-commander-ability` plays it that way. A draw that costs mana every
+time (Kenrith) isn't counted.
 
 The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot
 of mana, like Captain Benjamin Sisko's 7: the sims never use it, so they see mana with nothing to spend it on and may

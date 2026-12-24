@@ -1279,10 +1279,15 @@ def _fed_commanders() -> list[tuple[str, bool]]:
             else:
                 continue
             notes = "; ".join(deck["commander_ability_notes"])
+            # Tovolar's plan rested on a guess, and didn't say so.
+            warned = bool(deck.get("commander_missed"))
             checks.append(
                 (
-                    f"{label}{' from a Background' * given}: {own}, {notes}",
-                    own == ability and said in notes,
+                    f"{label}{' from a Background' * given}: {own}, {notes}, "
+                    f"warned: {warned}",
+                    own == ability
+                    and said in notes
+                    and warned == ("a guess" in notes),
                 )
             )
     return checks

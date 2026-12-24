@@ -70,9 +70,9 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    `--as`. Each module uses only those before it in `classify.py`'s list, so a fix to one kind of card stays in its
    file. `build` sorts the cards one by one, then settles the few that depend on the rest of the deck (a land that needs
    two basics or whose colors pay only for Vehicles, a draw engine or a commander that needs Vehicles). What a card or
-   commander does that the sims don't play is said in a note, and a note about mana or cards a commander makes puts a
-   warning on the plan. A rule the code can't read is reported and its check skipped, never guessed. A deck of another
-   size is scaled to 99 cards; one under 60 is sorted, but not played.
+   commander does that the sims don't play is said in a note, and a note about mana or cards a commander makes, or that
+   its draw is a guess, puts a warning on the plan. A rule the code can't read is reported and its check skipped, never
+   guessed. A deck of another size is scaled to 99 cards; one under 60 is sorted, but not played.
 6. **Running the sims** (`run_sims.py`). It asks every question in the list in `questions/__init__.py` and makes a row
    of each answer. A question is one file in `questions/`, with all there is to it: how it turns the deck's counts into
    its sim's settings, the numbers it saves, its verdict, its tables and its part of the report. The first five play the
