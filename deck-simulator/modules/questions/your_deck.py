@@ -35,11 +35,13 @@ class Details(TypedDict):
         yours: How your deck plays.
         typical: How the typical deck plays.
         typical_deck: What the typical deck is made of.
+        causes: What makes yours faster or bigger (mana_budget.causes).
     """
 
     yours: sim_rows.GameStats
     typical: sim_rows.GameStats
     typical_deck: whole_deck.TypicalDeck
+    causes: list[str]
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
@@ -67,7 +69,14 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         ),
         value=yours["spent_t1_t8"] - typical["spent_t1_t8"],
         value_label="mana spent T1-8, your deck minus the typical deck",
-        details=Details(yours=yours, typical=typical, typical_deck=deck),
+        details=Details(
+            yours=yours,
+            typical=typical,
+            typical_deck=deck,
+            causes=mana_budget.causes(
+                run.deck, deck, mana_budget.lean(yours, typical)
+            ),
+        ),
         question=f"Your whole deck, next to the videos' typical deck "
         f"({deck['lands']} lands, {deck['ramp']} ramp, {deck['draw']} draw)",
     )
@@ -104,16 +113,17 @@ def _verdict(
     return advice.finding(
         advice.LOOK,
         "Your deck gets less done early than the benchmark deck",
-        f"It spends {spent}. {_why_less(yours, typical)}{commander}",
+        f"It spends {spent}. {_why_less(details)}{commander}",
     )
 
 
-def _why_less(yours: sim_rows.GameStats, typical: sim_rows.GameStats) -> str:
+def _why_less(details: Details) -> str:
     """Says why a deck spends less mana early, and what helps.
 
-    A big deck waits for its mana; a fast one casts as many spells, but they
-    cost less.
+    A big deck waits for its mana; a fast one has less to spend it on, with
+    its cheap spells or its many lands.
     """
+    yours, typical = details["yours"], details["typical"]
     lean = mana_budget.lean(yours, typical)
     if lean in ("big", "bit big"):
         words = (
@@ -133,17 +143,19 @@ def _why_less(yours: sim_rows.GameStats, typical: sim_rows.GameStats) -> str:
         return words + (
             "The lands, ramp and swap results below show what speeds it up."
         )
-    cheaper = (
-        "A spell counts its cost, so a deck of cheaper spells spends less "
-        "even when it casts as many. "
-        if lean in ("fast", "bit fast")
-        else ""
-    )
-    return cheaper + (
-        "If your hand often runs out (see the empty-hand chart), more card "
-        "draw helps; if not, the lands, ramp and swap results below show "
-        "what does."
-    )
+    words = ""
+    if details["causes"]:
+        words = (
+            f"It has {wording.join_words(details['causes'])}, which leaves "
+            "you less to spend your mana on. "
+        )
+    if mana_budget.runs_out_more(yours, typical):
+        return (
+            f"{words}{mana_budget.hand_words(yours, typical)} More card draw "
+            "helps, and the lands, ramp and swap results below show what else "
+            "does."
+        )
+    return f"{words}The lands, ramp and swap results below show what helps."
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:
@@ -262,16 +274,12 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         f"mana covers {mana_budget.covered(benchmark):.0%}. "
         f"{mana_budget.hand_words(yours, benchmark)}</p>",
     ]
-    if side != "even":
-        faster = side in ("fast", "bit fast")
-        causes = mana_budget.causes(
-            found.profile, details["typical_deck"], faster
+    if details["causes"]:
+        parts.append(
+            f"<p>What makes it "
+            f"{'fast' if side in mana_budget.FASTER else 'big'}, next to the "
+            f"benchmark deck: {wording.join_words(details['causes'])}.</p>"
         )
-        if causes:
-            parts.append(
-                f"<p>What makes it {'fast' if faster else 'big'}, next to the "
-                f"benchmark deck: {wording.join_words(causes)}.</p>"
-            )
     if found.undersold:
         parts.append(
             f"<p>{html.escape(found.undersold)} So in real games you can pay "

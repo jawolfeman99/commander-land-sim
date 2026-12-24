@@ -29,6 +29,7 @@ EVEN = 0.05
 CLEAR = 0.15
 # The scale's usual ends: real decks fall between 70% and 140%.
 SPAN = (0.6, 1.4)
+FASTER: tuple[Lean, ...] = ("fast", "bit fast")
 LEAN_WORDS: dict[Lean, str] = {
     "fast": "Your deck is fast",
     "bit fast": "Your deck is a little on the fast side",
@@ -66,6 +67,14 @@ def caught_up(stats: sim_rows.GameStats) -> int | None:
     return None
 
 
+def runs_out_more(
+    yours: sim_rows.GameStats, benchmark: sim_rows.GameStats
+) -> bool:
+    """Tells whether your hand runs out more often than the benchmark deck's."""
+    empty = health.sign_for("empty_t8")
+    return yours["empty_t8"] - benchmark["empty_t8"] >= empty.notice
+
+
 def hand_words(yours: sim_rows.GameStats, benchmark: sim_rows.GameStats) -> str:
     """Says how often your hand runs out, and whether the budget is why."""
     empty = health.sign_for("empty_t8")
@@ -75,9 +84,9 @@ def hand_words(yours: sim_rows.GameStats, benchmark: sim_rows.GameStats) -> str:
         f"benchmark deck's: {health.show(empty, theirs)})"
     )
     gap = covered(yours) - covered(benchmark)
-    if gap >= EVEN and mine - theirs >= empty.notice:
+    if gap >= EVEN and runs_out_more(yours, benchmark):
         return f"That's why your hand runs out more often: it's {often}."
-    if gap <= -EVEN and theirs - mine >= empty.notice:
+    if gap <= -EVEN and runs_out_more(benchmark, yours):
         return f"That's why your hand runs out less often: it's {often}."
     return f"Your hand is {often}."
 
@@ -104,18 +113,22 @@ class _Cause:
 
 
 def causes(
-    profile: classify.Profile, benchmark: whole_deck.TypicalDeck, faster: bool
+    profile: classify.Profile, benchmark: whole_deck.TypicalDeck, leans: Lean
 ) -> list[str]:
     """Says what makes a deck faster, or bigger, than the benchmark deck.
 
     Args:
         profile: The deck's counts.
         benchmark: The benchmark deck's.
-        faster: Which way to look: only what pushes the deck that way counts.
+        leans: Which way it leans: only what pushes it that way counts.
 
     Returns:
-        Such as ["cheaper spells (2.8 mana on average, to 3.2)"].
+        Such as ["cheaper spells (2.8 mana on average, to 3.2)"]. Nothing for
+        a deck that's like the benchmark deck.
     """
+    if leans == "even":
+        return []
+    faster = leans in FASTER
     found = [
         _Cause(
             False,

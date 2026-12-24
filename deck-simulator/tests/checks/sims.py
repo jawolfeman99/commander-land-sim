@@ -1263,36 +1263,59 @@ def check_mana_budget() -> int:
             (f"{had} mana for 40, empty {empty:.0%}: {said}", words in said),
         ]  # fmt: skip
     # Why a deck gets less done early: the reason has to fit the deck.
-    cheap_words, big_words = "a deck of cheaper spells", "wait longer to cast"
-    for had, wanted, unwanted in (
-        (50, cheap_words, big_words),
-        (30, big_words, cheap_words),
+    # Fifty lands of 3-mana spells were called "a deck of cheaper spells".
+    typical = whole_deck.TYPICAL
+    landy = support.deck_profile(avg=3.2, lands=50, ramp=8, draw=10)
+    cheap = support.deck_profile(avg=2.8, lands=36, ramp=11, draw=6)
+    more_lands, big_words = (
+        "It has more lands (50 to 36), which leaves",
+        "wait longer to cast",
+    )
+    more_draw = "More card draw helps"
+    for counts, had, empty, said_so, not_said in (
+        (
+            landy,
+            50,
+            0.6,
+            [more_lands, more_draw, "60%"],
+            ["cheaper", big_words],
+        ),
+        (landy, 50, 0.4, [more_lands], ["cheaper", more_draw]),
+        (cheap, 50, 0.4, ["cheaper spells (2.8"], [big_words]),
+        (landy, 40, 0.6, [more_draw, "60%"], ["more lands", big_words]),
+        (landy, 30, 0.4, [big_words], [more_lands, more_draw]),
     ):
-        slow = budget_stats(40, had, 0.4) | {"spent_t1_t8": 2.0}
+        slow = budget_stats(40, had, empty) | {"spent_t1_t8": 2.0}
         details = your_deck.Details(
-            yours=slow, typical=middle, typical_deck=whole_deck.TYPICAL
+            yours=slow,
+            typical=middle,
+            typical_deck=typical,
+            causes=mana_budget.causes(
+                counts, typical, mana_budget.lean(slow, middle)
+            ),
         )
         verdict = your_deck.QUESTION.verdict
         said = verdict(details, 0.1, {})["text"] if verdict else ""
         checks.append(
             (
                 f"{had} mana for 40, less done early: {said}",
-                wanted in said and unwanted not in said,
+                all(words in said for words in said_so)
+                and not any(words in said for words in not_said),
             )
         )
-    typical = whole_deck.TYPICAL
-    cheap = support.deck_profile(avg=2.8, lands=36, ramp=11, draw=6)
     pricey = support.deck_profile(avg=3.9, lands=34, ramp=4, draw=6)
     checks += [
         ("what makes a cheap deck fast",
-         mana_budget.causes(cheap, typical, faster=True) == [
+         mana_budget.causes(cheap, typical, "fast") == [
              "cheaper spells (2.8 mana on average, to 3.2)",
              "more ramp (11 cards to 8)",
              "less card draw (6 cards to 10)"]),
         ("nothing makes it big",
-         mana_budget.causes(cheap, typical, faster=False) == []),
+         mana_budget.causes(cheap, typical, "big") == []),
+        ("nor does anything make it average",
+         mana_budget.causes(cheap, typical, "even") == []),
         ("what makes a pricey deck big, not its few draw spells",
-         mana_budget.causes(pricey, typical, faster=False) == [
+         mana_budget.causes(pricey, typical, "big") == [
              "pricier spells (3.9 mana on average, to 3.2)",
              "fewer lands (34 to 36)",
              "less ramp (4 cards to 8)"]),
