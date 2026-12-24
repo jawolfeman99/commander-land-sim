@@ -18,6 +18,10 @@ from modules import card_types, cardtext, scryfall
 
 Card = scryfall.Card
 
+# Why a card like Bala Ged Recovery (a spell, or a land that enters tapped) is
+# sorted as a land; its entry's "why" starts with it.
+SPELL_LAND = "spell // land, counted as a land"
+
 
 def free_land_search(text: str) -> bool:
     """Tells whether a land finds another land for no mana.
@@ -112,7 +116,7 @@ def sort_land(
         and "Land" in type_line.split(" // ")[-1]
     ):
         is_land = True
-        two_sided = "spell // land, counted as a land"
+        two_sided = SPELL_LAND
     if is_land and not (
         cardtext.MANA_ABILITY.search(text)
         or free_land_search(text)
@@ -140,6 +144,15 @@ def sort_land(
             why=two_sided or why,
         )
     return None
+
+
+def spell_lands(entries: list[cardtext.Entry]) -> list[cardtext.Entry]:
+    """Returns the lands that are a spell on their other side."""
+    return [
+        entry
+        for entry in entries
+        if entry.get("why", "").startswith(SPELL_LAND)
+    ]
 
 
 def tap_for_few_basics(

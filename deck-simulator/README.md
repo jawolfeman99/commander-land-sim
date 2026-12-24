@@ -192,7 +192,8 @@ fetched from Scryfall and refreshed daily, so bans, unbans and Game Changer chan
 (`--refresh-lists` fetches them right away). How many Game Changers each bracket allows is written in the code, and the
 report says so once those rules are half a year old.
 
-The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. Rituals (Dark Ritual), Treasure makers
+The sims know lands, Sol Ring, mana rocks, mana creatures and land ramp. A spell that's a land on its other side (Bala
+Ged Recovery) counts as a land, and the report's Lands section names yours. Rituals (Dark Ritual), Treasure makers
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
 the numbers show. Cards that bring lands (Life from the Loam) or creatures (Animate Dead) back from the

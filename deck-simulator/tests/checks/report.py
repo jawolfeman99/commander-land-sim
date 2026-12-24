@@ -13,6 +13,7 @@ from unittest import mock
 from modules import (
     advice,
     card_changes,
+    cardsort,
     charts,
     classify,
     deck_results,
@@ -556,6 +557,7 @@ def check_report() -> int:
     checks += _widest_signs()
     checks += _one_answer(played)
     checks += _too_few_lands()
+    checks += _land_count(played)
     checks += _commander_note(played)
     checks += _new_question(played)
     plan_page, no_plan_page = (build([plan_row(worth)]) for worth in (0.3, 9.0))
@@ -1238,6 +1240,46 @@ def _too_few_lands() -> list[tuple[str, bool]]:
             f"more lands that spend more mana are worth a try: {more['title']}",
             more["title"] == "Try 35 lands instead of 32",
         ),
+    ]
+
+
+def _land_count(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks what a deck with enough lands is told about them.
+
+    Tovolar, Dire Overlord's report said 38 lands "looks right" and then to
+    cut two, and never that three of them are spells too.
+    """
+    by_lands = {lands: support.game_stats(26.6) for lands in (37, 38, 39)}
+    details = {"lands": 38, "best": 38, "cost": 2, "by_lands": by_lands}
+    rows = [
+        row if row["folder"] != "land-sweep" else sim_row("land-sweep", details)
+        for row in played
+    ]
+    verdict = questions.QUESTIONS["land-sweep"].verdict_in(
+        {row["folder"]: row for row in rows if row["folder"] == "land-sweep"}
+    )
+    assert verdict is not None
+    card = support.read_json(support.CARDS)["Bala Ged Recovery"]
+    entry = cardsort.classify_card(card) | {
+        "name": card["name"],
+        "qty": 1,
+        "mv": 3,
+    }
+
+    def page(*more: classify.Entry) -> str:
+        """Returns the words of a report on a deck with these lands too."""
+        found = dataclasses.replace(found_with(rows), entries=[*ENTRIES, *more])
+        return Page(html_report.build(found)).text
+
+    said = "of your lands is a spell on the other side"
+    return [
+        (
+            f"a plan may still swap a land: {verdict['text']}",
+            verdict["status"] == advice.GOOD
+            and "room to swap a land or two" in verdict["text"],
+        ),
+        ("a spell on a land's other side is named", said in page(entry)),
+        ("no other land is", said not in page()),
     ]
 
 

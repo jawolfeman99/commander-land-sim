@@ -5,15 +5,18 @@ most common cost (the cheapest, on a tie). The value is how much more mana the
 best land count spends by turn 8 than yours.
 """
 
+import html
 from typing import TypedDict
 
 from modules import (
     advice,
     card_changes,
+    cardtext,
     charts,
     classify,
     deck_results,
     health,
+    land_cards,
     question,
     sim_rows,
     sim_run,
@@ -131,9 +134,11 @@ def _verdict(
     if not clear:
         return advice.finding(
             advice.GOOD,
-            f"Your land count ({lands}) looks right",
-            "Playing up to 3 lands more or fewer barely changes how much "
-            "you get to cast in your first 8 turns.",
+            f"Your land count ({lands}) works",
+            f"Playing up to {SWEEP} lands more or fewer barely changes how "
+            "much you get to cast in your first 8 turns. So there's room to "
+            "swap a land or two for something your deck needs more, if the "
+            "plan finds one.",
         )
     count = abs(best - lands)
     one, many = card_changes.spells_of(cost)
@@ -199,7 +204,6 @@ def _tables(details: Details) -> list[sim_tables.Table]:
 
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """What each land count does to your mana and your bad starts."""
-    del found
     counts = sorted(details["by_lands"])
     results = [details["by_lands"][count] for count in counts]
     labels = [
@@ -212,6 +216,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         f"{counts[-1]} lands. Each land added or cut swaps with one of "
         f"your {card_changes.spells_of(details['cost'])[1]}, your most common "
         "cost.</p>",
+        *_spell_lands(found),
         '<div class="charts2"><div>',
         "<h3>Mana spent by turn 8</h3>",
         charts.bars(
@@ -240,6 +245,21 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         "you draw lands instead of spells. A good count spends about the "
         "most mana without getting you stuck.</p>",
         *map(charts.number_table, _tables(details)),
+    ]
+
+
+def _spell_lands(found: deck_results.DeckResults) -> list[str]:
+    """Says which lands are spells too, or nothing if there are none."""
+    both = land_cards.spell_lands(found.entries)
+    if not both:
+        return []
+    names = html.escape(wording.join_words([*map(cardtext.called, both)]))
+    count = sum(entry["qty"] for entry in both)
+    return [
+        f'<p class="note">{count} of your lands '
+        f"{'is a spell' if count == 1 else 'are spells'} on the other side: "
+        f"{names}. The sims only play the land side, so each time you'd cast "
+        "the spell instead, you have one land fewer than they show.</p>"
     ]
 
 
