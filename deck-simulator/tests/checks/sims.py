@@ -685,8 +685,9 @@ def check_fixing() -> int:
     cards = {
         "{2}{G}{G}": ["G", "G"],
         "{1}{W/U}": ["WU"],
-        "{2/W}{G/P}": ["G"],
-        "{X}{G/U/P}": ["GU"],
+        "{2/W}{G}": ["G"],
+        # Phyrexian mana is paid with life, so it needs no color.
+        "{2}{B/P}{G/U/P}": [],
         "{5}": [],
     }
     checks = [

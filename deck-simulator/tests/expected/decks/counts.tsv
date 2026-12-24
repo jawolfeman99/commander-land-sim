@@ -10,10 +10,10 @@ all_cards_finds	engine	2
 all_cards_finds	pips	1
 all_cards_finds	ramp	2
 all_cards_finds	rocks	1
-atraxa_arena	avg	2.981818181818182
+atraxa_arena	avg	2.963636363636364
 atraxa_arena	cantrip	2
 atraxa_arena	cards	99
-atraxa_arena	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.03333333333333333}
+atraxa_arena	colorless	{"draw": 0.08333333333333333, "ramp": 0.0, "spell": 0.03333333333333333}
 atraxa_arena	colors	WUBG
 atraxa_arena	commander	4
 atraxa_arena	cult	2
@@ -22,7 +22,7 @@ atraxa_arena	dorks	4
 atraxa_arena	draw	12
 atraxa_arena	draw2	3
 atraxa_arena	draw3	1
-atraxa_arena	draw_colors	{"B": 3, "G": 3, "U": 7, "W": 1}
+atraxa_arena	draw_colors	{"B": 3, "G": 3, "U": 6, "W": 1}
 atraxa_arena	engine	4
 atraxa_arena	fetches	7
 atraxa_arena	growth	2
@@ -33,7 +33,7 @@ atraxa_arena	ramp	13
 atraxa_arena	ramp_colors	{"B": 0, "G": 9, "U": 0, "W": 0}
 atraxa_arena	rocks	4
 atraxa_arena	sol	1
-atraxa_arena	spell_colors	{"B": 5, "G": 28, "U": 15, "W": 8}
+atraxa_arena	spell_colors	{"B": 5, "G": 28, "U": 14, "W": 8}
 atraxa_arena	tapped	8
 atraxa_arena	untapped_fetches	5
 atraxa_arena	value	2
@@ -848,7 +848,7 @@ rulebreaker_unluckiest	lands	30
 rulebreaker_unluckiest	pips	1
 rulebreaker_unluckiest	ramp_colors	{"R": 0}
 rulebreaker_unluckiest	spell_colors	{"R": 1}
-rulebreaker_valko	avg	5.444444444444445
+rulebreaker_valko	avg	5.333333333333333
 rulebreaker_valko	cantrip	1
 rulebreaker_valko	cards	39
 rulebreaker_valko	colorless	{"draw": 0.5, "ramp": 0.0, "spell": 0.6}
@@ -863,25 +863,26 @@ rulebreaker_valko	lands	30
 rulebreaker_valko	pips	1
 rulebreaker_valko	ramp_colors	{"B": 0}
 rulebreaker_valko	spell_colors	{"B": 4}
-rulebreaker_whtz_250	avg	2.513333333333333
+rulebreaker_whtz_250	avg	2.493333333333333
 rulebreaker_whtz_250	cantrip	3
 rulebreaker_whtz_250	cards	99
-rulebreaker_whtz_250	colorless	{"draw": 0.25, "ramp": 1.0, "spell": 0.36893203883495146}
+rulebreaker_whtz_250	colorless	{"draw": 0.2916666666666667, "ramp": 1.0, "spell": 0.3883495145631068}
 rulebreaker_whtz_250	colors	WU
 rulebreaker_whtz_250	commander	3
-rulebreaker_whtz_250	curve	{"1": 10, "2": 10, "3": 11, "4": 7, "5": 2, "6": 1}
+rulebreaker_whtz_250	curve	{"1": 10, "2": 10, "3": 11, "4": 6, "5": 2, "6": 1}
+rulebreaker_whtz_250	dorks	1
 rulebreaker_whtz_250	draw	9
-rulebreaker_whtz_250	draw_colors	{"U": 14, "W": 4}
+rulebreaker_whtz_250	draw_colors	{"U": 13, "W": 4}
 rulebreaker_whtz_250	engine	6
 rulebreaker_whtz_250	fitted_from	250
 rulebreaker_whtz_250	land_colors	{"U": 50, "W": 50}
 rulebreaker_whtz_250	lands	40
 rulebreaker_whtz_250	pips	2
-rulebreaker_whtz_250	ramp	9
+rulebreaker_whtz_250	ramp	10
 rulebreaker_whtz_250	ramp_colors	{"U": 0, "W": 0}
 rulebreaker_whtz_250	rocks	8
 rulebreaker_whtz_250	sol	1
-rulebreaker_whtz_250	spell_colors	{"U": 46, "W": 39}
+rulebreaker_whtz_250	spell_colors	{"U": 43, "W": 39}
 selvala_parley	avg	3.693548387096774
 selvala_parley	cards	99
 selvala_parley	colorless	{"draw": 0.2, "ramp": 0.0, "spell": 0.0}

@@ -116,6 +116,10 @@ How cards are sorted (the sims only know these kinds):
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3, Spree adds its cheapest choice, and Prototype is cast at its smaller cost; `spell 6` sets it) |
 
+A card with Phyrexian mana in its cost is paid for with 2 life for each of those symbols, whatever kind it is, and so is
+your commander: Dismember ({1}{B/P}{B/P}) costs 1 mana, and K'rrik, Son of Yawgmoth 4, not 7. The report says how much
+life each takes.
+
 - `--games 3000` for a quick look, `--games 10000` for half the wait and nearly the same answers (the default is
   20,000), `--sims ramp tapped curve` to run only some
 - `--commander "Name"` if it doesn't find your commander (one deck at a time), `--sort-only` to check the sorting first

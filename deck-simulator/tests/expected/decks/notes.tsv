@@ -15,7 +15,7 @@ atraxa_arena	Simic Growth Chamber	land that makes 2 or more mana, played as 1 ma
 atraxa_arena	Smothering Tithe	makes Treasure, played as a plain spell
 atraxa_arena	Tamiyo, Field Researcher	can get cards into play for free, which the sims don't play, played as card draw only
 atraxa_arena	Teferi, Temporal Archmage	costs 6, played as a 3-mana card that draws an extra card every turn
-atraxa_arena	Tezzeret's Gambit	costs 4, played as a 2-mana spell that draws two
+atraxa_arena	Tezzeret's Gambit	costs 3, and takes 2 life for part of its cost, played as a 2-mana spell that draws two
 banned_and_game_changers	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 banned_and_game_changers	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 banned_and_game_changers	Black Lotus	makes mana in a way the sims don't play, played as a plain spell
@@ -354,6 +354,7 @@ planeswalkers	Tevesh Szat, Doom of Fools	costs 5, played as a 3-mana card that d
 planeswalkers	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
 rulebreaker_everforger	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
 rulebreaker_seluma	Tariel, Reckoner of Souls	can get cards into play for free, which the sims don't play, played as a plain spell
+rulebreaker_valko	Gitaxian Probe	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_valko	Griselbrand	costs 8, played as a 3-mana card that draws an extra card every turn
 rulebreaker_valko	Jin-Gitaxias, Core Augur	costs 10, played as a 3-mana card that draws an extra card every turn
 rulebreaker_valko	Yawgmoth's Bargain	costs 6, played as a 3-mana card that draws an extra card every turn
@@ -375,6 +376,7 @@ rulebreaker_whtz_250	Emerald Medallion	makes spells cheaper, played as a plain s
 rulebreaker_whtz_250	Etherium Sculptor	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Foundry Inspector	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Gitaxian Probe	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_whtz_250	Hedron Archive	costs 4 and adds 2, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Herald's Horn	makes spells cheaper, played as card draw only
 rulebreaker_whtz_250	Jet Medallion	makes spells cheaper, played as a plain spell
@@ -382,12 +384,14 @@ rulebreaker_whtz_250	Kindred Discovery	costs 5, played as a 3-mana card that dra
 rulebreaker_whtz_250	Lotus Petal	makes mana in a way the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Mana Drain	makes mana in a way the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Mana Vault	makes mana in a way the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Mental Misstep	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_whtz_250	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
 rulebreaker_whtz_250	Ornithopter of Paradise	costs 2 and adds 1, played as a 1-mana creature that adds 1
 rulebreaker_whtz_250	Patchwork Banner	costs 3 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Pearl Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Phyrexian Altar	makes mana in a way the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Phyrexian Metamorph	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_whtz_250	Relic of Legends	costs 3 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Reprieve	costs 2, played as a 1-mana spell that draws a card
 rulebreaker_whtz_250	Ruby Medallion	makes spells cheaper, played as a plain spell

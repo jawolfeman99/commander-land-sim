@@ -121,7 +121,8 @@ def commander_ability(
         return {}, []
     if len(cards) < 2:
         own, found = card_ability(cards[0], deck)
-        return as_answer(own), found or _unplayed(cards[0])
+        said = found or _unplayed(cards[0])
+        return as_answer(own), _paid_with_life(cards) + said
     costlier, cheaper = cards[0], cards[1]
     # Said with the commander first and its Background second.
     first, second = (
@@ -150,11 +151,24 @@ def commander_ability(
         'mana); "commander '
         'on turn" is the turn both are out'
     )
-    found = [*first_notes, *second_notes, both_out, *together_notes]
+    found = _paid_with_life([first, second])
+    found += [*first_notes, *second_notes, both_out, *together_notes]
     for card, own_notes in ((first, first_notes), (second, second_notes)):
         if not own_notes and card["name"] not in about:
             found += _unplayed(card)
     return ability, found
+
+
+def _paid_with_life(cards: list[Card]) -> list[Note]:
+    """Says which commanders you pay life for, in place of Phyrexian mana."""
+    return [
+        Note(
+            f"{card['name']} is cast for {cardtext.least_mana(card)} mana and "
+            f"{life} life ({cardtext.LIFE_EACH} for each Phyrexian mana symbol)"
+        )
+        for card in cards
+        if (life := cardtext.life_paid(card))
+    ]
 
 
 # Lines of rules text that are only keywords, however they're punctuated:

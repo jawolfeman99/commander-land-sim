@@ -478,6 +478,7 @@ Dining Room	land tapped			RG
 Dire Mimic	spell	makes mana in a way the sims don't play, played as a plain spell		
 Disciple of Freyalise // Garden of Freyalise	land			G
 Dismal Backwater	land tapped			UB
+Dismember	spell	takes 4 life for part of its cost, played as if the life were free		
 Distant Melody	draw3				how many it counts ("a card for each permanent you control of that type")
 Doc Aurlock, Grizzled Genius	spell	makes spells cheaper, played as a plain spell	commander	
 Domri, Anarch of Bolas	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -730,7 +731,7 @@ Gilt-Leaf Palace	land			BG
 Gingerbread Cabin	land			G
 Gisela, Blade of Goldnight	spell		commander	
 Gishath, Sun's Avatar	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
-Gitaxian Probe	cantrip			
+Gitaxian Probe	cantrip	takes 2 life for part of its cost, played as if the life were free		
 Glacial Floodplain	land tapped			WU
 Glacial Fortress	land			WU
 Glasspool Mimic // Glasspool Shore	land tapped			U
@@ -975,7 +976,7 @@ Jurati, Cordial Queen	spell		commander
 Juri, Master of the Revue	spell		commander	
 Jwar Isle Refuge	land tapped			UB
 Jwari Disruption // Jwari Ruins	land tapped			U
-K'rrik, Son of Yawgmoth	spell	makes spells cheaper, played as a plain spell	commander	
+K'rrik, Son of Yawgmoth	spell	makes spells cheaper, and takes 6 life for part of its cost, played as a plain spell	commander	
 Kabira Crossroads	land tapped			W
 Kabira Takedown // Kabira Plateau	land tapped			W
 Kaervek the Merciless	spell		commander	
@@ -1155,6 +1156,7 @@ Memorial to Genius	land tapped			U
 Memorial to Glory	land tapped			W
 Memorial to Unity	land tapped			G
 Memorial to War	land tapped			R
+Mental Misstep	spell	takes 2 life for part of its cost, played as if the life were free		
 Mentor of the Meek	engine				another creature you control with power 2 or less enters
 Mercadian Bazaar	land tapped	land that makes more mana as the game goes on, played as 1 mana		R
 Meren of Clan Nel Toth	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
@@ -1286,6 +1288,7 @@ Nomad Stadium	land			W
 North Pole Gates	land tapped			WU
 Northampton Farm	land			C
 Novijen, Heart of Progress	land			C
+Noxious Revival	spell	takes 2 life for part of its cost, played as if the life were free		
 Nurturing Peatland	land			BG
 Nykthos, Shrine to Nyx	land	land that makes more mana as the game goes on, played as 1 mana		WUBRG
 Nyx Lotus	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
@@ -1369,6 +1372,7 @@ Phyrexian Altar	spell	makes mana in a way the sims don't play, played as a plain
 Phyrexian Arena	engine			
 Phyrexian Atlas	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Phyrexian Lens	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Phyrexian Metamorph	spell	takes 2 life for part of its cost, played as if the life were free		
 Phyrexian Tower	land	land that makes 2 or more mana, played as 1 mana		B
 Pia, Aether Ascetic	spell		commander	
 Pictures of Spider-Man	spell	makes Treasure, played as a plain spell		
@@ -1948,7 +1952,7 @@ Terramorphic Expanse	land tapped fetch			WUBRG
 Terrasymbiosis	engine			
 Teval, the Balanced Scale	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Teysa Karlov	spell		commander	
-Tezzeret's Gambit	draw2	costs 4, played as a 2-mana spell that draws two		
+Tezzeret's Gambit	draw2	costs 3, and takes 2 life for part of its cost, played as a 2-mana spell that draws two		
 Thalakos Lowlands	land			WU
 Thalia and The Gitrog Monster	engine	plays extra lands, which the sims don't, played as card draw only	commander		combat
 Thalia, Heretic Cathar	spell		commander	
@@ -2204,7 +2208,7 @@ Volrath's Stronghold	land			C
 Vorel of the Hull Clade	spell		commander	
 Vorinclex, Monstrous Raider	spell		commander	
 Vraska Joins Up	engine				combat
-Vraska, Betrayal's Sting	engine	makes mana in a way the sims don't play, played as card draw only		
+Vraska, Betrayal's Sting	engine	makes mana in a way the sims don't play, and takes 2 life for part of its cost, played as card draw only		
 Vraska, Soul of Stone	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Vulcan	land tapped			WU
 Vulshok Factory	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		

@@ -382,8 +382,13 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
     # Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands and Animate
     # Dead's or Howlpack Piper's 8-mana creature do what the plan is after,
     # though the sims play them as plain spells.
-    helpers = [entry for entry in spells if entry.get("not_modeled")]
-    plain = [entry for entry in spells if not entry.get("not_modeled")]
+    # Not a note about what the card costs you (Dismember's life).
+    helpers = [
+        entry
+        for entry in spells
+        if entry.get("not_modeled") and not entry.get("too_cheap")
+    ]
+    plain = [entry for entry in spells if entry not in helpers]
     if not plain:
         plain, helpers = helpers, []
     some = (

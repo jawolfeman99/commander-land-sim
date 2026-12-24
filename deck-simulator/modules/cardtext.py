@@ -383,9 +383,24 @@ def cost_value(mana_cost: str | None) -> int:
     return total
 
 
-# A colored mana symbol: {G}, hybrid ({G/U}) or Phyrexian ({G/P}). Not {2/W},
-# which any two mana pay for.
-COLORED_SYMBOL = re.compile(r"\{([WUBRG])(?:/([WUBRG]))?(?:/P)?\}")
+# A colored mana symbol you need a color for: {G} or hybrid ({G/U}). Not
+# {2/W}, which any two mana pay for, or a Phyrexian one, paid with life.
+COLORED_SYMBOL = re.compile(r"\{([WUBRG])(?:/([WUBRG]))?\}")
+
+
+# A Phyrexian mana symbol, {B/P} or {G/U/P}: 2 life pays for it.
+PHYREXIAN_SYMBOL = re.compile(r"\{[WUBRG](?:/[WUBRG])?/P\}")
+LIFE_EACH = 2
+
+
+def mana_to_pay(mana_cost: str | None) -> int:
+    """Returns how much mana a printed cost takes, with life for the rest.
+
+    {1}{B/P}{B/P} (Dismember) is 1: you have 40 life, and early on it's worth
+    less than the mana.
+    """
+    phyrexian = PHYREXIAN_SYMBOL.findall(mana_cost or "")
+    return cost_value(mana_cost) - len(phyrexian)
 
 
 def front_face(card: Card) -> Card:
@@ -440,18 +455,25 @@ def paid_cost(card: Card) -> str:
     return _cost_in_text(card) or front_face(card)["mana_cost"] or ""
 
 
+def life_paid(card: Card) -> int:
+    """Returns the life you pay in place of a card's Phyrexian mana, or 0."""
+    return LIFE_EACH * len(PHYREXIAN_SYMBOL.findall(paid_cost(card)))
+
+
 def least_mana(card: Card) -> int:
     """Returns the least mana that casts a card for its mana cost.
 
-    An X in it is 0. This is what a commander costs.
+    An X in it is 0, and Phyrexian mana is paid with life: 4 for K'rrik, Son
+    of Yawgmoth, whose mana value is 7. This is what a commander costs.
     """
-    return int(card["cmc"])
+    return int(card["cmc"]) - life_paid(card) // LIFE_EACH
 
 
 def pips(card: Card) -> list[str]:
     """Returns the colors that pay for each colored symbol in a card's cost.
 
     ["G", "G"] for {2}{G}{G}, and ["WU"] for {1}{W/U}: either color pays.
+    Phyrexian mana needs none (see COLORED_SYMBOL).
     """
     return ["".join(found) for found in COLORED_SYMBOL.findall(paid_cost(card))]
 
@@ -466,26 +488,27 @@ EXTRA_COST = re.compile(r"^\+ (\{[^\n\u2014]*\})[^\n]*", re.M)
 
 
 def card_mana_value(card: Card) -> int:
-    """Returns what you pay to cast a card.
+    """Returns the mana you pay to cast a card.
 
     A split card (Fire // Ice) is cast one half at a time, but Scryfall adds
     both halves together (4): the cheaper half (2) is used. An X in the cost
     counts as X_CAST in all: Scryfall counts it as 0, and the sims would cast
     a Hangarback Walker for free. Spree makes you pay for at least one of the
     card's choices, so the cheapest is added: Great Train Heist costs 2. A
-    cost in the rules text (Prototype, Suspend) comes first.
+    cost in the rules text (Prototype, Suspend) comes first. Phyrexian mana is
+    paid with life (see mana_to_pay).
     """
     if in_text := _cost_in_text(card):
-        return cost_value(in_text)
+        return mana_to_pay(in_text)
     if card.get("layout") == "split" and card.get("faces"):
         halves = [
-            cost_value(face["mana_cost"])
+            mana_to_pay(face["mana_cost"])
             for face in card["faces"]
             if face["mana_cost"]
         ]
         if halves:
             return min(halves)
-    choices = map(cost_value, EXTRA_COST.findall(card["oracle_text"] or ""))
+    choices = map(mana_to_pay, EXTRA_COST.findall(card["oracle_text"] or ""))
     cost = least_mana(card) + min(choices, default=0)
     if "{X}" in (front_face(card)["mana_cost"] or ""):
         return cost + X_CAST
@@ -493,8 +516,11 @@ def card_mana_value(card: Card) -> int:
 
 
 def full_value(card: Card) -> int:
-    """Returns a card's mana value as rules text counts it."""
-    return card_mana_value(card)
+    """Returns a card's mana value as rules text counts it, however it's paid.
+
+    Dismember is a spell with mana value 3, though you cast it for 1 mana.
+    """
+    return card_mana_value(card) + life_paid(card) // LIFE_EACH
 
 
 # Cards that turn into their back face during the game are played as the

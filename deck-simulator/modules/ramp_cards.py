@@ -54,10 +54,13 @@ def lands_searched(text: str) -> int:
 
 
 def mana_in(cost: str) -> int:
-    """Mana symbols in a cost: "{2}{g}, {t}" is 3."""
+    """Counts the mana in a cost: "{2}{g}, {t}" is 3.
+
+    A Phyrexian symbol ({g/p}) is paid with life, so it isn't any.
+    """
     return sum(
         int(symbol) if symbol.isdigit() else 1
-        for symbol in re.findall(r"\{([0-9]+|[wubrgcs](?:/[wubrgp2])?)\}", cost)
+        for symbol in re.findall(r"\{([0-9]+|[wubrgcs](?:/[wubrg2])?)\}", cost)
     )
 
 
@@ -339,8 +342,8 @@ def tap_mana(text: str) -> TapMana:
             )
         )
         # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
-        # nets one mana, like any land.
-        if not re.search(r"\{[0-9wubrgcsx](?:/[wubrgp2])?\}", cost):
+        # nets one mana, like any land. Not a Phyrexian one, paid with life.
+        if not re.search(r"\{[0-9wubrgcsx](?:/[wubrg2])?\}", cost):
             made, first = cardtext.mana_made(effect), mana_needs(line)
             if made > most or (made == most and not first):
                 most, needs = made, first

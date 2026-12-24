@@ -3,7 +3,14 @@
 import random
 import types
 
-from modules import abilities, commanders, deckbuilding, notes, sim_loader
+from modules import (
+    abilities,
+    classify,
+    commanders,
+    deckbuilding,
+    notes,
+    sim_loader,
+)
 from tests.checks import support
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -616,6 +623,26 @@ def check_pair_abilities() -> int:
         ]
         if got != ability or said != unplayed:
             results.fail(f"{first[0]} + {second[0]}: {got} {found}")
+    # Phyrexian mana is life, not mana, so the 6-mana one is cast second.
+    horror = support.made_up_card("Horror", "Creature", 7, "Lifelink")
+    horror["mana_cost"] = "{4}{B/P}{B/P}{B/P}"
+    giant = support.made_up_card("Giant", "Creature", 6, "Trample")
+    got, found = abilities.commander_ability([horror, giant])
+    if got != {"partner": {"cost": 4}} or "4 mana and 6 life" not in str(found):
+        results.fail(f"a commander paid with life: {got} {found}")
+    alone = [note.text for note in abilities.commander_ability([horror])[1]]
+    if not any("4 mana and 6 life" in text for text in alone):
+        results.fail(f"one commander paid with life: {alone}")
+    for leaders, words in (
+        ([horror], "costs 4"),
+        ([horror, giant], "cost 4 and 6, cast one at a time"),
+        ([], "costs 4, assumed"),
+    ):
+        for leader in leaders:
+            leader["color_identity"] = []
+        price = classify.cost_words(classify.profile([], leaders))
+        if price != words:
+            results.fail(f"what a commander costs: {price!r}, not {words!r}")
     # Seven lands in hand, lands below: the 3-mana partner comes down on
     # turn 3, the 5-mana one on turn 5, which is the pair's turn.
     curve = sim_loader.load("curve", "curve")
@@ -630,7 +657,7 @@ def check_pair_abilities() -> int:
         )
     for problem in _pair_in_colorsim(curve):
         results.fail(problem)
-    return results.finish(len(PAIR_ABILITY_CASES) + 3)
+    return results.finish(len(PAIR_ABILITY_CASES) + 8)
 
 
 # Games the missing color sim plays against curve.play with a partner.

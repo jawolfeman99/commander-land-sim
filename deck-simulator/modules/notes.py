@@ -100,13 +100,32 @@ def not_modeled(card: Card, kind: str) -> Note:
         kind: Its kind, from classify_card or an override.
     """
     note = _on_time(card, kind)
-    turns = cardtext.turns_late(card)
-    if not turns:
-        return note
-    late = f"comes {wording.plural(turns, 'turn')} after you pay for it"
+    if turns := cardtext.turns_late(card):
+        late = f"comes {wording.plural(turns, 'turn')} after you pay for it"
+        note = _with_catch(note, kind, late, _played_as(kind))
+    if life := cardtext.life_paid(card):
+        note = _with_catch(
+            note, kind, f"takes {life} life for part of its cost", LIFE_IS_FREE
+        )
+    return note
+
+
+# What the sims play a card with Phyrexian mana as: they don't count life.
+LIFE_IS_FREE = "if the life were free"
+
+
+def _with_catch(note: Note, kind: str, catch: str, played_as: str) -> Note:
+    """Adds something that makes a card worse than the sims play it.
+
+    Args:
+        note: What's said about the card already, if anything.
+        kind: The kind the sims play it as.
+        catch: What makes it worse.
+        played_as: What they play it as, if nothing is said about that yet.
+    """
     return Note(
-        f"{note.does}, and {late}" if note.does else late,
-        note.played_as or _played_as(kind),
+        f"{note.does}, and {catch}" if note.does else catch,
+        note.played_as or played_as,
         # What a spell leaves out still makes your deck faster.
         too_cheap=kind != "spell" or not note.does,
     )
@@ -277,7 +296,7 @@ def _land_ramp_cost(card: Card) -> int:
     Fertile Footsteps, not the 7 of Beanstalk Giant on the same card.
     """
     halves = [
-        cardtext.cost_value(face["mana_cost"])
+        cardtext.mana_to_pay(face["mana_cost"])
         for face in (card.get("faces") or [])[1:]
         if face["mana_cost"]
         and cardtext.LAND_SEARCH.search(face["oracle_text"].lower())

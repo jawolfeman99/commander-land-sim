@@ -1098,6 +1098,43 @@ COST_CASES = [
     ("", 0, "Suspend 3\u2014{1}{G}{G}\nDestroy all creatures.", 3),
     ("", 0, "Suspend 3\u2014{0}\n{T}: Add one mana of any color.", 0),
     ("{2}{R}", 3, "Suspend 1\u2014{R}\nIt deals 3 damage.", 3),
+    # Phyrexian mana is paid with life: Dismember, Tamiyo's hybrid kind,
+    # Corrosive Gale's with an X, and Gitaxian Probe for no mana at all.
+    ("{1}{B/P}{B/P}", 3, "", 1),
+    ("{2}{G}{G/U/P}{U}", 5, "", 4),
+    ("{X}{G/P}", 1, "", 3),
+    ("{U/P}", 1, "", 0),
+    ("{7}", 7, "Prototype {2}{R/P} \u2014 3/2", 2),
+]
+
+
+# What's said about a card paid for partly with life: (its cost, its mana
+# value, its rules text, its kind, the note).
+LIFE_CASES = [
+    (
+        "{1}{B/P}{B/P}",
+        3,
+        "Target creature gets -5/-5 until end of turn.",
+        "spell",
+        "takes 4 life for part of its cost, played as if the life were free",
+    ),
+    (
+        "{3}{U/P}",
+        4,
+        "Draw two cards, then proliferate.",
+        "draw2",
+        "costs 3, and takes 2 life for part of its cost, played as a 2-mana "
+        "spell that draws two",
+    ),
+    # A mana rock's life is said, and so is what else makes it differ.
+    (
+        "{2}{G/P}",
+        3,
+        "{T}: Add {G}.",
+        "rock",
+        "takes 2 life for part of its cost, played as if the life were free",
+    ),
+    ("{2}{G}", 3, "", "spell", ""),
 ]
 
 
@@ -1122,6 +1159,9 @@ MANA_CASES = [
         2,
         "during an opponent's turn",
     ),
+    # A Phyrexian symbol is paid with life, so this makes two; a mana that's
+    # spent to make two makes one, as any land does.
+    ("{G/P}, {T}: Add {G}{G}.", 2, ""),
     # Honored Hierarch.
     (
         "As long as this creature is renowned, it has vigilance and "
@@ -1370,6 +1410,14 @@ def check_made_up_cards() -> int:
         paid = cardtext.card_mana_value(card)
         if paid != cost:
             results.fail(f"{mana_cost} costs {paid}, not {cost}: {text!r}")
+    for mana_cost, mana_value, text, kind, note in LIFE_CASES:
+        card = support.made_up_card("Life", "Artifact", mana_value, text)
+        card["mana_cost"] = mana_cost
+        said = notes.not_modeled(card, kind)
+        if said.text != note or (note and not said.too_cheap):
+            results.fail(f"{mana_cost} {kind}: {said}, expected {note!r}")
+        if cardtext.full_value(card) != mana_value:
+            results.fail(f"{mana_cost}'s mana value is {mana_value}")
     card = support.made_up_card("Cost", "Artifact", 7, PROTOTYPE_TEXT)
     if cardtext.pips(card) != ["R"]:
         results.fail(f"Prototype needs its own colors: {cardtext.pips(card)}")
