@@ -19,68 +19,16 @@ Typical use:
 
 import dataclasses
 import functools
-import importlib.util
-import os
-import sys
 import types
 from collections.abc import Callable, Iterator
 from typing import Any
 
-import modules
-from modules import abilities, classify
+from modules import abilities, classify, sim_loader
 
 # The sim functions that play games: their games are split into batches.
 PLAYS = {"simulate", "deck_test", "hand_test"}
 # Anything SimRun.load() returns: a sim module or its stand-in.
 SimModule = Any
-
-
-def load(folder: str, module_name: str) -> types.ModuleType:
-    """Imports <folder>/<module_name>.py once, with its folder on the path.
-
-    Args:
-        folder: The episode folder, relative to the project folder.
-        module_name: The sim's file name without ".py".
-
-    Returns:
-        The module.
-
-    Raises:
-        ImportError: There's no such file, or a different module of that
-            name is already loaded (such as the curve/ folder itself, which
-            a plain "import curve" from the project folder finds).
-    """
-    path = os.path.join(modules.PROJECT_ROOT, folder, module_name + ".py")
-    loaded = sys.modules.get(module_name)
-    if loaded is not None:
-        where = getattr(loaded, "__file__", None)
-        if where and _same_file(where, path):
-            return loaded
-        raise ImportError(
-            f"a different '{module_name}' is already loaded "
-            f"({where or 'a folder, not a file'}), not {folder}/"
-            f"{module_name}.py"
-        )
-    sys.path.insert(0, os.path.join(modules.PROJECT_ROOT, folder))
-    spec = importlib.util.spec_from_file_location(module_name, path)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"no sim at {folder}/{module_name}.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = module
-    try:
-        spec.loader.exec_module(module)
-    except BaseException:
-        # A half-run module would be handed to every later batch.
-        del sys.modules[module_name]
-        raise
-    return module
-
-
-def _same_file(first: str, second: str) -> bool:
-    """Says whether two paths name the same file, however they're written."""
-    return os.path.normcase(os.path.realpath(first)) == os.path.normcase(
-        os.path.realpath(second)
-    )
 
 
 @dataclasses.dataclass
@@ -119,8 +67,8 @@ class SimRun:
     replay: Iterator[Any] | None = None
 
     def load(self, folder: str, module_name: str) -> SimModule:
-        """Loads a sim (see load) behind a stand-in that batches its games."""
-        return Plays(load(folder, module_name), self)
+        """Loads a sim behind a stand-in that batches its games."""
+        return Plays(sim_loader.load(folder, module_name), self)
 
     def ramp_counts(self, sim: SimModule) -> dict[Any, int]:
         """Returns the deck's ramp in the sim's own card kinds."""
@@ -209,7 +157,7 @@ class Plays:
 
 def new_run(deck: classify.Profile, games: int) -> SimRun:
     """Makes the SimRun a deck's questions are asked with."""
-    curve = load("curve", "curve")
+    curve = sim_loader.load("curve", "curve")
     # A deck with more ramp or draw than the typical mix holds (Ovika's 32
     # mana rocks) plays 24 there.
     return SimRun(

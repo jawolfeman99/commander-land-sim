@@ -31,8 +31,8 @@ from modules import (  # noqa: E402
     console,
     land_cards,
     run_sims,
+    sim_loader,
     sim_rows,
-    sim_run,
 )
 
 # How the earlier sims' card kinds map onto this list.
@@ -157,7 +157,7 @@ def sisko_question(deck_profile: classify.Profile, games: int) -> sim_rows.Row:
     Returns:
         One report row, like run_sims.run_all's.
     """
-    turn3_sim = sim_run.load("bonus-01-turn3-commander", "t3cmdr")
+    turn3_sim = sim_loader.load("bonus-01-turn3-commander", "t3cmdr")
     ramp_counts = turn3_sim.ramp_custom(
         sol=deck_profile["sol"],
         dorks=deck_profile["dorks"],

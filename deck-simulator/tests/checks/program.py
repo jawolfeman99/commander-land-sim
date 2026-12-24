@@ -32,6 +32,7 @@ from modules import (
     run_sims,
     safe_write,
     scryfall,
+    sim_loader,
     sim_run,
     staging,
 )
@@ -269,7 +270,7 @@ def check_failure_paths() -> int:
         with open(os.path.join(folder, "broken_sim.py"), "w") as sim_file:
             sim_file.write("raise RuntimeError('half-written sim')\n")
         with contextlib.suppress(RuntimeError):
-            sim_run.load(folder, "broken_sim")
+            sim_loader.load(folder, "broken_sim")
         checks.append(("broken sim unloaded", "broken_sim" not in sys.modules))
 
     def odd_reply(*_: Any, **__: Any) -> io.BytesIO:
@@ -373,14 +374,16 @@ def check_same_everywhere() -> int:
             schedule.in_seed_order("landsim") == [[1], [2], [3]],
         )
     )
-    curve = sim_run.load("curve", "curve")
-    checks.append(("same sim twice", sim_run.load("curve", "curve") is curve))
+    curve = sim_loader.load("curve", "curve")
+    checks.append(
+        ("same sim twice", sim_loader.load("curve", "curve") is curve)
+    )
     sys.modules["landsim"], saved = (
         types.ModuleType("landsim"),
         sys.modules.get("landsim"),
     )
     try:
-        sim_run.load(".", "landsim")
+        sim_loader.load(".", "landsim")
         refused = False
     except ImportError:
         refused = True

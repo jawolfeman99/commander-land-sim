@@ -32,6 +32,7 @@ from modules import (
     question,
     questions,
     scryfall,
+    sim_loader,
     sim_rows,
     sim_run,
     text_report,
@@ -512,7 +513,7 @@ def _mix_note(run: sim_run.SimRun) -> str:
     deck = run.deck
     if (run.mix_ramp, run.mix_draw) == (deck["ramp"], deck["draw"]):
         return ""
-    curve = sim_run.load("curve", "curve")
+    curve = sim_loader.load("curve", "curve")
     return (
         f"Note: the opening hands played with the videos' typical ramp and "
         f"draw have at most {len(curve.RAMP_ORDER)} ramp and "

@@ -22,6 +22,7 @@ from modules import (
     question,
     questions,
     run_sims,
+    sim_loader,
     sim_rows,
     sim_run,
     sim_tables,
@@ -401,8 +402,8 @@ def check_fixing() -> int:
     loses to a deck of basics. A commander pays its own cost, not one mana
     of each of its colors, which a 3-mana five-color one couldn't.
     """
-    engine = sim_run.load("curve", "curve")
-    fixing = sim_run.load("colors", "fixing")
+    engine = sim_loader.load("curve", "curve")
+    fixing = sim_loader.load("colors", "fixing")
     listed = [
         card[2]
         for card in fixing.make_deck(colors="GUR", duals=6)
@@ -1112,7 +1113,7 @@ def check_mana_budget() -> int:
     how it compares with the benchmark deck; and what makes it so is named
     only when it pushes that way.
     """
-    curve = sim_run.load("curve", "curve")
+    curve = sim_loader.load("curve", "curve")
     pair = {"draws": 1, "partner": {"cost": 3, "mana": 1}}
     checks: list[tuple[str, bool]] = []
     decks: dict[str, dict[str, Any]] = {

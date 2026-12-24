@@ -3,7 +3,7 @@
 import random
 import types
 
-from modules import abilities, commanders, deckbuilding, notes, sim_run
+from modules import abilities, commanders, deckbuilding, notes, sim_loader
 from tests.checks import support
 
 # Deck-building rules a future commander might print. Each: rules text, how
@@ -609,7 +609,7 @@ def check_pair_abilities() -> int:
             results.fail(f"{first[0]} + {second[0]}: {got} {found}")
     # Seven lands in hand, lands below: the 3-mana partner comes down on
     # turn 3, the 5-mana one on turn 5, which is the pair's turn.
-    curve = sim_run.load("curve", "curve")
+    curve = sim_loader.load("curve", "curve")
     land = (curve.LAND, 0)
     game = curve.play(
         [land] * 7, [land] * 30, 5, cmdr_ability={"partner": {"cost": 3}}
@@ -661,7 +661,7 @@ def _pair_in_colorsim(curve: types.ModuleType) -> list[str]:
     Returns:
         What's wrong, of those two.
     """
-    colorsim = sim_run.load("missing-color", "colorsim")
+    colorsim = sim_loader.load("missing-color", "colorsim")
     problems = []
     base = curve.build_deck(36, curve.ramp_mix(8), curve.draw_mix(10))
     plain = colorsim.plain_deck(base)
