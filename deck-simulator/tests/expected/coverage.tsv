@@ -62,7 +62,7 @@ Alicia Masters, Skilled Sculptor	spell	makes Treasure, played as a plain spell	c
 Alisaie Leveilleur	spell	makes spells cheaper, played as a plain spell	commander partner with Alphinaud Leveilleur	
 Alpharael, Dreaming Acolyte	value	costs 3, played as a 2-mana creature that draws a card	commander	
 Alphinaud Leveilleur	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander partner with Alisaie Leveilleur	
-Alpine Guide	growth			
+Alpine Guide	growth	costs 3, played as a 2-mana spell that finds a land		
 Alrund, God of the Cosmos // Hakka, Whispering Raven	spell		commander	
 Altanak, the Thrice-Called	engine	gets lands back from your graveyard, which the sims don't play, played as card draw only	commander		your opponents
 Altar of Bhaal // Bone Offering	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
@@ -91,7 +91,7 @@ Arboreal Grazer	spell	plays extra lands, which the sims don't, played as a plain
 Arcane Endeavor	draw3	costs 7, played as a 4-mana spell that draws three		
 Arcane Sanctum	land tapped			WUB
 Arcane Signet	rock			
-Archdruid's Charm	growth			
+Archdruid's Charm	growth	costs 3, played as a 2-mana spell that finds a land		
 Archmage of Runes	engine	makes spells cheaper, played as card draw only			you cast an instant or sorcery spell
 Arctic Flats	land tapped			WG
 Arctic Wolves	value	costs 5, played as a 2-mana creature that draws a card		
@@ -150,7 +150,7 @@ Baylen, the Haymaker	engine	makes mana in a way the sims don't play, played as c
 Bayou	land			BG
 Be'lakor, the Dark Master	value	costs 6, played as a 2-mana creature that draws a card	commander	
 Beamsaw Prospector	spell	makes Lander tokens (a land later), played as a plain spell		
-Beanstalk Giant // Fertile Footsteps	growth			
+Beanstalk Giant // Fertile Footsteps	growth	costs 3, played as a 2-mana spell that finds a land		
 Beanstalk Wurm // Plant Beans	spell	plays extra lands, which the sims don't, played as a plain spell		
 Bebop, Skull & Crossbones	engine		commander partner with Rocksteady, Mutant Marauder		combat
 Bebop, Warthog Warrior	spell	can be cycled for a land, played as a plain spell	commander	
@@ -224,7 +224,7 @@ Cabaretti Courtyard	land tapped fetch			WRG
 Campus Renovation	draw2	costs 5, played as a 2-mana spell that draws two		
 Canopy Tactician	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
 Carnivorous Cultivator // Enroot	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
-Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear	growth		commander	
+Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear	growth	costs 4, played as a 2-mana spell that finds a land	commander	
 Cascade Bluffs	land			UR
 Case of the Filched Falcon	cantrip			
 Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, played as a plain spell		
@@ -232,7 +232,7 @@ Case of the Ransacked Lab	engine	makes spells cheaper, played as card draw only	
 Castle Sengir	land			UBR
 Cazur, Ruthless Stalker	spell		commander partner with Ukkima, Stalking Shadow	
 Cecily, Haunted Mage	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander partner group friends forever		combat
-Celebrate the Harvest	cultivate			
+Celebrate the Harvest	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Cephalid Coliseum	land			U
 Chakram Retriever	spell		partner with Chakram Slinger	
 Chakram Slinger	spell		partner with Chakram Retriever	
@@ -315,7 +315,7 @@ Emeria's Call // Emeria, Shattered Skyclave	land			W
 Emeritus of Ideation // Ancestral Recall	draw3	costs 5, played as a 4-mana spell that draws three		
 Emrakul, the Exigent Doom	spell	makes mana by untapping lands, played as a plain spell	commander	
 Enclave Cryptologist	engine			
-Encroaching Dragonstorm	cultivate			
+Encroaching Dragonstorm	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Enter the Infinite	draw3	costs 12, played as a 4-mana spell that draws three		
 Erinis, Gloom Stalker	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander chooses background	
 Escape to the Wilds	draw3	plays extra lands, which the sims don't, played as card draw only		
@@ -463,7 +463,7 @@ Interpret the Signs	draw3	costs 6, played as a 4-mana spell that draws three
 Invasion of Pyrulea // Gargantuan Slabhorn	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Invasion of Tolvada // The Broken Sky	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 Invasion of Vryn // Overloaded Mage-Ring	draw2	costs 4, played as a 2-mana spell that draws two		
-Invasion of Zendikar // Awakened Skyclave	cultivate			
+Invasion of Zendikar // Awakened Skyclave	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Invasion of the Giants	spell	makes spells cheaper, played as a plain spell		
 Iron Myr	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Irrigation Ditch	land tapped	land that makes 2 or more mana, played as 1 mana		WUG
@@ -556,7 +556,7 @@ Mage-Ring Network	land	land that makes more mana as the game goes on, played as 
 Malakir Rebirth // Malakir Mire	land tapped			B
 Malcolm, Keen-Eyed Navigator	spell	makes Treasure, played as a plain spell	commander partner	
 Manamorphose	cantrip	one-shot mana (a ritual), played as card draw only		
-Map the Frontier	cultivate			
+Map the Frontier	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Marang River Regent // Coil and Catch	draw2	costs 6, played as a 2-mana spell that draws two		
 Mari, the Killing Quill	engine	makes Treasure, played as card draw only	commander		combat
 Marsh Flats	land fetch			WB
@@ -578,7 +578,7 @@ Mister Negative	value	costs 7, played as a 2-mana creature that draws a card	com
 Misty Rainforest	land fetch			UG
 Moldering Gym // Weight Room	spell	finds lands in a way the sims don't play, played as a plain spell		
 Mole Man, Moloid Master	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
-Molten Man, Inferno Incarnate	growth		commander	
+Molten Man, Inferno Incarnate	growth	costs 3, played as a 2-mana spell that finds a land	commander	
 Mona Lisa, Science Geek	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Monica Rambeau // Photon, Living Light	spell		commander	
 Monument to Endurance	engine	makes Treasure, played as card draw only			you discard a card
@@ -646,7 +646,7 @@ Palladium Myr	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1
 Paradise Plume	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Parcelbeast	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Path of the Pyromancer	spell	one-shot mana (a ritual), played as a plain spell		
-Path to the Festival	growth			
+Path to the Festival	growth	costs 3, played as a 2-mana spell that finds a land		
 Perennial Behemoth	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Perilous Landscape	land tapped fetch			WUR
 Pestilent Cauldron // Restorative Burst	engine			
@@ -678,7 +678,7 @@ Pym Particles	cantrip
 Pyramid of the Pantheon	rock	costs 1 and adds 3, played as a 2-mana rock that adds 1		
 Pyre Rhymer // Molten Tide	spell	makes mana in a way the sims don't play, played as a plain spell		
 Quandrix Campus	land tapped			UG
-Quandrix Cultivator	growth			
+Quandrix Cultivator	growth	costs 4, played as a 2-mana spell that finds a land		
 Questing Druid // Seek the Beast	draw2			
 Racers' Ring	land tapped			RG
 Radiant Grove	land tapped			WG
@@ -710,7 +710,7 @@ Riven Turnbull	spell	makes mana in a way the sims don't play, played as a plain 
 Riverglide Pathway // Lavaglide Pathway	land			UR
 Riverpyre Verge	land			UR
 Riveteers Overlook	land tapped fetch			BRG
-Road // Ruin	growth			
+Road // Ruin	growth	costs 3, played as a 2-mana spell that finds a land		
 Rob the Archives	draw2			
 Rocksteady, Crash Courser	spell	can be cycled for a land, played as a plain spell	commander	
 Rocksteady, Mutant Marauder	spell		commander partner with Bebop, Skull & Crossbones	
@@ -776,7 +776,7 @@ Song-Mad Treachery // Song-Mad Ruins	land tapped			R
 Sorcerer Class	spell	makes mana in a way the sims don't play, played as a plain spell		
 Soulblade Corrupter	spell		partner with Soulblade Renewer	
 Soulblade Renewer	spell		partner with Soulblade Corrupter	
-Sowing Mycospawn	growth			
+Sowing Mycospawn	growth	costs 4, played as a 2-mana spell that finds a land		
 Spara's Headquarters	land tapped			WUG
 Spell Satchel	rock			
 Spock, Logical Choice	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
@@ -790,7 +790,7 @@ Strength of the Harvest // Haven of the Harvest	land tapped			WG
 Studious First-Year // Rampant Growth	growth			
 Stump Stomp // Burnwillow Clearing	land tapped			RG
 Sulfur Vent	land tapped	land that makes 2 or more mana, played as 1 mana		UBR
-Summon: Fenrir	growth			
+Summon: Fenrir	growth	costs 3, played as a 2-mana spell that finds a land		
 Summon: Titan	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Sunbaked Canyon	land			WR
 Suppression Ray // Orderly Plaza	land tapped			WU

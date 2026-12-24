@@ -4,6 +4,7 @@ all_cards_finds	Cavalier of Thorns	finds lands in a way the sims don't play, pla
 all_cards_finds	Collective Unconscious	costs 6, played as a 4-mana spell that draws three
 all_cards_finds	Ether	makes mana in a way the sims don't play, played as a plain spell
 all_cards_finds	Karametra's Acolyte	makes more mana as the game goes on, played as a 2-mana rock that adds 1
+all_cards_finds	Planar Engineering	costs 4, played as a 3-mana spell that finds two lands
 all_cards_finds	Sakura-Tribe Scout	plays extra lands, which the sims don't, played as a plain spell
 all_cards_finds	Scapeshift	finds lands in a way the sims don't play, played as a plain spell
 atraxa_arena	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
@@ -105,12 +106,14 @@ bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a p
 card_layouts	Fire // Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Fire/Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
+card_layouts_more	Beanstalk Giant	costs 3, played as a 2-mana spell that finds a land
 card_layouts_more	Case of the Locked Hothouse	plays extra lands, which the sims don't, played as a plain spell
 card_layouts_more	Combat Thresher	costs 7, played as a 2-mana creature that draws a card
 card_layouts_more	Dreamtail Heron	costs 5, played as a 3-mana card that draws an extra card every turn
 card_layouts_more	Druid Class	plays extra lands, which the sims don't, played as a plain spell
 card_layouts_more	Galvanic Giant	costs 4, played as a 2-mana spell that draws two
 card_layouts_more	Invasion of Vryn	costs 4, played as a 2-mana spell that draws two
+card_layouts_more	Invasion of Zendikar	costs 4, played as a 3-mana spell that finds two lands
 card_layouts_more	Joraga Treespeaker	costs 1 and adds 2, played as a 1-mana creature that adds 1
 cedh_fast_mana	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 cedh_fast_mana	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
@@ -244,12 +247,14 @@ lands_arixmethes	Reshape the Earth	finds lands in a way the sims don't play, pla
 lands_arixmethes	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
 lands_arixmethes	Tatyova, Benthic Druid	costs 5, played as a 3-mana card that draws an extra card every turn
 lands_arixmethes	Temple of the False God	land that makes 2 or more mana, played as 1 mana
+lands_arixmethes	Tempt with Discovery	costs 4, played as a 2-mana spell that finds a land
 lands_arixmethes	Thawing Glaciers	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Urza's Cave	land that finds another land for mana, played as a land that doesn't fetch
 lutri_commander	Niv-Mizzet, Parun	costs 6, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Cavern-Hoard Dragon	makes Treasure, played as a plain spell
 maular_rulebreaker	Dryad of the Ilysian Grove	plays extra lands, which the sims don't, played as a plain spell
 maular_rulebreaker	Emrakul, the Exigent Doom	makes mana by untapping lands, played as a plain spell
+maular_rulebreaker	Encroaching Dragonstorm	costs 4, played as a 3-mana spell that finds two lands
 maular_rulebreaker	Fanatic of Rhonas	costs 2 and adds 4, played as a 1-mana creature that adds 1
 maular_rulebreaker	Ghalta the Unstoppable	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	Ghalta, Primal Hunger	can cost less than its mana value, which the sims don't play, played as a plain spell
@@ -260,6 +265,7 @@ maular_rulebreaker	Last March of the Ents	costs 8, played as a 4-mana spell that
 maular_rulebreaker	Nezahal, Primal Tide	costs 7, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Nissa, Leyline Tamer	costs 7, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Old Gnawbone	makes Treasure, played as a plain spell
+maular_rulebreaker	Planar Engineering	costs 4, played as a 3-mana spell that finds two lands
 maular_rulebreaker	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell
 maular_rulebreaker	Sauron, Lord of the Rings	brings creatures back from the graveyard, which the sims don't play, played as a plain spell
 maular_rulebreaker	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
@@ -279,7 +285,10 @@ mechanics_sweep	Monstrosity of the Lake	can be cycled for a land, played as a pl
 mechanics_sweep	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
 mechanics_sweep	Palace Jailer	costs 4, played as a 3-mana card that draws an extra card every turn
 mechanics_sweep	Queen Marchesa	costs 4, played as a 3-mana card that draws an extra card every turn
+mechanics_sweep	Search for Tomorrow	costs 3, played as a 2-mana spell that finds a land
+mechanics_sweep	Sowing Mycospawn	costs 4, played as a 2-mana spell that finds a land
 mechanics_sweep	The Enigma Jewel	makes mana in a way the sims don't play, played as a plain spell
+mechanics_sweep	The Weatherseed Treaty	costs 3, played as a 2-mana spell that finds a land
 mothman_sideboard	Biophagus	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Danny Pink	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -348,6 +357,7 @@ rulebreaker_whtz_250	Reprieve	costs 2, played as a 1-mana spell that draws a car
 rulebreaker_whtz_250	Ruby Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Sapphire Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Smothering Tithe	makes Treasure, played as a plain spell
+rulebreaker_whtz_250	Solemn Simulacrum	costs 4, played as a 2-mana spell that finds a land
 rulebreaker_whtz_250	Springleaf Drum	costs 1 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Sword of Feast and Famine	makes mana by untapping lands, played as a plain spell
 rulebreaker_whtz_250	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
@@ -373,6 +383,8 @@ selvala_parley	Rofellos, Llanowar Emissary	makes more mana as the game goes on, 
 selvala_parley	Selvala's Enforcer	costs 4, played as a 2-mana creature that draws a card
 selvala_parley	Selvala, Eager Trailblazer	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
+selvala_parley	Tempt with Discovery	costs 4, played as a 2-mana spell that finds a land
+selvala_parley	Wood Elves	costs 3, played as a 2-mana spell that finds a land
 sisko_moxfield	Black Market Connections	makes Treasure, played as card draw only
 sisko_moxfield	Captain Janeway, Endgame	costs 4, played as a 3-mana card that draws an extra card every turn
 sisko_moxfield	Captain Kathryn Janeway	plays extra lands, which the sims don't, played as a plain spell

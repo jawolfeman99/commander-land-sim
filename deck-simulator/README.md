@@ -199,9 +199,10 @@ are played as plain spells or 1-mana lands, and the report names each one, so a 
 the numbers show. Cards that bring lands (Life from the Loam) or creatures (Animate Dead) back from the
 graveyard are named too, and so are the ones that set that up (Entomb): the sims pay full price for every creature.
 Spells that can cost less than they say (Ghalta, Primal Hunger; Blasphemous Act) are named as well. A plan that cuts
-spells names the others first, and says to keep these if there are enough others. Card draw goes the other way: the
-sims charge every card of a kind the same price (3 mana for any card that draws every turn, even Archon of Cruelty), so
-the report lists the ones that cost more.
+spells names the others first, and says to keep these if there are enough others. Land ramp and card draw
+go the other way: the sims charge every card of a kind the same price (2 mana for any spell that finds a land, even
+Solemn Simulacrum, and 3 for any card that draws every turn, even Archon of Cruelty), so the report lists the ones that
+cost more.
 
 Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
 or when you're ahead of them (Padeem, Consul of Innovation). No sim plays that, so each still counts as an extra card

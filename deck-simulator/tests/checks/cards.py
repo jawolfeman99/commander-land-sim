@@ -399,13 +399,13 @@ NOTE_CASES = [
         "then shuffle.",
         "finds lands in a way",
     ),
+    # Too dear to be land ramp, so its text is read for a land put into play.
     (
         "Land Finder",
         "Sorcery",
-        3,
+        5,
         "Search your library for a basic land card. Put it into your hand, "
-        "then shuffle. Put a creature card from your hand onto the "
-        "battlefield.",
+        "then shuffle. Put a creature token onto the battlefield.",
         "",
     ),
     # Lands that enter tapped cost you no mana (Amulet of Vigor, Spelunking).
@@ -663,6 +663,12 @@ NOTE_CASES = [
 ]
 
 
+FINDS_LAND = (
+    "Search your library for a basic land card, put it onto the battlefield "
+    "tapped, then shuffle."
+)
+
+
 # Whether the sims charge too little for a card: (its kind, its mana value,
 # its rules text, the answer).
 PRICE_CASES = [
@@ -678,6 +684,12 @@ PRICE_CASES = [
     ("engine", 8, "Whenever you draw a card, create a Treasure token.", False),
     # Played as it works.
     ("rock", 2, "{T}: Add {G}.", False),
+    # Summon: Fenrir's 3 mana for Rampant Growth's land, and Explosive
+    # Vegetation's 4 for Cultivate's two.
+    ("growth", 3, FINDS_LAND, True),
+    ("growth", 2, FINDS_LAND, False),
+    ("cultivate", 4, FINDS_LAND, True),
+    ("cultivate", 3, FINDS_LAND, False),
 ]
 
 
@@ -724,13 +736,27 @@ def check_made_up_cards() -> int:
         got = notes.not_modeled(dagger, kind).text
         if not got.startswith(note) or (got and not note):
             results.fail(f"{layout} // {back}: {got!r}, expected {note!r}")
+    # Beanstalk Giant costs 7, and Fertile Footsteps, which finds the land, 3.
+    giant = support.made_up_card("Giant", "Creature", 7, "")
+    giant["faces"] = [
+        {"type_line": "Creature", "oracle_text": "", "mana_cost": "{6}{G}"},
+        {"type_line": "Sorcery", "oracle_text": FINDS_LAND,
+         "mana_cost": "{2}{G}"},
+    ]  # fmt: skip
+    got = notes.not_modeled(giant, "growth").text
+    if got != "costs 3, played as a 2-mana spell that finds a land":
+        results.fail(f"a land found by the cheaper half: {got!r}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
         said = notes.not_modeled(card, kind)
         if said.too_cheap != too_cheap:
             results.fail(f"too cheap: {said} for a {kind}: {text!r}")
     return results.finish(
-        len(CARD_CASES) + len(NOTE_CASES) + len(BACK_CASES) + len(PRICE_CASES),
+        len(CARD_CASES)
+        + len(NOTE_CASES)
+        + len(BACK_CASES)
+        + 1
+        + len(PRICE_CASES),
         "sorted right",
     )
 

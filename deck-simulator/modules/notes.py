@@ -2,10 +2,11 @@
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
 two or more mana, extra land drops, lands and creatures from the graveyard,
-or spells that lower their own cost, and they charge every draw card the same
-few prices. not_modeled says what a card does and what it's played as instead,
-shown next to the card in decklist.html and the report, so you know where your
-deck is faster than the sims show, or slower (Note.too_cheap says which).
+or spells that lower their own cost, and they charge all land ramp and card
+draw the same few prices. not_modeled says what a card does and what it's
+played as instead, shown next to the card in decklist.html and the report, so
+you know where your deck is faster than the sims show, or slower
+(Note.too_cheap says which).
 
 Typical use:
 
@@ -66,6 +67,13 @@ SIM_RAMP = {
 }
 
 
+# The sims' land ramp: (mana value, how it's described).
+SIM_LAND_RAMP = {
+    "growth": (2, "a 2-mana spell that finds a land"),
+    "cultivate": (3, "a 3-mana spell that finds two lands"),
+}
+
+
 # The sims' card draw: (mana value, how it's described).
 SIM_DRAW = {
     "cantrip": (1, "a 1-mana spell that draws a card"),
@@ -109,7 +117,11 @@ def not_modeled(card: Card, kind: str) -> Note:
         return _land_note(cardtext.text_of(card))
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind)
-    price = _draw_note(card, kind)
+    price = (
+        _price_note(cardtext.card_mana_value(card), SIM_DRAW[kind])
+        if kind in SIM_DRAW
+        else Note()
+    )
     does = left_out(card, kind) or _discount(card, kind)
     # A land that comes late, if at all, matters least.
     if not does and not price.does:
@@ -160,17 +172,35 @@ def _discount(card: Card, kind: str) -> str:
     return f"{discount}, which the sims don't play" if discount else ""
 
 
-def _draw_note(card: Card, kind: str) -> Note:
-    """Says when a draw card costs more than the sims charge for it.
+def _price_note(cost: int, sim_card: tuple[int, str]) -> Note:
+    """Says when a card costs more than the sims charge for it.
 
     Archon of Cruelty costs 8, but every draw engine is a 3-mana card to
     them.
+
+    Args:
+        cost: What the card costs.
+        sim_card: What they play it as, from SIM_DRAW or SIM_LAND_RAMP.
     """
-    cost = cardtext.card_mana_value(card)
-    sim_cost, label = SIM_DRAW.get(kind, (cost, ""))
+    sim_cost, label = sim_card
     if cost <= sim_cost:
         return Note()
     return Note(f"costs {cost}", label, too_cheap=True)
+
+
+def _land_ramp_cost(card: Card) -> int:
+    """Returns what a card costs as land ramp.
+
+    That's its other half's cost, if that finds the land for less: 3 for
+    Fertile Footsteps, not the 7 of Beanstalk Giant on the same card.
+    """
+    halves = [
+        cardtext.cost_value(face["mana_cost"])
+        for face in (card.get("faces") or [])[1:]
+        if face["mana_cost"]
+        and cardtext.LAND_SEARCH.search(face["oracle_text"].lower())
+    ]
+    return min([cardtext.card_mana_value(card), *halves])
 
 
 # A land that costs you a land to play: the Lairs' "When this land enters,
@@ -213,13 +243,19 @@ def _land_note(text: str) -> Note:
 
 
 def _ramp_note(card: Card, kind: str) -> Note:
-    """Says how a rock or mana creature differs from the sims' version.
+    """Says how a ramp card differs from the sims' version.
 
-    Land ramp, and a card with multikicker (Everflowing Chalice, whose cost
-    and mana grow together), are played as they work.
+    Land ramp only by its price. Explosive Vegetation puts both its lands into
+    play and the sims' Cultivate only one, but it's still the slower card: by
+    turn 8 it lets you spend less mana, for the turn it comes later.
+
+    A card with multikicker (Everflowing Chalice, whose cost and mana grow
+    together) is played as it works.
     """
+    if kind in SIM_LAND_RAMP:
+        return _price_note(_land_ramp_cost(card), SIM_LAND_RAMP[kind])
     text = cardtext.text_of(card)
-    if kind not in SIM_RAMP or "multikicker" in text:
+    if "multikicker" in text:
         return Note()
     sim_cost, sim_adds, label = SIM_RAMP[kind]
     most, grows = ramp_cards.tap_mana(text)
