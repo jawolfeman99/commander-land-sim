@@ -261,6 +261,42 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # The lands it finds are put into play a sentence later (Sword of Hearth
+    # and Home).
+    (
+        "Land Sword",
+        "Artifact \u2014 Equipment",
+        3,
+        "Whenever equipped creature deals combat damage to a player, exile up "
+        "to one target creature you own, then search your library for a basic "
+        "land card. Put both cards onto the battlefield under your control, "
+        "then shuffle.",
+        "finds lands in a way",
+    ),
+    (
+        "Land Finder",
+        "Sorcery",
+        3,
+        "Search your library for a basic land card. Put it into your hand, "
+        "then shuffle. Put a creature card from your hand onto the "
+        "battlefield.",
+        "",
+    ),
+    # Lands that enter tapped cost you no mana (Amulet of Vigor, Spelunking).
+    (
+        "Vigor",
+        "Artifact",
+        1,
+        "Whenever a permanent you control enters tapped, untap it.",
+        "untaps lands that enter tapped",
+    ),
+    (
+        "Bright Caves",
+        "Enchantment",
+        3,
+        "Lands you control enter untapped.",
+        "untaps lands that enter tapped",
+    ),
     # Lands from the graveyard: onto the battlefield (Teval), to your hand
     # (Life from the Loam) or played from there (Crucible of Worlds).
     (
@@ -519,6 +555,17 @@ PRICE_CASES = [
 ]
 
 
+# What a card can turn into: (layout, its back's type line, mana value, how
+# its note starts). Dowsing Dagger's back is Lost Vale; a draw engine that
+# costs more than the sims charge says that first (Aclazotz).
+BACK_CASES = [
+    ("transform", "Land", 2, "can turn into a land"),
+    ("transform", "Creature", 2, ""),
+    ("transform", "Land", 5, "costs 5"),
+    ("modal_dfc", "Land", 2, ""),
+]
+
+
 def check_made_up_cards() -> int:
     """Checks the made-up cards."""
     results = support.Results("made-up cards")
@@ -540,13 +587,25 @@ def check_made_up_cards() -> int:
         got = notes.not_modeled(card, cardsort.classify_card(card)["kind"]).text
         if not got.startswith(note) or (got and not note):
             results.fail(f"note for {name!r}: {got!r}, expected {note!r}...")
+    for layout, back, mana_value, note in BACK_CASES:
+        dagger = support.made_up_card("Dagger", "Artifact", mana_value, "")
+        dagger["layout"] = layout
+        dagger["faces"] = [
+            {"type_line": line, "oracle_text": words, "mana_cost": ""}
+            for line, words in (("Artifact", ""), (back, "{T}: Add {G}."))
+        ]
+        kind = "engine" if mana_value > 3 else "spell"
+        got = notes.not_modeled(dagger, kind).text
+        if not got.startswith(note) or (got and not note):
+            results.fail(f"{layout} // {back}: {got!r}, expected {note!r}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
         said = notes.not_modeled(card, kind)
         if said.too_cheap != too_cheap:
             results.fail(f"too cheap: {said} for a {kind}: {text!r}")
     return results.finish(
-        len(CARD_CASES) + len(NOTE_CASES) + len(PRICE_CASES), "sorted right"
+        len(CARD_CASES) + len(NOTE_CASES) + len(BACK_CASES) + len(PRICE_CASES),
+        "sorted right",
     )
 
 

@@ -779,6 +779,7 @@ Grist, the Hunger Tide	spell		commander
 Grixis Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		UBR
 Grove of the Burnwillows	land			RG
 Grove of the Guardian	land			C
+Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun	spell	can turn into a land, which the sims don't play, played as a plain spell		
 Growth Spiral	growth			
 Gruul Cluestone	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Gruul Guildgate	land tapped			RG
@@ -1280,7 +1281,7 @@ Obscura Storefront	land tapped fetch			WUB
 Obsidian Obelisk	rock			
 Odric, Lunarch Marshal	spell		commander	
 Ohran Frostfang	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
-Ojer Taq, Deepest Foundation // Temple of Civilization	spell		commander	
+Ojer Taq, Deepest Foundation // Temple of Civilization	spell	can turn into a land, which the sims don't play, played as a plain spell	commander	
 Ojutai Monument	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Okina, Temple to the Grandfathers	land			G
 Old Gnawbone	spell	makes Treasure, played as a plain spell	commander	

@@ -74,6 +74,7 @@ big_mana_eldrazi	Treasure Map	makes Treasure, played as a plain spell
 big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
+bumble_arena_about	Hadana's Climb	can turn into a land, which the sims don't play, played as a plain spell
 bumble_arena_about	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
 bumble_arena_about	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_arena_about	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
@@ -83,6 +84,7 @@ bumble_moxfield_first_line	Ancient Tomb	land that makes 2 or more mana, played a
 bumble_moxfield_first_line	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Gyre Sage	makes more mana as the game goes on, played as a 1-mana creature that adds 1
+bumble_moxfield_first_line	Hadana's Climb / Winged Temple of Orazca	can turn into a land, which the sims don't play, played as a plain spell
 bumble_moxfield_first_line	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Marcus, Mutant Mayor	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
@@ -102,6 +104,7 @@ bumbleflower	Tataru Taru	makes Treasure, played as card draw only
 bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
 card_layouts	Fire // Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Fire/Ice	costs 2, played as a 1-mana spell that draws a card
+card_layouts	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
 card_layouts_more	Case of the Locked Hothouse	plays extra lands, which the sims don't, played as a plain spell
 card_layouts_more	Combat Thresher	costs 7, played as a 2-mana creature that draws a card
 card_layouts_more	Dreamtail Heron	costs 5, played as a 3-mana card that draws an extra card every turn
@@ -213,6 +216,7 @@ kratos_commander_tag	Blasphemous Act	can cost less than its mana value, which th
 kratos_commander_tag	Court of Embereth	costs 4, played as a 3-mana card that draws an extra card every turn
 kratos_commander_tag	Curse of Opulence	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
 kratos_commander_tag	Cursed Mirror	costs 3 and adds 1, played as a 2-mana rock that adds 1
+kratos_commander_tag	Dowsing Dagger / Lost Vale	can turn into a land, which the sims don't play, played as a plain spell
 kratos_commander_tag	Electro, Assaulting Battery	makes mana in a way the sims don't play, played as a plain spell
 kratos_commander_tag	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
 kratos_commander_tag	Knuckles the Echidna	makes Treasure, played as a plain spell
@@ -359,6 +363,7 @@ selvala_parley	Elvish Archdruid	makes more mana as the game goes on, played as a
 selvala_parley	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
 selvala_parley	Ghalta, Primal Hunger	can cost less than its mana value, which the sims don't play, played as a plain spell
 selvala_parley	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
+selvala_parley	Itlimoc, Cradle of the Sun	can turn into a land, which the sims don't play, played as a plain spell
 selvala_parley	Kami of Whispered Hopes	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Mirari's Wake	makes mana in a way the sims don't play, played as a plain spell
 selvala_parley	Nykthos, Shrine to Nyx	land that makes more mana as the game goes on, played as 1 mana
@@ -384,6 +389,7 @@ sisko_moxfield	Pip-Boy 3000	makes mana by untapping lands, played as a plain spe
 sisko_moxfield	Seven of Nine	costs 4, played as a 3-mana card that draws an extra card every turn
 sisko_moxfield	Springleaf Parade	makes mana in a way the sims don't play, played as a plain spell
 sisko_moxfield	Stable Wormhole	makes mana in a way the sims don't play, played as a plain spell
+sisko_moxfield	Warp Speed	untaps lands that enter tapped, which the sims don't, played as a plain spell
 sisko_moxfield	Xenobotanist	costs 2 and adds 1, played as a 1-mana creature that adds 1
 top64_finds	Artist's Talent	makes spells cheaper, played as a plain spell
 top64_finds	Focus the Mind	costs 5, played as a 2-mana spell that draws two
@@ -398,6 +404,7 @@ tovolar_flavor_name	Blasphemous Act	can cost less than its mana value, which the
 tovolar_flavor_name	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 tovolar_flavor_name	Cemetery Prowler	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, played as a plain spell
+tovolar_flavor_name	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Gruul Turf	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
 tovolar_flavor_name	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell

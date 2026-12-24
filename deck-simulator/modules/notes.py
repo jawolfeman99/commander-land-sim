@@ -109,12 +109,14 @@ def not_modeled(card: Card, kind: str) -> Note:
         return _land_note(cardtext.text_of(card))
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind)
+    price = _draw_note(card, kind)
     does = left_out(card, kind) or _discount(card, kind)
-    if does:
-        return Note(
-            does, "a plain spell" if kind == "spell" else "card draw only"
-        )
-    return _draw_note(card, kind)
+    # A land that comes late, if at all, matters least.
+    if not does and not price.does:
+        does = _becomes_land(card)
+    if not does:
+        return price
+    return Note(does, "a plain spell" if kind == "spell" else "card draw only")
 
 
 def left_out(card: Card, kind: str) -> str:
@@ -137,6 +139,15 @@ def left_out(card: Card, kind: str) -> str:
         or _other_mana(text)
         or _graveyard(text)
     )
+
+
+def _becomes_land(card: Card) -> str:
+    """Says if a card that isn't a land can turn into one (Dowsing Dagger)."""
+    if card.get("layout") not in cardtext.FRONT_FACE_ONLY:
+        return ""
+    if not any("Land" in face["type_line"] for face in card["faces"][1:]):
+        return ""
+    return "can turn into a land, which the sims don't play"
 
 
 def _discount(card: Card, kind: str) -> str:
@@ -337,10 +348,11 @@ def _land_mana(text: str) -> str:
     """Names mana from lands the sims don't play: found, untapped, extra."""
     # Lands found some other way: Sword of the Animist on each attack,
     # Knight of the White Orchid when behind. Land ramp the sims play already
-    # (Rampant Growth) was sorted as such before this.
+    # (Rampant Growth) was sorted as such before this. Sword of Hearth and Home
+    # finds one, then says "Put both cards onto the battlefield".
     if re.search(
-        r"search your library for "
-        r"[^.]*\bland cards?\b[^.]*onto the battlefield",
+        r"search your library for [^.\n]*\bland cards?\b"
+        r"(?:[^.\n]*\. put\b)?[^.\n]*onto the battlefield",
         text,
     ):
         return "finds lands in a way the sims don't play"
@@ -364,6 +376,14 @@ def _land_mana(text: str) -> str:
         return "plays extra lands, which the sims don't"
     if re.search(r"\bcreate (?:a|an|one|two|\w+) lander tokens?", text):
         return "makes Lander tokens (a land later)"
+    # Amulet of Vigor, Spelunking. Lands that enter tapped cost their mana that
+    # turn in the sims.
+    if re.search(
+        r"\bwhenever a permanent you control enters tapped, untap it"
+        r"|\b(?:lands you control|other permanents) enter untapped",
+        text,
+    ):
+        return "untaps lands that enter tapped, which the sims don't"
     for sentence in cardtext.sentences(text):
         found = re.search(
             r"\bput (?:a|that|those|all|up to \w+|\w+) land cards?"

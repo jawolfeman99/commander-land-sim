@@ -98,7 +98,7 @@ Arctic Wolves	value	costs 5, played as a 2-mana creature that draws a card
 Arcum's Astrolabe	cantrip			
 Arena of Glory	land			R
 Argoth, Sanctum of Nature	land			G
-Arguel's Blood Fast // Temple of Aclazotz	engine			
+Arguel's Blood Fast // Temple of Aclazotz	engine	can turn into a land, which the sims don't play, played as card draw only		
 Arid Archway	land tapped	land that makes 2 or more mana, played as 1 mana		C
 Arid Mesa	land fetch			WR
 Arixmethes, Slumbering Isle	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1	commander	
@@ -624,7 +624,7 @@ Oath of Eorl	engine	costs 5, played as a 3-mana card that draws an extra card ev
 Ob Nixilis Reignited	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Oboro, Palace in the Clouds	land			U
 Octavia, Living Thesis	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
-Ojer Kaslem, Deepest Growth // Temple of Cultivation	spell		commander	
+Ojer Kaslem, Deepest Growth // Temple of Cultivation	spell	can turn into a land, which the sims don't play, played as a plain spell	commander	
 Okaun, Eye of Chaos	spell		commander partner with Zndrsplt, Eye of Wisdom	
 Olivia, Crimson Bride	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Omnath, Locus of Creation	value	makes mana in a way the sims don't play, played as card draw only	commander	
