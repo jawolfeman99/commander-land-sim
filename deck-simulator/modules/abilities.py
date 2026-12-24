@@ -140,13 +140,14 @@ def commander_ability(
     # The costlier one is cast at the deck's commander cost (curve.play's
     # commander=), the other at its own.
     ability = as_answer(dict(costlier_own))
-    partner: Partner = {**cheaper_own, "cost": int(cheaper["cmc"])}
+    partner: Partner = {**cheaper_own, "cost": cardtext.least_mana(cheaper)}
     ability["partner"] = partner
     if together:
         ability["together"] = together
     both_out = Note(
         f"{first['name']} and {second['name']} are cast one at a time "
-        f'({int(first["cmc"])} and {int(second["cmc"])} mana); "commander '
+        f"({cardtext.least_mana(first)} and {cardtext.least_mana(second)} "
+        'mana); "commander '
         'on turn" is the turn both are out'
     )
     found = [*first_notes, *second_notes, both_out, *together_notes]
@@ -190,7 +191,10 @@ def cast_order(commander_cards: Iterable[Card]) -> list[Card]:
     """
     return sorted(
         commander_cards,
-        key=lambda card: (-int(card["cmc"]), commanders.is_background(card)),
+        key=lambda card: (
+            -cardtext.least_mana(card),
+            commanders.is_background(card),
+        ),
     )
 
 

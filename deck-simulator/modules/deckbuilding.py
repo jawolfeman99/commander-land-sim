@@ -420,9 +420,9 @@ def outside_colors(
             if fits(card, kinds) and (
                 mana_value is None
                 or (
-                    entry["mv"] >= mana_value
+                    cardtext.full_value(card) >= mana_value
                     if at_least
-                    else entry["mv"] <= mana_value
+                    else cardtext.full_value(card) <= mana_value
                 )
             ):
                 return True

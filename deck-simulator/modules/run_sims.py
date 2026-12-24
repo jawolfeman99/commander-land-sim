@@ -82,7 +82,6 @@ def describe(deck: classify.Profile) -> str:
     commander = (
         ", ".join(deck.get("commander_names") or []) or "no commander found"
     )
-    assumed = "" if deck.get("commander_known", True) else ", assumed"
     return (
         f"{deck['lands']} lands ({deck['tapped']} enter tapped, "
         f"{deck['fetches']} fetch a land), {deck['ramp']} ramp (Sol Ring "
@@ -93,13 +92,8 @@ def describe(deck: classify.Profile) -> str:
         f"creatures {deck['value']}), "
         f"{classify.other_spells(deck)} other spells, nonland "
         f"average mana value {deck['avg']:.2f}. "
-        + (
-            f"Commanders: {commander} (mana values {classify.costs_text(deck)}"
-            f", cast one at a time)."
-            if classify.is_pair(deck)
-            else f"Commander: {commander} (mana value {deck['commander']}"
-            f"{assumed})."
-        )
+        f"Commander{'s' if classify.is_pair(deck) else ''}: {commander} "
+        f"({classify.cost_words(deck)})."
     )
 
 

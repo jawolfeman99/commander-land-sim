@@ -295,12 +295,8 @@ def _deck_line(found: deck_results.DeckResults) -> list[str]:
     return [
         f'<p class="sub">{makeup}'
         f"{'. Colors: ' + colors if colors else ''}. "
-        + (
-            f"Commanders cost {classify.costs_text(profile)}, cast one at a "
-            "time.</p>"
-            if classify.is_pair(profile)
-            else f"Commander costs {profile['commander']}.</p>"
-        ),
+        f"Commander{'s' if classify.is_pair(profile) else ''} "
+        f"{classify.cost_words(profile)}.</p>",
         *_spells_line(found),
         *(
             [f'<p class="sub">{html.escape(pairs)}</p>']

@@ -283,7 +283,7 @@ def _within(limit: str, sizes: dict[str, str], keywords: str) -> bool:
 def _is_one(card: scryfall.Card, need: Need) -> bool:
     """Tells whether a card is what an ability needs."""
     sizes = {
-        "mana value": str(cardtext.card_mana_value(card)),
+        "mana value": str(cardtext.full_value(card)),
         "power": str(card.get("power")),
         "toughness": str(card.get("toughness")),
     }

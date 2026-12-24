@@ -440,6 +440,14 @@ def paid_cost(card: Card) -> str:
     return _cost_in_text(card) or front_face(card)["mana_cost"] or ""
 
 
+def least_mana(card: Card) -> int:
+    """Returns the least mana that casts a card for its mana cost.
+
+    An X in it is 0. This is what a commander costs.
+    """
+    return int(card["cmc"])
+
+
 def pips(card: Card) -> list[str]:
     """Returns the colors that pay for each colored symbol in a card's cost.
 
@@ -478,10 +486,15 @@ def card_mana_value(card: Card) -> int:
         if halves:
             return min(halves)
     choices = map(cost_value, EXTRA_COST.findall(card["oracle_text"] or ""))
-    cost = int(card["cmc"]) + min(choices, default=0)
+    cost = least_mana(card) + min(choices, default=0)
     if "{X}" in (front_face(card)["mana_cost"] or ""):
         return cost + X_CAST
     return cost
+
+
+def full_value(card: Card) -> int:
+    """Returns a card's mana value as rules text counts it."""
+    return card_mana_value(card)
 
 
 # Cards that turn into their back face during the game are played as the

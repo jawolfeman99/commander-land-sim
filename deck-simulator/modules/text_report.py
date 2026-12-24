@@ -255,15 +255,9 @@ def _counts(deck: classify.Profile) -> list[str]:
         ),
     ]
     names = " and ".join(deck.get("commander_names") or []) or "none found"
-    cost = (
-        f"mana values {classify.costs_text(deck)}, cast one at a time"
-        if classify.is_pair(deck)
-        else f"mana value {deck['commander']}"
-        + ("" if deck.get("commander_known", True) else ", assumed")
-    )
     return [
         f"  {part:<13}{count:>3}   {what}" for part, count, what in parts
-    ] + [f"  {'Commander':<13}      {names} ({cost})"]
+    ] + [f"  {'Commander':<13}      {names} ({classify.cost_words(deck)})"]
 
 
 def _listing(entry: classify.Entry) -> str:

@@ -118,13 +118,13 @@ class Profile(_Counts, total=False):
             draw3, engine (draws every turn) and value (creatures that draw).
         avg: The nonland cards' average mana value.
         curve: The other spells, {mana value: count}.
-        commander: The commander's mana value (the costlier one's, for two).
+        commander: The mana your commander costs (the costlier one, for two).
         pips: How much colored mana it needs (the most either one does, for
             two), and at least 1.
         ramp: All the ramp (count_totals adds it up), and draw all the draw.
         commander_known: False if the cost is only assumed.
         commander_names: The commanders' names.
-        commander_costs: Their mana values, cheapest first.
+        commander_costs: The mana each costs, cheapest first.
         commander_colors: Their color identities, in the order they're cast
             (costlier first).
         commander_pips: The colored mana each one's cost asks for, in the
@@ -376,7 +376,7 @@ def profile(
         for _ in range(entry["qty"])
     ]
     commander_cost = max(
-        (int(card["cmc"]) for card in commander_cards), default=None
+        map(cardtext.least_mana, commander_cards), default=None
     )
     # The commanders' color identity.
     colors = "".join(
@@ -420,7 +420,7 @@ def profile(
         ),
         "commander_known": commander_cost is not None,
         "commander_names": [card["name"] for card in commander_cards],
-        "commander_costs": sorted(int(card["cmc"]) for card in commander_cards),
+        "commander_costs": sorted(map(cardtext.least_mana, commander_cards)),
         "commander_colors": [
             "".join(
                 color
@@ -504,6 +504,14 @@ def costs_text(deck: Profile) -> str:
     """Says what the commander costs: "5", or "3 and 5" for two."""
     costs = deck.get("commander_costs") or [deck["commander"]]
     return " and ".join(str(cost) for cost in costs)
+
+
+def cost_words(deck: Profile) -> str:
+    """Says it in full: "costs 5", "cost 3 and 5, cast one at a time"."""
+    if is_pair(deck):
+        return f"cost {costs_text(deck)}, cast one at a time"
+    assumed = "" if deck.get("commander_known", True) else ", assumed"
+    return f"costs {deck['commander']}{assumed}"
 
 
 def is_pair(deck: Profile) -> bool:

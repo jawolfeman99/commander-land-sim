@@ -80,8 +80,8 @@ def card_lines(card: scryfall.Card) -> list[str]:
     kind = result["kind"]
     text = cardtext.text_of(card)
     lines = [
-        f"{card['name']}: {card['type_line']}, mana value "
-        f"{cardtext.card_mana_value(card)}",
+        f"{card['name']}: {card['type_line']}, costs "
+        f"{cardtext.card_mana_value(card)} mana",
         "  Its text as the sorter reads it (lowercase, its own name as "
         '"this", reminder text dropped, keyword actions spelled out):',
         *(
