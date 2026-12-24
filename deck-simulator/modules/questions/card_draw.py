@@ -16,13 +16,18 @@ from modules import (
     charts,
     classify,
     deck_results,
+    health,
     question,
     sim_rows,
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 from modules.questions import your_deck
+
+# The least change in how often your hand runs out that's worth naming.
+NOTICE = health.sign_for("empty_t8").notice
 
 
 class Details(TypedDict):
@@ -55,18 +60,46 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     )
 
 
+def _saved(details: Details) -> float:
+    """Returns the share of games your draw keeps your hand from running out.
+
+    Below zero if your hand runs out more often with it: a cheap card that
+    draws one is soon cast, and a bigger spell in its place stays in hand.
+    """
+    return details["no_draw"]["empty_t8"] - details["with_draw"]["empty_t8"]
+
+
+def _worth(details: Details) -> str:
+    """Says what your draw cards do for how often your hand runs out."""
+    if not details["draw"]:
+        return "Your deck has no card draw."
+    saved = _saved(details)
+    cards = wording.plural(details["draw"], "draw card")
+    one = details["draw"] == 1
+    if saved >= NOTICE:
+        return (
+            f"Your {cards} {'keeps' if one else 'keep'} your hand from "
+            f"running out by turn 8 in {saved * 100:.0f} more games out of 100 "
+            "than with none."
+        )
+    if saved <= -NOTICE:
+        return (
+            f"With more of your other spells in place of your {cards}, your "
+            f"hand would run out by turn 8 in {-saved * 100:.0f} fewer games "
+            "out of 100."
+        )
+    return (
+        f"Your {cards} {'makes' if one else 'make'} little difference to how "
+        "often your hand runs out by turn 8."
+    )
+
+
 def _verdict(
     details: Details, margin: advice.Margin, rows: sim_rows.Rows
 ) -> advice.Finding:
     """How often you run out of cards, with and without your draw."""
     del margin
-    with_draw, no_draw = details["with_draw"], details["no_draw"]
-    saved = no_draw["empty_t8"] - with_draw["empty_t8"]
-    text = (
-        f"Your {details['draw']} draw cards keep your hand from running "
-        f"out by turn 8 in {saved * 100:.0f} more games out of 100 than "
-        "with none."
-    )
+    text = _worth(details)
     empty = your_deck.vital_signs(rows).get("empty_t8")
     if empty:
         text = (
@@ -81,7 +114,11 @@ def _verdict(
                 "lands or ramp, keeps your hand full.",
             )
     return advice.finding(
-        advice.GOOD, "Your card draw keeps your hand going", text
+        advice.GOOD,
+        "Your card draw keeps your hand going"
+        if _saved(details) >= NOTICE
+        else "Your hand lasts, with or without your card draw",
+        text,
     )
 
 

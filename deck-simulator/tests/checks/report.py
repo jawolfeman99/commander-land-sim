@@ -557,6 +557,7 @@ def check_report() -> int:
     checks += _widest_signs()
     checks += _one_answer(played)
     checks += _too_few_lands()
+    checks += _draw_words()
     checks += _land_count(played)
     checks += _commander_note(played)
     checks += _new_question(played)
@@ -1182,6 +1183,60 @@ def _hand_marks() -> list[tuple[str, bool]]:
             )
         )
     return checks
+
+
+def _draw_words() -> list[tuple[str, bool]]:
+    """Checks what's said of draw cards that save many games, few or none.
+
+    Captain Rex Nebula's report said his 2 kept the hand going in "-2 more
+    games out of 100".
+    """
+
+    def said(count: int, saved: float) -> str:
+        """Returns the verdict on draw that saves this share of games."""
+        with_draw, no_draw = support.game_stats(0.3), support.game_stats(0.3)
+        no_draw["empty_t8"] += saved
+        row = sim_row(
+            "card-draw",
+            {"draw": count, "with_draw": with_draw, "no_draw": no_draw},
+        )
+        found = questions.QUESTIONS["card-draw"].verdict_in({"card-draw": row})
+        return f"{found['title']}: {found['text']}" if found else ""
+
+    lasts = "Your hand lasts, with or without your card draw: "
+    return [
+        (f"{count} draw cards that save {saved:.0%}: {got}", got == words)
+        for count, saved, words in (
+            (
+                10,
+                0.2,
+                "Your card draw keeps your hand going: Your 10 draw cards "
+                "keep your hand from running out by turn 8 in 20 more games "
+                "out of 100 than with none.",
+            ),
+            (
+                2,
+                -0.02,
+                lasts + "Your 2 draw cards make little difference to how "
+                "often your hand runs out by turn 8.",
+            ),
+            (
+                8,
+                -0.05,
+                lasts + "With more of your other spells in place of your 8 "
+                "draw cards, your hand would run out by turn 8 in 5 fewer "
+                "games out of 100.",
+            ),
+            (
+                1,
+                0.0,
+                lasts + "Your 1 draw card makes little difference to how "
+                "often your hand runs out by turn 8.",
+            ),
+            (0, 0.0, lasts + "Your deck has no card draw."),
+        )
+        for got in (said(count, saved),)
+    ]
 
 
 def _too_few_lands() -> list[tuple[str, bool]]:
