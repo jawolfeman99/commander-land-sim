@@ -2,11 +2,11 @@
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
 two or more mana, extra land drops, lands and creatures from the graveyard,
-or spells that lower their own cost, and they charge all land ramp and card
-draw the same few prices. not_modeled says what a card does and what it's
-played as instead, shown next to the card in decklist.html and the report, so
-you know where your deck is faster than the sims show, or slower
-(Note.too_cheap says which).
+cards put into play for free, or spells that lower their own cost, and they
+charge all land ramp and card draw the same few prices. not_modeled says what a
+card does and what it's played as instead, shown next to the card in
+decklist.html and the report, so you know where your deck is faster than the
+sims show, or slower (Note.too_cheap says which).
 
 Typical use:
 
@@ -132,7 +132,7 @@ def not_modeled(card: Card, kind: str) -> Note:
 
 
 def left_out(card: Card, kind: str) -> str:
-    """Names the mana, lands or creatures a card gets you that the sims don't.
+    """Names the mana or cards a card gets you that the sims don't.
 
     Args:
         card: The card.
@@ -150,6 +150,7 @@ def left_out(card: Card, kind: str) -> str:
         or _land_mana(text)
         or _other_mana(text)
         or _graveyard(text)
+        or (FREE_CARDS if plays_free_cards(card) else "")
     )
 
 
@@ -459,6 +460,7 @@ TO_GRAVEYARD = re.compile(
     r"\bsearch your library for [^.]*\bput (?:it|them|that card|those cards) "
     r"into your graveyard"
 )
+FREE_CARDS = "can get cards into play for free, which the sims don't play"
 CREATURES_BACK = (
     "brings creatures back from the graveyard, which the sims don't play"
 )
@@ -589,61 +591,95 @@ FROM_GRAVEYARD = re.compile(
 )
 
 
-# A commander that plays your cards for you: Pantlaza's discover, cascade
-# (Maelstrom Wanderer's own, or The First Sliver's gift), Etali's "you may
-# cast any number of spells ... without paying their mana costs". Not one that
-# watches for cascade (The First Doctor) or that casts only itself.
+# A card that plays others for you: Pantlaza's discover, cascade (Maelstrom
+# Wanderer's own, or The First Sliver's gift), Etali's "you may cast any number
+# of spells ... without paying their mana costs", or for something other than
+# mana (Rooftop Storm's {0}). Not one that watches for cascade (The First
+# Doctor) or that casts only itself (Once Upon a Time's "if this spell is the
+# first spell you've cast this game, you may cast it").
 FREE_SPELLS = re.compile(
     r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
-    r"|\byou may (?:cast|play) (?!this\b)[^.]*"
-    r"\bwithout paying (?:its|their) mana costs?\b"
+    r"|(?<!\bthis game, )\byou may (?:cast|play) (?!this\b)[^.]*"
+    r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
+    r"|\byou may pay \{0\} rather than pay the mana cost for\b"
 )
 
 
 # Kaalia's "you may put an Angel, Demon, or Dragon creature card from your hand
 # onto the battlefield", Gishath's "put any number of Dinosaur creature cards
-# from among them onto the battlefield".
+# from among them onto the battlefield". What a card says another player does
+# ("that player puts that card onto the battlefield") isn't for you.
 INTO_PLAY = re.compile(
-    r"(?<!player may )(?<!opponent may )(?<!they may )"
-    r"\bputs? (?:[^.]*\bcards?|it|them)\b[^.]*\bonto the battlefield\b"
+    r"\bput (?:[^.]*\bcards?|it|them)\b[^.]*\bonto the battlefield\b"
 )
 
 
 # Not what comes from a graveyard (see FROM_GRAVEYARD), what goes to an
-# opponent, or something small, which saves little mana.
+# opponent or back to its owner, something small, which saves little mana, or
+# another copy of a card, which a Commander deck can't have.
 NOT_INTO_PLAY = re.compile(
     r"\bgraveyards?\b|\bthis card\b|\bthe(?:y control|ir hand)\b"
+    r"|\bunder (?:their|its|the)\b"
     r"|\b(?:mana value|power) [0-3] or less"
+    r"|\bcards? named this\b|\b(?:with|has) the same name\b"
 )
 
 
-# Lands put into play are ramp, which has notes of its own (notes.py).
+# Green Sun's Zenith isn't free: it finds a creature that costs the X you pay.
+FINDS_FOR_X = re.compile(
+    r"\bsearch your library for [^.]*\bmana value x or less\b"
+)
+
+
+# Lands put into play are ramp, which has notes of its own (see _land_mana).
 LAND_CARD = re.compile(
-    r"\b(?:land|plains|island|swamp|mountain|forest|gate) cards?\b"
+    r"\b(?:land|plains|island|swamp|mountain|forest|gate|cave|desert) cards?\b"
 )
 OTHER_CARD = re.compile(r"\b(?:nonland|creature|permanent|artifact) cards?\b")
 
 
-def plays_free_cards(card: Card) -> bool:
-    """Says whether a commander gets cards into play without their cost.
+def _only_lands(text: str) -> bool:
+    """Says whether the cards some rules text is about are all lands."""
+    return bool(LAND_CARD.search(text)) and not OTHER_CARD.search(text)
 
-    An ability that takes a lot of mana (Mayael the Anima) doesn't count:
-    mana_sink's note is about it already.
+
+def _into_play(sentence: str) -> bool:
+    """Says whether a sentence has you put a card into play that isn't a land.
+
+    Not what someone else puts there: the owner of a permanent hit by Chaos
+    Warp ("they put it onto the battlefield").
+    """
+    found = INTO_PLAY.search(sentence)
+    return (
+        found is not None
+        and not cardtext.someone_else(sentence, found.start())
+        and not NOT_INTO_PLAY.search(sentence)
+        and not _only_lands(sentence)
+    )
+
+
+def plays_free_cards(card: Card) -> bool:
+    """Says whether a card gets others into play without their cost.
+
+    Sneak Attack, Lurking Predators and any card with cascade do. An ability
+    that takes a lot of mana (Mayael the Anima) doesn't count: it isn't free,
+    and for a commander mana_sink's note is about it already.
     """
     text = cardtext.text_of(card)
     sink = mana_sink(card)
+    pays_x = "{X}" in (cardtext.front_face(card)["mana_cost"] or "")
     for line in text.split("\n"):
         if FROM_GRAVEYARD.search(line) or (sink and _paid_abilities(line)):
             continue
         if FREE_SPELLS.search(line):
             return True
-        if "card" not in line or (
-            LAND_CARD.search(line) and not OTHER_CARD.search(line)
+        if (
+            "card" not in line
+            or _only_lands(line)
+            or _only_lands(text)
+            or (pays_x and FINDS_FOR_X.search(line))
         ):
             continue
-        if any(
-            INTO_PLAY.search(sentence) and not NOT_INTO_PLAY.search(sentence)
-            for sentence in cardtext.sentences(line)
-        ):
+        if any(map(_into_play, cardtext.sentences(line))):
             return True
     return False

@@ -54,7 +54,7 @@ Akoum Refuge	land tapped			BR
 Akoum Warrior // Akoum Teeth	land tapped			R
 Aladdin's Lamp	engine	costs 10, played as a 3-mana card that draws an extra card every turn		
 Alania's Pathmaker	value	costs 4, played as a 2-mana creature that draws a card		
-Alaundo the Seer	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Alaundo the Seer	engine	can get cards into play for free, which the sims don't play, played as card draw only	commander	
 Alchemist's Talent	spell	makes Treasure, played as a plain spell		
 Alchemist's Vial	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Alena, Kessig Trapper	spell	makes mana in a way the sims don't play, played as a plain spell	commander partner	
@@ -88,7 +88,8 @@ Arbalest Engineers	spell	makes mana tokens (Gold, Powerstone, Vibranium), played
 Arbiter of Woe	value	costs 6, played as a 2-mana creature that draws a card		
 Arbor Elf	spell	makes mana by untapping lands, played as a plain spell		
 Arboreal Grazer	spell	plays extra lands, which the sims don't, played as a plain spell		
-Arcane Endeavor	draw3	costs 7, played as a 4-mana spell that draws three		
+Arcane Endeavor	draw3	can get cards into play for free, which the sims don't play, played as card draw only		
+Arcane Proxy	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Arcane Sanctum	land tapped			WUB
 Arcane Signet	rock			
 Archdruid's Charm	growth	costs 3, played as a 2-mana spell that finds a land		
@@ -231,13 +232,13 @@ Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, playe
 Case of the Ransacked Lab	engine	makes spells cheaper, played as card draw only			you cast an instant or sorcery spell
 Castle Sengir	land			UBR
 Cazur, Ruthless Stalker	spell		commander partner with Ukkima, Stalking Shadow	
-Cecily, Haunted Mage	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander partner group friends forever		combat
+Cecily, Haunted Mage	engine	can get cards into play for free, which the sims don't play, played as card draw only	commander partner group friends forever		combat
 Celebrate the Harvest	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Cephalid Coliseum	land			U
 Chakram Retriever	spell		partner with Chakram Slinger	
 Chakram Slinger	spell		partner with Chakram Retriever	
 Charmed Pendant	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
-Charred Foyer // Warped Space	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Charred Foyer // Warped Space	engine	can get cards into play for free, which the sims don't play, played as card draw only		
 Choked Estuary	land			UB
 Chrome Mox	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
 Circle of Elders	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
@@ -432,7 +433,7 @@ Henrika Domnathi // Henrika, Infernal Seer	engine	costs 4, played as a 3-mana ca
 Herald's Horn	engine	makes spells cheaper, played as card draw only		
 Hexhaven Invigorator	spell	finds lands in a way the sims don't play, played as a plain spell		
 Hickory Woodlot	land tapped	land that makes 2 or more mana, played as 1 mana		G
-Hidetsugu and Kairi	value	costs 5, played as a 2-mana creature that draws a card	commander	
+Hidetsugu and Kairi	value	can get cards into play for free, which the sims don't play, played as card draw only	commander	
 Hildibrand Manderville // Gentleman's Rise	spell		commander	
 Hithlain Rope	engine	finds lands in a way the sims don't play, played as card draw only		
 Hogaak, Arisen Necropolis	spell		commander	
@@ -470,7 +471,7 @@ Irrigation Ditch	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Ishgard, the Holy See // Faith & Grief	land tapped			W
 Izzet Boilerworks	land tapped	land that makes 2 or more mana, played as 1 mana		UR
 J. Jonah Jameson	spell	makes Treasure, played as a plain spell	commander	
-Jace, Multiverse Architect	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Jace, Multiverse Architect	engine	can get cards into play for free, which the sims don't play, played as card draw only	commander	
 Jacob Frye	spell		commander partner with Evie Frye	
 Jacob Hauken, Inspector // Hauken's Insight	engine		commander	
 Jaheira, Friend of the Forest	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander chooses background	
@@ -514,7 +515,7 @@ Kirol, History Buff // Pack a Punch	spell		commander
 Kirri, Talented Sprout	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Kjeldoran Outpost	land	land that takes one of your lands back as it enters, played as a land of its own		W
 Knotvine Mystic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Kodama of the East Tree	spell		commander partner	
+Kodama of the East Tree	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander partner	
 Kolvori, God of Kinship // The Ringhart Crest	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
 Konstrari Annex	land			RG
 Koskun Keep	land			BRG
@@ -598,7 +599,7 @@ Myriad Landscape	land tapped	land that finds another land for mana, played as a 
 Mysterious Tome // Chilling Chronicle	engine			
 Mystic Monastery	land tapped			WUR
 Mystic Sanctuary	land			U
-Nahiri, Forged in Fury	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		combat
+Nahiri, Forged in Fury	engine	can get cards into play for free, which the sims don't play, played as card draw only	commander		combat
 Nardole, Resourceful Cyborg	spell	makes mana in a way the sims don't play, played as a plain spell	commander doctor's companion	
 Naya Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WRG
 Needleverge Pathway // Pillarverge Pathway	land			WR
@@ -622,7 +623,7 @@ Oath of Eorl	engine	costs 5, played as a 3-mana card that draws an extra card ev
 Ob Nixilis Reignited	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Oboro, Palace in the Clouds	land			U
 Octavia, Living Thesis	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
-Ojer Kaslem, Deepest Growth // Temple of Cultivation	spell	can turn into a land, which the sims don't play, played as a plain spell	commander	
+Ojer Kaslem, Deepest Growth // Temple of Cultivation	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 Okaun, Eye of Chaos	spell		commander partner with Zndrsplt, Eye of Wisdom	
 Olivia, Crimson Bride	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Omnath, Locus of Creation	value	makes mana in a way the sims don't play, played as card draw only	commander	
@@ -818,7 +819,7 @@ The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, play
 The Naked Time	growth			
 The Pride of Hull Clade	engine	costs 11, played as a 3-mana card that draws an extra card every turn	commander		combat
 The Second Doctor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor	
-The Seventh Doctor	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander doctor		combat
+The Seventh Doctor	engine	can get cards into play for free, which the sims don't play, played as card draw only	commander doctor		combat
 The Third Doctor	spell	makes Treasure, played as a plain spell	commander doctor	
 The Wandering Rescuer	spell		commander	
 Thoughtcast	draw2	costs 5, played as a 2-mana spell that draws two		

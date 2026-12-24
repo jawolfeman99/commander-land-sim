@@ -13,7 +13,7 @@ atraxa_arena	Nissa, Who Shakes the World	makes mana in a way the sims don't play
 atraxa_arena	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
 atraxa_arena	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
 atraxa_arena	Smothering Tithe	makes Treasure, played as a plain spell
-atraxa_arena	Tamiyo, Field Researcher	costs 4, played as a 3-mana card that draws an extra card every turn
+atraxa_arena	Tamiyo, Field Researcher	can get cards into play for free, which the sims don't play, played as card draw only
 atraxa_arena	Teferi, Temporal Archmage	costs 6, played as a 3-mana card that draws an extra card every turn
 atraxa_arena	Tezzeret's Gambit	costs 4, played as a 2-mana spell that draws two
 banned_and_game_changers	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
@@ -25,6 +25,7 @@ banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock 
 banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
+banned_and_game_changers	Flash	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Golos, Tireless Pilgrim	finds lands in a way the sims don't play, played as card draw only
 banned_and_game_changers	Grand Arbiter Augustin IV	makes spells cheaper, played as a plain spell
@@ -47,6 +48,7 @@ banned_and_game_changers	Mox Opal	costs 0 and adds 1, played as a 2-mana rock th
 banned_and_game_changers	Mox Pearl	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Ruby	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Sapphire	costs 0 and adds 1, played as a 2-mana rock that adds 1
+banned_and_game_changers	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Primeval Titan	finds lands in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Recurring Nightmare	brings creatures back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	Rofellos, Llanowar Emissary	makes more mana as the game goes on, played as a 1-mana creature that adds 1
@@ -55,6 +57,7 @@ banned_and_game_changers	Serra's Sanctum	land that makes more mana as the game g
 banned_and_game_changers	Smothering Tithe	makes Treasure, played as a plain spell
 banned_and_game_changers	Tainted Pact	costs 2, played as a 1-mana spell that draws a card
 banned_and_game_changers	The One Ring	costs 4, played as a 3-mana card that draws an extra card every turn
+banned_and_game_changers	Tinker	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Tolarian Academy	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Yawgmoth's Bargain	costs 6, played as a 3-mana card that draws an extra card every turn
 big_mana_eldrazi	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
@@ -72,6 +75,7 @@ big_mana_eldrazi	Smothering Tithe	makes Treasure, played as a plain spell
 big_mana_eldrazi	Temple of the False God	land that makes 2 or more mana, played as 1 mana
 big_mana_eldrazi	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 big_mana_eldrazi	Treasure Map	makes Treasure, played as a plain spell
+big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, which the sims don't play, played as a plain spell
 big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
@@ -95,9 +99,11 @@ bumbleflower	An Offer You Can't Refuse	makes Treasure, played as a plain spell
 bumbleflower	Faeburrow Elder	costs 3 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Gluntch, the Bestower	makes Treasure, played as card draw only
 bumbleflower	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
+bumbleflower	Isochron Scepter	can get cards into play for free, which the sims don't play, played as a plain spell
 bumbleflower	Kami of Whispered Hopes	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 bumbleflower	Mangara, the Diplomat	costs 4, played as a 3-mana card that draws an extra card every turn
 bumbleflower	Proft's Eidetic Memory	costs 2, played as a 1-mana spell that draws a card
+bumbleflower	Quandrix, the Proof	can get cards into play for free, which the sims don't play, played as a plain spell
 bumbleflower	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Selvala, Explorer Returned	makes mana in a way the sims don't play, played as card draw only
 bumbleflower	Stock Up	costs 3, played as a 2-mana spell that draws two
@@ -167,11 +173,14 @@ jasper_flint	Grim Hireling	makes Treasure, played as a plain spell
 jasper_flint	Jeska's Will	one-shot mana (a ritual), played as card draw only
 jasper_flint	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_flint	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
+jasper_flint	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_flint	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_flint	Prosper, Tome-Bound	makes Treasure, played as card draw only
 jasper_flint	Rev, Tithe Extractor	makes Treasure, played as a plain spell
 jasper_flint	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_flint	Vaan, Street Thief	makes Treasure, played as a plain spell
+jasper_flint	Widow-Making Infiltrator	can get cards into play for free, which the sims don't play, played as a plain spell
+jasper_flint	Wild-Magic Sorcerer	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_flint	Xorn	makes Treasure, played as a plain spell
 jasper_flint	Zidane Tribal	makes Treasure, played as a plain spell
 jasper_no_commander	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
@@ -188,11 +197,14 @@ jasper_no_commander	Grim Hireling	makes Treasure, played as a plain spell
 jasper_no_commander	Jeska's Will	one-shot mana (a ritual), played as card draw only
 jasper_no_commander	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_no_commander	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
+jasper_no_commander	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_no_commander	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_no_commander	Prosper, Tome-Bound	makes Treasure, played as card draw only
 jasper_no_commander	Rev, Tithe Extractor	makes Treasure, played as a plain spell
 jasper_no_commander	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_no_commander	Vaan, Street Thief	makes Treasure, played as a plain spell
+jasper_no_commander	Widow-Making Infiltrator	can get cards into play for free, which the sims don't play, played as a plain spell
+jasper_no_commander	Wild-Magic Sorcerer	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_no_commander	Xorn	makes Treasure, played as a plain spell
 jasper_no_commander	Zidane Tribal	makes Treasure, played as a plain spell
 jasper_off_color	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
@@ -209,19 +221,25 @@ jasper_off_color	Grim Hireling	makes Treasure, played as a plain spell
 jasper_off_color	Jeska's Will	one-shot mana (a ritual), played as card draw only
 jasper_off_color	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_off_color	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
+jasper_off_color	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_off_color	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_off_color	Rev, Tithe Extractor	makes Treasure, played as a plain spell
 jasper_off_color	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_off_color	Vaan, Street Thief	makes Treasure, played as a plain spell
+jasper_off_color	Widow-Making Infiltrator	can get cards into play for free, which the sims don't play, played as a plain spell
+jasper_off_color	Wild-Magic Sorcerer	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_off_color	Xorn	makes Treasure, played as a plain spell
 jasper_off_color	Zidane Tribal	makes Treasure, played as a plain spell
 kratos_commander_tag	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
+kratos_commander_tag	Buster Sword	can get cards into play for free, which the sims don't play, played as card draw only
 kratos_commander_tag	Court of Embereth	costs 4, played as a 3-mana card that draws an extra card every turn
 kratos_commander_tag	Curse of Opulence	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
 kratos_commander_tag	Cursed Mirror	costs 3 and adds 1, played as a 2-mana rock that adds 1
 kratos_commander_tag	Dowsing Dagger / Lost Vale	can turn into a land, which the sims don't play, played as a plain spell
+kratos_commander_tag	Duelist's Flame	can get cards into play for free, which the sims don't play, played as a plain spell
 kratos_commander_tag	Electro, Assaulting Battery	makes mana in a way the sims don't play, played as a plain spell
 kratos_commander_tag	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
+kratos_commander_tag	Gilgamesh, Master-at-Arms	can get cards into play for free, which the sims don't play, played as a plain spell
 kratos_commander_tag	Knuckles the Echidna	makes Treasure, played as a plain spell
 kratos_commander_tag	Professional Face-Breaker	makes Treasure, played as card draw only
 kratos_commander_tag	Ruby Medallion	makes spells cheaper, played as a plain spell
@@ -251,29 +269,45 @@ lands_arixmethes	Tempt with Discovery	costs 4, played as a 2-mana spell that fin
 lands_arixmethes	Thawing Glaciers	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Urza's Cave	land that finds another land for mana, played as a land that doesn't fetch
 lutri_commander	Niv-Mizzet, Parun	costs 6, played as a 3-mana card that draws an extra card every turn
+maular_rulebreaker	Apex Devastator	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Cavern-Hoard Dragon	makes Treasure, played as a plain spell
 maular_rulebreaker	Dryad of the Ilysian Grove	plays extra lands, which the sims don't, played as a plain spell
+maular_rulebreaker	Earth's Mightiest Heroes	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Elvish Piper	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Emrakul, the Exigent Doom	makes mana by untapping lands, played as a plain spell
 maular_rulebreaker	Encroaching Dragonstorm	costs 4, played as a 3-mana spell that finds two lands
+maular_rulebreaker	Etali, Primal Conqueror	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Fanatic of Rhonas	costs 2 and adds 4, played as a 1-mana creature that adds 1
 maular_rulebreaker	Ghalta the Unstoppable	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	Ghalta, Primal Hunger	can cost less than its mana value, which the sims don't play, played as a plain spell
+maular_rulebreaker	Ghalta, Stampede Tyrant	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Goreclaw, Terror of Qal Sisma	makes spells cheaper, played as a plain spell
 maular_rulebreaker	Gwenna, Eyes of Gaea	costs 3 and adds 2, played as a 2-mana rock that adds 1
 maular_rulebreaker	Klauth, Unrivaled Ancient	makes mana in a way the sims don't play, played as a plain spell
-maular_rulebreaker	Last March of the Ents	costs 8, played as a 4-mana spell that draws three
+maular_rulebreaker	Last March of the Ents	can get cards into play for free, which the sims don't play, played as card draw only
+maular_rulebreaker	Lurking Predators	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Maelstrom Wanderer	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Majestic Genesis	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Monster Manual	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Nezahal, Primal Tide	costs 7, played as a 3-mana card that draws an extra card every turn
-maular_rulebreaker	Nissa, Leyline Tamer	costs 7, played as a 3-mana card that draws an extra card every turn
+maular_rulebreaker	Nissa, Leyline Tamer	can get cards into play for free, which the sims don't play, played as card draw only
 maular_rulebreaker	Old Gnawbone	makes Treasure, played as a plain spell
+maular_rulebreaker	Oviya, Automech Artisan	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Planar Engineering	costs 4, played as a 3-mana spell that finds two lands
 maular_rulebreaker	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell
+maular_rulebreaker	Raph & Mikey, Troublemakers	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Sauron, Lord of the Rings	brings creatures back from the graveyard, which the sims don't play, played as a plain spell
+maular_rulebreaker	See the Unwritten	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Selvala's Stampede	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
+maular_rulebreaker	Sledge-Class Seedship	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Smaug the Impenetrable	makes Treasure, played as a plain spell
+maular_rulebreaker	Smuggler's Surprise	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock that adds 1
 maular_rulebreaker	The Great Henge	makes mana in a way the sims don't play, played as card draw only
 maular_rulebreaker	The Skullspore Nexus	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	The Ur-Dragon	makes spells cheaper, played as card draw only
+maular_rulebreaker	Tooth and Nail	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Vaultborn Tyrant	costs 7, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Zacama, Primal Calamity	makes mana by untapping lands, played as a plain spell
 mechanics_sweep	Cityscape Leveler	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
@@ -311,13 +345,14 @@ pairing_partner_variant	Unexpected Windfall	makes Treasure, played as card draw 
 planeswalkers	Chandra, Torch of Defiance	makes mana in a way the sims don't play, played as card draw only
 planeswalkers	Commodore Guff	makes mana in a way the sims don't play, played as a plain spell
 planeswalkers	Garruk Wildspeaker	makes mana by untapping lands, played as a plain spell
-planeswalkers	Jace, Multiverse Architect	costs 5, played as a 3-mana card that draws an extra card every turn
+planeswalkers	Jace, Multiverse Architect	can get cards into play for free, which the sims don't play, played as card draw only
 planeswalkers	Jace, the Mind Sculptor	costs 4, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Teferi, Hero of Dominaria	costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Teferi, Temporal Archmage	costs 6, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Tevesh Szat, Doom of Fools	costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
 rulebreaker_everforger	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
+rulebreaker_seluma	Tariel, Reckoner of Souls	can get cards into play for free, which the sims don't play, played as a plain spell
 rulebreaker_valko	Griselbrand	costs 8, played as a 3-mana card that draws an extra card every turn
 rulebreaker_valko	Jin-Gitaxias, Core Augur	costs 10, played as a 3-mana card that draws an extra card every turn
 rulebreaker_valko	Yawgmoth's Bargain	costs 6, played as a 3-mana card that draws an extra card every turn
@@ -374,19 +409,22 @@ selvala_parley	Guardian Project	costs 4, played as a 3-mana card that draws an e
 selvala_parley	Itlimoc, Cradle of the Sun	can turn into a land, which the sims don't play, played as a plain spell
 selvala_parley	Kami of Whispered Hopes	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Mirari's Wake	makes mana in a way the sims don't play, played as a plain spell
+selvala_parley	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
 selvala_parley	Nykthos, Shrine to Nyx	land that makes more mana as the game goes on, played as 1 mana
 selvala_parley	Priest of Titania	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 selvala_parley	Return of the Wildspeaker	costs 5, played as a 4-mana spell that draws three
-selvala_parley	Rishkar's Expertise	costs 6, played as a 4-mana spell that draws three
+selvala_parley	Rishkar's Expertise	can get cards into play for free, which the sims don't play, played as card draw only
 selvala_parley	Rites of Flourishing	plays extra lands, which the sims don't, played as card draw only
 selvala_parley	Rofellos, Llanowar Emissary	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 selvala_parley	Selvala's Enforcer	costs 4, played as a 2-mana creature that draws a card
+selvala_parley	Selvala's Stampede	can get cards into play for free, which the sims don't play, played as a plain spell
 selvala_parley	Selvala, Eager Trailblazer	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Tempt with Discovery	costs 4, played as a 2-mana spell that finds a land
 selvala_parley	Wood Elves	costs 3, played as a 2-mana spell that finds a land
 sisko_moxfield	Black Market Connections	makes Treasure, played as card draw only
 sisko_moxfield	Captain Janeway, Endgame	costs 4, played as a 3-mana card that draws an extra card every turn
+sisko_moxfield	Captain Jean-Luc Picard	can get cards into play for free, which the sims don't play, played as a plain spell
 sisko_moxfield	Captain Kathryn Janeway	plays extra lands, which the sims don't, played as a plain spell
 sisko_moxfield	Chromatic Lantern	costs 3 and adds 1, played as a 2-mana rock that adds 1
 sisko_moxfield	Commander's Sphere	costs 3 and adds 1, played as a 2-mana rock that adds 1
@@ -399,6 +437,7 @@ sisko_moxfield	Pip-Boy 3000	makes mana by untapping lands, played as a plain spe
 sisko_moxfield	Seven of Nine	costs 4, played as a 3-mana card that draws an extra card every turn
 sisko_moxfield	Springleaf Parade	makes mana in a way the sims don't play, played as a plain spell
 sisko_moxfield	Stable Wormhole	makes mana in a way the sims don't play, played as a plain spell
+sisko_moxfield	The Caretaker	can get cards into play for free, which the sims don't play, played as a plain spell
 sisko_moxfield	Warp Speed	untaps lands that enter tapped, which the sims don't, played as a plain spell
 sisko_moxfield	Xenobotanist	costs 2 and adds 1, played as a 1-mana creature that adds 1
 top64_finds	Artist's Talent	makes spells cheaper, played as a plain spell
@@ -417,7 +456,9 @@ tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, 
 tovolar_flavor_name	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Gruul Turf	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
+tovolar_flavor_name	Howlpack Piper	can get cards into play for free, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Return of the Wildspeaker	costs 5, played as a 4-mana spell that draws three
 tovolar_flavor_name	Scorned Villager	costs 2 and adds 1, played as a 1-mana creature that adds 1
 tovolar_flavor_name	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock that adds 1
+tovolar_flavor_name	Wildsear, Scouring Maw	can get cards into play for free, which the sims don't play, played as a plain spell

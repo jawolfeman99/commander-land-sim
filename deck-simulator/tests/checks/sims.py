@@ -832,8 +832,7 @@ def check_plan() -> int:
          card_changes.cut_words({"what": "spell", "cost": 4}, 1, spells)
          == "one of your three spells that cost 4, the ones you like least "
             "(Notion Thief and Wonder); keep Hulking Raptor if you can, "
-            "since it gets you mana, lands or creatures the sims don't "
-            "count"),
+            "since it gets you mana or cards the sims don't count"),
         # Knuckles the Echidna: one plain 3-mana spell, 12 that make
         # Treasure, and two to cut.
         ("a spell cut with too few plain ones says where the rest come from",
@@ -841,14 +840,13 @@ def check_plan() -> int:
              {"what": "spell", "cost": 4}, 2,
              [spells[0], spells[0] | {"name": "Raptor B"}, spells[1]])
          == "two of your three spells that cost 4: Notion Thief first, then "
-            "the one you'd miss least of the rest, which get you mana, lands "
-            "or creatures the sims don't count (Hulking Raptor and Raptor "
-            "B)"),
+            "the one you'd miss least of the rest, which get you mana or "
+            "cards the sims don't count (Hulking Raptor and Raptor B)"),
         ("a spell cut with just enough plain ones keeps the others",
          card_changes.cut_words({"what": "spell", "cost": 4}, 2, spells)
          == "two of your three spells that cost 4, Notion Thief and Wonder "
-            "first; keep Hulking Raptor if you can, since it gets you mana, "
-            "lands or creatures the sims don't count"),
+            "first; keep Hulking Raptor if you can, since it gets you mana "
+            "or cards the sims don't count"),
         ("names with commas in them stay apart",
          card_changes.cut_words(
              {"what": "spell", "cost": 4}, 2,

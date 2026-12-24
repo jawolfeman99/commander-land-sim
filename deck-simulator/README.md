@@ -197,7 +197,8 @@ Ged Recovery) counts as a land, and the report's Lands section names yours. Ritu
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
 the numbers show. Cards that bring lands (Life from the Loam) or creatures (Animate Dead) back from the
-graveyard are named too, and so are the ones that set that up (Entomb): the sims pay full price for every creature.
+graveyard are named too, and so are the ones that set that up (Entomb) and the ones that get cards into play for free
+(Sneak Attack, Lurking Predators, anything with cascade): the sims pay full price for every creature.
 Spells that can cost less than they say (Ghalta, Primal Hunger; Blasphemous Act) are named as well. A plan that cuts
 spells names the others first, and says to keep these if there are enough others. Land ramp and card draw
 go the other way: the sims charge every card of a kind the same price (2 mana for any spell that finds a land, even

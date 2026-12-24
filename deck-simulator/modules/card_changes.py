@@ -374,8 +374,8 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
             f"cost{'' if count > 1 else 's'} {cost})"
         )
     # Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands and Animate
-    # Dead's 8-mana creature do what the plan is after, though the sims play
-    # them as plain spells.
+    # Dead's or Howlpack Piper's 8-mana creature do what the plan is after,
+    # though the sims play them as plain spells.
     helpers = [entry for entry in spells if entry.get("not_modeled")]
     plain = [entry for entry in spells if not entry.get("not_modeled")]
     if not plain:
@@ -390,13 +390,13 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         return (
             f"{some}: {_names(plain)} first, then the "
             f"{wording.count_word(short)} you'd miss least of the rest, which "
-            "get you mana, lands or creatures the sims don't count "
+            "get you mana or cards the sims don't count "
             f"({_names(helpers)})"
         )
     keep = (
         f"; keep {_names(helpers, None)} if you can, since "
-        f"{'they get' if len(helpers) > 1 else 'it gets'} you mana, lands or "
-        "creatures the sims don't count"
+        f"{'they get' if len(helpers) > 1 else 'it gets'} you mana or cards "
+        "the sims don't count"
         if helpers
         else ""
     )

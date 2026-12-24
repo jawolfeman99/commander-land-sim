@@ -301,8 +301,8 @@ def card_ability(
     if notes.plays_free_cards(card):
         found.append(
             Note(
-                f"{name} can get cards into play for free, which the sims "
-                "don't play (your deck gets more done than they show)",
+                f"{name} {notes.FREE_CARDS} (your deck gets more done than "
+                "they show)",
                 missed=True,
             )
         )
@@ -421,7 +421,9 @@ def _commander_note(card: Card, kind: str) -> str:
             "is faster than they show)"
         )
     does = notes.left_out(card, kind)
-    if does == notes.CREATURES_BACK and notes.FROM_GRAVEYARD.search(text):
+    if does == notes.FREE_CARDS or (
+        does == notes.CREATURES_BACK and notes.FROM_GRAVEYARD.search(text)
+    ):
         # card_ability says it already.
         return ""
     if not does:

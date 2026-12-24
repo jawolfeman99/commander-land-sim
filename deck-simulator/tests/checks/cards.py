@@ -718,6 +718,101 @@ PRICE_CASES = [
 ]
 
 
+# Whether a card gets others into play for free: (its cost, its rules text, the
+# answer). notes.not_modeled then says so, for a card in the deck, and
+# abilities.commander_ability for a commander.
+FREE_CARD_CASES = [
+    # Lurking Predators and Howlpack Piper, which Tovolar's report left out.
+    (
+        "{4}{G}{G}",
+        "Whenever an opponent casts a spell, reveal the top card of your "
+        "library. If it's a creature card, put it onto the battlefield.",
+        True,
+    ),
+    (
+        "{3}{G}",
+        "{1}{G}, {T}: You may put a creature card from your hand onto the "
+        "battlefield.",
+        True,
+    ),
+    ("{3}{R}", "Cascade", True),
+    (
+        "{5}{U}",
+        "You may pay {0} rather than pay the mana cost for Zombie creature "
+        "spells you cast.",
+        True,
+    ),
+    # Its own name is in what it costs, not in what it finds.
+    (
+        "{B}",
+        "{B}, Sacrifice six creatures named Free Card: Search your library "
+        "for a Demon creature card, put it onto the battlefield.",
+        True,
+    ),
+    # Another player gets it (Chaos Warp, Polymorph).
+    (
+        "{2}{R}",
+        "The owner of target permanent shuffles it into their library, then "
+        "reveals the top card of their library. If it's a permanent card, "
+        "they put it onto the battlefield.",
+        False,
+    ),
+    (
+        "{3}{U}",
+        "Its controller reveals cards until they reveal a creature card. The "
+        "player puts that card onto the battlefield.",
+        False,
+    ),
+    # You pay for it with X (Green Sun's Zenith).
+    (
+        "{X}{G}",
+        "Search your library for a green creature card with mana value X or "
+        "less, put it onto the battlefield, then shuffle.",
+        False,
+    ),
+    # It's a land (Sand Scout), however the card says it (Jadzi, Omenpath
+    # Journey).
+    (
+        "{1}{W}",
+        "When this creature enters, search your library for a Desert card, "
+        "put it onto the battlefield tapped, then shuffle.",
+        False,
+    ),
+    (
+        "{2}{G}",
+        "Reveal the top card. If it's a creature card, draw a card. If it's a "
+        "land card, put that card onto the battlefield.",
+        False,
+    ),
+    (
+        "{3}{G}",
+        "Exile up to five land cards.\nChoose a card at random exiled with "
+        "this enchantment and put it onto the battlefield tapped.",
+        False,
+    ),
+    # Only itself (Once Upon a Time), or a second copy (Llanowar Sentinel).
+    (
+        "{1}{G}",
+        "If this spell is the first spell you've cast this game, you may cast "
+        "it without paying its mana cost.",
+        False,
+    ),
+    (
+        "{2}{G}",
+        "Search your library for a card named Free Card, put that card onto "
+        "the battlefield, then shuffle.",
+        False,
+    ),
+    # Back to its owner (Savior of Ollenbock).
+    (
+        "{1}{W}",
+        "When this creature leaves the battlefield, put the exiled cards onto "
+        "the battlefield under their owners' control.",
+        False,
+    ),
+]
+
+
 # What a card can turn into: (layout, its back's type line, mana value, how
 # its note starts). Dowsing Dagger's back is Lost Vale; a draw engine that
 # costs more than the sims charge says that first (Aclazotz).
@@ -771,6 +866,12 @@ def check_made_up_cards() -> int:
     got = notes.not_modeled(giant, "growth").text
     if got != "costs 3, played as a 2-mana spell that finds a land":
         results.fail(f"a land found by the cheaper half: {got!r}")
+    for mana_cost, text, free in FREE_CARD_CASES:
+        card = support.made_up_card("Free Card", "Enchantment", 5, text)
+        card["mana_cost"] = mana_cost
+        said = notes.not_modeled(card, "spell")
+        if (said.does == notes.FREE_CARDS) != free:
+            results.fail(f"free cards: {said.does!r} for {text!r}")
     for mana_cost, mana_value, text, cost in COST_CASES:
         card = support.made_up_card("Cost", "Sorcery", mana_value, text)
         card["mana_cost"] = mana_cost
@@ -787,6 +888,7 @@ def check_made_up_cards() -> int:
         + len(NOTE_CASES)
         + len(BACK_CASES)
         + 1
+        + len(FREE_CARD_CASES)
         + len(COST_CASES)
         + len(PRICE_CASES),
         "sorted right",
