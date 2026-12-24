@@ -74,7 +74,13 @@ def compare(
     decks: list[sim_rows.GameStats],
     keys: tuple[sim_rows.StatKey, ...] = tuple(STATS),
 ) -> Table:
-    """Lays out decks side by side, one line for each number all have."""
+    """Lays out decks side by side, one line for each number all have.
+
+    The same games on every side compare nothing (a deck with no ramp next to
+    itself without any), so that table has no lines, and isn't shown.
+    """
+    if len(decks) > 1 and all(deck == decks[0] for deck in decks):
+        return Table(["", *names], [])
     return Table(
         ["", *names],
         [

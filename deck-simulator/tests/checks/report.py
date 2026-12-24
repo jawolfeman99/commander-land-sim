@@ -715,7 +715,13 @@ def _early_turns() -> list[tuple[str, bool]]:
     """
     stats = support.game_stats(0.021)
     lines = dict(sim_tables.compare(["Yours"], [stats]).lines)
+    other = support.game_stats(0.5)
     return [
+        # A deck with no ramp had a table of "Your 0 ramp" and "Only none".
+        ("the same games twice make no table",
+         not sim_tables.compare(["0 ramp", "None"], [stats, stats]).lines),
+        ("and different ones do",
+         bool(sim_tables.compare(["1 ramp", "None"], [stats, other]).lines)),
         ("turns with nothing cast are the Fast start's",
          lines.get(health.sign_for("idle_t2_t4").measure) == "2.1%"),
         ("and nothing else counts them",
