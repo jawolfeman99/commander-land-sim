@@ -18,6 +18,7 @@ from modules import (
     explain,
     legality,
     notes,
+    ramp_cards,
     scryfall,
 )
 from tests import card_rows, every_card
@@ -753,9 +754,76 @@ FINDS_LAND = (
 )
 
 
-# Whether the sims charge too little for a card: (its kind, its mana value,
+# What the most mana an ability makes needs first: (the card's rules text, that
+# mana, what it needs).
+MANA_CASES = [
+    ("{T}: Add {C}{C}.", 2, ""),
+    (
+        "{T}: Add one mana of any color. Activate only if this Vehicle is a "
+        "creature.\nCrew 1",
+        1,
+        "if this vehicle is a creature",
+    ),
+    (
+        "{T}: Add {C}{C}. Activate only during an opponent's turn.",
+        2,
+        "during an opponent's turn",
+    ),
+    # Honored Hierarch.
+    (
+        "As long as this creature is renowned, it has vigilance and "
+        '"{T}: Add one mana of any color."',
+        1,
+        "as long as this creature is renowned",
+    ),
+    # Leafkin Druid, and Whisperer of the Wilds.
+    (
+        "{T}: Add {G}. If you control four or more creatures, add {G}{G} "
+        "instead.",
+        2,
+        "if you control four or more creatures",
+    ),
+    (
+        "{T}: Add {G}.\nFerocious \u2014 {T}: Add {G}{G}. Activate only if you "
+        "control a creature with power 4 or greater.",
+        2,
+        "if you control a creature with power 4 or greater",
+    ),
+    # The same mana with no strings attached.
+    (
+        "{T}: Add {C}. Activate only if you control a Dragon.\n{T}: Add {G}.",
+        1,
+        "",
+    ),
+    # Altar of the Pantheon: what it needs is for the life, not the mana.
+    (
+        "{T}: Add one mana of any color. If you control a God, you gain 1 "
+        "life.",
+        1,
+        "",
+    ),
+]
+
+
+# Whether the sims make a card better than it is: (its kind, its mana value,
 # its rules text, the answer).
 PRICE_CASES = [
+    # Captain Rex Nebula's Flywheel Racer makes mana only once it's crewed.
+    (
+        "rock",
+        2,
+        "{T}: Add one mana of any color. Activate only if this Vehicle is a "
+        "creature.",
+        True,
+    ),
+    # Mox Opal costs nothing, so it's no worse than the sims' 2-mana rock.
+    (
+        "rock",
+        0,
+        "Metalcraft \u2014 {T}: Add one mana of any color. Activate only if "
+        "you control three or more artifacts.",
+        False,
+    ),
     ("engine", 8, "At the beginning of your upkeep, draw a card.", True),
     ("rock", 3, "{T}: Add {G}.", True),
     # Sorted with --as: 3 mana for what Sol Ring makes for 1.
@@ -940,6 +1008,14 @@ def check_made_up_cards() -> int:
     card = support.made_up_card("Cost", "Artifact", 7, PROTOTYPE_TEXT)
     if cardtext.pips(card) != ["R"]:
         results.fail(f"Prototype needs its own colors: {cardtext.pips(card)}")
+    for text, most, needs in MANA_CASES:
+        card = support.made_up_card("Mana Maker", "Artifact", 2, text)
+        taps = ramp_cards.tap_mana(cardtext.text_of(card))
+        if (taps.most, taps.needs) != (most, needs):
+            results.fail(f"makes {taps}, not {most} {needs!r}: {text!r}")
+        said = notes.not_modeled(card, "rock")
+        if needs not in said.text:
+            results.fail(f"it needs {needs!r}, not said: {said.text!r}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
         said = notes.not_modeled(card, kind)
@@ -953,6 +1029,7 @@ def check_made_up_cards() -> int:
         + len(FREE_CARD_CASES)
         + len(COST_CASES)
         + 1
+        + len(MANA_CASES)
         + len(PRICE_CASES),
         "sorted right",
     )

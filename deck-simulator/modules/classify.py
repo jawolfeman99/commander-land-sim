@@ -464,8 +464,8 @@ def not_modeled(
 
     Args:
         entries: The deck's cards, as build sorted them.
-        too_cheap: Whether to return the cards the sims charge too little
-            for, or the ones that do something they leave out.
+        too_cheap: Whether to return the cards the sims make better than they
+            are, or the ones that do something they leave out.
     """
     groups: dict[str, list[str]] = {}
     for entry in entries:

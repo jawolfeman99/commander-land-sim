@@ -8,10 +8,11 @@ card's {T} abilities make, for the notes and a commander's own mana.
 
 Typical use:
 
-    ramp_cards.tap_mana(text)                 # (2, False) for Sol Ring
+    ramp_cards.tap_mana(text).most            # 2 for Sol Ring
 """
 
 import re
+from typing import NamedTuple
 
 from modules import cardtext
 
@@ -151,7 +152,7 @@ def sort_ramp(
     # A Sol Ring makes its two mana from the start, not once a condition
     # holds (Pyramid of the Pantheon: three paid activations first).
     sure_mana = cardtext.mana_made(
-        re.sub(r"[^\n]*\bactivate only if[^\n]*", "", text)
+        "\n".join(line for line in text.split("\n") if not mana_needs(line))
     )
     if taps_for_mana and is_artifact and not is_creature:
         if mana_value <= SOL_COST and sure_mana >= 2:
@@ -232,17 +233,51 @@ def sort_ramp(
     return None
 
 
-def tap_mana(text: str) -> tuple[int, bool]:
+# What a mana ability needs before it makes that much: "Activate only if you
+# control three or more artifacts" (Mox Opal), "As long as this creature is
+# renowned, it has" (Honored Hierarch), "If you control four or more creatures,
+# add {G}{G} instead" (Leafkin Druid).
+MANA_NEEDS = re.compile(
+    r"\bactivate only (if [^.]*|during an opponent's [^.]*)"
+    r"|^(as long as [^,]*),"
+    r"|\b(if [^,.]*), add [^.]* instead\b"
+)
+
+
+def mana_needs(line: str) -> str:
+    """Returns what a mana ability needs first, or "" if nothing.
+
+    Args:
+        line: The ability, from a card's text.
+
+    Returns:
+        Such as "if you control three or more artifacts".
+    """
+    found = MANA_NEEDS.search(line)
+    return next(filter(None, found.groups())) if found else ""
+
+
+class TapMana(NamedTuple):
+    """The mana a card's {T} abilities make.
+
+    Attributes:
+        most: The most from one "{T}: Add" ability with no mana in its cost.
+        needs: What that one needs first (see mana_needs), or "".
+        grows: Whether any "{T}: Add" ability adds "for each" something.
+    """
+
+    most: int
+    needs: str
+    grows: bool
+
+
+def tap_mana(text: str) -> TapMana:
     """Reads how much mana a card's {T} abilities make.
 
     A filter land's "{1}, {T}: Add {W}{U}" nets 1 mana, like any land, so it
     doesn't count.
-
-    Returns:
-        (the most mana from one "{T}: Add" ability with no mana in its cost,
-        whether any "{T}: Add" ability adds "for each" something).
     """
-    most, grows = 0, False
+    most, needs, grows = 0, "", False
     for line in text.split("\n"):
         cost, colon, effect = line.partition(":")
         if not colon or "{t}" not in cost:
@@ -259,5 +294,7 @@ def tap_mana(text: str) -> tuple[int, bool]:
         # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
         # nets one mana, like any land.
         if not re.search(r"\{[0-9wubrgcsx](?:/[wubrgp2])?\}", cost):
-            most = max(most, cardtext.mana_made(effect))
-    return most, grows
+            made, first = cardtext.mana_made(effect), mana_needs(line)
+            if made > most or (made == most and not first):
+                most, needs = made, first
+    return TapMana(most, needs, grows)

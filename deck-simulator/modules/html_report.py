@@ -622,10 +622,11 @@ def _card_checks(found: deck_results.DeckResults) -> list[str]:
         ]
     if pricier:
         parts += [
-            "<h3>What the sims play too cheaply</h3>",
+            "<h3>What the sims make better than it is</h3>",
             '<p class="note">The sims have one price for each kind of ramp '
-            "and card draw. These cards cost more than that, so a deck with "
-            "many of them is slower than its numbers here.</p><ul>",
+            "and card draw, and your ramp makes mana from the start. These "
+            "cards cost more than that or need something first, so a deck "
+            "with many of them is slower than its numbers here.</p><ul>",
             *_note_items(pricier),
             "</ul>",
         ]

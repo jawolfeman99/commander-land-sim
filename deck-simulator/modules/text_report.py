@@ -205,8 +205,8 @@ def log_sorting(
             classify.not_modeled(entries, too_cheap=False),
         ),
         (
-            "  These cost more than the sims charge, so your deck is a bit "
-            "slower than they show:",
+            "  These cost more than the sims charge, or need something first, "
+            "so your deck is a bit slower than they show:",
             classify.not_modeled(entries, too_cheap=True),
         ),
         (f"  {draw_needs.GUESS}:", draw_needs.guesses(entries)),

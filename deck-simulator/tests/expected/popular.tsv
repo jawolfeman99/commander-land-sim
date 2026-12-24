@@ -613,7 +613,7 @@ Faerie Conclave	land tapped			U
 Faerie Mastermind	engine			
 Fake Your Own Death	spell	makes Treasure, played as a plain spell		
 Fallen Shinobi	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
-Fanatic of Rhonas	dork	costs 2 and adds 4, played as a 1-mana creature that adds 1		
+Fanatic of Rhonas	dork	costs 2 and adds 4, but only if you control a creature with power 4 or greater, played as a 1-mana creature that adds 1		
 Farhaven Elf	growth	costs 3, played as a 2-mana spell that finds a land		
 Farmer Cotton	spell		commander	
 Farseek	growth			
@@ -654,7 +654,7 @@ Flood Plain	land tapped fetch			WU
 Flooded Grove	land			UG
 Flooded Strand	land fetch			WU
 Floodfarm Verge	land			WU
-Flywheel Racer	rock			
+Flywheel Racer	rock	costs 2 and adds 1, but only if this permanent is a creature, played as a 2-mana rock that adds 1		
 Foggy Bottom Swamp	land tapped			BG
 Fogwell's Gym	land			R
 Fomori Vault	land			C
@@ -740,7 +740,7 @@ Gleaming Splendor	engine	makes Treasure, played as card draw only
 Glimmerpost	land			C
 Glimmervoid	land			WUBRG
 Glissa Sunslayer	engine		commander		combat
-Glistening Sphere	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
+Glistening Sphere	rock	costs 3 and adds 3, but only if an opponent has three or more poison counters, played as a 2-mana rock that adds 1		
 Glittering Massif	land tapped			WR
 Glittering Stockpile	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Gloomlake Verge	land			UB
@@ -905,7 +905,7 @@ Imoti, Celebrant of Bounty	spell	can get cards into play for free, which the sim
 Implements of Sacrifice	spell	makes mana in a way the sims don't play, played as a plain spell		
 Imprisoned in the Moon	spell	makes mana in a way the sims don't play, played as a plain spell		
 Improvisation Capstone	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
-Incubation Druid	dork	costs 2 and adds 3, played as a 1-mana creature that adds 1		
+Incubation Druid	dork	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1		
 Indatha Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Indatha Triome	land tapped			WBG
 Infernal Idol	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1225,8 +1225,8 @@ Mountain Valley	land tapped fetch			RG
 Mouth of Ronom	land			C
 Mox Amber	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
 Mox Diamond	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
-Mox Jasper	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
-Mox Opal	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
+Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as a 2-mana rock that adds 1		
+Mox Opal	rock	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1		
 Mox Tantalite	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
 Mudflat Village	land			B
 Muldrotha, the Gravetide	spell		commander	
@@ -1429,7 +1429,7 @@ Pull from Tomorrow	draw2	costs 5, played as a 2-mana spell that draws two
 Puresteel Paladin	engine				an Equipment you control enters
 Purphoros, God of the Forge	spell		commander	
 Pym Technologies	land tapped			UG
-Pyramid of the Pantheon	rock	costs 1 and adds 3, played as a 2-mana rock that adds 1		
+Pyramid of the Pantheon	rock	costs 1 and adds 3, but only if there are three or more brick counters on this artifact, played as a 2-mana rock that adds 1		
 Pyretic Ritual	spell	one-shot mana (a ritual), played as a plain spell		
 Pyromancer's Goggles	spell	makes mana in a way the sims don't play, played as a plain spell		
 Q Continuum	land			G
@@ -1583,7 +1583,7 @@ Sapphire Medallion	spell	makes spells cheaper, played as a plain spell
 Saprazzan Cove	land tapped	land that makes more mana as the game goes on, played as 1 mana		U
 Saprazzan Skerry	land tapped	land that makes 2 or more mana, played as 1 mana		U
 Sapseep Forest	land tapped			G
-Sarevok's Tome	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
+Sarevok's Tome	rock	costs 4 and adds 2, but only if you have the initiative, played as a 2-mana rock that adds 1		
 Sarkhan Unbroken	engine	makes mana in a way the sims don't play, played as card draw only		
 Sarkhan, Soul Aflame	spell	makes spells cheaper, played as a plain spell	commander	
 Saruman, the White Hand	spell		commander	
@@ -1602,7 +1602,7 @@ Scapeshift	spell	finds lands in a way the sims don't play, played as a plain spe
 Scattered Groves	land tapped			WG
 Scavenger Grounds	land			C
 Scene of the Crime	land tapped			WUBRG
-Sceptre of Eternal Glory	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
+Sceptre of Eternal Glory	rock	costs 4 and adds 3, but only if you control three or more lands with the same name, played as a 2-mana rock that adds 1		
 School of the Unseen	land			WUBRG
 Scion of the Ur-Dragon	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell	commander	
 Scorched Geyser	land			UR
@@ -1885,7 +1885,7 @@ Sythis, Harvest's Hand	engine		commander		you cast an enchantment spell
 Szarel, Genesis Shepherd	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Séance Board	spell	makes mana in a way the sims don't play, played as a plain spell		
 TCRI Building	land tapped			UR
-Tablet of Compleation	rock			
+Tablet of Compleation	rock	costs 2 and adds 1, but only if this artifact has two or more oil counters on it, played as a 2-mana rock that adds 1		
 Tablet of Discovery	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Taiga	land			RG
 Tainted Field	land			WB

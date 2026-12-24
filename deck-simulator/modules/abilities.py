@@ -268,17 +268,23 @@ def card_ability(
             )
         )
     elif kind in cardsort.MANA_RAMP:
-        most, grows = ramp_cards.tap_mana(text)
+        taps = ramp_cards.tap_mana(text)
         # Mana that grows with the board (Helga's "X, where X is its
         # power") starts at 1.
-        mana = 1 if grows else max(1, most)
+        mana = 1 if taps.grows else max(1, taps.most)
         if kind == "sol":
             mana = sim_cards.CARDS[kind].adds
         ability["mana"] = ability.get("mana", 0) + mana
         found.append(
             Note(
                 f"{name} adds {mana} mana each turn after it's cast"
-                + (" (it can make more as the game goes on)" if grows else "")
+                + (
+                    " (it can make more as the game goes on)"
+                    if taps.grows
+                    else ""
+                )
+                + (f", but really only {taps.needs}" if taps.needs else ""),
+                missed=bool(taps.needs),
             )
         )
     elif kind in cardsort.LAND_RAMP:

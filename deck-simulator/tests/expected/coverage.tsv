@@ -241,7 +241,7 @@ Charmed Pendant	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1
 Charred Foyer // Warped Space	engine	can get cards into play for free, which the sims don't play, played as card draw only		
 Choked Estuary	land			UB
 Chrome Mox	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
-Circle of Elders	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
+Circle of Elders	rock	costs 4 and adds 3, but only if creatures you control have total power 8 or greater, played as a 2-mana rock that adds 1		
 City of Shadows	land	land that makes more mana as the game goes on, played as 1 mana		C
 Clearwater Pathway // Murkwater Pathway	land			UB
 Clement, the Worrywort	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
@@ -337,7 +337,7 @@ Fabrication Foundry	spell	makes mana in a way the sims don't play, played as a p
 Faceless One	spell		commander chooses background background	
 Fact or Fiction	draw2	costs 4, played as a 2-mana spell that draws two		
 False Dawn	cantrip	makes mana in a way the sims don't play, played as card draw only		
-Fanatic of Rhonas	dork	costs 2 and adds 4, played as a 1-mana creature that adds 1		
+Fanatic of Rhonas	dork	costs 2 and adds 4, but only if you control a creature with power 4 or greater, played as a 1-mana creature that adds 1		
 Fang, Fearless l'Cie	engine		commander	
 Fecund Greenshell	engine	costs 5, played as a 3-mana card that draws an extra card every turn			this creature or another creature you control with toughness greater than its power enters
 Federation Outpost	land			W
@@ -449,7 +449,7 @@ Imoen, Mystic Trickster	engine		commander chooses background
 Impetuous Protege	spell		partner with Proud Mentor	
 Imskir Iron-Eater	spell		commander	
 Iname, Death Aspect	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell	commander	
-Incubation Druid	dork	costs 2 and adds 3, played as a 1-mana creature that adds 1		
+Incubation Druid	dork	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1		
 Indatha Triome	land tapped			WBG
 Indulge // Excess	spell	makes Treasure, played as a plain spell		
 Infernal Offering	draw2	brings cards back from the graveyard, which the sims don't play, played as card draw only		
@@ -588,7 +588,7 @@ Moonsnare Prototype	rock	costs 1 and adds 1, played as a 2-mana rock that adds 1
 Mossfire Valley	land			RG
 Mosswood Dreadknight // Dread Whispers	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Mountain Valley	land tapped fetch			RG
-Mox Jasper	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
+Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as a 2-mana rock that adds 1		
 Muerra, Trash Tactician	engine	makes mana in a way the sims don't play, played as card draw only	commander	
 Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
 Multiversal Passage	land			WUBRG
@@ -631,7 +631,7 @@ Ondu Inversion // Ondu Skyruins	land tapped			W
 Opulent Palace	land tapped			UBG
 Oracle of Mul Daya	spell	plays extra lands, which the sims don't, played as a plain spell		
 Oran-Rief, the Vastwood	land tapped			G
-Orochi Merge-Keeper	dork	costs 2 and adds 2, played as a 1-mana creature that adds 1		
+Orochi Merge-Keeper	dork	costs 2 and adds 2, but only as long as this creature is modified, played as a 1-mana creature that adds 1		
 Orzhov Basilica	land tapped	land that makes 2 or more mana, played as 1 mana		WB
 Orzhov Guildgate	land tapped			WB
 Oscorp Industries	land tapped			UBR
@@ -676,7 +676,7 @@ Psychotic Fury	cantrip	costs 2, played as a 1-mana spell that draws a card
 Public Thoroughfare	land tapped			WUBRG
 Puppet Master, String Puller	spell	makes Treasure, played as a plain spell	commander	
 Pym Particles	cantrip			
-Pyramid of the Pantheon	rock	costs 1 and adds 3, played as a 2-mana rock that adds 1		
+Pyramid of the Pantheon	rock	costs 1 and adds 3, but only if there are three or more brick counters on this artifact, played as a 2-mana rock that adds 1		
 Pyre Rhymer // Molten Tide	spell	makes mana in a way the sims don't play, played as a plain spell		
 Quandrix Campus	land tapped			UG
 Quandrix Cultivator	growth	costs 4, played as a 2-mana spell that finds a land		
@@ -747,7 +747,7 @@ Savage Lands	land tapped			BRG
 Savannah	land			WG
 Scalding Tarn	land fetch			UR
 Scarecrone	engine	brings cards back from the graveyard, which the sims don't play, played as card draw only		
-Sceptre of Eternal Glory	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
+Sceptre of Eternal Glory	rock	costs 4 and adds 3, but only if you control three or more lands with the same name, played as a 2-mana rock that adds 1		
 Scorched Ruins	land	land that makes 2 or more mana, played as 1 mana		C
 Scorned Villager // Moonscarred Werewolf	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Sea Gate Restoration // Sea Gate, Reborn	land			U

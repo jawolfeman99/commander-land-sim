@@ -248,6 +248,15 @@ COMMANDER_CASES = [
         {"mana": 1},
         "Growing Mana adds 1 mana",
     ),
+    # Mana with a condition (Lavinia, Foil to Conspiracy) says so.
+    (
+        "Late Mana",
+        "{T}: Add {C}{C}. Activate only during an opponent's turn.",
+        [],
+        {"mana": 2},
+        "Late Mana adds 2 mana each turn after it's cast, but really only "
+        "during an opponent's turn",
+    ),
     # Its own affinity: the sims cast it at full cost (Witherbloom).
     (
         "Cheap Dragon",

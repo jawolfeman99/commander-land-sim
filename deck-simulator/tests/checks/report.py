@@ -765,7 +765,7 @@ def _too_cheap(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     found = found_with(played)
     found.entries = [*ENTRIES, engine]
     source = html_report.build(found)
-    title = "What the sims play too cheaply"
+    title = "What the sims make better than it is"
     said = "Archon costs more than the sims charge for card draw"
     page, plain = Page(source), Page(build(played)).text
     return [

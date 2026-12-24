@@ -73,9 +73,9 @@ class Note(NamedTuple):
         does: What it does: "makes Treasure", "costs 8". "" if the sims play
             the card as it works.
         played_as: What they play it as instead: "a plain spell".
-        too_cheap: Whether they charge less than it costs, for no less mana
-            than it makes. Every other note is about something they leave
-            out.
+        too_cheap: Whether they make it better than it is: it costs more than
+            they charge, or its mana needs something first. Every other note
+            is about something they leave out.
     """
 
     does: str = ""
@@ -204,10 +204,10 @@ def _land_note(text: str) -> Note:
     library", Thawing Glaciers), which free_land_search doesn't count as a
     fetch.
     """
-    most, grows = ramp_cards.tap_mana(text)
-    if grows:
+    mana = ramp_cards.tap_mana(text)
+    if mana.grows:
         return Note("land that makes more mana as the game goes on", "1 mana")
-    if most >= 2:
+    if mana.most >= 2:
         return Note("land that makes 2 or more mana", "1 mana")
     if COSTS_A_LAND.search(text):
         return Note(
@@ -241,16 +241,17 @@ def _ramp_note(card: Card, kind: str) -> Note:
     if "multikicker" in text:
         return Note()
     sim_card = sim_cards.CARDS[kind]
-    most, grows = ramp_cards.tap_mana(text)
-    if grows:
+    mana = ramp_cards.tap_mana(text)
+    if mana.grows:
         return Note("makes more mana as the game goes on", sim_card.played_as)
-    cost, adds = cardtext.card_mana_value(card), max(most, 1)
-    if (cost, adds) == (sim_card.cost, sim_card.adds):
+    cost, adds = cardtext.card_mana_value(card), max(mana.most, 1)
+    if (cost, adds) == (sim_card.cost, sim_card.adds) and not mana.needs:
         return Note()
     return Note(
-        f"costs {cost} and adds {adds}",
+        f"costs {cost} and adds {adds}"
+        + (f", but only {mana.needs}" if mana.needs else ""),
         sim_card.played_as,
-        too_cheap=cost > sim_card.cost and adds <= sim_card.adds,
+        too_cheap=cost >= sim_card.cost and adds <= sim_card.adds,
     )
 
 

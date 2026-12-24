@@ -44,7 +44,7 @@ banned_and_game_changers	Mox Amber	costs 0 and adds 1, played as a 2-mana rock t
 banned_and_game_changers	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Emerald	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Jet	costs 0 and adds 1, played as a 2-mana rock that adds 1
-banned_and_game_changers	Mox Opal	costs 0 and adds 1, played as a 2-mana rock that adds 1
+banned_and_game_changers	Mox Opal	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Pearl	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Ruby	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Sapphire	costs 0 and adds 1, played as a 2-mana rock that adds 1
@@ -81,7 +81,7 @@ big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock tha
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
 bumble_arena_about	Hadana's Climb	can turn into a land, which the sims don't play, played as a plain spell
-bumble_arena_about	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
+bumble_arena_about	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumble_arena_about	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_arena_about	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
 bumble_moxfield_first_line	Alisaie Leveilleur	makes spells cheaper, played as a plain spell
@@ -91,7 +91,7 @@ bumble_moxfield_first_line	Devoted Druid	costs 2 and adds 1, played as a 1-mana 
 bumble_moxfield_first_line	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Gyre Sage	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Hadana's Climb / Winged Temple of Orazca	can turn into a land, which the sims don't play, played as a plain spell
-bumble_moxfield_first_line	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
+bumble_moxfield_first_line	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Marcus, Mutant Mayor	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Twenty-Toed Toad	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -99,7 +99,7 @@ bumble_moxfield_first_line	Yuna, Grand Summoner	costs 4 and adds 1, played as a 
 bumbleflower	An Offer You Can't Refuse	makes Treasure, played as a plain spell
 bumbleflower	Faeburrow Elder	costs 3 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Gluntch, the Bestower	makes Treasure, played as card draw only
-bumbleflower	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
+bumbleflower	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumbleflower	Isochron Scepter	can get cards into play for free, which the sims don't play, played as a plain spell
 bumbleflower	Kami of Whispered Hopes	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 bumbleflower	Mangara, the Diplomat	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -140,7 +140,7 @@ cedh_fast_mana	Mana Vault	makes mana in a way the sims don't play, played as a p
 cedh_fast_mana	Mishra's Workshop	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Mox Amber	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
-cedh_fast_mana	Mox Opal	costs 0 and adds 1, played as a 2-mana rock that adds 1
+cedh_fast_mana	Mox Opal	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1
 cedh_fast_mana	Rite of Flame	one-shot mana (a ritual), played as a plain spell
 cedh_fast_mana	Simian Spirit Guide	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Smothering Tithe	makes Treasure, played as a plain spell
@@ -278,7 +278,7 @@ maular_rulebreaker	Elvish Piper	can get cards into play for free, which the sims
 maular_rulebreaker	Emrakul, the Exigent Doom	makes mana by untapping lands, played as a plain spell
 maular_rulebreaker	Encroaching Dragonstorm	costs 4, played as a 3-mana spell that finds two lands
 maular_rulebreaker	Etali, Primal Conqueror	can get cards into play for free, which the sims don't play, played as a plain spell
-maular_rulebreaker	Fanatic of Rhonas	costs 2 and adds 4, played as a 1-mana creature that adds 1
+maular_rulebreaker	Fanatic of Rhonas	costs 2 and adds 4, but only if you control a creature with power 4 or greater, played as a 1-mana creature that adds 1
 maular_rulebreaker	Ghalta the Unstoppable	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	Ghalta, Primal Hunger	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	Ghalta, Stampede Tyrant	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -328,7 +328,7 @@ mothman_sideboard	Biophagus	costs 2 and adds 1, played as a 1-mana creature that
 mothman_sideboard	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Danny Pink	costs 4, played as a 3-mana card that draws an extra card every turn
 mothman_sideboard	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
-mothman_sideboard	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
+mothman_sideboard	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 mothman_sideboard	Kodama of the West Tree	finds lands in a way the sims don't play, played as a plain spell
 mothman_sideboard	Life from the Loam	gets lands back from your graveyard, which the sims don't play, played as a plain spell
 mothman_sideboard	Reanimate	brings cards back from the graveyard, which the sims don't play, played as a plain spell
