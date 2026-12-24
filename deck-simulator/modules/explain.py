@@ -97,6 +97,12 @@ def card_lines(card: scryfall.Card) -> list[str]:
     if kind == "land":
         colors = land_cards.land_colors(card)
         lines.append(f"  Colors it makes: {colors or 'colorless only'}")
+        if limit := land_cards.limited_mana(card):
+            lines.append(
+                f"  Only to cast {limit.casts}: if that's fewer than half of "
+                "a deck's cards with a color, it counts as "
+                f"{limit.otherwise or 'colorless only'}"
+            )
     lines += _hints(kind, text)
     lines += _commander_lines(card)
     lines += _legality_lines(card)

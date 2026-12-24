@@ -223,6 +223,7 @@ def build(
         entry["too_cheap"] = note.too_cheap
         if entry["kind"] == "land":
             entry["makes"] = land_cards.land_colors(card)
+    land_cards.limit_colors(entries, cards, deck, overridden)
     return entries, profile(entries, leaders, deck)
 
 
@@ -549,8 +550,8 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
 # The sorter's modules, bottom first. explain.py and every_card.py read
 # their patterns.
 SORTER = (
-    cardtext,
     card_types,
+    cardtext,
     land_cards,
     ramp_cards,
     draw_cards,

@@ -239,6 +239,7 @@ def _no_colors(details: Details, entries: list[classify.Entry]) -> str:
         return ""
     names = [
         cardtext.called(entry)
+        + (f": {entry['limited']}" if entry.get("limited") else "")
         for entry in entries
         if entry["kind"] == "land"
         and not classify.colors_made(entry, details["colors"])

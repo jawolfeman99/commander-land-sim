@@ -33,7 +33,8 @@ Sorted = dict[str, Any]
 # "name" (Scryfall's), "listed_as" (as in the list), "qty", "mv",
 # "card_colors", "pips" (see pips), "not_modeled", "does" and "too_cheap" (a
 # notes.Note's text, does and too_cheap), for lands "makes" (land_colors) and
-# for draw engines "waits_on" (draw_needs.unseen).
+# "limited" (why limit_colors took some back), and for draw engines "waits_on"
+# (draw_needs.unseen).
 Entry = dict[str, Any]
 
 

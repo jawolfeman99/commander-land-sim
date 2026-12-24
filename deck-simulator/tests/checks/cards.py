@@ -1353,6 +1353,83 @@ def check_unfed_engines() -> int:
     return support.tally("unfed engines", checks + _fed_commanders())
 
 
+# Lands whose colored mana casts only some spells: (what the case is, the
+# land's text, another card's type line, how many of the deck's 50 cards with
+# a color are that card, an override, the colors the land counts as making).
+HANGAR = (
+    "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to "
+    "cast a Pilot or Vehicle spell."
+)
+COURTYARD = (
+    "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add "
+    "one mana of any color. Spend this mana only to cast a creature spell of "
+    "the chosen type or activate an ability of a creature source of the "
+    "chosen type."
+)
+VILLAGE = (
+    "{T}: Add {C}.\n{T}: Add {U}. Spend this mana only to cast a creature "
+    "spell."
+)
+KICKED = (
+    "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to "
+    "cast kicked spells."
+)
+ANY_COLOR = "{1}, {T}: Add one mana of any color.\n"
+LIMITED_CASES = [
+    ("few Vehicles", HANGAR, SHIP, 13, "", ""),
+    ("not quite half", HANGAR, SHIP, 24, "", ""),
+    ("half are Vehicles", HANGAR, SHIP, 25, "", "WUBRG"),
+    ("overridden", HANGAR, SHIP, 13, "land", "WUBRG"),
+    ("another way to make it", ANY_COLOR + HANGAR, SHIP, 13, "", "WUBRG"),
+    ("many of a creature type", COURTYARD, FOX[0], 30, "", "WUBRG"),
+    ("few of a creature type", COURTYARD, FOX[0], 20, "", ""),
+    ("no creatures", COURTYARD, SHIP, 30, "", ""),
+    ("one color, few creatures", VILLAGE, FOX[0], 10, "", ""),
+    ("one color, many creatures", VILLAGE, FOX[0], 40, "", "U"),
+    ("not a type of card", KICKED, SHIP, 1, "", "WUBRG"),
+]
+
+
+def check_limited_colors() -> int:
+    """Checks a land's colors count only if most of the deck can use them.
+
+    Tails' Mech Hangar counted as making both his colors for all 50 of his
+    cards with a color. It makes them for 13, his Pilots and Vehicles.
+    """
+    checks = []
+    for label, text, type_line, count, spec, wanted in LIMITED_CASES:
+        cards = {
+            name: support.made_up_card(name, line, 2, words)
+            for name, line, words in (
+                ("Hangar", "Land", text),
+                ("Some", type_line, ""),
+                ("Others", "Instant", ""),
+                # It costs no colored mana, so it isn't one of the 50.
+                ("Colorless", "Artifact", ""),
+            )
+        }
+        cards["Hangar"]["produced_mana"] = (
+            ["C", "U"] if text == VILLAGE else list("WUBRGC")
+        )
+        for name in ("Some", "Others"):
+            cards[name]["mana_cost"] = "{1}{U}"
+        parsed = deckfile.parse(
+            f"1 Hangar\n{count} Some\n{50 - count} Others\n40 Colorless\n"
+        )
+        entries, _ = classify.build(
+            parsed, cards, [], {"hangar": spec} if spec else None
+        )
+        land = next(entry for entry in entries if entry["name"] == "Hangar")
+        says = "of your 50 cards with a color (not counted)" in land["why"]
+        checks.append(
+            (
+                f"{label}: makes {land['makes']!r}, {land['why']}",
+                land["makes"] == wanted and says == (not wanted),
+            )
+        )
+    return support.tally("limited colors", checks)
+
+
 # Made-up cards and what analyze.py --explain must say about each:
 # (name, type line, mana value, rules text, colors it makes, lines it must
 # have, each the start of a line once stripped).
@@ -1404,6 +1481,18 @@ EXPLAIN_CASES = [
         "This land enters tapped.\n{T}: Add {G}.",
         ["G"],
         ["Sorted as: land tapped", "Colors it makes: G"],
+    ),
+    (
+        "Hangar",
+        "Land",
+        0,
+        HANGAR,
+        ["C", "U"],
+        [
+            "Colors it makes: U",
+            "Only to cast a Pilot or Vehicle spell: if that's fewer than half "
+            "of a deck's cards with a color, it counts as colorless only",
+        ],
     ),
     (
         "Lone Partner",

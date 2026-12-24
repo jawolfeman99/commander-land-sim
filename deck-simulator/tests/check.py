@@ -70,6 +70,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "names": cards.check_names,
     "basics": cards.check_few_basics,
     "unfed": cards.check_unfed_engines,
+    "limited": cards.check_limited_colors,
     "run": program.check_run,
     "failures": program.check_failure_paths,
     "rows": sims.check_rows,

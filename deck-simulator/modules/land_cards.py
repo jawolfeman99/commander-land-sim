@@ -3,7 +3,8 @@
 classify_card (cardsort) asks these rules first. A land the sims play taps
 for mana or fetches a land (Evolving Wilds); its flags say whether it
 enters tapped and whether it fetches. land_colors reads the colors a land
-can make, for the missing color sim.
+can make, for the sims with real colors, and limit_colors takes back the ones
+that can't pay for most of the deck.
 
 Typical use:
 
@@ -11,8 +12,9 @@ Typical use:
 """
 
 import re
+from typing import NamedTuple
 
-from modules import cardtext, scryfall
+from modules import card_types, cardtext, scryfall
 
 Card = scryfall.Card
 
@@ -224,3 +226,122 @@ def land_colors(card: Card) -> str:
         }
         made |= named or (set(WUBRG) if "land" in search.group(1) else set())
     return "".join(color for color in WUBRG if color in made)
+
+
+# Mana that only some spells can use, as it's printed: "Add one mana of any
+# color. Spend this mana only to cast a Pilot or Vehicle spell" (Mech Hangar).
+_ONLY_TO_CAST = re.compile(
+    r"\badd ([^.\n]*)\.[^\n]*?\bspend this mana only to cast ([^.\n]*)", re.I
+)
+_SPELLS = re.compile(rf"\b({card_types.TYPES}) spells?\b")
+_CHOSEN = "chosen type"
+
+
+class LimitedMana(NamedTuple):
+    """A land's colors that can pay for only some spells.
+
+    Attributes:
+        casts: What they can cast, as printed: "a Pilot or Vehicle spell".
+        otherwise: The colors it makes for any spell, often none.
+    """
+
+    casts: str
+    otherwise: str
+
+
+def limited_mana(card: Card) -> LimitedMana | None:
+    """Reads whether some of a land's colors can pay for only some spells.
+
+    Args:
+        card: Scryfall's data for the land.
+
+    Returns:
+        The limit, or None if there is none, or if it isn't a type of card
+        (Throne of Makindi's kicked spells).
+    """
+    text = card["oracle_text"]
+    limit = _ONLY_TO_CAST.search(text)
+    if not limit or not (_CHOSEN in limit[2] or _SPELLS.search(limit[2])):
+        return None
+    others = " ".join(
+        re.findall(r"\badd ([^.\n]*)", text.replace(limit[0], ""), re.I)
+    )
+    colors = land_colors(card)
+    otherwise = "".join(
+        color
+        for color in colors
+        if "color" in others or f"{{{color}}}" in others
+    )
+    return LimitedMana(limit[2], otherwise) if otherwise != colors else None
+
+
+def _castable(casts: str, spells: list[tuple[Card, int]]) -> int:
+    """Counts the spells that limited mana can cast.
+
+    Args:
+        casts: What it's for: "a creature spell of the chosen type". You
+            choose your most common creature type.
+        spells: The deck's spells, and how many of each.
+
+    Returns:
+        How many it can cast.
+    """
+
+    def count(types: str) -> int:
+        return sum(
+            quantity
+            for card, quantity in spells
+            if card_types.is_type(
+                types,
+                cardtext.front_face(card)["type_line"],
+                card.get("colors") or [],
+            )
+        )
+
+    if _CHOSEN not in casts:
+        return count(" or ".join(_SPELLS.findall(casts)))
+    lines = [cardtext.front_face(card)["type_line"] for card, _ in spells]
+    creature_types = {
+        word
+        for line in lines
+        if "Creature" in line
+        for word in line.partition("\u2014")[2].split()
+    }
+    return max(map(count, creature_types), default=0)
+
+
+def limit_colors(
+    entries: list[cardtext.Entry],
+    cards: dict[str, Card],
+    deck: cardtext.DeckCards,
+    overridden: set[str],
+) -> None:
+    """Counts a land's colors only if they can pay for most of the deck.
+
+    Mech Hangar makes any color, but only for Pilots and Vehicles. The sims'
+    lands make their colors for every card, so it counts as making them if at
+    least half of the deck's cards with a color can use them. If not, it
+    counts as what's left: a land that makes colorless mana. An override
+    ("land" with --as) is left alone.
+
+    Args:
+        entries: The deck's entries, with the colors its lands make; changed
+            in place.
+        cards: {name as listed: card}.
+        deck: The whole deck.
+        overridden: Names as listed that an override sorted.
+    """
+    spells = [(card, qty) for card, qty in deck.cards if cardtext.pips(card)]
+    total = sum(quantity for _, quantity in spells)
+    for entry in entries:
+        if entry["kind"] != "land" or entry["listed_as"] in overridden:
+            continue
+        limit = limited_mana(cards[entry["listed_as"]])
+        castable = _castable(limit.casts, spells) if limit else total
+        if limit and castable * 2 < total:
+            entry["makes"] = limit.otherwise
+            entry["limited"] = (
+                f"its colored mana casts only {castable} of your {total} "
+                "cards with a color"
+            )
+            entry["why"] += f"; {entry['limited']} (not counted)"

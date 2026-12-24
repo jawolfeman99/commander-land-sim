@@ -459,6 +459,13 @@ ENTRIES: list[classify.Entry] = [
     {"name": f"{ODD} Name", "qty": 1, "mv": 4, "kind": "other"},
     {"name": "Forest", "kind": "land", "mv": 0, "makes": "G"},
     {"name": "Rogue's Passage", "kind": "land", "mv": 0, "makes": ""},
+    {
+        "name": "Mech Hangar",
+        "kind": "land",
+        "mv": 0,
+        "makes": "",
+        "limited": "its colored mana casts only 13 of your 50 cards",
+    },
 ]
 
 
@@ -584,7 +591,8 @@ def check_report() -> int:
         ("with none of those, ones that make one color",
          "Swap out ones that make only one" in colors_verdict(0.7, 0.1)),
         ("the colors section names them",
-         "5 make none of them (Rogue&#x27;s Passage). A color with"
+         "5 make none of them (Rogue&#x27;s Passage; Mech Hangar: its colored "
+         "mana casts only 13 of your 50 cards). A color with"
          in build([sim_row("colors", colors_details(colorless=5))])),
         ("a cost inside its margin isn't one",
          colors_verdict(2.0, 2.5).startswith(advice.GOOD)),
