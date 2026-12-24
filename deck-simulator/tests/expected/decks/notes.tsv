@@ -50,12 +50,13 @@ banned_and_game_changers	Mox Ruby	costs 0 and adds 1, played as a 2-mana rock th
 banned_and_game_changers	Mox Sapphire	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Primeval Titan	finds lands in a way the sims don't play, played as a plain spell
-banned_and_game_changers	Recurring Nightmare	brings creatures back from the graveyard, which the sims don't play, played as a plain spell
+banned_and_game_changers	Recurring Nightmare	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	Rofellos, Llanowar Emissary	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 banned_and_game_changers	Secrets of Paradise	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Serra's Sanctum	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Smothering Tithe	makes Treasure, played as a plain spell
 banned_and_game_changers	Tainted Pact	costs 2, played as a 1-mana spell that draws a card
+banned_and_game_changers	Tergrid, God of Fright // Tergrid's Lantern	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	The One Ring	costs 4, played as a 3-mana card that draws an extra card every turn
 banned_and_game_changers	Tinker	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Tolarian Academy	land that makes more mana as the game goes on, played as 1 mana
@@ -296,7 +297,7 @@ maular_rulebreaker	Oviya, Automech Artisan	can get cards into play for free, whi
 maular_rulebreaker	Planar Engineering	costs 4, played as a 3-mana spell that finds two lands
 maular_rulebreaker	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell
 maular_rulebreaker	Raph & Mikey, Troublemakers	can get cards into play for free, which the sims don't play, played as a plain spell
-maular_rulebreaker	Sauron, Lord of the Rings	brings creatures back from the graveyard, which the sims don't play, played as a plain spell
+maular_rulebreaker	Sauron, Lord of the Rings	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 maular_rulebreaker	See the Unwritten	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Selvala's Stampede	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
@@ -330,7 +331,7 @@ mothman_sideboard	Fathom Mage	costs 4, played as a 3-mana card that draws an ext
 mothman_sideboard	Incubation Druid	costs 2 and adds 3, played as a 1-mana creature that adds 1
 mothman_sideboard	Kodama of the West Tree	finds lands in a way the sims don't play, played as a plain spell
 mothman_sideboard	Life from the Loam	gets lands back from your graveyard, which the sims don't play, played as a plain spell
-mothman_sideboard	Reanimate	brings creatures back from the graveyard, which the sims don't play, played as a plain spell
+mothman_sideboard	Reanimate	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 mothman_sideboard	The Great Henge	makes mana in a way the sims don't play, played as card draw only
 mothman_sideboard	The Water Crystal	makes spells cheaper, played as a plain spell
 not_legal_cards	Ring of Unity	makes mana in a way the sims don't play, played as a plain spell

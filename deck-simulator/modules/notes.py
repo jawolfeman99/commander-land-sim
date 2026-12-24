@@ -1,8 +1,8 @@
 """Names what a card does that the sims don't play.
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
-two or more mana, extra land drops, lands and creatures from the graveyard,
-cards put into play for free, or spells that lower their own cost, and they
+two or more mana, extra land drops, cards back from the graveyard, cards put
+into play for free, or spells that lower their own cost, and they
 charge all land ramp and card draw the same few prices. not_modeled says what a
 card does and what it's played as instead, shown next to the card in
 decklist.html and the report, so you know where your deck is faster than the
@@ -417,25 +417,29 @@ def _land_mana(text: str) -> str:
 
 
 # "Return target creature card from your graveyard to the battlefield"
-# (Dread Return), "each player puts a creature card from their graveyard onto
-# the battlefield" (Exhume).
-CREATURE_BACK = re.compile(
-    r"\b(?:puts?|returns?)\b[^.]*\b(?:creature|permanent)\b[^.]*\bcards?\b"
+# (Dread Return; Trash for Treasure's is an artifact card), "each player puts
+# a creature card from their graveyard onto the battlefield" (Exhume), "return
+# the top creature card of your graveyard to the battlefield" (Shallow Grave).
+CARD_BACK = re.compile(
+    r"\b(?:puts?|returns?)\b[^.]*\bcards?\b[^.]*\b(?:from|in|of|put into)\b"
     r"[^.]*\bgraveyards?\b[^.]*\b(?:onto|to) the battlefield"
 )
 # The Auras that enchant a card in a graveyard (Animate Dead), and the spells
 # that name the cards first and put them into play after (Living Death,
 # Breach the Multiverse).
-CREATURE_BACK_LATER = re.compile(
+CARD_BACK_LATER = re.compile(
     r"\benchant creature card in a graveyard"
     r"|\bcreature (?:or planeswalker )?cards? (?:from|in) [^.]*\bgraveyards?\b"
     r"(?s:.)*\bputs? (?:all|those|that) cards?\b[^.]* onto the battlefield"
 )
-# What only brings back small creatures (Sun Titan) saves you little mana, and
-# Jailbreak's goes to an opponent.
+# What only brings back small cards (Sun Titan) saves you little mana, and
+# Jailbreak's goes to an opponent. Nor is it about a card that brings back
+# only itself, or others of a name, which a Commander deck can't have.
 NOT_FOR_YOU = re.compile(
-    r"\b(?:mana value|power) [0-3] or less|\bnoncreature\b"
+    r"\b(?:mana value|power) [0-3] or less"
     r"|\beach other player\b|\bunder their control\b"
+    r"|\bthis card from\b|\bcards? named this\b"
+    r"|\ball cards with the same name\b"
 )
 # Entomb and Buried Alive set those up.
 TO_GRAVEYARD = re.compile(
@@ -443,21 +447,22 @@ TO_GRAVEYARD = re.compile(
     r"into your graveyard"
 )
 FREE_CARDS = "can get cards into play for free, which the sims don't play"
-CREATURES_BACK = (
-    "brings creatures back from the graveyard, which the sims don't play"
-)
+CARDS_BACK = "brings cards back from the graveyard, which the sims don't play"
 
 
 def _graveyard(text: str) -> str:
     """Names reanimation: Griselbrand for Animate Dead's 2 mana.
 
-    The sims pay full price for every creature.
+    The sims pay full price for every card. Lands that come back are mana,
+    which has a note of its own (see _land_mana).
     """
-    if CREATURE_BACK_LATER.search(text) or any(
-        CREATURE_BACK.search(sentence) and not NOT_FOR_YOU.search(sentence)
+    if CARD_BACK_LATER.search(text) or any(
+        CARD_BACK.search(sentence)
+        and not NOT_FOR_YOU.search(sentence)
+        and not _only_lands(sentence)
         for sentence in cardtext.sentences(text)
     ):
-        return CREATURES_BACK
+        return CARDS_BACK
     if TO_GRAVEYARD.search(text):
         return (
             "puts cards you choose into your graveyard, which the sims don't "

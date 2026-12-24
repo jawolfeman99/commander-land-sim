@@ -462,7 +462,7 @@ NOTE_CASES = [
         "Sorcery",
         4,
         "Return target creature card from your graveyard to the battlefield.",
-        "brings creatures back from the graveyard",
+        "brings cards back from the graveyard",
     ),
     (
         "Shared Exhumation",
@@ -470,7 +470,7 @@ NOTE_CASES = [
         2,
         "Each player puts a creature card from their graveyard onto the "
         "battlefield.",
-        "brings creatures back from the graveyard",
+        "brings cards back from the graveyard",
     ),
     (
         "Grave Aura",
@@ -478,7 +478,7 @@ NOTE_CASES = [
         2,
         "Enchant creature card in a graveyard\nWhen this Aura enters, return "
         "enchanted creature card to the battlefield under your control.",
-        "brings creatures back from the graveyard",
+        "brings cards back from the graveyard",
     ),
     (
         "Mass Return",
@@ -487,7 +487,7 @@ NOTE_CASES = [
         "Each player exiles all creature cards from their graveyard, then "
         "sacrifices all creatures they control, then puts all cards they "
         "exiled this way onto the battlefield.",
-        "brings creatures back from the graveyard",
+        "brings cards back from the graveyard",
     ),
     (
         "Grave Tutor",
@@ -497,8 +497,59 @@ NOTE_CASES = [
         "then shuffle.",
         "puts cards you choose into your graveyard",
     ),
+    # Captain Rex Nebula's Trash for Treasure and Salvation Engine: any kind
+    # of card, not only creatures.
+    (
+        "Artifact Returner",
+        "Sorcery",
+        3,
+        "As an additional cost to cast this spell, sacrifice an artifact.\n"
+        "Return target artifact card from your graveyard to the battlefield.",
+        "brings cards back from the graveyard",
+    ),
+    (
+        "Top Returner",
+        "Instant",
+        2,
+        "Return the top creature card of your graveyard to the battlefield.",
+        "brings cards back from the graveyard",
+    ),
+    (
+        "Wrath Returner",
+        "Sorcery",
+        7,
+        "Destroy all creatures, then return a creature card put into a "
+        "graveyard this way to the battlefield under your control.",
+        "brings cards back from the graveyard",
+    ),
+    (
+        "Itself and Another",
+        "Creature \u2014 Fungus",
+        3,
+        "{4}: Return this card and up to one other target creature card from "
+        "your graveyard to the battlefield.",
+        "brings cards back from the graveyard",
+    ),
     # Not reanimation: only small creatures (Sun Titan), a gift to an
-    # opponent (Jailbreak) or back to your hand (Raise Dead).
+    # opponent (Jailbreak), back to your hand (Raise Dead), only itself
+    # (Arclight Phoenix) or others of its name (Demigod of Revenge).
+    (
+        "Only Itself",
+        "Creature \u2014 Phoenix",
+        4,
+        "At the beginning of combat on your turn, if you've cast three or "
+        "more spells this turn, return this card from your graveyard to the "
+        "battlefield.",
+        "",
+    ),
+    (
+        "Its Namesakes",
+        "Creature \u2014 Spirit",
+        5,
+        "When you cast this spell, return all cards named Its Namesakes from "
+        "your graveyard to the battlefield.",
+        "",
+    ),
     (
         "Small Returner",
         "Creature \u2014 Giant",

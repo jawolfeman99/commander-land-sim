@@ -80,11 +80,11 @@ commander_vehicle	commander_known	true
 commander_vehicle	commander_names	["Esika's Chariot"]
 commander_vehicle	commander_pips	["G"]
 companion_arena	commander	["Kenrith, the Returned King"]
-companion_arena	commander_ability_notes	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings creatures back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+companion_arena	commander_ability_notes	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings cards back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 companion_arena	commander_colors	["WUBRG"]
 companion_arena	commander_costs	[5]
 companion_arena	commander_known	true
-companion_arena	commander_missed	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings creatures back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+companion_arena	commander_missed	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings cards back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 companion_arena	commander_names	["Kenrith, the Returned King"]
 companion_arena	commander_pips	["W"]
 companion_arena	commander_sink	true
