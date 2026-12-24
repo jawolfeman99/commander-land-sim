@@ -76,7 +76,7 @@ big_mana_eldrazi	Smothering Tithe	makes Treasure, played as a plain spell
 big_mana_eldrazi	Temple of the False God	land that makes 2 or more mana, played as 1 mana
 big_mana_eldrazi	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 big_mana_eldrazi	Treasure Map	makes Treasure, played as a plain spell
-big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, which the sims don't play, played as a plain spell
+big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, and draws with a minus ability, which the sims don't play, played as a plain spell
 big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
@@ -344,7 +344,7 @@ pairing_friends_forever	Treasure Cruise	costs 8, played as a 4-mana spell that d
 pairing_partner_variant	Big Score	makes Treasure, played as card draw only
 pairing_partner_variant	Unexpected Windfall	makes Treasure, played as card draw only
 planeswalkers	Chandra, Torch of Defiance	makes mana in a way the sims don't play, played as card draw only
-planeswalkers	Commodore Guff	makes mana in a way the sims don't play, played as a plain spell
+planeswalkers	Commodore Guff	makes mana in a way the sims don't play, and draws with a minus ability, which the sims don't play, played as a plain spell
 planeswalkers	Garruk Wildspeaker	makes mana by untapping lands, played as a plain spell
 planeswalkers	Jace, Multiverse Architect	can get cards into play for free, which the sims don't play, played as card draw only
 planeswalkers	Jace, the Mind Sculptor	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -405,6 +405,7 @@ rulebreaker_whtz_250	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock
 selvala_parley	Beast Whisperer	costs 4, played as a 3-mana card that draws an extra card every turn
 selvala_parley	Elvish Archdruid	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
+selvala_parley	Garruk, Primal Hunter	draws with a minus ability, which the sims don't play, played as a plain spell
 selvala_parley	Ghalta, Primal Hunger	can cost less than its mana value, which the sims don't play, played as a plain spell
 selvala_parley	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
 selvala_parley	Itlimoc, Cradle of the Sun	can turn into a land, which the sims don't play, played as a plain spell

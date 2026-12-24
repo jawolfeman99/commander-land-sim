@@ -1157,7 +1157,7 @@ Memorial to Unity	land tapped			G
 Memorial to War	land tapped			R
 Mentor of the Meek	engine				another creature you control with power 2 or less enters
 Mercadian Bazaar	land tapped	land that makes more mana as the game goes on, played as 1 mana		R
-Meren of Clan Nel Toth	spell		commander	
+Meren of Clan Nel Toth	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Mesa Enchantress	engine				you cast an enchantment spell
 Meteor Crater	land			WUBRG
 Meteorite	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -1460,6 +1460,7 @@ Rakdos Locket	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Rakdos Signet	rock			
 Rakdos, Lord of Riots	spell	makes spells cheaper, played as a plain spell	commander	
 Rakdos, Patron of Chaos	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander	
+Ral, Crackling Wit	spell	draws with a minus ability, which the sims don't play, played as a plain spell		
 Ramos, Dragon Engine	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Rampant Growth	growth			
 Ramunap Excavator	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
@@ -1921,6 +1922,7 @@ Team Transmitter	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Tectonic Edge	land			C
 Teetering Peaks	land tapped			R
 Teferi's Isle	land tapped	land that makes 2 or more mana, played as 1 mana		U
+Teferi, Time Raveler	spell	draws with a minus ability, which the sims don't play, played as a plain spell		
 Tekuthal, Inquiry Dominus	spell		commander	
 Temple Garden	land			WG
 Temple of Abandon	land tapped			RG
@@ -1954,7 +1956,7 @@ Thalia, Heretic Cathar	spell		commander
 Thalisse, Reverent Medium	spell		commander	
 Thassa, Deep-Dwelling	spell		commander	
 Thawing Glaciers	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
-The Aetherspark	spell	makes mana in a way the sims don't play, played as a plain spell		
+The Aetherspark	spell	makes mana in a way the sims don't play, and draws with a minus ability, which the sims don't play, played as a plain spell		
 The Autonomous Furnace	land tapped			R
 The Beacon of Kahless	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 The Biblioplex	land			C

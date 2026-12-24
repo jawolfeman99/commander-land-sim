@@ -726,7 +726,7 @@ Rosethorn Acolyte // Seasonal Ritual	rock	costs 3 and adds 1, played as a 2-mana
 Rosheen Meanderer	rock	costs 4 and adds 4, played as a 2-mana rock that adds 1	commander	
 Rot Wolf	engine				your creatures dying
 Rowan Kenrith	spell		commander partner with Will Kenrith	
-Rowan, Scholar of Sparks // Will, Scholar of Frost	spell	makes spells cheaper, played as a plain spell		
+Rowan, Scholar of Sparks // Will, Scholar of Frost	spell	makes spells cheaper, and draws with a minus ability, which the sims don't play, played as a plain spell		
 Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence	spell		commander	
 Rush of Inspiration // Crackling Falls	land tapped			UR
 Rush of Knowledge	draw3	costs 5, played as a 4-mana spell that draws three		
@@ -855,7 +855,7 @@ Waterlogged Grove	land			UG
 Waterlogged Teachings // Inundated Archive	land tapped			UB
 Weather Maker	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Wernog, Rider's Chaplain	value		commander partner group friends forever	
-Will Kenrith	spell	makes spells cheaper, played as a plain spell	commander partner with Rowan Kenrith	
+Will Kenrith	spell	makes spells cheaper, and draws with a minus ability, which the sims don't play, played as a plain spell	commander partner with Rowan Kenrith	
 Windswept Heath	land fetch			WG
 Wizards' School	land			WUB
 Woodcaller Automaton	spell	makes mana by untapping lands, played as a plain spell		

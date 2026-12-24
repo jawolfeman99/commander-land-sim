@@ -150,13 +150,35 @@ def left_out(card: Card, kind: str) -> str:
         return ""
     text = cardtext.text_of(card)
     front_type = cardtext.front_face(card)["type_line"]
-    if does := _with_luck(text, lambda way: _gets_you(way, front_type)):
+    does = _with_luck(text, lambda way: _gets_you(way, front_type))
+    if not does and plays_free_cards(card):
+        does = FREE_CARDS
+    # Card draw is counted already, and its land comes in place of a card the
+    # sims count (Risen Reef).
+    if kind != "spell":
         return does
-    if plays_free_cards(card):
-        return FREE_CARDS
-    # On card draw, the land comes in place of a card the sims count (Risen
-    # Reef).
-    return _with_luck(text, _plays_found_land) if kind == "spell" else ""
+    does = does or _with_luck(text, _plays_found_land)
+    draws = _minus_draw(text)
+    if does and draws:
+        # Said once, for both.
+        return f"{does.removesuffix(UNPLAYED)}, and {draws}"
+    return does or draws
+
+
+# Ends a note that would read as praise without it.
+UNPLAYED = ", which the sims don't play"
+
+
+# A planeswalker's ability that takes loyalty: "\u22122: Target player draws two
+# cards" (Will Kenrith). One that adds some is a draw engine.
+MINUS_ABILITY = re.compile(r"^\u2212\w+: (.*)", re.M)
+
+
+def _minus_draw(text: str) -> str:
+    """Says if a planeswalker draws with a minus ability, or ""."""
+    if not any(map(draw_cards.you_draw, MINUS_ABILITY.findall(text))):
+        return ""
+    return f"draws with a minus ability{UNPLAYED}"
 
 
 # Starts a note about what a card does only when luck is with you.
@@ -533,11 +555,13 @@ CARD_BACK = re.compile(
 )
 # The Auras that enchant a card in a graveyard (Animate Dead), and the spells
 # that name the cards first and put them into play after (Living Death,
-# Breach the Multiverse).
+# Breach the Multiverse), or have you choose them first (Continue?).
 CARD_BACK_LATER = re.compile(
     r"\benchant creature card in a graveyard"
     r"|\bcreature (?:or planeswalker )?cards? (?:from|in) [^.]*\bgraveyards?\b"
     r"(?s:.)*\bputs? (?:all|those|that) cards?\b[^.]* onto the battlefield"
+    r"|\bchooses? [^.\n]*\bcards? in [^.\n]*\bgraveyards?\b[^.\n]*\."
+    r"[^.\n]*\breturns? (?:it|them|that card|those cards) to the battlefield"
 )
 # What only brings back small cards (Sun Titan) saves you little mana, and
 # Jailbreak's goes to an opponent. Nor is it about a card that brings back
@@ -696,6 +720,9 @@ FREE_SPELLS = re.compile(
     r"|(?<!\bthis game, )\byou may (?:cast|play) (?!this\b)[^.]*"
     r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
     r"|\byou may pay \{0\} rather than pay the mana cost for\b"
+    # You're one of "each player" (Hypergenesis, Show and Tell).
+    r"|\beach player (?:may )?puts? [^.]*\b(?:creature|permanent)\b[^.]*"
+    r"\bcards? from their hand onto the battlefield"
 )
 
 

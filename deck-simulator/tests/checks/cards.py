@@ -474,6 +474,42 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A planeswalker's draw is said next to what else it does (Will Kenrith).
+    (
+        "Cheap Walker",
+        "Legendary Planeswalker",
+        6,
+        "\u22122: Target player draws two cards. Until your next turn, instant "
+        "spells that player casts cost {2} less to cast.",
+        "makes spells cheaper, and draws with a minus ability, which the sims "
+        "don't play, played as a plain spell",
+    ),
+    (
+        "Their Walker",
+        "Legendary Planeswalker",
+        4,
+        "\u22122: Destroy target creature. Its controller draws two cards.",
+        "",
+    ),
+    # The cards are chosen first, and come back a sentence later (Continue?).
+    (
+        "Second Chance",
+        "Instant",
+        2,
+        "Choose up to four target creature cards in your graveyard that were "
+        "put there from the battlefield this turn. Return them to the "
+        "battlefield.",
+        "brings cards back from the graveyard",
+    ),
+    (
+        "Blinker",
+        "Creature",
+        2,
+        "{W}, Exile three cards from your graveyard: This creature gains "
+        "first strike until end of turn.\nDiscard a card: Exile this creature. "
+        "Return it to the battlefield under its owner's control.",
+        "",
+    ),
     # Suspended, a card comes turns after it's paid for.
     (
         "Late Spell",
@@ -1060,6 +1096,18 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # You're one of "each player" (Hypergenesis), but lands are ramp.
+    (
+        "{2}{U}",
+        "Each player may put an artifact, creature, enchantment, or land card "
+        "from their hand onto the battlefield.",
+        True,
+    ),
+    (
+        "{2}{U}",
+        "Each player may put a land card from their hand onto the battlefield.",
+        False,
+    ),
     # Lurking Predators and Howlpack Piper, which Tovolar's report left out.
     (
         "{4}{G}{G}",
