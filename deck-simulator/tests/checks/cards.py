@@ -157,6 +157,48 @@ CARD_CASES = [
         "You may discard two cards. If you do, draw two cards.",
         "spell",
     ),
+    # A card that uses itself up draws once (Relic of Progenitus, the
+    # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
+    # every turn.
+    (
+        "Relic",
+        "Artifact",
+        1,
+        "{T}: Target player exiles a card from their graveyard.\n"
+        "{1}, Exile this artifact: Exile all graveyards. Draw a card.",
+        "spell",
+    ),
+    (
+        "Surveyor",
+        "Creature \u2014 Scout",
+        2,
+        "{3}, Exile this card from your graveyard: Draw a card.",
+        "spell",
+    ),
+    (
+        "Channeler",
+        "Creature \u2014 Human Citizen",
+        2,
+        "Channel \u2014 {6}, Discard this card: Draw a card.",
+        "spell",
+    ),
+    (
+        "Massacre",
+        "Enchantment \u2014 Saga",
+        3,
+        "I \u2014 Create a 2/3 red Demon Berserker creature token.\n"
+        "II, III \u2014 Whenever a Berserker attacks this turn, you draw a "
+        "card.",
+        "spell",
+    ),
+    (
+        "Oath",
+        "Enchantment \u2014 Saga",
+        5,
+        "I \u2014 Create two 1/1 white Human creature tokens.\n"
+        "III \u2014 You become the monarch.",
+        "engine",
+    ),
     # Opponents discarding isn't looting (Syphon Mind).
     (
         "Their Loss",

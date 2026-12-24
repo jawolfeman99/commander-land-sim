@@ -386,7 +386,6 @@ Glasswing Grace // Age-Graced Chapel	land tapped			WB
 Gleam of Resistance	spell	can be cycled for a land, played as a plain spell		
 Glimmerburst	draw2	costs 4, played as a 2-mana spell that draws two		
 Glimpse the Impossible	draw3	one-shot mana (a ritual), played as card draw only		
-Glitch Ghost Surveyor	engine			
 Glittering Frost	dork	costs 3 and adds 1, played as a 1-mana creature that adds 1		
 Glittermonger	spell	makes Treasure, played as a plain spell		
 Glóin the Mighty // Easy Pickings	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
@@ -498,7 +497,6 @@ Kabira Crossroads	land tapped			W
 Kabira Takedown // Kabira Plateau	land tapped			W
 Kamber, the Plunderer	spell		commander partner with Laurine, the Diversion	
 Kami of Whispered Hopes	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
-Kang Dynasty	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Karn, Gilded Guardian	value	costs 10, played as a 2-mana creature that draws a card	commander	
 Karoo	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Kaslem's Stonetree // Kaslem's Strider	spell	finds lands in a way the sims don't play, played as a plain spell		
@@ -794,7 +792,6 @@ Studious First-Year // Rampant Growth	growth
 Stump Stomp // Burnwillow Clearing	land tapped			RG
 Sulfur Vent	land tapped	land that makes 2 or more mana, played as 1 mana		UBR
 Summon: Fenrir	growth			
-Summon: Leviathan	engine	costs 6, played as a 3-mana card that draws an extra card every turn			combat
 Summon: Titan	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Sunbaked Canyon	land			WR
 Suppression Ray // Orderly Plaza	land tapped			WU
@@ -808,7 +805,7 @@ Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar	engine		commander		comba
 Tasigur, the Golden Fang	spell		commander	
 Terminal Moraine	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 The Arkenstone // Seek the Heart	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
-The Bloodsky Massacre	engine	makes mana in a way the sims don't play, played as card draw only			combat
+The Bloodsky Massacre	spell	makes mana in a way the sims don't play, played as a plain spell		
 The Brothers' War	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 The Cruelty of Gix	spell	brings creatures back from the graveyard, which the sims don't play, played as a plain spell		
 The Eighth Doctor	spell		commander doctor	
@@ -816,12 +813,11 @@ The Emperor of Palamecia // The Lord Master of Hell	spell	makes mana in a way th
 The Everflowing Well // The Myriad Pools	draw2	costs 3, played as a 2-mana spell that draws two		
 The Fourth Doctor	spell		commander doctor	
 The Fugitive Doctor	value	costs 5, played as a 2-mana creature that draws a card	commander doctor	
-The Inner Light	engine	makes Treasure, played as card draw only			combat
+The Inner Light	spell	makes Treasure, played as a plain spell		
 The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only		
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, played as card draw only		
 The Naked Time	growth			
 The Pride of Hull Clade	engine	costs 11, played as a 3-mana card that draws an extra card every turn	commander		combat
-The Raven's Warning	engine				combat
 The Second Doctor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor	
 The Seventh Doctor	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander doctor		combat
 The Third Doctor	spell	makes Treasure, played as a plain spell	commander doctor	

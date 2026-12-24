@@ -169,6 +169,12 @@ def you_draw(text: str) -> bool:
 CANTRIP_COST = 2
 
 
+# A Saga's chapter happens once. What it starts is over that turn: "Whenever
+# a Berserker attacks this turn, you draw a card" (The Bloodsky Massacre). All
+# but the monarch's draw every turn (Oath of Eorl).
+CHAPTER = re.compile(r"^[ivx]+(?:, [ivx]+)* \u2014(?![^\n]*\bthe monarch\b)")
+
+
 def draw_text(text: str) -> str:
     """Rewrites a card's text so the draw rules see only real card draw.
 
@@ -247,11 +253,12 @@ def draw_text(text: str) -> str:
     )
     # A "sacrifice this: draw" ability is read whole, not by sentence:
     # Chromatic Sphere's "{1}, {T}, Sacrifice this artifact: Add one mana of
-    # any color. Draw a card." draws once. Unless it makes you the monarch,
-    # a draw every turn (Denethor, Stone Seer).
+    # any color. Draw a card." draws once, and so do Relic of Progenitus's
+    # "Exile this artifact:" and a channel's "Discard this card:". Unless it
+    # makes you the monarch, a draw every turn (Denethor, Stone Seer).
     text = re.sub(
-        r"[^\n]*\bsacrifice (?:this|it)\b[^:\n]*:(?![^\n]*\bthe monarch\b)"
-        r"[^\n]*\bdraw[^\n]*",
+        r"[^\n]*\b(?:sacrifice|exile|discard) (?:this|it)\b[^:\n]*:"
+        r"(?![^\n]*\bthe monarch\b)[^\n]*\bdraw[^\n]*",
         "",
         text,
     )
@@ -328,6 +335,7 @@ def sort_draw(
             re.search(r"\bwhenever\b|\bat the beginning of\b", ability)
             or ACTIVATED.match(ability)
             for ability in draw_abilities
+            if not CHAPTER.match(ability)
         ):
             return dict(result, kind="engine", why="draws more than once")
         entering = [
