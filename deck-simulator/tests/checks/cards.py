@@ -1126,6 +1126,18 @@ GUESS_CASES = [
         "card.",
         "life totals",
     ),
+    # Next to everyone's (Padeem), or among your own.
+    (
+        "At the beginning of your upkeep, if you control the artifact with "
+        "the greatest mana value or tied for the greatest mana value, draw a "
+        "card.",
+        "your opponents",
+    ),
+    (
+        "At the beginning of your upkeep, draw X cards, where X is the "
+        "greatest power among creatures you control.",
+        "",
+    ),
     (
         "Whenever this creature attacks, draw a card.\n"
         "Whenever an opponent draws a card, draw a card.",

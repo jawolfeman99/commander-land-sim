@@ -150,6 +150,9 @@ _UNSEEN = {
     ),
     "your opponents": re.compile(
         r"\bopponents?\b|\banother player\b|\benchanted player\b"
+        # "If you control the artifact with the greatest mana value" (Padeem):
+        # of all artifacts, theirs too.
+        r"|\bwith the greatest\b"
     ),
     "life totals": re.compile(r"\blife total\b|\bor (?:less|more) life$"),
 }

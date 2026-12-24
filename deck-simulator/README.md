@@ -198,9 +198,10 @@ spells names the others first, and says to keep these if there are enough others
 sims charge every card of a kind the same price (3 mana for any card that draws every turn, even Archon of Cruelty), so
 the report lists the ones that cost more.
 
-Many cards draw only when your creatures get through (Coastal Piracy) or when an opponent does something (Rhystic
-Study). No sim plays that, so each still counts as an extra card every turn, and the report lists them as a guess. If
-one hardly ever draws in your games, check the deck again with `--as "Coastal Piracy=spell"`.
+Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
+or when you're ahead of them (Padeem, Consul of Innovation). No sim plays that, so each still counts as an extra card
+every turn, and the report lists them as a guess. If one hardly ever draws in your games, check the deck again with
+`--as "Coastal Piracy=spell"`.
 
 When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and
 in "Fast or big?": "41 of your 67 spells do more than the sims count. Most often: “makes Treasure” (38 of them)."
