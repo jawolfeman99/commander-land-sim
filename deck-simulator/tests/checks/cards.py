@@ -1625,6 +1625,27 @@ GUESS_CASES = [
         "Whenever an opponent draws a card, draw a card.",
         "combat and your opponents",
     ),
+    # No creature of yours dies in the sims, and they don't count your spells
+    # of a turn (Krav, Nikara and Alphinaud were each a sure card a turn).
+    (
+        "{B}, Sacrifice X creatures: Target player draws X cards.",
+        "your creatures dying",
+    ),
+    (
+        "Whenever another creature you control leaves the battlefield, if it "
+        "had one or more counters on it, you draw a card.",
+        "your creatures dying",
+    ),
+    (
+        "Whenever a creature you control dies, draw a card.",
+        "your creatures dying",
+    ),
+    ("Whenever another creature you control enters or dies, draw a card.", ""),
+    ("{2}, Sacrifice an artifact: Draw a card.", ""),
+    (
+        "Whenever you cast your second spell each turn, draw a card.",
+        "doing something twice in a turn",
+    ),
     # The condition or the amount is what no sim plays.
     (
         "At the beginning of your end step, draw a card if your life total "

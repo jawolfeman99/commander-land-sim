@@ -216,9 +216,11 @@ play your whole deck, not in the ones about one hand, one card or your colors.
 
 Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
 when you're ahead of them (Padeem, Consul of Innovation) or when luck is with you: a coin flip, a die, a clash, the right
-card on top (Domri Rade). No sim plays that, so each still counts as an extra card every turn, and the report lists them
-as a guess. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer, Wandering Gambler). If one hardly ever draws in your games, check the deck again with
-`--as "Coastal Piracy=spell"`.
+card on top (Domri Rade). Others need a creature of yours to die or be sacrificed (Skullclamp; Krav, the Unredeemed), or
+something done twice in a turn (Alphinaud Leveilleur's second spell). No sim plays that, so each still counts as an
+extra card every turn, and the report lists them as a guess. If one hardly ever draws in your games, check the deck again
+with `--as "Coastal Piracy=spell"`. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer,
+Wandering Gambler).
 
 When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and
 in "Fast or big?": "41 of your 67 spells do more than the sims count. Most often: “makes Treasure” (38 of them)."

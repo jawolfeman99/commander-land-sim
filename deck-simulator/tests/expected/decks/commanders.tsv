@@ -23,18 +23,20 @@ big_mana_eldrazi	commander_names	["Zhulodok, Void Gorger"]
 big_mana_eldrazi	commander_pips	[""]
 bumble_moxfield_first_line	commander	["Ms. Bumbleflower"]
 bumble_moxfield_first_line	commander_ability	{"draws": 1}
-bumble_moxfield_first_line	commander_ability_notes	["Ms. Bumbleflower draws an extra card each turn after it's cast"]
+bumble_moxfield_first_line	commander_ability_notes	["Ms. Bumbleflower draws an extra card each turn after it's cast (a guess: what it really draws depends on doing something twice in a turn)"]
 bumble_moxfield_first_line	commander_colors	["WUG"]
 bumble_moxfield_first_line	commander_costs	[4]
 bumble_moxfield_first_line	commander_known	true
+bumble_moxfield_first_line	commander_missed	["Ms. Bumbleflower draws an extra card each turn after it's cast (a guess: what it really draws depends on doing something twice in a turn)"]
 bumble_moxfield_first_line	commander_names	["Ms. Bumbleflower"]
 bumble_moxfield_first_line	commander_pips	["GWU"]
 bumbleflower	commander	["Ms. Bumbleflower"]
 bumbleflower	commander_ability	{"draws": 1}
-bumbleflower	commander_ability_notes	["Ms. Bumbleflower draws an extra card each turn after it's cast"]
+bumbleflower	commander_ability_notes	["Ms. Bumbleflower draws an extra card each turn after it's cast (a guess: what it really draws depends on doing something twice in a turn)"]
 bumbleflower	commander_colors	["WUG"]
 bumbleflower	commander_costs	[4]
 bumbleflower	commander_known	true
+bumbleflower	commander_missed	["Ms. Bumbleflower draws an extra card each turn after it's cast (a guess: what it really draws depends on doing something twice in a turn)"]
 bumbleflower	commander_names	["Ms. Bumbleflower"]
 bumbleflower	commander_pips	["GWU"]
 card_layouts	commander	["Jodah, the Unifier"]

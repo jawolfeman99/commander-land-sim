@@ -464,7 +464,7 @@ SINK_CASES = {
     ),
     # Too cheap to matter, no mana at all, or mana for mana.
     "{B}: This creature gets +1/+0 until end of turn.": "",
-    "{T}, Sacrifice a creature: Draw a card.": "",
+    "{T}, Discard a card: Draw a card.": "",
     "{3}, {T}: Add {W}{U}{B}{R}{G}.": "",
     # Used from the command zone or the graveyard, not once it's out.
     "{1}{G}{W}{U}: Put this creature onto the battlefield from the command "

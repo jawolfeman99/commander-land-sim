@@ -5,7 +5,8 @@ turn. Many only draw when something happens:
 
     a type of card       "Whenever a Vehicle you control enters, draw a card"
     a thing you do       "Whenever you gain life", "Whenever you face a dilemma"
-    what no sim plays    combat, your opponents, life totals, luck
+    what no sim plays    combat, your opponents, life totals, your creatures
+                         dying, doing something twice in a turn, luck
 
 Your deck answers the first two. This counts the cards that feed the engine,
 and one with too few isn't counted as a draw engine. Nothing answers the last,
@@ -155,7 +156,10 @@ GUESS = (
     "draw depends on things no sim plays, so you may draw more or less"
 )
 # What the sims don't play, by what a triggered ability says it waits for:
-# whether your creatures get through, and what anyone else does or has.
+# whether your creatures get through, and what anyone else does or has. No
+# creature of yours dies, leaves or is sacrificed in them (Krav's "Sacrifice X
+# creatures: Target player draws X cards"), and they don't count what you did
+# earlier in a turn ("your second spell each turn").
 _UNSEEN = {
     "combat": re.compile(
         r"\battack|\bblock|\bcombat damage\b|\bdeals? damage\b|\bis dealt\b"
@@ -167,6 +171,13 @@ _UNSEEN = {
         r"|\bwith the greatest\b"
     ),
     "life totals": re.compile(r"\blife total\b|\bor (?:less|more) life$"),
+    "your creatures dying": re.compile(
+        r"(?<!enters or )\bdies?\b|\bleaves? the battlefield\b"
+        r"|\bsacrifices? [^,]*\bcreatures?\b"
+    ),
+    "doing something twice in a turn": re.compile(
+        r"\b(?:second|third) (?:spell|card|time)\b"
+    ),
 }
 # The same for a draw that only luck gives you (draw_cards.only_by_luck).
 _LUCK = "luck"
@@ -182,6 +193,8 @@ _DEPENDS_ON = re.compile(
     r"|\bdraws? [^.\n]*?\b(?:if|unless|for each) ([^.\n]*)"
     r"|\bwhere x is ([^.\n]*)"
     r"|\bactivate only if ([^.\n]*)"
+    # "{2}, Sacrifice another creature: Draw a card."
+    r"|^([^:\n]*\bsacrifice\b[^:\n]*):"
 )
 
 

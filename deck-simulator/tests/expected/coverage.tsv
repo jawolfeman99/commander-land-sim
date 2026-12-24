@@ -61,7 +61,7 @@ Alena, Kessig Trapper	spell	makes mana in a way the sims don't play, played as a
 Alicia Masters, Skilled Sculptor	spell	makes Treasure, played as a plain spell	commander	
 Alisaie Leveilleur	spell	makes spells cheaper, played as a plain spell	commander partner with Alphinaud Leveilleur	
 Alpharael, Dreaming Acolyte	value	costs 3, played as a 2-mana creature that draws a card	commander	
-Alphinaud Leveilleur	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander partner with Alisaie Leveilleur	
+Alphinaud Leveilleur	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander partner with Alisaie Leveilleur		doing something twice in a turn
 Alpine Guide	growth	costs 3, played as a 2-mana spell that finds a land		
 Alrund, God of the Cosmos // Hakka, Whispering Raven	spell		commander	
 Altanak, the Thrice-Called	engine	gets lands back from your graveyard, which the sims don't play, played as card draw only	commander		your opponents
@@ -308,7 +308,7 @@ Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight	spell	makes spells cheaper,
 Elfhame Druid	dork	costs 2 and adds 2, played as a 1-mana creature that adds 1		
 Elite Interceptor // Rejoinder	cantrip			
 Ellie, Brick Master	spell		commander partner group survivors	
-Elmar, Ulvenwald Informant	engine		commander partner group friends forever	
+Elmar, Ulvenwald Informant	engine		commander partner group friends forever		doing something twice in a turn
 Elven Passage	land tapped fetch			WUBRG
 Embrace the Paradox	draw3	plays extra lands, which the sims don't, played as card draw only		
 Embrace the Unknown	draw2	costs 3, played as a 2-mana spell that draws two		
@@ -486,7 +486,7 @@ Jetmir's Garden	land tapped			WRG
 Jett Reno, Problem Solver	engine		commander	
 Jidoor, Aristocratic Capital // Overture	land tapped			U
 Jin-Gitaxias, Core Augur	engine	costs 10, played as a 3-mana card that draws an extra card every turn	commander	
-Joel, Resolute Survivor	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner group survivors	
+Joel, Resolute Survivor	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner group survivors		your creatures dying
 Joraga Treespeaker	dork	costs 1 and adds 2, played as a 1-mana creature that adds 1		
 Jund Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		BRG
 Jungle Barrier	value	costs 4, played as a 2-mana creature that draws a card		
@@ -521,7 +521,7 @@ Konstrari Annex	land			RG
 Koskun Keep	land			BRG
 Krang, Master Mind	value	costs 8, played as a 2-mana creature that draws a card	commander	
 Kraum, Ludevic's Opus	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner		your opponents
-Krav, the Unredeemed	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner with Regna, the Redeemer	
+Krav, the Unredeemed	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner with Regna, the Redeemer		your creatures dying
 Krosan Verge	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WG
 Kulrath Zealot	value	can be cycled for a land, played as card draw only		
 Kydele, Chosen of Kruphix	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander partner	
@@ -569,7 +569,7 @@ Memorial to Folly	land tapped			B
 Merciless Harlequin	value	costs 3, played as a 2-mana creature that draws a card		
 Merry, Warden of Isengard	spell		commander partner with Pippin, Warden of Isengard	
 Meticulous Archive	land tapped			WU
-Miara, Thorn of the Glade	engine		commander partner		Miara or another Elf you control dies
+Miara, Thorn of the Glade	engine		commander partner		Miara or another Elf you control dies; your creatures dying
 Michelangelo, the Heart	spell		commander partner group character select	
 Midgar, City of Mako // Reactor Raid	land tapped			B
 Migratory Greathorn	spell	finds lands in a way the sims don't play, played as a plain spell		
@@ -609,7 +609,7 @@ Nethroi, Apex of Death	spell	brings cards back from the graveyard, which the sim
 Neurok Familiar	value	draws only with luck, played as a 2-mana creature that draws a card		
 New Perspectives	draw3	costs 6, played as a 4-mana spell that draws three		
 Nezahal, Primal Tide	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
-Nikara, Lair Scavenger	engine		commander partner with Yannik, Scavenging Sentinel	
+Nikara, Lair Scavenger	engine		commander partner with Yannik, Scavenging Sentinel		your creatures dying
 Nissa of Shadowed Boughs	spell	makes mana by untapping lands, played as a plain spell		
 Niv-Mizzet, Ghost Counsel	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		you gain life
 Nomad Outpost	land tapped			WBR
@@ -662,7 +662,7 @@ Plaza of Harmony	land			WUBRG
 Polluted Delta	land fetch			UB
 Port Town	land			WU
 Port of Karfell	land tapped			U
-Priest of Forgotten Gods	engine	makes mana in a way the sims don't play, played as card draw only		
+Priest of Forgotten Gods	engine	makes mana in a way the sims don't play, played as card draw only			your creatures dying
 Princess Irulan Corrino	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
 Princess Yue	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
 Prismari Campus	land tapped			UR
@@ -724,7 +724,7 @@ Rootwater Depths	land			UB
 Rory Williams	spell		commander partner with Amy Pond	
 Rosethorn Acolyte // Seasonal Ritual	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Rosheen Meanderer	rock	costs 4 and adds 4, played as a 2-mana rock that adds 1	commander	
-Rot Wolf	engine			
+Rot Wolf	engine				your creatures dying
 Rowan Kenrith	spell		commander partner with Will Kenrith	
 Rowan, Scholar of Sparks // Will, Scholar of Frost	spell	makes spells cheaper, played as a plain spell		
 Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence	spell		commander	
@@ -759,7 +759,7 @@ Seismic Monstrosaur	engine	can be cycled for a land, played as card draw only
 Selesnya Sanctuary	land tapped	land that makes 2 or more mana, played as 1 mana		WG
 Serra's Sanctum	land	land that makes more mana as the game goes on, played as 1 mana		W
 Shabraz, the Skyshark	spell		commander partner with Brallin, Skyshark Rider	
-Shadowheart, Dark Justiciar	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander chooses background	
+Shadowheart, Dark Justiciar	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander chooses background		your creatures dying
 Shattered Landscape	land tapped fetch			WBR
 Shatterskull Smashing // Shatterskull, the Hammer Pass	land			R
 Shigeki, Jukai Visionary	spell	finds lands in a way the sims don't play, played as a plain spell	commander	
