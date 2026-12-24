@@ -302,6 +302,112 @@ CARD_CASES = [
         "+ {2} \u2014 Draw two cards, then discard a card.",
         "spell",
     ),
+    # Draws you get once: one of a list's choices (Demonic Pact), before you
+    # give the card away (Humble Defector), or for discarding the card (Waker
+    # of Waves). Choices that start over each turn (Gala Greeters), or as the
+    # card comes back to you (Kimoyo Beads), keep drawing.
+    (
+        "Pact",
+        "Enchantment",
+        4,
+        "At the beginning of your upkeep, choose one that hasn't been chosen "
+        "\u2014\n\u2022 Target opponent discards two cards.\n\u2022 Draw two "
+        "cards.\n\u2022 You lose the game.",
+        "spell",
+    ),
+    (
+        "Greeters",
+        "Creature \u2014 Elf Druid",
+        2,
+        "Whenever another creature you control enters, choose one that hasn't "
+        "been chosen this turn \u2014\n\u2022 Draw a card.\n\u2022 You gain 2 "
+        "life.",
+        "engine",
+    ),
+    (
+        "Beads",
+        "Legendary Artifact",
+        3,
+        "At the beginning of your end step, choose one that hasn't been "
+        "chosen \u2014\n\u2022 Draw a card.\n\u2022 You gain 3 life. Exile "
+        "this artifact, then return it to the battlefield under its owner's "
+        "control.",
+        "engine",
+    ),
+    (
+        "Defector",
+        "Creature \u2014 Human Knight",
+        2,
+        "{T}: Draw two cards. Target opponent gains control of this creature. "
+        "Activate only during your turn.",
+        "spell",
+    ),
+    (
+        "Waker",
+        "Creature \u2014 Whale",
+        7,
+        "{1}{U}, Discard this card: Look at the top two cards of your "
+        "library. Put one of them into your hand and the other into your "
+        "graveyard.",
+        "spell",
+    ),
+    # A draw you never get in the sims, which can't lose (Stunning Reversal),
+    # or only from the graveyard, for more mana (Commit // Memory).
+    (
+        "Reversal",
+        "Instant",
+        4,
+        "The next time you would lose the game this turn, instead draw seven "
+        "cards and your life total becomes 1.\nExile this card.",
+        "spell",
+    ),
+    (
+        "Commit",
+        "Instant // Sorcery",
+        4,
+        "Put target spell into its owner's library second from the top. // "
+        "Aftermath (Cast this spell only from your graveyard. Then exile "
+        "it.)\nEach player shuffles their hand and graveyard into their "
+        "library, then draws seven cards.",
+        "spell",
+    ),
+    # Giving up a card for each one drawn is looting, exiled (Jacob Hauken) or
+    # discarded to tap the card that draws as it untaps (Key to the City). A
+    # foretold card isn't given up (Ethereal Valkyrie).
+    (
+        "Inspector",
+        "Legendary Creature \u2014 Human Advisor",
+        2,
+        "{T}: Draw a card, then exile a card from your hand face down. You "
+        "may look at that card for as long as it remains exiled.",
+        "spell",
+    ),
+    (
+        "Valkyrie",
+        "Creature \u2014 Spirit Angel",
+        6,
+        "Whenever this creature enters or attacks, draw a card, then exile a "
+        "card from your hand face down. It becomes foretold.",
+        "engine",
+    ),
+    (
+        "Key",
+        "Artifact",
+        2,
+        "{T}, Discard a card: Up to one target creature can't be blocked this "
+        "turn.\nWhenever this artifact becomes untapped, you may pay {2}. If "
+        "you do, draw a card.",
+        "spell",
+    ),
+    (
+        "Pilferer",
+        "Creature \u2014 Human Rogue",
+        2,
+        "Whenever this creature becomes untapped, you may pay {2}. If you do, "
+        "draw a card.\nDiscard a card: This creature can't be blocked this "
+        "turn.",
+        "engine",
+    ),
     # A card that uses itself up draws once (Relic of Progenitus, the
     # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
     # every turn.

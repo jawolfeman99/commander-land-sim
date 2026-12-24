@@ -152,10 +152,9 @@ card_layouts	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.0}
 card_layouts	colors	WUBRG
 card_layouts	commander	5
 card_layouts	cult	2
-card_layouts	curve	{"1": 2, "3": 6, "4": 1}
-card_layouts	draw	5
-card_layouts	draw3	2
-card_layouts	draw_colors	{"B": 0, "G": 0, "R": 2, "U": 1, "W": 0}
+card_layouts	curve	{"1": 2, "3": 6, "4": 3}
+card_layouts	draw	3
+card_layouts	draw_colors	{"B": 0, "G": 0, "R": 2, "U": 0, "W": 0}
 card_layouts	fitted_from	61
 card_layouts	land_colors	{"B": 9, "G": 8, "R": 10, "U": 9, "UB": 1, "W": 10, "WR": 1, "WUBRG": 1}
 card_layouts	lands	79

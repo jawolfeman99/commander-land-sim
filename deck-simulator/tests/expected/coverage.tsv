@@ -249,7 +249,6 @@ Cleric Class	spell	brings cards back from the graveyard, which the sims don't pl
 Cloudpost	land tapped	land that makes more mana as the game goes on, played as 1 mana		C
 Coliseum Behemoth	value	costs 7, played as a 2-mana creature that draws a card		
 Combat Thresher	value	costs 3, played as a 2-mana creature that draws a card		
-Commit // Memory	draw3			
 Component Pouch	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Concealed Courtyard	land			WB
 Conduit of Storms // Conduit of Emrakul	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -429,13 +428,13 @@ Heed the Mists	draw3	costs 5, played as a 4-mana spell that draws three
 Helga, Skittish Seer	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Helmut Zemo, Mastermind	spell		commander	
 Hengegate Pathway // Mistgate Pathway	land			WU
-Henrika Domnathi // Henrika, Infernal Seer	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Henrika Domnathi // Henrika, Infernal Seer	spell		commander	
 Herald's Horn	engine	makes spells cheaper, played as card draw only			luck
 Hexhaven Invigorator	spell	finds lands in a way the sims don't play, played as a plain spell		
 Hickory Woodlot	land tapped	land that makes 2 or more mana, played as 1 mana		G
 Hidetsugu and Kairi	value	can get cards into play for free, which the sims don't play, played as card draw only	commander	
 Hildibrand Manderville // Gentleman's Rise	spell		commander	
-Hithlain Rope	engine	finds lands in a way the sims don't play, played as card draw only		
+Hithlain Rope	spell	finds lands in a way the sims don't play, played as a plain spell		
 Hogaak, Arisen Necropolis	spell		commander	
 Hollow Trees	land tapped	land that makes more mana as the game goes on, played as 1 mana		G
 Homura, Human Ascendant // Homura's Essence	spell		commander	
@@ -473,7 +472,7 @@ Izzet Boilerworks	land tapped	land that makes 2 or more mana, played as 1 mana		
 J. Jonah Jameson	spell	makes Treasure, played as a plain spell	commander	
 Jace, Multiverse Architect	engine	can get cards into play for free, which the sims don't play, played as card draw only	commander	
 Jacob Frye	spell		commander partner with Evie Frye	
-Jacob Hauken, Inspector // Hauken's Insight	engine		commander	
+Jacob Hauken, Inspector // Hauken's Insight	spell		commander	
 Jaheira, Friend of the Forest	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander chooses background	
 Jamie McCrimmon	spell		commander doctor's companion	
 Jasmine Boreal of the Seven	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1	commander	

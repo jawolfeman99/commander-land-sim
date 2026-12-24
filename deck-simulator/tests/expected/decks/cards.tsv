@@ -543,7 +543,7 @@ card_layouts	Bonecrusher Giant	spell
 card_layouts	Brazen Borrower // Petty Theft	spell
 card_layouts	Clearwater Pathway // Murkwater Pathway	land
 card_layouts	Command Tower	land
-card_layouts	Commit // Memory	draw3
+card_layouts	Commit // Memory	spell
 card_layouts	Delver of Secrets // Insectile Aberration	spell
 card_layouts	Emeria's Call // Emeria, Shattered Skyclave	land
 card_layouts	Esika's Chariot	spell

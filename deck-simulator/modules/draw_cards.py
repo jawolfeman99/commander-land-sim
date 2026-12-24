@@ -212,12 +212,35 @@ CANTRIP_COST = 2
 CHAPTER = re.compile(r"^[ivx]+(?:, [ivx]+)* \u2014(?![^\n]*\bthe monarch\b)")
 
 
-# An ability that uses the card up to draw. The die's table under Treasure
-# Chest's "Sacrifice this artifact: Roll a d20" is part of it.
+# An ability that gets you cards once, however long the card stays.
 DRAWS_ONCE = re.compile(
+    # It uses the card up: Relic of Progenitus's "Exile this artifact:", Waker
+    # of Waves's "Discard this card: ... Put one of them into your hand". The
+    # die's table under Treasure Chest's "Sacrifice this artifact: Roll a d20"
+    # is part of it.
     r"^[^\n]*\b(?:sacrifice|exile|discard) (?:this|it)\b[^:\n]*:"
-    r"(?!(?s:.)*\bthe monarch\b)(?s:.)*\bdraw"
+    r"(?!(?s:.)*\bthe monarch\b)(?s:.)*\b(?:draw|into your hand)"
     r"|^[^\n:]*:[^\n]*\bsacrifice this(?: \w+)? and draw\b"
+    # You give the card away: Humble Defector's "{T}: Draw two cards. Target
+    # opponent gains control of this creature."
+    r"|^(?=[^\n]*\bdraws?\b)[^\n]*\bgains control of this\b"
+    # Each choice happens once: Demonic Pact's "choose one that hasn't been
+    # chosen". Not "this turn", and not for a card that comes back to you and
+    # starts over (Kimoyo Beads).
+    r"|^[^\n]*\bchoose one that hasn't been chosen\b(?! this turn)"
+    r"(?!(?s:.)*\breturn it [^.]*\bunder its owner's control)"
+)
+# An aftermath half is cast only from your graveyard, after the first half:
+# Commit costs 4 and draws nothing, and Memory costs 6 more.
+AFTERMATH = re.compile(r"// aftermath\n(?s:.)*")
+# A draw in place of losing the game (Stunning Reversal): no sim loses one.
+INSTEAD_OF_LOSING = re.compile(r"[^.\n]*\bwould lose the game\b[^.\n]*")
+# A discard that taps a card, and a draw as it untaps (Key to the City).
+DISCARDS_TO_TAP = re.compile(
+    r"^[^:\n]*\{t\}[^:\n]*\bdiscard a card\b[^:\n]*:", re.M
+)
+DRAWS_TO_UNTAP = re.compile(
+    r"^whenever this \w+ becomes untapped,[^\n]*\bdraw a card\b[^\n]*", re.M
 )
 
 
@@ -227,6 +250,10 @@ def draw_text(text: str) -> str:
     Returns:
         The text with looting, conditions and put-backs netted out.
     """
+    text = INSTEAD_OF_LOSING.sub("", AFTERMATH.sub("", text))
+    if DISCARDS_TO_TAP.search(text):
+        # One card for one, so it's looting.
+        text = DRAWS_TO_UNTAP.sub("", text)
     # Draw. Looting (draw then discard) and one-shot "sacrifice: draw" don't
     # count, and neither does drawing as a trigger's condition ("Whenever you
     # draw a card, each opponent mills two": Psychic Corrosion).
@@ -294,11 +321,14 @@ def draw_text(text: str) -> str:
     )
     # Putting cards back is the same: Brainstorm's "draw three cards, then put
     # two cards from your hand on top of your library" nets one, Aminatou's
-    # "draw a card, then put a card from your hand on top" nets none.
+    # "draw a card, then put a card from your hand on top" nets none. A card
+    # exiled from your hand is as gone (Bane Alley Broker), unless you cast it
+    # later (Ethereal Valkyrie's foretold card).
     text = re.sub(
         rf"\bdraw ({cardtext.COUNT}) cards?, "
-        rf"then put ({cardtext.COUNT}) cards? from your hand "
-        rf"on (?:top|the bottom) of your library",
+        rf"then (?:put|exile) ({cardtext.COUNT}) cards? from your hand"
+        r"(?: on (?:top|the bottom) of your library"
+        r"|(?: face down)?(?=\.(?! it becomes foretold)))",
         lambda m: put_back(
             cardtext.number(m.group(1)), cardtext.number(m.group(2))
         ),
@@ -309,7 +339,8 @@ def draw_text(text: str) -> str:
     # any color. Draw a card." draws once, and so do Relic of Progenitus's
     # "Exile this artifact:" and a channel's "Discard this card:". Unless it
     # makes you the monarch, a draw every turn (Denethor, Stone Seer).
-    # So is one that goes as it draws: Sorcerer's Strongbox's "{2}, {T}: Flip
+    # DRAWS_ONCE has the rest too, one that goes as it draws: Sorcerer's
+    # Strongbox's "{2}, {T}: Flip
     # a coin. If you win the flip, sacrifice this artifact and draw three".
     text = "\n".join(
         ability
