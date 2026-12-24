@@ -1,0 +1,53 @@
+"""The types a card's text names: is this card "an Aura or Vehicle"?
+
+Cards say what they work with in types: "Whenever a Vehicle you control
+enters", "Spend this mana only to cast an instant or sorcery spell". TYPES
+finds those words as they're printed, and is_type tells whether a card is one
+of them.
+
+Typical use:
+
+    card_types.is_type("Aura, Equipment, or Vehicle", "Artifact Creature", [])
+"""
+
+import re
+
+COLORS = {"white": "W", "blue": "U", "black": "B", "red": "R", "green": "G"}
+# A type as a card prints it: card types in lowercase, the rest capitalized,
+# and what else a card can be ("historic").
+_TYPE = (
+    r"(?:(?:non)?(?:artifact|battle|creature|enchantment|instant|land"
+    r"|legendary|planeswalker|sorcery|token)s?|(?:non-)?[A-Z][\w'-]+"
+    rf"|{'|'.join(COLORS)}|colorless|historic|multicolored|permanent)"
+)
+_BETWEEN = r"(?:, (?:or )?| or | and/or )(?:an? )?"
+# "Vehicle", "artifact creature", "Aura, Equipment, or Vehicle".
+TYPES = rf"{_TYPE}(?: {_TYPE})*(?:{_BETWEEN}{_TYPE}(?: {_TYPE})*)*"
+
+
+def _is_word(word: str, type_line: str, colors: list[str]) -> bool:
+    """Tells whether a card is one word of a type: "Elves", "nonland"."""
+    word = word.lower()
+    if word.startswith("non"):
+        return not _is_word(word[3:].lstrip("-"), type_line, colors)
+    if word in COLORS:
+        return COLORS[word] in colors
+    if word in ("colorless", "multicolored"):
+        return len(colors) > 1 if word == "multicolored" else not colors
+    types = type_line.lower().split()
+    if word == "permanent":
+        return "instant" not in types and "sorcery" not in types
+    if word == "historic":
+        return bool({"legendary", "artifact", "saga"} & set(types))
+    return any(
+        word in (kind, f"{kind}s", f"{kind[:-1]}ies", f"{kind[:-1]}ves")
+        for kind in types
+    )
+
+
+def is_type(types: str, type_line: str, colors: list[str]) -> bool:
+    """Tells whether a card is one of the types: "Elf or artifact creature"."""
+    return not types or any(
+        all(_is_word(word, type_line, colors) for word in each.split())
+        for each in re.split(_BETWEEN, types)
+    )

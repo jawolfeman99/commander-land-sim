@@ -28,6 +28,7 @@ from typing import Any, Literal, TypedDict, TypeVar
 
 from modules import (
     abilities,
+    card_types,
     cardsort,
     cardtext,
     commanders,
@@ -206,8 +207,14 @@ def build(
                 overridden.add(name)
             entries.append(entry)
     # What depends on the rest of the deck.
+    leaders = [cards[name] for name in commander if name in cards]
+    deck = cardtext.DeckCards(
+        [(cards[entry["listed_as"]], entry["qty"]) for entry in entries]
+        + [(leader, 1) for leader in leaders],
+        leaders,
+    )
     land_cards.tap_for_few_basics(entries, cards, overridden)
-    draw_needs.check_engines(entries, cards, commander, overridden)
+    draw_needs.check_engines(entries, cards, deck, overridden)
     for entry in entries:
         card = cards[entry["listed_as"]]
         note = notes.not_modeled(card, entry["kind"])
@@ -216,9 +223,7 @@ def build(
         entry["too_cheap"] = note.too_cheap
         if entry["kind"] == "land":
             entry["makes"] = land_cards.land_colors(card)
-    return entries, profile(
-        entries, [cards[name] for name in commander if name in cards]
-    )
+    return entries, profile(entries, leaders)
 
 
 # Spells costing this or more share the curve's top bucket, as in the curve
@@ -540,6 +545,7 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
 # their patterns.
 SORTER = (
     cardtext,
+    card_types,
     land_cards,
     ramp_cards,
     draw_cards,

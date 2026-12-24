@@ -15,14 +15,21 @@ Typical use:
 
     need = draw_needs.need_of("Whenever you gain life, draw a card.")
     draw_needs.feeds(card, need)       # 0, 1, or REPEATS if it keeps doing it
-    draw_needs.check_engines(entries, cards, commander, overridden)
+    draw_needs.check_engines(entries, cards, deck, overridden)
 """
 
 import re
 from collections.abc import Callable, Iterable
 from typing import NamedTuple
 
-from modules import cardsort, cardtext, draw_cards, scryfall, wording
+from modules import (
+    card_types,
+    cardsort,
+    cardtext,
+    draw_cards,
+    scryfall,
+    wording,
+)
 
 # An engine needs at least one in this many of the deck's cards to feed it.
 # You see 19 cards by turn 12, some before the engine is out, so with fewer it
@@ -35,17 +42,6 @@ CARDS_PER_FEEDER = 10
 # turn 12.
 REPEATS = 5
 
-_COLORS = {"white": "W", "blue": "U", "black": "B", "red": "R", "green": "G"}
-# A type as a card prints it: card types in lowercase, the rest capitalized,
-# and what else a card can be ("historic").
-_TYPE = (
-    r"(?:(?:non)?(?:artifact|battle|creature|enchantment|instant|land"
-    r"|legendary|planeswalker|sorcery|token)s?|(?:non-)?[A-Z][\w'-]+"
-    rf"|{'|'.join(_COLORS)}|colorless|historic|multicolored|permanent)"
-)
-_BETWEEN = r"(?:, (?:or )?| or | and/or )(?:an? )?"
-# "Vehicle", "artifact creature", "Aura, Equipment, or Vehicle".
-_TYPES = rf"{_TYPE}(?: {_TYPE})*(?:{_BETWEEN}{_TYPE}(?: {_TYPE})*)*"
 _LIMIT = re.compile(r"(mana value|power|toughness) (\d+) or (greater|less)")
 
 
@@ -54,7 +50,7 @@ _LIMIT = re.compile(r"(mana value|power|toughness) (\d+) or (greater|less)")
 # dies". Not attacks and damage, which one creature can do every turn.
 _ENTERS = re.compile(
     r"\b[Ww]henever [^.\n]*?\b(?:an?|another|one or more)(?: other)?"
-    rf" ({_TYPES}) you control(?: with ([^.,\n]*?))?"
+    rf" ({card_types.TYPES}) you control(?: with ([^.,\n]*?))?"
     r" (?:enters?|dies?)\b(?! or\b)"
 )
 # "Whenever you cast an Aura, Equipment, or Vehicle spell" (Sram), "Whenever
@@ -64,13 +60,13 @@ _ENTERS = re.compile(
 # least has to be a creature.
 _CAST = re.compile(
     r"\b[Ww]henever [^.\n]*?\byou cast (?:or copy )?(?:an?|another|your first)"
-    rf"(?: ({_TYPES}))? spells?(?: with ([^.,\n]*)| (?:of|that) [^.,\n]*)?"
-    r"(?: each turn)?,"
+    rf"(?: ({card_types.TYPES}))? spells?"
+    r"(?: with ([^.,\n]*)| (?:of|that) [^.,\n]*)?(?: each turn)?,"
 )
 # "Whenever you sacrifice a creature" (Dina), "a permanent" (Korvold).
 _SACRIFICE = re.compile(
     r"\b[Ww]henever you sacrifice (?:an?|another|one or more)(?: other)?"
-    rf" ({_TYPES})(?: with ([^.,\n]*))?"
+    rf" ({card_types.TYPES})(?: with ([^.,\n]*))?"
 )
 _CARD_TRIGGERS = {"enters": _ENTERS, "cast": _CAST, "sacrifice": _SACRIFICE}
 
@@ -187,34 +183,6 @@ def need_of(ability: str) -> Need | None:
     return None
 
 
-def _is_word(word: str, type_line: str, colors: list[str]) -> bool:
-    """Tells whether a card is one word of a type: "Elves", "nonland"."""
-    word = word.lower()
-    if word.startswith("non"):
-        return not _is_word(word[3:].lstrip("-"), type_line, colors)
-    if word in _COLORS:
-        return _COLORS[word] in colors
-    if word in ("colorless", "multicolored"):
-        return len(colors) > 1 if word == "multicolored" else not colors
-    types = type_line.lower().split()
-    if word == "permanent":
-        return "instant" not in types and "sorcery" not in types
-    if word == "historic":
-        return bool({"legendary", "artifact", "saga"} & set(types))
-    return any(
-        word in (kind, f"{kind}s", f"{kind[:-1]}ies", f"{kind[:-1]}ves")
-        for kind in types
-    )
-
-
-def _is_type(types: str, type_line: str, colors: list[str]) -> bool:
-    """Tells whether a card is one of the types: "Elf or artifact creature"."""
-    return not types or any(
-        all(_is_word(word, type_line, colors) for word in each.split())
-        for each in re.split(_BETWEEN, types)
-    )
-
-
 def _within(limit: str, sizes: dict[str, str]) -> bool:
     """Tells whether a card's numbers are within "power 2 or less".
 
@@ -238,7 +206,9 @@ def _is_one(card: scryfall.Card, need: Need) -> bool:
         "toughness": str(card.get("toughness")),
     }
     return _within(need.limit, sizes) and any(
-        _is_type(need.types, face["type_line"], card.get("colors") or [])
+        card_types.is_type(
+            need.types, face["type_line"], card.get("colors") or []
+        )
         for face in card.get("faces") or [card]
         # You play a land; you don't cast it.
         if need.how != "cast" or "Land" not in face["type_line"]
@@ -264,8 +234,12 @@ def _makes_one(ability: str, need: Need) -> bool:
         size = re.search(r"(\w+)/(\w+)", words)
         power, toughness = size.groups() if size else ("", "")
         sizes = {"mana value": "0", "power": power, "toughness": toughness}
-        colors = [_COLORS[word] for word in words.split() if word in _COLORS]
-        if _within(need.limit, sizes) and _is_type(
+        colors = [
+            card_types.COLORS[word]
+            for word in words.split()
+            if word in card_types.COLORS
+        ]
+        if _within(need.limit, sizes) and card_types.is_type(
             need.types, type_line, colors
         ):
             return True
@@ -283,7 +257,7 @@ def _sacrifices(card: scryfall.Card, ability: str, need: Need) -> bool:
     return any(
         _is_one(card, need)
         if words.startswith(("this", "it"))
-        else "permanent" in words or _is_type(need.types, words, [])
+        else "permanent" in words or card_types.is_type(need.types, words, [])
         for words in re.findall(
             r"(?<!they )(?<!player may )(?<!opponent may )"
             r"\b[Ss]acrifice (?!this token)([^.:,\n]*)",
@@ -456,11 +430,7 @@ def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
     return found, left
 
 
-def unfed(
-    card: scryfall.Card,
-    deck: list[tuple[scryfall.Card, int]],
-    commanders: list[scryfall.Card],
-) -> dict[Need, int]:
+def unfed(card: scryfall.Card, deck: cardtext.DeckCards) -> dict[Need, int]:
     """Finds what a draw engine needs that its deck has too little of.
 
     A card that keeps feeding itself is enough, and so is a commander that
@@ -468,24 +438,24 @@ def unfed(
 
     Args:
         card: The draw engine.
-        deck: Every card of the deck, commanders too, and how many it plays.
-        commanders: Its commanders.
+        deck: The deck it's in.
 
     Returns:
         {need: how many cards the deck has for it}.
     """
-    size = sum(quantity for _, quantity in deck)
     short = {}
     for need in needs(card)[0]:
-        if any(feeds(each, need) == REPEATS for each in (card, *commanders)):
+        if any(
+            feeds(each, need) == REPEATS for each in (card, *deck.commanders)
+        ):
             continue
         fed_by = [
             (feeds(other, need), quantity)
-            for other, quantity in deck
+            for other, quantity in deck.cards
             if other is not card
         ]
         total = sum(times * quantity for times, quantity in fed_by)
-        if total * CARDS_PER_FEEDER < size:
+        if total * CARDS_PER_FEEDER < deck.size:
             short[need] = sum(quantity for times, quantity in fed_by if times)
     return short
 
@@ -493,7 +463,7 @@ def unfed(
 def check_engines(
     entries: list[cardtext.Entry],
     cards: dict[str, scryfall.Card],
-    commander: list[str],
+    deck: cardtext.DeckCards,
     overridden: set[str],
 ) -> None:
     """Sorts again the draw engines a deck doesn't feed.
@@ -507,16 +477,13 @@ def check_engines(
         entries: The deck's entries, as classify.build makes them; changed in
             place.
         cards: {name as listed: card}.
-        commander: The commander name(s) as listed.
+        deck: The whole deck.
         overridden: Names as listed that an override sorted.
     """
-    leaders = [cards[name] for name in commander if name in cards]
-    deck = [(cards[entry["listed_as"]], entry["qty"]) for entry in entries]
-    deck += [(leader, 1) for leader in leaders]
     for entry in entries:
         if entry["kind"] == "engine" and entry["listed_as"] not in overridden:
             card = cards[entry["listed_as"]]
-            _check(entry, card, unfed(card, deck, leaders))
+            _check(entry, card, unfed(card, deck))
 
 
 def _check(

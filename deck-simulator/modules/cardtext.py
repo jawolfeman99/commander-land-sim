@@ -9,7 +9,7 @@ X), counts ("draw two cards"), mana values and which face of a card is
 played.
 
 It also names the shapes the sorter passes around: Sorted (one card's
-sorting) and Entry (one line of the deck).
+sorting), Entry (one line of the deck) and DeckCards (all of it).
 
 Typical use:
 
@@ -18,7 +18,7 @@ Typical use:
 """
 
 import re
-from typing import Any
+from typing import Any, NamedTuple
 
 from modules import scryfall, wording
 
@@ -35,6 +35,23 @@ Sorted = dict[str, Any]
 # notes.Note's text, does and too_cheap), for lands "makes" (land_colors) and
 # for draw engines "waits_on" (draw_needs.unseen).
 Entry = dict[str, Any]
+
+
+class DeckCards(NamedTuple):
+    """A whole deck's cards, for the rules that depend on the rest of it.
+
+    Attributes:
+        cards: Every card, commanders too, and how many the deck plays.
+        commanders: Its commanders.
+    """
+
+    cards: list[tuple[Card, int]]
+    commanders: list[Card]
+
+    @property
+    def size(self) -> int:
+        """How many cards the deck has."""
+        return sum(quantity for _, quantity in self.cards)
 
 
 PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
