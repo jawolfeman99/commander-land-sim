@@ -365,12 +365,11 @@ def sim_text(asked: question.Question[Any], rows: sim_rows.Rows) -> str:
         )
     for table in tables:
         lines += ["", *table_text(table)]
-    key = asked.key_number_in(rows)
-    if key:
+    if note := asked.note_in(rows):
         lines += [
             "",
             *textwrap.wrap(
-                key, WIDTH, initial_indent="  ", subsequent_indent="  "
+                note, WIDTH, initial_indent="  ", subsequent_indent="  "
             ),
         ]
     return "\n".join(lines) + "\n"

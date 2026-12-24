@@ -151,6 +151,7 @@ QUESTION = question.Question(
     text="What are your draw cards worth?",
     topic="Ramp and card draw",
     shape=Details,
+    percent=True,
     ask=_ask,
     tables=_tables,
     verdict=_verdict,

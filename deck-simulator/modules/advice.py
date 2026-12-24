@@ -14,7 +14,7 @@ Typical use:
 
 from typing import TypedDict
 
-from modules import health, sim_rows
+from modules import health
 
 # A finding's status, best news first in the page's colors: something to
 # try, something worth a look, something that looks good, too close to call.
@@ -73,32 +73,3 @@ def is_clear(difference: float, margin: Margin, small: float) -> bool:
 def mana(value: float) -> str:
     """Formats mana spent, like 26.3."""
     return f"{value:.1f}"
-
-
-def _number(value: float) -> str:
-    """Formats a key number with no "-0.00"."""
-    text = f"{value:.2f}"
-    return "0.00" if text == "-0.00" else text
-
-
-def how_sure(row: sim_rows.Row) -> str:
-    """Returns a sentence on how sure a row's key number is."""
-    value, margin = row["value"], row["margin"]
-    if isinstance(value, str):
-        return ""
-    # The page calls the sims' "typical deck" the benchmark deck.
-    label = (row["value_label"] or "the key number").replace(
-        "typical deck", "benchmark deck"
-    )
-    if not isinstance(margin, str):
-        games = row["games"]
-        played = f" over {games:,} games" if isinstance(games, int) else ""
-        return (
-            f"How sure: {label} came out {_number(value)}{played}, give or "
-            f"take {margin:.2f}, so the real number is very likely between "
-            f"{_number(value - margin)} and {_number(value + margin)}."
-        )
-    return (
-        f"How sure: {label} came out {_number(value)} in a single run, "
-        "with no margin of error (play in batches to get one)."
-    )

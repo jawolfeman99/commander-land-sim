@@ -13,6 +13,7 @@ Typical use:
     )
 """
 
+import math
 import re
 from collections.abc import Sequence
 from typing import NamedTuple
@@ -160,14 +161,89 @@ def signs(
     )
 
 
-def key_number(row: sim_rows.Row) -> str:
-    """Says the number a sim's answer turns on, and how sure it is."""
-    value, margin = row["value"], row["margin"]
+class KeyNumber(NamedTuple):
+    """The number a sim's answer turns on, as every page writes it.
+
+    Attributes:
+        label: What it is: "chance of an empty hand by turn 8".
+        value: The number: "9.1%".
+        margin: Its margin of error, "0.4%", or "" with none.
+        low: The least it's very likely to be, "8.7%".
+        high: The most.
+        games: How many games it's from: "40,000 games", or "".
+    """
+
+    label: str
+    value: str
+    margin: str
+    low: str
+    high: str
+    games: str
+
+    def note(self) -> str:
+        """Says it in short, for under a sim's tables."""
+        return (
+            f"{self.label[0].upper()}{self.label[1:]}: {self.value}"
+            + (f", give or take {self.margin}" if self.margin else "")
+            + (f" ({self.games})" if self.games else "")
+        )
+
+    def how_sure(self) -> str:
+        """Says how sure it is, in a sentence."""
+        came_out = f"How sure: {self.label} came out {self.value}"
+        if not self.margin:
+            return (
+                f"{came_out} in a single run, with no margin of error (play "
+                "in batches to get one)."
+            )
+        return (
+            came_out
+            + (f" over {self.games}" if self.games else "")
+            + f", give or take {self.margin}, so the real number is very "
+            f"likely between {self.low} and {self.high}."
+        )
+
+
+# A smaller margin than these can show is as good as none.
+MOST_DECIMALS = 4
+
+
+def key_number(row: sim_rows.Row, percent: bool) -> KeyNumber | None:
+    """Writes out the number a sim's answer turns on, and how sure it is.
+
+    It has as many decimals as its margin needs. An empty hand in 0.09 of
+    games, "between 0.09 and 0.09", said nothing.
+
+    Args:
+        row: The sim's answer.
+        percent: Whether it's a chance, written as a percentage.
+
+    Returns:
+        The number, or None if the answer has none.
+    """
+    value, margin, games = row["value"], row["margin"], row["games"]
     if isinstance(value, str) or not row["value_label"]:
-        return ""
-    text = f"{plain(row['value_label'])}: {value:.3g}"
-    text = text[0].upper() + text[1:]
-    if not isinstance(margin, str):
-        text += f", give or take {margin:.2g}"
-    games = row["games"]
-    return text + (f" ({games:,} games)" if isinstance(games, int) else "")
+        return None
+    spread = 0.0 if isinstance(margin, str) else margin
+    low, high = value - spread, value + spread
+    scale, decimals, sign = 1, 2, ""
+    if percent:
+        scale, decimals, sign = 100, 1, "%"
+        low, high = max(low, 0.0), min(high, 1.0)
+    if spread:
+        needed = -math.floor(math.log10(spread * scale))
+        decimals = max(decimals, min(needed, MOST_DECIMALS))
+
+    def written(number: float) -> str:
+        # Adding 0 makes a rounded "-0.00" plain "0.00".
+        rounded = round(number * scale, decimals) + 0.0
+        return f"{rounded:.{decimals}f}{sign}"
+
+    return KeyNumber(
+        label=plain(row["value_label"]),
+        value=written(value),
+        margin="" if isinstance(margin, str) else written(spread),
+        low=written(low),
+        high=written(high),
+        games=f"{games:,} games" if isinstance(games, int) else "",
+    )

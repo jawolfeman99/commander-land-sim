@@ -698,8 +698,9 @@ def _question_section(
     finding = asked.verdict_in(rows)
     if finding:
         parts.append(page_shell.finding(finding, _anchor(asked.folder)))
-        if sure := advice.how_sure(rows[asked.folder]):
-            parts.append(f'<p class="sure">{html.escape(sure)}</p>')
+        if key := asked.key_number_in(rows):
+            sure = html.escape(key.how_sure())
+            parts.append(f'<p class="sure">{sure}</p>')
     if asked.section:
         parts += asked.section(asked.details_in(rows), found)
     return parts

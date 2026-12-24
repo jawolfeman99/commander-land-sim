@@ -96,6 +96,11 @@ def check_rows() -> int:
                 not asked.about
                 or (asked.verdict is not None and asked.heading != ""),
             ),
+            (
+                f"{folder}: its number is a percentage only if it's a chance",
+                asked.percent
+                == rows[folder]["value_label"].startswith("chance"),
+            ),
         ]
         checks += [
             (f"{folder}: {table.head} is marked as words", table.words)

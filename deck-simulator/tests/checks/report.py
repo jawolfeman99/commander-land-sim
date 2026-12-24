@@ -547,6 +547,7 @@ def check_report() -> int:
     checks += _too_cheap(played)
     checks += _commander_notes(played)
     checks += _early_turns()
+    checks += _key_numbers()
     checks += _guesses(played)
     checks += _undersold(played)
     checks += _problem_boxes(played)
@@ -712,6 +713,41 @@ def _early_turns() -> list[tuple[str, bool]]:
          lines.get(health.sign_for("idle_t2_t4").measure) == "2.1%"),
         ("and nothing else counts them",
          not any("spell cast" in name for name in lines)),
+    ]  # fmt: skip
+
+
+def _key_numbers() -> list[tuple[str, bool]]:
+    """Checks a key number is written with the decimals its margin needs.
+
+    Tails' empty hands were "very likely between 0.09 and 0.09".
+    """
+    checks = []
+    for value, margin, percent, says in (
+        (0.0909, 0.0035, True, ("9.1%", "0.4%", "8.7%", "9.4%")),
+        (0.9985, 0.0021, True, ("99.9%", "0.2%", "99.6%", "100.0%")),
+        (-0.42, 0.0312, False, ("-0.42", "0.03", "-0.45", "-0.39")),
+        (-0.001, 0.05, False, ("0.00", "0.05", "-0.05", "0.05")),
+        # What fetch lands do to your draws.
+        (0.0243, 0.003, False, ("0.024", "0.003", "0.021", "0.027")),
+        (3.0, 0.0, False, ("3.00", "0.00", "3.00", "3.00")),
+        (3.0, "", False, ("3.00", "", "3.00", "3.00")),
+    ):
+        row = sim_row("card-draw", None, margin)
+        row["value"], row["value_label"] = value, "mana spent T1-8"
+        key = sim_tables.key_number(row, percent)
+        wrote = key and (key.value, key.margin, key.low, key.high)
+        checks.append((f"{value} ({margin}) is {says}: {wrote}", wrote == says))
+    key = sim_tables.KeyNumber(
+        "chance of it", "9.1%", "0.4%", "8.7%", "9.4%", "40,000 games"
+    )
+    return [
+        *checks,
+        ("the page says how sure it is",
+         key.how_sure() == "How sure: chance of it came out 9.1% over 40,000 "
+         "games, give or take 0.4%, so the real number is very likely between "
+         "8.7% and 9.4%."),
+        ("the tables say it in short",
+         key.note() == "Chance of it: 9.1%, give or take 0.4% (40,000 games)"),
     ]  # fmt: skip
 
 

@@ -110,6 +110,7 @@ class Question(Generic[D]):
             verdict alone.
         shows_value: Whether its value says something to a reader, so the
             tables end with it.
+        percent: Whether its value is a chance, shown as a percentage.
         hand: The sample hand it deals: (lands, other cards) it takes from
             the deck. None if it plays whole games.
         hand_name: Names that hand ("1 land and Sol Ring").
@@ -131,6 +132,7 @@ class Question(Generic[D]):
     title: str = ""
     section: Callable[[D, deck_results.DeckResults], list[str]] | None = None
     shows_value: bool = True
+    percent: bool = False
     hand: tuple[int, int] | None = None
     hand_name: Callable[[D], str] | None = None
     needs: Callable[[classify.Profile], str] | None = None
@@ -180,9 +182,12 @@ class Question(Generic[D]):
             return []
         return [table for table in self.tables(details) if table.lines]
 
-    def key_number_in(self, rows: sim_rows.Rows) -> str:
-        """Says the number its answer turns on and how sure it is, or ""."""
+    def key_number_in(self, rows: sim_rows.Rows) -> sim_tables.KeyNumber | None:
+        """Returns the number its answer turns on and how sure it is, if any."""
         row = rows.get(self.folder)
-        if row is None or not self.shows_value:
-            return ""
-        return sim_tables.key_number(row)
+        return sim_tables.key_number(row, self.percent) if row else None
+
+    def note_in(self, rows: sim_rows.Rows) -> str:
+        """Says that number under the tables, or "" if it's no use there."""
+        key = self.key_number_in(rows) if self.shows_value else None
+        return key.note() if key else ""

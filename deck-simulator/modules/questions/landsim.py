@@ -91,6 +91,7 @@ QUESTION = question.Question(
     text="How often is your mana at least the turn number?",
     topic="Lands and colors",
     shape=Details,
+    percent=True,
     ask=_ask,
     tables=_tables,
     heading="Lands",

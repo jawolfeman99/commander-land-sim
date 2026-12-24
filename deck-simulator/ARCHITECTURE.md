@@ -154,7 +154,7 @@ run as you go (`python tests/check.py report`, say).
 | The top of the report, the order of its sections, the glossary | `html_report.py` | `report` |
 | The vital signs, "Fast or big?" | `health.py`, `mana_budget.py` | `plan trade-offs budget report` |
 | `decklist.html` and `sims.html` | `result_pages.py` | `report` |
-| What a number is called in the questions' tables, and its decimals | `sim_tables.py` | `report` |
+| What a number is called in the questions' tables, its decimals, and how sure it is | `sim_tables.py` | `report` |
 | The pages' colors, boxes and tables, or how a kind of chart is drawn | `page_shell.py`, `charts.py` | `charts report` |
 | What a card is called, if the list has it under another name | `shown_name` in `cardtext.py` | `names` |
 | What's printed on the screen and in `report.txt` | `text_report.py` | `run` |
