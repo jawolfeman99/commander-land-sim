@@ -563,7 +563,7 @@ card_layouts	Shatterskull Smashing // Shatterskull, the Hammer Pass	land
 card_layouts	Sol Ring	sol
 card_layouts	Swamp	land x8
 card_layouts	Valakut Awakening	land tapped
-card_layouts_more	All Good Things...	spell
+card_layouts_more	All Good Things...	draw3
 card_layouts_more	Beanstalk Giant	growth
 card_layouts_more	Bloodline Recollector	spell
 card_layouts_more	Caretaker's Talent	spell

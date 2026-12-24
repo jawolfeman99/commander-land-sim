@@ -113,6 +113,7 @@ bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a p
 card_layouts	Fire // Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Fire/Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
+card_layouts_more	All Good Things...	costs 5, played as a 4-mana spell that draws three
 card_layouts_more	Beanstalk Giant	costs 3, played as a 2-mana spell that finds a land
 card_layouts_more	Case of the Locked Hothouse	plays extra lands, which the sims don't, played as a plain spell
 card_layouts_more	Combat Thresher	costs 3, played as a 2-mana creature that draws a card

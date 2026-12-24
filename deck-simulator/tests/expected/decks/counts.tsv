@@ -170,9 +170,10 @@ card_layouts_more	cards	33
 card_layouts_more	colorless	{"draw": 1.0, "ramp": 1.0, "spell": 1.0}
 card_layouts_more	commander	4
 card_layouts_more	cult	1
-card_layouts_more	curve	{"1": 1, "2": 2, "3": 2, "4": 1, "5": 1}
-card_layouts_more	draw	5
+card_layouts_more	curve	{"1": 1, "2": 2, "3": 2, "4": 1}
+card_layouts_more	draw	6
 card_layouts_more	draw2	2
+card_layouts_more	draw3	1
 card_layouts_more	engine	2
 card_layouts_more	growth	2
 card_layouts_more	land_colors	{"": 18}

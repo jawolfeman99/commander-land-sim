@@ -1,5 +1,5 @@
 "Name Sticker" Goblin	spell	makes mana in a way the sims don't play, played as a plain spell		
-A Good Day to Die	cantrip			
+A Good Day to Die	cantrip				a creature dying
 A Little Chat	cantrip	costs 2, played as a 1-mana spell that draws a card		
 A.I.M. Labs	land tapped			UB
 A.I.M. Scientists	spell	can be cycled for a land, played as a plain spell		
@@ -464,7 +464,7 @@ Invasion of Pyrulea // Gargantuan Slabhorn	cantrip	costs 2 and draws only with l
 Invasion of Tolvada // The Broken Sky	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Invasion of Vryn // Overloaded Mage-Ring	draw2	costs 4, played as a 2-mana spell that draws two		
 Invasion of Zendikar // Awakened Skyclave	cultivate	costs 4, played as a 3-mana spell that finds two lands		
-Invasion of the Giants	spell	makes spells cheaper, played as a plain spell		
+Invasion of the Giants	cantrip	makes spells cheaper, played as card draw only		
 Iron Myr	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Irrigation Ditch	land tapped	land that makes 2 or more mana, played as 1 mana		WUG
 Ishgard, the Holy See // Faith & Grief	land tapped			W
@@ -770,7 +770,7 @@ Sol Ring	sol
 Sol Talisman	sol	comes 3 turns after you pay for it, played as Sol Ring		
 Soldevi Excavations	land	land that makes 2 or more mana, played as 1 mana		U
 Somberwald Sage	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
-Song of Eärendil	spell	makes Treasure, played as a plain spell		
+Song of Eärendil	draw2	makes Treasure, played as card draw only		
 Song of Freyalise	spell	makes mana in a way the sims don't play, played as a plain spell		
 Song-Mad Treachery // Song-Mad Ruins	land tapped			R
 Sorcerer Class	spell	makes mana in a way the sims don't play, but only at level 2, played as a plain spell		

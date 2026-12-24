@@ -164,9 +164,15 @@ GUESS = (
 # number of Vampires you control". X alone is the mana you pay, and you know
 # how many opponents you have (Inspired Sphinx).
 _COUNTS = re.compile(
-    r"\b[Dd]raws? (a card for each (?!opponent\b(?! who\b))[^.,\n]+"
+    rf"\b[Dd]raws? ({cardtext.COUNT} cards? for each "
+    r"(?!opponent\b(?! who\b))[^.,\n]+"
     r"|cards equal to (?!the number of opponents you have)[^.,\n]+"
     r"|X cards(?: and [^.,\n]*)?, where X is [^.,\n]+)"
+)
+# A spell's draw that comes when a creature dies: A Good Day to Die's "When that
+# creature dies this turn, you draw a card".
+_IF_ONE_DIES = re.compile(
+    r"\b(?:when(?:ever)?|if) [^,.\n]*\bdie[sd]\b[^,.\n]*,", re.I
 )
 # What the sims don't play, by what a triggered ability says it waits for:
 # whether your creatures get through, and what anyone else does or has. No
@@ -510,8 +516,17 @@ def depends_on(card: scryfall.Card, kind: str) -> str:
     """
     if kind == "engine":
         return unseen(card)
+    if kind not in cardsort.DRAW:
+        return ""
+    drawing = [
+        sentence
+        for sentence in cardtext.sentences(card["oracle_text"])
+        if _draws(sentence)
+    ]
+    if drawing and all(map(_IF_ONE_DIES.search, drawing)):
+        return "a creature dying"
     # A cantrip draws the one card it's counted as.
-    if kind not in cardsort.DRAW or kind == "cantrip":
+    if kind == "cantrip":
         return ""
     counts = _COUNTS.search(card["oracle_text"])
     return f'how many it counts ("{counts.group(1)}")' if counts else ""

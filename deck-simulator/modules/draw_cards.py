@@ -29,6 +29,12 @@ TOP_TO_HAND = re.compile(
     # hand." Either way you get a card.
     r"|top card of your library\. if it's a land card,[^.]*\. [^.]*"
     r"\binto your hand"
+    # Keen Duelist: "You and target opponent each reveal the top card of your
+    # library. ... You each put the card you revealed into your hand." Not a
+    # card you get only if it's a land, or the one you named.
+    r"|\beach (?:player )?reveals? the top card of (?:your|their) library"
+    r"(?![^\n]*\bif )[^\n]*\bputs? (?:it|the card (?:you|they) revealed) "
+    r"into (?:your|their) hand"
 )
 
 
@@ -61,12 +67,24 @@ def cards_drawn(text: str) -> int:
 PILE_KEPT = 2
 
 
+# A card from each opponent: Manifold Insights' "each opponent chooses a
+# different nonland card from among them. Put the chosen cards into your hand".
+ONE_FROM_EACH = re.compile(
+    r"\beach opponent chooses an? [^.\n]*\bcard\b[^.\n]*\. "
+    r"put the chosen cards into your hand"
+)
+# How many opponents you have in a game of Commander.
+OPPONENTS = 3
+
+
 def cards_kept(text: str) -> int:
     """The most cards one "put N of them into your hand" keeps (0 if none).
 
-    A pile put into your hand (Fact or Fiction) keeps PILE_KEPT.
+    A pile put into your hand (Fact or Fiction) keeps PILE_KEPT, and a card
+    chosen by each opponent one for each of them.
     """
     piles = [PILE_KEPT] if "put one pile into your hand" in text else []
+    piles += [OPPONENTS] if ONE_FROM_EACH.search(text) else []
     return max(
         cardtext.counts(
             rf"\bput ({cardtext.COUNT}) of them into your hand", text
@@ -209,7 +227,40 @@ CANTRIP_COST = 2
 # A Saga's chapter happens once. What it starts is over that turn: "Whenever
 # a Berserker attacks this turn, you draw a card" (The Bloodsky Massacre). All
 # but the monarch's draw every turn (Oath of Eorl).
-CHAPTER = re.compile(r"^[ivx]+(?:, [ivx]+)* \u2014(?![^\n]*\bthe monarch\b)")
+CHAPTER = re.compile(r"^([ivx]+(?:, [ivx]+)*) \u2014(?![^\n]*\bthe monarch\b)")
+
+
+# A sentence that does something only if or when something else happens. Not
+# "if you do", which is up to you.
+ON_CONDITION = re.compile(r"\b(?:if|when|whenever)\b(?! you do\b)")
+
+
+def sure_draw(ability: str) -> int:
+    """Returns how many cards an ability draws, whatever else happens.
+
+    Nightmares and Daydreams draws one, though it's three with a full
+    graveyard. What it gives another card (in quotes) isn't its own draw.
+    """
+    sentences = re.split(r"(?<=[.\n])", re.sub(r'"[^"]*"', "", ability))
+    sure = "".join(s for s in sentences if not ON_CONDITION.search(s))
+    draws = you_draw(sure) or TOP_TO_HAND.search(sure)
+    return max(cards_drawn(sure), 1) if draws else 0
+
+
+def chapters_draw(text: str) -> int:
+    """Returns how many cards a Saga's chapters are sure to draw in all.
+
+    Showdown of the Skalds draws four in its first, and Love Song of Night and
+    Day two.
+
+    Args:
+        text: The card's text, as draw_text rewrote it.
+    """
+    return sum(
+        len(chapter[1].split(", ")) * sure_draw(ability)
+        for ability in cardtext.abilities(text)
+        if (chapter := CHAPTER.match(ability))
+    )
 
 
 # An ability that gets you cards once, however long the card stays.
@@ -439,28 +490,30 @@ def sort_draw(
             if not CHAPTER.match(ability)
         ):
             return dict(result, kind="engine", why="draws more than once")
+        from_chapters = chapters_draw(text)
         entering = [
             ability
             for ability in draw_abilities
             if re.search(r"when (this|it)( \w+)? enters", ability)
         ]
-        if is_creature and entering:
+        if is_creature and (entering or from_chapters == 1):
             return dict(
                 result, kind="value", why="creature that draws when it enters"
             )
         # A noncreature permanent that draws as it enters is a draw spell that
-        # stays around (Demonic Lore, Greed's Gambit).
+        # stays around (Demonic Lore, Greed's Gambit), and so is a Saga.
         drawn = max((cards_drawn(ability) for ability in entering), default=0)
+        when = "as it enters"
+        if from_chapters:
+            drawn, when = from_chapters, "in its chapters"
         if drawn >= 3:
-            return dict(
-                result, kind="draw3", why="draws three or more as it enters"
-            )
+            return dict(result, kind="draw3", why=f"draws three or more {when}")
         if drawn == 2:
-            return dict(result, kind="draw2", why="draws two as it enters")
+            return dict(result, kind="draw2", why=f"draws two {when}")
         if drawn == 1 and mana_value <= CANTRIP_COST:
             return dict(
                 result,
                 kind="cantrip",
-                why="cheap permanent that draws a card as it enters",
+                why=f"cheap permanent that draws a card {when}",
             )
     return None

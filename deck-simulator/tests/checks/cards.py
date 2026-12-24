@@ -452,6 +452,78 @@ CARD_CASES = [
         "III \u2014 You become the monarch.",
         "engine",
     ),
+    # What a Saga's chapters are sure to draw, in all (Showdown of the Skalds,
+    # The Legend of Kuruk, Nightmares and Daydreams, Fall of Gil-galad).
+    (
+        "Showdown",
+        "Enchantment \u2014 Saga",
+        4,
+        "I \u2014 Draw four cards.\nII, III \u2014 Target creature gets +1/+1 "
+        "until end of turn.",
+        "draw3",
+    ),
+    (
+        "Two Chapters",
+        "Enchantment \u2014 Saga",
+        4,
+        "I, II \u2014 Scry 2, then draw a card.\nIII \u2014 Take a break.",
+        "draw2",
+    ),
+    (
+        "Daydreams",
+        "Enchantment \u2014 Saga",
+        3,
+        "IV \u2014 Draw a card. If a graveyard has twenty or more cards in "
+        "it, draw three cards instead.",
+        "spell",
+    ),
+    (
+        "Fall",
+        "Enchantment \u2014 Saga",
+        2,
+        "III \u2014 Until end of turn, target creature you control gains "
+        '"When this creature dies, draw two cards."',
+        "spell",
+    ),
+    (
+        "Summon",
+        "Enchantment Creature \u2014 Saga Knight",
+        2,
+        "I \u2014 Draw a card.\nII \u2014 You gain 1 life.",
+        "value",
+    ),
+    # The top card for each of you (Keen Duelist), unless it has to be a land
+    # (Goblin Guide's, for the other player).
+    (
+        "Duelist",
+        "Creature \u2014 Human Wizard",
+        2,
+        "At the beginning of your upkeep, you and target opponent each reveal "
+        "the top card of your library. You each lose life equal to the mana "
+        "value of the card revealed by the other player. You each put the "
+        "card you revealed into your hand.",
+        "engine",
+    ),
+    (
+        "Guide",
+        "Creature \u2014 Goblin Scout",
+        1,
+        "Whenever this creature attacks, each player reveals the top card of "
+        "their library. If it's a land card, that player puts it into their "
+        "hand.",
+        "spell",
+    ),
+    # A card from each opponent (Manifold Insights).
+    (
+        "Insights",
+        "Sorcery",
+        3,
+        "Reveal the top ten cards of your library. Starting with the next "
+        "opponent in turn order, each opponent chooses a different nonland "
+        "card from among them. Put the chosen cards into your hand and the "
+        "rest on the bottom of your library in a random order.",
+        "draw3",
+    ),
     # Opponents discarding isn't looting (Syphon Mind).
     (
         "Their Loss",
@@ -2002,6 +2074,18 @@ COUNT_CASES = [
         "Draw a card for each creature you control.\nFerocious \u2014 You "
         "gain 4 life for each creature you control.",
         'how many it counts ("a card for each creature you control")',
+    ),
+    # Only if a creature dies (A Good Day to Die), not when it may add one.
+    (
+        "Instant",
+        "Target creature gets +2/+0 until end of turn. When that creature "
+        "dies this turn, draw two cards.",
+        "a creature dying",
+    ),
+    (
+        "Instant",
+        "Draw two cards. If a creature died this turn, draw two cards.",
+        "",
     ),
     (
         "Creature",
