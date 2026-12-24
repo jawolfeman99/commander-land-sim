@@ -13,7 +13,7 @@
 # --save-judged adds a new card's).
 Thrill of Possibility	draw2	none	A discard paid to draw counts at full value: the sims have no card worth less than a draw, and the card thrown away is often a spare land. (2026-12-20)
 Cathartic Reunion	draw3	none	Like Thrill of Possibility: discarding two to draw three counts as drawing three. (2026-12-20)
-Abandon Attachments	spell	none	"You may discard a card. If you do, draw two" is read as rummaging (trading a card for two), not draw; Thrill of Possibility's discard is a cost of the spell instead. (2026-12-20)
+Abandon Attachments	draw2	none	Like Thrill of Possibility: "You may discard a card. If you do, draw two" is the same trade, only worded as a choice. Discarding as many as you draw is still not draw. (2026-12-23)
 Wheel of Fortune	spell	none	Wheels refill your hand after throwing it away, so they aren't counted as draw. (2026-12-20)
 Windfall	spell	none	Like Wheel of Fortune. (2026-12-20)
 Faithless Looting	spell	none	Looting draws, then discards as many or more: no cards ahead, so not draw. (2026-12-20)

@@ -103,6 +103,27 @@ def net_draw(words: str, drawn: int | None, discarded: int | None) -> str:
     return f"draw {drawn - discarded} cards"
 
 
+def paid_draw(words: str, drawn: int | None, discarded: int | None) -> str:
+    """Rewrites a discard you may make for more cards as the cards it draws.
+
+    "Discard a card. If you do, draw two cards" (Bitter Reunion) becomes "draw
+    2 cards", as if the discard were part of the cost (Thrill of Possibility):
+    the sims have no card worth less than a draw. Trading one card for one is
+    returned as written.
+
+    Args:
+        words: The matched text.
+        drawn: Cards it draws.
+        discarded: Cards it discards.
+
+    Returns:
+        The text the draw rules read.
+    """
+    if drawn is None or discarded is None or drawn <= discarded:
+        return words
+    return f"draw {drawn} cards"
+
+
 def put_back(drawn: int | None, returned: int | None) -> str:
     """Rewrites a draw that puts cards back as the cards it keeps.
 
@@ -176,6 +197,16 @@ def draw_text(text: str) -> str:
         r",? then draw cards equal to the number of cards named this in "
         r"[^.\n]*",
         "",
+        text,
+    )
+    # A discard that pays for more cards. "Discard a card or sacrifice a land.
+    # If you do, draw two cards" (Highway Robbery) is one too.
+    text = re.sub(
+        rf"\bdiscard ({cardtext.COUNT}) cards?(?: or [^.\n]*)?\. "
+        rf"if you do, (?:you )?draw ({cardtext.COUNT}) cards?",
+        lambda m: paid_draw(
+            m.group(0), cardtext.number(m.group(2)), cardtext.number(m.group(1))
+        ),
         text,
     )
     # Drawing more than you discard is still card draw: Focus the Mind's

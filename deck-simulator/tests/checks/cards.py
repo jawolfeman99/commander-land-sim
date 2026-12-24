@@ -131,6 +131,31 @@ CARD_CASES = [
         "the battlefield, then shuffle.",
         "growth",
     ),
+    # A discard you may make for more cards (Bitter Reunion, Highway
+    # Robbery) counts like one that's a cost; one card for one doesn't.
+    (
+        "Reunion",
+        "Enchantment",
+        2,
+        "When this enchantment enters, you may discard a card. If you do, "
+        "draw two cards.",
+        "draw2",
+    ),
+    (
+        "Robbery",
+        "Sorcery",
+        2,
+        "You may discard a card or sacrifice a land. If you do, draw two "
+        "cards.",
+        "draw2",
+    ),
+    (
+        "Trade",
+        "Sorcery",
+        2,
+        "You may discard two cards. If you do, draw two cards.",
+        "spell",
+    ),
     # Opponents discarding isn't looting (Syphon Mind).
     (
         "Their Loss",

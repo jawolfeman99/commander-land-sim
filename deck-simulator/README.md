@@ -108,7 +108,7 @@ How cards are sorted (the sims only know these kinds):
 | `dork` | costs 1, taps for 1 from next turn | is a creature that taps for mana and costs 2 or less |
 | `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
 | `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |
-| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less) |
+| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less), even if you discard a card first to do it |
 | `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing |
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3; `spell 6` sets it) |
