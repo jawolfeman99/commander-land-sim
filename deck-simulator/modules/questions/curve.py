@@ -34,7 +34,7 @@ class Details(TypedDict):
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with one land fewer, its own and one more."""
     deck = run.deck
-    by_land_count = land_sweep.by_lands(run, 1)
+    by_land_count = land_sweep.by_lands(run, range(-1, 2))
     cost = card_changes.common_costs(deck["curve"])[0]
     return question.Answer(
         "  ".join(

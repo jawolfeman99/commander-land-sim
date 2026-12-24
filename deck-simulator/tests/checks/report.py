@@ -1295,6 +1295,15 @@ def _too_few_lands() -> list[tuple[str, bool]]:
             f"more lands that spend more mana are worth a try: {more['title']}",
             more["title"] == "Try 35 lands instead of 32",
         ),
+        (
+            f"the last count tried isn't called the best there is: {more}",
+            "the most the sims tried, so even more may do better"
+            in more["text"],
+        ),
+        (
+            f"one with more on both sides is: {verdict(34, 28.0)['text']}",
+            "the sims tried" not in verdict(34, 28.0)["text"],
+        ),
     ]
 
 

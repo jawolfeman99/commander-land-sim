@@ -48,7 +48,7 @@ inside it. Each folder holds:
                         sim failed
 
 The first three answers play your whole deck: next to a benchmark deck (36
-lands, 8 ramp, 10 draw, with your commander), with 3 fewer to 3 more lands,
+lands, 8 ramp, 10 draw, with your commander), with more or fewer lands,
 and with the one-card swap (a land, a rock, a draw spell...) that helps it
 most. The rest ask each video's question with your deck's numbers.
 

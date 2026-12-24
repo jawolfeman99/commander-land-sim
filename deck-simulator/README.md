@@ -57,15 +57,16 @@ any.)
 
 ## What it does
 
-It looks up every card on Scryfall (then keeps them for 30 days, so a reworded card catches up), sorts them into lands, ramp,
-draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw,
-your commander, same shuffles), then with 3 fewer to 3 more lands, then with every one-card swap it knows (cut a land, your priciest
-spell or your most common cost for a land, a rock, a draw-two or a draw engine, or in a green deck a mana creature or land ramp) to find
-the one that spends the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50 to 70
-small plans of up to 4 card changes (2 lands for draw spells, 2 mana rocks for bigger spells, 2 tapped lands for untapped
-ones, and so on, alone or two together) and keeps the one that brings your deck's five vital signs closest to healthy.
-Next it swaps four cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up. Then it runs the list through
-every sim in the project folder above this one, each asking the question from its video.
+It looks up every card on Scryfall (then keeps them for 30 days, so a reworded card catches up), sorts them into lands,
+ramp, draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw, your
+commander, same shuffles), then with 3 fewer to 3 more lands (and every count up to the benchmark deck's, if yours is
+further off), then with every one-card swap it knows (cut a land, your priciest spell or your most common cost for a
+land, a rock, a draw-two or a draw engine, or in a green deck a mana creature or land ramp) to find the one that spends
+the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50 to 70 small plans of up to 4
+card changes (2 lands for draw spells, 2 mana rocks for bigger spells, 2 tapped lands for untapped ones, and so on,
+alone or two together) and keeps the one that brings your deck's five vital signs closest to healthy. Next it swaps four
+cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up. Then it runs the list
+through every sim in the project folder above this one, each asking the question from its video.
 
 Each check's results go in a folder of their own, in `results/` for decks from the `decks` folder, links and pastes, or
 next to a file you name. It's named after the deck, then the date and time: `Captain_Benjamin_Sisko__2026_12_21_2204`.

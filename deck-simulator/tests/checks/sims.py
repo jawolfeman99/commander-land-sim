@@ -141,7 +141,9 @@ def check_whole_deck() -> int:
     """Checks the whole-deck rows and --as.
 
     The sweep plays 3 fewer to 3 more lands and always the deck itself, even
-    when every land enters tapped; a deck with no other spells skips it.
+    when every land enters tapped; a deck with no other spells skips it. A
+    deck far from the benchmark deck's lands gets every count up to those:
+    one with 50 was told to try 47, the lowest that was played.
     best-change cuts a land from a flooded deck, and never a tapped land or
     a fetch. It only adds what the deck's colors have: mana creatures and land
     ramp in green, and no draw-two spell in a colorless deck. A deck whose
@@ -164,6 +166,15 @@ def check_whole_deck() -> int:
     flooded = play(
         "best-change", 400, lands=50, tapped=0, fetches=0, curve={3: 35}
     )
+    usual = whole_deck.TYPICAL["lands"]
+    far_off = {
+        lands: set(
+            play("land-sweep", 20, lands=lands, curve={2: 40})["details"][
+                "by_lands"
+            ]
+        )
+        for lands in (usual - 10, usual + 14)
+    }
     # What the swaps put in: with green, without, colorless, and not known.
     green, not_green, colorless, unknown = (
         {
@@ -224,6 +235,14 @@ def check_whole_deck() -> int:
             "33 to 39 lands, yours marked",
             all(f"{lands} lands" in sweep for lands in (33, 34, 35, 37, 38, 39))
             and "36* lands" in sweep,
+        ),
+        (
+            f"far too many or few lands: up to {usual} are tried: {far_off}",
+            far_off
+            == {
+                usual - 10: {*range(usual - 13, usual + 1)},
+                usual + 14: {*range(usual, usual + 18)},
+            },
         ),
         (
             "every land tapped: the deck still plays",

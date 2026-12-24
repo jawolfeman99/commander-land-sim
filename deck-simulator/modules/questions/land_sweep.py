@@ -1,8 +1,10 @@
 """land-sweep: would a few more or fewer lands help?
 
-Your deck plays with 3 fewer to 3 more lands, each swapped for a spell of its
-most common cost (the cheapest, on a tie). The value is how much more mana the
-best land count spends by turn 8 than yours.
+Your deck plays with 3 fewer to 3 more lands, and if the benchmark deck's count
+is further off, with every count up to that one: a deck of 50 lands isn't told
+that 47 is best because nothing lower was tried. Each land is swapped for a
+spell of your most common cost (the cheapest, on a tie). The value is how much
+more mana the best land count spends by turn 8 than yours.
 """
 
 import html
@@ -26,8 +28,19 @@ from modules import (
 )
 from modules.questions import your_deck
 
-# This many lands fewer and more than the deck has are tried.
+# At least this many lands fewer and more than the deck has are tried.
 SWEEP = 3
+
+
+def _changes(lands: int) -> range:
+    """Returns how many lands to add (or cut, below 0) to a deck of this many.
+
+    It reaches the benchmark deck's count, a sensible one for most decks. It
+    goes by the deck alone and not by which count did best, since a question
+    asks for the same games however they turn out (see sim_run).
+    """
+    to_benchmark = whole_deck.TYPICAL["lands"] - lands
+    return range(min(-SWEEP, to_benchmark), max(SWEEP, to_benchmark) + 1)
 
 
 class Details(TypedDict):
@@ -46,8 +59,10 @@ class Details(TypedDict):
     by_lands: dict[int, sim_rows.GameStats]
 
 
-def by_lands(run: sim_run.SimRun, most: int) -> dict[int, sim_rows.GameStats]:
-    """Plays your deck with up to this many lands fewer and more.
+def by_lands(
+    run: sim_run.SimRun, changes: range
+) -> dict[int, sim_rows.GameStats]:
+    """Plays your deck with more and fewer lands.
 
     Each land is swapped for a spell of the deck's most common cost. A change
     that takes more of those spells, or more plain lands, than the deck has
@@ -55,7 +70,7 @@ def by_lands(run: sim_run.SimRun, most: int) -> dict[int, sim_rows.GameStats]:
 
     Args:
         run: The run.
-        most: The most lands to add or cut.
+        changes: How many lands to add each time, or cut below 0.
 
     Returns:
         How it plays with each land count, its own included.
@@ -64,7 +79,7 @@ def by_lands(run: sim_run.SimRun, most: int) -> dict[int, sim_rows.GameStats]:
     sim = run.load("curve", "curve")
     cost = card_changes.common_costs(deck["curve"])[0]
     played = {}
-    for change in range(-most, most + 1):
+    for change in changes:
         changed = dict(deck["curve"])
         changed[cost] -= change
         too_few_lands = card_changes.plain_lands(deck) + change < 0
@@ -81,7 +96,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with each land count."""
     deck = run.deck
     cost = card_changes.common_costs(deck["curve"])[0]
-    by_land_count = by_lands(run, SWEEP)
+    by_land_count = by_lands(run, _changes(deck["lands"]))
     best = max(
         by_land_count, key=lambda lands: by_land_count[lands]["spent_t1_t8"]
     )
@@ -104,8 +119,9 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             cost=cost,
             by_lands=by_land_count,
         ),
-        question=f"Your deck with {SWEEP} fewer to {SWEEP} more lands "
-        f"(swapped for {card_changes.spells_of(cost)[1]})",
+        question=f"Your deck with {min(by_land_count)} to "
+        f"{max(by_land_count)} lands (swapped for "
+        f"{card_changes.spells_of(cost)[1]})",
     )
 
 
@@ -135,8 +151,8 @@ def _verdict(
         return advice.finding(
             advice.GOOD,
             f"Your land count ({lands}) works",
-            f"Playing up to {SWEEP} lands more or fewer barely changes how "
-            "much you get to cast in your first 8 turns. So there's room to "
+            f"{_played_with(details)} barely changes how much you get to "
+            "cast in your first 8 turns. So there's room to "
             "swap a land or two for something your deck needs more, if the "
             "plan finds one.",
         )
@@ -153,8 +169,27 @@ def _verdict(
         f"Try {best} lands instead of {lands}",
         f"That is, {swap}. You'd spend {gain:.1f} more mana on spells by "
         f"turn 8 ({advice.mana(by_lands[best]['spent_t1_t8'])} instead of "
-        f"{advice.mana(by_lands[lands]['spent_t1_t8'])}).",
+        f"{advice.mana(by_lands[lands]['spent_t1_t8'])})."
+        + _at_the_end(details),
     )
+
+
+def _at_the_end(details: Details) -> str:
+    """Says if the best land count is the last one tried, or ""."""
+    best, by_lands = details["best"], details["by_lands"]
+    if best not in (min(by_lands), max(by_lands)):
+        return ""
+    fewest = best < details["lands"]
+    return (
+        f" That's the {'fewest' if fewest else 'most'} the sims tried, so "
+        f"even {'fewer' if fewest else 'more'} may do better."
+    )
+
+
+def _played_with(details: Details) -> str:
+    """Names the land counts that were tried."""
+    counts = details["by_lands"]
+    return f"Playing {min(counts)} to {max(counts)} lands"
 
 
 def _too_few(
@@ -185,8 +220,8 @@ def _too_few(
         f"{best} lands would spend more mana, but get you stuck even more "
         "often."
         if fewer_spend_more
-        else f"Playing up to {SWEEP} lands more or fewer barely changes how "
-        "much you get to cast in your first 8 turns, so more cost you little."
+        else f"{_played_with(details)} barely changes how much you get to "
+        "cast in your first 8 turns, so more cost you little."
     )
     return advice.finding(
         advice.LOOK,
@@ -206,10 +241,8 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """What each land count does to your mana and your bad starts."""
     counts = sorted(details["by_lands"])
     results = [details["by_lands"][count] for count in counts]
-    labels = [
-        f"{count}{' (yours)' if count == details['lands'] else ''}"
-        for count in counts
-    ]
+    labels = [str(count) for count in counts]
+    caption = f"Lands in the deck (yours: {details['lands']})"
     mine = counts.index(details["lands"])
     return [
         f'<p class="note">Your deck played with {counts[0]} to '
@@ -226,7 +259,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             charts.ONE_PLACE,
             highlight=mine,
             y_label="Mana spent, turns 1-8",
-            caption="Lands in the deck",
+            caption=caption,
             tick_fmt=charts.WHOLE,
         ),
         "</div><div>",
@@ -238,7 +271,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             charts.PERCENT,
             highlight=mine,
             y_label="% of games stuck on 2 lands",
-            caption="Lands in the deck",
+            caption=caption,
         ),
         "</div></div>",
         '<p class="note">Too few lands and you get stuck; too many and '
@@ -265,7 +298,7 @@ def _spell_lands(found: deck_results.DeckResults) -> list[str]:
 
 QUESTION = question.Question(
     folder="land-sweep",
-    text="Your deck with 3 fewer to 3 more lands",
+    text="Your deck with more or fewer lands",
     topic="Lands and colors",
     shape=Details,
     ask=_ask,
