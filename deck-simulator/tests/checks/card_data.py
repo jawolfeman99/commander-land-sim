@@ -4,6 +4,7 @@ import datetime
 import os
 import tempfile
 import urllib.error
+import urllib.parse
 from typing import Any
 
 from modules import deckbuilding, legality, scryfall
@@ -159,19 +160,26 @@ def check_card_cache() -> int:
 
 
 def _shared_names() -> list[tuple[str, bool]]:
-    """Checks a card whose name is also the second half of another.
+    """Checks the names Scryfall's collection lookup gets wrong.
 
-    With both in a deck, Scryfall's collection lookup answers Grave
-    Researcher // Reanimate for "Reanimate" too.
+    With both in a deck, it answers Grave Researcher // Reanimate for
+    "Reanimate" too, and it doesn't know the other name a card was printed
+    with. Only a search for the whole name does.
     """
     both = "Grave Researcher // Reanimate"
+    printed, real = "Gloria, the Great Armorer", "Araña, Heart of the Spider"
 
     def answer(url: str, body: Any = None) -> Any:
         """Answers as Scryfall does."""
         if body is not None:
-            return {"data": [{"name": both} for _ in body["identifiers"]]}
+            return {"data": [{"name": both}]}
         if url.endswith("/cards/named?exact=Reanimate"):
             return {"name": "Reanimate"}
+        asked = urllib.parse.unquote(url)
+        if printed in asked:
+            whole_name = f'?q=!"{printed}"' in asked
+            found = {"total_cards": 1, "data": [{"name": real}]}
+            return found if whole_name else None
         # The search finds both cards, so it can't tell which.
         return {"total_cards": 2, "data": []} if "search" in url else None
 
@@ -182,15 +190,19 @@ def _shared_names() -> list[tuple[str, bool]]:
         scryfall.get_json = answer
         try:
             found = scryfall.lookup(
-                ["Grave Researcher", "Reanimate"], log=lines.append
+                ["Grave Researcher", "Reanimate", printed], log=lines.append
             )
         finally:
             scryfall.CACHE, scryfall.get_json = saved
     return [
         (
-            f"two cards that share a name are both found: {lines}",
+            f"shared and other printed names are all found: {lines}",
             {name: card["name"] for name, card in found.items()}
-            == {"Grave Researcher": both, "Reanimate": "Reanimate"},
+            == {
+                "Grave Researcher": both,
+                "Reanimate": "Reanimate",
+                printed: real,
+            },
         ),
         (
             "a link leaves out cards with the name as their second half",

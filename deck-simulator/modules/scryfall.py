@@ -364,9 +364,10 @@ def _search_one(
 
     First by its exact name: with both Grave Researcher and Reanimate in a
     deck, the collection lookup answers Grave Researcher // Reanimate for
-    both. Then by a search, for a name printed on another card (Gromp is
-    Spore Frog). A saved card Scryfall no longer finds by that name keeps its
-    saved copy.
+    both. Then by a search for a card with that name on any printing: Gromp
+    is Spore Frog, and Gloria, the Great Armorer is Araña, Heart of the
+    Spider. Last, for the one card with those words in its name. A saved card
+    Scryfall no longer finds by that name keeps its saved copy.
     """
     same = get_json(f"{API}/cards/named?exact={urllib.parse.quote(name)}")
     if same and slim(same)["name"].lower() == name.lower():
@@ -376,11 +377,13 @@ def _search_one(
     exact = name
     if "/" in name and "//" not in name:
         exact = re.sub(r"\s*/\s*", " // ", name)
-    query = urllib.parse.quote(f'"{exact}"')
-    response = get_json(f"{API}/cards/search?q={query}&unique=cards")
-    if response and response.get("total_cards") == 1:
-        cache[name] = slim(response["data"][0]) | {"fetched_at": today}
-        return
+    # Only "!" (the whole name) also reads the names cards were printed with.
+    for search in (f'!"{exact}"', f'"{exact}"'):
+        query = urllib.parse.quote(search)
+        response = get_json(f"{API}/cards/search?q={query}&unique=cards")
+        if response and response.get("total_cards") == 1:
+            cache[name] = slim(response["data"][0]) | {"fetched_at": today}
+            return
     if name in cache:
         log(f"  Scryfall no longer finds {name!r}: using the saved copy")
         return
