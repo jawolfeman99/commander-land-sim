@@ -257,6 +257,19 @@ def check_whole_deck() -> int:
             "no other spells: skipped",
             play("land-sweep", curve={})["answer"].startswith("skipped"),
         ),
+        *(
+            (
+                f"{folder} with {changes}: skipped, {skipped}",
+                play(folder, 20, **changes)["answer"].startswith("skipped")
+                == skipped,
+            )
+            for folder, changes, skipped in (
+                # A hand is only asked about if the deck can be dealt it.
+                ("solring", {"sol": 0}, True),
+                ("solring", {"sol": 1}, False),
+                ("two-land-hand", {"ramp": 0}, True),
+            )
+        ),
         (
             "50 lands: the best swap cuts a land",
             flooded["answer"].startswith("cut a land for")

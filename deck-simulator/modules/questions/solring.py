@@ -4,7 +4,7 @@ The Sol Ring hand video's question: one land, Sol Ring and five other cards,
 with the colored mana your spells ask for.
 """
 
-from modules import hands, question, sim_run
+from modules import classify, hands, question, sim_run
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[hands.StuckHandDetails]:
@@ -32,6 +32,13 @@ def _ask(run: sim_run.SimRun) -> question.Answer[hands.StuckHandDetails]:
     )
 
 
+def _needs_sol_ring(deck: classify.Profile) -> str:
+    """Says why the hand can't be dealt: it has a Sol Ring."""
+    if deck["sol"]:
+        return ""
+    return "the hand needs a Sol Ring and your deck has none"
+
+
 QUESTION = hands.hand_question(
     folder="solring",
     text="One land and Sol Ring: keep?",
@@ -40,4 +47,5 @@ QUESTION = hands.hand_question(
     shape=hands.StuckHandDetails,
     ask=_ask,
     tables=hands.stuck_tables,
+    needs=_needs_sol_ring,
 )
