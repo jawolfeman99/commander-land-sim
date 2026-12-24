@@ -11,11 +11,11 @@ from typing import TypedDict
 
 from modules import (
     advice,
+    cardsort,
     cardtext,
     charts,
     classify,
     deck_results,
-    notes,
     question,
     sim_rows,
     sim_run,
@@ -133,7 +133,7 @@ def _pricey_draw(entries: list[classify.Entry]) -> list[str]:
     pricey = [
         cardtext.called(entry)
         for entry in entries
-        if entry.get("kind") in notes.SIM_DRAW and entry.get("too_cheap")
+        if entry.get("kind") in cardsort.DRAW and entry.get("too_cheap")
     ]
     if not pricey:
         return []

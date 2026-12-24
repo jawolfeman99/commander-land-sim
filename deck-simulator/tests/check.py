@@ -52,6 +52,7 @@ from tests.checks import (
     program,
     report,
     results_folder,
+    sim_card_data,
     sims,
 )
 
@@ -98,6 +99,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "plan": sims.check_plan,
     "trade-offs": sims.check_trade_offs,
     "budget": sims.check_mana_budget,
+    "sim-cards": sim_card_data.check_sim_cards,
     "decklists": decks.check_decklists,
     "charts": report.check_charts,
     "report": report.check_report,

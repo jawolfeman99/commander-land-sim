@@ -40,6 +40,7 @@ from modules import (
     rule_check,
     sim_rows,
     sim_tables,
+    whole_deck,
     wording,
 )
 from modules.questions import plan, trade_offs, your_deck
@@ -149,11 +150,13 @@ GLOSSARY = [
     (
         "Benchmark deck",
         "A fixed yardstick, the same for every deck checked: the videos' "
-        "standard build of 36 lands, 8 ramp, 10 card draw and 45 other "
+        "standard build of {} lands, {} ramp, {} card draw and {} other "
         "spells on a middle-of-the-road curve, with your commander (its "
         "cost and ability). It isn't the best deck, or an average of real "
         "decks: it's there so your numbers have something to be measured "
-        "against. Beating it means your build gets more done early.",
+        "against. Beating it means your build gets more done early.".format(
+            *whole_deck.card_counts(whole_deck.TYPICAL)
+        ),
     ),
     (
         "Margin of error (\u00b1)",
@@ -717,9 +720,7 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
     parts = ["<h2>Your deck</h2>", '<div class="charts2">', "<div>"]
     parts.append("<h3>What it's made of</h3>")
     if whole:
-        typical = whole["typical_deck"]
-        typical_counts = [typical["lands"], typical["ramp"], typical["draw"]]
-        typical_counts.append(deckfile.SIM_LIBRARY - sum(typical_counts))
+        typical_counts = whole_deck.card_counts(whole["typical_deck"])
         parts.append(
             charts.grouped_bars(
                 "Cards of each kind: your deck and the benchmark deck",

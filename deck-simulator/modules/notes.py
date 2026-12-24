@@ -17,7 +17,14 @@ Typical use:
 import re
 from typing import NamedTuple
 
-from modules import cardsort, cardtext, land_cards, ramp_cards, scryfall
+from modules import (
+    cardsort,
+    cardtext,
+    land_cards,
+    ramp_cards,
+    scryfall,
+    sim_cards,
+)
 
 Card = scryfall.Card
 
@@ -59,31 +66,6 @@ LANDCYCLING = re.compile(
 ONE_SHOT_TYPES = ("Instant", "Sorcery")
 
 
-# The sims' ramp: (mana value, mana it adds, how it's described).
-SIM_RAMP = {
-    "sol": (1, 2, "Sol Ring"),
-    "rock": (2, 1, "a 2-mana rock that adds 1"),
-    "dork": (1, 1, "a 1-mana creature that adds 1"),
-}
-
-
-# The sims' land ramp: (mana value, how it's described).
-SIM_LAND_RAMP = {
-    "growth": (2, "a 2-mana spell that finds a land"),
-    "cultivate": (3, "a 3-mana spell that finds two lands"),
-}
-
-
-# The sims' card draw: (mana value, how it's described).
-SIM_DRAW = {
-    "cantrip": (1, "a 1-mana spell that draws a card"),
-    "draw2": (2, "a 2-mana spell that draws two"),
-    "draw3": (4, "a 4-mana spell that draws three"),
-    "engine": (3, "a 3-mana card that draws an extra card every turn"),
-    "value": (2, "a 2-mana creature that draws a card"),
-}
-
-
 class Note(NamedTuple):
     """What a card does that the sims don't play.
 
@@ -118,8 +100,8 @@ def not_modeled(card: Card, kind: str) -> Note:
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind)
     price = (
-        _price_note(cardtext.card_mana_value(card), SIM_DRAW[kind])
-        if kind in SIM_DRAW
+        _price_note(cardtext.card_mana_value(card), kind)
+        if kind in cardsort.DRAW
         else Note()
     )
     does = left_out(card, kind) or _discount(card, kind)
@@ -173,7 +155,7 @@ def _discount(card: Card, kind: str) -> str:
     return f"{discount}, which the sims don't play" if discount else ""
 
 
-def _price_note(cost: int, sim_card: tuple[int, str]) -> Note:
+def _price_note(cost: int, kind: str) -> Note:
     """Says when a card costs more than the sims charge for it.
 
     Archon of Cruelty costs 8, but every draw engine is a 3-mana card to
@@ -181,12 +163,12 @@ def _price_note(cost: int, sim_card: tuple[int, str]) -> Note:
 
     Args:
         cost: What the card costs.
-        sim_card: What they play it as, from SIM_DRAW or SIM_LAND_RAMP.
+        kind: The kind they play it as.
     """
-    sim_cost, label = sim_card
-    if cost <= sim_cost:
+    sim_card = sim_cards.CARDS[kind]
+    if cost <= sim_card.cost:
         return Note()
-    return Note(f"costs {cost}", label, too_cheap=True)
+    return Note(f"costs {cost}", sim_card.played_as, too_cheap=True)
 
 
 def _land_ramp_cost(card: Card) -> int:
@@ -253,22 +235,22 @@ def _ramp_note(card: Card, kind: str) -> Note:
     A card with multikicker (Everflowing Chalice, whose cost and mana grow
     together) is played as it works.
     """
-    if kind in SIM_LAND_RAMP:
-        return _price_note(_land_ramp_cost(card), SIM_LAND_RAMP[kind])
+    if kind in cardsort.LAND_RAMP:
+        return _price_note(_land_ramp_cost(card), kind)
     text = cardtext.text_of(card)
     if "multikicker" in text:
         return Note()
-    sim_cost, sim_adds, label = SIM_RAMP[kind]
+    sim_card = sim_cards.CARDS[kind]
     most, grows = ramp_cards.tap_mana(text)
     if grows:
-        return Note("makes more mana as the game goes on", label)
+        return Note("makes more mana as the game goes on", sim_card.played_as)
     cost, adds = cardtext.card_mana_value(card), max(most, 1)
-    if (cost, adds) == (sim_cost, sim_adds):
+    if (cost, adds) == (sim_card.cost, sim_card.adds):
         return Note()
     return Note(
         f"costs {cost} and adds {adds}",
-        label,
-        too_cheap=cost > sim_cost and adds <= sim_adds,
+        sim_card.played_as,
+        too_cheap=cost > sim_card.cost and adds <= sim_card.adds,
     )
 
 

@@ -24,8 +24,8 @@ from modules import (
 # What can come in, and what the answer calls it.
 ADDS: list[tuple[str, card_changes.AddKind]] = [
     ("a land", "lands"),
-    ("a 2-mana rock", "rock"),
-    ("a 1-mana mana creature", "dork"),
+    (card_changes.ADD_WORDS["rock"][0], "rock"),
+    (card_changes.ADD_WORDS["dork"][0], "dork"),
     ("a land ramp spell (Rampant Growth)", "growth"),
     ("a draw-two spell", "draw2"),
     ("a draw engine", "engine"),

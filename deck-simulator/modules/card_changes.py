@@ -19,6 +19,7 @@ from modules import (
     cardtext,
     classify,
     land_cards,
+    sim_cards,
     sim_run,
     whole_deck,
     wording,
@@ -26,10 +27,11 @@ from modules import (
 
 # A spell this expensive or more is one a cheap spell can replace.
 PRICEY = 5
-# A spell this cheap or less is one a big spell can replace, played as a
-# spell that costs BIG mana.
+# A spell this cheap or less is one a big spell can replace.
 CHEAP = 3
-BIG = 6
+# What the plain spells a change puts in cost: a cheap one for a land or a
+# pricey spell, and a big one.
+SPELL_COSTS = {"spell": 2, "big": 6}
 
 
 class _CutWhat(TypedDict):
@@ -51,8 +53,8 @@ class Cut(_CutWhat, total=False):
     kind: str
 
 
-# What a plan puts in: an untapped land, a 2-mana spell, a big spell
-# (BIG mana), or a ramp or draw kind of curve.py.
+# What a plan puts in: an untapped land, a cheap or a big spell (SPELL_COSTS),
+# or a ramp or draw kind of curve.py.
 AddKind = Literal[
     "lands", "spell", "big", "rock", "dork", "growth", "draw2", "engine"
 ]
@@ -107,24 +109,28 @@ EXAMPLES: dict[AddKind, dict[str, list[str]]] = {
     "dork": {"G": ["Llanowar Elves", "Elvish Mystic", "Birds of Paradise"]},
     "growth": {"G": ["Rampant Growth", "Nature's Lore", "Three Visits"]},
 }
+
+
+def _priced(cost: int, name: str) -> tuple[str, str]:
+    """Names one card of a cost, and several: "a 2-mana rock"."""
+    return f"a {cost}-mana {name}", f"{cost}-mana {name}s"
+
+
 # What each kind added is, in words, for one card and for several.
 ADD_WORDS: dict[AddKind, tuple[str, str]] = {
     "lands": ("an untapped land", "untapped lands"),
-    "rock": ("a 2-mana rock", "2-mana rocks"),
-    "dork": ("a 1-mana mana creature", "1-mana mana creatures"),
-    "growth": (
-        "a 2-mana land ramp spell",
-        "2-mana land ramp spells",
-    ),
+    "rock": _priced(sim_cards.CARDS["rock"].cost, "rock"),
+    "dork": _priced(sim_cards.CARDS["dork"].cost, "mana creature"),
+    "growth": _priced(sim_cards.CARDS["growth"].cost, "land ramp spell"),
     "draw2": ("a card that draws 2 or more", "cards that draw 2 or more"),
     "engine": (
         "a draw engine (a card that draws every turn)",
         "draw engines (cards that draw every turn)",
     ),
-    "spell": ("a 2-mana spell", "2-mana spells"),
+    "spell": _priced(SPELL_COSTS["spell"], "spell"),
     "big": (
-        "a bigger spell (about 6 mana)",
-        "bigger spells (about 6 mana each)",
+        f"a bigger spell (about {SPELL_COSTS['big']} mana)",
+        f"bigger spells (about {SPELL_COSTS['big']} mana each)",
     ),
 }
 # Each ramp kind a plan may cut, for one card and for several.
@@ -231,8 +237,8 @@ def changes(
             curve[cut["cost"]] = curve.get(cut["cost"], 0) - count
         if add == "lands":
             lands += count
-        elif add in ("spell", "big"):
-            cost = BIG if add == "big" else 2
+        elif add in SPELL_COSTS:
+            cost = SPELL_COSTS[add]
             curve[cost] = curve.get(cost, 0) + count
         elif add in ramp:
             ramp[add] += count

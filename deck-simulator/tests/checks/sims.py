@@ -1152,11 +1152,6 @@ def check_mana_budget() -> int:
          game["need"][:3] == [3 * 3 + 3 + 4, 3 * 3 + 3 + 4, 3 * 3 + 6 + 4]),
         ("a known deck: a land a turn makes 1, then 3, then 6 mana in all",
          game["had"][:3] == [1, 3, 6]),
-        ("the benchmark deck's average cost is what the engine deals it",
-         abs(whole_deck.TYPICAL["avg"] - curve.avg_mv(curve.build_deck(
-             whole_deck.TYPICAL["lands"],
-             curve.ramp_mix(whole_deck.TYPICAL["ramp"]),
-             curve.draw_mix(whole_deck.TYPICAL["draw"])))) < 0.01),
     ]  # fmt: skip
     middle = budget_stats(40, 40, 0.4)
     for wanted, had, empty, words in (

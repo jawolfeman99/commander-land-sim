@@ -10,6 +10,10 @@ from typing import TypedDict
 
 from modules import charts, deck_results, question, sim_run, sim_tables
 
+# What a rock costs in this sim. It's inside the rules it plays by (play_game),
+# where it can't be read, so the check "sim-cards" plays one.
+ROCK_COST = 2
+
 
 class Details(TypedDict):
     """Chances for turns 1, 2, 3 and so on.
@@ -81,7 +85,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         ),
         f'<p class="note">On turn 4 you have 4 or more mana in '
         f"{on_curve[3]:.0%} of games. This early video's sim counts all "
-        "ramp as 2-mana rocks.</p>",
+        f"ramp as {ROCK_COST}-mana rocks.</p>",
         *map(charts.number_table, _tables(details)),
     ]
 

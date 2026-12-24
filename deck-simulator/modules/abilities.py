@@ -29,6 +29,7 @@ from modules import (
     notes,
     ramp_cards,
     scryfall,
+    sim_cards,
 )
 
 Card = scryfall.Card
@@ -255,7 +256,7 @@ def card_ability(
     elif kind == "value":
         ability["cast_draw"] = ability.get("cast_draw", 0) + 1
         found.append(Note(f"{name} draws a card when it's cast"))
-    elif kind in ("sol", "rock", "dork") and re.search(
+    elif kind in cardsort.MANA_RAMP and re.search(
         r'\bha(?:ve|s) "\{t\}: add',
         text,
     ):
@@ -266,11 +267,13 @@ def card_ability(
                 missed=True,
             )
         )
-    elif kind in ("sol", "rock", "dork"):
+    elif kind in cardsort.MANA_RAMP:
         most, grows = ramp_cards.tap_mana(text)
         # Mana that grows with the board (Helga's "X, where X is its
         # power") starts at 1.
-        mana = 2 if kind == "sol" else 1 if grows else max(1, most)
+        mana = 1 if grows else max(1, most)
+        if kind == "sol":
+            mana = sim_cards.CARDS[kind].adds
         ability["mana"] = ability.get("mana", 0) + mana
         found.append(
             Note(
@@ -278,7 +281,7 @@ def card_ability(
                 + (" (it can make more as the game goes on)" if grows else "")
             )
         )
-    elif kind in ("growth", "cultivate"):
+    elif kind in cardsort.LAND_RAMP:
         found.append(
             Note(
                 f"{name}'s land ramp isn't counted (the sims have no land "

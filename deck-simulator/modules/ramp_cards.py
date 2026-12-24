@@ -156,7 +156,9 @@ def sort_ramp(
     if taps_for_mana and is_artifact and not is_creature:
         if mana_value <= SOL_COST and sure_mana >= 2:
             return dict(
-                result, kind="sol", why="1-mana rock that makes two or more"
+                result,
+                kind="sol",
+                why=f"{SOL_COST}-mana rock that makes two or more",
             )
         if mana_value <= RAMP_COST:
             return dict(result, kind="rock", why="mana rock")
@@ -166,7 +168,8 @@ def sort_ramp(
         return dict(
             result,
             kind="rock",
-            why="3- or 4-mana mana creature (counted like a rock)",
+            why=f"{DORK_COST + 1}- or {RAMP_COST}-mana mana creature (counted "
+            "like a rock)",
         )
     if re.search(
         r"enchant (land|forest|plains|island|swamp|mountain)", text

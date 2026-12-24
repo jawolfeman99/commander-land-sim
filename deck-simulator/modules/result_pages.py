@@ -24,6 +24,7 @@ from modules import (
     questions,
     rule_check,
     scryfall,
+    sim_cards,
     sim_rows,
     sim_tables,
 )
@@ -48,29 +49,50 @@ SHOWN_FIRST = [
     "card-draw",
     "bonus-01",
 ]
+_SIMS = sim_cards.CARDS
 # Each kind the sims know, in words: (its name, what a card of it does in the
 # sims, the color of its tag).
 KINDS = {
-    "sol": ("Sol Ring", "Costs 1 and makes 2 mana a turn.", "ramp"),
-    "rock": ("Mana rocks", "Cost 2 and make 1 mana right away.", "ramp"),
+    "sol": (
+        "Sol Ring",
+        f"Costs {_SIMS['sol'].cost} and makes {_SIMS['sol'].adds} mana a turn.",
+        "ramp",
+    ),
+    "rock": (
+        "Mana rocks",
+        f"Cost {_SIMS['rock'].cost} and make {_SIMS['rock'].adds} mana right "
+        "away.",
+        "ramp",
+    ),
     "dork": (
         "Mana creatures",
-        "Cost 1 and make 1 mana from the next turn.",
+        f"Cost {_SIMS['dork'].cost} and make {_SIMS['dork'].adds} mana from "
+        "the next turn.",
         "ramp",
     ),
     "growth": (
         "Land ramp",
-        "Costs 2 and puts a land from your deck onto the battlefield tapped.",
+        f"Costs {_SIMS['growth'].cost} and puts a land from your deck onto the "
+        "battlefield tapped.",
         "ramp",
     ),
     "cultivate": (
         "Cultivate-style ramp",
-        "Costs 3: one land onto the battlefield, one into your hand.",
+        f"Costs {_SIMS['cultivate'].cost}: one land onto the battlefield, one "
+        "into your hand.",
         "ramp",
     ),
     "cantrip": ("Cantrips", "Cheap spells that draw a card.", "draw"),
-    "draw2": ("Draw two", "Spells that draw 2 cards.", "draw"),
-    "draw3": ("Draw three or more", "Spells that draw 3 cards.", "draw"),
+    "draw2": (
+        "Draw two",
+        f"Spells that draw {_SIMS['draw2'].adds} cards.",
+        "draw",
+    ),
+    "draw3": (
+        "Draw three or more",
+        f"Spells that draw {_SIMS['draw3'].adds} cards.",
+        "draw",
+    ),
     "engine": ("Draw engines", "Draw an extra card every turn.", "draw"),
     "value": (
         "Creatures that draw",

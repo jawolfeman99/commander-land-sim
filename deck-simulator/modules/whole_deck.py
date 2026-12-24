@@ -15,7 +15,7 @@ Typical use:
 
 from typing import Any, TypedDict
 
-from modules import batch_math, sim_rows, sim_run
+from modules import batch_math, deckfile, sim_loader, sim_rows, sim_run
 
 
 class TypicalDeck(TypedDict):
@@ -34,14 +34,28 @@ class TypicalDeck(TypedDict):
     avg: float
 
 
-# The videos' typical deck: lands, ramp and draw (the videos' mix of each,
-# and their curve), and what that makes its spells cost on average.
-TYPICAL: TypicalDeck = {
-    "lands": 36,
-    "ramp": 8,
-    "draw": 10,
-    "avg": 3.17,
-}
+def _typical_deck(lands: int, ramp: int, draw: int) -> TypicalDeck:
+    """Describes a deck of the videos' mix of ramp and draw, and their curve."""
+    engine = sim_loader.load("curve", "curve")
+    cards = engine.build_deck(
+        lands, engine.ramp_mix(ramp), engine.draw_mix(draw)
+    )
+    return TypicalDeck(
+        lands=lands,
+        ramp=ramp,
+        draw=draw,
+        avg=round(engine.avg_mv(cards), 2),
+    )
+
+
+# The videos' typical deck.
+TYPICAL = _typical_deck(lands=36, ramp=8, draw=10)
+
+
+def card_counts(deck: TypicalDeck) -> list[int]:
+    """Counts a typical deck's lands, ramp, card draw and other spells."""
+    counts = [deck["lands"], deck["ramp"], deck["draw"]]
+    return [*counts, deckfile.SIM_LIBRARY - sum(counts)]
 
 
 class Changes(TypedDict, total=False):

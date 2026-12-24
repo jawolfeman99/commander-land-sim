@@ -168,6 +168,7 @@ run as you go (`python tests/check.py report`, say).
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it | `draw_needs.py` | `unfed explain coverage decks report` |
 | What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `cards commanders pairs decks` |
+| What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |
 | Who can lead a deck, the deck-building rules, how a broken one is worded | `commanders.py`, `deckbuilding.py`, `rule_check.py` | `pairings rules legal decks` |
 | Bans, Game Changers and brackets | `legality.py` | `brackets legal` |
 

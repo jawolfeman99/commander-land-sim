@@ -32,26 +32,16 @@ from modules import cardtext, draw_cards, land_cards, ramp_cards, scryfall
 Card = scryfall.Card
 
 
-KINDS = (
-    "land",
-    "sol",
-    "rock",
-    "dork",
-    "growth",
-    "cultivate",
-    "cantrip",
-    "draw2",
-    "draw3",
-    "engine",
-    "value",
-    "spell",
-)
-
-
-RAMP = ("sol", "rock", "dork", "growth", "cultivate")
+# Ramp that taps for mana, and ramp that finds a land.
+MANA_RAMP = ("sol", "rock", "dork")
+LAND_RAMP = ("growth", "cultivate")
+RAMP = MANA_RAMP + LAND_RAMP
 
 
 DRAW = ("cantrip", "draw2", "draw3", "engine", "value")
+
+
+KINDS = ("land", *RAMP, *DRAW, "spell")
 
 
 def two_halves(card: Card) -> cardtext.Sorted:

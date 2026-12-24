@@ -31,7 +31,7 @@ import dataclasses
 from collections.abc import Sequence
 from typing import Literal, NamedTuple
 
-from modules import batch_math, sim_rows
+from modules import batch_math, sim_cards, sim_rows
 
 # A vital sign's status.
 HEALTHY, WATCH, WORK = "healthy", "watch", "work"
@@ -149,7 +149,8 @@ SIGNS = [
         worse="your commander comes down later",
         percent=False,
         unit="turn",
-        fix="more cheap ramp (Sol Ring, 2-mana rocks)",
+        fix="more cheap ramp (Sol Ring, "
+        f"{sim_cards.CARDS['rock'].cost}-mana rocks)",
     ),
     Sign(
         key="empty_t8",
