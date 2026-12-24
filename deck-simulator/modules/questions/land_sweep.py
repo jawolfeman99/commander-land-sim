@@ -102,7 +102,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             by_lands=by_land_count,
         ),
         question=f"Your deck with {SWEEP} fewer to {SWEEP} more lands "
-        f"(swapped for {cost}-drops)",
+        f"(swapped for {card_changes.spells_of(cost)[1]})",
     )
 
 
@@ -136,12 +136,12 @@ def _verdict(
             "you get to cast in your first 8 turns.",
         )
     count = abs(best - lands)
+    one, many = card_changes.spells_of(cost)
     swap = (
-        f"cut {count} of your {cost}-mana spells for "
-        f"{wording.plural(count, 'more land')}"
+        f"cut {count} of your {many} for {wording.plural(count, 'more land')}"
         if best > lands
         else f"cut {wording.plural(count, 'land')} for "
-        f"{wording.plural(count, f'more {cost}-mana spell')}"
+        f"{count} more {many if count > 1 else one}"
     )
     return advice.finding(
         advice.TRY,
@@ -210,7 +210,8 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     return [
         f'<p class="note">Your deck played with {counts[0]} to '
         f"{counts[-1]} lands. Each land added or cut swaps with one of "
-        f"your {details['cost']}-mana spells, your most common cost.</p>",
+        f"your {card_changes.spells_of(details['cost'])[1]}, your most common "
+        "cost.</p>",
         '<div class="charts2"><div>',
         "<h3>Mana spent by turn 8</h3>",
         charts.bars(

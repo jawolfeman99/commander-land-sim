@@ -176,6 +176,22 @@ def common_costs(curve: dict[int, int]) -> list[int]:
     return sorted(spells, key=lambda cost: (-spells[cost], cost))
 
 
+def cost_words(cost: int) -> str:
+    """Says what spells of a curve cost: "3", or "8 or more" for the last.
+
+    The sims play a 10-mana spell as one that costs 8 (classify.CURVE_TOP).
+    """
+    return f"{cost} or more" if cost == classify.CURVE_TOP else str(cost)
+
+
+def spells_of(cost: int) -> tuple[str, str]:
+    """Names one spell of a cost, and several: "3-mana spell(s)"."""
+    if cost == classify.CURVE_TOP:
+        words = cost_words(cost)
+        return f"spell that costs {words}", f"spells that cost {words}"
+    return f"{cost}-mana spell", f"{cost}-mana spells"
+
+
 def cheap_costs(curve: dict[int, int]) -> list[int]:
     """Returns the costs up to CHEAP, the deck's most common first."""
     return [cost for cost in common_costs(curve) if cost <= CHEAP]
@@ -236,17 +252,18 @@ def changes(
 
 
 def steps_name(steps: list[Step]) -> str:
-    """Names a plan in a sim's answer: "cut 2 3-drop for lands and ..."."""
+    """Names a plan in a sim's answer: "cut 2 rock for lands and ..."."""
     return " and ".join(
-        f"cut {step['count']} {_cut_name(step['cut'])} for {step['add']}"
+        f"cut {step['count']} {_cut_name(step)} for {step['add']}"
         for step in steps
     )
 
 
-def _cut_name(cut: Cut) -> str:
-    """Names what a step cuts: "land", "rock", "3-drop"."""
+def _cut_name(step: Step) -> str:
+    """Names what a step cuts: "land", "rock", "3-mana spells"."""
+    cut = step["cut"]
     if cut["what"] == "spell":
-        return f"{cut['cost']}-drop"
+        return spells_of(cut["cost"])[step["count"] > 1]
     if cut["what"] == "ramp":
         return str(cut["kind"])
     return "tapped land" if cut["what"] == "tapped" else "land"
@@ -341,12 +358,11 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         entry
         for entry in entries
         if entry.get("kind") == "spell"
-        # The sims count a free spell as 1 mana and a 10-mana one as 8.
+        # Counted as the sims do (see classify.spell_curve).
         and min(classify.CURVE_TOP, max(1, int(entry.get("mv") or 0)))
         == cut["cost"]
     ]
-    top = cut["cost"] == classify.CURVE_TOP
-    cost = f"{cut['cost']} or more" if top else f"{cut['cost']}"
+    cost = cost_words(cut["cost"])
     if len(spells) <= count:
         return (
             f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
@@ -425,7 +441,7 @@ def short_swaps(steps: list[Step]) -> str:
         steps: The swaps, which all add the same kind.
 
     Returns:
-        Such as "one 8-mana spell and three 7-mana spells for 2-mana spells".
+        Such as "one 7-mana spell and three 6-mana spells for 2-mana spells".
     """
     parts = [_short_step(step).split(" for ")[0] for step in steps]
     total = sum(step["count"] for step in steps)
@@ -447,9 +463,6 @@ def _short_step(step: Step) -> str:
             "ramp": RAMP_NAMES.get(
                 cut.get("kind", ""), ("ramp card", "ramp cards")
             ),
-            "spell": (
-                f"{cut.get('cost')}-mana spell",
-                f"{cut.get('cost')}-mana spells",
-            ),
+            "spell": spells_of(cut.get("cost", 0)),
         }[cut["what"]]
     return f"{wording.count_word(count)} {gone[many]} for {new[many]}"

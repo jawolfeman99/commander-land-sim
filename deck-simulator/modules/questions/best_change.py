@@ -76,7 +76,8 @@ def cuts(run: sim_run.SimRun) -> list[tuple[str, card_changes.Cut]]:
         common, priciest = costs[0], max(costs)
         found.append(
             (
-                f"your priciest spell ({priciest} mana)",
+                f"your priciest spell ({card_changes.cost_words(priciest)} "
+                "mana)",
                 {"what": "spell", "cost": priciest},
             )
         )

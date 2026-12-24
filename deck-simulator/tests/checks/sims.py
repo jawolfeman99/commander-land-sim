@@ -929,7 +929,8 @@ def check_trade_offs() -> int:
     checks += [
         ("the priciest go first, and one kind of card is named once",
          card_changes.short_swaps(usual["cheaper"])
-         == "one 8-mana spell and three 7-mana spells for 2-mana spells"),
+         == "one spell that costs 8 or more and three 7-mana spells for "
+            "2-mana spells"),
         ("the most common cheap cost goes first",
          card_changes.short_swaps(usual["bigger"])
          == "four 3-mana spells for bigger spells (about 6 mana each)"),

@@ -25,6 +25,7 @@ from modules import (
     rule_check,
     run_sims,
     sim_rows,
+    sim_run,
     sim_tables,
     text_report,
 )
@@ -243,9 +244,11 @@ def _chart_marks() -> list[tuple[str, bool]]:
         for tag, values in swaps.tags
         if tag == "rect"
     ]
-    # Every swap best-change can name, with the longest cut.
+    # Every swap best-change can name, in a deck with an 8-mana spell.
+    pricey = support.deck_profile(curve={3: 20, 8: 1})
     wordy = [
-        f"cut your priciest spell (10 mana) for {label}"
+        f"cut {gone} for {label}"
+        for gone, _ in best_change.cuts(sim_run.new_run(pricey, 100))
         for label, _ in best_change.ADDS
     ]
     long_swaps = Page(
@@ -556,6 +559,13 @@ def check_report() -> int:
             hands.HandDetails(keep=20.0, mulligan=29.9), 0.5)
          == "Mulligan"),
         *_hand_marks(),
+        ("the priciest spell can cost more than 8",
+         "your priciest spell (8 or more mana)" in
+         [gone for gone, _ in best_change.cuts(sim_run.new_run(
+             support.deck_profile(curve={3: 20, 8: 1}), 100))]),
+        ("other costs are said as they are",
+         [card_changes.spells_of(3), card_changes.cost_words(7)]
+         == [("3-mana spell", "3-mana spells"), "7"]),
         ("colors that cost little are good enough",
          colors_verdict(0.2, 0.1).startswith(advice.GOOD)),
         ("colors that cost some are worth a look",

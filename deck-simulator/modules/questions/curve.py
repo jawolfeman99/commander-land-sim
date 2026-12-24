@@ -48,7 +48,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         value_label="mana spent T1-8, one land fewer minus your count",
         details=Details(lands=deck["lands"], by_lands=by_land_count),
         question=f"Your curve (average {deck['avg']:.2f}): one land more or "
-        f"less (swapped for {cost}-drops)?",
+        f"less (swapped for {card_changes.spells_of(cost)[1]})?",
     )
 
 
