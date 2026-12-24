@@ -302,10 +302,11 @@ planeswalkers	commander_names	["Grist, the Hunger Tide"]
 planeswalkers	commander_pips	["BG"]
 reversible_partners	commander	["Zndrsplt, Eye of Wisdom // Zndrsplt, Eye of Wisdom", "Okaun, Eye of Chaos // Okaun, Eye of Chaos"]
 reversible_partners	commander_ability	{"draws": 1, "partner": {"cost": 5}}
-reversible_partners	commander_ability_notes	["Zndrsplt, Eye of Wisdom draws an extra card each turn after it's cast", "Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos are cast one at a time (5 and 5 mana); \"commander on turn\" is the turn both are out", "Okaun, Eye of Chaos's ability isn't played: once it's cast, it does nothing in the sims"]
+reversible_partners	commander_ability_notes	["Zndrsplt, Eye of Wisdom draws an extra card each turn after it's cast (a guess: what it really draws depends on luck)", "Zndrsplt, Eye of Wisdom and Okaun, Eye of Chaos are cast one at a time (5 and 5 mana); \"commander on turn\" is the turn both are out", "Okaun, Eye of Chaos's ability isn't played: once it's cast, it does nothing in the sims"]
 reversible_partners	commander_colors	["U", "R"]
 reversible_partners	commander_costs	[5, 5]
 reversible_partners	commander_known	true
+reversible_partners	commander_missed	["Zndrsplt, Eye of Wisdom draws an extra card each turn after it's cast (a guess: what it really draws depends on luck)"]
 reversible_partners	commander_names	["Zndrsplt, Eye of Wisdom", "Okaun, Eye of Chaos"]
 reversible_partners	commander_pips	["U", "R"]
 rulebreaker_everforger	commander	["The Everforger"]

@@ -20,7 +20,9 @@ from typing import NamedTuple
 from modules import (
     cardsort,
     cardtext,
+    draw_cards,
     land_cards,
+    luck,
     ramp_cards,
     scryfall,
     sim_cards,
@@ -99,11 +101,7 @@ def not_modeled(card: Card, kind: str) -> Note:
         return _land_note(cardtext.text_of(card))
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind)
-    price = (
-        _price_note(cardtext.card_mana_value(card), kind)
-        if kind in cardsort.DRAW
-        else Note()
-    )
+    price = _draw_note(card, kind) if kind in cardsort.DRAW else Note()
     does = left_out(card, kind) or _discount(card, kind)
     # A land that comes late, if at all, matters least.
     if not does and not price.does:
@@ -127,12 +125,26 @@ def left_out(card: Card, kind: str) -> str:
     if kind == "land" or kind in cardsort.RAMP:
         return ""
     text = cardtext.text_of(card)
+    front_type = cardtext.front_face(card)["type_line"]
+    if does := _gets_you(text, front_type):
+        ways = luck.outcomes(text)
+        if all(_gets_you(way.text, front_type) for way in ways):
+            return does
+        return SOMETIMES + does
+    return FREE_CARDS if plays_free_cards(card) else ""
+
+
+# Starts a note about what a card does only when luck is with you.
+SOMETIMES = "sometimes (by luck) "
+
+
+def _gets_you(text: str, front_type: str) -> str:
+    """Names the mana or cards some rules text gets you, or ""."""
     return (
-        _one_shot_mana(text, cardtext.front_face(card)["type_line"])
+        _one_shot_mana(text, front_type)
         or _land_mana(text)
         or _other_mana(text)
         or _graveyard(text)
-        or (FREE_CARDS if plays_free_cards(card) else "")
     )
 
 
@@ -153,6 +165,33 @@ def _discount(card: Card, kind: str) -> str:
     """
     discount = own_discount(card) if kind == "spell" else keyword_discount(card)
     return f"{discount}, which the sims don't play" if discount else ""
+
+
+def _draw_note(card: Card, kind: str) -> Note:
+    """Says when card draw costs more than the sims charge, or needs luck.
+
+    A draw engine that needs luck is in a list of its own (draw_needs.guesses).
+    """
+    price = _price_note(cardtext.card_mana_value(card), kind)
+    sure = kind == "engine" or not draw_cards.only_by_luck(
+        cardtext.text_of(card)
+    )
+    return _needs_luck(price, kind, "draws", sure)
+
+
+def _needs_luck(price: Note, kind: str, does: str, sure: bool) -> Note:
+    """Adds to a card's price note that it works only with some luck.
+
+    Args:
+        price: Its price note.
+        kind: The kind the sims play it as.
+        does: What it does, if luck is with you.
+        sure: Whether it does that every time, so there's nothing to add.
+    """
+    if sure:
+        return price
+    says = " and ".join(filter(None, [price.does, f"{does} only with luck"]))
+    return Note(says, sim_cards.CARDS[kind].played_as, too_cheap=True)
 
 
 def _price_note(cost: int, kind: str) -> Note:
@@ -235,9 +274,17 @@ def _ramp_note(card: Card, kind: str) -> Note:
     A card with multikicker (Everflowing Chalice, whose cost and mana grow
     together) is played as it works.
     """
-    if kind in cardsort.LAND_RAMP:
-        return _price_note(_land_ramp_cost(card), kind)
     text = cardtext.text_of(card)
+    if kind in cardsort.LAND_RAMP:
+        lands = [
+            "onto the battlefield" in way.text for way in luck.outcomes(text)
+        ]
+        return _needs_luck(
+            _price_note(_land_ramp_cost(card), kind),
+            kind,
+            "puts a land into play",
+            sure=all(lands) or not any(lands),
+        )
     if "multikicker" in text:
         return Note()
     sim_card = sim_cards.CARDS[kind]

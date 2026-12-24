@@ -110,7 +110,7 @@ How cards are sorted (the sims only know these kinds):
 | `dork` | costs 1, taps for 1 from next turn | is a creature that taps for mana and costs 2 or less |
 | `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
 | `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |
-| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less), even if you discard a card first to do it |
+| `cantrip`, `draw2`, `draw3` | draw one / two / three | is an instant or sorcery that draws that many (a cantrip costs 2 or less), even if you discard a card first to do it. One that needs a coin flip or a die roll counts what it draws on average |
 | `engine` | costs 3, an extra card every turn from next turn | is a permanent that keeps drawing. One that draws when you do something (play a Vehicle, gain life) needs at least 1 in 10 of your cards to do it; a card that does it every turn counts as 5 |
 | `value` | a 2-mana creature that draws a card | is a creature that draws when it enters |
 | `spell` | cast with spare mana, biggest first | anything else, at its mana value (X counts as 3, Spree adds its cheapest choice, and Prototype is cast at its smaller cost; `spell 6` sets it) |
@@ -137,11 +137,11 @@ report won't tell you to cut ramp while the plan adds some, or while your comman
 Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
 enters draws once. One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
-single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three all
-game, not one a turn. One that draws from combat or your opponents (Tovolar, Dire Overlord) counts as a card each turn,
-which is a guess, so the plan says it may be off. "Your commander in the sims" in the report says what it counted. In
-the videos the commander did nothing once cast; `--no-commander-ability` plays it that way. A draw that costs mana every
-time (Kenrith) isn't counted.
+single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three
+all game, not one a turn. One that draws from combat, your opponents or luck (Tovolar, Dire Overlord; Zndrsplt, Eye of
+Wisdom) counts as a card each turn, which is a guess, so the plan says it may be off. "Your commander in the sims" in
+the report says what it counted. In the videos the commander did nothing once cast; `--no-commander-ability` plays it
+that way. A draw that costs mana every time (Kenrith) isn't counted.
 
 The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot
 of mana, like Captain Benjamin Sisko's 7: the sims never use it, so they see mana with nothing to spend it on and may
@@ -209,8 +209,9 @@ cost more. It also lists the mana rocks and creatures that need something before
 be a creature first), and says what.
 
 Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
-or when you're ahead of them (Padeem, Consul of Innovation). No sim plays that, so each still counts as an extra card
-every turn, and the report lists them as a guess. If one hardly ever draws in your games, check the deck again with
+when you're ahead of them (Padeem, Consul of Innovation) or when luck is with you: a coin flip, a die, a clash, the right
+card on top (Domri Rade). No sim plays that, so each still counts as an extra card every turn, and the report lists them
+as a guess. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer, Wandering Gambler). If one hardly ever draws in your games, check the deck again with
 `--as "Coastal Piracy=spell"`.
 
 When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and

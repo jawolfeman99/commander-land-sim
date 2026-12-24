@@ -343,7 +343,7 @@ Fecund Greenshell	engine	costs 5, played as a 3-mana card that draws an extra ca
 Federation Outpost	land			W
 Fertile Ground	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Fetid Heath	land			WB
-Fiery Gambit	draw3	makes mana by untapping lands, played as card draw only		
+Fiery Gambit	spell	sometimes (by luck) makes mana by untapping lands, played as a plain spell		
 Fire Nation Palace	land			R
 Fire-Lit Thicket	land			RG
 First Family	draw3			
@@ -430,7 +430,7 @@ Helga, Skittish Seer	rock	makes more mana as the game goes on, played as a 2-man
 Helmut Zemo, Mastermind	spell		commander	
 Hengegate Pathway // Mistgate Pathway	land			WU
 Henrika Domnathi // Henrika, Infernal Seer	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
-Herald's Horn	engine	makes spells cheaper, played as card draw only		
+Herald's Horn	engine	makes spells cheaper, played as card draw only			luck
 Hexhaven Invigorator	spell	finds lands in a way the sims don't play, played as a plain spell		
 Hickory Woodlot	land tapped	land that makes 2 or more mana, played as 1 mana		G
 Hidetsugu and Kairi	value	can get cards into play for free, which the sims don't play, played as card draw only	commander	
@@ -461,7 +461,7 @@ Inspiring Refrain	draw2	costs 6, played as a 2-mana spell that draws two
 Interdimensional Web Watch	draw2	makes mana in a way the sims don't play, played as card draw only		
 Interdisciplinary Mascot	value	costs 8, played as a 2-mana creature that draws a card		
 Interpret the Signs	draw3	costs 6, played as a 4-mana spell that draws three		
-Invasion of Pyrulea // Gargantuan Slabhorn	cantrip	costs 2, played as a 1-mana spell that draws a card		
+Invasion of Pyrulea // Gargantuan Slabhorn	cantrip	costs 2 and draws only with luck, played as a 1-mana spell that draws a card		
 Invasion of Tolvada // The Broken Sky	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Invasion of Vryn // Overloaded Mage-Ring	draw2	costs 4, played as a 2-mana spell that draws two		
 Invasion of Zendikar // Awakened Skyclave	cultivate	costs 4, played as a 3-mana spell that finds two lands		
@@ -503,7 +503,7 @@ Kaslem's Stonetree // Kaslem's Strider	spell	finds lands in a way the sims don't
 Kastral, the Windcrested	engine	brings cards back from the graveyard, which the sims don't play, played as card draw only	commander		combat
 Katilda, Dawnhart Prime	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1	commander	
 Kav Landseeker	spell	makes Lander tokens (a land later), played as a plain spell		
-Kellan, Daring Traveler // Journey On	engine		commander		combat
+Kellan, Daring Traveler // Journey On	engine		commander		combat and luck
 Kellan, Inquisitive Prodigy // Tail the Suspect	engine	plays extra lands, which the sims don't, played as card draw only	commander		combat
 Kessig Naturalist // Lord of the Ulvenwald	spell	makes mana in a way the sims don't play, played as a plain spell		
 Khalni Ambush // Khalni Territory	land tapped			G
@@ -593,7 +593,7 @@ Muerra, Trash Tactician	engine	makes mana in a way the sims don't play, played a
 Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
 Multiversal Passage	land			WUBRG
 Murmuring Bosk	land			WBG
-Mutalith Vortex Beast	value	costs 6, played as a 2-mana creature that draws a card		
+Mutalith Vortex Beast	value	costs 6 and draws only with luck, played as a 2-mana creature that draws a card		
 My Precious // Allure of Power	draw2	costs 3, played as a 2-mana spell that draws two		
 Myriad Landscape	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Mysterious Tome // Chilling Chronicle	engine			
@@ -606,7 +606,7 @@ Needleverge Pathway // Pillarverge Pathway	land			WR
 Neglected Manor	land			WB
 Nerd Rage	draw2	costs 3, played as a 2-mana spell that draws two		
 Nethroi, Apex of Death	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
-Neurok Familiar	value			
+Neurok Familiar	value	draws only with luck, played as a 2-mana creature that draws a card		
 New Perspectives	draw3	costs 6, played as a 4-mana spell that draws three		
 Nezahal, Primal Tide	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Nikara, Lair Scavenger	engine		commander partner with Yannik, Scavenging Sentinel	
@@ -615,7 +615,7 @@ Niv-Mizzet, Ghost Counsel	engine	costs 6, played as a 3-mana card that draws an 
 Nomad Outpost	land tapped			WBR
 Nomad Stadium	land			W
 Norman Osborn // Green Goblin	spell	makes spells cheaper, played as a plain spell	commander	
-Nylea, Keen-Eyed	engine	makes spells cheaper, played as card draw only	commander	
+Nylea, Keen-Eyed	engine	makes spells cheaper, played as card draw only	commander		luck
 Nyssa of Traken	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor's companion		combat
 Oakhollow Village	land			G
 Oasis Ritualist	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
@@ -865,4 +865,4 @@ Yannik, Scavenging Sentinel	spell		commander partner with Nikara, Lair Scavenger
 Young Blue Dragon // Sand Augury	cantrip	costs 5, played as a 1-mana spell that draws a card		
 Yuna, Grand Summoner	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
 Zanarkand, Ancient Metropolis // Lasting Fayth	land tapped			G
-Zndrsplt, Eye of Wisdom	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner with Okaun, Eye of Chaos	
+Zndrsplt, Eye of Wisdom	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner with Okaun, Eye of Chaos		you win a coin flip; luck

@@ -5,7 +5,7 @@ turn. Many only draw when something happens:
 
     a type of card       "Whenever a Vehicle you control enters, draw a card"
     a thing you do       "Whenever you gain life", "Whenever you face a dilemma"
-    what no sim plays    combat, your opponents, life totals
+    what no sim plays    combat, your opponents, life totals, luck
 
 Your deck answers the first two. This counts the cards that feed the engine,
 and one with too few isn't counted as a draw engine. Nothing answers the last,
@@ -134,6 +134,18 @@ _THINGS = {
             r"|\bconnives?\b"
         ),
     ),
+    "you win a coin flip": _Thing(
+        re.compile(r"\bwhenever (?:you|a player) wins? a coin flip\b"),
+        re.compile(r"\bflips? [^.]*\bcoins?\b"),
+    ),
+    "you roll dice": _Thing(
+        re.compile(r"\bwhenever you roll\b"),
+        re.compile(r"\brolls? [^.]*\b(?:d\d+|die|dice)\b"),
+    ),
+    "you clash": _Thing(
+        re.compile(r"\bwhenever you (?:clash|win a clash)\b"),
+        re.compile(r"\bclash\b"),
+    ),
 }
 
 
@@ -156,6 +168,8 @@ _UNSEEN = {
     ),
     "life totals": re.compile(r"\blife total\b|\bor (?:less|more) life$"),
 }
+# The same for a draw that only luck gives you (draw_cards.only_by_luck).
+_LUCK = "luck"
 # What an ability's draw depends on, in lowercase. A list has commas of its
 # own: "Whenever one or more Mutants, Ninjas, and/or Turtles you control ...,".
 _DEPENDS_ON = re.compile(
@@ -391,6 +405,9 @@ def _draw_part(card: scryfall.Card, ability: str) -> str:
     # "Whenever Gregor, Shrewd Magistrate deals": a comma that ends nothing.
     for name in card["name"].split(" // "):
         ability = ability.replace(name, "this card")
+    # Which one you get is luck, so the others matter too (Cult of Skaro).
+    if "at random" in ability and _draws(ability):
+        return ability
     first, *choices = ability.split("\n")
     chosen = [choice for choice in choices if _draws(choice)]
     return "\n".join([first, *chosen]) if chosen or _draws(first) else ""
@@ -424,21 +441,20 @@ def _sorted_without(
     return left, cardsort.classify_card(left)
 
 
-def _unseen_in(ability: str) -> str:
-    """Names what an ability's draw depends on that no sim plays, or ""."""
+def _unseen_in(ability: str) -> list[str]:
+    """Names what an ability's draw depends on that no sim plays."""
     clauses = [
         clause
         for found in _DEPENDS_ON.finditer(ability.lower())
         for clause in found.groups("")
     ]
-    return next(
-        (
-            name
-            for name, words in _UNSEEN.items()
-            if any(words.search(clause) for clause in clauses)
-        ),
-        "",
-    )
+    found_in = [
+        name
+        for name, words in _UNSEEN.items()
+        if any(words.search(clause) for clause in clauses)
+    ]
+    by_luck = draw_cards.only_by_luck(cardtext.spell_out(ability.lower()))
+    return found_in[:1] + [_LUCK] * by_luck
 
 
 def unseen(card: scryfall.Card) -> str:
@@ -452,10 +468,11 @@ def unseen(card: scryfall.Card) -> str:
     if left["kind"] == "engine":
         return ""
     waits = [
-        _unseen_in(_draw_part(card, ability))
+        name
         for ability in cardtext.abilities(card["oracle_text"])
+        for name in _unseen_in(_draw_part(card, ability))
     ]
-    return " and ".join(name for name in _UNSEEN if name in waits)
+    return " and ".join(name for name in (*_UNSEEN, _LUCK) if name in waits)
 
 
 def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:

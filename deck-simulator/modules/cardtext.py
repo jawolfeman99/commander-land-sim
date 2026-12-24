@@ -339,18 +339,28 @@ def spell_out(text: str) -> str:
     )
 
 
+# The start of a row of a die's table, in groups: "1\u20149 | ", "20 | ",
+# "15+ | ", "9 or less | ".
+TABLE_ROW = r"^(\d+)(?:[\u2014\u2013-](\d+)|(\+| or less))? \| "
+
+
 def abilities(text: str) -> list[str]:
     """Splits rules text into abilities, one per line.
 
     A modal card's bullet choices stay with the line that offers them (Black
-    Market Connections).
+    Market Connections), and a die's table with the roll (Mathise). A
+    Spacecraft's "12+ | Flying" looks like a row, but nothing is rolled.
     """
     result: list[str] = []
     for raw_line in text.split("\n"):
         line = raw_line.strip()
         if not line:
             continue
-        if line.startswith("\u2022") and result:
+        is_choice = line.startswith("\u2022")
+        is_row = re.match(TABLE_ROW, line) and re.search(
+            r"\brolls?\b", result[-1] if result else "", re.I
+        )
+        if result and (is_choice or is_row):
             result[-1] += "\n" + line
         else:
             result.append(line)

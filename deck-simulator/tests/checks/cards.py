@@ -24,6 +24,12 @@ from modules import (
 from tests import card_rows, every_card
 from tests.checks import support
 
+# Fiery Gambit: nine cards, one time in eight.
+STREAK = (
+    "Flip a coin until you lose a flip or choose to stop flipping. If you win "
+    "one or more flips, this deals 3 damage to target creature. If you win "
+    "three or more flips, draw nine cards and untap all lands you control."
+)
 # Made-up cards for counts written any way (no list of number words to keep
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
@@ -36,6 +42,86 @@ CARD_CASES = [
         "Draw a card, then draw cards equal to the number of cards named "
         "Stock Take in your graveyard.",
         "cantrip",
+    ),
+    # What luck gives you counts as it comes out on average: half a card
+    # (Winter Sky), about one of nine (Fiery Gambit), two (Contact Other
+    # Plane), one of two (Predict).
+    (
+        "Winter Flip",
+        "Sorcery",
+        1,
+        "Flip a coin. If you win the flip, Winter Flip deals 1 damage to each "
+        "player. If you lose the flip, each player draws a card.",
+        "spell",
+    ),
+    (
+        "Sure Flip",
+        "Sorcery",
+        1,
+        "Flip a coin. If you win the flip, you gain 1 life.\nDraw a card.",
+        "cantrip",
+    ),
+    ("Streak", "Sorcery", 3, STREAK, "spell"),
+    ("Cheap Streak", "Sorcery", 2, STREAK, "cantrip"),
+    (
+        "All Flips",
+        "Sorcery",
+        3,
+        "Choose a number. Flip a coin that many times. If you win all the "
+        "flips, draw two cards for each flip.",
+        "spell",
+    ),
+    (
+        "Other Roll",
+        "Sorcery",
+        4,
+        "Roll a d20.\n1\u20149 | Draw two cards.\n10\u201419 | Scry 2, then "
+        "draw two cards.\n20 | Scry 3, then draw three cards.",
+        "draw2",
+    ),
+    (
+        "Name It",
+        "Instant",
+        2,
+        "Choose a card name, then target player mills a card. If a card with "
+        "the chosen name was milled this way, you draw two cards. Otherwise, "
+        "you draw a card.",
+        "cantrip",
+    ),
+    # The table goes with its roll: this keeps drawing.
+    (
+        "Surge",
+        "Creature",
+        3,
+        "Whenever you cast an instant spell, roll a d20.\n1-9 | Each player "
+        "draws a card.\n10-20 | You draw a card.",
+        "engine",
+    ),
+    # A draw that uses the card up is once, also after a flip or a roll.
+    (
+        "Strongbox",
+        "Artifact",
+        4,
+        "{2}, {T}: Flip a coin. If you win the flip, sacrifice this artifact "
+        "and draw three cards.",
+        "spell",
+    ),
+    (
+        "Chest",
+        "Artifact",
+        3,
+        "{4}, Sacrifice this artifact: Roll a d20.\n1 | You lose 3 life.\n"
+        "2\u201420 | Draw three cards.",
+        "spell",
+    ),
+    # "Your next upkeep" comes once (Casey Jones, Vigilante).
+    (
+        "Hothead",
+        "Creature",
+        3,
+        "When this creature enters, draw three cards. At the beginning of your "
+        "next upkeep, discard three cards at random.",
+        "value",
     ),
     # Sacrificing itself to draw is once, even as its own sentence
     # (Chromatic Sphere, the Eggs).
@@ -388,6 +474,63 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Luck decides if you get any (Setzer), not how many (Hoarding Ogre).
+    (
+        "Gambler",
+        "Creature",
+        3,
+        "Whenever you win a coin flip, create two tapped Treasure tokens.",
+        "sometimes (by luck) makes Treasure, played as a plain spell",
+    ),
+    (
+        "Ogre",
+        "Creature",
+        4,
+        "Whenever this creature attacks, roll a d20.\n1\u20149 | Create a "
+        "Treasure token.\n10\u201420 | Create two Treasure tokens.",
+        "makes Treasure",
+    ),
+    (
+        "Streak",
+        "Sorcery",
+        3,
+        STREAK,
+        "sometimes (by luck) makes mana by untapping lands",
+    ),
+    (
+        "Clasher",
+        "Instant",
+        4,
+        "Counter target spell. Clash with an opponent. If you win, at the "
+        "beginning of your next main phase, you may add {C}{C}.",
+        "sometimes (by luck) one-shot mana",
+    ),
+    (
+        "Lucky Familiar",
+        "Creature",
+        2,
+        "When this creature enters, flip a coin. If you win the flip, draw a "
+        "card.",
+        "draws only with luck, played as a 2-mana creature",
+    ),
+    (
+        "Dear Familiar",
+        "Creature",
+        5,
+        "When this creature enters, flip a coin. If you win the flip, draw a "
+        "card.",
+        "costs 5 and draws only with luck",
+    ),
+    (
+        "Grove Druid",
+        "Creature",
+        4,
+        "When this creature enters, search your library for up to two basic "
+        "land cards and reveal them, then roll a d20.\n1\u20149 | Put those "
+        "cards into your hand, then shuffle.\n10\u201420 | Put those cards "
+        "onto the battlefield tapped, then shuffle.",
+        "costs 4 and puts a land into play only with luck",
+    ),
     # The lands it finds are put into play a sentence later (Sword of Hearth
     # and Home).
     (
@@ -1487,6 +1630,45 @@ GUESS_CASES = [
         "",
     ),
     ("Whenever you cast a creature spell, draw a card.", ""),
+    ("{T}: Flip a coin. If you win the flip, draw a card.", "luck"),
+    ("Whenever a player wins a coin flip, draw a card.", "luck"),
+    ("Whenever you clash and win, you may draw a card.", "luck"),
+    (
+        "Whenever you roll one or more dice, this gains flying. If any of "
+        "those results was 10 or higher, draw a card.",
+        "luck",
+    ),
+    (
+        "At the beginning of your upkeep, choose a number. An opponent "
+        "guesses which. If they guessed wrong, you draw a card.",
+        "luck",
+    ),
+    (
+        "Whenever this creature attacks, choose one at random \u2014\n"
+        "\u2022 Draw two cards.\n\u2022 Each opponent loses 4 life.",
+        "combat and luck",
+    ),
+    # Your top card: a creature or nothing (Domri Rade), but a land into play
+    # or a card in hand is a card either way (Coiling Oracle).
+    (
+        "At the beginning of your upkeep, look at the top card of your "
+        "library. If it's a creature card, you may reveal it and put it into "
+        "your hand. If you don't put the card into your hand, you may put it "
+        "into your graveyard.",
+        "luck",
+    ),
+    (
+        "At the beginning of your upkeep, reveal the top card of your "
+        "library. If it's a land card, put it onto the battlefield. "
+        "Otherwise, put that card into your hand.",
+        "",
+    ),
+    (
+        "{2}, {T}: Reveal the top card of your library. If an artifact card "
+        "is revealed this way, draw a card. If you don't draw a card this "
+        "way, put a +1/+1 counter on this creature.",
+        "luck",
+    ),
     # What it does besides drawing doesn't count.
     (
         "Whenever this creature attacks, you gain 1 life.\n"
@@ -1520,6 +1702,15 @@ FED_COMMANDER_CASES: list[
     ("one that feeds itself",
      "Lifelink\nWhenever you gain life, draw a card.",
      "Instant", "", 1, {"draws": 1}, ""),
+    # Coins and dice come from your other cards, or its own (Zndrsplt).
+    ("no dice", "Whenever you roll one or more dice, draw a card.",
+     "Instant", "", 30, {}, "you roll dice, and your deck has 0 cards"),
+    ("30 dice", "Whenever you roll one or more dice, draw a card.",
+     "Instant", "Roll a d20.", 30, {"draws": 1}, ""),
+    ("its own coins",
+     "At the beginning of combat on your turn, flip a coin.\n"
+     "Whenever a player wins a coin flip, draw a card.",
+     "Instant", "", 1, {"draws": 1}, "depends on luck"),
     ("a guess", "Whenever this creature attacks, draw a card.",
      "Instant", "", 1, {"draws": 1},
      "(a guess: what it really draws depends on combat)"),

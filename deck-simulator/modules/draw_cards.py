@@ -14,7 +14,7 @@ Typical use:
 
 import re
 
-from modules import cardtext
+from modules import cardtext, luck
 
 # The top card of your library put into your hand: a draw in all but name
 # (Necropotence, Ad Nauseam, Dark Confidant).
@@ -166,6 +166,42 @@ def you_draw(text: str) -> bool:
     )
 
 
+# A card gotten without drawing it: put into your hand, or a land into play.
+GETS_CARD = re.compile(
+    r"\bput [^.\n]*\b(?:into your hand|onto the battlefield)"
+)
+
+
+def only_by_luck(text: str) -> bool:
+    """Tells whether luck decides if rules text gets you a card.
+
+    Args:
+        text: Rules text as cardtext.text_of gives it, or one ability's.
+    """
+    ways = []
+    for way in luck.outcomes(text):
+        # "If you don't draw a card this way, ..." draws none.
+        does = re.sub(r"\bif [^,.\n]*,", "", way.text)
+        ways.append(you_draw(does) or bool(GETS_CARD.search(does)))
+    return any(ways) and not all(ways)
+
+
+def lucky_draw(text: str) -> float | None:
+    """Returns how many cards a spell draws, if luck decides how many.
+
+    That's the average. With no chances to read off the card, it's the fewest
+    it draws: Predict's one, not the two for naming the right card.
+
+    Returns:
+        The number, or None if luck doesn't change it, or if it may draw
+        none and the card doesn't say how likely that is.
+    """
+    drawn = [cards_drawn(way.text) for way in luck.outcomes(text)]
+    if len(set(drawn)) == 1:
+        return None
+    return luck.average(text, cards_drawn) or min(drawn) or None
+
+
 # A spell drawing one card counts as a cantrip only this cheap.
 CANTRIP_COST = 2
 
@@ -174,6 +210,15 @@ CANTRIP_COST = 2
 # a Berserker attacks this turn, you draw a card" (The Bloodsky Massacre). All
 # but the monarch's draw every turn (Oath of Eorl).
 CHAPTER = re.compile(r"^[ivx]+(?:, [ivx]+)* \u2014(?![^\n]*\bthe monarch\b)")
+
+
+# An ability that uses the card up to draw. The die's table under Treasure
+# Chest's "Sacrifice this artifact: Roll a d20" is part of it.
+DRAWS_ONCE = re.compile(
+    r"^[^\n]*\b(?:sacrifice|exile|discard) (?:this|it)\b[^:\n]*:"
+    r"(?!(?s:.)*\bthe monarch\b)(?s:.)*\bdraw"
+    r"|^[^\n:]*:[^\n]*\bsacrifice this(?: \w+)? and draw\b"
+)
 
 
 def draw_text(text: str) -> str:
@@ -264,11 +309,12 @@ def draw_text(text: str) -> str:
     # any color. Draw a card." draws once, and so do Relic of Progenitus's
     # "Exile this artifact:" and a channel's "Discard this card:". Unless it
     # makes you the monarch, a draw every turn (Denethor, Stone Seer).
-    text = re.sub(
-        r"[^\n]*\b(?:sacrifice|exile|discard) (?:this|it)\b[^:\n]*:"
-        r"(?![^\n]*\bthe monarch\b)[^\n]*\bdraw[^\n]*",
-        "",
-        text,
+    # So is one that goes as it draws: Sorcerer's Strongbox's "{2}, {T}: Flip
+    # a coin. If you win the flip, sacrifice this artifact and draw three".
+    text = "\n".join(
+        ability
+        for ability in cardtext.abilities(text)
+        if not DRAWS_ONCE.search(ability)
     )
     return "".join(
         sentence
@@ -297,6 +343,18 @@ def sort_draw(
         # A draw inside quotes is an ability the spell hands to a creature for
         # a turn (Unnatural Moonrise), not a draw from casting it.
         text = re.sub(r'"[^"]*"', "", text)
+        # A draw that hangs on a flip or a roll counts as what it comes to on
+        # average, in whole cards: Fiery Gambit's nine cards, one time in
+        # eight, are about one.
+        counted = lucky_draw(text)
+        if counted is not None and round(counted) < 1:
+            return dict(
+                result,
+                why=f"draws {counted:.1f} cards on average, by luck: not "
+                "counted as card draw",
+            )
+        if counted is not None:
+            text = f"draw {round(counted)} cards"
         # "Draw a card for each creature you control" (Collective Unconscious)
         # is counted like "draw X cards".
         if (
@@ -342,7 +400,9 @@ def sort_draw(
             if you_draw(ability) or TOP_TO_HAND.search(ability)
         ]
         if any(
-            re.search(r"\bwhenever\b|\bat the beginning of\b", ability)
+            re.search(
+                r"\bwhenever\b|\bat the beginning of\b(?! your next)", ability
+            )
             or ACTIVATED.match(ability)
             for ability in draw_abilities
             if not CHAPTER.match(ability)
