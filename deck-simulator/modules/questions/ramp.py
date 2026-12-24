@@ -13,14 +13,17 @@ from typing import Any, TypedDict
 
 from modules import (
     advice,
+    cardsort,
     classify,
     deck_results,
+    health,
     question,
     sim_rows,
     sim_run,
     sim_tables,
     whole_deck,
 )
+from modules.questions import plan, your_deck
 
 
 class Details(TypedDict):
@@ -85,11 +88,28 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     )
 
 
+def _needs_more(rows: sim_rows.Rows) -> bool:
+    """Tells whether the rest of the report asks for more ramp.
+
+    The plan does if it adds some, and so does a commander that comes down
+    late, unless the plan cuts ramp all the same.
+    """
+    best = plan.recommended(rows)
+    steps = best["steps"] if best else []
+    if any(step["add"] in cardsort.RAMP for step in steps):
+        return True
+    timing = your_deck.vital_signs(rows).get("cmdr_turn")
+    cuts_ramp = any(step["cut"]["what"] == "ramp" for step in steps)
+    return bool(timing and timing.off) and not cuts_ramp
+
+
 def _verdict(
     details: Details, margin: advice.Margin, rows: sim_rows.Rows
 ) -> advice.Finding:
-    """What your ramp is worth, next to half as much."""
-    del rows
+    """What your ramp is worth, next to half as much.
+
+    It never says to cut ramp when the rest of the report asks for more.
+    """
     count, yours, half = details["ramp"], details["yours"], details["with_half"]
     if not count:
         return advice.finding(
@@ -118,6 +138,18 @@ def _verdict(
     clear = advice.is_clear(gain, margin, advice.SMALL_MANA)
     if clear and gain > 0:
         return advice.finding(advice.GOOD, "Your ramp pulls its weight", text)
+    if not clear and sooner >= advice.SMALL_TURNS:
+        return advice.finding(
+            advice.GOOD, "Your ramp gets your commander out sooner", text
+        )
+    if _needs_more(rows):
+        return advice.finding(
+            advice.LOOK,
+            "Your deck could use more cheap ramp",
+            f"{text} Your deck gets going slowly, though, and "
+            f"{health.sign_for('cmdr_turn').fix} is what usually helps, so "
+            "add some rather than cut these.",
+        )
     if clear:
         return advice.finding(
             advice.LOOK,
@@ -126,10 +158,6 @@ def _verdict(
             "extra mana only helps if you have spells to spend it on. "
             "Trying a few of your ramp cards as card draw or spells may "
             "help, more so with a cheap commander.",
-        )
-    if sooner >= advice.SMALL_TURNS:
-        return advice.finding(
-            advice.GOOD, "Your ramp gets your commander out sooner", text
         )
     return advice.finding(
         advice.LOOK,

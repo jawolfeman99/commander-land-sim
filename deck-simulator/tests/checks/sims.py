@@ -277,13 +277,32 @@ def check_whole_deck() -> int:
     return support.tally("whole deck", checks)
 
 
+def _planned(step: tuple[card_changes.Cut, Any] | None) -> dict[str, Any]:
+    """Returns the plan question's details, recommending one step or none.
+
+    Args:
+        step: What it cuts and the kind it adds.
+    """
+    plans = [
+        plan.Plan(
+            steps=[{"cut": cut, "add": add, "count": 2}],
+            cards=2,
+            shortfall=0.0,
+            result=support.game_stats(5.0),
+        )
+        for cut, add in ([step] if step else [])
+    ]
+    return {"shortfall": 2.0, "worth": plan.WORTH, "plans": plans}
+
+
 def check_ramp() -> int:
     """Checks the ramp question: your ramp against half of it.
 
     The half is exactly half, and keeps the Sol Ring: Sonic the Hedgehog's 6
     ramp cards were compared with 2 and no Sol Ring, and most of what ramp
     seemed to be worth was that one card. Ramp that only gets the commander
-    out sooner is still worth having.
+    out sooner is still worth having. And ramp isn't the place to cut when the
+    plan adds some, as Amy Rose's report said, or the commander is late.
     """
     checks: list[tuple[str, bool]] = []
     for owned, half in (
@@ -295,34 +314,59 @@ def check_ramp() -> int:
     ):
         left = ramp.halved(owned, "sol")
         checks.append((f"half of {owned} is {left}", left == half))
-    for mana, turns, wanted in (
-        (2.0, 0.0, "Your ramp pulls its weight"),
-        (-2.0, 0.5, "You may have more ramp than your deck can use"),
-        (0.0, 0.3, "Your ramp gets your commander out sooner"),
-        (0.0, 0.1, "Your ramp makes little difference"),
+    more = "Your deck could use more cheap ramp"
+    too_much = "You may have more ramp than your deck can use"
+    spell: card_changes.Cut = {"what": "spell", "cost": 4}
+    rock: card_changes.Cut = {"what": "ramp", "kind": "rock"}
+    for mana, turns, late, plan_step, wanted in (
+        (2.0, 0.0, 0.0, None, "Your ramp pulls its weight"),
+        (-2.0, 0.5, 0.0, None, too_much),
+        (0.0, 0.3, 0.0, None, "Your ramp gets your commander out sooner"),
+        (0.0, 0.1, 0.0, None, "Your ramp makes little difference"),
+        (0.0, 0.1, 0.0, (spell, "engine"), "Your ramp makes little difference"),
+        (0.0, 0.1, 0.0, (spell, "rock"), more),
+        (-2.0, 0.5, 0.0, (spell, "rock"), more),
+        (0.0, 0.1, 1.0, None, more),
+        (-2.0, 0.5, 1.0, (rock, "engine"), too_much),
+        (2.0, 0.0, 1.0, (spell, "rock"), "Your ramp pulls its weight"),
     ):
         yours, less = support.game_stats(5.0), support.game_stats(5.0)
         yours["spent_t1_t8"] += mana
         less["cmdr_turn"] += turns
+        benchmark = support.game_stats(5.0)
+        benchmark["cmdr_turn"] -= late
         rows = {
-            "ramp": sim_rows.Row(
-                folder="ramp",
+            folder: sim_rows.Row(
+                folder=folder,
                 question="",
                 answer="",
                 value="",
                 value_label="",
                 margin=0.1,
                 games="",
-                details=ramp.Details(
-                    ramp=6, half=3, yours=yours, with_half=less, sol_kept=True
+                details=details,
+            )
+            for folder, details in (
+                (
+                    "ramp",
+                    ramp.Details(
+                        ramp=6,
+                        half=3,
+                        yours=yours,
+                        with_half=less,
+                        sol_kept=True,
+                    ),
                 ),
+                ("your-deck", {"yours": yours, "typical": benchmark}),
+                ("plan", _planned(plan_step)),
             )
         }
         finding = ramp.QUESTION.verdict_in(rows)
         said = f"{finding['title']}. {finding['text']}" if finding else ""
         checks.append(
             (
-                f"{mana} more mana, {turns} turns sooner: {said}",
+                f"{mana} more mana, {turns} turns sooner, {late} late, "
+                f"plan {plan_step}: {said}",
                 said.startswith(f"{wanted}. ")
                 and "half as many (3, Sol Ring included)" in said
                 and "0.0" not in said,
