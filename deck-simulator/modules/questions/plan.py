@@ -35,7 +35,8 @@ from modules import (
 
 # Each change is tried with this many cards, and two changes of PAIR cards
 # each together. The answer lists this many plans, and calls one worth making
-# when it closes this much of the shortfall (health.shortfall).
+# when it closes this much of the shortfall (health.shortfall), or all of a
+# smaller one.
 SIZES = (2, 4)
 PAIR = 2
 SHOWN = 3
@@ -72,7 +73,8 @@ class Details(TypedDict):
         standard: How the typical deck plays.
         yours: How your deck plays.
         shortfall: How far from healthy your deck is.
-        worth: How much of it a plan must close to be recommended.
+        worth: How much of it a plan must close to be recommended, unless it
+            closes all of it.
         most_cards: The most cards any plan changes.
         plans: The best few, best first.
         tried: How many were played.
@@ -243,15 +245,23 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     ]
 
 
+def _worth_making(details: Details, tried: Plan) -> bool:
+    """Tells whether a plan helps enough to recommend.
+
+    One that leaves every sign healthy does, however little was off: a deck
+    just past one green limit has a shortfall under what's worth closing.
+    """
+    closes = details["shortfall"] - tried["shortfall"]
+    return closes >= details["worth"] or (closes > 0 and not tried["shortfall"])
+
+
 def recommended(rows: sim_rows.Rows) -> Plan | None:
     """Returns the plan worth making, or None if none helps enough."""
     details = QUESTION.details_in(rows)
     if not details or not details["plans"]:
         return None
     best = details["plans"][0]
-    if details["shortfall"] - best["shortfall"] < details["worth"]:
-        return None
-    return best
+    return best if _worth_making(details, best) else None
 
 
 def lands_changed(steps: list[card_changes.Step]) -> int:
@@ -329,6 +339,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
         each
         for each in details["plans"]
         if each is not best
+        and _worth_making(details, each)
         and each["shortfall"] - best["shortfall"] < details["worth"]
     ]
     if others:

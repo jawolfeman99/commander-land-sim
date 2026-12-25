@@ -574,6 +574,7 @@ def check_report() -> int:
     checks += _out_of_cards(played)
     checks += _spare_lands()
     checks += _other_plans()
+    checks += _small_shortfall()
     checks += _enough_lands()
     checks += _commander_note(played)
     checks += _partner_words()
@@ -1506,6 +1507,36 @@ def _other_plans() -> list[tuple[str, bool]]:
             close in said and worse not in said,
         )
     ]
+
+
+def _small_shortfall() -> list[tuple[str, bool]]:
+    """Checks a deck just past green is told what makes every sign healthy.
+
+    A Sonic deck's hand was empty in 50% of games, 2 points past green. A
+    2-card swap fixed it, and the report said that no change helped enough.
+    """
+    row = plan_row(0.3)
+    details = row["details"]
+    best = details["plans"][0]
+    little = details["worth"] / 2
+    checks = []
+    for before, after, wanted in (
+        (little, 0.0, True),
+        (little, little / 2, False),
+        (0.0, 0.0, False),
+    ):
+        tried = details | {
+            "shortfall": before,
+            "plans": [best | {"shortfall": after}],
+        }
+        found = plan.recommended({"plan": row | {"details": tried}})
+        checks.append(
+            (
+                f"{before} off, {after} with the plan: {wanted}",
+                (found is not None) == wanted,
+            )
+        )
+    return checks
 
 
 def _spare_lands() -> list[tuple[str, bool]]:
