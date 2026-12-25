@@ -609,7 +609,7 @@ Everflowing Chalice	rock
 Everglades	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Evolving Wilds	land tapped fetch			WUBRG
 Exalted Sunborn	spell	can be cast for 2 mana (warp), which the sims don't play, played as a plain spell		
-Exemplar of Light	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Exemplar of Light	engine	costs 4, played as a 3-mana card that draws an extra card every turn			putting counters on your cards
 Exotic Orchard	land			WUBRG
 Expedite	cantrip			
 Expedition Map	spell	finds you a land card, which the sims don't play, played as a plain spell		
@@ -640,7 +640,7 @@ Farmer Cotton	spell		commander
 Farseek	growth			
 Fatehold Annex	land			WU
 Fatehold Charm	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Fathom Mage	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Fathom Mage	engine	costs 4, played as a 3-mana card that draws an extra card every turn			putting counters on your cards
 Fauna Shaman	spell	finds you a creature card, which the sims don't play, played as a plain spell		
 Federation Outpost	land			W
 Felix Five-Boots	spell		commander	
@@ -911,7 +911,7 @@ Hive of the Eye Tyrant	land			B
 Hobbit Hole	land tapped fetch			WUBRG
 Holdout Settlement	land			WUBRG
 Hollow Trees	land tapped	land that makes more mana as the game goes on, played as 1 mana		G
-Hollowmurk Siege	engine			
+Hollowmurk Siege	engine				putting counters on your cards
 Homeward Path	land			C
 Honest Rutstein	spell	makes spells cheaper, played as a plain spell	commander	
 Honor-Worn Shaku	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -2018,7 +2018,7 @@ Tendo Ice Bridge	land			WUBRG
 Terminal Moraine	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Terrain Generator	land			C
 Terramorphic Expanse	land tapped fetch			WUBRG
-Terrasymbiosis	engine			
+Terrasymbiosis	engine				putting counters on your cards
 Teval, the Balanced Scale	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Teysa Karlov	spell		commander	
 Tezzeret's Gambit	draw2	costs 3, and takes 2 life for part of its cost, played as a 2-mana spell that draws two		

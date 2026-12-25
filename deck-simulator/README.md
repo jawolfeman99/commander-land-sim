@@ -235,11 +235,11 @@ play your whole deck, not in the ones about one hand, one card or your colors.
 Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
 when you're ahead of them (Padeem, Consul of Innovation) or when luck is with you: a coin flip, a die, a clash, the right
 card on top (Domri Rade). Others need a creature of yours to die or be sacrificed (Skullclamp; Krav, the Unredeemed), or
-something done twice in a turn (Alphinaud Leveilleur's second spell). An opponent may get to choose (Combustible
-Gearhulk), or counters set how many you draw (Cosima, God of the Voyage). No sim plays that, so each still counts as an
-extra card every turn, and the report lists them as a guess. So is one that draws by using up tokens you only get that
-way (Professional Face-Breaker's Treasure), or from any player's spells if your deck has few of them (Niv-Mizzet,
-Parun). So is a card that draws for each of something (Shamanic Revelation's creatures, Duskana, the Rage Mother's
+something done twice in a turn (Alphinaud Leveilleur's second spell), or counters put on your cards (Danny Pink). An
+opponent may get to choose (Combustible Gearhulk), or counters set how many you draw (Cosima, God of the Voyage). No sim
+plays that, so each still counts as an extra card every turn, and the report lists them as a guess. So is one that draws
+by using up tokens you only get that way (Professional Face-Breaker's Treasure), or from any player's spells if your
+deck has few of them (Niv-Mizzet, Parun). So is a card that draws for each of something (Shamanic Revelation's creatures, Duskana, the Rage Mother's
 2/2s): it counts as three cards, or as one if it's a creature. If one hardly ever draws in your games, check the deck
 again with `--as "Coastal Piracy=spell"`. A card that finds you another (Fabricate), or may
 (Casey Jones, Jury-Rig Justiciar), counts as a plain spell, and the report says so. Treasure and other mana that takes

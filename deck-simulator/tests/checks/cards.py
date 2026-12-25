@@ -2741,7 +2741,7 @@ GUESS_CASES = [
         "\u2022 Sultai \u2014 Whenever a counter is put on a creature you "
         "control, draw a card.\n"
         "\u2022 Abzan \u2014 Whenever you attack, you gain 1 life.",
-        "",
+        "putting counters on your cards",
     ),
     # It draws whatever happens, or from what the deck does.
     (
@@ -2800,6 +2800,17 @@ GUESS_CASES = [
         "Whenever another creature you control dies, target opponent may have "
         "you draw a card.",
         "your creatures dying",
+    ),
+    # Danny Pink and Terrasymbiosis wait for counters, whichever way it's said.
+    (
+        'Creatures you control have "Whenever one or more counters are put on '
+        'this creature for the first time each turn, draw a card."',
+        "putting counters on your cards",
+    ),
+    (
+        "Whenever you put one or more +1/+1 counters on a creature you "
+        "control, you may draw that many cards. Do this only once each turn.",
+        "putting counters on your cards",
     ),
     # Cosima, God of the Voyage draws for her counters, and the other side of
     # the card has nothing to do with it.

@@ -206,6 +206,11 @@ _UNSEEN = {
     "doing something twice in a turn": re.compile(
         r"\b(?:second|third) (?:spell|card|time)\b"
     ),
+    # "Whenever one or more counters are put on this creature" (Danny Pink),
+    # "whenever you put a +1/+1 counter on" (Terrasymbiosis).
+    "putting counters on your cards": re.compile(
+        r"\bcounters? (?:is|are) put on\b|\byou put [^,]*\bcounters? on\b"
+    ),
     # Combustible Gearhulk's "target opponent may have you draw three cards".
     THEIR_CHOICE: re.compile(r"^may have you$"),
     # Cosima, God of the Voyage's voyage counters.
