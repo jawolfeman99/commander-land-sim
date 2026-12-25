@@ -655,6 +655,17 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Cavern-Hoard Dragon's note was about its Treasure only, not its 9 mana.
+    (
+        "Hoard",
+        "Creature \u2014 Dragon",
+        9,
+        "This spell costs {X} less to cast, where X is the greatest number of "
+        "artifacts an opponent controls.\nWhenever this creature deals combat "
+        "damage to a player, create a Treasure token.",
+        "makes Treasure, and can cost less than its mana value, played as a "
+        "plain spell",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",

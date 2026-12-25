@@ -41,7 +41,7 @@ Aeon Chronicler	engine	costs 5, played as a 3-mana card that draws an extra card
 Aerial Boost	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Aesi, Tyrant of Gyre Strait	engine	plays extra lands, which the sims don't, and costs 6, played as a 3-mana card that draws an extra card every turn	commander		a land you control enters
 Aether Channeler	value	costs 3, played as a 2-mana creature that draws a card		
-Afterlife from the Loam	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
+Afterlife from the Loam	spell	brings cards back from the graveyard, which the sims don't play, and can cost less than its mana value (delve), played as a plain spell		
 Aftermath Analyst	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Agadeem's Awakening // Agadeem, the Undercrypt	land			B
 Agent of Treachery	engine	costs 7, played as a 3-mana card that draws an extra card every turn		

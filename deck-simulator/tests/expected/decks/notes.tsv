@@ -330,7 +330,7 @@ lands_arixmethes	Thawing Glaciers	land that finds another land for mana, played 
 lands_arixmethes	Urza's Cave	land that finds another land for mana, played as a land that doesn't fetch
 lutri_commander	Niv-Mizzet, Parun	costs 6, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Apex Devastator	can get cards into play for free, which the sims don't play, played as a plain spell
-maular_rulebreaker	Cavern-Hoard Dragon	makes Treasure, played as a plain spell
+maular_rulebreaker	Cavern-Hoard Dragon	makes Treasure, and can cost less than its mana value, played as a plain spell
 maular_rulebreaker	Dryad of the Ilysian Grove	plays extra lands, which the sims don't, played as a plain spell
 maular_rulebreaker	Earth's Mightiest Heroes	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Elvish Piper	can get cards into play for free, which the sims don't play, played as a plain spell

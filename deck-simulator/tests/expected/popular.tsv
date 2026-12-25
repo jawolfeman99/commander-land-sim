@@ -65,7 +65,7 @@ Aragorn, King of Gondor	engine	costs 4, played as a 3-mana card that draws an ex
 Aragorn, the Uniter	spell		commander	
 Arasta of the Endless Web	spell		commander	
 Arbor Elf	spell	makes mana by untapping lands, played as a plain spell		
-Arc Reactor	spell	makes mana in a way the sims don't play, played as a plain spell		
+Arc Reactor	spell	makes mana in a way the sims don't play, and can cost less than its mana value (improvise), played as a plain spell		
 Arcane Denial	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Arcane Lighthouse	land			C
 Arcane Sanctum	land tapped			WUB
@@ -198,7 +198,7 @@ Blinkmoth Well	land			C
 Blitzball	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Blood Crypt	land			BR
 Bloodfell Caves	land tapped			BR
-Bloodline Bidding	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
+Bloodline Bidding	spell	brings cards back from the graveyard, which the sims don't play, and can cost less than its mana value (convoke), played as a plain spell		
 Bloodsoaked Insight // Sanguine Morass	land tapped			BR
 Bloodstained Mire	land fetch			BR
 Bloodstone Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -304,7 +304,7 @@ Cauldron of Essence	spell	brings cards back from the graveyard, which the sims d
 Cave of Temptation	land			WUBRG
 Cave of the Frost Dragon	land			W
 Cavern of Souls	land			WUBRG
-Cavern-Hoard Dragon	spell	makes Treasure, played as a plain spell		
+Cavern-Hoard Dragon	spell	makes Treasure, and can cost less than its mana value, played as a plain spell		
 Cavernous Maw	land			C
 Caves of Koilos	land			WB
 Cayth, Famed Mechanist	spell		commander	

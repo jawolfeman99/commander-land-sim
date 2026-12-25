@@ -212,10 +212,11 @@ def _with_catch(note: Note, kind: str, catch: str, played_as: str) -> Note:
 def _with_price(note: Note, card: Card, kind: str) -> Note:
     """Adds a card's price to a note on what else it does, if it matters.
 
-    That's a second, lower price (Anticausal Vestige), or what card draw costs
-    if the sims charge less. What a card does besides drawing still counts for
-    more, so it stays with the cards that make your deck faster. Not added to
-    a discount, which says already that the cost isn't the whole story.
+    That's how it can cost less (Cavern-Hoard Dragon, which also makes
+    Treasure), or what card draw costs if the sims charge less. What a card
+    does besides drawing still counts for more, so it stays with the cards
+    that make your deck faster. Not added to a discount, which says already
+    that the cost isn't the whole story.
 
     Args:
         note: What's said about the card already.
@@ -227,7 +228,7 @@ def _with_price(note: Note, card: Card, kind: str) -> Note:
     if kind in cardsort.DRAW:
         price = _draw_note(card, kind)
     else:
-        price = Note(_second_price(card), note.played_as)
+        price = Note(own_discount(card), note.played_as)
     if not price.does:
         return note
     return note._replace(
