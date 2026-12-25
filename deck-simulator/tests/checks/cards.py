@@ -2749,6 +2749,14 @@ GUESS_CASES = [
         "Whenever this creature attacks, draw a card.",
         "",
     ),
+    # A draw you pay for isn't a sure one (Faerie Mastermind), but it doesn't
+    # wait for anything (Azure Mage).
+    (
+        "Whenever an opponent draws their second card each turn, you draw a "
+        "card.\n{3}{U}: Each player draws a card.",
+        "your opponents",
+    ),
+    ("{3}{U}: Draw a card.", ""),
     ("Whenever you cast a creature spell, draw a card.", ""),
     ("{T}: Flip a coin. If you win the flip, draw a card.", "luck"),
     ("Whenever a player wins a coin flip, draw a card.", "luck"),

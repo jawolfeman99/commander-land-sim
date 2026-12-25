@@ -631,7 +631,7 @@ Faceless Haven	land			C
 Fact or Fiction	draw2	costs 4, played as a 2-mana spell that draws two		
 Faeburrow Elder	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Faerie Conclave	land tapped			U
-Faerie Mastermind	engine			
+Faerie Mastermind	engine				your opponents
 Fake Your Own Death	spell	makes Treasure, played as a plain spell		
 Fallen Shinobi	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Fanatic of Rhonas	dork	costs 2 and adds 4, but only if you control a creature with power 4 or greater, played as a 1-mana creature that adds 1		
@@ -758,7 +758,7 @@ Ghalta, Stampede Tyrant	spell	can get cards into play for free, which the sims d
 Ghitu Encampment	land tapped			R
 Ghost Quarter	land			C
 Ghost Town	land			C
-Ghostly Pilferer	engine			
+Ghostly Pilferer	engine				your opponents
 Gideon's Memorial	spell	makes mana in a way the sims don't play, played as a plain spell		
 Gilded Goose	spell	makes mana in a way the sims don't play, played as a plain spell		
 Gilded Lotus	spell	makes mana in a way the sims don't play, played as a plain spell		

@@ -33,6 +33,7 @@ from modules import (
     cardsort,
     cardtext,
     draw_cards,
+    notes,
     scryfall,
     wording,
 )
@@ -558,9 +559,18 @@ def unseen(card: scryfall.Card) -> str:
 
     Returns:
         "combat", "your opponents and life totals" or the like; "" if it also
-        draws without them.
+        draws without them, for free: Faerie Mastermind's "{3}{U}: Each player
+        draws a card" isn't the extra card a turn the sims play.
     """
-    _, left = _sorted_without(card, lambda each: bool(_waits_for(card, each)))
+
+    def unsure(ability: str) -> bool:
+        """Tells whether a draw waits for something, or costs mana."""
+        text = cardtext.spell_out(ability.lower())
+        return bool(
+            _waits_for(card, ability) or notes.pays_to_draw(text, "each time")
+        )
+
+    _, left = _sorted_without(card, unsure)
     if left["kind"] == "engine":
         return ""
     waits = [

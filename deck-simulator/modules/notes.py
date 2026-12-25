@@ -477,13 +477,13 @@ def _draw_note(card: Card, kind: str) -> Note:
     """
     text = cardtext.text_of(card)
     if kind == "engine":
-        when = _pays_to_draw(text, "each time")
+        when = pays_to_draw(text, "each time")
     elif draw_cards.only_by_luck(text):
         when = "with luck"
     else:
         when = _condition(
             card, lambda says: draw_cards.you_draw(says.lower())
-        ) or _pays_to_draw(text, "more")
+        ) or pays_to_draw(text, "more")
     note = _price_note(cardtext.card_mana_value(card), kind)
     return _only_when(note, kind, "draws", when)
 
@@ -519,7 +519,7 @@ def _condition(card: Card, does: Callable[[str], bool]) -> str:
     return needs[0] if needs else ""
 
 
-def _pays_to_draw(text: str, often: str) -> str:
+def pays_to_draw(text: str, often: str) -> str:
     """Says what a card's draws cost, or "" if any is free.
 
     Spectral Sailor's "{3}{U}: Draw a card" takes 4 mana a turn that the sims
