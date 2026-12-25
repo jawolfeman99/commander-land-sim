@@ -159,7 +159,13 @@ def _draw_need_lines(card: scryfall.Card) -> list[str]:
     """Says what a draw engine waits for."""
     needs, unfed = draw_needs.needs(card)
     return [
-        f"  It draws when {need.words}: {sorted_as(unfed)} in a deck where "
+        f"  It draws when {need.words}: "
+        + (
+            "a guess, since your opponents can do that too,"
+            if need.anyone
+            else sorted_as(unfed)
+        )
+        + " in a deck where "
         f"fewer than 1 card in {draw_needs.CARDS_PER_FEEDER} does that (one "
         f"that keeps doing it counts as {draw_needs.REPEATS}). As your "
         "commander it draws each turn if 1 card in "

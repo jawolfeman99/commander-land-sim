@@ -81,12 +81,14 @@ _ENTERS = re.compile(
     r" (?:enters?|dies?)\b(?! or\b)"
 )
 # "Whenever you cast an Aura, Equipment, or Vehicle spell" (Sram), "Whenever
-# you cast a spell with mana value 5 or greater" (Up the Beanstalk). Not "your
+# you cast a spell with mana value 5 or greater" (Up the Beanstalk), "Whenever
+# a player casts an instant or sorcery spell" (Niv-Mizzet, Parun). Not "your
 # second spell each turn" or "a spell that targets a creature": a card's type
 # and cost don't say if it is one. "A creature spell of the chosen type" at
 # least has to be a creature.
 _CAST = re.compile(
-    r"\b[Ww]henever [^.\n]*?\byou cast (?:or copy )?(?:an?|another|your first)"
+    r"\b[Ww]henever [^.\n]*?\b(?:you cast|a player casts) (?:or copy )?"
+    r"(?:an?|another|your first)"
     rf"(?: ({card_types.TYPES}))? spells?"
     r"(?: with ([^.,\n]*)| (?:of|that) [^.,\n]*)?(?: each turn)?,"
 )
@@ -179,6 +181,7 @@ _IF_ONE_DIES = re.compile(
     r"\b(?:when(?:ever)?|if) [^,.\n]*\bdie[sd]\b[^,.\n]*,", re.I
 )
 THEIR_CHOICE = "an opponent's choice"
+OPPONENTS = "your opponents"
 # What the sims don't play, by what a triggered ability says it waits for:
 # whether your creatures get through, and what anyone else does or has. No
 # creature of yours dies, leaves or is sacrificed in them (Krav's "Sacrifice X
@@ -188,7 +191,7 @@ _UNSEEN = {
     "combat": re.compile(
         r"\battack|\bblock|\bcombat damage\b|\bdeals? damage\b|\bis dealt\b"
     ),
-    "your opponents": re.compile(
+    OPPONENTS: re.compile(
         r"\bopponents?\b|\banother player\b|\benchanted player\b"
         r"|\byou don't control\b"
         # "If you control the artifact with the greatest mana value" (Padeem):
@@ -240,12 +243,14 @@ class Need(NamedTuple):
         types: The types it needs, as printed: "Aura, Equipment, or Vehicle".
             "" if any will do.
         limit: The mana value, power, toughness or keyword it needs, or "".
+        anyone: Whether your opponents can do it too: "a player casts".
     """
 
     words: str
     how: str
     types: str = ""
     limit: str = ""
+    anyone: bool = False
 
 
 def _can_check(limit: str) -> bool:
@@ -272,7 +277,10 @@ def need_of(ability: str) -> Need | None:
                 limit = only_if.group(2)
             limit = limit if _can_check(limit) else ""
             # "Whenever you cast a spell": all of them do.
-            return Need(words, how, types, limit) if types or limit else None
+            if not types and not limit:
+                return None
+            anyone = words.startswith("a player ")
+            return Need(words, how, types, limit, anyone)
     return None
 
 
@@ -696,6 +704,8 @@ def as_commander(
             not fed.always
             and fed.times * CARDS_PER_COMMANDER_FEEDER < deck.size
         ):
+            if any(need.anyone for need in waits_for):
+                return _guess("engine", each_turn, OPPONENTS)
             drawn = round(fed.times * CARDS_SEEN / deck.size)
             return Counted(
                 "value" if drawn else "spell",
@@ -714,9 +724,14 @@ def as_commander(
 
 def _with_guess(card: scryfall.Card, kind: str, why: str) -> Counted:
     """Counts a commander as this kind, and says if that's a guess."""
-    if unsure := depends_on(card, kind):
-        why += f" (a guess: what it really draws depends on {unsure})"
-    return Counted(kind, why, guess=bool(unsure))
+    unsure = depends_on(card, kind)
+    return _guess(kind, why, unsure) if unsure else Counted(kind, why)
+
+
+def _guess(kind: str, why: str, unsure: str) -> Counted:
+    """Counts a commander as this kind, as a guess that depends on something."""
+    why += f" (a guess: what it really draws depends on {unsure})"
+    return Counted(kind, why, guess=True)
 
 
 def check_draws(
@@ -752,10 +767,15 @@ def check_draws(
 def _check(
     entry: cardtext.Entry, card: scryfall.Card, short: dict[Need, int]
 ) -> None:
-    """Sorts a draw engine again without what its deck is short of."""
+    """Sorts a draw engine again without what its deck is short of.
+
+    What your opponents can do too still draws, but it's a guess.
+    """
+    theirs = any(need.anyone for need in short)
+    short = {need: count for need, count in short.items() if not need.anyone}
     left, again = _sorted_without(card, lambda each: need_of(each) in short)
     if again["kind"] == "engine":
-        entry["waits_on"] = depends_on(left, "engine")
+        entry["waits_on"] = depends_on(left, "engine") or OPPONENTS * theirs
         return
     entry.update(again)
     entry["why"] = "; ".join(

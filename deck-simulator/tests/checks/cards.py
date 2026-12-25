@@ -2801,7 +2801,51 @@ def check_unfed_engines() -> int:
                 == (wanted, int(wanted == "engine")),
             )
         )
-    return support.tally("unfed engines", checks + _fed_commanders())
+    checks += _fed_commanders() + _fed_by_anyone()
+    return support.tally("unfed engines", checks)
+
+
+def _fed_by_anyone() -> list[tuple[str, bool]]:
+    """Checks a card that draws from anyone's spells is held to your deck's.
+
+    Niv-Mizzet, Parun stays a draw engine with few instants and sorceries,
+    since your opponents cast them too, but the report says it's a guess.
+    """
+    text = "Whenever a player casts an instant or sorcery spell, draw a card."
+    checks = []
+    for count, sure in ((1, False), (12, False), (30, True)):
+        cards = {
+            name: support.made_up_card(name, type_line, 3, words)
+            for name, type_line, words in (
+                ("Niv", FOX[0], text),
+                ("Engine", "Enchantment", text),
+                ("Other", "Instant", ""),
+                ("Plains", "Basic Land \u2014 Plains", "({T}: Add {W}.)"),
+            )
+        }
+        for card in cards.values():
+            card["color_identity"] = []
+        parsed = deckfile.parse(
+            f"1 Niv\n1 Engine\n{count} Other\n{98 - count} Plains\n"
+        )
+        entries, deck = classify.build(parsed, cards, ["Niv"])
+        engine = next(entry for entry in entries if entry["name"] == "Engine")
+        waits_on = engine.get("waits_on", "")
+        ability = deck["commander_ability"]
+        enough = count * draw_needs.CARDS_PER_FEEDER >= 100
+        checks += [
+            (
+                f"{count} instants for anyone's: {engine['kind']}, {waits_on}",
+                (engine["kind"], waits_on)
+                == ("engine", "" if enough else draw_needs.OPPONENTS),
+            ),
+            (
+                f"{count} instants for a commander: {ability}",
+                ability == {"draws": 1}
+                and bool(deck.get("commander_missed")) != sure,
+            ),
+        ]
+    return checks
 
 
 # Lands whose colored mana casts only some spells: (what the case is, the
@@ -3019,6 +3063,20 @@ EXPLAIN_CASES = [
         "draw that many cards.",
         [],
         ["Sorted as: spell", "Its text mentions card draw"],
+    ),
+    # One your opponents feed too, whatever deck it's in.
+    (
+        "Niv",
+        "Creature \u2014 Dragon",
+        3,
+        "Whenever a player casts an instant or sorcery spell, draw a card.",
+        [],
+        [
+            "Sorted as: engine",
+            "It draws when a player casts an instant or sorcery spell: a "
+            "guess, since your opponents can do that too, in a deck where "
+            "fewer than 1 card in 10 does that",
+        ],
     ),
     # A draw engine in the right deck only.
     (

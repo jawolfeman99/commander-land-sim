@@ -183,28 +183,31 @@ lutri_commander	commander_names	["Lutri, the Spellchaser"]
 lutri_commander	commander_pips	["UU"]
 lutri_companion_arena	commander	["Niv-Mizzet, Parun"]
 lutri_companion_arena	commander_ability	{"draws": 1}
-lutri_companion_arena	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast"]
+lutri_companion_arena	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 lutri_companion_arena	commander_colors	["UR"]
 lutri_companion_arena	commander_costs	[6]
 lutri_companion_arena	commander_known	true
+lutri_companion_arena	commander_missed	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 lutri_companion_arena	commander_names	["Niv-Mizzet, Parun"]
 lutri_companion_arena	commander_pips	["UUURRR"]
 lutri_companion_arena	companion	["Lutri, the Spellchaser"]
 lutri_companion_block	commander	["Niv-Mizzet, Parun"]
 lutri_companion_block	commander_ability	{"draws": 1}
-lutri_companion_block	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast"]
+lutri_companion_block	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 lutri_companion_block	commander_colors	["UR"]
 lutri_companion_block	commander_costs	[6]
 lutri_companion_block	commander_known	true
+lutri_companion_block	commander_missed	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 lutri_companion_block	commander_names	["Niv-Mizzet, Parun"]
 lutri_companion_block	commander_pips	["UUURRR"]
 lutri_companion_block	companion	["Lutri, the Spellchaser"]
 lutri_in_deck	commander	["Niv-Mizzet, Parun"]
 lutri_in_deck	commander_ability	{"draws": 1}
-lutri_in_deck	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast"]
+lutri_in_deck	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 lutri_in_deck	commander_colors	["UR"]
 lutri_in_deck	commander_costs	[6]
 lutri_in_deck	commander_known	true
+lutri_in_deck	commander_missed	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 lutri_in_deck	commander_names	["Niv-Mizzet, Parun"]
 lutri_in_deck	commander_pips	["UUURRR"]
 maular_rulebreaker	commander	["Maular, the Next Evolution"]
@@ -265,10 +268,11 @@ pairing_friends_forever	commander_names	["Bjorna, Nightfall Alchemist", "Cecily,
 pairing_friends_forever	commander_pips	["UBR", "UR"]
 pairing_invalid	commander	["Atraxa, Praetors' Voice", "Niv-Mizzet, Parun"]
 pairing_invalid	commander_ability	{"draws": 1, "partner": {"cost": 4}}
-pairing_invalid	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast", "Niv-Mizzet, Parun and Atraxa, Praetors' Voice are cast one at a time (6 and 4 mana); \"commander on turn\" is the turn both are out", "Atraxa, Praetors' Voice's ability isn't played: once it's cast, it does nothing in the sims"]
+pairing_invalid	commander_ability_notes	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)", "Niv-Mizzet, Parun and Atraxa, Praetors' Voice are cast one at a time (6 and 4 mana); \"commander on turn\" is the turn both are out", "Atraxa, Praetors' Voice's ability isn't played: once it's cast, it does nothing in the sims"]
 pairing_invalid	commander_colors	["UR", "WUBG"]
 pairing_invalid	commander_costs	[4, 6]
 pairing_invalid	commander_known	true
+pairing_invalid	commander_missed	["Niv-Mizzet, Parun draws an extra card each turn after it's cast (a guess: what it really draws depends on your opponents)"]
 pairing_invalid	commander_names	["Atraxa, Praetors' Voice", "Niv-Mizzet, Parun"]
 pairing_invalid	commander_pips	["UUURRR", "GWUB"]
 pairing_invalid	commander_problem	Atraxa, Praetors' Voice and Niv-Mizzet, Parun can't be commanders together: two commanders need Partner, Partner with each other, Friends forever, the same Partner—group, a creature that chooses a Background with a Background, or a Doctor with a Doctor's companion
