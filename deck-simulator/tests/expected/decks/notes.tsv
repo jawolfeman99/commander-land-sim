@@ -23,6 +23,7 @@ banned_and_game_changers	Bolas's Citadel	can play cards from the top of your lib
 banned_and_game_changers	Brago's Favor	makes spells cheaper, played as a plain spell
 banned_and_game_changers	Channel	one-shot mana (a ritual), played as a plain spell
 banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
+banned_and_game_changers	Contract from Below	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
@@ -65,6 +66,7 @@ banned_and_game_changers	Tergrid, God of Fright // Tergrid's Lantern	brings card
 banned_and_game_changers	The One Ring	costs 4, played as a 3-mana card that draws an extra card every turn
 banned_and_game_changers	Tinker	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Tolarian Academy	land that makes more mana as the game goes on, played as 1 mana
+banned_and_game_changers	Underworld Breach	can play cards from your graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	Yawgmoth's Bargain	costs 6, played as a 3-mana card that draws an extra card every turn
 big_mana_eldrazi	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 big_mana_eldrazi	Basalt Monolith	makes mana in a way the sims don't play, played as a plain spell
@@ -117,6 +119,7 @@ bumbleflower	Selvala, Explorer Returned	makes mana in a way the sims don't play,
 bumbleflower	Stock Up	costs 3, played as a 2-mana spell that draws two
 bumbleflower	Tataru Taru	makes Treasure, played as card draw only
 bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
+card_layouts	Commit // Memory	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 card_layouts	Fire // Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Fire/Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
@@ -154,6 +157,7 @@ cedh_fast_mana	Mox Opal	costs 0 and adds 1, but only if you control three or mor
 cedh_fast_mana	Rite of Flame	one-shot mana (a ritual), played as a plain spell
 cedh_fast_mana	Simian Spirit Guide	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Smothering Tithe	makes Treasure, played as a plain spell
+cedh_fast_mana	Underworld Breach	can play cards from your graveyard, which the sims don't play, played as a plain spell
 commander_back_face	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 companion_last_block	Wayfarer's Bauble	finds lands in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Blitzball Stadium	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -271,6 +275,7 @@ jasper_off_color	You Find Some Prisoners	can play other players' cards, which th
 jasper_off_color	Zidane Tribal	makes Treasure, played as a plain spell
 kratos_commander_tag	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
 kratos_commander_tag	Buster Sword	can get cards into play for free, which the sims don't play, played as card draw only
+kratos_commander_tag	Clive, Ifrit's Dominant / Ifrit, Warden of Inferno	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 kratos_commander_tag	Court of Embereth	costs 4, played as a 3-mana card that draws an extra card every turn
 kratos_commander_tag	Curse of Opulence	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
 kratos_commander_tag	Cursed Mirror	costs 3 and adds 1, played as a 2-mana rock that adds 1
@@ -453,6 +458,7 @@ rulebreaker_whtz_250	Trouble in Pairs	costs 4, played as a 3-mana card that draw
 rulebreaker_whtz_250	Urza's Incubator	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Vanquisher's Banner	costs 5, played as a 3-mana card that draws an extra card every turn
 rulebreaker_whtz_250	Wayfarer's Bauble	finds lands in a way the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Windfall	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 selvala_parley	Beast Whisperer	costs 4, played as a 3-mana card that draws an extra card every turn
 selvala_parley	Elvish Archdruid	makes more mana as the game goes on, played as a 2-mana rock that adds 1

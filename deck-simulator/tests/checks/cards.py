@@ -655,6 +655,52 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Underworld Breach, Snapcaster Mage, Goblin Welder and Wheel of Fortune
+    # had no note; Wheel and Deal's opponents throw away their hands, not you.
+    (
+        "Breach",
+        "Enchantment",
+        2,
+        "Each nonland card in your graveyard has escape.",
+        "can play cards from your graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Snap Mage",
+        "Creature \u2014 Wizard",
+        2,
+        "When this creature enters, target instant or sorcery card in your "
+        "graveyard gains flashback until end of turn.",
+        "can play cards from your graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Welder",
+        "Creature \u2014 Goblin Artificer",
+        1,
+        "{T}: Choose target artifact a player controls and target artifact "
+        "card in that player's graveyard. If both targets are still legal as "
+        "this ability resolves, that player simultaneously sacrifices the "
+        "artifact and returns the artifact card to the battlefield.",
+        "brings cards back from the graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Wheel",
+        "Sorcery",
+        3,
+        "Each player discards their hand, then draws seven cards.",
+        "throws away your hand to draw a new one, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Their Wheel",
+        "Instant",
+        4,
+        "Any number of target opponents each discard their hands, then draw "
+        "seven cards.",
+        "",
+    ),
     # Cards like Bolas's Citadel, Force of Will and Nyxbloom Ancient, and what
     # must stay without a note.
     (

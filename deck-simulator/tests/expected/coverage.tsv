@@ -254,6 +254,7 @@ Cleric Class	spell	brings cards back from the graveyard, but only at level 3, wh
 Cloudpost	land tapped	land that makes more mana as the game goes on, played as 1 mana		C
 Coliseum Behemoth	value	costs 7, played as a 2-mana creature that draws a card		
 Combat Thresher	value	costs 3, played as a 2-mana creature that draws a card		
+Commit // Memory	spell	throws away your hand to draw a new one, which the sims don't play, played as a plain spell		
 Component Pouch	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Concealed Courtyard	land			WB
 Conduit of Storms // Conduit of Emrakul	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -824,7 +825,7 @@ The Eighth Doctor	spell	can play cards from your graveyard, which the sims don't
 The Emperor of Palamecia // The Lord Master of Hell	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 The Everflowing Well // The Myriad Pools	draw2	costs 3, played as a 2-mana spell that draws two		
 The Fourth Doctor	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell	commander doctor	
-The Fugitive Doctor	value	costs 5, played as a 2-mana creature that draws a card	commander doctor	
+The Fugitive Doctor	value	can play cards from your graveyard, which the sims don't play, and costs 5, played as a 2-mana creature that draws a card	commander doctor	
 The Inner Light	spell	makes Treasure, played as a plain spell		
 The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only			how many it counts ("X cards and you lose X life, where X is the greatest mana value among cards exiled this way")
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		

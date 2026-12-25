@@ -54,7 +54,6 @@ Analyze the Pollen	mentions a land search
 Anep, Vizier of Hazoret	mentions card draw	
 Animist's Might	mentions free or cheaper spells	
 Anje Falkenrath	mentions card draw; tagged: draws again and again	
-Anje's Ravager	mentions card draw; tagged: draws again and again	
 Anje, Maid of Dishonor	tagged: draws again and again	
 Annex	tagged: ramp	
 Annihilate	mentions card draw	
@@ -77,7 +76,6 @@ Armillary Sphere	mentions a land search
 Arms Race	tagged: puts cards into play	
 Arni, Humble Scribe	mentions card draw; tagged: draws again and again	
 Arrester's Admonition	mentions card draw	
-Arzakon	mentions card draw	
 Ashaya, Soul of the Wild	tagged: ramp	
 Ashling, Rekindled // Ashling, Rimebound	mentions card draw; tagged: draws again and again; tagged: ramp	
 Assassin Gauntlet	mentions card draw; tagged: draws again and again	
@@ -130,7 +128,6 @@ Barrow Ghoul	mentions exiling cards you may play
 Basilica Skullbomb	mentions card draw	
 Battle of Frost and Fire	mentions card draw	
 Battlefield Scavenger	mentions card draw; tagged: draws again and again	
-Battlewing Mystic	mentions card draw	
 Baxter, Fly in the Ointment	mentions card draw	
 Bazaar Trademage	mentions card draw	
 Bazaar of Baghdad	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -188,7 +185,6 @@ Boosted Sloop	mentions card draw; tagged: draws again and again
 Borborygmos and Fblthp	mentions card draw; tagged: draws again and again	
 Borderland Ranger	mentions a land search	
 Borg Scout Sphere	mentions card draw	
-Borrowed Knowledge	mentions card draw	
 Bouncer's Beatdown	mentions free or cheaper spells	
 Boundary Lands Ranger	mentions card draw; tagged: draws again and again	
 Braided Net // Braided Quipu	tagged: draws again and again	
@@ -240,10 +236,8 @@ Captain James T. Kirk	mentions card draw; tagged: draws again and again
 Captain of Umbar	mentions card draw; tagged: draws again and again	
 Careful Consideration	mentions card draw	
 Careful Study	mentions card draw	
-Carnage Interpreter	mentions card draw	
 Carnival Elephant Meteor	mentions card draw	
 Carrier Pigeons	counts as drawing every turn, not tagged	
-Case of the Crimson Pulse	mentions card draw; tagged: draws again and again	
 Case of the Pilfered Proof	tagged: draws again and again	
 Case of the Shattered Pact	mentions a land search	
 Casting of Bones	mentions card draw	
@@ -263,13 +257,10 @@ Ceremonial Knife	tagged: draws again and again
 Ceta Disciple	mentions mana	
 Ceta Sanctuary	mentions card draw; tagged: draws again and again	
 Chains of Mephistopheles	mentions card draw	
-Chandra Ablaze	mentions card draw; mentions free or cheaper spells; tagged: draws again and again	
 Chandra's Defeat	mentions card draw	
 Chandra's Regulator	mentions card draw; tagged: draws again and again	
 Chandra, Flamecaller	mentions card draw; tagged: draws again and again	
-Chandra, Heart of Fire	mentions card draw; mentions playing cards from elsewhere; tagged: ramp	
 Chandra, Spark Hunter	mentions card draw; tagged: draws again and again	
-Change of Fortune	mentions card draw	
 Changeling Wayfinder	mentions a land search	
 Chaos Harlequin	mentions exiling cards you may play	
 Charging Strifeknight	mentions card draw; tagged: draws again and again	
@@ -292,7 +283,6 @@ Clear the Land	mentions a land put into play; tagged: ramp
 Clear the Mind	mentions card draw	
 Clever Conjurer	tagged: ramp	
 Clinquant Skymage	mentions card draw	
-Clive, Ifrit's Dominant // Ifrit, Warden of Inferno	mentions card draw; tagged: ramp	
 Clockwork Fox	mentions card draw	
 Clockwork Percussionist	mentions card draw	
 Cloistered Telepath	mentions card draw	
@@ -310,7 +300,6 @@ Colossus of the Blood Age	mentions card draw
 Combat Courier	mentions card draw	
 Commander Raffi Musiker	mentions card draw	
 Commence the Endgame	counts as card draw, not tagged	
-Commit // Memory	mentions card draw	
 Communal Brewing	mentions card draw	
 Compass Gnome	mentions a land search	
 Compulsion	mentions card draw; tagged: draws again and again	
@@ -363,7 +352,6 @@ Cyclonus, the Saboteur // Cyclonus, Cybertronian Fighter	tagged: draws again and
 D'Vana Tendi, Optimistic Ensign	tagged: ramp	
 Dack Fayden	mentions card draw; tagged: draws again and again	
 Daemogoth Woe-Eater	mentions card draw	
-Dangerous Wager	mentions card draw	
 Daredevil Dragster	mentions card draw	
 Daredevil, Fearless Fighter	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Daredevil, Man Without Fear	mentions exiling cards you may play; mentions playing cards from elsewhere	
@@ -448,7 +436,6 @@ Down in the Valley	mentions a land search
 Dr. Pulaski, Cynical Clinician	mentions card draw	
 Drag Under	mentions card draw	
 Drag to the Roots	mentions free or cheaper spells	
-Dragon Mage	mentions card draw; tagged: draws again and again	
 Dragonborn Looter	mentions card draw; tagged: draws again and again	
 Dragonfly Swarm	mentions card draw	
 Dragonhawk, Fate's Tempest	mentions exiling cards you may play; mentions playing cards from elsewhere	
@@ -641,7 +628,6 @@ Frost Augur	counts as drawing every turn, not tagged
 Frostbite Pyromental	counts as drawing every turn, not tagged	
 Frostpyre Arcanist	mentions free or cheaper spells	
 Fruit of the First Tree	mentions card draw	
-Fugitive Codebreaker	mentions card draw	
 Fungal Shambler	mentions card draw; tagged: draws again and again	
 Furnace Skullbomb	mentions card draw	
 Furtive Analyst	mentions card draw; tagged: draws again and again	
@@ -759,7 +745,6 @@ Higure, the Still Wind	tagged: puts cards into play
 Hildibrand Manderville // Gentleman's Rise	mentions playing cards from elsewhere	
 Hired Giant	mentions a land put into play	
 Historian's Wisdom	mentions card draw	
-Hoarder's Overflow	mentions card draw	
 Hobble	mentions card draw	
 Hold for Questioning	mentions card draw	
 Hold for Ransom	mentions card draw	
@@ -813,7 +798,6 @@ Implement of Ferocity	mentions card draw
 Implement of Improvement	mentions card draw	
 Implement of Malice	mentions card draw	
 Implode	mentions card draw	
-Imposing Grandeur	mentions card draw	
 Impossible Inferno	mentions card draw	
 Improbable Alliance	mentions card draw; tagged: draws again and again	
 In Bolas's Clutches	tagged: ramp	
@@ -869,14 +853,12 @@ Ixhel, Scion of Atraxa	tagged: casts other players' cards
 Izzet Charm	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Izzet Chemister	mentions free or cheaper spells	
 Jace Reawakened	mentions card draw; tagged: draws again and again	
-Jace's Archivist	mentions card draw	
 Jace's Erasure	mentions card draw	
 Jace's Projection	mentions card draw	
 Jace, Cunning Castaway	mentions card draw; tagged: draws again and again	
 Jace, Reality Sculptor	tagged: draws again and again	
 Jace, Vryn's Prodigy // Jace, Telepath Unbound	mentions card draw; tagged: draws again and again	
 Jace, the Mind Sculptor	counts as drawing every turn, not tagged	
-Jack of Hearts, Volatile Hero	mentions card draw	
 Jack-o'-Lantern	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Jackdaw	mentions card draw; tagged: draws again and again	
 Jacob Frye	mentions playing cards from elsewhere	
@@ -949,7 +931,6 @@ Kitsa, Otterball Elite	mentions card draw; tagged: draws again and again
 Knife	mentions card draw	
 Knights of Dol Amroth	mentions card draw	
 Knockout Blow	mentions free or cheaper spells	
-Knollspine Dragon	mentions card draw	
 Knowledge Pool	mentions free or cheaper spells; tagged: casts other players' cards	
 Knowledge Seeker	mentions card draw	
 Knowledge Vault	mentions exiling cards you may play	
@@ -1049,7 +1030,6 @@ Magmatic Hellkite	mentions a land put into play
 Magus of the Bazaar	mentions card draw; tagged: draws again and again	
 Magus of the Coffers	mentions mana; tagged: ramp	
 Magus of the Jar	mentions card draw	
-Magus of the Wheel	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
 Majestic Metamorphosis	mentions card draw	
 Malcator's Watcher	mentions card draw	
 Malignant Growth	mentions card draw	
@@ -1190,7 +1170,6 @@ Nafs Asp	mentions card draw
 Nahiri's Lithoforming	mentions card draw; mentions playing cards from elsewhere; tagged: ramp	
 Nahiri's Warcrafting	mentions playing cards from elsewhere	
 Nahiri, Storm of Stone	tagged: makes something cheaper	
-Naktamun Lorespinner // Wheel of Fortune	mentions card draw; tagged: draws again and again	
 Namor, Scourge of the Seas	tagged: draws again and again	
 Narset Transcendent	counts as drawing every turn, not tagged	
 Narset, Jeskai Waymaster	mentions card draw; tagged: draws again and again	
@@ -1217,7 +1196,6 @@ Neyam Shai Murad	tagged: ramp
 Nezumi Freewheeler // Hideous Fleshwheeler	tagged: ramp	
 Nezumi Prowler	tagged: puts cards into play	
 Niambi, Esteemed Speaker	mentions card draw; tagged: draws again and again	
-Nibelheim Aflame	mentions card draw	
 Nico Minoru, Runaway	mentions free or cheaper spells; mentions playing cards from elsewhere	
 Nicol Bolas, the Ravager // Nicol Bolas, the Arisen	tagged: draws again and again	
 Nightmares and Daydreams	mentions card draw	
@@ -1250,7 +1228,6 @@ Nylea's Intervention	mentions a land search
 Nylea, Keen-Eyed	counts as drawing every turn, not tagged	
 Oath of Jace	mentions card draw	
 Oath of Lieges	mentions a land put into play; tagged: ramp	
-Oath of Scholars	mentions card draw; tagged: draws again and again	
 Ob Nixilis, the Hate-Twisted	mentions card draw; tagged: draws again and again	
 Obelisk of Alara	mentions card draw; tagged: draws again and again	
 Oblivious Bookworm	mentions card draw; tagged: draws again and again	
@@ -1265,7 +1242,6 @@ Oculus	mentions card draw
 Oculus Whelp	mentions card draw	
 Of Herbs and Stewed Rabbit	mentions card draw	
 Oft-Nabbed Goat	counts as drawing every turn, not tagged	
-Ogre-Head Helm	mentions card draw; tagged: draws again and again	
 Oildeep Gearhulk	mentions card draw	
 Ojutai's Command	mentions card draw	
 Okiba-Gang Shinobi	tagged: puts cards into play	
@@ -1312,7 +1288,6 @@ Overlaid Terrain	mentions mana; tagged: ramp
 Overlord of the Hauntwoods	tagged: ramp	
 Overwhelmed Archivist // Archive Haunt	mentions card draw; tagged: draws again and again	
 Owl Familiar	mentions card draw	
-Ox of Agonas	mentions card draw	
 Pack Attack	mentions card draw	
 Pain Seer	counts as drawing every turn, not tagged	
 Painter's Studio // Defaced Gallery	mentions card draw	
@@ -1403,7 +1378,6 @@ Purple Worm	mentions free or cheaper spells
 Purple-Crystal Crab	mentions card draw	
 Pursuit of Knowledge	mentions card draw	
 Pyknite	counts as drawing every turn, not tagged	
-Pyretic Charge	mentions card draw	
 Pyrite Spellbomb	mentions card draw	
 Pyrrhic Blast	mentions card draw	
 Q, Stacking the Deck	mentions playing cards from elsewhere	
@@ -1429,7 +1403,6 @@ Rally the Monastery	mentions free or cheaper spells
 Ranar the Ever-Watchful	tagged: makes something cheaper	
 Rankle, Master of Pranks	mentions card draw; tagged: draws again and again	Everyone draws, for combat damage, as one choice of three.
 Ransom Note	mentions card draw	
-Raphael's Technique	mentions card draw	
 Raphael, Most Attitude	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Raphael, Ninja Destroyer	tagged: ramp	
 Raul, Trouble Shooter	mentions playing cards from elsewhere	
@@ -1499,7 +1472,6 @@ Ritual of Rejuvenation	mentions card draw
 Ritual of Steel	counts as drawing every turn, not tagged	
 River Song	mentions card draw	
 Riverwheel Sweep	mentions card draw	
-Rix Maadi Reveler	mentions card draw	
 Ro Laren, Double Agent	mentions card draw; tagged: draws again and again	
 Roadside Blowout	mentions card draw; mentions free or cheaper spells	
 Robber Fly	mentions card draw	
@@ -1527,7 +1499,6 @@ Run Over	mentions free or cheaper spells
 Runeboggle	mentions card draw	
 Runed Servitor	mentions card draw	
 Runeforge Champion	mentions free or cheaper spells; tagged: makes something cheaper	
-Runehorn Hellkite	mentions card draw	
 Runewing	mentions card draw	
 Rushing-Tide Zubera	mentions card draw	
 Sabin, Master Monk	tagged: draws again and again	
@@ -1537,7 +1508,6 @@ Sage's Reverie	mentions card draw
 Sages of the Anima	mentions card draw	
 Sagu Wildling // Roost Seek	mentions a land search	
 Saheeli, the Gifted	tagged: makes something cheaper	
-Sail into the West	mentions card draw	
 Sakashima's Student	tagged: puts cards into play	
 Sakiko, Mother of Summer	tagged: ramp	
 Salt Vampire	mentions card draw	
@@ -1597,7 +1567,6 @@ Selhoff Entomber	mentions card draw; tagged: draws again and again
 Selvala's Charge	mentions card draw	
 Senate Guildmage	mentions card draw; tagged: draws again and again	
 Senator Peacock	mentions card draw; tagged: draws again and again	
-Sensation Gorger	mentions card draw; tagged: draws again and again	
 Serpent's Soul-Jar	mentions playing cards from elsewhere	
 Settle the Wreckage	mentions a land put into play; tagged: ramp	
 Seven of Nine, Tertiary Adjunct	mentions card draw; tagged: draws again and again	
@@ -1661,7 +1630,6 @@ Skyclave Aerialist // Skyclave Invader	tagged: ramp
 Skyclave Shade	mentions playing cards from elsewhere	
 Skycloud Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Skyswimmer Koi	mentions card draw; tagged: draws again and again	
-Slate of Ancestry	mentions card draw; tagged: draws again and again	
 Slay	mentions card draw	
 Slice in Twain	mentions card draw	
 Slinking Skirge	mentions card draw	
@@ -1673,7 +1641,6 @@ Sméagol, Helpful Guide	tagged: ramp
 Snakeform	mentions card draw	
 Snazzy Aether Homunculus	mentions card draw; tagged: draws again and again	
 Sneaky Snacker	mentions card draw	
-Snort	mentions card draw	
 Snow Day	mentions card draw	
 Sokka, Bold Boomeranger	mentions card draw	
 Sokrates, Athenian Teacher	mentions card draw; tagged: draws again and again	
@@ -1964,7 +1931,6 @@ U.S.S. Enterprise-C, Time-Tossed	mentions card draw
 Uba Mask	mentions card draw	
 Uldaros Theorix	mentions free or cheaper spells; mentions playing cards from elsewhere	
 Ultron, Unlimited	tagged: draws again and again	
-Umaro, Raging Yeti	mentions card draw; tagged: draws again and again	
 Unbender Tine	tagged: ramp	
 Uncomfortable Chill	mentions card draw	
 Unctus, Grand Metatect	mentions card draw; tagged: draws again and again	
@@ -1994,7 +1960,6 @@ Uthros Scanship	mentions card draw
 Valentina Allegra de Fontaine	tagged: draws again and again	
 Vampirism	counts as drawing every turn, not tagged	
 Vannifar, Evolved Enigma	tagged: puts cards into play	
-Variable Chaser // Arc of Fortune	mentions card draw	
 Varina, Lich Queen	mentions card draw; tagged: draws again and again	
 Vault 11: Voter's Dilemma	mentions card draw	
 Vault 87: Forced Evolution	mentions card draw	
@@ -2014,7 +1979,6 @@ Vibrance	mentions a land search
 Vic Fontaine, One Night Only	mentions card draw	
 Victor Mancha, Runaway	mentions playing cards from elsewhere	
 Vile Redeemer	mentions mana; tagged: ramp	
-Vindictive Flamestoker	mentions card draw	
 Viridian Acolyte	mentions mana	
 Virtue of Courage // Embereth Blaze	mentions playing cards from elsewhere	
 Visions of Dominance	mentions free or cheaper spells	
@@ -2057,18 +2021,15 @@ Wellspring	tagged: ramp
 Wesley Crusher, Starfleet Cadet	mentions card draw	
 Wharf Infiltrator	mentions card draw; tagged: draws again and again	
 Wheel and Deal	mentions card draw	
-Wheel of Misfortune	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
 Wheel of Potential	mentions card draw; mentions playing cards from elsewhere	
 Whirling Catapult	mentions exiling cards you may play	
 Whirlwind Technique	mentions card draw	
 Whiskerquill Scribe	mentions card draw; tagged: draws again and again	
-Whispering Madness	mentions card draw	
 White Orchid Phantom	mentions a land put into play	
 Wickerfolk Thresher	counts as drawing every turn, not tagged	
 Wild Evocation	mentions a land put into play; mentions free or cheaper spells; tagged: ramp; tagged: puts cards into play	
 Wild-Field Scarecrow	mentions a land search	
 Wildsize	mentions card draw	
-Will of the Jeskai	mentions card draw	
 Wilt in the Heat	mentions free or cheaper spells	
 Wilt-Leaf Liege	tagged: puts cards into play	
 Windrider Wizard	mentions card draw; tagged: draws again and again	

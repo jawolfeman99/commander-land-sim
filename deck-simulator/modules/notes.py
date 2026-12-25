@@ -240,7 +240,9 @@ def _on_time(card: Card, kind: str) -> Note:
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind)
     price = _draw_note(card, kind) if kind in cardsort.DRAW else Note()
-    does = left_out(card, kind) or _discount(card, kind)
+    does = (
+        left_out(card, kind) or _discount(card, kind) or _new_hand(card, kind)
+    )
     # A land that comes late, if at all, matters least.
     if not does and not price.does:
         does = _becomes_land(card)
@@ -313,6 +315,21 @@ PLAYS_FROM = re.compile(
 DRAWS_DOUBLE = re.compile(
     r"\bif you would draw [^.]*\bdraw (?:two|three|twice|that many)\b"
 )
+# Lets you cast cards in your graveyard with a keyword: "each nonland card in
+# your graveyard has escape" (Underworld Breach), "target instant or sorcery
+# card in your graveyard gains flashback" (Snapcaster Mage).
+CASTS_AGAIN = re.compile(
+    r"\bcards? in your graveyard (?:has|have|gains?) "
+    r"(?:flashback|escape|unearth|retrace|jump-start|disturb)\b"
+)
+# "Each player discards their hand, then draws seven cards" (Wheel of
+# Fortune): not card draw, since the hand it throws away can be as big. Wheel
+# and Deal's is your opponents' hands.
+NEW_HAND = re.compile(
+    r"(?<!\bopponents each )\b(?:discards? (?:their|your) hands?"
+    r"|shuffles? (?:their|your) hands?(?: and graveyards?)? into)\b"
+    r"(?:: |[^.:]*\b)draws?\b"
+)
 
 
 LIBRARY_CARDS = f"can play cards from the top of your library{UNPLAYED}"
@@ -325,6 +342,8 @@ def _more_cards(text: str) -> str:
         return f"can play other players' cards{UNPLAYED}"
     if found := PLAYS_FROM.search(text):
         return LIBRARY_CARDS if found[1] == "library" else GRAVEYARD_CARDS
+    if CASTS_AGAIN.search(text):
+        return GRAVEYARD_CARDS
     if DRAWS_DOUBLE.search(text):
         return f"draws more each time you draw{UNPLAYED}"
     return ""
@@ -376,6 +395,17 @@ def _becomes_land(card: Card) -> str:
     if not any("Land" in face["type_line"] for face in card["faces"][1:]):
         return ""
     return "can turn into a land, which the sims don't play"
+
+
+def _new_hand(card: Card, kind: str) -> str:
+    """Says if a plain spell trades your hand for a new one, or ""."""
+    if kind != "spell" or not any(
+        not cardtext.someone_else(sentence, found.start())
+        for sentence in cardtext.sentences(cardtext.text_of(card))
+        for found in NEW_HAND.finditer(sentence)
+    ):
+        return ""
+    return f"throws away your hand to draw a new one{UNPLAYED}"
 
 
 def _discount(card: Card, kind: str) -> str:
@@ -755,13 +785,15 @@ CARD_BACK = re.compile(
 )
 # The Auras that enchant a card in a graveyard (Animate Dead), and the spells
 # that name the cards first and put them into play after (Living Death,
-# Breach the Multiverse), or have you choose them first (Continue?).
+# Breach the Multiverse), or have you choose them first (Continue?, Goblin
+# Welder).
 CARD_BACK_LATER = re.compile(
     r"\benchant creature card in a graveyard"
     r"|\bcreature (?:or planeswalker )?cards? (?:from|in) [^.]*\bgraveyards?\b"
     r"(?s:.)*\bputs? (?:all|those|that) cards?\b[^.]* onto the battlefield"
     r"|\bchooses? [^.\n]*\bcards? in [^.\n]*\bgraveyards?\b[^.\n]*\."
-    r"[^.\n]*\breturns? (?:it|them|that card|those cards) to the battlefield"
+    r"[^.\n]*\breturns? (?:it|them|(?:that|the \w+) card|those cards) to the "
+    r"battlefield"
 )
 # What only brings back small cards (Sun Titan) saves you little mana, and
 # Jailbreak's goes to an opponent. Nor is it about a card that brings back
@@ -905,8 +937,7 @@ def mana_sink(card: Card) -> str:
 FROM_GRAVEYARD = re.compile(
     r"(?<!whenever you )\b(?:play|cast)\b(?! (?:this|it|from|lands from)\b)"
     r"[^.]*\bfrom (?:among (?:the )?cards in )?your graveyard"
-    r"|\bcards? in your graveyard (?:has|have|gains?) "
-    r"(?:flashback|escape|unearth|retrace|jump-start|disturb)\b"
+    rf"|{CASTS_AGAIN.pattern}"
     r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
     r"[^.:]*\bfrom your graveyard to (?:your hand|the battlefield)"
 )
