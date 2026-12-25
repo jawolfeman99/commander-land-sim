@@ -51,7 +51,7 @@ UNEXPLAINED = ("Max speed",)
 # Your own turn comes around every time ("during each of your turns"), and you
 # do tap things for mana ("if you tap a permanent for mana").
 _CONDITION = re.compile(
-    r"(?:^|\u2014 |, |\bactivate only |\bto cast )"
+    r"(?:^|\u2014 |, |\bthen |\bactivate only |\bto cast )"
     r"((?:if|as long as|during)"
     r"(?! (?:able|you do|you don't|you tap|a player does|no one does)\b"
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"

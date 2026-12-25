@@ -816,6 +816,16 @@ NOTE_CASES = [
         "draws only if you control a Fish, Octopus, Otter, Seal, Serpent, or "
         "Whale, played as",
     ),
+    # "Then if" starts a condition too (Collector's Cage).
+    (
+        "Three Kinds",
+        "Instant",
+        2,
+        "Target creature gets +1/+1 until end of turn. Then if you control "
+        "three or more creatures with different powers, draw a card.",
+        "costs 2 and draws only if you control three or more creatures with "
+        "different powers",
+    ),
     # The card you name is the one you want (Demonic Consultation).
     (
         "Name It",

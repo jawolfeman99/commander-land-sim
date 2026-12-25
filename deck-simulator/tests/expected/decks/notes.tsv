@@ -89,7 +89,7 @@ big_mana_eldrazi	Shrine of the Forsaken Gods	land that makes 2 or more mana, pla
 big_mana_eldrazi	Smothering Tithe	makes Treasure, played as a plain spell
 big_mana_eldrazi	Temple of the False God	land that makes mana, but only if you control five or more lands, played as 1 mana from the start
 big_mana_eldrazi	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
-big_mana_eldrazi	Treasure Map	makes Treasure, played as a plain spell
+big_mana_eldrazi	Treasure Map	makes Treasure, but only if there are three or more landmark counters on it, played as a plain spell
 big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, and draws with a minus ability, which the sims don't play, played as a plain spell
 big_mana_eldrazi	Urza's Saga	can get cards into play for free, which the sims don't play, played as a plain land
 big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
