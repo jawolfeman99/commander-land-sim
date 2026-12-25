@@ -601,7 +601,7 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
 def _note_items(cards: dict[str, list[str]]) -> list[str]:
     """Returns a list line for each note, with the cards it's about."""
     return [
-        f"<li><strong>{html.escape(', '.join(names))}</strong>: "
+        f"<li><strong>{html.escape(wording.join_names(names))}</strong>: "
         f"{html.escape(why)}</li>"
         for why, names in cards.items()
     ]
@@ -669,7 +669,7 @@ def _legality(legal: legality.Result) -> list[str]:
     changers = legal["game_changers"]
     bracket = legal["bracket"]
     text = (
-        f"{', '.join(changers)}. With "
+        f"{wording.join_names(changers)}. With "
         f"{wording.plural(len(changers), 'Game Changer')}"
         f", the lowest bracket this deck fits is {bracket}."
         if changers

@@ -28,7 +28,7 @@ from collections.abc import Iterable, Mapping
 from typing import Any, TypedDict
 
 import modules
-from modules import safe_write, scryfall
+from modules import safe_write, scryfall, wording
 
 # {"fetched": ISO time, "banned": [names], "game_changers": [names]}
 Lists = dict[str, Any]
@@ -318,7 +318,7 @@ def _bracket_problems(
         it, allows, dont = ("they", "allow", "don't")
     # A long list is already on the Game Changers line just above.
     named = (
-        ", ".join(changers)
+        wording.join_names(changers)
         if len(changers) <= NAMED_CHANGERS
         else "all listed above"
     )
@@ -329,7 +329,7 @@ def _bracket_problems(
     if most is not None and len(changers) > most:
         problems.append(f"{it} {allows} {most} Game Changers; {have}")
     if most_fast is not None and len(fast) > most_fast:
-        cards = ", ".join(fast)
+        cards = wording.join_names(fast)
         if most_fast == 0:
             verb = "is" if len(fast) == 1 else "are"
             problems.append(

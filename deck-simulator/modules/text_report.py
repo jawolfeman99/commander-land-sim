@@ -25,6 +25,7 @@ from modules import (
     rule_check,
     sim_rows,
     sim_tables,
+    wording,
 )
 
 # The text report's width.
@@ -217,7 +218,7 @@ def log_sorting(
         if cards:
             log(heading)
         for why, names in cards.items():
-            log(f"    {'; '.join(names)}: {why}")
+            log(f"    {wording.join_names(names)}: {why}")
     log()
     for kind, (label, _, _) in result_pages.KINDS.items():
         title = label
@@ -233,7 +234,7 @@ def log_sorting(
             count = sum(entry["qty"] for entry in group)
             log(
                 f"  {title} ({count}): "
-                + "; ".join(_listing(entry) for entry in group)
+                + wording.join_names([_listing(entry) for entry in group])
             )
 
 

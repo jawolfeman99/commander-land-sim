@@ -41,6 +41,7 @@ from modules.questions import (
     land_sweep,
     plan,
     trade_offs,
+    your_deck,
 )
 from tests.checks import sims, support
 
@@ -594,6 +595,7 @@ def check_report() -> int:
     checks += _within_luck()
     checks += _enough_lands()
     checks += _commander_note(played)
+    checks += _names_apart()
     checks += _partner_words()
     checks += _one_or_more(played)
     checks += _new_question(played)
@@ -1228,6 +1230,27 @@ def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     return checks
 
 
+def _names_apart() -> list[tuple[str, bool]]:
+    """Checks names with a comma of their own are told apart in a list.
+
+    A report said "Ancient Silver Dragon, Vilis, Broker of Blood: costs 8".
+    """
+    return [
+        (
+            f"{names} joined as {joined!r}",
+            wording.join_names(names, last) == joined,
+        )
+        for names, last, joined in (
+            (["Opt", "Ponder"], "", "Opt, Ponder"),
+            (["Opt", "Vilis, Broker of Blood"], "",
+             "Opt; Vilis, Broker of Blood"),
+            (["Opt", "Ponder", "Shock"], " and ", "Opt, Ponder and Shock"),
+            (["Vilis, Broker of Blood"], " and ", "Vilis, Broker of Blood"),
+            ([], "", ""),
+        )
+    ]  # fmt: skip
+
+
 def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     """Checks why the health check has another turn for the commander.
 
@@ -1269,6 +1292,20 @@ def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 and all(note in " ".join(page.split()) for page in everywhere),
             )
         )
+    # Both said turn 1.0 for Nick Fury, and "so it says turn 1.0".
+    whole = your_deck.QUESTION.details_in(rows)
+    assert whole is not None
+    details = rows["bonus-01"]["details"] | {
+        "colors": "GU",
+        "tapped": 2,
+        "turn": whole["yours"]["cmdr_turn"],
+    }
+    note = bonus_01.QUESTION.counts_in(
+        rows | {"bonus-01": rows["bonus-01"] | {"details": details}}
+    )
+    checks.append(
+        (f"the same turn: {note}", "health check" not in note and note != "")
+    )
     return checks
 
 

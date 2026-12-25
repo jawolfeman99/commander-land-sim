@@ -38,6 +38,21 @@ def join_words(words: list[str]) -> str:
     return ", ".join(words[:-1]) + " and " + words[-1]
 
 
+def join_names(names: list[str], last: str = "") -> str:
+    """Joins card names: "Opt, Ponder", but "Ponder; Tergrid, God of Fright".
+
+    A name with a comma of its own needs more than a comma around it.
+
+    Args:
+        names: The names, in order.
+        last: What goes before the last one instead: " and ".
+    """
+    mark = "; " if any("," in name for name in names) else ", "
+    if last and len(names) > 1:
+        return mark.join(names[:-1]) + last + names[-1]
+    return mark.join(names)
+
+
 def count_word(count: int) -> str:
     """Writes a count as a word up to ten, and as a number past it."""
     return COUNT_WORDS[count] if count < len(COUNT_WORDS) else str(count)

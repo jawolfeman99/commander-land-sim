@@ -189,9 +189,14 @@ def _what_counts(details: Details, rows: sim_rows.Rows) -> str:
     health check's is the other way around. Either can be the later one.
     """
     timing = your_deck.vital_signs(rows).get("cmdr_turn")
-    tapped = details.get("tapped", 0)
+    if "tapped" not in details:
+        # Saved before it was kept, so the reason would be a guess.
+        return ""
+    tapped = details["tapped"]
     enter = wording.verb(tapped, "enter")
-    if not timing or not details["colors"]:
+    # The two turns only need explaining if they're different ones.
+    same = timing and timing.yours.text == f"turn {details['turn']:.1f}"
+    if not timing or same or not details["colors"]:
         return (
             f"This plays your {wording.plural(tapped, 'land')} that {enter} "
             "tapped as untapped, since what that costs is measured on its own."

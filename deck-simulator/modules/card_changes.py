@@ -299,14 +299,9 @@ def _names(
         return ""
     shown = names[:most]
     rest = len(names) - len(shown)
-    # "Sidisi, Brood Tyrant" is one card, so names like it need more than a
-    # comma between them.
-    comma = "; " if any("," in name for name in names) else ", "
     if rest > 0:
-        return comma.join(shown) + f" and {rest} more"
-    if len(shown) == 1:
-        return shown[0]
-    return comma.join(shown[:-1]) + " and " + shown[-1]
+        return f"{wording.join_names(shown)} and {rest} more"
+    return wording.join_names(shown, last=" and ")
 
 
 def _choose(count: int, of: list[dict[str, Any]]) -> str:
@@ -414,13 +409,13 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         return (
             f"{some}: {_names(plain)} first, then the "
             f"{wording.count_word(short)} you'd miss least of the rest, which "
-            "get you mana or cards the sims don't count "
-            f"({_names(helpers)})"
+            f"do more or cost less than the sims count ({_names(helpers)})"
         )
+    many = len(helpers) > 1
     keep = (
         f"; keep {_names(helpers, None)} if you can, since "
-        f"{'they get' if len(helpers) > 1 else 'it gets'} you mana or cards "
-        "the sims don't count"
+        f"{'they do more or cost' if many else 'it does more or costs'} less "
+        "than the sims count"
         if helpers
         else ""
     )

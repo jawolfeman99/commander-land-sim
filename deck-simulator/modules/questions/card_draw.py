@@ -177,7 +177,7 @@ def _pricey_draw(entries: list[classify.Entry]) -> list[str]:
         return []
     one = len(pricey) == 1
     return [
-        f'<p class="note">{html.escape("; ".join(pricey))} '
+        f'<p class="note">{html.escape(wording.join_names(pricey))} '
         f"{'costs' if one else 'cost'} more than the sims charge for card "
         f"draw, or {'needs' if one else 'need'} something first, so your real "
         "games draw a little less than this (see "
