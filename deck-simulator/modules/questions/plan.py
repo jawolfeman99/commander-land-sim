@@ -61,6 +61,10 @@ class Plan(TypedDict):
     result: sim_rows.GameStats
 
 
+# The cuts that take out a land.
+LAND_CUTS = ("land", "tapped")
+
+
 class Details(TypedDict):
     """The plans that bring the deck closest to healthy.
 
@@ -248,6 +252,33 @@ def recommended(rows: sim_rows.Rows) -> Plan | None:
     if details["shortfall"] - best["shortfall"] < details["worth"]:
         return None
     return best
+
+
+def lands_changed(steps: list[card_changes.Step]) -> int:
+    """Counts the lands a plan adds, or cuts (below 0)."""
+    return sum(
+        step["count"]
+        * ((step["add"] == "lands") - (step["cut"]["what"] in LAND_CUTS))
+        for step in steps
+    )
+
+
+def other_way(rows: sim_rows.Rows, lands: int) -> str:
+    """Says why the plan moves your land count the other way, or "".
+
+    Args:
+        rows: Each sim's row; without the plan's, there's nothing to say.
+        lands: How many lands another answer adds, or cuts (below 0).
+    """
+    best = recommended(rows)
+    change = lands_changed(best["steps"]) if best else 0
+    if change * lands >= 0:
+        return ""
+    return (
+        f" The plan {'adds' if change > 0 else 'cuts'} lands instead: it goes "
+        "by your vital signs, and this by the mana you spend. Make one change "
+        "or the other, then check the deck again."
+    )
 
 
 def section(found: deck_results.DeckResults) -> list[str]:

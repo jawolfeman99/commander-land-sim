@@ -42,6 +42,8 @@ CHECKED = (
     datetime.datetime(2026, 12, 22, 10, 50),
     datetime.date(2026, 12, 21),
 )
+# What a made-up deck of 34 lands spends by turn 8, with that many or more.
+LANDS_SPEND = {34: 23.0, 35: 23.4, 36: 23.8, 37: 24.2}
 # HTML tags with no closing tag.
 VOID = {"br", "hr", "img", "input", "link", "meta"}
 # Text that breaks a page if it isn't escaped.
@@ -561,6 +563,7 @@ def check_report() -> int:
     checks += _too_few_lands()
     checks += _draw_words()
     checks += _land_count(played)
+    checks += _land_clash()
     checks += _commander_note(played)
     checks += _partner_words()
     checks += _one_or_more(played)
@@ -1429,6 +1432,40 @@ def _land_count(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ),
         ("a spell on a land's other side is named", said in page(entry)),
         ("no other land is", said not in page()),
+    ]
+
+
+def _land_clash() -> list[tuple[str, bool]]:
+    """Checks land advice that goes against the plan says why.
+
+    A deck of 34 lands was told to try 37, beside a plan that cut two.
+    """
+    by_lands = {
+        lands: support.game_stats(spent) for lands, spent in LANDS_SPEND.items()
+    }
+    details = {"lands": 34, "best": 37, "cost": 1, "by_lands": by_lands}
+    said = {}
+    for add, cut in (("draw2", "land"), ("lands", "spell")):
+        planned = plan_row(0.3)
+        planned["details"]["plans"][0]["steps"] = [
+            {"cut": {"what": cut}, "add": add, "count": 2}
+        ]
+        rows = [planned, sim_row("land-sweep", details)]
+        said[cut] = questions.QUESTIONS["land-sweep"].verdict_in(
+            {row["folder"]: row for row in rows}
+        )
+    return [
+        (
+            "a plan that cuts lands is named beside advice to add some",
+            said["land"] is not None
+            and said["land"]["title"].startswith("Try 37 lands")
+            and "The plan cuts lands instead" in said["land"]["text"],
+        ),
+        (
+            "one that adds them too isn't",
+            said["spell"] is not None
+            and "The plan" not in said["spell"]["text"],
+        ),
     ]
 
 

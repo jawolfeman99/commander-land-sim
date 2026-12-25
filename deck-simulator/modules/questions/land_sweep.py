@@ -26,7 +26,7 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import your_deck
+from modules.questions import plan, your_deck
 
 # At least this many lands fewer and more than the deck has are tried.
 SWEEP = 3
@@ -170,7 +170,8 @@ def _verdict(
         f"That is, {swap}. You'd spend {gain:.1f} more mana on spells by "
         f"turn 8 ({advice.mana(by_lands[best]['spent_t1_t8'])} instead of "
         f"{advice.mana(by_lands[lands]['spent_t1_t8'])})."
-        + _at_the_end(details),
+        + _at_the_end(details)
+        + plan.other_way(rows, best - lands),
     )
 
 
