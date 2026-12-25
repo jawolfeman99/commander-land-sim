@@ -1192,6 +1192,31 @@ CARD_CASES = [
         "Exile the top two cards of your library. Draw those cards.",
         "spell",
     ),
+    # Hex Magic, Allure of the Unknown and Monastery Raid.
+    (
+        "Second Hand",
+        "Sorcery",
+        3,
+        "Exile all the cards from your hand, then draw that many cards. Until "
+        "the end of your next turn, you may play cards exiled this way.",
+        "draw3",
+    ),
+    (
+        "Allure",
+        "Sorcery",
+        5,
+        "Reveal the top six cards of your library. An opponent exiles a "
+        "nonland card from among them, then you put the rest into your hand.",
+        "draw3",
+    ),
+    (
+        "Raid",
+        "Sorcery",
+        3,
+        "Exile the top two cards of your library. You may play the exiled "
+        "cards until the end of your next turn.",
+        "draw2",
+    ),
     (
         "Their Draw",
         "Instant",

@@ -405,6 +405,18 @@ SPELLED_OUT = [
         r"exile them face down",
         r"exile \1 face down",
     ),
+    # Hex Magic draws a second hand, and you may still play the first.
+    (
+        r"\bexile all (?:the )?cards from your hand, then draw that many "
+        r"cards\. (?=[^.\n]*\byou may play cards exiled this way\b)",
+        "draw cards equal to the number of cards in your hand. ",
+    ),
+    # Allure of the Unknown gives an opponent one card of six.
+    (
+        r"\breveal the top \w+ cards of your library\. an opponent [^.\n]*, "
+        r"then you put the rest into your hand\b",
+        "draw x cards",
+    ),
     # Impulse draw (see IMPULSE) from your graveyard (Ark of Hunger), or that
     # skips your lands (Exploratory Mission). Not one that costs you another
     # card or energy (The Infamous Cruelclaw).
@@ -462,7 +474,8 @@ IMPULSE = re.compile(
     r"[^.]*?\byou may (?:look at and )?(?:play|cast) "
     r"(?:(?P<one>one of (?:them|those cards))|up to (?P<few>"
     + COUNT
-    + r") of (?:them|those cards)|that card|those cards|them|it|"
+    + r") of (?:them|those cards)|that card|those cards|the exiled cards?|"
+    r"them|it|"
     r"cards exiled this way|"
     r"spells from among (?:those|the) (?:exiled )?cards)[^.]*"
 )
