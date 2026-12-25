@@ -503,9 +503,14 @@ def cost_value(mana_cost: str | None) -> int:
     return total
 
 
-# A colored mana symbol you need a color for: {G} or hybrid ({G/U}). Not
-# {2/W}, which any two mana pay for, or a Phyrexian one, paid with life.
-COLORED_SYMBOL = re.compile(r"\{([WUBRG])(?:/([WUBRG]))?\}")
+# A colored mana symbol you need a color for: {G}, hybrid ({G/U}) or {2/W},
+# which is cheapest with one white. Not a Phyrexian one, paid with life.
+COLORED_SYMBOL = re.compile(r"\{(?:\d+/)?([WUBRG])(?:/([WUBRG]))?\}")
+
+
+# {2/W} is one white mana or two of any, and a deck that may play the card may
+# make white, so it pays the one: Kin-Tree Severance ({2/W}{2/B}{2/G}) for 3.
+ONE_OR_MORE_SYMBOL = re.compile(r"\{(\d+)/[WUBRG]\}")
 
 
 # A Phyrexian mana symbol, {B/P} or {G/U/P}: 2 life pays for it.
@@ -514,13 +519,14 @@ LIFE_EACH = 2
 
 
 def mana_to_pay(mana_cost: str | None) -> int:
-    """Returns how much mana a printed cost takes, with life for the rest.
+    """Returns the least mana that pays a printed cost, with life if it can.
 
     {1}{B/P}{B/P} (Dismember) is 1: you have 40 life, and early on it's worth
-    less than the mana.
+    less than the mana. {2/W}{2/B}{2/G} is 3, one of each color.
     """
     phyrexian = PHYREXIAN_SYMBOL.findall(mana_cost or "")
-    return cost_value(mana_cost) - len(phyrexian)
+    either = map(int, ONE_OR_MORE_SYMBOL.findall(mana_cost or ""))
+    return cost_value(mana_cost) - len(phyrexian) - sum(n - 1 for n in either)
 
 
 def front_face(card: Card) -> Card:
@@ -580,19 +586,27 @@ def life_paid(card: Card) -> int:
     return LIFE_EACH * len(PHYREXIAN_SYMBOL.findall(paid_cost(card)))
 
 
+def _mana_saved(card: Card) -> int:
+    """Returns how much less mana than its mana value a card's cost takes."""
+    cost = paid_cost(card)
+    return cost_value(cost) - mana_to_pay(cost)
+
+
 def least_mana(card: Card) -> int:
     """Returns the least mana that casts a card for its mana cost.
 
-    An X in it is 0, and Phyrexian mana is paid with life: 4 for K'rrik, Son
-    of Yawgmoth, whose mana value is 7. This is what a commander costs.
+    An X in it is 0, Phyrexian mana is paid with life (4 for K'rrik, Son of
+    Yawgmoth, whose mana value is 7), and {2/W} with one white (5 for Reaper
+    King, whose mana value is 10). This is what a commander costs.
     """
-    return int(card["cmc"]) - life_paid(card) // LIFE_EACH
+    return int(card["cmc"]) - _mana_saved(card)
 
 
 def pips(card: Card) -> list[str]:
     """Returns the colors that pay for each colored symbol in a card's cost.
 
-    ["G", "G"] for {2}{G}{G}, and ["WU"] for {1}{W/U}: either color pays.
+    ["G", "G"] for {2}{G}{G}, ["WU"] for {1}{W/U}: either color pays, and
+    ["W"] for {2/W}.
     Phyrexian mana needs none (see COLORED_SYMBOL).
     """
     return ["".join(found) for found in COLORED_SYMBOL.findall(paid_cost(card))]
@@ -616,7 +630,7 @@ def card_mana_value(card: Card) -> int:
     a Hangarback Walker for free. Spree makes you pay for at least one of the
     card's choices, so the cheapest is added: Great Train Heist costs 2. A
     cost in the rules text (Prototype, Suspend) comes first. Phyrexian mana is
-    paid with life (see mana_to_pay).
+    paid with life, and {2/W} with one white (see mana_to_pay).
     """
     if in_text := _cost_in_text(card):
         return mana_to_pay(in_text)
@@ -640,7 +654,7 @@ def full_value(card: Card) -> int:
 
     Dismember is a spell with mana value 3, though you cast it for 1 mana.
     """
-    return card_mana_value(card) + life_paid(card) // LIFE_EACH
+    return card_mana_value(card) + _mana_saved(card)
 
 
 # Cards that turn into their back face during the game are played as the

@@ -130,7 +130,8 @@ new one (Wheel of Fortune).
 
 A card with Phyrexian mana in its cost is paid for with 2 life for each of those symbols, whatever kind it is, and so is
 your commander: Dismember ({1}{B/P}{B/P}) costs 1 mana, and K'rrik, Son of Yawgmoth 4, not 7. The report says how much
-life each takes.
+life each takes. A cost like Kin-Tree Severance's {2/W}{2/B}{2/G}, which one mana of the right color or any two can pay,
+counts as one mana for each symbol, so it costs 3 and Reaper King 5, not 10.
 
 - `--games 3000` for a quick look, `--games 10000` for half the wait and nearly the same answers (the default is
   20,000), `--sims ramp tapped curve` to run only some

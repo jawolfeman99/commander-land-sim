@@ -2574,6 +2574,9 @@ COST_CASES = [
     ("{X}{G/P}", 1, "", 3),
     ("{U/P}", 1, "", 0),
     ("{7}", 7, "Prototype {2}{R/P} \u2014 3/2", 2),
+    # {2/W} is paid with one white: Kin-Tree Severance and Reaper King.
+    ("{2/W}{2/B}{2/G}", 6, "", 3),
+    ("{2/W}{2/U}{2/B}{2/R}{2/G}", 10, "", 5),
 ]
 
 
