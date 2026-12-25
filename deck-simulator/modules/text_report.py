@@ -335,7 +335,7 @@ def sim_text(asked: question.Question[Any], rows: sim_rows.Rows) -> str:
 
     Args:
         asked: The question.
-        rows: Every row so far, its own among them.
+        rows: Every row, its own among them.
     """
     row = rows[asked.folder]
     lines = [

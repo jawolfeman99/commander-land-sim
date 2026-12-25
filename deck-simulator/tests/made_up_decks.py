@@ -765,6 +765,19 @@ def slips(deck: Checked) -> list[str]:
     ]
 
 
+def text_and_page(deck: Checked) -> list[str]:
+    """Finds advice that report.txt words differently from the pages."""
+    text = " ".join(deck.text.split())
+    rows = deck.found.by_folder
+    return [
+        f"report.txt doesn't say {verdict['text'][-80:]!r}"
+        for each in questions.QUESTIONS.values()
+        if (verdict := each.verdict_in(rows))
+        and " ".join(f"{verdict['title']}. {verdict['text']}".split())
+        not in text
+    ]
+
+
 PROBLEMS: list[Callable[[Checked], list[str]]] = [
     broken_pages,
     sims_that_failed,
@@ -780,6 +793,7 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     ramp_advice,
     tapped_advice,
     the_counts,
+    text_and_page,
     slips,
 ]
 

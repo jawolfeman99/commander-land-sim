@@ -455,13 +455,14 @@ def run_all(
 
     A sim the deck can't feed (no lands, too few for its sample hand) is
     skipped with a reason, and one that errors is reported on its row instead
-    of stopping the run. Rows are logged in SIMS order as they finish.
+    of stopping the run. The answers are logged together at the end, in SIMS
+    order: one can say how the plan goes against it, or a sim after it.
 
     Args:
         deck: A profile from classify.profile.
         games: Games per sim (the most, with until_sure).
         which: Folders to run (see SIMS); all if not given.
-        log: Where each answer is written as it comes.
+        log: Where the answers are written.
         batches: Batches each sim's games are split into; 1 is the single
             seed-1 run the videos made, with no margin of error.
         workers: Processes to play batches in; None for one per core, 1 to
@@ -498,7 +499,8 @@ def run_all(
     rows: sim_rows.Rows = {}
     for row in _play_all(schedule, workers):
         rows[row["folder"]] = row
-        log(text_report.sim_text(questions.QUESTIONS[row["folder"]], rows))
+    for folder in rows:
+        log(text_report.sim_text(questions.QUESTIONS[folder], rows))
     return list(rows.values())
 
 
