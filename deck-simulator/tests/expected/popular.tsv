@@ -1276,7 +1276,7 @@ Mount Doom	land			BR
 Mountain	land			R
 Mountain Valley	land tapped fetch			RG
 Mouth of Ronom	land			C
-Mox Amber	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
+Mox Amber	rock	costs 0 and adds 1, but only if you control legendary creatures or planeswalkers, played as a 2-mana rock that adds 1		
 Mox Diamond	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
 Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as a 2-mana rock that adds 1		
 Mox Opal	rock	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1		

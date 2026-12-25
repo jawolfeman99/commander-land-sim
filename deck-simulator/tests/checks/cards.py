@@ -1163,6 +1163,16 @@ NOTE_CASES = [
         "costs 1 and adds 1, but only if you tap an untapped creature you "
         "control, played as a 2-mana rock",
     ),
+    # Mox Amber makes nothing until you have one of these out.
+    (
+        "Mox Ember",
+        "Artifact",
+        0,
+        "{T}: Add one mana of any color among legendary creatures and "
+        "planeswalkers you control.",
+        "costs 0 and adds 1, but only if you control legendary creatures or "
+        "planeswalkers, played as a 2-mana rock",
+    ),
     # Frantic Search, which gives back the mana it costs.
     (
         "Hurried Search",

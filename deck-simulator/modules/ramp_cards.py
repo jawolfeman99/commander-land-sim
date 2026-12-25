@@ -269,6 +269,13 @@ NEEDS_FIRST = re.compile(r"^activate only |^as long as |, add .* instead$")
 TAPS_ANOTHER = re.compile(r"^[^:]*\{t\}[^:]*\b(tap [^,:]* you control)\b[^:]*:")
 
 
+# "Add one mana of any color among legendary creatures and planeswalkers you
+# control" (Mox Amber): none until you have one.
+COLOR_AMONG = re.compile(
+    r"\badd one mana of any color among ([^.]*) you control"
+)
+
+
 def mana_needs(line: str) -> str:
     """Returns what a mana ability needs first, or "" if nothing.
 
@@ -280,6 +287,8 @@ def mana_needs(line: str) -> str:
     """
     if taps := TAPS_ANOTHER.search(line):
         return "if you " + re.sub(r"\bx\b", "X", taps[1])
+    if among := COLOR_AMONG.search(line):
+        return "if you control " + among[1].replace(" and ", " or ")
     needs = [
         stages.condition(sentence)
         for sentence in cardtext.sentences(line)

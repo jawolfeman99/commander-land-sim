@@ -47,7 +47,7 @@ banned_and_game_changers	Mana Crypt	costs 0 and adds 2, played as Sol Ring
 banned_and_game_changers	Mana Drain	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Mana Vault	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Mishra's Workshop	land that makes 2 or more mana, played as 1 mana
-banned_and_game_changers	Mox Amber	costs 0 and adds 1, played as a 2-mana rock that adds 1
+banned_and_game_changers	Mox Amber	costs 0 and adds 1, but only if you control legendary creatures or planeswalkers, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Emerald	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Jet	costs 0 and adds 1, played as a 2-mana rock that adds 1
@@ -166,7 +166,7 @@ cedh_fast_mana	Lotus Petal	makes mana in a way the sims don't play, played as a 
 cedh_fast_mana	Mana Crypt	costs 0 and adds 2, played as Sol Ring
 cedh_fast_mana	Mana Vault	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Mishra's Workshop	land that makes 2 or more mana, played as 1 mana
-cedh_fast_mana	Mox Amber	costs 0 and adds 1, played as a 2-mana rock that adds 1
+cedh_fast_mana	Mox Amber	costs 0 and adds 1, but only if you control legendary creatures or planeswalkers, played as a 2-mana rock that adds 1
 cedh_fast_mana	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	Mox Opal	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1
 cedh_fast_mana	Rite of Flame	one-shot mana (a ritual), played as a plain spell
