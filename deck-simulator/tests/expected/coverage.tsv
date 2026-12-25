@@ -4,6 +4,7 @@ A Little Chat	cantrip	costs 2, played as a 1-mana spell that draws a card
 A.I.M. Labs	land tapped			UB
 A.I.M. Scientists	spell	can be cycled for a land, played as a plain spell		
 Aang and Katara	spell		commander	
+Aang's Journey	spell	finds you a basic land card and a Shrine card, which the sims don't play, played as a plain spell		
 Aang, Swift Savior // Aang and La, Ocean's Fury	spell		commander	
 Abandon Attachments	draw2			
 Abandoned Air Temple	land			W
@@ -625,6 +626,7 @@ New Perspectives	draw3	costs 6, played as a 4-mana spell that draws three
 Nezahal, Primal Tide	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Nikara, Lair Scavenger	engine		commander partner with Yannik, Scavenging Sentinel		your creatures dying
 Nissa of Shadowed Boughs	spell	makes mana by untapping lands, played as a plain spell		
+Nissa's Triumph	spell	finds you up to three land cards, which the sims don't play, played as a plain spell		
 Niv-Mizzet, Ghost Counsel	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		you gain life
 Nomad Outpost	land tapped			WBR
 Nomad Stadium	land			W

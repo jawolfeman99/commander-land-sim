@@ -5,7 +5,6 @@
 # reason hasn't been read yet.
 #
 # Columns, tab-separated: the card; what looks wrong; why it's right.
-Aang's Journey	mentions a land search	
 Abomination of Gudul	mentions card draw; tagged: draws again and again	
 Abstruse Appropriation	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Abundance	mentions card draw	
@@ -1065,7 +1064,6 @@ Nin, the Pain Artist	mentions card draw; tagged: draws again and again
 Ninja of the New Moon	tagged: puts cards into play	
 Ninja's Blades	mentions card draw; tagged: draws again and again	
 Nissa's Defeat	mentions card draw	
-Nissa's Triumph	mentions a land search	
 Nissa, Genesis Mage	mentions a land put into play; tagged: ramp	
 Nissa, Resurgent Animist	counts as drawing every turn, not tagged	
 Nissa, Worldsoul Speaker	mentions free or cheaper spells	
@@ -1120,7 +1118,6 @@ Orcish Cannonade	mentions card draw
 Orcish Squatters	tagged: ramp	
 Ordeal of Thassa	mentions card draw	
 Oread of Mountain's Blaze	mentions card draw; tagged: draws again and again	
-Oreskos Explorer	mentions a land search	
 Origin Spellbomb	mentions card draw	
 Origin of the Avengers	mentions card draw; tagged: puts cards into play	
 Ormos, Archive Keeper	mentions card draw; tagged: draws again and again	

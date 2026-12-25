@@ -369,6 +369,7 @@ Component Pouch	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1
 Concealed Courtyard	land			WB
 Conduit Pylons	land			WUBRG
 Conduit of Worlds	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
+Conflux	spell	finds you a white card, a blue card, a black card, a red card, and a green card, which the sims don't play, played as a plain spell		
 Consecrated Sphinx	engine	costs 6, played as a 3-mana card that draws an extra card every turn			your opponents
 Conservatory	land tapped			WG
 Consider	cantrip			

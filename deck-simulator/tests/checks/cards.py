@@ -1224,6 +1224,23 @@ NOTE_CASES = [
         "finds you a snow permanent card, a legendary card, or a Saga card, "
         "which",
     ),
+    # Conflux shows its cards in a sentence of its own, and had no note.
+    (
+        "Confluence of Two",
+        "Sorcery",
+        8,
+        "Search your library for a white card and a blue card. Reveal those "
+        "cards, put them into your hand, then shuffle.",
+        "finds you a white card and a blue card, which",
+    ),
+    (
+        "Conflation",
+        "Sorcery",
+        8,
+        "Search your library for a white card, a blue card, and a black card. "
+        "Reveal those cards, put them into your hand, then shuffle.",
+        "finds you a white card, a blue card, and a black card, which",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",

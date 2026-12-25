@@ -454,12 +454,15 @@ THEY_PICK = re.compile(
 # named Squadron Hawk": a Commander deck has one of each. A list has commas of
 # its own: "a snow permanent card, a legendary card, or a Saga card" (Search
 # for Glory). So can a name: "a card named Liliana, Death Wielder" (Liliana's
-# Influence).
+# Influence). Conflux finds one of each color, and shows them in a sentence of
+# its own: "and a green card. Reveal those cards, put them into your hand".
+SHOWN_AFTER = re.compile(r"\. reveal those cards, (?=put them\b)", re.I)
 FINDS_CARD = re.compile(
     r"\bsearch your library for (?![^.\n]*\b(?:same name|cards named)\b)"
     r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b"
     r"(?:[^,.\n]* named [^.\n]*?(?=(?:,| and) (?:reveal|put)\b)|[^,.\n]*?)"
-    r"(?:,(?: (?:and/or|and|or))? an? [^,.\n]*?\bcards?\b)*)(?:,| and)"
+    r"(?:(?:,(?: (?:and/or|and|or))?| and) an? [^,.\n]*?\bcards?\b)*)"
+    r"(?:,| and)"
     r"[^.\n]*?\bput (?:it|them|that card|those cards) into your hand\b",
     re.I,
 )
@@ -488,7 +491,9 @@ def _finds_card(card: Card, kind: str) -> str:
     # As it's printed, for its capitals: "an Equipment card". What it finds at
     # a later stage, _at_a_stage reads (Cool but Rude).
     start, _ = stages.split(card["oracle_text"])
-    text = cardtext.library_only(start)
+    text = SHOWN_AFTER.sub(
+        ", reveal those cards, ", cardtext.library_only(start)
+    )
     for sentence in cardtext.sentences(text):
         found = FINDS_CARD.search(sentence)
         # With no opponents, Land Tax finds nothing in the sims either.
