@@ -318,6 +318,14 @@ CARD_CASES = [
         "card of their library, then draws a card.",
         "engine",
     ),
+    # Cards in place of life are cards each time you'd gain some.
+    (
+        "Lich's Bargain",
+        "Enchantment",
+        4,
+        "If you would gain life, draw that many cards instead.",
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

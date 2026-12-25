@@ -368,6 +368,14 @@ SPELLED_OUT = [
         r"\bthere is an additional beginning phase after this phase\b",
         "untap all lands you control and draw a card",
     ),
+    # "If you would scry a number of cards, draw that many cards instead"
+    # (Eligeth, Crossroads Augur) draws each time you'd scry, as Lich does
+    # each time you'd gain life.
+    (
+        r"\bif you would (scry|gain life)(?: a number of cards)?, "
+        r"draw that many cards instead\b",
+        r"whenever you \1, draw that many cards",
+    ),
     # Flameshape's "look at the top two cards of your library and exile them
     # face down" is exiling them, for IMPULSE.
     (
