@@ -246,7 +246,14 @@ def _on_time(card: Card, kind: str) -> Note:
     if kind == "land":
         return _land_note(card)
     if kind in cardsort.RAMP:
-        return _ramp_note(card, kind)
+        note = _ramp_note(card, kind)
+        if not (draws := left_out(card, kind)):
+            return note
+        # What it draws counts for more than what it costs.
+        return Note(
+            f"{note.does}, and {draws}" if note.does else draws,
+            _played_as(kind),
+        )
     price = _draw_note(card, kind) if kind in cardsort.DRAW else Note()
     does = (
         left_out(card, kind) or _discount(card, kind) or _new_hand(card, kind)
@@ -267,9 +274,11 @@ def left_out(card: Card, kind: str) -> str:
         kind: Its kind.
 
     Returns:
-        What it does, such as "makes Treasure", or "". Always "" for ramp
-        and lands, whose mana the sims do play.
+        What it does, such as "makes Treasure", or "". For ramp, only that it
+        draws too: the sims do play its mana, and a land's.
     """
+    if kind in cardsort.MANA_RAMP and _is_engine(card):
+        return DRAWS_TOO
     if kind == "land" or kind in cardsort.RAMP:
         return ""
     text = cardtext.text_of(card)
@@ -289,8 +298,22 @@ def left_out(card: Card, kind: str) -> str:
     return does or draws
 
 
+def _is_engine(card: Card) -> bool:
+    """Says whether a card would be a draw engine if it made no mana."""
+    sort = draw_cards.sort_draw(
+        draw_cards.draw_text(cardtext.text_of(card)),
+        cardtext.front_face(card)["type_line"],
+        cardtext.card_mana_value(card),
+        {},
+    )
+    return sort is not None and sort["kind"] == "engine"
+
+
 # Ends a note that would read as praise without it.
 UNPLAYED = ", which the sims don't play"
+# Mana that also draws (Helga, Skittish Seer), some for a price (Magnifying
+# Glass).
+DRAWS_TOO = f"can draw cards too{UNPLAYED}"
 
 
 # Cards you play that someone else owns, from their library, hand or graveyard:

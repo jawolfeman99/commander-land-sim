@@ -302,6 +302,14 @@ COMMANDER_CASES = [
         {"mana": 1},
         "Growing Mana adds 1 mana",
     ),
+    # Mana that draws too (Helga again).
+    (
+        "Drawing Mana",
+        "Whenever you cast a creature spell, draw a card.\n{T}: Add {G}.",
+        [],
+        {"mana": 1},
+        "Drawing Mana can draw cards too, which the sims don't play",
+    ),
     # Mana with a condition (Lavinia, Foil to Conspiracy) says so.
     (
         "Late Mana",

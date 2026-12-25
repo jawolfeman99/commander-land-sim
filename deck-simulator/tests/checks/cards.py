@@ -2505,6 +2505,15 @@ NOTE_CASES = [
         "costs 1 and adds 1, but only if you tap an untapped creature you "
         "control, played as a 2-mana rock",
     ),
+    # Helga, Skittish Seer's note said nothing of the cards she draws.
+    (
+        "Seer of Tests",
+        "Creature",
+        4,
+        "Whenever you cast a creature spell, draw a card.\n{T}: Add {G}.",
+        "costs 4 and adds 1, and can draw cards too, which the sims don't "
+        "play, played as a 2-mana rock",
+    ),
     # Mox Amber makes nothing until you have one of these out.
     (
         "Mox Ember",

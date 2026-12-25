@@ -138,7 +138,7 @@ Baleful Mastery	spell	can cost less than its mana value, which the sims don't pl
 Baleful Strix	value			
 Ballroom	land tapped			WB
 Balmor, Battlemage Captain	spell		commander	
-Bandit's Haul	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Bandit's Haul	rock	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Bant Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WUG
 Barad-dûr	land			B
 Baral, Chief of Compliance	spell	makes spells cheaper, played as a plain spell	commander	
@@ -240,7 +240,7 @@ Brainstorm	cantrip
 Brainsurge	draw2	costs 3, played as a 2-mana spell that draws two		
 Branch of Vitu-Ghazi	land			WUBRG
 Branchloft Pathway // Boulderloft Pathway	land			WG
-Brass Infiniscope	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
+Brass Infiniscope	rock	costs 4 and adds 2, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Brass's Bounty	spell	makes Treasure, played as a plain spell		
 Breach the Multiverse	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Bred for the Hunt	engine				combat
@@ -504,7 +504,7 @@ Domri, Anarch of Bolas	spell	makes mana in a way the sims don't play, played as 
 Doran, Besieged by Time	spell	makes spells cheaper, played as a plain spell	commander	
 Doran, the Siege Tower	spell		commander	
 Dormant Volcano	land tapped	land that makes 2 or more mana, played as 1 mana		R
-Dragon's Hoard	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Dragon's Hoard	rock	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Dragon-Cursed Halls	land			C
 Dragonbroods' Relic	rock	costs 2 and adds 1, but only if you tap an untapped creature you control, played as a 2-mana rock that adds 1		
 Dragonlord Dromoka	spell		commander	
@@ -895,7 +895,7 @@ Henge of Ramos	land			WUBRG
 Hengegate Pathway // Mistgate Pathway	land			WU
 Herald's Horn	engine	makes spells cheaper, played as card draw only			luck
 Heraldic Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Herd Heirloom	rock			
+Herd Heirloom	rock	can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Heroes in a Half Shell	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 Hexhaven Dueling Arena	land			C
 Hexhaven Invigorator	spell	finds lands in a way the sims don't play, played as a plain spell		
@@ -961,7 +961,7 @@ Incubation Druid	dork	costs 2 and adds 3, but only if this creature has a +1/+1 
 Indatha Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Indatha Triome	land tapped			WBG
 Infernal Idol	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Inga and Esika	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
+Inga and Esika	rock	costs 4 and adds 1, and can draw cards too, but only if three or more mana from creatures was spent to cast it, which the sims don't play, played as a 2-mana rock that adds 1	commander	
 Inherited Envelope	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Inkmoth Nexus	land			C
 Innovative Commons	land			UR
@@ -972,7 +972,7 @@ Insomnia, Crown City	land tapped			WB
 Inspiring Call	draw3				how many it counts ("a card for each creature you control with a +1/+1 counter on it")
 Inspiring Vantage	land			WR
 Inspirit, Flagship Vessel	spell		commander	
-Intelligence Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Intelligence Bobblehead	rock	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Interdimensional Web Watch	draw2	makes mana in a way the sims don't play, and costs 4, played as a 2-mana spell that draws two		
 Interplanar Beacon	land			WUBRG
 Inventors' Fair	land			C
@@ -1567,7 +1567,7 @@ Reef Roads	land			U
 Reflecting Pool	land			WUBRG
 Rejuvenating Springs	land			UG
 Relic of Legends	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Relic of Sauron	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
+Relic of Sauron	rock	costs 4 and adds 2, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Reliquary Tower	land			C
 Remote Farm	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Remote Isle	land tapped			U
@@ -1870,7 +1870,7 @@ Spawning Pool	land tapped			B
 Spectacle Summit	land tapped			UR
 Spectator Seating	land			WR
 Spectral Searchlight	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Spell Satchel	rock			
+Spell Satchel	rock	can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Spellseeker	spell	finds you an instant or sorcery card with mana value 2 or less, which the sims don't play, played as a plain spell		
 Spelunking	spell	plays extra lands, which the sims don't, played as a plain spell		
 Sphere of the Suns	rock			
@@ -1890,7 +1890,7 @@ Springleaf Drum	rock	costs 1 and adds 1, but only if you tap an untapped creatur
 Springleaf Parade	spell	makes mana in a way the sims don't play, played as a plain spell		
 Spymaster's Vault	land			B
 Sram, Senior Edificer	engine		commander		you cast an Aura, Equipment, or Vehicle spell
-Staff of Compleation	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Staff of Compleation	rock	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Stalking Stones	land			C
 Star Compass	rock			
 Stardew Valley	land			C
@@ -1976,7 +1976,7 @@ Sythis, Harvest's Hand	engine		commander		you cast an enchantment spell
 Szarel, Genesis Shepherd	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Séance Board	spell	makes mana in a way the sims don't play, played as a plain spell		
 TCRI Building	land tapped			UR
-Tablet of Compleation	rock	costs 2 and adds 1, but only if this artifact has two or more oil counters on it, played as a 2-mana rock that adds 1		
+Tablet of Compleation	rock	costs 2 and adds 1, but only if this artifact has two or more oil counters on it, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Tablet of Discovery	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Taiga	land			RG
 Tainted Field	land			WB

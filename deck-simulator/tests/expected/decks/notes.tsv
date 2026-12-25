@@ -102,6 +102,7 @@ big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock tha
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
 bumble_arena_about	Hadana's Climb	can turn into a land, which the sims don't play, played as a plain spell
+bumble_arena_about	Herd Heirloom	can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1
 bumble_arena_about	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumble_arena_about	Loading Zone	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell
 bumble_arena_about	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
@@ -113,6 +114,7 @@ bumble_moxfield_first_line	Devoted Druid	costs 2 and adds 1, played as a 1-mana 
 bumble_moxfield_first_line	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Gyre Sage	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Hadana's Climb / Winged Temple of Orazca	can turn into a land, which the sims don't play, played as a plain spell
+bumble_moxfield_first_line	Herd Heirloom	can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1
 bumble_moxfield_first_line	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Loading Zone	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell
 bumble_moxfield_first_line	Marcus, Mutant Mayor	costs 5, played as a 3-mana card that draws an extra card every turn
@@ -200,7 +202,7 @@ haldan_pako_partners	Smokebraider	makes mana in a way the sims don't play, playe
 haldan_pako_partners	Spry and Mighty	costs 5, played as a 4-mana spell that draws three
 haldan_pako_partners	Vessel of Volatility	makes mana in a way the sims don't play, played as a plain spell
 jasper_flint	Author of Shadows	can play other players' cards, which the sims don't play, played as a plain spell
-jasper_flint	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
+jasper_flint	Bandit's Haul	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1
 jasper_flint	Big Score	makes Treasure, and costs 4, played as a 2-mana spell that draws two
 jasper_flint	Birgi, God of Storytelling	makes mana in a way the sims don't play, played as a plain spell
 jasper_flint	Black Market Connections	makes Treasure, played as card draw only
@@ -238,7 +240,7 @@ jasper_flint	Xorn	makes Treasure, played as a plain spell
 jasper_flint	You Find Some Prisoners	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Zidane Tribal	makes Treasure, played as a plain spell
 jasper_no_commander	Author of Shadows	can play other players' cards, which the sims don't play, played as a plain spell
-jasper_no_commander	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
+jasper_no_commander	Bandit's Haul	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1
 jasper_no_commander	Big Score	makes Treasure, and costs 4, played as a 2-mana spell that draws two
 jasper_no_commander	Birgi, God of Storytelling	makes mana in a way the sims don't play, played as a plain spell
 jasper_no_commander	Black Market Connections	makes Treasure, played as card draw only
@@ -276,7 +278,7 @@ jasper_no_commander	Xorn	makes Treasure, played as a plain spell
 jasper_no_commander	You Find Some Prisoners	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Zidane Tribal	makes Treasure, played as a plain spell
 jasper_off_color	Author of Shadows	can play other players' cards, which the sims don't play, played as a plain spell
-jasper_off_color	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
+jasper_off_color	Bandit's Haul	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1
 jasper_off_color	Big Score	makes Treasure, and costs 4, played as a 2-mana spell that draws two
 jasper_off_color	Birgi, God of Storytelling	makes mana in a way the sims don't play, played as a plain spell
 jasper_off_color	Black Market Connections	makes Treasure, played as card draw only
