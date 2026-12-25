@@ -582,7 +582,7 @@ def _draw_note(card: Card, kind: str) -> Note:
             card,
             lambda says: draw_cards.you_draw(cardtext.spell_out(says.lower())),
         ) or pays_to_draw(text, "more")
-    note = _price_note(_cost_as(card, kind), kind)
+    note = _price_note(card, kind)
     return _only_when(note, kind, "draws", when)
 
 
@@ -678,20 +678,22 @@ def _only_when(price: Note, kind: str, does: str, when: str) -> Note:
     return Note(says, sim_cards.CARDS[kind].played_as, too_cheap=True)
 
 
-def _price_note(cost: int, kind: str) -> Note:
+def _price_note(card: Card, kind: str) -> Note:
     """Says when a card costs more than the sims charge for it.
 
     Archon of Cruelty costs 8, but every draw engine is a 3-mana card to
-    them.
+    them. The Great Henge costs up to 9, and seldom that much.
 
     Args:
-        cost: What the card costs.
+        card: The card.
         kind: The kind they play it as.
     """
     sim_card = sim_cards.CARDS[kind]
+    cost = _cost_as(card, kind)
     if cost <= sim_card.cost:
         return Note()
-    return Note(f"costs {cost}", sim_card.played_as, too_cheap=True)
+    most = "up to " if own_discount(card).startswith(COSTS_LESS) else ""
+    return Note(f"costs {most}{cost}", sim_card.played_as, too_cheap=True)
 
 
 def _cost_as(card: Card, kind: str) -> int:
@@ -791,7 +793,7 @@ def _ramp_note(card: Card, kind: str) -> Note:
         ]
         sure = all(lands) or not any(lands)
         return _only_when(
-            _price_note(_cost_as(card, kind), kind),
+            _price_note(card, kind),
             kind,
             "puts a land into play",
             _condition(card, lambda says: "onto the battlefield" in says)

@@ -1723,6 +1723,17 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    # The Great Henge seldom costs all 9.
+    (
+        "The Good Henge",
+        "Legendary Artifact",
+        9,
+        "This spell costs {X} less to cast, where X is the greatest power "
+        "among creatures you control.\nWhenever a nontoken creature you "
+        "control enters, draw a card.",
+        "costs up to 9, played as a 3-mana card that draws an extra card "
+        "every turn",
+    ),
     (
         "Prophet of Two",
         "Creature — Human Wizard",
@@ -2860,7 +2871,7 @@ NOTE_CASES = [
         7,
         "This spell costs {1} less to cast for each artifact you control.\n"
         "When this creature enters, draw a card.",
-        "costs 7, played as",
+        "costs up to 7, played as",
     ),
     # Not when it does it anyway, or the words lean on what comes before them
     # or say what happens in place of something.
@@ -2966,7 +2977,7 @@ NOTE_CASES = [
         7,
         "This spell costs {1} less to cast for each creature that attacked "
         "this turn.\nDraw three cards.",
-        "costs 7, played as a 4-mana spell",
+        "costs up to 7, played as a 4-mana spell",
     ),
 ]
 

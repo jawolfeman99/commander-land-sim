@@ -387,7 +387,7 @@ maular_rulebreaker	Sledge-Class Seedship	can get cards into play for free, but o
 maular_rulebreaker	Smaug the Impenetrable	makes Treasure, played as a plain spell
 maular_rulebreaker	Smuggler's Surprise	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock that adds 1
-maular_rulebreaker	The Great Henge	makes mana in a way the sims don't play, and costs 9, played as a 3-mana card that draws an extra card every turn
+maular_rulebreaker	The Great Henge	makes mana in a way the sims don't play, and costs up to 9, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	The Skullspore Nexus	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	The Ur-Dragon	makes spells cheaper, but only as long as The Ur-Dragon is in the command zone or on the battlefield, and costs 9, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Tiamat	finds you up to five Dragon cards not named Tiamat that each have different names, but only if you cast it, which the sims don't play, played as a plain spell
@@ -420,7 +420,7 @@ mothman_sideboard	Kodama of the West Tree	finds lands in a way the sims don't pl
 mothman_sideboard	Life from the Loam	gets lands back from your graveyard, which the sims don't play, played as a plain spell
 mothman_sideboard	Muldrotha, the Gravetide	can play cards from your graveyard, which the sims don't play, played as a plain spell
 mothman_sideboard	Reanimate	brings cards back from the graveyard, which the sims don't play, played as a plain spell
-mothman_sideboard	The Great Henge	makes mana in a way the sims don't play, and costs 9, played as a 3-mana card that draws an extra card every turn
+mothman_sideboard	The Great Henge	makes mana in a way the sims don't play, and costs up to 9, played as a 3-mana card that draws an extra card every turn
 mothman_sideboard	The Water Crystal	makes spells cheaper, played as a plain spell
 not_legal_cards	Ring of Unity	makes mana in a way the sims don't play, played as a plain spell
 pairing_background	Golgari Rot Farm	land that makes 2 or more mana, played as 1 mana

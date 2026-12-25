@@ -216,7 +216,7 @@ Bretagard Stronghold	land tapped			G
 Bridgeworks Battle // Tanglespan Bridgeworks	land			G
 Brightcap Badger // Fungus Frolic	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Brightclimb Pathway // Grimclimb Pathway	land			WB
-Bringer of the Blue Dawn	engine	costs 9, played as a 3-mana card that draws an extra card every turn		
+Bringer of the Blue Dawn	engine	costs up to 9, played as a 3-mana card that draws an extra card every turn		
 Bristling Backwoods	land tapped			RG
 Brokers Hideout	land tapped fetch			WUG
 Brokkos, Apex of Forever	spell		commander	
@@ -418,7 +418,7 @@ Gruul Turf	land tapped	land that makes 2 or more mana, played as 1 mana		RG
 Guardian Idol	rock			
 Guild Artisan	spell	makes Treasure, but only if no opponent has more life than that player, played as a plain spell	background background	
 Guildless Commons	land tapped	land that makes 2 or more mana, played as 1 mana		C
-Gush	draw2	costs 5, played as a 2-mana spell that draws two		
+Gush	draw2	costs up to 5, played as a 2-mana spell that draws two		
 Gwen Stacy // Ghost-Spider	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		how many counters you have
 Gwenna, Eyes of Gaea	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1	commander	
 Gyre Sage	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
@@ -466,7 +466,7 @@ Indatha Triome	land tapped			WBG
 Indulge // Excess	spell	makes Treasure, played as a plain spell		
 Infernal Offering	draw2	brings cards back from the graveyard, which the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 Inga and Esika	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
-Ingenious Mastery	draw3	costs 6 and draws only sometimes (if the {2}{U} cost was paid), played as a 4-mana spell that draws three		
+Ingenious Mastery	draw3	costs up to 6 and draws only sometimes (if the {2}{U} cost was paid), played as a 4-mana spell that draws three		
 Innocuous Researcher	engine	makes mana by untapping lands, and costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Inquisitor Eisenhorn	engine	costs 4 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander		combat
 Insatiable Hemophage	spell	can be cast for 3 mana (mutate), which the sims don't play, played as a plain spell		
@@ -614,7 +614,7 @@ Myriad Landscape	land tapped	land that finds another land for mana, played as a 
 Mysterious Tome // Chilling Chronicle	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn		
 Mystic Monastery	land tapped			WUR
 Mystic Sanctuary	land			U
-Nahiri, Forged in Fury	engine	can get cards into play for free, which the sims don't play, and costs 6, played as a 3-mana card that draws an extra card every turn	commander		combat
+Nahiri, Forged in Fury	engine	can get cards into play for free, which the sims don't play, and costs up to 6, played as a 3-mana card that draws an extra card every turn	commander		combat
 Nardole, Resourceful Cyborg	spell	makes mana in a way the sims don't play, played as a plain spell	commander doctor's companion	
 Naya Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WRG
 Necropolis Fiend	spell	can cost less than its mana value (delve), which the sims don't play, played as a plain spell		
@@ -837,7 +837,7 @@ The Inner Light	spell	makes Treasure, played as a plain spell
 The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only			how many it counts ("X cards and you lose X life, where X is the greatest mana value among cards exiled this way")
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 The Naked Time	growth			
-The Pride of Hull Clade	engine	costs 11, played as a 3-mana card that draws an extra card every turn	commander		combat
+The Pride of Hull Clade	engine	costs up to 11, played as a 3-mana card that draws an extra card every turn	commander		combat
 The Second Doctor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor	
 The Seventh Doctor	engine	can get cards into play for free, which the sims don't play, and costs 5 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander doctor		combat
 The Third Doctor	spell	makes Treasure, played as a plain spell	commander doctor	
