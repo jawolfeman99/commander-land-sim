@@ -87,6 +87,7 @@ from modules import (
     sim_rows,
     staging,
     text_report,
+    wording,
 )
 
 
@@ -187,6 +188,13 @@ def sort_deck(
         )
     names = deckfile.all_names(parsed) + list(args.commander or [])
     cards = look_up_cards(names, args.offline, log)
+    parsed, aside = deckbuilding.set_aside(parsed, cards)
+    if aside:
+        log(
+            "Note: Attractions, stickers and the like have a pile of their "
+            "own, so these aren't counted in your deck: "
+            f"{wording.join_names(aside)}."
+        )
     commander = commanders.find_commander(parsed, cards, args.commander)
     if parsed.get("commander_from"):
         log(

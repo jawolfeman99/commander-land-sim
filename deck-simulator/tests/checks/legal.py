@@ -41,6 +41,8 @@ def _cards() -> dict[str, scryfall.Card]:
             ("Red Card", "Sorcery", "Scry 1."),
             ("Banned Card", "Sorcery", "Scry 1."),
             ("Joke Card", "Sorcery", "Scry 1."),
+            ("Big Wheel", "Artifact \u2014 Attraction", "Visit \u2014 Scry 1."),
+            ("Walker", "Legendary Planeswalker \u2014 Jace", "+1: Scry 1."),
             ("Forest", "Basic Land \u2014 Forest", "{T}: Add {G}."),
         )
     ]
@@ -75,6 +77,17 @@ DECK_CASES: list[tuple[str, int, int, list[str], list[str]]] = [
         ["97 cards, 3 short"],
         [],
     ),
+    # An Attraction isn't one of the 100: a deck with 22 of them was told to
+    # cut 22 cards. A planeswalker is no plane.
+    (
+        "Commander\n1 Boss\n\nDeck\n98 Forest\n1 Walker\n\n"
+        "Attractions\n1 Big Wheel",
+        100,
+        0,
+        [],
+        [],
+    ),
+    ("Commander\n1 Boss\n\nDeck\n99 Forest\n1 Big Wheel", 100, 0, [], []),
     # A misspelled card still counts, so the size is right.
     (
         "Commander\n1 Boss\n\nDeck\n98 Forest\n1 Tpyo",
@@ -146,7 +159,7 @@ DECK_CASES: list[tuple[str, int, int, list[str], list[str]]] = [
 
 def _check(text: str, cards: dict[str, scryfall.Card]) -> rule_check.RuleCheck:
     """Checks a made-up list as analyze.py would."""
-    parsed = deckfile.parse(text)
+    parsed, _ = deckbuilding.set_aside(deckfile.parse(text), cards)
     commander = commanders.find_commander(parsed, cards, None)
     entries, _ = classify.build(parsed, cards, commander)
     leaders = [cards[name] for name in commander if name in cards]

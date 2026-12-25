@@ -57,7 +57,8 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
 2. **Reading the list** (`deckfile.py`). Moxfield, Archidekt, Arena, MTGO (`.dek` too), TappedOut and plain
    "1 Sol Ring" lists, with their commander, companion and sideboard sections.
 3. **Looking up cards** (`scryfall.py`). Each card is fetched from Scryfall and kept in `cache/card_cache.json`, then
-   fetched again after 30 days in case Wizards reworded it. Without internet the saved copies are used.
+   fetched again after 30 days in case Wizards reworded it. Without internet the saved copies are used. Cards that have
+   a pile of their own (Attractions, stickers, planes) are then taken out of the list (`deckbuilding.set_aside`).
 4. **Legality** (`rule_check.py`, `deckbuilding.py`, `legality.py`). Every problem goes in one list, each with its fix:
    size, commander, banned cards, colors, copies. The screen, `report.txt` and the box at the top of `report.html` all
    show that list, with when the deck was checked and the banned list's date (bans change, so a verdict is only good

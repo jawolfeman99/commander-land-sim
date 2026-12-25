@@ -97,6 +97,13 @@ HEADERS = {
     "mainboard": "deck",
     "main": "deck",
     "companion": "companion",
+    # Moxfield's piles that aren't shuffled in: what's in one is cards that
+    # deckbuilding.set_aside takes out, as it does in a list without headers.
+    "attractions": "deck",
+    "contraptions": "deck",
+    "stickers": "deck",
+    "planes": "deck",
+    "schemes": "deck",
     "sideboard": "skip",
     "maybeboard": "skip",
     "considering": "skip",

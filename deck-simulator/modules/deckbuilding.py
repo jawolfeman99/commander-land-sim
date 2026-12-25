@@ -6,19 +6,72 @@ lists the cards outside your commander's colors, by those rules.
 duplicates checks the one-copy rule; not_legal and unreleased flag cards
 that can't be played (acorn, Alchemy and playtest cards, previews).
 
+set_aside takes out what a list holds beside its deck: Attractions and other
+cards that have a pile of their own.
+
 Typical use:
 
+    parsed, aside = deckbuilding.set_aside(parsed, cards)
     rules = deckbuilding.deck_rules(commander_cards)
 """
 
 import datetime
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from typing import Any
 
 from modules import cardtext, deckfile, scryfall
 
 Card = scryfall.Card
+
+
+# The card types that are never shuffled into a deck. Attractions,
+# Contraptions and stickers have a pile of their own, and so do the cards of
+# Planechase, Archenemy and Vanguard. (A conspiracy is one too, and banned.)
+OWN_PILE = frozenset(
+    (
+        "Attraction",
+        "Contraption",
+        "Stickers",
+        "Plane",
+        "Phenomenon",
+        "Scheme",
+        "Vanguard",
+        "Dungeon",
+    )
+)
+
+
+def set_aside(
+    parsed: deckfile.ParsedList, cards: Mapping[str, Card]
+) -> tuple[deckfile.ParsedList, list[str]]:
+    """Takes the cards that have a pile of their own out of a list.
+
+    Args:
+        parsed: The list as deckfile read it.
+        cards: {name as listed: card}.
+
+    Returns:
+        (the list without them, their names).
+    """
+
+    def has_own_pile(name: str) -> bool:
+        types = cards[name]["type_line"].split() if name in cards else []
+        return not OWN_PILE.isdisjoint(types)
+
+    blocks = [
+        [(count, name) for count, name in block if not has_own_pile(name)]
+        for block in parsed["blocks"]
+    ]
+    kept = parsed.copy()
+    kept["blocks"] = [block for block in blocks if block]
+    aside = [
+        name
+        for block in parsed["blocks"]
+        for _, name in block
+        if has_own_pile(name)
+    ]
+    return kept, aside
 
 
 # Commanders that change the deck-building rules (the Rulebreakers, so far).
