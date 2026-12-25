@@ -87,6 +87,26 @@ def only_fixes_colors(text: str) -> bool:
     return bool(adding) and all(is_filter(ability) for ability in adding)
 
 
+def mana_waits_for(text: str) -> str:
+    """Says what a card needs before it makes any mana, or "" if nothing.
+
+    Temple of the False God: "if you control five or more lands". Skycloud
+    Expanse's "{1}, {T}: Add {W}{U}" needs mana from another card. Urza's Mine
+    makes {C} from the start, and only its extra mana needs something.
+    """
+    needs = []
+    for ability in cardtext.abilities(text):
+        if not cardtext.MANA_ABILITY.search(ability):
+            continue
+        if "activate only if" in ability:
+            needs.append(mana_needs(ability))
+        elif mana_in(ability.split(":")[0]):
+            needs.append("with mana from another card")
+        else:
+            return ""
+    return needs[0] if needs else ""
+
+
 def lasting_mana(text: str) -> bool:
     """Tells whether a {T} mana ability can be used every turn on most spells.
 

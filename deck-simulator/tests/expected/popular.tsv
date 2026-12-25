@@ -434,7 +434,7 @@ Darkmoss Bridge	land tapped			BG
 Darkslick Shores	land			UB
 Darksteel Citadel	land			C
 Darksteel Ingot	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Darkwater Catacombs	land			UB
+Darkwater Catacombs	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		UB
 Daru Encampment	land			C
 Dauthi Voidwalker	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Deadbridge Chant	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
@@ -468,7 +468,7 @@ Desert of the True	land tapped			W
 Deserted Beach	land			WU
 Deserted Temple	land			C
 Desolate Lighthouse	land			C
-Desolate Mire	land			WB
+Desolate Mire	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		WB
 Desperate Ritual	spell	one-shot mana (a ritual), played as a plain spell		
 Detection Tower	land			C
 Devoted Druid	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
@@ -638,7 +638,7 @@ Fell the Profane // Fell Mire	land			B
 Fellwar Stone	rock			
 Felothar the Steadfast	spell		commander	
 Ferenginar	land tapped			BG
-Ferrous Lake	land			UR
+Ferrous Lake	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		UR
 Fertile Ground	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Fertile Thicket	land tapped			G
 Festering Gulch	land tapped			BG
@@ -1250,7 +1250,7 @@ Morophon, the Boundless	spell	makes spells cheaper, played as a plain spell	comm
 Morphic Pool	land			UB
 Mortuary Mire	land tapped			B
 Moss Diamond	rock			
-Mossfire Valley	land			RG
+Mossfire Valley	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		RG
 Mosswort Bridge	land tapped			G
 Mount Doom	land			BR
 Mountain	land			R
@@ -1375,7 +1375,7 @@ Orzhova, the Church of Deals	land			C
 Oscorp Industries	land tapped			UBR
 Otawara, Soaring City	land			U
 Otharri, Suns' Glory	spell		commander	
-Overflowing Basin	land			UG
+Overflowing Basin	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		UG
 Overgrown Farmland	land			WG
 Overgrown Tomb	land			BG
 Ozai, the Phoenix King	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
@@ -1697,7 +1697,7 @@ Serra's Sanctum	land	land that makes more mana as the game goes on, played as 1 
 Serum Powder	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Serum Visions	cantrip			
 Setessan Champion	engine				an enchantment you control enters
-Shadowblood Ridge	land			BR
+Shadowblood Ridge	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		BR
 Shadowy Backstreet	land tapped			WB
 Shadrix Silverquill	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
 Shalai and Hallar	spell		commander	
@@ -1769,7 +1769,7 @@ Sky Diamond	rock
 Skybridge Towers	land tapped			WU
 Skyclave Cleric // Skyclave Basilica	land tapped			W
 Skyclave Relic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Skycloud Expanse	land			WU
+Skycloud Expanse	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		WU
 Skycoach Waypoint	land			C
 Skyline Cascade	land tapped			U
 Skyshroud Claim	cultivate	costs 4, played as a 3-mana spell that finds two lands		
@@ -1900,7 +1900,7 @@ Sunbaked Canyon	land			WR
 Sunbillow Verge	land			WR
 Sundering Eruption // Volcanic Fissure	land			R
 Sundown Pass	land			WR
-Sungrass Prairie	land			WG
+Sungrass Prairie	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		WG
 Sunhome, Fortress of the Legion	land			C
 Sunken Citadel	land tapped	land that makes 2 or more mana, played as 1 mana		WUBRG
 Sunken Hollow	land			UB
@@ -1909,7 +1909,7 @@ Sunken Ruins	land			UB
 Sunlit Marsh	land tapped			WB
 Sunpetal Grove	land			WG
 Sunscorched Desert	land			C
-Sunscorched Divide	land			WR
+Sunscorched Divide	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		WR
 Suppression Ray // Orderly Plaza	land tapped			WU
 Surrak Dragonclaw	spell		commander	
 Surrak and Goreclaw	spell		commander	
@@ -1982,7 +1982,7 @@ Temple of Plenty	land tapped			WG
 Temple of Silence	land tapped			WB
 Temple of Triumph	land tapped			WR
 Temple of the Dragon Queen	land			WUBRG
-Temple of the False God	land	land that makes 2 or more mana, but only if you control five or more lands, played as 1 mana		C
+Temple of the False God	land	land that makes mana, but only if you control five or more lands, played as 1 mana from the start		C
 Temporal Anomaly	land			WUBRG
 Tempt with Discovery	growth	costs 4, played as a 2-mana spell that finds a land		
 Temur Ascendancy	engine				a creature you control with power 4 or greater enters
@@ -2235,7 +2235,7 @@ Village Rites	draw2
 Villainous Hideout	land			WUBRG
 Villainous Wealth	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Vineglimmer Snarl	land			UG
-Viridescent Bog	land			BG
+Viridescent Bog	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		BG
 Visage of Bolas	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Vito, Thorn of the Dusk Rose	spell		commander	
 Vitu-Ghazi, the City-Tree	land			C

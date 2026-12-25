@@ -279,7 +279,7 @@ Dargo, the Shipwrecker	spell	can cost less than its mana value, which the sims d
 Darigaaz's Caldera	land	land that takes one of your lands back as it enters, played as a land of its own		BRG
 Darkbore Pathway // Slitherbore Pathway	land			BG
 Darkmoss Bridge	land tapped			BG
-Darkwater Catacombs	land			UB
+Darkwater Catacombs	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		UB
 Dawn's Reflection	dork	costs 4 and adds 1, played as a 1-mana creature that adds 1		
 Dawnhart Rejuvenator	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Dazzling Theater // Prop Room	spell	makes spells cheaper, played as a plain spell		
@@ -596,7 +596,7 @@ Monica Rambeau // Photon, Living Light	spell		commander
 Monument to Endurance	engine	makes Treasure, played as card draw only			you discard a card
 Moonshae Pixie // Pixie Dust	value	costs 4, played as a 2-mana creature that draws a card			how many it counts ("cards equal to the number of opponents who were dealt combat damage this turn")
 Moonsnare Prototype	rock	costs 1 and adds 1, played as a 2-mana rock that adds 1		
-Mossfire Valley	land			RG
+Mossfire Valley	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		RG
 Mosswood Dreadknight // Dread Whispers	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Mountain Valley	land tapped fetch			RG
 Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as a 2-mana rock that adds 1		

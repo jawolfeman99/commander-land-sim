@@ -519,14 +519,21 @@ COSTS_A_LAND = re.compile(
 def _land_note(text: str) -> Note:
     """Says how a land differs from the 1 untapped mana the sims give it.
 
-    It makes more mana, takes back a land you have, or finds a land only for
-    mana (Bant Panorama's "{1}, {T}, Sacrifice this land: Search your
+    It makes more mana, or none until it has what it needs (Temple of the
+    False God, Skycloud Expanse), takes back a land you have, or finds a land
+    only for mana (Bant Panorama's "{1}, {T}, Sacrifice this land: Search your
     library", Thawing Glaciers), which free_land_search doesn't count as a
     fetch.
     """
     mana = ramp_cards.tap_mana(text)
     if mana.grows:
         return Note("land that makes more mana as the game goes on", "1 mana")
+    if waits_for := ramp_cards.mana_waits_for(text):
+        return Note(
+            f"land that makes mana, but only {waits_for}",
+            "1 mana from the start",
+            too_cheap=True,
+        )
     if mana.most >= 2:
         return Note("land that makes 2 or more mana", "1 mana")
     if COSTS_A_LAND.search(text):

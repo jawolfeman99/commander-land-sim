@@ -1377,8 +1377,24 @@ NOTE_CASES = [
         "Land",
         0,
         "{T}: Add {C}{C}. Activate only if you control five or more lands.",
-        "land that makes 2 or more mana, but only if you control five or more "
-        "lands",
+        "land that makes mana, but only if you control five or more lands, "
+        "played as 1 mana from the start",
+    ),
+    # Skycloud Expanse makes none on its own, and Urza's Mine does.
+    (
+        "Filter",
+        "Land",
+        0,
+        "{1}, {T}: Add {W}{U}.",
+        "land that makes mana, but only with mana from another card, played "
+        "as 1 mana from the start",
+    ),
+    (
+        "Mine",
+        "Land",
+        0,
+        "{T}: Add {C}. If you control an Urza's Tower, add {C}{C} instead.",
+        "land that makes 2 or more mana, played as 1 mana",
     ),
     (
         "Omenreader",
@@ -2974,8 +2990,8 @@ REACH_CASES = [
     ("Artifact Creature", TOWER_WORKER, WORKERS[:1], False),
     ("Artifact Creature", TOWER_WORKER, WORKERS, True),
     # What the sims can't tell stays: any land might be out.
-    ("Land", "{T}: Add {C}{C}. Activate only if you control five or more "
-     "lands.", [], True),
+    ("Land", "{T}: Add {C}.\n{T}: Add {C}{C}. Activate only if you control "
+     "five or more lands.", [], True),
 ]  # fmt: skip
 
 

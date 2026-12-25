@@ -82,7 +82,7 @@ big_mana_eldrazi	Nykthos, Shrine to Nyx	land that makes more mana as the game go
 big_mana_eldrazi	Pitiless Plunderer	makes Treasure, played as a plain spell
 big_mana_eldrazi	Shrine of the Forsaken Gods	land that makes 2 or more mana, played as 1 mana
 big_mana_eldrazi	Smothering Tithe	makes Treasure, played as a plain spell
-big_mana_eldrazi	Temple of the False God	land that makes 2 or more mana, but only if you control five or more lands, played as 1 mana
+big_mana_eldrazi	Temple of the False God	land that makes mana, but only if you control five or more lands, played as 1 mana from the start
 big_mana_eldrazi	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 big_mana_eldrazi	Treasure Map	makes Treasure, played as a plain spell
 big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, and draws with a minus ability, which the sims don't play, played as a plain spell
@@ -104,6 +104,8 @@ bumble_moxfield_first_line	Hadana's Climb / Winged Temple of Orazca	can turn int
 bumble_moxfield_first_line	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Loading Zone	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell
 bumble_moxfield_first_line	Marcus, Mutant Mayor	costs 5, played as a 3-mana card that draws an extra card every turn
+bumble_moxfield_first_line	Skycloud Expanse	land that makes mana, but only with mana from another card, played as 1 mana from the start
+bumble_moxfield_first_line	Sungrass Prairie	land that makes mana, but only with mana from another card, played as 1 mana from the start
 bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Twenty-Toed Toad	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
@@ -113,10 +115,12 @@ bumbleflower	Incubation Druid	costs 2 and adds 3, but only if this creature has 
 bumbleflower	Isochron Scepter	can get cards into play for free, which the sims don't play, played as a plain spell
 bumbleflower	Kami of Whispered Hopes	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 bumbleflower	Mangara, the Diplomat	costs 4, played as a 3-mana card that draws an extra card every turn
+bumbleflower	Overflowing Basin	land that makes mana, but only with mana from another card, played as 1 mana from the start
 bumbleflower	Proft's Eidetic Memory	costs 2, played as a 1-mana spell that draws a card
 bumbleflower	Quandrix, the Proof	can get cards into play for free, which the sims don't play, played as a plain spell
 bumbleflower	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Selvala, Explorer Returned	makes mana in a way the sims don't play, played as card draw only
+bumbleflower	Skycloud Expanse	land that makes mana, but only with mana from another card, played as 1 mana from the start
 bumbleflower	Stock Up	costs 3, played as a 2-mana spell that draws two
 bumbleflower	Tataru Taru	makes Treasure, played as card draw only
 bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
@@ -310,7 +314,7 @@ lands_arixmethes	Ramunap Excavator	gets lands back from your graveyard, which th
 lands_arixmethes	Reshape the Earth	finds lands in a way the sims don't play, played as a plain spell
 lands_arixmethes	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
 lands_arixmethes	Tatyova, Benthic Druid	costs 5, played as a 3-mana card that draws an extra card every turn
-lands_arixmethes	Temple of the False God	land that makes 2 or more mana, but only if you control five or more lands, played as 1 mana
+lands_arixmethes	Temple of the False God	land that makes mana, but only if you control five or more lands, played as 1 mana from the start
 lands_arixmethes	Tempt with Discovery	costs 4, played as a 2-mana spell that finds a land
 lands_arixmethes	Thawing Glaciers	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Urza's Cave	land that finds another land for mana, played as a land that doesn't fetch
