@@ -66,7 +66,8 @@ import sys
 import time
 import traceback
 import types
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
+from typing import TypeVar
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # The simulator's folder, so "from modules import ..." works.
@@ -108,6 +109,9 @@ NEAR_MISSES = {
     "lands": r"\blands?\b",
 }
 NEAR_MISS_EACH = 4
+
+# What on_every_core reads from a card.
+Read = TypeVar("Read")
 
 
 def download() -> dict[str, scryfall.Card]:
@@ -158,6 +162,24 @@ def load_cards(fetch: bool = False) -> dict[str, scryfall.Card]:
     cards, day, _ = read_saved()
     print(f"{len(cards)} cards from Scryfall, {day}")
     return cards
+
+
+def on_every_core(
+    work: Callable[[scryfall.Card], Read], cards: dict[str, scryfall.Card]
+) -> dict[str, Read]:
+    """Reads every card, on every core: 40 seconds' work in about five.
+
+    Args:
+        work: Reads one card. It's sent to the other processes, so it has to be
+            a function at the top of a module.
+        cards: The cards.
+
+    Returns:
+        {name: what it read}, in the order of the cards.
+    """
+    with multiprocessing.Pool() as pool:
+        read = pool.map(work, cards.values())
+    return dict(zip(cards, read, strict=True))
 
 
 def spread(names: list[str], count: int) -> list[str]:
@@ -639,7 +661,7 @@ def main() -> None:
     if args.save_judged:
         save_judged(cards)
         return
-    rows = card_rows.sort_cards(cards)
+    rows = on_every_core(card_rows.card_row, cards)
     if args.baseline or not os.path.exists(BASELINE):
         card_rows.write_rows(BASELINE, rows, plain=True)
         print(

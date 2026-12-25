@@ -34,6 +34,7 @@ fresh ones and lists what's new on the run's page.
 """
 
 import argparse
+import functools
 import os
 import sys
 import time
@@ -175,11 +176,12 @@ def find(
     A card in judgments.tsv has its reason there.
     """
     judged = {fields[0] for fields in support.read_judgments()}
-    found = {
-        name: looks_wrong(card, tags)
-        for name, card in cards.items()
-        if name not in judged
+    unjudged = {
+        name: card for name, card in cards.items() if name not in judged
     }
+    found = every_card.on_every_core(
+        functools.partial(looks_wrong, tags=tags), unjudged
+    )
     return {name: looks for name, looks in found.items() if looks}
 
 
