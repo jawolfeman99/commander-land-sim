@@ -290,6 +290,15 @@ CARD_CASES = [
         "When this creature enters, draw two cards, then discard a card.",
         "value",
     ),
+    # Shadow of the Second Sun and Sphinx of the Second Sun draw each turn.
+    (
+        "Second Dawn",
+        "Creature",
+        6,
+        "At the beginning of each of your postcombat main phases, there is an "
+        "additional beginning phase after this phase.",
+        "engine",
+    ),
     # Headliner Scarlett and Daredevil, Man Without Fear play the top card.
     (
         "Headliner",

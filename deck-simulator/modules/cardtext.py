@@ -291,6 +291,12 @@ SPELLED_OUT = [
         r"\bfirebending (\d+|x)\b",
         r"whenever this creature attacks, add \1 mana",
     ),
+    # A beginning phase is your untap, upkeep and draw steps (Shadow of the
+    # Second Sun, Sphinx of the Second Sun).
+    (
+        r"\bthere is an additional beginning phase after this phase\b",
+        "untap all lands you control and draw a card",
+    ),
     # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
     # library. You may play that card this turn", impulse draw for later.
     (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
