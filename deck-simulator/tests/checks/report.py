@@ -1226,7 +1226,34 @@ def _answer_box(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 box.startswith(f'{css}"') and says in box,
             )
         )
+    # The vital signs leave colors out: Karn, Gilded Guardian's report said
+    # what's left is a matter of taste, and then to change the lands.
+    for off, says in ((0, "healthy,</strong> but"), (1, "need work too")):
+        rows = _with_off(played, *keys[:off])
+        rows["colors"] = _short_of_colors(rows["colors"])
+        page = build([rows["your-deck"], rows["colors"]])
+        box = page.partition('<div class="answer ')[2].partition("</div>")[0]
+        checks.append(
+            (
+                f"{off} off and colors to fix: {box[:120]}",
+                box.startswith('look"')
+                and says in box
+                and "play more lands that make two" in box,
+            )
+        )
     return checks
+
+
+def _short_of_colors(row: sim_rows.Row) -> sim_rows.Row:
+    """Returns the colors row of a deck whose lands cost it too much mana."""
+    details = row["details"]
+    spent = details["perfect"]["spent_t1_t8"] - 2 * colors.FIX_LANDS
+    yours = details["yours"] | {"spent_t1_t8": spent}
+    short: sim_rows.Row = row | {
+        "details": details | {"yours": yours},
+        "margin": 0.0,
+    }
+    return short
 
 
 def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:

@@ -45,7 +45,7 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import plan, trade_offs, your_deck
+from modules.questions import colors, plan, trade_offs, your_deck
 
 # The page's own order for its sections and for "Findings by topic". A new
 # question's heading and finding come after these, in the order the sims run.
@@ -371,7 +371,14 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
         for off in (health.WORK, health.WATCH)
     )
     healthy = len(signs) - len(work) - len(look)
-    if not work and not look:
+    fix_colors = colors.to_fix(found.by_folder)
+    if not work and not look and fix_colors:
+        css = "look"
+        text = (
+            f"<strong>All {len(signs)} vital signs are healthy,</strong> but "
+            f"they leave out your colors, which need work: {fix_colors}."
+        )
+    elif not work and not look:
         css = "good"
         text = (
             f"<strong>Your deck runs smoothly:</strong> all {len(signs)} "
@@ -401,6 +408,11 @@ def _short_answer(found: deck_results.DeckResults) -> list[str]:
             )
             if found.missed:
                 text += f" It may be off, though: {deck_results.INEXACT}."
+        if fix_colors:
+            text += (
+                " The vital signs leave out your colors, which need work "
+                f"too: {fix_colors}."
+            )
     if found.undersold:
         text += (
             "<p><strong>Your deck is faster than this report "

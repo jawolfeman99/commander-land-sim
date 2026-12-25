@@ -256,7 +256,8 @@ in "Fast or big?": "41 of your 67 spells do more than the sims count. Most often
 ### What green, yellow and red mean
 
 The box at the top is green when every vital sign is healthy, and red when at least as many need work as are healthy.
-Anything between is yellow: 4 of 5 healthy isn't a bad deck, and the box says which one needs work.
+Anything between is yellow: 4 of 5 healthy isn't a bad deck, and the box says which one needs work. The vital signs
+leave your colors out, so the box also says when those need work, and is yellow even if all five signs are healthy.
 
 Each vital sign is compared with the benchmark deck, which has your commander and gets the same shuffles. Green means about as good as
 that deck or better, yellow a little worse, and red a lot worse. Each bar shows where its colors change:

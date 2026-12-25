@@ -197,6 +197,22 @@ def _verdict(
     )
 
 
+def to_fix(rows: sim_rows.Rows) -> str:
+    """Says what to do about your colors, or "" if they cost you little.
+
+    The vital signs leave colors out, so whatever calls a deck healthy by
+    them asks this too.
+
+    Args:
+        rows: The sims' rows by folder.
+    """
+    verdict = QUESTION.verdict_in(rows)
+    if verdict is None or verdict["status"] != advice.TRY:
+        return ""
+    title = verdict["title"]
+    return title[0].lower() + title[1:]
+
+
 def _cost_table(details: Details) -> sim_tables.Table:
     """Lays out what missing a color costs you."""
     games = sim_tables.compare(

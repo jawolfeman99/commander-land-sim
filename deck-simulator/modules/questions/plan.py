@@ -33,6 +33,7 @@ from modules import (
     whole_deck,
     wording,
 )
+from modules.questions import colors
 
 # Each change is tried with this many cards, and two changes of PAIR cards
 # each together. The answer lists this many plans, and calls one worth making
@@ -368,7 +369,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
             "vital sign.</p>",
         ]
     if best is None:
-        return [*parts, _no_plan(details, found.checked)]
+        return [*parts, _no_plan(details, found)]
     parts += [
         "<p>The sims tried "
         f"{details['tried']} small changes to your deck (up to "
@@ -422,11 +423,13 @@ def _size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
     ]
 
 
-def _no_plan(details: Details, checked: rule_check.RuleCheck) -> str:
+def _no_plan(details: Details, found: deck_results.DeckResults) -> str:
     """Says why no plan is recommended."""
     signs = health.compare([details["yours"]], details["standard"])
     if not any(seen.off for seen in signs):
-        nothing = "Nothing else" if checked.extra else "Nothing"
+        nothing = "Nothing else" if found.checked.extra else "Nothing"
+        if colors.to_fix(found.by_folder):
+            nothing += " but your colors (see Your colors below)"
         return (
             f"<p>{nothing}: every vital sign is healthy. Of "
             f"{details['tried']} small changes the sims tried, none "

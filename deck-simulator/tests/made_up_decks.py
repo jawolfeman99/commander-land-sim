@@ -56,6 +56,7 @@ from modules import (  # noqa: E402
     staging,
 )
 from modules.questions import (  # noqa: E402
+    colors,
     land_sweep,
     plan,
     trade_offs,
@@ -273,8 +274,11 @@ def answer_and_signs(deck: Checked) -> list[str]:
     red = [name for css, name in signs if css == "work"]
     said = re.match(r"(\d+) of (\d+)", title)
     found = []
-    if (good == len(signs)) != (color == "good"):
-        found.append(f"a {color} box over {good} healthy signs")
+    fix_colors = colors.to_fix(deck.found.by_folder)
+    if (good == len(signs) and not fix_colors) != (color == "good"):
+        found.append(
+            f"a {color} box over {good} healthy signs; colors: {fix_colors!r}"
+        )
     if color == "work" and good > len(red):
         found.append(f"a red box over {good} healthy signs, {len(red)} red")
     if said and int(said[1]) != good:
