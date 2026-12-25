@@ -401,7 +401,7 @@ Dusk Urchins	mentions card draw	It draws only once it dies or leaves play, and n
 Duskmantle Seer	counts as drawing every turn, not tagged	
 Dwarven Mauler	tagged: makes something cheaper	
 ED-E, Lonesome Eyebot	mentions card draw	It draws once, by giving itself up, not each turn.
-Ecstatic Awakener // Awoken Demon	counts as drawing every turn, not tagged	
+Ecstatic Awakener // Awoken Demon	mentions card draw	
 Ecstatic Electromancer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Edge Rover	tagged: ramp	
 Eidolon of Philosophy	mentions card draw	
@@ -502,7 +502,7 @@ Flash Photography	tagged: ramp
 Flash of Insight	mentions a card put into your hand	
 Fleeting Memories	mentions card draw	
 Flight Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Flitterwing Nuisance	counts as drawing every turn, not tagged	
+Flitterwing Nuisance	mentions card draw	
 Floating-Dream Zubera	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Florian, Voldaren Scion	mentions playing cards from elsewhere	
 Flow of Knowledge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -538,7 +538,7 @@ Friendly Teddy	mentions card draw	It draws only once it dies or leaves play, and
 From the Ashes	mentions a land put into play	
 Frontline Sage	mentions card draw; tagged: draws again and again	
 Frost Augur	counts as drawing every turn, not tagged	
-Frostbite Pyromental	counts as drawing every turn, not tagged	
+Frostbite Pyromental	mentions card draw	
 Frostpyre Arcanist	mentions a card put into your hand; mentions free or cheaper spells	
 Fruit of the First Tree	mentions card draw	
 Furnace Skullbomb	mentions card draw	
@@ -850,7 +850,7 @@ Life of Toshiro Umezawa // Memory of Toshiro	tagged: ramp
 Lifeblood Hydra	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Lifespark Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
 Likeness Looter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Lim-Dûl's Paladin	counts as drawing every turn, not tagged	
+Lim-Dûl's Paladin	mentions card draw	
 Limestone Golem	mentions card draw	It draws once, by giving itself up, not each turn.
 Living Conundrum	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Living Lectern	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -979,6 +979,7 @@ Momir Vig, Simic Visionary	counts as card draw, not tagged
 Monastery Siege	mentions card draw; tagged: draws again and again	
 Moon-Circuit Hacker	mentions card draw; tagged: draws again and again; tagged: puts cards into play	
 Moonblade Shinobi	tagged: puts cards into play	
+Moonlit Lamenter	mentions card draw; tagged: draws again and again	
 Moonrager's Slash	mentions free or cheaper spells	
 Moonring Mirror	mentions card draw; mentions a card put into your hand; mentions exiling cards you may play	
 Moonsnare Specialist	tagged: puts cards into play	
@@ -995,7 +996,7 @@ Mukotai Ambusher	tagged: puts cards into play
 Multiple Choice	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Murder of Crows	mentions card draw; tagged: draws again and again	
 Mutagen Man, Living Ooze	tagged: makes something cheaper	
-Myojin of Seeing Winds	counts as drawing every turn, not tagged	
+Myojin of Seeing Winds	mentions card draw	
 Mystery Key	mentions card draw	
 Mystic Confluence	mentions card draw	The draw is one of its choices, and it's played for the others.
 Mystic Melting	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1374,7 +1375,6 @@ Shrine of Piercing Vision	mentions a card put into your hand
 Shrouded Lore	mentions a card put into your hand	
 Sibilant Spirit	mentions card draw	Someone else draws the card, not you.
 Sidequest: Card Collection // Magicked Card	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Sidequest: Catch a Fish // Cooking Campsite	counts as drawing every turn, not tagged	
 Sidequest: Raise a Chocobo // Black Chocobo	tagged: ramp	
 Signpost Scarecrow	mentions mana	
 Silent Gravestone	mentions card draw	
@@ -1525,7 +1525,7 @@ Symbiote Spider-Man	mentions a card put into your hand
 Symbol of Unsummoning	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Synchronized Eviction	mentions free or cheaper spells	
 T'Pring, Never Parted	mentions card draw	
-Taigam, Sidisi's Hand	counts as drawing every turn, not tagged	
+Taigam, Sidisi's Hand	mentions card draw; mentions a card put into your hand	
 Tainted Well	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Take Out the Trash	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Take Possession	tagged: ramp	

@@ -307,8 +307,12 @@ DRAWS_ONCE = re.compile(
     r"(?!(?s:.)*\bthe monarch\b)(?s:.)*\b(?:draw|into your hand)"
     # Silent Gravestone's "exile this artifact and all cards from all
     # graveyards. Draw a card" is one too.
-    r"|^[^\n:]*:[^\n]*\b(?:sacrifice this(?: \w+)? and draw\b"
-    r"|exile this(?: \w+)? and\b[^\n]*\bdraw)"
+    r"|^[^\n:]*:[^\n]*\bexile this(?: \w+)? and\b[^\n]*\bdraw"
+    r"|^[^\n]*\bsacrifice this(?: \w+)? and draw\b"
+    # Its other side doesn't draw: Ecstatic Awakener's "draw a card, then
+    # transform this creature".
+    r"|^[^\n]*\b(?:draw a card, then|into your hand this way,[^\n]*\band) "
+    r"transform this\b"
     # So does "you may sacrifice this creature. If you do, draw a card"
     # (Dreamcatcher), or "it" (Impaler Shrike).
     r"|^[^\n]*\bsacrifice (?:it|this(?: \w+)?)\. "
@@ -332,6 +336,43 @@ DRAWS_ONCE = re.compile(
     r"|^[^\n]*\bchoose one that hasn't been chosen\b(?! this turn)"
     r"(?!(?s:.)*\breturn it [^.]*\bunder its owner's control)"
 )
+# So does what a card does whenever something happens, if it's gone at the end
+# of the turn (Frostbite Pyromental).
+GONE_THIS_TURN = re.compile(
+    r"^at the beginning of the end step, sacrifice this\b", re.M
+)
+# The one counter it comes with (Myojin of Seeing Winds, Flitterwing Nuisance).
+ONE_COUNTER = re.compile(
+    r"\bthis(?: \w+)? enters with an? ([^ \n]+) counter on it\b(?! for each)"
+)
+TAKES_COUNTER = re.compile(r"^[^:\n]*\bremove an? [^:\n]*counter from this\b")
+# A card in your upkeep in place of the one you'd draw (Taigam, Sidisi's Hand).
+SKIPS_DRAW = re.compile(r"^skip your draw step\.", re.M)
+IN_UPKEEP = re.compile(r"^at the beginning of your upkeep, ")
+
+
+def draws_once(ability: str, text: str) -> bool:
+    """Tells whether an ability gets you cards once, or none more than usual.
+
+    Args:
+        ability: One of the card's abilities.
+        text: The card's whole text, which can say why.
+    """
+    if DRAWS_ONCE.search(ability):
+        return True
+    if TAKES_COUNTER.search(ability) and (comes := ONE_COUNTER.search(text)):
+        # Tome of Legends gets another each time your commander attacks.
+        return f"put a {comes[1]} counter on this" not in text
+    if GONE_THIS_TURN.search(text):
+        return "whenever" in ability
+    return bool(
+        SKIPS_DRAW.search(text)
+        and IN_UPKEEP.search(ability)
+        # Wild Wasteland gets you two.
+        and sure_draw(ability) == 1
+    )
+
+
 # An aftermath half is cast only from your graveyard, after the first half:
 # Commit costs 4 and draws nothing, and Memory costs 6 more.
 AFTERMATH = re.compile(r"// aftermath\n(?s:.)*")
@@ -481,7 +522,7 @@ def draw_text(text: str) -> str:
     text = "\n".join(
         ability
         for ability in cardtext.abilities(text)
-        if not DRAWS_ONCE.search(ability)
+        if not draws_once(ability, text)
     )
     return "".join(
         sentence

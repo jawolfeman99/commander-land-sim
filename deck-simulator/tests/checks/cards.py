@@ -1292,6 +1292,105 @@ CARD_CASES = [
         "controller controls.",
         "spell",
     ),
+    # More that draw once, or no more than you would: Lim-Dul's Paladin,
+    # Ecstatic Awakener, Sidequest: Catch a Fish, Frostbite Pyromental, Myojin
+    # of Seeing Winds and Taigam, Sidisi's Hand.
+    (
+        "Paladin",
+        "Creature \u2014 Fox",
+        4,
+        "At the beginning of your upkeep, you may discard a card. If you "
+        "don't, sacrifice this creature and draw a card.",
+        "spell",
+    ),
+    (
+        "Awakener",
+        "Creature \u2014 Fox",
+        1,
+        "{2}{B}, Sacrifice another creature: Draw a card, then transform "
+        "this creature. Activate only once each turn.",
+        "spell",
+    ),
+    (
+        "Side Trip",
+        "Enchantment",
+        3,
+        "At the beginning of your upkeep, look at the top card of your "
+        "library. If it's an artifact or creature card, you may reveal it "
+        "and put it into your hand. If you put a card into your hand this "
+        "way, create a Food token and transform this enchantment.",
+        "spell",
+    ),
+    (
+        "One Turn",
+        "Creature \u2014 Fox",
+        3,
+        "Trample, haste\nWhenever this creature deals combat damage to a "
+        "player, draw two cards.\nAt the beginning of the end step, "
+        "sacrifice this creature.",
+        "spell",
+    ),
+    (
+        "One Counter",
+        "Creature \u2014 Fox",
+        10,
+        "This creature enters with a divinity counter on it.\nRemove a "
+        "divinity counter from this creature: Draw a card for each "
+        "permanent you control.",
+        "spell",
+    ),
+    (
+        "Skipper",
+        "Creature \u2014 Fox",
+        5,
+        "Skip your draw step.\nAt the beginning of your upkeep, look at "
+        "the top three cards of your library. Put one of them into your "
+        "hand and the rest into your graveyard.",
+        "spell",
+    ),
+    (
+        "Bargainer",
+        "Enchantment",
+        6,
+        "Skip your draw step.\nPay 1 life: Draw a card.",
+        "engine",
+    ),
+    # Not Tome of Legends, Damia, Sage of Stone, Wild Wasteland or Dress Down.
+    (
+        "Legends",
+        "Artifact",
+        2,
+        "This artifact enters with a page counter on it.\nWhenever your "
+        "commander enters or attacks, put a page counter on this "
+        "artifact.\n{1}, {T}, Remove a page counter from this artifact: "
+        "Draw a card.",
+        "engine",
+    ),
+    (
+        "Sage",
+        "Creature \u2014 Fox",
+        7,
+        "Skip your draw step.\nAt the beginning of your upkeep, if you "
+        "have fewer than seven cards in hand, draw cards equal to the "
+        "difference.",
+        "engine",
+    ),
+    (
+        "Wasteland",
+        "Enchantment",
+        3,
+        "Skip your draw step.\nAt the beginning of your upkeep, exile the "
+        "top two cards of your library. You may play those cards this turn.",
+        "engine",
+    ),
+    (
+        "Undress",
+        "Enchantment",
+        2,
+        "When this enchantment enters, draw a card.\nAt the beginning of "
+        "the end step, sacrifice this enchantment.",
+        "cantrip",
+    ),
     # A cheap permanent that draws as it enters is a cantrip (Kenrith's
     # Transformation, Spreading Seas).
     (
