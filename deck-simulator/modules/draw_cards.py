@@ -253,6 +253,12 @@ CHAPTER = re.compile(r"^([ivx]+(?:, [ivx]+)*) \u2014(?![^\n]*\bthe monarch\b)")
 ON_CONDITION = re.compile(r"\b(?:if|when|whenever)\b(?! you do\b)")
 
 
+# As many as you have of something, counted like "draw X cards".
+DRAWS_FOR_EACH = re.compile(r"\bdraws? (?:cards equal to|a card for each)")
+# How many that counts as.
+MANY = 3
+
+
 def sure_draw(ability: str) -> int:
     """Returns how many cards an ability draws, whatever else happens.
 
@@ -261,7 +267,11 @@ def sure_draw(ability: str) -> int:
     """
     sentences = re.split(r"(?<=[.\n])", re.sub(r'"[^"]*"', "", ability))
     sure = "".join(s for s in sentences if not ON_CONDITION.search(s))
-    return max(cards_drawn(sure), 1) if gets_you_cards(sure) else 0
+    if not gets_you_cards(sure):
+        return 0
+    # The Legend of Kyoshi: "I \u2014 Draw cards equal to the greatest power".
+    least = MANY if DRAWS_FOR_EACH.search(sure) else 1
+    return max(cards_drawn(sure), least)
 
 
 def chapters_draw(text: str) -> int:
@@ -473,9 +483,7 @@ def sort_draw(
             cards_drawn(text) >= 3
             or any(
                 not cardtext.someone_else(text, match.start())
-                for match in re.finditer(
-                    r"\bdraws? (?:cards equal to|a card for each)", text
-                )
+                for match in DRAWS_FOR_EACH.finditer(text)
             )
             or (
                 TOP_TO_HAND.search(text)

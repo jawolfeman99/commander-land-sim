@@ -449,9 +449,11 @@ def spell_out(text: str) -> str:
     text = ANYONE_DRAWS.sub(r"\1you \2", text)
     # "At the beginning of each player's draw step, that player draws an
     # additional card" (Howling Mine): "that player" is everyone, you included.
-    # "May draw" too (Academy Loremaster).
+    # "May draw" too (Academy Loremaster), and "that player loses 2 life and
+    # draws two cards" (Seizan, Perverter of Truth).
     return re.sub(
-        r"(each player's [^.]*?)\bthat player (?:draws|may draw)\b",
+        r"(each player's [^.]*?)\bthat player "
+        r"(?:loses \d+ life and )?(?:draws|may draw)\b",
         r"\1each player draws",
         text,
     )

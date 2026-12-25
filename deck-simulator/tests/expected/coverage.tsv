@@ -107,7 +107,7 @@ Arguel's Blood Fast // Temple of Aclazotz	engine	draws only for 2 mana each time
 Arid Archway	land tapped	land that makes 2 or more mana, played as 1 mana		C
 Arid Mesa	land fetch			WR
 Arixmethes, Slumbering Isle	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1	commander	
-Armor Wars	spell	makes spells cheaper, played as a plain spell		
+Armor Wars	draw3	makes spells cheaper, played as card draw only			how many it counts ("a card for each artifact you control")
 Arni Slays the Troll	spell	makes mana in a way the sims don't play, played as a plain spell		
 Artist's Talent	spell	makes spells cheaper, but only at level 2, played as a plain spell		
 Ascent of the Worthy	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		

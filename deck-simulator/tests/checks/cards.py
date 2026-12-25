@@ -157,6 +157,24 @@ CARD_CASES = [
         'Enchant land\nEnchanted land has "{T}, Discard a card: Draw a card."',
         "spell",
     ),
+    # Each player's own draw, after something else they do (Seizan).
+    (
+        "Truth Twister",
+        "Creature",
+        5,
+        "At the beginning of each player's upkeep, that player loses 2 life "
+        "and draws two cards.",
+        "engine",
+    ),
+    # A Saga that draws for each of something (The Legend of Kyoshi).
+    (
+        "Legend of the Fan",
+        "Enchantment \u2014 Saga",
+        6,
+        "I \u2014 Draw cards equal to the greatest power among creatures you "
+        "control.\nII \u2014 Put a +1/+1 counter on target creature.",
+        "draw3",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
