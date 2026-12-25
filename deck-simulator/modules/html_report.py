@@ -24,6 +24,7 @@ from typing import Any
 
 from modules import (
     advice,
+    card_changes,
     charts,
     classify,
     deck_colors,
@@ -762,14 +763,9 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
         )
     parts += ["</div>", "<div>", "<h3>Its other spells by cost</h3>"]
     curve = profile["curve"]
-    costs = list(range(classify.CURVE_TOP + 1))
-    counts = [
-        curve.get(cost, 0)
-        if cost < classify.CURVE_TOP
-        else sum(n for mv, n in curve.items() if mv >= classify.CURVE_TOP)
-        for cost in costs
-    ]
-    labels = [str(cost) for cost in costs[:-1]] + [f"{classify.CURVE_TOP}+"]
+    costs = range(classify.CURVE_BOTTOM, classify.CURVE_TOP + 1)
+    counts = [curve.get(cost, 0) for cost in costs]
+    labels = [card_changes.cost_words(cost) for cost in costs]
     parts.append(
         charts.bars(
             "Other spells by mana value",

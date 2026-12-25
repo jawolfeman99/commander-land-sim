@@ -598,6 +598,8 @@ def check_report() -> int:
         ("other costs are said as they are",
          [card_changes.spells_of(3), card_changes.cost_words(7)]
          == [("3-mana spell", "3-mana spells"), "7"]),
+        ("free spells aren't said to cost 1",
+         card_changes.cost_words(1) == "1 or less"),
         ("colors that cost little are good enough",
          colors_verdict(0.2, 0.1).startswith(advice.GOOD)),
         ("colors that cost some are worth a look",

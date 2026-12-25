@@ -183,10 +183,13 @@ def common_costs(curve: dict[int, int]) -> list[int]:
 
 
 def cost_words(cost: int) -> str:
-    """Says what spells of a curve cost: "3", or "8 or more" for the last.
+    """Says what spells of a curve cost: "3", "1 or less" or "8 or more".
 
-    The sims play a 10-mana spell as one that costs 8 (classify.CURVE_TOP).
+    The sims play a 10-mana spell as one that costs 8, and a free one as one
+    that costs 1 (classify.curve_cost).
     """
+    if cost == classify.CURVE_BOTTOM:
+        return f"{cost} or less"
     return f"{cost} or more" if cost == classify.CURVE_TOP else str(cost)
 
 
@@ -369,9 +372,7 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         entry
         for entry in entries
         if entry.get("kind") == "spell"
-        # Counted as the sims do (see classify.spell_curve).
-        and min(classify.CURVE_TOP, max(1, int(entry.get("mv") or 0)))
-        == cut["cost"]
+        and classify.curve_cost(entry) == cut["cost"]
     ]
     cost = cost_words(cut["cost"])
     if len(spells) <= count:

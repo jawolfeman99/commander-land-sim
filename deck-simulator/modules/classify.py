@@ -245,31 +245,34 @@ def build(
 # Spells costing this or more share the curve's top bucket, as in the curve
 # video; a commander whose cost is unknown costs the videos' typical 4.
 CURVE_TOP = 8
+# The least the sims charge for a spell: a free one (Lotus Petal) counts as
+# this, and so does one whose cost is all X (Walking Ballista).
+CURVE_BOTTOM = 1
 
 
 TYPICAL_COMMANDER = 4
 
 
-def _curve_cost(entry: Entry) -> int:
+def curve_cost(entry: Entry) -> int:
     """Returns what the sims charge for a plain spell.
 
-    Free spells count as 1, and CURVE_TOP or more as CURVE_TOP.
+    Free spells count as CURVE_BOTTOM, and CURVE_TOP or more as CURVE_TOP.
     """
-    return min(CURVE_TOP, max(1, int(entry["mv"])))
+    return min(CURVE_TOP, max(CURVE_BOTTOM, int(entry["mv"])))
 
 
 def _played_as(entry: Entry) -> int | str:
     """Returns how the engine's partners= names a card: cost, or kind."""
     kind: str = entry["kind"]
-    return _curve_cost(entry) if kind == "spell" else kind
+    return curve_cost(entry) if kind == "spell" else kind
 
 
 def spell_curve(entries: list[Entry]) -> dict[int, int]:
-    """Counts the plain spells by their _curve_cost: {mana value: count}."""
+    """Counts the plain spells by their curve_cost: {mana value: count}."""
     curve: dict[int, int] = {}
     for entry in entries:
         if entry["kind"] == "spell":
-            mana_value = _curve_cost(entry)
+            mana_value = curve_cost(entry)
             curve[mana_value] = curve.get(mana_value, 0) + entry["qty"]
     return curve
 
