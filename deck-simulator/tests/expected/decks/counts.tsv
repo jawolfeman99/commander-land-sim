@@ -193,7 +193,7 @@ cedh_fast_mana	draw3	1
 cedh_fast_mana	draw_colors	{"B": 2, "R": 0, "U": 2, "W": 0}
 cedh_fast_mana	engine	3
 cedh_fast_mana	fetches	4
-cedh_fast_mana	land_colors	{"": 3, "B": 1, "BR": 1, "R": 1, "U": 3, "UB": 1, "UBR": 4, "UR": 1, "WUBR": 3}
+cedh_fast_mana	land_colors	{"": 4, "B": 1, "BR": 1, "R": 1, "U": 3, "UB": 1, "UBR": 4, "UR": 1, "WUBR": 2}
 cedh_fast_mana	lands	18
 cedh_fast_mana	pips	2
 cedh_fast_mana	ramp	10

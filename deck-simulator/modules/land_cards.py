@@ -210,6 +210,12 @@ BASIC_TYPES = {
 }
 
 
+# Gemstone Caverns makes colors only with the counter it gets in your opening
+# hand: "If Gemstone Caverns has a luck counter on it, instead add one mana of
+# any color."
+_WITH_COUNTER = re.compile(
+    r"\bif [^.\n]* has an? [^.\n]*\bcounter on it, instead add [^.\n]*", re.I
+)
 # Up to ", put": Krosan Verge finds "a forest card and a plains card".
 _SEARCH = re.compile(
     r"search your library for ([^.]*?)\bcards?\b(?:(?!, put)[^.])*"
@@ -247,6 +253,8 @@ def _own_colors(card: Card) -> set[str]:
     """Returns the colors a land makes itself, without fetching another."""
     card = cardtext.playable_face(card)
     made = set(card.get("produced_mana") or []) & set(WUBRG)
+    if _WITH_COUNTER.search(card["oracle_text"]):
+        made = _colors_added(_WITH_COUNTER.sub("", card["oracle_text"]), made)
     if "choose a basic land type" in cardtext.text_of(card):
         made |= set(WUBRG)  # Thran Portal: the type you pick
     return made | _type_colors(card["type_line"])

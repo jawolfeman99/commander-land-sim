@@ -17,6 +17,7 @@ from modules import (
     decklist,
     draw_needs,
     explain,
+    land_cards,
     legality,
     notes,
     ramp_cards,
@@ -2840,12 +2841,18 @@ FETCH_CASES = [
     ("basics only", WILDS, [DUAL, "Basic Land \u2014 Mountain"], "R"),
     ("no land on a spell's back", MESA, ["Sorcery"], ""),
 ]
+CAVERNS = (
+    "{T}: Add {C}. If Caverns has a luck counter on it, instead add one mana "
+    "of any color."
+)
 
 
 def _found_colors() -> list[tuple[str, bool]]:
     """Checks a land that fetches makes the colors of what it can find.
 
-    Shadow the Hedgehog's Arid Mesa counted as red only, next to a Badlands.
+    Shadow the Hedgehog's Arid Mesa counted as red only, next to a Badlands,
+    and his Gemstone Caverns as every color, which takes a counter it seldom
+    has.
     """
     checks = []
     for label, text, others, wanted in FETCH_CASES:
@@ -2861,7 +2868,10 @@ def _found_colors() -> list[tuple[str, bool]]:
         )
         made = entries[0]["makes"]
         checks.append((f"{label}: {made!r}", made == wanted))
-    return checks
+    caverns = support.made_up_card("Caverns", "Land", 0, CAVERNS)
+    caverns["produced_mana"] = list("WUBRGC")
+    made = land_cards.land_colors(caverns)
+    return [*checks, (f"no color only a counter gives: {made!r}", not made)]
 
 
 def check_limited_colors() -> int:
