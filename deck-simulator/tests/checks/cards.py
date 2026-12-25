@@ -118,6 +118,30 @@ CARD_CASES = [
         "additional card.",
         "engine",
     ),
+    # Someone else discards, so it isn't looting (Dimir Cutpurse, Geth's
+    # Grimoire). "Target player draws two cards, then discards two" is.
+    (
+        "Cutpurse",
+        "Creature",
+        3,
+        "Whenever this creature deals combat damage to a player, that player "
+        "discards a card and you draw a card.",
+        "engine",
+    ),
+    (
+        "Grim Tome",
+        "Artifact",
+        4,
+        "Whenever an opponent discards a card, you may draw a card.",
+        "engine",
+    ),
+    (
+        "Broker",
+        "Creature",
+        4,
+        "{T}: Target player draws two cards, then discards two cards.",
+        "spell",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

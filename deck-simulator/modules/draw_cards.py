@@ -307,6 +307,15 @@ DRAWS_TO_UNTAP = re.compile(
 )
 
 
+# Someone else's discard costs you nothing: Dimir Cutpurse's "that player
+# discards a card and you draw a card", Geth's Grimoire's "whenever an opponent
+# discards a card, you may draw a card".
+OTHERS_DISCARD = re.compile(
+    r"\b(?:that player|(?:that|target|each|an) opponent|defending player"
+    r"|each other player) discard(?:s|ed)\b"
+)
+
+
 def draw_text(text: str) -> str:
     """Rewrites a card's text so the draw rules see only real card draw.
 
@@ -415,7 +424,9 @@ def draw_text(text: str) -> str:
     return "".join(
         sentence
         for sentence in re.split(r"(?<=[.\n])", text)
-        if not ("discard" in sentence and "draw" in sentence)
+        if not (
+            "discard" in OTHERS_DISCARD.sub("", sentence) and "draw" in sentence
+        )
     )
 
 

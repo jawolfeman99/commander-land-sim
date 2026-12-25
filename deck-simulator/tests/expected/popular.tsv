@@ -2307,7 +2307,7 @@ War Room	land			C
 Warden of the Wall	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Warped Landscape	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Warren Soultrader	spell	makes Treasure, played as a plain spell		
-Waste Not	spell	makes mana in a way the sims don't play, played as a plain spell		
+Waste Not	engine	makes mana in a way the sims don't play, played as card draw only			your opponents
 Wasteland	land			C
 Wastes	land			C
 Wastewood Verge	land			BG
