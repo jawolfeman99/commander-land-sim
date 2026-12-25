@@ -248,18 +248,35 @@ def sign_for(key: SignKey) -> Sign:
 
 
 def shortfall(
-    result: sim_rows.GameStats, benchmark: sim_rows.GameStats
+    result: sim_rows.GameStats,
+    benchmark: sim_rows.GameStats,
+    before: sim_rows.GameStats | None = None,
 ) -> float:
     """Returns how far a deck falls short of healthy, over every sign.
 
     Each sign counts how far it is past its healthy margin, in units of its
     watch margin's width, so a sign that just needs work counts about 1.
     A healthy deck's shortfall is 0.
+
+    Args:
+        result: How the deck plays.
+        benchmark: How the benchmark deck plays.
+        before: For a changed deck, how it played before. A sign that was off
+            counts until it's back within its margin. Otherwise the least
+            nudge would fix one just past what luck can move: two draw engines
+            took a deck short on lands from 3.9% to 3.8%.
     """
+    was_off = (
+        set()
+        if before is None
+        else {
+            seen.sign.key for seen in compare([before], benchmark) if seen.off
+        }
+    )
     total = 0.0
     for seen in compare([result], benchmark):
-        if seen.off:
-            past = seen.yours.value - seen.green_to
+        past = seen.yours.value - seen.green_to
+        if seen.off or (past > 0 and seen.sign.key in was_off):
             total += past / (seen.sign.watch - seen.sign.healthy)
     return total
 

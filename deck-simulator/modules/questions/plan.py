@@ -200,7 +200,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             {
                 "steps": steps,
                 "cards": sum(step["count"] for step in steps),
-                "shortfall": health.shortfall(result, standard),
+                "shortfall": health.shortfall(result, standard, yours),
                 "result": result,
             }
         )

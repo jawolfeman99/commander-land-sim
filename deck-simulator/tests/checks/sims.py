@@ -1184,6 +1184,8 @@ def check_plan() -> int:
          .yours.status == health.WATCH),
         ("no shortfall at the benchmark",
          health.shortfall(benchmark, benchmark) == 0.0),
+        ("a sign that was off isn't fixed by a nudge",
+         _nudged() == [False, True]),
         ("a land cut names the basic",
          card_changes.cut_words({"what": "land"}, 2, entries)
          == "two basic lands (Forest)"),
@@ -1391,6 +1393,30 @@ def check_trade_offs() -> int:
          not plan.gets_stuck(big, after, before)),
     ]  # fmt: skip
     return support.tally("trade-offs", checks + _margins_in_readme())
+
+
+def _nudged() -> list[bool]:
+    """Tells if a nudge fixes a sign that luck can move back over its line.
+
+    Two draw engines took a First Sliver deck from stuck on 2 lands in 3.9% of
+    games to 3.8%, which luck could put under its 3.5% line, and the plan
+    called that fixed.
+
+    Returns:
+        Whether it does for a deck that was past the line, and for one that
+        was as close to it before.
+    """
+    benchmark = support.game_stats(0.015)
+    clearly = support.game_stats(0.015)
+    close = support.game_stats(0.015)
+    clearly["stuck_t4"], close["stuck_t4"] = 0.039, 0.038
+    benchmark["by_batch"] = {"stuck_t4": [0.015] * 4}
+    clearly["by_batch"] = {"stuck_t4": [0.039] * 4}
+    close["by_batch"] = {"stuck_t4": [0.03, 0.046] * 2}
+    return [
+        health.shortfall(close, benchmark, before) == 0
+        for before in (clearly, close)
+    ]
 
 
 def judged(
