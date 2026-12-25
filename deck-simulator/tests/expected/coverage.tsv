@@ -167,7 +167,7 @@ Beluna Grandsquall // Seek Thrills	spell	makes spells cheaper, played as a plain
 Bennie Bracks, Zoologist	engine	can cost less than its mana value (convoke), which the sims don't play, played as card draw only	commander		a token you control enters
 Beorn, Reluctant Host // Till and Tend	spell	plays extra lands, which the sims don't, played as a plain spell	commander	
 Beyeen Veil // Beyeen Coast	land tapped			U
-Beza, the Bounding Spring	value	makes Treasure, and costs 4, played as a 2-mana creature that draws a card	commander	
+Beza, the Bounding Spring	value	makes Treasure, but only if an opponent controls more lands than you, and costs 4 and draws only if an opponent has more cards in hand than you, played as a 2-mana creature that draws a card	commander	
 Bilbo Baggins, Burglar // Take a Glance	value	costs 3, played as a 2-mana creature that draws a card	commander	
 Bilbo, Luckwearer // Burglar's Plot	spell		commander	
 Biomechan Engineer	engine	makes Lander tokens (a land later), and draws only for 8 mana each time, played as a 3-mana card that draws an extra card every turn		

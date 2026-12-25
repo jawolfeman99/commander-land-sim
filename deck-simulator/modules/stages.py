@@ -50,14 +50,24 @@ UNEXPLAINED = ("Max speed",)
 # this ability this turn").
 # Your own turn comes around every time ("during each of your turns"), and you
 # do tap things for mana ("if you tap a permanent for mana").
-_CONDITION = re.compile(
-    r"(?:^|\u2014 |, |\bthen |\bactivate only |\bto cast )"
+_NEEDS = (
     r"((?:if|as long as|during)"
     r"(?! (?:able|you do|you don't|you tap|a player does|no one does)\b"
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
     r"|(?<=\bduring) (?:each of )?your turns?\b(?! and\b))"
     r"(?![^,.\n]*\b(?:this way|with this ability|can't|don't|would)\b)"
-    rf" [^,.\n]*{MORE_OF_A_LIST})",
+    rf" [^,.\n]*{MORE_OF_A_LIST})"
+)
+_CONDITION = re.compile(
+    rf"(?:^|\u2014 |, |\bthen |\bactivate only |\bto cast ){_NEEDS}", re.I
+)
+# "When this creature enters, draw a card if a creature died this turn"
+# (Gravelighter): at the end, it's for all the sentence does. Not "draw two
+# cards, then draw another card if" (Tevesh Szat), or "add {B}{B}{B}{B}{B}
+# instead if" (Cabal Ritual), which do something without it.
+_CONDITION_LAST = re.compile(
+    r"^(?:(?:when(?:ever)?|at) [^,.\n]*, )?(?!if\b|when|at\b)"
+    rf"(?:(?!\b(?:then|instead|and)\b)[^,.\n])* (?=if\b){_NEEDS}[.)]*$",
     re.I,
 )
 
@@ -127,7 +137,7 @@ def condition(words: str) -> str:
     Returns:
         Such as "if you control three or more artifacts".
     """
-    found = _CONDITION.search(words)
+    found = _CONDITION.search(words) or _CONDITION_LAST.search(words)
     return found[1][0].lower() + found[1][1:] if found else ""
 
 

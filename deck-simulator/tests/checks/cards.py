@@ -826,6 +826,30 @@ NOTE_CASES = [
         "costs 2 and draws only if you control three or more creatures with "
         "different powers",
     ),
+    # A condition can end the sentence (Veil of Summer). Not one for only
+    # part of it (Tevesh Szat, Doom of Fools).
+    (
+        "Late Spring",
+        "Instant",
+        1,
+        "Draw a card if an opponent has cast a blue or black spell this "
+        "turn. Spells you control can't be countered this turn.",
+        "draws only if an opponent has cast a blue or black spell this turn",
+    ),
+    (
+        "Grave Bird",
+        "Creature \u2014 Bird",
+        2,
+        "When this creature enters, draw a card if a creature died this turn.",
+        "draws only if a creature died this turn",
+    ),
+    (
+        "More If Not",
+        "Instant",
+        1,
+        "Draw a card, then draw another card if a creature died this turn.",
+        "",
+    ),
     # The card you name is the one you want (Demonic Consultation).
     (
         "Name It",

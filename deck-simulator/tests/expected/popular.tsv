@@ -181,7 +181,7 @@ Black Widow, Agile Avenger	engine		commander		your opponents
 Blackbloom Rogue // Blackbloom Bog	land tapped			B
 Blackcleave Cliffs	land			BR
 Blasphemous Act	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
-Blasphemous Edict	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Blasphemous Edict	spell	can cost less than its mana value, but only if there are thirteen or more creatures on the battlefield, which the sims don't play, played as a plain spell		
 Blast Zone	land			C
 Blasted Landscape	land			C
 Blazemire Verge	land			BR
@@ -2249,7 +2249,7 @@ Vault of the Archangel	land			C
 Vec Townships	land			WG
 Vector, Imperial Capital	land tapped			BR
 Vega, the Watcher	engine		commander	
-Veil of Summer	cantrip			
+Veil of Summer	cantrip	draws only if an opponent has cast a blue or black spell this turn, played as a 1-mana spell that draws a card		
 Veinfire Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Veldt	land			WG
 Veloheart Bike	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
