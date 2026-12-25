@@ -883,6 +883,7 @@ SECOND_PRICES = (
     "prowl",
     "spectacle",
     "surge",
+    "suspend",
     "warp",
 )
 

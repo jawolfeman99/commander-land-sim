@@ -121,7 +121,7 @@ comes too late to count, so a card is sorted by what it does from the start (End
 report names the stage next to it: "but only at max speed". When a card's own words set a condition, the report quotes
 them: Temple of the False God makes mana, "but only if you control five or more lands".
 
-A card with a second, lower price (warp, evoke, dash, miracle) is played at its full cost, and the report names the lower
+A card with a second, lower price (warp, evoke, dash, suspend) is played at its full cost, and the report names the lower
 one: "can be cast for 1 mana (warp)", or "for no mana (evoke)" for Solitude. A spell you can pay for some other way
 (Force of Will, Fierce Guardianship) "can cost less than its mana value". It also points out cards that let you play
 other players' cards (Stolen Strategy), as there are no other players in the sims, cards you play from the top of your

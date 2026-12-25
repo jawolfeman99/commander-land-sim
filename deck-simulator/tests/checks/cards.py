@@ -4894,7 +4894,15 @@ def check_second_prices() -> int:
         named = notes.SECOND_PRICE.search(text)
         if named and named[1].lower() not in notes.SECOND_PRICES:
             results.fail(f"{name}: {named[1]} isn't in notes.SECOND_PRICES")
-    return results.finish(len(cards))
+    # Greater Gargadon costs 10, or {R}. Its reminder text doesn't name the
+    # price, and with no mana cost Suspend would be the only one.
+    gargadon = support.made_up_card(
+        "Gargadon", "Creature — Beast", 10, "Suspend 10—{R}"
+    ) | {"mana_cost": "{9}{R}"}
+    said = notes.not_modeled(gargadon, "spell").does
+    if not said.startswith("can be cast for 1 mana (suspend)"):
+        results.fail(f"a 10-mana card with Suspend for {{R}}: {said!r}")
+    return results.finish(len(cards) + 1)
 
 
 def check_pinned_check() -> int:
