@@ -368,6 +368,13 @@ SPELLED_OUT = [
         r"\bthere is an additional beginning phase after this phase\b",
         "untap all lands you control and draw a card",
     ),
+    # Flameshape's "look at the top two cards of your library and exile them
+    # face down" is exiling them, for IMPULSE.
+    (
+        rf"\blook at (the top {COUNT} cards of your library)(?: and|, then) "
+        r"exile them face down",
+        r"exile \1 face down",
+    ),
     # Impulse draw (see IMPULSE) from your graveyard (Ark of Hunger), or that
     # skips your lands (Exploratory Mission). Not one that costs you another
     # card or energy (The Infamous Cruelclaw).

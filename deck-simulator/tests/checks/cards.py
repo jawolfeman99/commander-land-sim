@@ -300,6 +300,15 @@ CARD_CASES = [
         "battlefield.",
         "growth",
     ),
+    (
+        "Flame Shape",
+        "Sorcery",
+        2,
+        "Look at the top two cards of your library and exile them face down. "
+        "For as long as they remain exiled, you may play them if you control "
+        "a Wizard.",
+        "draw2",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
