@@ -175,6 +175,22 @@ CARD_CASES = [
         "control.\nII \u2014 Put a +1/+1 counter on target creature.",
         "draw3",
     ),
+    # A name for several takes "enter" (Donnie & April, The
+    # Sackville-Bagginses).
+    (
+        "Tom & Bert, Tall Trolls",
+        "Creature",
+        4,
+        "When Tom & Bert enter, target player draws two cards.",
+        "value",
+    ),
+    (
+        "Bill & Tom",
+        "Creature",
+        4,
+        "Whenever Bill & Tom enter or attack, draw a card.",
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

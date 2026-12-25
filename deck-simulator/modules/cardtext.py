@@ -277,6 +277,14 @@ def without_reminders(text: str) -> str:
     return re.sub(r"\s*\([^)]*\)", "", text)
 
 
+# "When Donnie & April enter", "whenever Aang and Katara enter or attack": a
+# card named for several is still one card, so it's read as "this enters".
+SEVERAL_DO = re.compile(
+    r"\b(when(?:ever)? this) (enter|attack|die|deal|become)\b"
+    r"(?:( or) (attack|block|die)\b)?"
+)
+
+
 def text_of(card: Card) -> str:
     """Returns a card's rules text as the sorting rules read it.
 
@@ -296,7 +304,14 @@ def text_of(card: Card) -> str:
             short_name = name_part.split(",")[0]
             if len(short_name) > 3:
                 text = re.sub(rf"\b{re.escape(short_name)}\b", "this", text)
-    return spell_out(text.lower())
+    one = SEVERAL_DO.sub(
+        lambda says: (
+            f"{says[1]} {says[2]}s"
+            + (f"{says[3]} {says[4]}s" if says[3] else "")
+        ),
+        text.lower(),
+    )
+    return spell_out(one)
 
 
 def as_printed(words: str, card: Card) -> str:
