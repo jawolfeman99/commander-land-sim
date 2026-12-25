@@ -117,6 +117,17 @@ def save_cards(simulator: pathlib.Path) -> None:
         )
 
 
+def own_window() -> int:
+    """Asks for a console of the launcher's own, unseen, as a double-click does.
+
+    The one this runs in may read letters another way (GitHub's does), and
+    then "José" isn't what's typed.
+    """
+    if sys.platform == "win32":
+        return subprocess.CREATE_NO_WINDOW
+    return 0
+
+
 def start(
     simulator: pathlib.Path, run: Run, aside: pathlib.Path
 ) -> tuple[str, list[str]]:
@@ -163,6 +174,7 @@ def start(
         ended = subprocess.run(  # noqa: S603 (the project's own launcher)
             command, stdin=answers, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, env=settings, cwd=aside,
+            creationflags=own_window(),
             timeout=TIMEOUT, check=False,
         )  # fmt: skip
     said = ended.stdout.decode("utf-8", "replace")
