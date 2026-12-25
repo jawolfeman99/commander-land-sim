@@ -12,8 +12,9 @@ ones that look wrong:
 A card looks wrong in one of two ways:
 
     Its own text. A plain spell with no note, whose text has words for
-    something the sims count (explain.LOOKS_LIKE): "draw", "add {G}", "without
-    paying". Either no rule knows that wording, or it's left out on purpose.
+    something the sims count (explain.LOOKS_LIKE): "draw", "into your hand",
+    "add {G}", "without paying". Either no rule knows that wording, or it's
+    left out on purpose.
 
     Scryfall's community tags (Scryfall Tagger), a second opinion on every
     card. A card tagged as ramp that has no note, or one the sims count as

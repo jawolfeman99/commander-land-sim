@@ -34,6 +34,9 @@ from modules import (
 # of them is where misreads hide, so the explanation points it out.
 LOOKS_LIKE = {
     "card draw": r"\bdraws?\b",
+    # Not from your graveyard: a card you'd had already.
+    "a card put into your hand": r"\bputs? (?![^.\n]*\bgraveyard to\b)"
+    r"[^.\n]*\binto your hand\b",
     "mana": r"\badds? (?:\{|(?:\w+ )?mana\b)",
     "a land search": r"\bsearch your library for [^.]*\bland",
     "exiling cards you may play": r"\bexile the top\b",

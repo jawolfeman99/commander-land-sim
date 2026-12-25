@@ -218,6 +218,11 @@ KEYWORDS = (
         why="It swaps a card in your hand for another.",
     ),
     Keyword(
+        "companion",
+        Does.NOTHING,
+        why="It's one card from outside your deck, which isn't in the list.",
+    ),
+    Keyword(
         "connive",
         Does.NOTHING,
         why="It swaps a card in your hand for another.",
@@ -281,6 +286,7 @@ KEYWORDS = (
         Does.NOTHING,
         why="It finds cards with the same name, and you play one of each.",
     ),
+    Keyword("transmute", Does.NOTHING, why="It swaps the card for another."),
 )
 
 # What cardtext.spell_out puts in place of each READ_AS keyword.
