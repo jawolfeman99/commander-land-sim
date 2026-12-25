@@ -34,6 +34,7 @@ from modules.questions import (
     best_change,
     bonus_01,
     landsim,
+    missing_color,
     plan,
     ramp,
     trade_offs,
@@ -972,8 +973,16 @@ def check_missing_color() -> int:
             {"cmdr_colors": "WUBR", "partner": None},
         ),
     }
-    asked = play(**five)["question"]
+    row = play(**five)
+    asked = row["question"]
+    details = missing_color.QUESTION.details_in({"missing-color": row})
+    assert details and missing_color.QUESTION.hand_name
+    hand = missing_color.QUESTION.hand_name(details)
     checks = [
+        (
+            f"its hand, in words: {hand}",
+            hand == "3 white lands, no blue, black, red or green",
+        ),
         (
             f"one land makes every color, not make: {asked}",
             "(1 of your lands makes every color)" in asked,

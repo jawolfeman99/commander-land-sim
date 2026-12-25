@@ -98,8 +98,8 @@ def _name(details: Details) -> str:
     """Names the hand by its colors: "3 green lands, no blue"."""
     names = deck_colors.COLOR_NAMES
     main = names.get(details["main"], "one color")
-    missing = " or ".join(
-        names.get(color, color) for color in details["missing"]
+    missing = wording.join_words(
+        [names.get(color, color) for color in details["missing"]], "or"
     )
     return f"3 {main} lands, no {missing}"
 

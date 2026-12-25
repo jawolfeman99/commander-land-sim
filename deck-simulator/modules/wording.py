@@ -31,11 +31,16 @@ def verb(count: int, word: str) -> str:
     return f"{word}es" if word.endswith(("o", "h", "s")) else f"{word}s"
 
 
-def join_words(words: list[str]) -> str:
-    """Joins words: "A", "A and B", "A, B and C"."""
+def join_words(words: list[str], last: str = "and") -> str:
+    """Joins words: "A", "A and B", "A, B and C".
+
+    Args:
+        words: The words, in order.
+        last: What goes before the last one: "or".
+    """
     if len(words) < 2:
         return "".join(words)
-    return ", ".join(words[:-1]) + " and " + words[-1]
+    return ", ".join(words[:-1]) + f" {last} {words[-1]}"
 
 
 def join_names(names: list[str], last: str = "") -> str:
