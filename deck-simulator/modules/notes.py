@@ -435,10 +435,13 @@ MAY_FIND_CARD = re.compile(
 # "Search your library for an artifact card, reveal it, put it into your hand"
 # (Fabricate). Not on top of your library (Mystical Tutor): that card comes in
 # place of your next draw. Nor one "with the same name as that card" or "cards
-# named Squadron Hawk": a Commander deck has one of each.
+# named Squadron Hawk": a Commander deck has one of each. A list has commas of
+# its own: "a snow permanent card, a legendary card, or a Saga card" (Search
+# for Glory).
 FINDS_CARD = re.compile(
     r"\bsearch your library for (?![^.\n]*\b(?:same name|cards named)\b)"
-    r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b[^,.\n]*?)(?:,| and)"
+    r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b[^,.\n]*?"
+    r"(?:,(?: (?:and/or|and|or))? an? [^,.\n]*?\bcards?\b)*)(?:,| and)"
     r"[^.\n]*?\bput (?:it|them|that card|those cards) into your hand\b",
     re.I,
 )

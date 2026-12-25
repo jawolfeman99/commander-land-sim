@@ -783,6 +783,16 @@ NOTE_CASES = [
         "makes Treasure, and can cost less than its mana value, played as a "
         "plain spell",
     ),
+    # Search for Glory's note named only the first of its three.
+    (
+        "Search for Fame",
+        "Sorcery",
+        3,
+        "Search your library for a snow permanent card, a legendary card, or "
+        "a Saga card, reveal it, put it into your hand, then shuffle.",
+        "finds you a snow permanent card, a legendary card, or a Saga card, "
+        "which",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",
