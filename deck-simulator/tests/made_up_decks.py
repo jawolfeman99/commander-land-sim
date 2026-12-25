@@ -427,7 +427,7 @@ def cheap_lands(deck: Checked) -> list[str]:
     if not sweep or not details or not planned:
         return []
     tried = re.search(r"more lands? \((\d+)\)", sweep["text"])
-    if not tried or "cost you little" not in sweep["text"]:
+    if not tried or "More lands cost you little" not in sweep["text"]:
         return []
     worse = trade_offs.trade_words(
         planned["yours"],

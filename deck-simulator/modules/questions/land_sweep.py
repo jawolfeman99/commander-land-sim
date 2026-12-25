@@ -175,10 +175,7 @@ def _verdict(
         return advice.finding(
             advice.GOOD,
             f"Your land count ({lands}) works",
-            f"{_played_with(details)} barely changes how much you get to "
-            "cast in your first 8 turns. So there's room to "
-            "swap a land or two for something your deck needs more, if the "
-            "plan finds one.",
+            _none_better(details) + _room(details, stuck),
         )
     count = abs(best - lands)
     one, many = card_changes.spells_of(cost)
@@ -212,10 +209,46 @@ def _at_the_end(details: Details) -> str:
     )
 
 
-def _played_with(details: Details) -> str:
-    """Names the land counts that were tried."""
+def _none_better(details: Details) -> str:
+    """Says that no land count tried spends clearly more mana than yours."""
     counts = details["by_lands"]
-    return f"Playing {min(counts)} to {max(counts)} lands"
+    return (
+        f"No land count from {min(counts)} to {max(counts)} lets you cast "
+        "clearly more in your first 8 turns than yours."
+    )
+
+
+def _room(details: Details, stuck: health.Comparison | None) -> str:
+    """Says how many lands could go for something else, or why none can.
+
+    A deck was told it could spare "a land or two" when one fewer got it stuck
+    on 2 lands more often than is healthy.
+
+    Args:
+        details: Your deck by land count.
+        stuck: How often it's stuck on 2 lands, if your deck was played whole.
+    """
+    lands, by_lands = details["lands"], details["by_lands"]
+
+    def stuck_with(count: int) -> bool:
+        """Tells whether this many lands gets it stuck too often."""
+        return (
+            stuck is not None
+            and count in by_lands
+            and by_lands[count]["stuck_t4"] > stuck.green_to
+        )
+
+    if stuck and stuck_with(lands - 1):
+        share = stuck.show(by_lands[lands - 1]["stuck_t4"])
+        return (
+            f" Don't go lower, though: with {lands - 1} you'd be stuck on 2 "
+            f"lands on turn 4 in {share} of games, more than is healthy."
+        )
+    spare = "a land" if stuck_with(lands - 2) else "a land or two"
+    return (
+        f" So there's room to swap {spare} for something your deck needs "
+        "more, if the plan finds one."
+    )
 
 
 def _too_few(
@@ -251,9 +284,8 @@ def _too_few(
         f"{best} lands would spend more mana, but get you stuck even more "
         "often."
         if fewer_spend_more
-        else f"{_played_with(details)} barely changes how much you get to "
-        "cast in your first 8 turns"
-        + ("." if given_up else ", so more cost you little.")
+        else _none_better(details)
+        + ("" if given_up else " More lands cost you little, though.")
     )
     return advice.finding(
         advice.LOOK,

@@ -571,6 +571,7 @@ def check_report() -> int:
     checks += _draw_words()
     checks += _land_count(played)
     checks += _land_clash()
+    checks += _spare_lands()
     checks += _other_plans()
     checks += _enough_lands()
     checks += _commander_note(played)
@@ -1408,7 +1409,7 @@ def _too_few_lands() -> list[tuple[str, bool]]:
             f"it says what they cost, or that it's little: {costly}",
             "What you'd give up: more mana left unused" in costly
             and "cost you little" not in costly
-            and "so more cost you little." in near["text"]
+            and "More lands cost you little" in near["text"]
             and "give up" not in near["text"],
         ),
         (
@@ -1490,6 +1491,39 @@ def _other_plans() -> list[tuple[str, bool]]:
             close in said and worse not in said,
         )
     ]
+
+
+def _spare_lands() -> list[tuple[str, bool]]:
+    """Checks a deck is told to spare only the lands it can.
+
+    A Sonic deck of 34 lands, stuck on 2 in 3.7% of games, was told it had
+    room to swap one or two, and one fewer took that to 4.6%, past green.
+    """
+    checks = []
+    for shares, wanted in (
+        ((0.054, 0.046, 0.034), "with 33 you'd be stuck on 2 lands on turn 4"),
+        ((0.046, 0.034, 0.030), "room to swap a land for something"),
+        ((0.034, 0.030, 0.026), "room to swap a land or two for something"),
+    ):
+        by_lands = {
+            lands: support.game_stats(26.6) | {"stuck_t4": share}
+            for lands, share in zip((32, 33, 34), shares, strict=True)
+        }
+        whole = {
+            "yours": by_lands[34],
+            "typical": support.game_stats(0.016),
+            "typical_deck": {},
+        }
+        details = {"lands": 34, "best": 34, "cost": 4, "by_lands": by_lands}
+        rows = [sim_row("your-deck", whole), sim_row("land-sweep", details)]
+        verdict = questions.QUESTIONS["land-sweep"].verdict_in(
+            {row["folder"]: row for row in rows}
+        )
+        assert verdict is not None
+        checks.append(
+            (f"{shares}: {verdict['text']}", wanted in verdict["text"])
+        )
+    return checks
 
 
 def _land_count(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
