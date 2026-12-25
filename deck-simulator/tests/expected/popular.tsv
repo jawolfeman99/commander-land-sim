@@ -419,7 +419,7 @@ Cultivate	cultivate
 Cultivator Colossus	value	plays extra lands, which the sims don't, and costs 7, played as a 2-mana creature that draws a card		
 Cultivator's Caravan	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Curiosity	engine				combat
-Curse of Opulence	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Curse of Opulence	spell	makes Gold tokens for mana, played as a plain spell		
 Cursed Mirror	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Cut a Deal	draw3				how many it counts ("a card for each opponent who drew a card this way")
 Cycle of Renewal	growth	costs 3, played as a 2-mana spell that finds a land		
@@ -881,7 +881,7 @@ Heap Gate	land			WUBRG
 Heart of Ramos	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Heart of Yavimaya	land	land that takes one of your lands back as it enters, played as a land of its own		G
 Hearthhull, the Worldseed	spell	plays extra lands, which the sims don't, but only with 2 or more charge counters, played as a plain spell	commander	
-Heartwood Crafter // Soul Tether	spell	makes mana in a way the sims don't play, played as a plain spell		
+Heartwood Crafter // Soul Tether	spell	makes Heartwood tokens for mana, played as a plain spell		
 Hedge Maze	land tapped			UG
 Hedron Archive	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Heliod, Sun-Crowned	spell		commander	
@@ -1765,7 +1765,7 @@ Shore Leave Planet	land tapped			U
 Shorikai, Genesis Engine	engine	costs 4 and draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn	commander	
 Shrine of Boundless Growth	spell	makes mana in a way the sims don't play, played as a plain spell		
 Shrine of the Forsaken Gods	land	land that makes 2 or more mana, played as 1 mana		C
-Shuri's Fabricator	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Shuri's Fabricator	spell	makes Vibranium tokens for mana, played as a plain spell		
 Sidisi, Brood Tyrant	spell		commander	
 Sign in Blood	draw2			
 Silent Clearing	land			WB
@@ -1805,7 +1805,7 @@ Skycoach Waypoint	land			C
 Skyline Cascade	land tapped			U
 Skyshroud Claim	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Skyshroud Forest	land tapped			UG
-Slagstone Refinery	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Slagstone Refinery	spell	makes Powerstone tokens for mana, played as a plain spell		
 Slagwoods Bridge	land tapped			RG
 Slayers' Stronghold	land			C
 Slippery Karst	land tapped			G
@@ -2067,7 +2067,7 @@ The Jolly Balloon Man	spell		commander
 The Locust God	spell		commander	
 The Lonely Mountain	land			R
 The Lord of Pain	spell		commander	
-The Mana Rig	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+The Mana Rig	spell	makes Powerstone tokens for mana, played as a plain spell		
 The Master, Transcendent	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 The Mind Stone	rock			
@@ -2263,7 +2263,7 @@ Vessel of Endless Rest	rock	costs 3 and adds 1, played as a 2-mana rock that add
 Vesuva	land			C
 Vexing Puzzlebox	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Veyran, Voice of Duality	spell		commander	
-Vibranium Mining Mech	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Vibranium Mining Mech	spell	makes Vibranium tokens for mana, played as a plain spell		
 Vibrant Cityscape	land tapped fetch			WUBRG
 Victory Chimes	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Vigorbloom Annex	land			WG

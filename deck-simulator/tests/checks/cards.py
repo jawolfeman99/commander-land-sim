@@ -1357,6 +1357,15 @@ NOTE_CASES = [
         "Draw two cards, then discard two cards. Untap up to three lands.",
         "makes mana by untapping lands, played as a plain spell",
     ),
+    # A token is called what it is: Curse of Opulence's was "(Gold, Powerstone,
+    # Vibranium)".
+    (
+        "Curse of Riches",
+        "Enchantment",
+        1,
+        "Whenever enchanted player is attacked, create a Gold token.",
+        "makes Gold tokens for mana, played as a plain spell",
+    ),
     # Winter Orb gives you nothing.
     (
         "Cold Orb",
@@ -1705,7 +1714,7 @@ NOTE_CASES = [
         4,
         "Whenever this Vehicle enters or attacks, create a tapped Vibranium "
         "token.\nCrew 2",
-        "makes mana tokens",
+        "makes Vibranium tokens",
     ),
     # Spells given affinity, and life paid for mana, are cheaper spells
     # (Tezzeret, Master of the Bridge; K'rrik, Son of Yawgmoth).

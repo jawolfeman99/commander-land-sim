@@ -86,7 +86,7 @@ Ancient Tomb	land	land that makes 2 or more mana, played as 1 mana		C
 Animal Attendant	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Animar, Soul of Elements	spell	makes spells cheaper, played as a plain spell	commander	
 April O'Neil, Live on the Scene	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander partner group character select		a Mutant, Ninja, or Turtle you control enters
-Arbalest Engineers	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Arbalest Engineers	spell	makes Powerstone tokens for mana, played as a plain spell		
 Arbiter of Woe	value	costs 6, played as a 2-mana creature that draws a card		
 Arbor Elf	spell	makes mana by untapping lands, played as a plain spell		
 Arboreal Grazer	spell	plays extra lands, which the sims don't, played as a plain spell		
@@ -113,7 +113,7 @@ Ascent of the Worthy	spell	brings cards back from the graveyard, which the sims 
 Ashiok, Sculptor of Fears	engine	brings cards back from the graveyard, which the sims don't play, and costs 6, played as a 3-mana card that draws an extra card every turn		
 Ashling's Command	draw2	makes Treasure, and costs 5, played as a 2-mana spell that draws two		
 Ashling, Flame Dancer	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
-Ashnod, Flesh Mechanist	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell	commander	
+Ashnod, Flesh Mechanist	spell	makes Powerstone tokens for mana, played as a plain spell	commander	
 Astral Cornucopia	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Atarka's Command	growth			
 Atreus, Impulsive Son	spell		commander partner group father & son	
@@ -385,7 +385,7 @@ Galvanic Giant // Storm Reading	draw2	costs 7, played as a 2-mana spell that dra
 Ganax, Astral Hunter	spell	makes Treasure, played as a plain spell	commander chooses background	
 Garruk, Curse Breaker	engine	makes mana by untapping lands, and costs 5, played as a 3-mana card that draws an extra card every turn			a creature you control with power 4 or greater enters
 Gene Pollinator	dork	costs 1 and adds 1, but only if you tap an untapped permanent you control, played as a 1-mana creature that adds 1		
-Geology Enthusiast	engine	makes mana tokens (Gold, Powerstone, Vibranium), and costs 5 and draws only for 6 mana each time, played as a 3-mana card that draws an extra card every turn		
+Geology Enthusiast	engine	makes Powerstone tokens for mana, and costs 5 and draws only for 6 mana each time, played as a 3-mana card that draws an extra card every turn		
 Geothermal Crevice	land tapped	land that makes 2 or more mana, played as 1 mana		BRG
 Ghost Quarter	land			C
 Gilanra, Caller of Wirewood	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander partner	
@@ -520,7 +520,7 @@ Khalni Ambush // Khalni Territory	land tapped			G
 Khalni Gem	spell	makes mana in a way the sims don't play, played as a plain spell		
 Khan, Vengeful Heart	value	costs 4, played as a 2-mana creature that draws a card	commander	
 Khorvath Brightflame	spell		commander partner with Sylvia Brightspear	
-King Macar, the Gold-Cursed	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell	commander	
+King Macar, the Gold-Cursed	spell	makes Gold tokens for mana, played as a plain spell	commander	
 Kirol, History Buff // Pack a Punch	spell		commander	
 Kirri, Talented Sprout	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Kjeldoran Outpost	land	land that takes one of your lands back as it enters, played as a land of its own		W
@@ -586,7 +586,7 @@ Midgar, City of Mako // Reactor Raid	land tapped			B
 Mightform Harmonizer	spell	can be cast for 3 mana (warp), which the sims don't play, played as a plain spell		
 Migratory Greathorn	spell	finds lands in a way the sims don't play, and can be cast for 3 mana (mutate), played as a plain spell		
 Mila, Crafty Companion // Lukka, Wayward Bonder	engine	brings cards back from the graveyard, which the sims don't play, played as card draw only	commander		your opponents
-Mishra, Lost to Phyrexia	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Mishra, Lost to Phyrexia	spell	makes Powerstone tokens for mana, played as a plain spell		
 Mister Negative	value	costs 7 and draws only sometimes (if you lost life this way), played as a 2-mana creature that draws a card	commander	
 Misty Rainforest	land fetch			UG
 Moldering Gym // Weight Room	spell	finds lands in a way the sims don't play, played as a plain spell		
@@ -714,7 +714,7 @@ Rejuvenating Springs	land			UG
 Relic of Sauron	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Remote Farm	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Renewal	spell	finds lands in a way the sims don't play, played as a plain spell		
-Repair and Recharge	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+Repair and Recharge	spell	makes Powerstone tokens for mana, played as a plain spell		
 Reverse Engineer	draw3	can cost less than its mana value (improvise), which the sims don't play, played as card draw only		
 Revitalizing Repast // Old-Growth Grove	land tapped			BG
 Rhoda, Geist Avenger	spell		commander partner with Timin, Youthful Geist	
@@ -821,7 +821,7 @@ Tasigur, the Golden Fang	spell	can cost less than its mana value (delve), which 
 Terminal Moraine	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 The Arkenstone // Seek the Heart	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 The Bloodsky Massacre	spell	makes mana in a way the sims don't play, played as a plain spell		
-The Brothers' War	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
+The Brothers' War	spell	makes Powerstone tokens for mana, played as a plain spell		
 The Cruelty of Gix	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 The Eighth Doctor	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander doctor	
 The Emperor of Palamecia // The Lord Master of Hell	spell	makes mana in a way the sims don't play, played as a plain spell	commander	

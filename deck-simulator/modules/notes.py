@@ -59,9 +59,9 @@ TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
 
 
 # Gold is spent once; Powerstone and Vibranium (Vibranium Mining Mech) stay
-# but make mana only for artifacts.
+# but make mana only for artifacts; Heartwood (Konstrari Improviser) stays.
 MANA_TOKENS = re.compile(
-    r"\bcreates? [^.]*\b(?:gold|powerstone|vibranium) tokens?\b"
+    r"\bcreates? [^.]*\b(gold|heartwood|powerstone|vibranium) tokens?\b"
 )
 
 
@@ -736,8 +736,8 @@ def _one_shot_mana(text: str, front_type: str) -> str:
     text = THEIR_TOKENS.sub("", text)
     if TREASURE.search(text):
         return "makes Treasure"
-    if MANA_TOKENS.search(text):
-        return "makes mana tokens (Gold, Powerstone, Vibranium)"
+    if token := MANA_TOKENS.search(text):
+        return f"makes {token[1].title()} tokens for mana"
     if LANDCYCLING.search(text):
         return "can be cycled for a land"
     if makes_cheaper(text):

@@ -186,7 +186,7 @@ haldan_pako_partners	Doc Aurlock, Grizzled Genius	makes spells cheaper, played a
 haldan_pako_partners	Explore	plays extra lands, which the sims don't, and costs 2, played as a 1-mana spell that draws a card
 haldan_pako_partners	Flamebraider	makes mana in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Generator Servant	makes mana in a way the sims don't play, played as a plain spell
-haldan_pako_partners	Heartwood Crafter	makes mana in a way the sims don't play, played as a plain spell
+haldan_pako_partners	Heartwood Crafter	makes Heartwood tokens for mana, played as a plain spell
 haldan_pako_partners	Hunter's Talent	draws cards, but only at level 3, which the sims don't play, played as a plain spell
 haldan_pako_partners	Orcish Lumberjack	makes mana in a way the sims don't play, played as a plain spell
 haldan_pako_partners	Pentad Prism	makes mana in a way the sims don't play, played as a plain spell
@@ -306,7 +306,7 @@ kratos_commander_tag	Blasphemous Act	can cost less than its mana value, which th
 kratos_commander_tag	Buster Sword	can get cards into play for free, which the sims don't play, played as card draw only
 kratos_commander_tag	Clive, Ifrit's Dominant / Ifrit, Warden of Inferno	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 kratos_commander_tag	Court of Embereth	costs 4, played as a 3-mana card that draws an extra card every turn
-kratos_commander_tag	Curse of Opulence	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
+kratos_commander_tag	Curse of Opulence	makes Gold tokens for mana, played as a plain spell
 kratos_commander_tag	Cursed Mirror	costs 3 and adds 1, played as a 2-mana rock that adds 1
 kratos_commander_tag	Dowsing Dagger / Lost Vale	can turn into a land, which the sims don't play, played as a plain spell
 kratos_commander_tag	Duelist's Flame	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -391,7 +391,7 @@ maular_rulebreaker	Vaultborn Tyrant	costs 7, played as a 3-mana card that draws 
 maular_rulebreaker	World War Hulk	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Zacama, Primal Calamity	makes mana by untapping lands, but only if you cast it, played as a plain spell
 mechanics_sweep	Crypt Ghast	makes mana in a way the sims don't play, played as a plain spell
-mechanics_sweep	King Macar, the Gold-Cursed	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
+mechanics_sweep	King Macar, the Gold-Cursed	makes Gold tokens for mana, played as a plain spell
 mechanics_sweep	Lórien Revealed	can be cycled for a land, and costs 5, played as a 4-mana spell that draws three
 mechanics_sweep	Migratory Route	can be cycled for a land, played as a plain spell
 mechanics_sweep	Monstrosity of the Lake	can be cycled for a land, played as a plain spell
@@ -528,7 +528,7 @@ sisko_moxfield	Captain Kathryn Janeway	plays extra lands, which the sims don't, 
 sisko_moxfield	Chromatic Lantern	costs 3 and adds 1, played as a 2-mana rock that adds 1
 sisko_moxfield	Commander's Sphere	costs 3 and adds 1, played as a 2-mana rock that adds 1
 sisko_moxfield	Cryptolith Rite	makes mana in a way the sims don't play, played as a plain spell
-sisko_moxfield	Curse of Opulence	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
+sisko_moxfield	Curse of Opulence	makes Gold tokens for mana, played as a plain spell
 sisko_moxfield	Gala Greeters	makes Treasure, played as a plain spell
 sisko_moxfield	Jeska's Will	one-shot mana (a ritual), played as card draw only
 sisko_moxfield	Ornithopter of Paradise	costs 2 and adds 1, played as a 1-mana creature that adds 1
