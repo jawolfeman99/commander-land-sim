@@ -583,6 +583,7 @@ Emry, Lurker of the Loch	spell	can cost less than its mana value (affinity), whi
 Enchantress's Presence	engine				you cast an enchantment spell
 Encroaching Wastes	land			C
 Endless Sands	land			C
+Endurance	spell	can be cast for no mana (evoke), which the sims don't play, played as a plain spell		
 Endurance Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Enduring Curiosity	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Enduring Innocence	engine				one or more other creatures you control with power 2 or less enter

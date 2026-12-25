@@ -1643,6 +1643,30 @@ NOTE_CASES = [
         "step.)",
         "can be cast for 1 mana (warp), which the sims don't play",
     ),
+    # Quantum Riddler's has no reminder text, Solitude's costs no mana, and
+    # Overlord of the Balemurk's comes with a number.
+    (
+        "Riddler",
+        "Creature \u2014 Sphinx",
+        5,
+        "Flying\nWarp {1}{U}",
+        "can be cast for 2 mana (warp), which the sims don't play",
+    ),
+    (
+        "Alone",
+        "Creature \u2014 Elemental Incarnation",
+        5,
+        "Lifelink\nEvoke\u2014Exile a white card from your hand.",
+        "can be cast for no mana (evoke), which the sims don't play",
+    ),
+    (
+        "Overlord",
+        "Enchantment Creature \u2014 Avatar Horror",
+        5,
+        "Impending 5\u2014{1}{B} (If you cast this spell for its impending "
+        "cost, it enters with five time counters.)",
+        "can be cast for 2 mana (impending), which the sims don't play",
+    ),
     # Anticausal Vestige: what else it does, and its lower price.
     (
         "Vestige",
@@ -3459,6 +3483,20 @@ def check_misreads() -> int:
         if bool(found) != expected:
             results.fail(f"{case}: {found}")
     return results.finish(len(popular) + len(MISREAD_CASES))
+
+
+def check_second_prices() -> int:
+    """Checks that notes.SECOND_PRICES has each keyword the cards explain."""
+    results = support.Results("second-prices")
+    cards = support.read_json(support.POPULAR) | support.read_json(
+        support.COVERAGE
+    )
+    for name, card in cards.items():
+        text = cardtext.front_face(card)["oracle_text"]
+        named = notes.SECOND_PRICE.search(text)
+        if named and named[1].lower() not in notes.SECOND_PRICES:
+            results.fail(f"{name}: {named[1]} isn't in notes.SECOND_PRICES")
+    return results.finish(len(cards))
 
 
 def check_pinned_check() -> int:

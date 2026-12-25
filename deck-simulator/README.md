@@ -122,10 +122,11 @@ report names the stage next to it: "but only at max speed". When a card's own wo
 them: Temple of the False God makes mana, "but only if you control five or more lands".
 
 A card with a second, lower price (warp, evoke, dash, miracle) is played at its full cost, and the report names the lower
-one: "can be cast for 1 mana (warp)". A spell you can pay for some other way (Force of Will, Fierce Guardianship) "can
-cost less than its mana value". It also points out cards that let you play other players' cards (Stolen Strategy), as
-there are no other players in the sims, cards you play from the top of your library or your graveyard (Bolas's Citadel,
-Muldrotha, Underworld Breach), and cards that throw away your hand to draw a new one (Wheel of Fortune).
+one: "can be cast for 1 mana (warp)", or "for no mana (evoke)" for Solitude. A spell you can pay for some other way
+(Force of Will, Fierce Guardianship) "can cost less than its mana value". It also points out cards that let you play
+other players' cards (Stolen Strategy), as there are no other players in the sims, cards you play from the top of your
+library or your graveyard (Bolas's Citadel, Muldrotha, Underworld Breach), and cards that throw away your hand to draw a
+new one (Wheel of Fortune).
 
 A card with Phyrexian mana in its cost is paid for with 2 life for each of those symbols, whatever kind it is, and so is
 your commander: Dismember ({1}{B/P}{B/P}) costs 1 mana, and K'rrik, Son of Yawgmoth 4, not 7. The report says how much
@@ -225,9 +226,9 @@ spells names the others first, and says to keep these if there are enough others
 go the other way: the sims charge every card of a kind the same price (2 mana for any spell that finds a land, even
 Solemn Simulacrum, and 3 for any card that draws every turn, even Archon of Cruelty), so the report lists the ones that
 cost more. It also lists the mana rocks and creatures that need something before they make mana (Flywheel Racer has to
-be a creature first, and Springleaf Drum taps one of yours), and says what, and card draw you pay for (Spectral Sailor; a Clue's 2 mana) or that you only get
-sometimes (Sunpearl Kirin, if what it returned was a token). A card you can only suspend
-(Ancestral Vision) costs what its Suspend does, and is listed with how many turns later it comes.
+be a creature first, and Springleaf Drum taps one of yours), and says what, and card draw you pay for (Spectral Sailor;
+a Clue's 2 mana) or that you only get sometimes (Sunpearl Kirin, if what it returned was a token). A card you can only
+suspend (Ancestral Vision) costs what its Suspend does, and is listed with how many turns later it comes.
 
 Pairs of partners ("Partner with": Sam, Loyal Attendant and Frodo, Adventurous Hobbit) are played: cast one, and the other
 comes to your hand if it's still in your library. The report says how many pairs your deck has. This is in the sims that

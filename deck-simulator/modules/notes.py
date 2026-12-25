@@ -785,6 +785,26 @@ SECOND_PRICE = re.compile(
 )
 
 
+# Those keywords, for the cards that leave their reminder text out (Quantum
+# Riddler, Solitude). tests/check.py second-prices finds one that's missing.
+SECOND_PRICES = (
+    "bestow",
+    "blitz",
+    "cleave",
+    "dash",
+    "evoke",
+    "freerunning",
+    "impending",
+    "miracle",
+    "mutate",
+    "overload",
+    "prowl",
+    "spectacle",
+    "surge",
+    "warp",
+)
+
+
 def _second_price(card: Card) -> str:
     """Says for how little a keyword lets you cast a card, or "".
 
@@ -792,17 +812,22 @@ def _second_price(card: Card) -> str:
         Such as "can be cast for 1 mana (warp)", if that's less than its cost.
     """
     text = cardtext.front_face(card)["oracle_text"]
-    keyword = SECOND_PRICE.search(text)
-    price = keyword and re.search(
-        rf"^{keyword[1]} ((?:\{{[^}}]+\}})+)", text, re.M | re.I
+    explained = SECOND_PRICE.search(text)
+    keywords = explained[1] if explained else "|".join(SECOND_PRICES)
+    # "Warp {1}{U}", "Impending 4\u2014{1}{B}", or with no mana at all:
+    # "Evoke\u2014Exile a white card from your hand".
+    price = re.search(
+        rf"^({keywords})(?: \d+)?(?: (?=\{{)|\u2014)([^(\n]+)",
+        text,
+        re.M | re.I,
     )
     # What {X} buys at that price depends on how much you put into it.
-    if not keyword or not price or "{X}" in price[1]:
+    if not price or "{X}" in price[2]:
         return ""
-    mana = cardtext.mana_to_pay(price[1])
+    mana = cardtext.mana_to_pay(price[2])
     if mana >= cardtext.card_mana_value(card):
         return ""
-    return f"can be cast for {mana} mana ({keyword[1]})"
+    return f"can be cast for {mana or 'no'} mana ({price[1].lower()})"
 
 
 def own_discount(card: Card) -> str:
