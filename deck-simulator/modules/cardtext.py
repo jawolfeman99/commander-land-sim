@@ -3,10 +3,10 @@
 The sorter's rules (land_cards, ramp_cards, draw_cards, notes and the rest)
 read a card's text in one form: lowercase, the card's own name as "this",
 reminder text dropped, and keyword actions whose draw lives only in their
-reminder text spelled out (investigate, the monarch; impulse draw is read as
-drawing). This module puts it in that form, and reads numbers ("three",
-X), counts ("draw two cards"), mana values and which face of a card is
-played.
+reminder text spelled out (investigate, the monarch: see keywords.py; impulse
+draw is read as drawing). This module puts it in that form, and reads numbers
+("three", X), counts ("draw two cards"), mana values and which face of a card
+is played.
 
 It also names the shapes the sorter passes around: Sorted (one card's
 sorting), Entry (one line of the deck) and DeckCards (all of it).
@@ -20,7 +20,7 @@ Typical use:
 import re
 from typing import Any, NamedTuple
 
-from modules import scryfall, stages, wording
+from modules import keywords, scryfall, stages, wording
 
 Card = scryfall.Card
 
@@ -331,10 +331,8 @@ def as_printed(words: str, card: Card) -> str:
     return words[0] + found[0][1:] if words and found else words
 
 
-# Keyword actions whose card draw is only in their reminder text, which
-# text_of drops: say it out loud so the draw rules see it. A Clue (Tireless
-# Tracker's investigate) is a card for {2}; the monarch draws each end step.
-CLUE = "draw a card for {2}"
+# Wordings the rules don't know, and what they mean in words they do. The
+# keywords' are in keywords.py.
 REVEAL_UNTIL = (
     r"(?<!\bnonland and )\breveal cards from the top of your library until you "
     r"reveal {}[^.\n]*\bcards?\b[^.\n]*?"
@@ -419,22 +417,7 @@ SPELLED_OUT = [
         r"\byou may exert ([^.\n]+?) as it attacks\. when you do,",
         r"whenever \1 attacks, you may exert it. if you do,",
     ),
-    # Death Is Irrelevant's "assimilate target creature card from a graveyard":
-    # not a creature someone controls, which you take over.
-    (
-        r"\bassimilate ([^.\n]*\bcard\b[^.\n]*)",
-        r"put \1 onto the battlefield under your control",
-    ),
-    (r"\binvestigates?\b", CLUE),
-    # The same in other words (Forecasting Fortune Teller). One made with a
-    # Treasure is about the mana.
-    (r"\bcreates? a clue token\b(?![^.\n]*\btreasure\b)", CLUE),
-    # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
-    # Tank), mana that lives only in the reminder text.
-    (
-        r"\bfirebending (\d+|x)\b",
-        r"whenever this creature attacks, add \1 mana",
-    ),
+    *keywords.SPELLED_OUT,
     # A beginning phase is your untap, upkeep and draw steps (Shadow of the
     # Second Sun, Sphinx of the Second Sun).
     (
@@ -488,15 +471,6 @@ SPELLED_OUT = [
         "draw a card",
     ),
     (REVEAL_UNTIL.format("(two|three|four|x) "), r"draw \1 cards"),
-    # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
-    # library. You may play that card this turn", impulse draw for later.
-    (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
-    (
-        # Éomer, King of Rohan's "target player becomes the monarch": you.
-        r"\b(?:you become|target player becomes) the monarch\b",
-        "you become the monarch. "
-        "at the beginning of your end step, draw a card",
-    ),
 ]
 
 

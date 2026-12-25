@@ -17,6 +17,7 @@ from modules import (
     decklist,
     draw_needs,
     explain,
+    keywords,
     land_cards,
     legality,
     notes,
@@ -5059,16 +5060,19 @@ def check_misreads() -> int:
 
 
 def check_second_prices() -> int:
-    """Checks that notes.SECOND_PRICES has each keyword the cards explain."""
+    """Checks that keywords.py has each second price the cards explain."""
     results = support.Results("second-prices")
+    second_prices = keywords.named(keywords.Does.SECOND_PRICE)
     cards = support.read_json(support.POPULAR) | support.read_json(
         support.COVERAGE
     )
     for name, card in cards.items():
         text = cardtext.front_face(card)["oracle_text"]
         named = notes.SECOND_PRICE.search(text)
-        if named and named[1].lower() not in notes.SECOND_PRICES:
-            results.fail(f"{name}: {named[1]} isn't in notes.SECOND_PRICES")
+        if named and named[1].lower() not in second_prices:
+            results.fail(
+                f"{name}: {named[1]} isn't a SECOND_PRICE in keywords.py"
+            )
     # Greater Gargadon costs 10, or {R}. Its reminder text doesn't name the
     # price, and with no mana cost Suspend would be the only one.
     gargadon = support.made_up_card(

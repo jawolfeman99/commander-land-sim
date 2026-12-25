@@ -22,6 +22,7 @@ from modules import (
     cardsort,
     cardtext,
     draw_cards,
+    keywords,
     land_cards,
     luck,
     ramp_cards,
@@ -58,10 +59,9 @@ THEIR_TOKENS = re.compile(
 TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
 
 
-# Gold is spent once; Powerstone and Vibranium (Vibranium Mining Mech) stay
-# but make mana only for artifacts; Heartwood (Konstrari Improviser) stays.
 MANA_TOKENS = re.compile(
-    r"\bcreates? [^.]*\b(gold|heartwood|powerstone|vibranium) tokens?\b"
+    r"\bcreates? [^.]*"
+    rf"\b({keywords.one_of(keywords.Does.MANA_TOKEN)}) tokens?\b"
 )
 
 
@@ -347,13 +347,13 @@ DRAWS_DOUBLE = re.compile(
 # (Niv-Mizzet, Supreme).
 CASTS_AGAIN = re.compile(
     r"\bcards? in your graveyard(?: that's [^.]*?)? (?:has|have|gains?) "
-    r"(?:flashback|escape|unearth|retrace|jump-start|disturb|encore|embalm"
-    r"|harmonize|mayhem)\b"
+    rf"{keywords.one_of(keywords.Does.FROM_GRAVEYARD)}\b"
 )
-# Casts itself again for nothing: next turn (Staggershock), each time a
-# creature of yours connects (Stolen Identity) or every turn (Echocasting
-# Symposium). The rest is in reminder text, so the keyword is a line's all.
-CASTS_ITSELF = re.compile(r"^(?:rebound|cipher|paradigm)$", re.M)
+# Casts itself again for nothing. The rest is in reminder text, so the keyword
+# is a line's all.
+CASTS_ITSELF = re.compile(
+    rf"^{keywords.one_of(keywords.Does.CASTS_ITSELF)}$", re.M
+)
 # "Each player discards their hand, then draws seven cards" (Wheel of
 # Fortune): not card draw, since the hand it throws away can be as big. Wheel
 # and Deal's is your opponents' hands.
@@ -676,10 +676,10 @@ def pays_to_draw(text: str, often: str) -> str:
 
     def for_clue(does: str) -> int:
         """Returns the mana a Clue takes, if that's the only draw here."""
-        without = does.replace(cardtext.CLUE, "")
+        without = does.replace(keywords.CLUE, "")
         if without == does or draw_cards.gets_you_cards(without):
             return 0
-        return price(cardtext.CLUE)
+        return price(keywords.CLUE)
 
     costs = []
     for ability in text.split("\n"):
@@ -876,43 +876,17 @@ def _one_shot_mana(text: str, front_type: str) -> str:
     return ""
 
 
-# Keywords that let a card cost less than its mana value, which the sims
-# don't play.
-DISCOUNTS = ("Affinity", "Convoke", "Improvise", "Delve")
-
-
-# The keywords that give a card a second price (see SECOND_PRICE), for the
-# cards that leave their reminder text out (Quantum
-# Riddler, Solitude), or don't name it there ("You may cast this card converted
-# for {2}{R}", Slicer, Hired Muscle). tests/check.py second-prices finds one
-# that's missing.
-SECOND_PRICES = (
-    "bestow",
-    "blitz",
-    "cleave",
-    "dash",
-    "evoke",
-    "freerunning",
-    "impending",
-    "miracle",
-    "more than meets the eye",
-    "mutate",
-    "overload",
-    "prowl",
-    "spectacle",
-    "surge",
-    "suspend",
-    "warp",
-)
-
-
+# The keywords that get a card out for less when another gives it one:
 # "Assassin spells you cast have freerunning {B}{B}" (Ezio Auditore da
 # Firenze), "nonland cards in your hand have miracle {0}" (Molecule Man).
-# Emerge, ninjutsu and undaunted are no second price of the card's own, but
-# they do get the others out for less.
+CHEAPER = (
+    keywords.Does.LOWERS_COST,
+    keywords.Does.SECOND_PRICE,
+    keywords.Does.LOWERS_OTHERS,
+)
 GIVES_DISCOUNT = re.compile(
     r"\b(?:spells? you cast\b[^.\n]*|cards? in your hand) (?:has|have|gains?) "
-    rf"(?:{'|'.join((*DISCOUNTS, *SECOND_PRICES))}|emerge|ninjutsu|undaunted)\b"
+    rf"{keywords.one_of(*CHEAPER)}\b"
     r"|\bpay \w+ life rather than pay that mana\b"
     # Jodah, Archmage Eternal's five colors, for any spell.
     r"|\brather than pay the mana cost for spells you cast\b",
@@ -969,12 +943,12 @@ def keyword_discount(card: Card) -> str:
     Returns:
         Such as "can cost less than its mana value (affinity)".
     """
-    keywords = set(card.get("keywords") or [])
+    has = {word.lower() for word in card.get("keywords") or []}
     return next(
         (
-            f"{COSTS_LESS} ({word.lower()})"
-            for word in DISCOUNTS
-            if word in keywords
+            f"{COSTS_LESS} ({word})"
+            for word in keywords.named(keywords.Does.LOWERS_COST)
+            if word in has
         ),
         "",
     )
@@ -996,11 +970,18 @@ def _second_price(card: Card) -> str:
     """
     text = cardtext.front_face(card)["oracle_text"]
     explained = SECOND_PRICE.search(text)
-    keywords = explained[1] if explained else "|".join(SECOND_PRICES)
+    # Some cards leave their reminder text out (Quantum Riddler, Solitude), or
+    # don't name it there ("You may cast this card converted for {2}{R}",
+    # Slicer, Hired Muscle).
+    price_word = (
+        explained[1]
+        if explained
+        else keywords.one_of(keywords.Does.SECOND_PRICE)
+    )
     # "Warp {1}{U}", "Impending 4\u2014{1}{B}", or with no mana at all:
     # "Evoke\u2014Exile a white card from your hand".
     price = re.search(
-        rf"^({keywords})(?: \d+)?(?: (?=\{{)|\u2014)([^(\n]+)",
+        rf"^({price_word})(?: \d+)?(?: (?=\{{)|\u2014)([^(\n]+)",
         text,
         re.M | re.I,
     )

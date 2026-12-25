@@ -8,6 +8,7 @@ run_sims.run_all plays the profile.
 The sorter's rules are split by what they read. Each module uses only the
 ones listed before it:
 
+    keywords      what each keyword and token means to the sims
     cardtext      a card's text in one form; numbers, faces, mana values
     land_cards    lands: tapped, fetch, colors
     ramp_cards    Sol Ring, rocks, mana creatures, land ramp
@@ -36,6 +37,7 @@ from modules import (
     deckfile,
     draw_cards,
     draw_needs,
+    keywords,
     land_cards,
     notes,
     partners,
@@ -665,6 +667,7 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
 SORTER = (
     card_types,
     stages,
+    keywords,
     cardtext,
     land_cards,
     ramp_cards,

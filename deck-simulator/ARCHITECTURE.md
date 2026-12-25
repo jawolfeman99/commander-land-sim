@@ -169,6 +169,7 @@ run as you go (`python tests/check.py report`, say).
 | Extra mana for having certain cards (Urza's Tower), only if the deck has them | `within_reach` in `ramp_cards.py` | `limited` |
 | Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards unfed coverage` |
 | What a card does only later (max speed, a Class's levels) or on a condition its text states | `stages.py` | `cards coverage` |
+| What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `cards second-prices coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
