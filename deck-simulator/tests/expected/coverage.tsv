@@ -67,7 +67,7 @@ Allies at Last	spell	can cost less than its mana value (affinity), which the sim
 Alpharael, Dreaming Acolyte	value	costs 3, played as a 2-mana creature that draws a card	commander	
 Alphinaud Leveilleur	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander partner with Alisaie Leveilleur		doing something twice in a turn
 Alpine Guide	growth	costs 3, played as a 2-mana spell that finds a land		
-Alrund, God of the Cosmos // Hakka, Whispering Raven	spell		commander	
+Alrund, God of the Cosmos // Hakka, Whispering Raven	spell	may find you cards, which the sims don't play, played as a plain spell	commander	
 Altanak, the Thrice-Called	engine	gets lands back from your graveyard, which the sims don't play, and costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Altar of Bhaal // Bone Offering	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Altar of the Wretched // Wretched Bonemass	draw3			
@@ -313,6 +313,7 @@ Dwarven Ruins	land tapped	land that makes 2 or more mana, played as 1 mana		R
 Earth, Sector 001	land tapped			UG
 Ebon Stronghold	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight	spell	makes spells cheaper, played as a plain spell	commander	
+Elder Pine of Jukai	spell	may find you land cards, which the sims don't play, played as a plain spell		
 Elfhame Druid	dork	costs 2 and adds 2, played as a 1-mana creature that adds 1		
 Elite Interceptor // Rejoinder	cantrip			
 Ellie, Brick Master	spell		commander partner group survivors	

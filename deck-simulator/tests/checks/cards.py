@@ -1372,6 +1372,26 @@ NOTE_CASES = [
         "shuffle.",
         "finds you a basic land card, which",
     ),
+    # Goblin Ringleader and Lead the Stampede may find several.
+    (
+        "Goblin Ringmaster",
+        "Creature \u2014 Goblin",
+        4,
+        "When this creature enters, reveal the top four cards of your "
+        "library. Put all Goblin cards revealed this way into your hand and "
+        "the rest on the bottom of your library in any order.",
+        "may find you Goblin cards, which",
+    ),
+    (
+        "Lead the Charge",
+        "Sorcery",
+        3,
+        "Look at the top five cards of your library. You may reveal any "
+        "number of creature cards from among them and put the revealed cards "
+        "into your hand. Put the rest on the bottom of your library in any "
+        "order.",
+        "may find you creature cards, which",
+    ),
     # Conflux shows its cards in a sentence of its own, and had no note.
     (
         "Confluence of Two",

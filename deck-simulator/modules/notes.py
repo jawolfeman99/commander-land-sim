@@ -441,6 +441,16 @@ MAY_FIND_CARD = re.compile(
     r"[^\n]*?\binto your hand\b",
     re.I,
 )
+# The same for all of a kind, or as many as you like: Goblin Ringleader's "put
+# all Goblin cards revealed this way into your hand", Lead the Stampede's
+# "reveal any number of creature cards from among them".
+MAY_FIND_SOME = re.compile(
+    r"\b(?:look at|reveal) the top [^.\n]*\bcards of your library\b[^\n]*?"
+    r"\b(?:reveal|put) (?:all|any number of|up to \w+) "
+    r"([^.\n]*?\bcards)(?: of the chosen type)?"
+    r"(?: from among them| revealed this way)\b[^\n]*?\binto your hand\b",
+    re.I,
+)
 # "Choose a card name. ... reveal cards from the top of your library until you
 # reveal a card with the chosen name. Put that card into your hand" (Demonic
 # Consultation): the card you want, as from Demonic Tutor.
@@ -538,7 +548,7 @@ def _finds_card(card: Card, kind: str) -> str:
         return f"finds you cards an opponent picks from{UNPLAYED}"
     if found := FINDS_FIRST.search(text) or FINDS_NAMED.search(text):
         return f"finds you {found[1]}{UNPLAYED}"
-    if found := MAY_FIND_CARD.search(text):
+    if found := MAY_FIND_CARD.search(text) or MAY_FIND_SOME.search(text):
         return f"may find you {found[1]}{UNPLAYED}"
     return ""
 
