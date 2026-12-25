@@ -477,6 +477,16 @@ ARRIVING = re.compile(
 )
 
 
+# A way to draw that lasts one turn, from a permanent that gives it once:
+# Subterfuge's "When this creature enters, target creature gains flying and
+# 'Whenever this creature deals combat damage to a player, draw that many
+# cards' until end of turn".
+FOR_ONE_TURN = re.compile(
+    r"^when this \w+ enters, [^\n\"]*\bgains? [^\n\"]*\"[^\n\"]*\" "
+    r"until end of turn"
+)
+
+
 # More cards on a condition: "draw a card. If a graveyard has twenty or more
 # cards in it, draw three cards instead."
 MORE_IF = re.compile(
@@ -566,7 +576,8 @@ def sort_draw(
         ]
         if any(
             re.search(
-                r"\bwhenever\b|\bat the beginning of\b(?! your next)", ability
+                r"\bwhenever\b|\bat the beginning of\b(?! your next)",
+                FOR_ONE_TURN.sub("", ability),
             )
             or ACTIVATED.match(GIVES_ACTIVATED.sub("", ability))
             for ability in draw_abilities

@@ -379,6 +379,16 @@ CARD_CASES = [
         "Whenever you cast a noncreature spell, create a Clue token.",
         "engine",
     ),
+    # It gives a creature a way to draw once, for one turn.
+    (
+        "Subterfugitive",
+        "Creature \u2014 Elemental Incarnation",
+        5,
+        "When this creature enters, target creature gains flying and "
+        '"Whenever this creature deals combat damage to a player, draw that '
+        'many cards" until end of turn.',
+        "value",
+    ),
     # Only what a spell always draws counts: Visions of Beyond is no Ancestral
     # Recall until late in the game.
     (
