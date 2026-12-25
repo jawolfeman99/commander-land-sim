@@ -563,7 +563,7 @@ Lorehold Campus	land tapped			WR
 Lotus Field	land tapped	land that makes 2 or more mana, played as 1 mana		WUBRG
 Lt. Arex, Ever-Adapting	value	finds lands in a way the sims don't play, and costs 7, played as a 2-mana creature that draws a card	commander	
 Lórien Revealed	draw3	can be cycled for a land, and costs 5, played as a 4-mana spell that draws three		
-Madame Vastra	spell		commander partner with Jenny Flint	
+Madame Vastra	engine	costs 4 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander partner with Jenny Flint		your creatures dying
 Madblind Mountain	land tapped			R
 Maestros Theater	land tapped fetch			UBR
 Mage-Ring Network	land	land that makes more mana as the game goes on, played as 1 mana		C

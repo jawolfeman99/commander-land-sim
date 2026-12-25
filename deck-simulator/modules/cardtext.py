@@ -356,6 +356,9 @@ SPELLED_OUT = [
         r"put \1 of them into your hand",
     ),
     (r"\binvestigates?\b", CLUE),
+    # The same in other words (Forecasting Fortune Teller). One made with a
+    # Treasure is about the mana.
+    (r"\bcreates? a clue token\b(?![^.\n]*\btreasure\b)", CLUE),
     # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
     # Tank), mana that lives only in the reminder text.
     (

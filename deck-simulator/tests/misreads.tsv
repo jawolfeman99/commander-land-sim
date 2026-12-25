@@ -194,6 +194,7 @@ Cabaretti Ascendancy	counts as drawing every turn, not tagged
 Cait, Cage Brawler	mentions card draw; tagged: draws again and again	
 Calamitous Tide	mentions card draw	
 Call to Heel	mentions card draw	
+Callous Inspector	mentions card draw	
 Campus Guide	mentions a land search	
 Candlekeep Sage	mentions card draw; tagged: draws again and again	
 Candlestick	mentions card draw	
@@ -492,6 +493,7 @@ Fevered Strength	mentions card draw
 Fiery Encore	mentions card draw	
 Filigree Familiar	mentions card draw	
 Filigree Fracture	mentions card draw	
+Fire Nation Warship	mentions card draw	
 Fire Sprites	mentions mana	
 Firion, Wild Rose Warrior	tagged: makes something cheaper	
 Firja, Judge of Valor	counts as drawing every turn, not tagged	
@@ -774,7 +776,6 @@ Joiner Adept	mentions mana
 Jolrael, Mwonvuli Recluse	mentions card draw	
 Jolt	mentions card draw	
 Joshua, Phoenix's Dominant // Phoenix, Warden of Fire	mentions card draw	
-June, Bounty Hunter	tagged: draws again and again	
 K'un-Lun Warrior	mentions card draw	
 Kaervek, the Punisher	mentions playing cards from elsewhere	
 Kaho, Minamo Historian	mentions free or cheaper spells; mentions playing cards from elsewhere	
@@ -873,6 +874,7 @@ Looter il-Kor	mentions card draw; tagged: draws again and again
 Lord of Tresserhorn	mentions card draw	
 Lore Broker	mentions card draw; tagged: draws again and again	
 Lorescale Coatl	mentions card draw	
+Lost Days	mentions card draw	
 Lost Isle Calling	mentions card draw	
 Lost Legacy	mentions card draw	
 Lumengrid Augur	mentions card draw; tagged: draws again and again	
@@ -885,7 +887,6 @@ Machine Over Matter	mentions free or cheaper spells
 Mad Prophet	mentions card draw; tagged: draws again and again	
 Mad Ratter	mentions card draw	
 Madame Masque	mentions card draw	
-Madame Vastra	tagged: draws again and again	
 Maestros Initiate	mentions card draw	
 Magar of the Magic Strings	mentions free or cheaper spells; mentions playing cards from elsewhere	
 Mage Duel	mentions free or cheaper spells	
@@ -1064,7 +1065,6 @@ Obelisk of Alara	mentions card draw; tagged: draws again and again
 Oblivious Bookworm	mentions card draw; tagged: draws again and again	
 Observed Stasis	mentions card draw	
 Obsessive Astronomer	mentions card draw; tagged: draws again and again	
-Obsessive Pursuit	tagged: draws again and again	
 Obstinate Baloth	tagged: puts cards into play	
 Obstinate Familiar	mentions card draw	
 Occult Epiphany	mentions card draw	
@@ -1106,6 +1106,7 @@ Outlaw Medic	mentions card draw
 Outlaws' Fury	mentions card draw	
 Outrageous Robbery	tagged: casts other players' cards	
 Over the Top	tagged: ramp	
+Overencumbered	mentions card draw	
 Overwhelmed Archivist // Archive Haunt	mentions card draw; tagged: draws again and again	
 Owl Familiar	mentions card draw	
 Pack Attack	mentions card draw	
@@ -1212,7 +1213,6 @@ Rankle, Master of Pranks	mentions card draw; tagged: draws again and again	Every
 Ransom Note	mentions card draw	
 Raphael, Most Attitude	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Raul, Trouble Shooter	mentions playing cards from elsewhere	
-Raven Eagle	mentions card draw; tagged: draws again and again	
 Ravenhill Flock	mentions card draw	
 Raze to the Ground	mentions card draw	
 Razorkin Needlehead	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1421,6 +1421,7 @@ Snow Day	mentions card draw
 Sokka, Bold Boomeranger	mentions card draw	
 Sokrates, Athenian Teacher	mentions card draw; tagged: draws again and again	
 Sol'Kanar the Tainted	mentions card draw; tagged: draws again and again	
+Sold Out	mentions card draw	
 Soldevi Heretic	mentions card draw	
 Soldevi Sage	mentions card draw; tagged: draws again and again	
 Soldevi Sentry	mentions card draw	
@@ -1578,7 +1579,6 @@ The Locust God	mentions card draw; tagged: draws again and again	It draws, then 
 The Mana Rig	counts as drawing every turn, not tagged	
 The Master of Lake-town	mentions card draw	
 The Measure of a Man	mentions card draw	
-The Mechanist, Aerial Artisan	tagged: draws again and again	
 The Modern Age // Vector Glider	mentions card draw	
 The Naked Time	counts as ramp, not tagged	
 The Parting of the Ways	mentions exiling cards you may play	
@@ -1792,6 +1792,7 @@ Zethi, Arcane Blademaster	mentions playing cards from elsewhere
 Zirda, the Dawnwaker	tagged: makes something cheaper	
 Zombie Cheese Magician	mentions card draw; tagged: draws again and again	
 Zombie Scavengers	mentions exiling cards you may play	
+Zuko's Exile	mentions card draw	
 Zur's Weirding	mentions card draw	
 Zurgo and Ojutai	counts as drawing every turn, not tagged	
 Zurzoth, Chaos Rider	mentions card draw; tagged: draws again and again	

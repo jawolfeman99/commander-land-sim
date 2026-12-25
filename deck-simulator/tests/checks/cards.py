@@ -363,6 +363,22 @@ CARD_CASES = [
         "graveyard.",
         "spell",
     ),
+    # A Clue is one card, whether the card says "investigate" or makes it.
+    (
+        "Fortune Finder",
+        "Creature \u2014 Human Advisor",
+        2,
+        "When this creature enters, create a Clue token. (It's an artifact "
+        'with "{2}, Sacrifice this token: Draw a card.")',
+        "value",
+    ),
+    (
+        "The Machinist",
+        "Legendary Creature \u2014 Human Artificer",
+        3,
+        "Whenever you cast a noncreature spell, create a Clue token.",
+        "engine",
+    ),
     # Only what a spell always draws counts: Visions of Beyond is no Ancestral
     # Recall until late in the game.
     (
