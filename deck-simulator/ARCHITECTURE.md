@@ -160,6 +160,7 @@ run as you go (`python tests/check.py report`, say).
 | The pages' colors, boxes and tables, or how a kind of chart is drawn | `page_shell.py`, `charts.py` | `charts report` |
 | What a card is called, if the list has it under another name | `shown_name` in `cardtext.py` | `names` |
 | What's printed on the screen and in `report.txt` | `text_report.py` | `run` |
+| How the report opens in your browser | `browser.py` | `browser` |
 | What's saved in `data/` | `deck_results.py`, `results.py` | `results` |
 | An option | `options.py`, and wherever it's used | `run failures` |
 | The steps a deck goes through | `analyze.py` | `run` |

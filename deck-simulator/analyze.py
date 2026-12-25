@@ -62,11 +62,10 @@ reworded cards and new bans if it's there. Python standard library only.
 """
 
 import os
-import pathlib
 import sys
-import webbrowser
 
 from modules import (
+    browser,
     cardsort,
     cardtext,
     classify,
@@ -358,7 +357,7 @@ def play_sims(
 
 def open_report(path: str) -> None:
     """Opens a report in the browser; says where it is if that fails."""
-    if not webbrowser.open(pathlib.Path(path).resolve().as_uri()):
+    if not browser.open_page(path):
         print(f"Open {path} in your browser to see the report.")
 
 

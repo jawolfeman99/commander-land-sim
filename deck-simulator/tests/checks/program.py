@@ -8,12 +8,14 @@ import contextlib
 import dataclasses
 import io
 import os
+import pathlib
 import shutil
 import sys
 import tempfile
 import threading
 import types
 import urllib.request
+import webbrowser
 from collections.abc import Iterator, Sequence
 from typing import Any
 from unittest import mock
@@ -21,6 +23,7 @@ from unittest import mock
 import analyze
 from modules import (
     abilities,
+    browser,
     console,
     deck_results,
     decklinks,
@@ -92,6 +95,52 @@ def check_console() -> int:
         return 1
     print("console: a star prints on a cp1252 stream")
     return 0
+
+
+def check_browser() -> int:
+    """Checks a report opens in the web browser, not in what .html opens in.
+
+    A computer whose .html files opened in Notepad showed the page's code.
+    """
+    results = support.Results("browser")
+    # The browser found, whether it starts, and what should open the page.
+    cases = (
+        ("browser.exe", True, ["browser.exe"]),
+        ("browser.exe", False, ["browser.exe", "the computer's choice"]),
+        (None, True, ["the computer's choice"]),
+    )
+    address = pathlib.Path("report.html").resolve().as_uri()
+    for found, starts, expected in cases:
+        opened: list[tuple[str, str]] = []
+
+        def start(
+            program: webbrowser.BackgroundBrowser,
+            url: str,
+            opened: list[tuple[str, str]] = opened,
+            starts: bool = starts,
+        ) -> bool:
+            opened.append((program.name, url))
+            return starts
+
+        def fall_back(url: str, opened: list[tuple[str, str]] = opened) -> bool:
+            opened.append(("the computer's choice", url))
+            return True
+
+        with (
+            mock.patch.object(
+                browser, "web_browser", lambda found=found: found
+            ),
+            mock.patch.object(webbrowser.BackgroundBrowser, "open", start),
+            mock.patch.object(webbrowser, "open", fall_back),
+        ):
+            worked = browser.open_page("report.html")
+        if not worked or opened != [(name, address) for name in expected]:
+            results.fail(f"found {found}, starts {starts}: opened {opened}")
+    # The real lookup, on whatever computer this is.
+    program = browser.web_browser()
+    if program is not None and not os.path.isfile(program):
+        results.fail(f"no such browser: {program}")
+    return results.finish(len(cases) + 1)
 
 
 def check_run() -> int:
