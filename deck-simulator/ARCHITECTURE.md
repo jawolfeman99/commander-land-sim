@@ -204,6 +204,9 @@ prints that reason, and the line changes only if the reason no longer holds.
 nobody has read yet; no deck is needed. For each, fix the rule, or write in `tests/misreads.tsv` why the sorter is
 right. A popular card can't be left out: `check.py misreads` fails until it has a reason.
 
+**A report contradicts itself.** Add the mistake to `PROBLEMS` in `tests/made_up_decks.py`, which then looks for it in
+every made-up deck, and see it fail before you fix it.
+
 **A new set brings a new kind of card.** `every_card.py --pick-coverage`, then `check.py --update`, and read what
 changed.
 
@@ -238,10 +241,11 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
 | `python tests/every_card.py --pinned-check` | Scryfall didn't reword a test card so that it sorts differently (the tests would pass on the old copy) | CI runs it every Monday; `--refresh-pinned` then `check.py` to take the new wording |
 | `python tests/misreads.py` | Every card in the game that looks misread, by its own text or by Scryfall's community tags, and isn't in `tests/misreads.tsv` yet | CI runs it every Monday, and lists what's new on the run's page; after a change to the sorter |
+| `python tests/made_up_decks.py` | Reports that contradict themselves, on made-up decks | CI runs a few on every push; run more after a change to the questions or the pages |
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 
-On every push, CI (`.github/workflows/checks.yml`) runs the first three on Linux and Windows with Python 3.10 and 3.13,
-the style checks, and the web page's check.
+On every push, CI (`.github/workflows/checks.yml`) runs the first three, and a few made-up decks, on Linux and Windows
+with Python 3.10 and 3.13, the style checks, and the web page's check.
 
 The tests need no internet: the Scryfall data of every card they sort is saved in `tests/`, and so is the banned list
 they go by. What the sorter made of those cards is in `tests/expected/`:
