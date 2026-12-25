@@ -140,6 +140,11 @@ RAMP_NAMES = {
     "growth": ("land ramp spell", "land ramp spells"),
     "cultivate": ("Cultivate-style spell", "Cultivate-style spells"),
 }
+# The rocks of a deck whose pricier mana creatures are played as rocks.
+BIG_CREATURES = (
+    "mana rock or pricier mana creature",
+    "mana rocks and pricier mana creatures",
+)
 # The most card names listed for a cut.
 SHOWN_NAMES = 6
 
@@ -349,6 +354,12 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
     if what == "ramp":
         ramp = [e for e in entries if e.get("kind") == cut["kind"]]
         kind = RAMP_NAMES.get(cut["kind"], ("ramp card", "ramp cards"))
+        # The sims play a mana creature that costs 3 or more as a rock (Kami
+        # of Whispered Hopes).
+        if cut["kind"] == "rock" and any(
+            "creature" in str(e.get("why")) for e in ramp
+        ):
+            kind = BIG_CREATURES
         # Sol Ring is a mana rock too, but a plan never cuts it.
         kept = [e for e in entries if e.get("kind") == "sol"]
         besides = (

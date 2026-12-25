@@ -1201,6 +1201,16 @@ def check_plan() -> int:
         ("a ramp cut of the whole kind says so",
          card_changes.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
          == "Arcane Signet and Chromatic Lantern (all your mana rocks)"),
+        # Kami of Whispered Hopes was one of "your priciest mana rocks".
+        ("a mana creature isn't called a rock",
+         card_changes.cut_words(
+             {"what": "ramp", "kind": "rock"}, 1,
+             [{"name": "Arcane Signet", "kind": "rock", "mv": 2,
+               "why": "mana rock"},
+              {"name": "Big Druid", "kind": "rock", "mv": 3,
+               "why": "3- or 4-mana mana creature (counted like a rock)"}],
+         )
+         == "Big Druid (your priciest mana rock or pricier mana creature)"),
         # Tovolar's plan cut "all your mana rocks", and left Sol Ring in.
         ("but not that Sol Ring goes too",
          card_changes.cut_words(
