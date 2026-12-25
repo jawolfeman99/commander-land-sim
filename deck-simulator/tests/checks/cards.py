@@ -1277,6 +1277,17 @@ NOTE_CASES = [
         "value 3 or less from your hand. If you do, it becomes plotted.",
         "can get cards into play for free",
     ),
+    # Omenpath Journey sets its lands aside, and then plays them.
+    (
+        "Omen Journey",
+        "Enchantment",
+        4,
+        "When this enchantment enters, search your library for up to five "
+        "land cards that have different names, exile them, then shuffle.\n"
+        "At the beginning of your end step, choose a card at random exiled "
+        "with this enchantment and put it onto the battlefield tapped.",
+        "finds lands in a way the sims don't play",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",

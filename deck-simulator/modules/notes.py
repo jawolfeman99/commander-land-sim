@@ -964,6 +964,9 @@ FINDS_LANDS = "finds lands in a way the sims don't play"
 LAND_THEN_PLAYED = re.compile(
     r"\b(?:reveal|exile)s? an? (?:basic )?land card\. "
     r"(?:if you do, )?(?:you may )?put (?:that card|it) onto the battlefield"
+    # Omenpath Journey exiles five of them first, and has one a turn.
+    r"|\bsearch your library for [^.]*\bland cards?\b[^.]*, exile them\b"
+    r"(?s:.)*\bexiled with this\b[^.]*\bput it onto the battlefield"
     r"|\beach player reveals [^.]*\bputs all land cards revealed this way onto "
     r"the battlefield"
     r"|\bif (?:it's|that card is) an? (?:basic )?land(?: card)?, "
