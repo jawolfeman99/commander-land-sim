@@ -26,7 +26,9 @@ banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock 
 banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
+banned_and_game_changers	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 banned_and_game_changers	Flash	can get cards into play for free, which the sims don't play, played as a plain spell
+banned_and_game_changers	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
 banned_and_game_changers	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Golos, Tireless Pilgrim	finds lands in a way the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn
 banned_and_game_changers	Grand Arbiter Augustin IV	makes spells cheaper, played as a plain spell
@@ -136,6 +138,8 @@ cedh_fast_mana	City of Traitors	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 cedh_fast_mana	Dockside Extortionist	makes Treasure, played as a plain spell
 cedh_fast_mana	Elvish Spirit Guide	makes mana in a way the sims don't play, played as a plain spell
+cedh_fast_mana	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+cedh_fast_mana	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
 cedh_fast_mana	Grim Monolith	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Jeweled Lotus	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Lion's Eye Diamond	makes mana in a way the sims don't play, played as a plain spell
@@ -175,6 +179,8 @@ jasper_flint	Brainstealer Dragon	can play other players' cards, which the sims d
 jasper_flint	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
 jasper_flint	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_flint	Deadly Dispute	makes Treasure, played as card draw only
+jasper_flint	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+jasper_flint	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_flint	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_flint	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_flint	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
@@ -188,6 +194,7 @@ jasper_flint	Plargg and Nassari	can get cards into play for free, which the sims
 jasper_flint	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_flint	Prosper, Tome-Bound	makes Treasure, and costs 4, played as a 3-mana card that draws an extra card every turn
 jasper_flint	Rev, Tithe Extractor	makes Treasure, played as a plain spell
+jasper_flint	Snuff Out	can cost less than its mana value, but only if you control a Swamp, which the sims don't play, played as a plain spell
 jasper_flint	Stolen Strategy	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_flint	Vaan, Street Thief	makes Treasure, played as a plain spell
@@ -205,6 +212,8 @@ jasper_no_commander	Brainstealer Dragon	can play other players' cards, which the
 jasper_no_commander	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
 jasper_no_commander	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_no_commander	Deadly Dispute	makes Treasure, played as card draw only
+jasper_no_commander	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+jasper_no_commander	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_no_commander	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_no_commander	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_no_commander	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
@@ -218,6 +227,7 @@ jasper_no_commander	Plargg and Nassari	can get cards into play for free, which t
 jasper_no_commander	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_no_commander	Prosper, Tome-Bound	makes Treasure, and costs 4, played as a 3-mana card that draws an extra card every turn
 jasper_no_commander	Rev, Tithe Extractor	makes Treasure, played as a plain spell
+jasper_no_commander	Snuff Out	can cost less than its mana value, but only if you control a Swamp, which the sims don't play, played as a plain spell
 jasper_no_commander	Stolen Strategy	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_no_commander	Vaan, Street Thief	makes Treasure, played as a plain spell
@@ -235,6 +245,8 @@ jasper_off_color	Brainstealer Dragon	can play other players' cards, which the si
 jasper_off_color	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
 jasper_off_color	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_off_color	Deadly Dispute	makes Treasure, played as card draw only
+jasper_off_color	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+jasper_off_color	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_off_color	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_off_color	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_off_color	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
@@ -247,6 +259,7 @@ jasper_off_color	Opposition Agent	can play other players' cards, which the sims 
 jasper_off_color	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_off_color	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_off_color	Rev, Tithe Extractor	makes Treasure, played as a plain spell
+jasper_off_color	Snuff Out	can cost less than its mana value, but only if you control a Swamp, which the sims don't play, played as a plain spell
 jasper_off_color	Stolen Strategy	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_off_color	Vaan, Street Thief	makes Treasure, played as a plain spell
@@ -264,6 +277,7 @@ kratos_commander_tag	Dowsing Dagger / Lost Vale	can turn into a land, which the 
 kratos_commander_tag	Duelist's Flame	can get cards into play for free, which the sims don't play, played as a plain spell
 kratos_commander_tag	Electro, Assaulting Battery	makes mana in a way the sims don't play, played as a plain spell
 kratos_commander_tag	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
+kratos_commander_tag	Flare of Duplication	can cost less than its mana value, which the sims don't play, played as a plain spell
 kratos_commander_tag	Gilgamesh, Master-at-Arms	can get cards into play for free, which the sims don't play, played as a plain spell
 kratos_commander_tag	Knuckles the Echidna	makes Treasure, played as a plain spell
 kratos_commander_tag	Professional Face-Breaker	makes Treasure, played as card draw only
@@ -351,7 +365,9 @@ mechanics_sweep	The Weatherseed Treaty	costs 3, played as a 2-mana spell that fi
 mothman_sideboard	Biophagus	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Danny Pink	costs 4, played as a 3-mana card that draws an extra card every turn
+mothman_sideboard	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 mothman_sideboard	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
+mothman_sideboard	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 mothman_sideboard	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 mothman_sideboard	Kodama of the West Tree	finds lands in a way the sims don't play, played as a plain spell
 mothman_sideboard	Life from the Loam	gets lands back from your graveyard, which the sims don't play, played as a plain spell
@@ -399,6 +415,10 @@ rulebreaker_whtz_250	Crucible of Worlds	gets lands back from your graveyard, whi
 rulebreaker_whtz_250	Decanter of Endless Water	costs 3 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Emerald Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Etherium Sculptor	makes spells cheaper, played as a plain spell
+rulebreaker_whtz_250	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Flawless Maneuver	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Force of Negation	can cost less than its mana value, which the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Foundry Inspector	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Gitaxian Probe	takes 2 life for part of its cost, played as if the life were free
@@ -410,6 +430,7 @@ rulebreaker_whtz_250	Lotus Petal	makes mana in a way the sims don't play, played
 rulebreaker_whtz_250	Mana Drain	makes mana in a way the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Mana Vault	makes mana in a way the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Mental Misstep	takes 2 life for part of its cost, played as if the life were free
+rulebreaker_whtz_250	Mindbreak Trap	can cost less than its mana value, but only if an opponent cast three or more spells this turn, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
 rulebreaker_whtz_250	Mystic Forge	can play cards from the top of your library, which the sims don't play, played as a plain spell

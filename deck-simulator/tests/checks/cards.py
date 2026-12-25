@@ -654,7 +654,8 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
-    # Cards like Bolas's Citadel, and what must stay without a note.
+    # Cards like Bolas's Citadel and Force of Will, and what must stay
+    # without a note.
     (
         "Top Citadel",
         "Legendary Artifact",
@@ -694,6 +695,32 @@ NOTE_CASES = [
         4,
         "You may cast spells as though they had flash.",
         "",
+    ),
+    (
+        "Willful",
+        "Instant",
+        5,
+        "You may pay 1 life and exile a blue card from your hand rather "
+        "than pay this spell's mana cost.\nCounter target spell.",
+        "can cost less than its mana value, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Guardian",
+        "Instant",
+        3,
+        "If you control a commander, you may cast this spell without "
+        "paying its mana cost.\nCounter target spell.",
+        "can cost less than its mana value, but only if you control a "
+        "commander, which the sims don't play, played as a plain spell",
+    ),
+    (
+        "Five Suns",
+        "Artifact",
+        3,
+        "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for "
+        "spells you cast.",
+        "makes spells cheaper, played as a plain spell",
     ),
     # A planeswalker's draw is said next to what else it does (Will Kenrith).
     (

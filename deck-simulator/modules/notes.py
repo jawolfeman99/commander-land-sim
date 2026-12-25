@@ -49,6 +49,8 @@ OWN_COST = re.compile(r"^\s*this\b|\bthis spell costs\b")
 GIVES_DISCOUNT = re.compile(
     r"\bspells you cast have (?:affinity|convoke|improvise)\b"
     r"|\bpay \w+ life rather than pay that mana\b"
+    # Jodah, Archmage Eternal's five colors, for any spell.
+    r"|\brather than pay the mana cost for spells you cast\b"
 )
 
 
@@ -564,6 +566,15 @@ LOWERS_ITS_COST = re.compile(
 BIG_DISCOUNT = 3
 
 
+# "You may exile a blue card from your hand rather than pay this spell's mana
+# cost" (Force of Will), "if you control a commander, you may cast this spell
+# without paying its mana cost" (Fierce Guardianship).
+OTHER_COST = re.compile(
+    r"\brather than pay this spell's mana cost\b"
+    r"|\bcast this spell without paying its mana cost\b"
+)
+
+
 COSTS_LESS = "can cost less than its mana value"
 
 
@@ -617,7 +628,7 @@ def own_discount(card: Card) -> str:
 
     Returns:
         keyword_discount's words, or "can cost less than its mana value" for
-        a card whose text says so (see LOWERS_ITS_COST).
+        a card whose text says so (see LOWERS_ITS_COST and OTHER_COST).
     """
     keyword = keyword_discount(card) or _second_price(card)
     if keyword:
@@ -627,6 +638,8 @@ def own_discount(card: Card) -> str:
         return ""
     # Extus's other side, Awaken the Blood Avatar, is another spell.
     front = cardtext.text_of(card).split(" // ")[0]
+    if OTHER_COST.search(front):
+        return COSTS_LESS
     lowers = LOWERS_ITS_COST.search(front)
     if not lowers:
         return ""

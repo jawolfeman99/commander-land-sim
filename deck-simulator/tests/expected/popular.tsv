@@ -134,6 +134,7 @@ Bala Ged Recovery // Bala Ged Sanctuary	land tapped			G
 Balamb Garden, SeeD Academy // Balamb Garden, Airborne	land tapped			UG
 Baldur's Gate	land	land that makes more mana as the game goes on, played as 1 mana		WUBRG
 Balduvian Trading Post	land	land that makes 2 or more mana, played as 1 mana		R
+Baleful Mastery	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Baleful Strix	value			
 Ballroom	land tapped			WB
 Balmor, Battlemage Captain	spell		commander	
@@ -179,6 +180,7 @@ Black Widow, Agile Avenger	engine		commander		your opponents
 Blackbloom Rogue // Blackbloom Bog	land tapped			B
 Blackcleave Cliffs	land			BR
 Blasphemous Act	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Blasphemous Edict	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Blast Zone	land			C
 Blasted Landscape	land			C
 Blazemire Verge	land			BR
@@ -437,6 +439,7 @@ Daru Encampment	land			C
 Dauthi Voidwalker	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Deadbridge Chant	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Deadly Dispute	draw2	makes Treasure, played as card draw only		
+Deadly Rollick	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Deadpool, Trading Card	spell		commander	
 Deathcap Glade	land			BG
 Deathreap Ritual	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
@@ -447,6 +450,7 @@ Decorum Dissertation	draw2	costs 5, played as a 2-mana spell that draws two
 Dedicated Commons	land			WR
 Deep Analysis	draw2	costs 4, played as a 2-mana spell that draws two		
 Defense of the Heart	spell	can get cards into play for free, but only if an opponent controls three or more creatures, which the sims don't play, played as a plain spell		
+Deflecting Swat	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Delighted Halfling	dork			
 Delney, Streetwise Lookout	spell		commander	
 Demand Answers	draw2			
@@ -645,6 +649,7 @@ Field of Ruin	land			C
 Field of the Dead	land tapped			C
 Fieldmist Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Fields of Strife	land tapped			WR
+Fierce Guardianship	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Fiery Islet	land			UR
 Finale of Revelation	draw3	costs 5, played as a 4-mana spell that draws three		
 Firdoch Core	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -654,10 +659,16 @@ Fire-Lit Thicket	land			RG
 Firemind Vessel	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Firewild Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Fisk Tower	land tapped			WB
+Fist of Suns	spell	makes spells cheaper, played as a plain spell		
 Five Hundred Year Diary	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Flagstones of Trokair	land	land that finds another land for mana, played as a land that doesn't fetch		W
 Flame of Anor	draw2	costs 3, played as a 2-mana spell that draws two		
 Flamekin Village	land			R
+Flare of Denial	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Flare of Duplication	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Flare of Fortitude	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Flare of Malice	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Flawless Maneuver	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Flood Plain	land tapped fetch			WU
 Flooded Grove	land			UG
 Flooded Strand	land fetch			WU
@@ -669,6 +680,9 @@ Fomori Vault	land			C
 Foot Headquarters	land tapped			WB
 Forbidden Orchard	land			WUBRG
 Forbidding Watchtower	land tapped			W
+Force of Negation	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Force of Vigor	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Force of Will	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Foreboding Landscape	land tapped fetch			UBG
 Foreboding Ruins	land			BR
 Forensic Gadgeteer	engine				you cast an artifact spell
@@ -971,7 +985,7 @@ Jeweled Amulet	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1
 Jhoira, Weatherlight Captain	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		you cast a historic spell
 Jidoor, Aristocratic Capital // Overture	land tapped			U
 Jinnie Fay, Jetmir's Second	spell		commander	
-Jodah, Archmage Eternal	spell		commander	
+Jodah, Archmage Eternal	spell	makes spells cheaper, played as a plain spell	commander	
 Jodah, the Unifier	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 Jukai Naturalist	spell	makes spells cheaper, played as a plain spell		
 Jund Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		BRG
@@ -1076,6 +1090,7 @@ Legion Leadership // Legion Stronghold	land tapped			WR
 Lessons from Life	growth	costs 4, played as a 2-mana spell that finds a land		
 Lethal Scheme	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Letter of Acceptance	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Leyline of Mutation	spell	makes spells cheaper, played as a plain spell		
 Library	land tapped			UR
 Liesa, Forgotten Archangel	spell		commander	
 Life from the Loam	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
@@ -1190,6 +1205,7 @@ Minas Morgul, Dark Fortress	land tapped			B
 Minas Tirith	land			W
 Mind Stone	rock			
 Mind into Matter	draw3	can get cards into play for free, which the sims don't play, and costs 5, played as a 4-mana spell that draws three		
+Mindbreak Trap	spell	can cost less than its mana value, but only if an opponent cast three or more spells this turn, which the sims don't play, played as a plain spell		
 Mines of Moria	land			R
 Mirage Mesa	land tapped			WUBRG
 Mirari's Wake	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -1199,6 +1215,7 @@ Mirrex	land			WUBRG
 Mirri, Weatherlight Duelist	spell		commander	
 Mirrodin's Core	land			WUBRG
 Mirrorpool	land tapped			C
+Misdirection	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Mishra's Factory	land			C
 Mishra's Foundry	land			C
 Mishra's Workshop	land	land that makes 2 or more mana, played as 1 mana		C
@@ -1313,6 +1330,7 @@ Obelisk of Jund	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Obelisk of Naya	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Oboro, Palace in the Clouds	land			U
 Obscura Storefront	land tapped fetch			WUB
+Obscuring Haze	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Obsidian Obelisk	rock			
 Odric, Lunarch Marshal	spell		commander	
 Ohran Frostfang	engine	costs 5, played as a 3-mana card that draws an extra card every turn			combat
@@ -1664,7 +1682,7 @@ Selesnya Signet	rock
 Selvala, Explorer Returned	engine	makes mana in a way the sims don't play, played as card draw only	commander	
 Selvala, Heart of the Wilds	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Sensei's Divining Top	engine			
-Sephara, Sky's Blade	spell		commander	
+Sephara, Sky's Blade	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
 Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel	engine		commander		combat
 Sequestered Stash	land			C
 Seraph Sanctuary	land			C
@@ -1776,6 +1794,7 @@ Snow-Covered Plains	land			W
 Snow-Covered Swamp	land			B
 Snow-Covered Wastes	land			C
 Snowfield Sinkhole	land tapped			WB
+Snuff Out	spell	can cost less than its mana value, but only if you control a Swamp, which the sims don't play, played as a plain spell		
 Soaring Seacliff	land tapped			U
 Sodden Verdure	land			UG
 Sokenzan, Crucible of Defiance	land			R
