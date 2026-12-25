@@ -48,6 +48,7 @@ python tests/check.py report charts                       # only these (--list s
 python tests/engines.py                                   # every episode sim still plays the same games?
 python tests/fuzz.py                                      # junk decklists: the readers never crash or hang
 python tests/made_up_decks.py                             # made-up decks: no report contradicts itself
+python tests/new_keywords.py                              # a new set's keywords the sorter hasn't been taught
 python tests/misreads.py                                  # cards that look misread, and nobody has read yet
 python -m ruff format . && python -m ruff check . && python -m mypy   # style and types
 ```

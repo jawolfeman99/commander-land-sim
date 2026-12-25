@@ -25,7 +25,7 @@ from modules import (
     scryfall,
     stages,
 )
-from tests import card_rows, every_card, misreads
+from tests import card_rows, every_card, misreads, new_keywords
 from tests.checks import support
 
 # Fiery Gambit: nine cards, one time in eight.
@@ -5127,6 +5127,74 @@ def check_misreads() -> int:
         if bool(found) != expected:
             results.fail(f"{case}: {found}")
     return results.finish(len(popular) + len(MISREAD_CASES))
+
+
+# Made-up cards with a keyword or token no set has, the same words on two cards:
+# (its keywords, its text, whether new_keywords.untaught should name it).
+KEYWORD_CASES = [
+    (["Overbook"], "Overbook (Draw a card, then draw a card.)", "overbook"),
+    # It's the last thing named that a reminder explains.
+    (
+        ["Landfall", "Overbook"],
+        "Landfall \u2014 Whenever a land you control enters, overbook. (Draw "
+        "two cards.)",
+        "overbook",
+    ),
+    (
+        [],
+        "Create X Library Card tokens. (They're artifacts with "
+        '"{T}, Sacrifice this token: Draw a card.")',
+        "library card token",
+    ),
+    (["Overbook"], "Overbook (You may cast this for {1}.)", "overbook"),
+    # Nothing the sims count, a keyword they know, and nothing explained.
+    (["Overbook"], "Overbook (It can't be blocked.)", ""),
+    (["Investigate"], "Investigate. (Create a Clue token. Draw.)", ""),
+    (["Overbook"], "Overbook\nDraw a card.", ""),
+    ([], "Create a Human token. (It's a creature.)", ""),
+]
+
+
+def check_keywords() -> int:
+    """Checks the test cards' keywords are in keywords.py, with a reason."""
+    results = support.Results("keywords")
+    cards = [
+        card
+        for path in (support.CARDS, support.POPULAR, support.COVERAGE)
+        for card in support.read_json(path).values()
+    ]
+    for name, what in new_keywords.untaught(cards).items():
+        results.fail(f"{name} isn't in keywords.py: {what}")
+    for has, text, wanted in KEYWORD_CASES:
+        pair = [
+            support.made_up_card(name, "Sorcery", 2, text) | {"keywords": has}
+            for name in ("One", "Other")
+        ]
+        found = list(new_keywords.untaught(pair))
+        if found != [wanted] * bool(wanted):
+            results.fail(f"{text!r}: found {found}, not {wanted!r}")
+        if new_keywords.untaught(pair[:1]):
+            results.fail(f"{text!r}: found on one card alone")
+    sorter = {
+        module.__name__.split(".")[-1]: module for module in classify.SORTER
+    }
+    for keyword in keywords.KEYWORDS:
+        does = keyword.does
+        read_as = does is keywords.Does.READ_AS
+        explained = does in (keywords.Does.OWN_RULE, keywords.Does.NOTHING)
+        if bool(keyword.pattern and keyword.meaning) != read_as:
+            results.fail(f"{keyword.name}: only READ_AS has a pattern")
+        if bool(keyword.why) != explained:
+            results.fail(f"{keyword.name}: why is for OWN_RULE and NOTHING")
+        if does is keywords.Does.OWN_RULE:
+            module, _, rule = keyword.why.partition(".")
+            if not hasattr(sorter.get(module), rule):
+                results.fail(f"{keyword.name}: there's no {keyword.why}")
+    if len({keyword.name for keyword in keywords.KEYWORDS}) != len(
+        keywords.KEYWORDS
+    ):
+        results.fail("a keyword is in KEYWORDS twice")
+    return results.finish(len(KEYWORD_CASES) + len(keywords.KEYWORDS) + 1)
 
 
 def check_second_prices() -> int:

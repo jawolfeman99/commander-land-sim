@@ -169,7 +169,7 @@ run as you go (`python tests/check.py report`, say).
 | Extra mana for having certain cards (Urza's Tower), only if the deck has them | `within_reach` in `ramp_cards.py` | `limited` |
 | Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards unfed coverage` |
 | What a card does only later (max speed, a Class's levels) or on a condition its text states | `stages.py` | `cards coverage` |
-| What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `cards second-prices coverage` |
+| What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `keywords cards second-prices coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
@@ -209,6 +209,11 @@ right. A popular card can't be left out: `check.py misreads` fails until it has 
 **A report contradicts itself.** Add the mistake to `PROBLEMS` in `tests/made_up_decks.py`, which then looks for it in
 every made-up deck, and see it fail before you fix it.
 
+**A new set brings a new keyword or token.** `python tests/new_keywords.py --download` lists the ones the sorter
+doesn't know and that matter to the sims, each with a card that explains it. Each takes one line in `KEYWORDS` in
+`keywords.py`, whose top says how to write it: a price, a discount, a mana token, card draw in other words, or nothing
+and why. Then run `every_card.py` to read which cards moved.
+
 **A new set brings a new kind of card.** `every_card.py --pick-coverage`, then `check.py --update`, and read what
 changed.
 
@@ -243,6 +248,7 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
 | `python tests/every_card.py --pinned-check` | Scryfall didn't reword a test card so that it sorts differently (the tests would pass on the old copy) | CI runs it every Monday; `--refresh-pinned` then `check.py` to take the new wording |
 | `python tests/misreads.py` | Every card in the game that looks misread, by its own text or by Scryfall's community tags, and isn't in `tests/misreads.tsv` yet | CI runs it every Monday, and lists what's new on the run's page; after a change to the sorter |
+| `python tests/new_keywords.py` | Every keyword and token explained with something the sims count is in `keywords.py` | CI runs it every Monday, and lists what's new on the run's page; run it when a set comes out |
 | `python tests/made_up_decks.py` | Reports that contradict themselves, on made-up decks | CI runs a few on every push; run more after a change to the questions or the pages |
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 

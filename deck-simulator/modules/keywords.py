@@ -5,7 +5,9 @@ it does only there ("Investigate", "Warp {1}{U}") means nothing to it until
 it's in KEYWORDS. The same goes for a token a card makes ("Create a Junk
 token"). The rules that read keywords (cardtext, notes) take theirs from here.
 
-A new set's keyword is one new line. Pick what it Does:
+A new set's keyword is one new line. python tests/new_keywords.py names the
+ones that need it: those whose reminder text mentions something the sims
+count. Pick what it Does:
 
     Keyword("warp", Does.SECOND_PRICE)
 
@@ -193,6 +195,91 @@ KEYWORDS = (
         pattern=r"\b(?:you become|target player becomes) the monarch\b",
         meaning="you become the monarch. "
         "at the beginning of your end step, draw a card",
+    ),
+    Keyword("aftermath", Does.OWN_RULE, why="draw_cards.AFTERMATH"),
+    Keyword("cascade", Does.OWN_RULE, why="notes.ALWAYS_FREE"),
+    Keyword("discover", Does.OWN_RULE, why="notes.ALWAYS_FREE"),
+    Keyword("empower jace", Does.OWN_RULE, why="notes.MAKES_JACE"),
+    Keyword("landcycling", Does.OWN_RULE, why="notes.LANDCYCLING"),
+    Keyword("lander token", Does.OWN_RULE, why="notes.LANDER"),
+    Keyword("treasure", Does.OWN_RULE, why="notes.TREASURE"),
+    Keyword("treasure token", Does.OWN_RULE, why="notes.TREASURE"),
+    Keyword("waterbend", Does.OWN_RULE, why="cardtext.FORCED_COST"),
+    Keyword("prepared", Does.OWN_RULE, why="cardsort.classify_card"),
+    Keyword(
+        "airbend",
+        Does.NOTHING,
+        why="It's removal, or saves a creature you've paid for already.",
+    ),
+    Keyword("awaken", Does.NOTHING, why="It costs more, for a bigger spell."),
+    Keyword(
+        "blood token",
+        Does.NOTHING,
+        why="It swaps a card in your hand for another.",
+    ),
+    Keyword(
+        "connive",
+        Does.NOTHING,
+        why="It swaps a card in your hand for another.",
+    ),
+    Keyword("cycling", Does.NOTHING, why="It swaps the card for another."),
+    Keyword(
+        "disguise",
+        Does.NOTHING,
+        why="Face down it costs 3, and then turning it up costs more.",
+    ),
+    Keyword("dredge", Does.NOTHING, why="It replaces a draw you had."),
+    Keyword(
+        "foretell",
+        Does.NOTHING,
+        why="It splits the cost over two turns, and saves 1 mana at most.",
+    ),
+    Keyword("fuse", Does.NOTHING, why="It's both halves for both costs."),
+    Keyword("gift", Does.NOTHING, why="It's an opponent who draws."),
+    Keyword(
+        "learn",
+        Does.NOTHING,
+        why="It swaps a card in your hand, or gets a Lesson you don't have.",
+    ),
+    Keyword(
+        "madness",
+        Does.NOTHING,
+        why="It needs another card to discard it.",
+    ),
+    Keyword(
+        "megamorph",
+        Does.NOTHING,
+        why="Face down it costs 3, and then turning it up costs more.",
+    ),
+    Keyword(
+        "morph",
+        Does.NOTHING,
+        why="Face down it costs 3, and then turning it up costs more.",
+    ),
+    Keyword(
+        "ravenous",
+        Does.NOTHING,
+        why="It draws when X is 5, and the sims play X as 3.",
+    ),
+    Keyword(
+        "read ahead",
+        Does.NOTHING,
+        why="Its reminder only mentions your draw step.",
+    ),
+    Keyword(
+        "recover",
+        Does.NOTHING,
+        why="It takes a creature dying, and mana each time.",
+    ),
+    Keyword(
+        "recruit",
+        Does.NOTHING,
+        why="It swaps a card in your hand for another.",
+    ),
+    Keyword(
+        "ripple",
+        Does.NOTHING,
+        why="It finds cards with the same name, and you play one of each.",
     ),
 )
 

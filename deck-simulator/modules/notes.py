@@ -65,6 +65,9 @@ MANA_TOKENS = re.compile(
 )
 
 
+LANDER = re.compile(r"\bcreate \w+ lander tokens?")
+
+
 LANDCYCLING = re.compile(
     r"\b(?:basic )?(?:land|plains|island|swamp|mountain|forest|desert)"
     r"cycling\b"
@@ -1121,7 +1124,7 @@ def _land_mana(text: str) -> str:
         text,
     ):
         return "plays extra lands, which the sims don't"
-    if re.search(r"\bcreate (?:a|an|one|two|\w+) lander tokens?", text):
+    if LANDER.search(text):
         return "makes Lander tokens (a land later)"
     # Overlord of the Hauntwoods' Everywhere, Jyoti's Forest Dryads.
     if re.search(r"\bcreates? [^.\n]*\bland (?:creature )?tokens?\b", text):
