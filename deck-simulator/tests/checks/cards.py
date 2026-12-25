@@ -1748,6 +1748,35 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    # Dream Halls, Spelltwine and Brain in a Jar, whose other ability is the
+    # expensive one.
+    (
+        "Dream Rooms",
+        "Enchantment",
+        5,
+        "Rather than pay the mana cost for a spell, its controller may "
+        "discard a card that shares a color with that spell.",
+        "can get cards into play for free, which",
+    ),
+    (
+        "Spelltwin",
+        "Sorcery",
+        6,
+        "Exile target instant or sorcery card from your graveyard. Copy that "
+        "card. Cast the copy if able without paying its mana cost.",
+        "can get cards into play for free, which",
+    ),
+    (
+        "Brain in a Box",
+        "Artifact",
+        2,
+        "{1}, {T}: Put a charge counter on this artifact, then you may cast "
+        "an instant or sorcery spell with mana value equal to the number of "
+        "charge counters on this artifact from your hand without paying its "
+        "mana cost.\n{3}, {T}, Remove X charge counters from this artifact: "
+        "Scry X.",
+        "can get cards into play for free, which",
+    ),
     (
         "Way of the Strong",
         "Enchantment",

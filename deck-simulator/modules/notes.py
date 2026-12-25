@@ -1287,7 +1287,11 @@ def mana_sink(card: Card) -> str:
         to 5 mana" (Kenrith) or, with {X} in the cost, "an ability that costs
         as much mana as you like".
     """
-    text = cardtext.text_of(card)
+    return _sink(cardtext.text_of(card))
+
+
+def _sink(text: str) -> str:
+    """Says the same for the abilities in some rules text (see mana_sink)."""
     costs = [
         cost
         for cost, effect in _paid_abilities(text)
@@ -1314,7 +1318,8 @@ def mana_sink(card: Card) -> str:
 # card that brings back only itself, or that counts or watches for spells
 # "cast from your graveyard"; lands have a note of their own (LANDS_BACK).
 FROM_GRAVEYARD = re.compile(
-    r"(?<!whenever you )\b(?:play|cast)\b(?! (?:this|it|from|lands from)\b)"
+    r"(?<!whenever you )\b(?:play|cast)\b"
+    r"(?! (?:this|it|him|her|them|from|lands from)\b)"
     r"[^.]*\bfrom (?:among (?:the )?cards in )?your graveyard"
     rf"|{CASTS_AGAIN.pattern}"
     r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
@@ -1334,7 +1339,12 @@ FREE_SPELLS = re.compile(
     r"(?<!\bthis game, )\byou may (?:cast|play) (?!this\b)[^.]*"
     r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
     r"|\bspells? [^.]*\b(?:may|can) be cast without paying\b"
-    r"|\byou may pay \{0\} rather than pay the mana cost for\b"
+    r"|\byou may pay (?:\{0\}|\w+ \{e\}) rather than pay the mana cost for\b"
+    # Dream Halls has you discard a card instead.
+    r"|(?:^|\. )rather than pay the mana cost for a spell\b"
+    # Told to, not allowed to: "cast the copies if able" (Spelltwine).
+    r"|(?:^|[.:] )cast (?:the cop(?:y|ies)|any number of cards)\b[^.\n]*"
+    r"\bwithout paying\b"
     # A card of yours that becomes plotted is cast later for nothing (Kellan
     # Joins Up, Lilah, Undefeated Slickshot).
     r"|\bexile (?:a nonland card|that spell) [^.]*\. if you do, it becomes "
@@ -1427,10 +1437,9 @@ def plays_free_cards(card: Card) -> bool:
     and for a commander mana_sink's note is about it already.
     """
     text = cardtext.text_of(card)
-    sink = mana_sink(card)
     pays_x = "{X}" in (cardtext.front_face(card)["mana_cost"] or "")
     for line in text.split("\n"):
-        if sink and _paid_abilities(line):
+        if _sink(line):
             continue
         if ALWAYS_FREE.search(line):
             return True
