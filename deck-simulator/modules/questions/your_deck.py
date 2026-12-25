@@ -15,6 +15,7 @@ from typing import TypedDict
 from modules import (
     advice,
     charts,
+    classify,
     deck_results,
     health,
     mana_budget,
@@ -36,12 +37,15 @@ class Details(TypedDict):
         typical: How the typical deck plays.
         typical_deck: What the typical deck is made of.
         causes: What makes yours faster or bigger (mana_budget.causes).
+        pair: Whether your deck has two commanders; the turn is then the one
+            both are out by. Results saved before October 2026 don't say.
     """
 
     yours: sim_rows.GameStats
     typical: sim_rows.GameStats
     typical_deck: whole_deck.TypicalDeck
     causes: list[str]
+    pair: bool
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
@@ -76,6 +80,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             causes=mana_budget.causes(
                 run.deck, deck, mana_budget.lean(yours, typical)
             ),
+            pair=classify.is_pair(run.deck),
         ),
         question=f"Your whole deck, next to the videos' typical deck "
         f"({deck['lands']} lands, {deck['ramp']} ramp, {deck['draw']} draw)",
@@ -94,10 +99,16 @@ def _verdict(
         f"turns, next to {advice.mana(typical['spent_t1_t8'])} for the "
         "benchmark deck"
     )
-    commander = (
-        f" Your commander comes down on turn {yours['cmdr_turn']:.1f} on "
-        f"average (benchmark: {typical['cmdr_turn']:.1f})."
+    turn = (
+        f"{yours['cmdr_turn']:.1f} on average (benchmark: "
+        f"{typical['cmdr_turn']:.1f})."
     )
+    comes = wording.your_commander(
+        details.get("pair", False),
+        f"comes down on turn {turn}",
+        f"are out by turn {turn}",
+    )
+    commander = f" {comes[0].upper()}{comes[1:]}"
     if not advice.is_clear(difference, margin, advice.SMALL_MANA):
         return advice.finding(
             advice.GOOD,
@@ -294,11 +305,12 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
     need = yours["need_by_turn"][turn - 1]
     had = yours["had_by_turn"][turn - 1]
     side = mana_budget.lean(yours, benchmark)
+    leaders = "commanders" if classify.is_pair(found.profile) else "commander"
     parts = [
         '<h2 id="budget">Fast or big?</h2>',
         "<p>A deck slows down in one of two ways: it runs out of cards, or "
         "it runs out of mana. Your <strong>mana budget</strong> shows which. "
-        "It adds up what every card you've drawn costs, plus your commander, "
+        f"It adds up what every card you've drawn costs, plus your {leaders}, "
         "and compares that with all the mana you've had.</p>",
         f"<p><strong>{mana_budget.LEAN_WORDS[side]}.</strong> By turn {turn} "
         f"your cards need {need:.0f} mana and you've had {had:.0f}, which "
@@ -369,7 +381,7 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
             caption="Turn",
         ),
         f"<p>Of your {had:.0f} mana by turn {turn}, {spells} went to "
-        f"spells and your commander, {setup} to ramp and card draw, and "
+        f"spells and your {leaders}, {setup} to ramp and card draw, and "
         f"{unused} went unused. {_catch_up_words(yours)}</p>",
         '<p class="note">Mana you don\'t spend is gone at the end of the '
         "turn, so a hand can run out well before the lines meet. Mana from "

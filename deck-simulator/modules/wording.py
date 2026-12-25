@@ -43,6 +43,19 @@ def join_words(words: list[str], last: str = "and") -> str:
     return ", ".join(words[:-1]) + f" {last} {words[-1]}"
 
 
+def your_commander(pair: bool, one: str, both: str) -> str:
+    """Says what your commander does, or that both of yours have.
+
+    A pair's turn is the turn both are out, so it's never one commander's.
+
+    Args:
+        pair: Whether the deck has two commanders.
+        one: What's said of one: "comes down on turn 4".
+        both: What's said of two: "are out on turn 4".
+    """
+    return f"both your commanders {both}" if pair else f"your commander {one}"
+
+
 def join_names(names: list[str], last: str = "") -> str:
     """Joins card names: "Opt, Ponder", but "Ponder; Tergrid, God of Fright".
 

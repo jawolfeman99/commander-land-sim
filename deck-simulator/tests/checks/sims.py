@@ -534,6 +534,7 @@ def check_ramp() -> int:
                         yours=yours,
                         with_half=less,
                         sol_kept=True,
+                        pair=False,
                     ),
                 ),
                 ("your-deck", {"yours": yours, "typical": benchmark}),
@@ -553,6 +554,36 @@ def check_ramp() -> int:
                 == (mana > 0 and plan_step == (rock, "engine")),
             )
         )
+    # Two commanders were "your commander", out by the turn both are.
+    fast, slow = support.game_stats(5.0), support.game_stats(5.0)
+    slow["cmdr_turn"] += 1.0
+    for pair, said_so in (
+        (
+            True,
+            ("both your commanders are out 1.0", "Both your commanders are"),
+        ),
+        (False, ("your commander comes out 1.0", "Your commander comes down")),
+    ):
+        two = ramp.Details(
+            ramp=6, half=3, yours=fast, with_half=slow, sol_kept=True, pair=pair
+        )
+        whole = your_deck.Details(
+            yours=fast,
+            typical=slow,
+            typical_deck=whole_deck.TYPICAL,
+            causes=[],
+            pair=pair,
+        )
+        assert ramp.QUESTION.verdict
+        assert your_deck.QUESTION.verdict
+        texts = (
+            ramp.QUESTION.verdict(two, 0.1, {})["text"],
+            your_deck.QUESTION.verdict(whole, 0.1, {})["text"],
+        )
+        checks += [
+            (f"pair {pair}: {text}", said in text)
+            for text, said in zip(texts, said_so, strict=True)
+        ]
     # A deck with one ramp card was told "half as many (0)".
     for count, words in (
         (1, "With your 1 ramp card instead of none, you spend"),
@@ -564,6 +595,7 @@ def check_ramp() -> int:
             yours=support.game_stats(5.0),
             with_half=support.game_stats(5.0),
             sol_kept=False,
+            pair=False,
         )
         assert ramp.QUESTION.verdict
         said = ramp.QUESTION.verdict(few, 0.1, {})["text"]
@@ -1575,6 +1607,7 @@ def check_mana_budget() -> int:
             causes=mana_budget.causes(
                 counts, typical, mana_budget.lean(slow, middle)
             ),
+            pair=False,
         )
         verdict = your_deck.QUESTION.verdict
         said = verdict(details, 0.1, {})["text"] if verdict else ""

@@ -36,6 +36,8 @@ class Details(TypedDict):
         yours: How your deck plays.
         with_half: How it plays with half.
         sol_kept: Whether that half has the Sol Ring.
+        pair: Whether your deck has two commanders; the turn is then the one
+            both are out by. Results saved before October 2026 don't say.
     """
 
     ramp: int
@@ -43,6 +45,7 @@ class Details(TypedDict):
     yours: sim_rows.GameStats
     with_half: sim_rows.GameStats
     sol_kept: bool
+    pair: bool
 
 
 def halved(ramp: dict[Any, int], sol: Any) -> dict[Any, int]:
@@ -82,6 +85,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             yours=yours,
             with_half=half,
             sol_kept=half_ramp[sim.SOL] > 0,
+            pair=classify.is_pair(deck),
         ),
         question=f"Is {deck['ramp']} ramp right for "
         + (
@@ -148,15 +152,18 @@ def _verdict(
     amount = f"{abs(gain):.1f}"
     more = "more" if gain >= 0 else "less"
     mana = "about as much" if amount == "0.0" else f"{amount} {more}"
+    pair = details.get("pair", False)
+    turns = f"{sooner:.1f} turns sooner"
     commander = (
-        f"comes out {sooner:.1f} turns sooner"
+        wording.your_commander(pair, f"comes out {turns}", f"are out {turns}")
         if sooner >= advice.SOONER
-        else "doesn't come out any sooner"
+        else wording.your_commander(
+            pair, "doesn't come out any sooner", "are out no sooner"
+        )
     )
     text = (
         f"With your {wording.plural(count, 'ramp card')} instead of {left}, "
-        f"you spend {mana} mana on spells by turn 8, and your commander "
-        f"{commander}."
+        f"you spend {mana} mana on spells by turn 8, and {commander}."
     )
     clear = advice.is_clear(gain, margin, advice.SMALL_MANA)
     if clear and gain > 0:
@@ -166,7 +173,7 @@ def _verdict(
     if not clear and sooner >= advice.SMALL_TURNS:
         return advice.finding(
             advice.GOOD,
-            "Your ramp gets your commander out sooner",
+            f"Your ramp gets your commander{'s' if pair else ''} out sooner",
             text + _planned(rows),
         )
     if _needs_more(rows):

@@ -167,11 +167,8 @@ def _verdict(
             if cost >= SMALLEST_SHOWN
             else "spends as much mana on spells by turn 8"
         )
-        + (
-            ", and both your commanders are out "
-            if details["pair"]
-            else ", and your commander comes down "
-        )
+        + ", and "
+        + wording.your_commander(details["pair"], "comes down ", "are out ")
         + (
             f"{later:.1f} turns later"
             if later >= advice.SOONER
