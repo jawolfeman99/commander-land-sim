@@ -341,7 +341,7 @@ Cleric Class	spell	brings cards back from the graveyard, but only at level 3, wh
 Clever Concealment	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Cliffgate	land tapped			WUBRG
 Clifftop Retreat	land			WR
-Clive's Hideaway	land			C
+Clive's Hideaway	land	can get cards into play for free, which the sims don't play, played as a plain land		C
 Cloud Key	spell	makes spells cheaper, played as a plain spell		
 Cloud, Midgar Mercenary	spell	finds you an Equipment card, which the sims don't play, played as a plain spell	commander	
 Cloudcrest Lake	land			WU
@@ -925,7 +925,7 @@ Hostile Desert	land			C
 Hostile Hostel // Creeping Inn	land			C
 Hour of Reckoning	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Hourglass of the Lost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Howltooth Hollow	land tapped			B
+Howltooth Hollow	land tapped	can get cards into play for free, which the sims don't play, played as a plain land		B
 Hugh, First of Many	spell		commander	
 Hushwood Verge	land			WG
 Hydroelectric Specimen // Hydroelectric Laboratory	land			U
@@ -1267,7 +1267,7 @@ Morphic Pool	land			UB
 Mortuary Mire	land tapped			B
 Moss Diamond	rock			
 Mossfire Valley	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		RG
-Mosswort Bridge	land tapped			G
+Mosswort Bridge	land tapped	can get cards into play for free, which the sims don't play, played as a plain land		G
 Mount Doom	land			BR
 Mountain	land			R
 Mountain Valley	land tapped fetch			RG
@@ -1734,7 +1734,7 @@ Shattered Landscape	land tapped fetch			WBR
 Shattered Sanctum	land			WB
 Shatterskull Smashing // Shatterskull, the Hammer Pass	land			R
 Shefet Dunes	land			W
-Shelldock Isle	land tapped			U
+Shelldock Isle	land tapped	can get cards into play for free, which the sims don't play, played as a plain land		U
 Sheltered Thicket	land tapped			RG
 Sheltered Valley	land			C
 Sheltering Landscape	land tapped fetch			WRG
@@ -1857,7 +1857,7 @@ Spelunking	spell	plays extra lands, which the sims don't, played as a plain spel
 Sphere of the Suns	rock			
 Spider Manifestation	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Spikefield Hazard // Spikefield Cave	land tapped			R
-Spinerock Knoll	land tapped			R
+Spinerock Knoll	land tapped	can get cards into play for free, which the sims don't play, played as a plain land		R
 Spinning Wheel	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Spire Garden	land			RG
 Spire of Industry	land			WUBRG
@@ -2175,7 +2175,7 @@ Turbulent Steppe	land			WR
 Turbulent Wetlands	land			UB
 Turbulent Wilderness	land			UG
 Turntimber Grove	land tapped			G
-Turntimber Symbiosis // Turntimber, Serpentine Wood	land			G
+Turntimber Symbiosis // Turntimber, Serpentine Wood	land	can get cards into play for free, which the sims don't play, played as a plain land		G
 Turtle Lair	land			WUBRG
 Twilight Mire	land			BG
 Twilight Prophet	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
@@ -2219,7 +2219,7 @@ Urza's Factory	land			C
 Urza's Incubator	spell	makes spells cheaper, played as a plain spell		
 Urza's Mine	land	land that makes 2 or more mana, played as 1 mana		C
 Urza's Power Plant	land	land that makes 2 or more mana, played as 1 mana		C
-Urza's Saga	land			C
+Urza's Saga	land	can get cards into play for free, which the sims don't play, played as a plain land		C
 Urza's Tower	land	land that makes 2 or more mana, played as 1 mana		C
 Urza's Workshop	land	land that makes more mana as the game goes on, but only if you control three or more artifacts, played as 1 mana		C
 Urza, Lord High Artificer	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
@@ -2327,7 +2327,7 @@ Wilderness Reclamation	spell	makes mana by untapping lands, played as a plain sp
 Wildfield Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Willowrush Verge	land			UG
 Wind-Scarred Crag	land tapped			WR
-Windbrisk Heights	land tapped			W
+Windbrisk Heights	land tapped	can get cards into play for free, which the sims don't play, played as a plain land		W
 Windfall	spell	throws away your hand to draw a new one, which the sims don't play, played as a plain spell		
 Winding Canyons	land			C
 Windswept Heath	land fetch			WG

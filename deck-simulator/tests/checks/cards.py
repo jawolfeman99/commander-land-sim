@@ -655,6 +655,16 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Spinerock Knoll.
+    (
+        "Knoll",
+        "Land",
+        0,
+        "Hideaway 4\nThis land enters tapped.\n{T}: Add {R}.\n{R}, {T}: You "
+        "may play the exiled card without paying its mana cost if an opponent "
+        "was dealt 7 or more damage this turn.",
+        "can get cards into play for free",
+    ),
     # Cavern-Hoard Dragon's note was about its Treasure only, not its 9 mana.
     (
         "Hoard",

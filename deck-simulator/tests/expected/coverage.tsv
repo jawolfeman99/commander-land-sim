@@ -852,7 +852,7 @@ Treasure Cruise	draw3	can cost less than its mana value (delve), which the sims 
 Treva's Ruins	land	land that takes one of your lands back as it enters, played as a land of its own		WUG
 Trynn, Champion of Freedom	spell		commander partner with Silvar, Devourer of the Free	
 Ukkima, Stalking Shadow	spell		commander partner with Cazur, Ruthless Stalker	
-Urza's Saga	land			C
+Urza's Saga	land	can get cards into play for free, which the sims don't play, played as a plain land		C
 Urza, Lord Protector	spell	makes spells cheaper, played as a plain spell	commander	
 Urza, Planeswalker	engine	makes spells cheaper, and costs 8, played as a 3-mana card that draws an extra card every turn		
 Utopia Sprawl	dork			

@@ -246,7 +246,7 @@ def _played_as(kind: str) -> str:
 def _on_time(card: Card, kind: str) -> Note:
     """Says the same for a card that comes as soon as you pay for it."""
     if kind == "land":
-        return _land_note(cardtext.text_of(card))
+        return _land_note(card)
     if kind in cardsort.RAMP:
         return _ramp_note(card, kind)
     price = _draw_note(card, kind) if kind in cardsort.DRAW else Note()
@@ -533,15 +533,16 @@ COSTS_A_LAND = re.compile(
 )
 
 
-def _land_note(text: str) -> Note:
+def _land_note(card: Card) -> Note:
     """Says how a land differs from the 1 untapped mana the sims give it.
 
     It makes more mana, or none until it has what it needs (Temple of the
-    False God, Skycloud Expanse), takes back a land you have, or finds a land
-    only for mana (Bant Panorama's "{1}, {T}, Sacrifice this land: Search your
-    library", Thawing Glaciers), which free_land_search doesn't count as a
-    fetch.
+    False God, Skycloud Expanse), takes back a land you have, plays a card
+    for free (Spinerock Knoll), or finds a land only for mana (Bant Panorama's
+    "{1}, {T}, Sacrifice this land: Search your library", Thawing Glaciers),
+    which free_land_search doesn't count as a fetch.
     """
+    text = cardtext.text_of(card)
     mana = ramp_cards.tap_mana(text)
     if mana.grows:
         return Note("land that makes more mana as the game goes on", "1 mana")
@@ -566,6 +567,8 @@ def _land_note(text: str) -> Note:
         return Note(
             "land that finds another land for mana", "a land that doesn't fetch"
         )
+    if plays_free_cards(card):
+        return Note(FREE_CARDS, "a plain land")
     return Note()
 
 
