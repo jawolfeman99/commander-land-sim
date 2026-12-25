@@ -335,6 +335,24 @@ CARD_CASES = [
         'card."',
         "engine",
     ),
+    # Only what a spell always draws counts: Visions of Beyond is no Ancestral
+    # Recall until late in the game.
+    (
+        "Visions of Within",
+        "Instant",
+        1,
+        "Draw a card. If a graveyard has twenty or more cards in it, draw "
+        "three cards instead.",
+        "cantrip",
+    ),
+    (
+        "Mysteries of the Shore",
+        "Instant",
+        5,
+        "Draw two cards.\nLandfall \u2014 If you had a land enter the "
+        "battlefield under your control this turn, draw three cards instead.",
+        "draw2",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

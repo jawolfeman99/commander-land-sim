@@ -475,6 +475,16 @@ ARRIVING = re.compile(
 )
 
 
+# More cards on a condition: "draw a card. If a graveyard has twenty or more
+# cards in it, draw three cards instead."
+MORE_IF = re.compile(
+    r"(?<=\. )(?:[^.\n]* \u2014 )?if [^.\n]*, (?:you )?draw [^.\n]* "
+    r"cards instead\b[^.\n]*"
+    r"|(?<=\n)[^.\n]*\bif [^.\n]*, (?:you )?draw [^.\n]* cards instead\b"
+    r"[^.\n]*"
+)
+
+
 def sort_draw(
     text: str, front_type: str, mana_value: int, result: cardtext.Sorted
 ) -> cardtext.Sorted | None:
@@ -492,6 +502,9 @@ def sort_draw(
     )
     is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
     if is_instant_or_sorcery:
+        # Only what it always draws: Visions of Beyond draws one, though it's
+        # three once a graveyard has twenty cards.
+        text = MORE_IF.sub("", text)
         # A draw inside quotes is an ability the spell hands to a creature for
         # a turn (Unnatural Moonrise), not a draw from casting it.
         text = re.sub(r'"[^"]*"', "", text)
