@@ -507,9 +507,8 @@ def sort_draw(
             if re.search(r"when (this|it)( \w+)? enters", ability)
         ]
         if is_creature and (entering or from_chapters == 1):
-            return dict(
-                result, kind="value", why="creature that draws when it enters"
-            )
+            when = "when it enters" if entering else "in its chapters"
+            return dict(result, kind="value", why=f"creature that draws {when}")
         # A noncreature permanent that draws as it enters is a draw spell that
         # stays around (Demonic Lore, Greed's Gambit), and so is a Saga.
         drawn = max((cards_drawn(ability) for ability in entering), default=0)

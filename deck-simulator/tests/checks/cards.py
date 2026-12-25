@@ -850,6 +850,16 @@ NOTE_CASES = [
         "Draw a card, then draw another card if a creature died this turn.",
         "",
     ),
+    # Your opponent has a say in it (Intuition, Gifts Ungiven).
+    (
+        "Three to Choose",
+        "Instant",
+        3,
+        "Search your library for three cards and reveal them. Target opponent "
+        "chooses one. Put that card into your hand and the rest into your "
+        "graveyard. Then shuffle.",
+        "finds you cards an opponent picks from, which the sims don't play",
+    ),
     # The card you name is the one you want (Demonic Consultation).
     (
         "Name It",
@@ -1170,6 +1180,29 @@ NOTE_CASES = [
         "paying its mana cost.\nCounter target spell.",
         "can cost less than its mana value, but only if you control a "
         "commander, which the sims don't play, played as a plain spell",
+    ),
+    # A cheaper way to cast your other cards (Ezio Auditore da Firenze,
+    # Molecule Man). Not one that costs more (Zinnia, Valley's Voice).
+    (
+        "Hidden Blades",
+        "Enchantment",
+        3,
+        "Assassin spells you cast have freerunning {B}{B}.",
+        "makes spells cheaper, played as a plain spell",
+    ),
+    (
+        "Small Miracles",
+        "Enchantment",
+        3,
+        "Nonland cards in your hand have miracle {0}.",
+        "makes spells cheaper, played as a plain spell",
+    ),
+    (
+        "Many Children",
+        "Enchantment",
+        3,
+        "Creature spells you cast gain offspring {2} as you cast them.",
+        "",
     ),
     (
         "Five Suns",

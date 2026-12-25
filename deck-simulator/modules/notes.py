@@ -46,14 +46,6 @@ COST_REDUCER = re.compile(
 OWN_COST = re.compile(r"^\s*this\b|\bthis spell costs\b")
 
 
-GIVES_DISCOUNT = re.compile(
-    r"\bspells you cast have (?:affinity|convoke|improvise)\b"
-    r"|\bpay \w+ life rather than pay that mana\b"
-    # Jodah, Archmage Eternal's five colors, for any spell.
-    r"|\brather than pay the mana cost for spells you cast\b"
-)
-
-
 # Tokens someone else gets: "Its controller creates two Treasure tokens" (An
 # Offer You Can't Refuse), "Target opponent creates". Not "that player", who
 # can be you.
@@ -447,6 +439,13 @@ FINDS_NAMED = re.compile(
     r"[^\n]*?\bput that card into your hand\b",
     re.I,
 )
+# "Search your library for three cards and reveal them. Target opponent chooses
+# one. Put that card into your hand" (Intuition, Gifts Ungiven).
+THEY_PICK = re.compile(
+    r"\bsearch your library for [^.\n]*\bcards\b[^\n]*?\bopponent chooses\b"
+    r"[^\n]*?\binto your hand\b",
+    re.I,
+)
 
 
 # "Search your library for an artifact card, reveal it, put it into your hand"
@@ -475,6 +474,8 @@ def _finds_card(card: Card, kind: str) -> str:
         # With no opponents, Land Tax finds nothing in the sims either.
         if found and "opponent" not in stages.condition(sentence):
             return f"finds you {found[1]}{UNPLAYED}"
+    if THEY_PICK.search(text):
+        return f"finds you cards an opponent picks from{UNPLAYED}"
     if found := FINDS_NAMED.search(text):
         return f"finds you {found[1]}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text):
@@ -737,25 +738,63 @@ def _one_shot_mana(text: str, front_type: str) -> str:
     return ""
 
 
+# Keywords that let a card cost less than its mana value, which the sims
+# don't play.
+DISCOUNTS = ("Affinity", "Convoke", "Improvise", "Delve")
+
+
+# The keywords that give a card a second price (see SECOND_PRICE), for the
+# cards that leave their reminder text out (Quantum
+# Riddler, Solitude), or don't name it there ("You may cast this card converted
+# for {2}{R}", Slicer, Hired Muscle). tests/check.py second-prices finds one
+# that's missing.
+SECOND_PRICES = (
+    "bestow",
+    "blitz",
+    "cleave",
+    "dash",
+    "evoke",
+    "freerunning",
+    "impending",
+    "miracle",
+    "more than meets the eye",
+    "mutate",
+    "overload",
+    "prowl",
+    "spectacle",
+    "surge",
+    "warp",
+)
+
+
+# "Assassin spells you cast have freerunning {B}{B}" (Ezio Auditore da
+# Firenze), "nonland cards in your hand have miracle {0}" (Molecule Man).
+# Emerge, ninjutsu and undaunted are no second price of the card's own, but
+# they do get the others out for less.
+GIVES_DISCOUNT = re.compile(
+    r"\b(?:spells? you cast\b[^.\n]*|cards? in your hand) (?:has|have|gains?) "
+    rf"(?:{'|'.join((*DISCOUNTS, *SECOND_PRICES))}|emerge|ninjutsu|undaunted)\b"
+    r"|\bpay \w+ life rather than pay that mana\b"
+    # Jodah, Archmage Eternal's five colors, for any spell.
+    r"|\brather than pay the mana cost for spells you cast\b",
+    re.I,
+)
+
+
 def makes_cheaper(text: str) -> bool:
     """Says whether a card's text makes other spells cost less.
 
     "This spell costs {1} less" (Embercleave), or "If ..., this spell costs
     {6} less" (Avatar of Might), is just its own cost (see own_discount).
-    Spells that gain affinity, convoke or improvise (Witherbloom, the
-    Balancer; Fallaji Wayfarer) and life paid for mana (K'rrik, Son of
-    Yawgmoth) count.
+    Spells that gain a cheaper way to be cast (Witherbloom, the Balancer's
+    affinity; Ezio Auditore da Firenze's freerunning) and life paid for mana
+    (K'rrik, Son of Yawgmoth) count.
     """
     return bool(GIVES_DISCOUNT.search(text)) or any(
         COST_REDUCER.search(sentence)
         for sentence in cardtext.sentences(text)
         if not OWN_COST.search(sentence)
     )
-
-
-# Keywords that let a card cost less than its mana value, which the sims
-# don't play.
-DISCOUNTS = ("Affinity", "Convoke", "Improvise", "Delve")
 
 
 # "This spell costs {X} less to cast, where X is the total power of creatures
@@ -807,29 +846,6 @@ def keyword_discount(card: Card) -> str:
 # the graveyard (flashback).
 SECOND_PRICE = re.compile(
     r"\([^)]*\bcast this\b(?![^.)]*\bgraveyard\b)[^.)]* for its (\w+) cost\b"
-)
-
-
-# Those keywords, for the cards that leave their reminder text out (Quantum
-# Riddler, Solitude), or don't name it there ("You may cast this card converted
-# for {2}{R}", Slicer, Hired Muscle). tests/check.py second-prices finds one
-# that's missing.
-SECOND_PRICES = (
-    "bestow",
-    "blitz",
-    "cleave",
-    "dash",
-    "evoke",
-    "freerunning",
-    "impending",
-    "miracle",
-    "more than meets the eye",
-    "mutate",
-    "overload",
-    "prowl",
-    "spectacle",
-    "surge",
-    "warp",
 )
 
 
