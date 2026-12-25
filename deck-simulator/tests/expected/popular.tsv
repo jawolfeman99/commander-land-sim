@@ -450,7 +450,7 @@ Deathreap Ritual	engine	costs 4, played as a 3-mana card that draws an extra car
 Deathrite Shaman	spell	makes mana in a way the sims don't play, played as a plain spell		
 Decanter of Endless Water	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Deceptive Landscape	land tapped fetch			WBG
-Decorum Dissertation	draw2	costs 5, played as a 2-mana spell that draws two		
+Decorum Dissertation	draw2	can be cast again for free, which the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 Dedicated Commons	land			WR
 Deep Analysis	draw2	costs 4, played as a 2-mana spell that draws two		
 Defense of the Heart	spell	can get cards into play for free, but only if an opponent controls three or more creatures, which the sims don't play, played as a plain spell		
@@ -596,6 +596,7 @@ Enter the Enigma	cantrip
 Enthusiastic Mechanaut	spell	makes spells cheaper, played as a plain spell		
 Entish Restoration	cultivate			
 Entomb	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell		
+Ephemerate	spell	can be cast again for free, which the sims don't play, played as a plain spell		
 Eroded Canyon	land tapped			UR
 Escape Tunnel	land tapped fetch			WUBRG
 Escape to the Wilds	draw3	plays extra lands, which the sims don't, and costs 5, played as a 4-mana spell that draws three		
@@ -757,6 +758,7 @@ Genesis Ultimatum	spell	can get cards into play for free, which the sims don't p
 Genesis Wave	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Geothermal Bog	land tapped			BR
 Geothermal Crevice	land tapped	land that makes 2 or more mana, played as 1 mana		BRG
+Germination Practicum	spell	can be cast again for free, which the sims don't play, played as a plain spell		
 Ghalta and Mavren	spell		commander	
 Ghalta the Unstoppable	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	
 Ghalta, Primal Hunger	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander	

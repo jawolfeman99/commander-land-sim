@@ -331,6 +331,10 @@ CASTS_AGAIN = re.compile(
     r"(?:flashback|escape|unearth|retrace|jump-start|disturb|encore|embalm"
     r"|harmonize|mayhem)\b"
 )
+# Casts itself again for nothing: next turn (Staggershock), each time a
+# creature of yours connects (Stolen Identity) or every turn (Echocasting
+# Symposium). The rest is in reminder text, so the keyword is a line's all.
+CASTS_ITSELF = re.compile(r"^(?:rebound|cipher|paradigm)$", re.M)
 # "Each player discards their hand, then draws seven cards" (Wheel of
 # Fortune): not card draw, since the hand it throws away can be as big. Wheel
 # and Deal's is your opponents' hands.
@@ -355,6 +359,9 @@ def _more_cards(text: str) -> str:
         return GRAVEYARD_CARDS
     if DRAWS_DOUBLE.search(text):
         return f"draws more each time you draw{UNPLAYED}"
+    # Whispering Madness's new hand has a note of its own.
+    if CASTS_ITSELF.search(text) and not NEW_HAND.search(text):
+        return f"can be cast again for free{UNPLAYED}"
     return ""
 
 
@@ -1265,6 +1272,9 @@ FREE_SPELLS = re.compile(
     # Joins Up, Lilah, Undefeated Slickshot).
     r"|\bexile (?:a nonland card|that spell) [^.]*\. if you do, it becomes "
     r"plotted\b"
+    # Your spells are cast a second time (Cast Through Time, Narset
+    # Transcendent).
+    r"|\b(?:spells you [^.]*\bhave|(?:it|that spell) gains) rebound\b"
     # You're one of "each player" (Hypergenesis, Show and Tell).
     r"|\beach player (?:may )?puts? [^.]*\b(?:creature|permanent)\b[^.]*"
     r"\bcards? from their hand onto the battlefield"

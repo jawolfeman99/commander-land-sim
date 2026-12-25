@@ -1321,6 +1321,22 @@ NOTE_CASES = [
         "cost is equal to its mana cost.",
         "can play cards from your graveyard",
     ),
+    # Rebound and the like cast a spell a second time.
+    (
+        "Shock Again",
+        "Instant",
+        4,
+        "This spell deals 2 damage to any target.\nRebound (If you cast this "
+        "spell from your hand, exile it as it resolves.)",
+        "can be cast again for free, which the sims don't play",
+    ),
+    (
+        "Cast in Time",
+        "Enchantment",
+        7,
+        "Instant and sorcery spells you control have rebound.",
+        "can get cards into play for free",
+    ),
     # A plotted card is free later (Kellan Joins Up).
     (
         "Plotting Along",
