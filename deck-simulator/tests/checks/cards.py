@@ -1724,6 +1724,15 @@ NOTE_CASES = [
         "",
     ),
     (
+        "Transwarp Hut",
+        "Artifact — Spacecraft",
+        3,
+        "When this Spacecraft enters, mill five cards. You may put up to two "
+        "artifact cards from among them into your hand.",
+        "may find you artifact cards, which the sims don't play, played as a "
+        "plain spell",
+    ),
+    (
         "Borg Alcove",
         "Enchantment",
         8,

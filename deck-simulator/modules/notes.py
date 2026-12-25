@@ -439,9 +439,15 @@ def _new_hand(card: Card, kind: str) -> str:
 # "Look at the top four cards of your library. You may reveal an artifact card
 # from among them and put it into your hand" (Casey Jones, Jury-Rig Justiciar):
 # not card draw, since there may be none.
+# "Mill five cards" looks through them too (Transwarp Hub).
+_LOOKS_THROUGH = (
+    r"\b(?:(?:look at|reveal) the top [^.\n]*\bcards of your library"
+    r"|mill \w+ cards)\b[^\n]*?"
+)
 MAY_FIND_CARD = re.compile(
-    r"\b(?:look at|reveal) the top [^.\n]*\bcards of your library\b[^\n]*?"
-    r"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) from among them\b"
+    rf"{_LOOKS_THROUGH}"
+    r"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) from among "
+    r"(?:them|the milled cards)\b"
     r"[^\n]*?\binto your hand\b",
     re.I,
 )
@@ -449,10 +455,11 @@ MAY_FIND_CARD = re.compile(
 # all Goblin cards revealed this way into your hand", Lead the Stampede's
 # "reveal any number of creature cards from among them".
 MAY_FIND_SOME = re.compile(
-    r"\b(?:look at|reveal) the top [^.\n]*\bcards of your library\b[^\n]*?"
+    rf"{_LOOKS_THROUGH}"
     r"\b(?:reveal|put) (?:all|any number of|up to \w+) "
     r"([^.\n]*?\bcards)(?: of the chosen type)?"
-    r"(?: from among them| revealed this way)\b[^\n]*?\binto your hand\b",
+    r"(?: from among (?:them|the milled cards)| revealed this way)\b"
+    r"[^\n]*?\binto your hand\b",
     re.I,
 )
 # "Choose a card name. ... reveal cards from the top of your library until you

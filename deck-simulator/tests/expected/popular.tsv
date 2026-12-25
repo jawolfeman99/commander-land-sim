@@ -2110,7 +2110,7 @@ Thran Dynamo	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1
 Thran Portal	land			WUBRG
 Thran Quarry	land			WUBRG
 Thran Turbine	spell	makes mana in a way the sims don't play, played as a plain spell		
-Thranduil, Sindarin Liege // Silvan Rally	spell		commander	
+Thranduil, Sindarin Liege // Silvan Rally	spell	may find you land cards, which the sims don't play, played as a plain spell	commander	
 Three Tree City	land	land that makes more mana as the game goes on, played as 1 mana		WUBRG
 Three Visits	growth			
 Thrill of Possibility	draw2			
