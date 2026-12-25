@@ -37,6 +37,7 @@ FIELDS = (
     "layout",
     "power",
     "produced_mana",
+    "keywords",
 )
 # The line of a plain spell that can't be a commander (left out of files).
 PLAIN = "spell\t\t\t"

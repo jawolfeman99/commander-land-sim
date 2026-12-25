@@ -9,6 +9,10 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [
+   "Support",
+   "Go for the Goal!"
+  ],
   "layout": "normal",
   "mana_cost": "{X}{U}",
   "name": "Blitzball Stadium",
@@ -27,6 +31,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{U}{U}",
   "name": "Consuming Tide",
@@ -45,6 +50,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{G}",
   "name": "Spry and Mighty",
@@ -62,6 +68,9 @@
     "power": null,
     "type_line": "Instant"
    }
+  ],
+  "keywords": [
+   "Spree"
   ],
   "layout": "normal",
   "mana_cost": "{G}",

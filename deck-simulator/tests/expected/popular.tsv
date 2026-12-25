@@ -315,6 +315,7 @@ Charmed Pendant	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1
 Chatterfang, Squirrel General	spell		commander	
 Chocobo Camp	land			G
 Choked Estuary	land			UB
+Chord of Calling	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Chromatic Lantern	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Chromatic Orrery	engine	makes mana in a way the sims don't play, and costs 7, played as a 3-mana card that draws an extra card every turn		
 Chrome Mox	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
@@ -328,9 +329,11 @@ Citadel Gate	land tapped			WUBRG
 City of Brass	land			WUBRG
 City of Shadows	land	land that makes more mana as the game goes on, played as 1 mana		C
 City of Traitors	land	land that makes 2 or more mana, played as 1 mana		C
+City on Fire	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Class-F Shuttlecraft	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Clearwater Pathway // Murkwater Pathway	land			UB
 Cleric Class	spell	brings cards back from the graveyard, but only at level 3, which the sims don't play, played as a plain spell		
+Clever Concealment	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Cliffgate	land tapped			WUBRG
 Clifftop Retreat	land			WR
 Clive's Hideaway	land			C
@@ -464,7 +467,7 @@ Detection Tower	land			C
 Devoted Druid	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Diamond City	land			C
 Diamond Pick-Axe	spell	makes Treasure, played as a plain spell		
-Dig Through Time	draw2	costs 8, played as a 2-mana spell that draws two		
+Dig Through Time	draw2	can cost less than its mana value (delve), which the sims don't play, played as card draw only		
 Dihada, Binder of Wills	spell	makes Treasure, played as a plain spell	commander	
 Dimension X	land tapped			WR
 Dimir Aqueduct	land tapped	land that makes 2 or more mana, played as 1 mana		UB
@@ -561,7 +564,7 @@ Emeria, the Sky Ruin	land tapped			W
 Emet-Selch of the Third Seat	spell	makes spells cheaper, played as a plain spell	commander	
 Emiel the Blessed	spell		commander	
 Empowered Autogenerator	spell	makes mana in a way the sims don't play, played as a plain spell		
-Emry, Lurker of the Loch	spell		commander	
+Emry, Lurker of the Loch	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell	commander	
 Enchantress's Presence	engine				you cast an enchantment spell
 Encroaching Wastes	land			C
 Endless Sands	land			C
@@ -825,7 +828,7 @@ Hallowed Fountain	land			WU
 Hammerheim	land			R
 Hanweir Battlements	land			C
 Harmonize	draw3			
-Harmonized Crescendo	draw3	costs 6, played as a 4-mana spell that draws three			how many it counts ("a card for each permanent you control of that type")
+Harmonized Crescendo	draw3	can cost less than its mana value (convoke), which the sims don't play, played as card draw only			how many it counts ("a card for each permanent you control of that type")
 Harrow	growth	costs 3, played as a 2-mana spell that finds a land		
 Hashep Oasis	land			G
 Haunted Fengraf	land			C
@@ -887,6 +890,7 @@ Horizon of Progress	land			WUBRG
 Horn of Ramos	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Hostile Desert	land			C
 Hostile Hostel // Creeping Inn	land			C
+Hour of Reckoning	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Hourglass of the Lost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Howltooth Hollow	land tapped			B
 Hugh, First of Many	spell		commander	
@@ -985,6 +989,7 @@ Kaleidostone	cantrip	costs 2, played as a 1-mana spell that draws a card
 Kambal, Consul of Allocation	spell		commander	
 Kambal, Profiteering Mayor	spell		commander	
 Kami of Whispered Hopes	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
+Kappa Cannoneer	spell	can cost less than its mana value (improvise), which the sims don't play, played as a plain spell		
 Kardur, Doomscourge	spell		commander	
 Karlach, Fury of Avernus	spell		commander chooses background	
 Karmic Guide	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
@@ -1066,6 +1071,7 @@ Lazotep Quarry	land			WUBRG
 Leechridden Swamp	land tapped			B
 Legion Leadership // Legion Stronghold	land tapped			WR
 Lessons from Life	growth	costs 4, played as a 2-mana spell that finds a land		
+Lethal Scheme	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Letter of Acceptance	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Library	land tapped			UR
 Liesa, Forgotten Archangel	spell		commander	
@@ -1140,6 +1146,7 @@ Mangara, the Diplomat	engine	costs 4, played as a 3-mana card that draws an extr
 Manor Gate	land tapped			WUBRG
 Mantle of the Ancients	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Marble Diamond	rock			
+March of the Multitudes	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Mardu Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Mariposa Military Base	land			C
 Marisi, Breaker of the Coil	spell		commander	
@@ -1328,6 +1335,7 @@ Oran-Rief, the Vastwood	land tapped			G
 Orazca Relic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Orb of Dragonkind	spell	makes mana in a way the sims don't play, played as a plain spell		
 Orcish Lumberjack	spell	makes mana in a way the sims don't play, played as a plain spell		
+Organic Extinction	spell	can cost less than its mana value (improvise), which the sims don't play, played as a plain spell		
 Orion	land tapped			RG
 Ornithopter of Paradise	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Orzhov Basilica	land tapped	land that makes 2 or more mana, played as 1 mana		WB
@@ -2020,9 +2028,9 @@ Thorin Oakenshield	spell		commander
 Thornglint Bridge	land tapped			WG
 Thornspire Verge	land			RG
 Thornwood Falls	land tapped			UG
-Thought Monitor	value	costs 7, played as a 2-mana creature that draws a card		
+Thought Monitor	value	can cost less than its mana value (affinity), which the sims don't play, played as card draw only		
 Thought Vessel	rock			
-Thoughtcast	draw2	costs 5, played as a 2-mana spell that draws two		
+Thoughtcast	draw2	can cost less than its mana value (affinity), which the sims don't play, played as card draw only		
 Thrakkus the Butcher	spell		commander	
 Thran Dynamo	rock	costs 4 and adds 3, played as a 2-mana rock that adds 1		
 Thran Portal	land			WUBRG
@@ -2083,7 +2091,7 @@ Tranquil Landscape	land tapped fetch			WUG
 Tranquil Thicket	land tapped			G
 Transformative Commons	land			UG
 Transguild Promenade	land tapped			WUBRG
-Treasure Cruise	draw3	costs 8, played as a 4-mana spell that draws three		
+Treasure Cruise	draw3	can cost less than its mana value (delve), which the sims don't play, played as card draw only		
 Treasure Vault	land			C
 Tree of Tales	land			G
 Treetop Village	land tapped			G
@@ -2242,6 +2250,7 @@ Weftstalker Ardent	spell	can be cast for 1 mana (warp), which the sims don't pla
 Welcoming Vampire	engine				one or more other creatures you control with power 2 or less enter
 Westvale Abbey // Ormendahl, Profane Prince	land			C
 Whip of Erebos	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
+Whir of Invention	spell	can cost less than its mana value (improvise), which the sims don't play, played as a plain spell		
 Whirlwind of Thought	engine	costs 4, played as a 3-mana card that draws an extra card every turn			you cast a noncreature spell
 White Auracite	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 White Lotus Hideout	land			WUBRG

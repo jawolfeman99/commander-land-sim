@@ -9,6 +9,7 @@
     "type_line": "Creature — Goblin Guest"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "\"Name Sticker\" Goblin",
@@ -29,6 +30,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}",
   "name": "70,000 Light-Years from Home",
@@ -47,6 +49,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{B}",
   "name": "A Good Day to Die",
@@ -64,6 +67,9 @@
     "power": null,
     "type_line": "Instant"
    }
+  ],
+  "keywords": [
+   "Casualty"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
@@ -83,6 +89,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "A.I.M. Labs",
@@ -104,6 +111,13 @@
     "type_line": "Creature — Human Scientist Villain"
    }
   ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling",
+   "Connive"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "A.I.M. Scientists",
@@ -122,6 +136,7 @@
     "type_line": "Legendary Creature — Human Avatar Ally"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}{W}{U}",
   "name": "Aang and Katara",
@@ -139,6 +154,9 @@
     "power": null,
     "type_line": "Sorcery — Lesson"
    }
+  ],
+  "keywords": [
+   "Kicker"
   ],
   "layout": "normal",
   "mana_cost": "{2}",
@@ -164,6 +182,15 @@
     "type_line": "Legendary Creature — Avatar Spirit Ally"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Reach",
+   "Airbend",
+   "Transform",
+   "Trample",
+   "Flash",
+   "Waterbend"
+  ],
   "layout": "transform",
   "mana_cost": "{1}{W}{U}",
   "name": "Aang, Swift Savior // Aang and La, Ocean's Fury",
@@ -182,6 +209,7 @@
     "type_line": "Instant — Lesson"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U/R}",
   "name": "Abandon Attachments",
@@ -200,6 +228,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Abandoned Air Temple",
@@ -220,6 +249,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Abandoned Campground",
@@ -241,6 +271,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Abandoned Outpost",
@@ -265,6 +296,9 @@
     "type_line": "Creature — Human Monk"
    }
   ],
+  "keywords": [
+   "Prowess"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
   "name": "Abbot of Keral Keep",
@@ -282,6 +316,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Human Survivor"
    }
+  ],
+  "keywords": [
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}",
@@ -301,6 +338,9 @@
     "type_line": "Legendary Creature — Human Warrior"
    }
   ],
+  "keywords": [
+   "Choose a background"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{W}",
   "name": "Abdel Adrian, Gorion's Ward",
@@ -318,6 +358,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}{U}",
@@ -343,6 +386,11 @@
     "type_line": "Creature — Insect Horror"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Transform",
+   "Mill"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{U}",
   "name": "Aberrant Researcher // Perfected Form",
@@ -361,6 +409,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{B}{B}",
   "name": "Aberrant Return",
@@ -385,6 +434,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{1}{W}{B} // {1}{W/B}",
   "name": "Abigale, Poet Laureate // Heroic Stanza",
@@ -402,6 +455,10 @@
     "power": "3",
     "type_line": "Creature — Horror"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Morph"
   ],
   "layout": "normal",
   "mana_cost": "{3}{B}{G}{U}",
@@ -421,6 +478,7 @@
     "type_line": "Land — Desert"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Abraded Bluffs",
@@ -442,6 +500,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Abstergo Entertainment",
@@ -467,6 +526,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Devoid"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Abstruse Interference",
@@ -486,6 +548,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{G}",
@@ -511,6 +576,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Abzan Banner",
@@ -533,6 +599,7 @@
     "type_line": "Creature — Dog Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Abzan Beastmaster",
@@ -551,6 +618,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{W}{B}{G}",
   "name": "Abzan Charm",
@@ -569,6 +637,7 @@
     "type_line": "Creature — Dog Cleric"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{B}",
   "name": "Abzan Devotee",
@@ -591,6 +660,7 @@
     "type_line": "Creature — Human Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{U}{U}",
   "name": "Academy Loremaster",
@@ -608,6 +678,10 @@
     "power": "1",
     "type_line": "Artifact Creature — Assembly-Worker"
    }
+  ],
+  "keywords": [
+   "Treasure",
+   "Food"
   ],
   "layout": "normal",
   "mana_cost": "{3}",
@@ -627,6 +701,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Academy Ruins",
@@ -647,6 +722,7 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Accomplished Alchemist",
@@ -671,6 +747,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Accumulated Knowledge",
@@ -695,6 +772,10 @@
     "type_line": "Enchantment — Aura Curse"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Enchant"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{B}",
   "name": "Accursed Witch // Infectious Curse",
@@ -712,6 +793,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Rebel"
    }
+  ],
+  "keywords": [
+   "Nitro-9",
+   "Fight",
+   "Doctor's companion"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -737,6 +823,11 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{B}{B}",
   "name": "Aclazotz, Deepest Betrayal // Temple of the Dead",
@@ -757,6 +848,7 @@
     "type_line": "Legendary Enchantment — Background"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Acolyte of Bahamut",
@@ -775,6 +867,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Act on Impulse",
@@ -793,6 +886,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{B}{B}",
   "name": "Ad Nauseam",
@@ -810,6 +904,9 @@
     "power": null,
     "type_line": "Land — Planet"
    }
+  ],
+  "keywords": [
+   "Station"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -831,6 +928,7 @@
     "type_line": "Creature — Unicorn"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}{W}",
   "name": "Adarkar Unicorn",
@@ -852,6 +950,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Adarkar Wastes",
@@ -874,6 +973,9 @@
     "type_line": "Legendary Creature — Human Pirate"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}{B}{R}",
   "name": "Admiral Brass, Unsinkable",
@@ -892,6 +994,11 @@
     "type_line": "Legendary Artifact — Vehicle"
    }
   ],
+  "keywords": [
+   "Landwalk",
+   "Crew",
+   "Islandwalk"
+  ],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Adrestia",
@@ -909,6 +1016,9 @@
     "power": null,
     "type_line": "Enchantment — Class"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "class",
   "mana_cost": "{3}{R}",
@@ -934,6 +1044,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{2}{B} // {B}",
   "name": "Adventurous Eater // Have a Bite",
@@ -951,6 +1064,9 @@
     "power": "*",
     "type_line": "Creature — Avatar"
    }
+  ],
+  "keywords": [
+   "Suspend"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
@@ -970,6 +1086,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Convoke"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{W}",
   "name": "Aerial Boost",
@@ -987,6 +1106,9 @@
     "power": "5",
     "type_line": "Legendary Creature — Serpent"
    }
+  ],
+  "keywords": [
+   "Landfall"
   ],
   "layout": "normal",
   "mana_cost": "{4}{G}{U}",
@@ -1006,6 +1128,7 @@
     "type_line": "Creature — Human Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Aether Channeler",
@@ -1024,6 +1147,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Delve"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{B}{B}{B}",
   "name": "Afterlife from the Loam",
@@ -1041,6 +1167,9 @@
     "power": "1",
     "type_line": "Creature — Elf Detective"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -1066,6 +1195,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{X}{B}{B}{B}",
   "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -1086,6 +1216,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{4}{B}",
   "name": "Age of Ultron",
@@ -1104,6 +1235,7 @@
     "type_line": "Creature — Human Rogue"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{U}{U}",
   "name": "Agent of Treachery",
@@ -1122,6 +1254,7 @@
     "type_line": "Legendary Enchantment — Background"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Agent of the Iron Throne",
@@ -1140,6 +1273,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{R}",
   "name": "Aggressive Mining",
@@ -1158,6 +1292,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Agna Qel'a",
@@ -1178,6 +1313,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Airship Engine Room",
@@ -1199,6 +1335,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{W}",
   "name": "Ajani's Response",
@@ -1216,6 +1353,11 @@
     "power": "0",
     "type_line": "Legendary Creature — Kor Soldier Ally"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "First strike",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{R}{W}",
@@ -1241,6 +1383,10 @@
     "type_line": "Legendary Creature — Goblin Shaman"
    }
   ],
+  "keywords": [
+   "Protection",
+   "Haste"
+  ],
   "layout": "flip",
   "mana_cost": "{3}{R}",
   "name": "Akki Lavarunner // Tok-Tok, Volcano Born",
@@ -1259,6 +1405,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Akoum Refuge",
@@ -1286,6 +1433,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{5}{R}",
   "name": "Akoum Warrior // Akoum Teeth",
@@ -1306,6 +1456,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{10}",
   "name": "Aladdin's Lamp",
@@ -1324,6 +1475,7 @@
     "type_line": "Creature — Otter Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{R}",
   "name": "Alania's Pathmaker",
@@ -1342,6 +1494,7 @@
     "type_line": "Legendary Creature — Human Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "Alaundo the Seer",
@@ -1359,6 +1512,9 @@
     "power": null,
     "type_line": "Enchantment — Class"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "class",
   "mana_cost": "{3}{R}",
@@ -1384,6 +1540,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Alchemist's Vial",
@@ -1401,6 +1558,10 @@
     "power": "4",
     "type_line": "Legendary Creature — Human Scout"
    }
+  ],
+  "keywords": [
+   "First strike",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
@@ -1422,6 +1583,10 @@
     "type_line": "Legendary Creature — Human Artificer"
    }
   ],
+  "keywords": [
+   "Sense the Good",
+   "Treasure"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
   "name": "Alicia Masters, Skilled Sculptor",
@@ -1439,6 +1604,12 @@
     "power": "3",
     "type_line": "Legendary Creature — Elf Wizard"
    }
+  ],
+  "keywords": [
+   "Dualcast",
+   "Partner with",
+   "First strike",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}",
@@ -1464,6 +1635,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Fuse"
+  ],
   "layout": "split",
   "mana_cost": "{3}{G} // {W}",
   "name": "Alive // Well",
@@ -1481,6 +1655,9 @@
     "power": null,
     "type_line": "Instant"
    }
+  ],
+  "keywords": [
+   "Affinity"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -1500,6 +1677,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{W}",
   "name": "Alms",
@@ -1518,6 +1696,7 @@
     "type_line": "Legendary Creature — Human Cleric"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U}{B}",
   "name": "Alpharael, Dreaming Acolyte",
@@ -1535,6 +1714,12 @@
     "power": "2",
     "type_line": "Legendary Creature — Elf Wizard"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Vigilance",
+   "Eukrasia",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
@@ -1554,6 +1739,7 @@
     "type_line": "Snow Creature — Human Scout"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Alpine Guide",
@@ -1578,6 +1764,10 @@
     "type_line": "Legendary Creature — Bird"
    }
   ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{3}{U}{U}",
   "name": "Alrund, God of the Cosmos // Hakka, Whispering Raven",
@@ -1595,6 +1785,9 @@
     "power": "9",
     "type_line": "Legendary Creature — Insect Beast"
    }
+  ],
+  "keywords": [
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{5}{G}{G}",
@@ -1620,6 +1813,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{1}{B} // {2}{B}",
   "name": "Altar of Bhaal // Bone Offering",
@@ -1644,6 +1838,11 @@
     "type_line": "Creature — Skeleton Horror"
    }
   ],
+  "keywords": [
+   "Craft",
+   "Transform",
+   "Mill"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{B}",
   "name": "Altar of the Wretched // Wretched Bonemass",
@@ -1662,6 +1861,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{B}",
   "name": "Altar's Reap",
@@ -1679,6 +1879,10 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Advisor"
    }
+  ],
+  "keywords": [
+   "Affinity",
+   "Landfall"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -1698,6 +1902,9 @@
     "type_line": "Legendary Creature — Dragon"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{G}{W}{U}",
   "name": "Amareth, the Lustrous",
@@ -1716,6 +1923,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Amass the Components",
@@ -1740,6 +1948,10 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
   "layout": "adventure",
   "mana_cost": "{4}{R}{R} // {4}{R}",
   "name": "Amethyst Dragon // Explosive Crystal",
@@ -1758,6 +1970,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{6}{U}{U}",
   "name": "Aminatou's Augury",
@@ -1775,6 +1988,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Human"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Doctor's companion"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
@@ -1794,6 +2012,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "An-Havva Township",
@@ -1817,6 +2036,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{U}{U}{U}",
   "name": "Ancestral Memories",
@@ -1835,6 +2055,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ancient Amphitheater",
@@ -1856,6 +2077,7 @@
     "type_line": "Enchantment Creature — Horror"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{B}{B}",
   "name": "Ancient Cellarspawn",
@@ -1874,6 +2096,7 @@
     "type_line": "Artifact Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ancient Den",
@@ -1894,6 +2117,9 @@
     "type_line": "Creature — Elder Dragon"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{U}{U}",
   "name": "Ancient Silver Dragon",
@@ -1912,6 +2138,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ancient Spring",
@@ -1934,6 +2161,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ancient Tomb",
@@ -1954,6 +2182,7 @@
     "type_line": "Creature — Human Citizen"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Animal Attendant",
@@ -1978,6 +2207,9 @@
     "type_line": "Legendary Creature — Elemental"
    }
   ],
+  "keywords": [
+   "Protection"
+  ],
   "layout": "normal",
   "mana_cost": "{G}{U}{R}",
   "name": "Animar, Soul of Elements",
@@ -1995,6 +2227,10 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Detective"
    }
+  ],
+  "keywords": [
+   "Investigate",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
@@ -2014,6 +2250,7 @@
     "type_line": "Creature — Human Artificer"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}",
   "name": "Arbalest Engineers",
@@ -2034,6 +2271,9 @@
     "type_line": "Creature — Demon"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{B}{B}",
   "name": "Arbiter of Woe",
@@ -2052,6 +2292,7 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}",
   "name": "Arbor Elf",
@@ -2069,6 +2310,9 @@
     "power": "0",
     "type_line": "Creature — Sloth Beast"
    }
+  ],
+  "keywords": [
+   "Reach"
   ],
   "layout": "normal",
   "mana_cost": "{G}",
@@ -2088,6 +2332,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{U}{U}",
   "name": "Arcane Endeavor",
@@ -2105,6 +2350,9 @@
     "power": "4",
     "type_line": "Artifact Creature — Wizard"
    }
+  ],
+  "keywords": [
+   "Prototype"
   ],
   "layout": "prototype",
   "mana_cost": "{7}",
@@ -2124,6 +2372,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Arcane Sanctum",
@@ -2146,6 +2395,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Arcane Signet",
@@ -2170,6 +2420,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{G}{G}",
   "name": "Archdruid's Charm",
@@ -2187,6 +2438,9 @@
     "power": "7",
     "type_line": "Creature — Leviathan"
    }
+  ],
+  "keywords": [
+   "Mutate"
   ],
   "layout": "mutate",
   "mana_cost": "{5}{U}{U}",
@@ -2206,6 +2460,7 @@
     "type_line": "Creature — Giant Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
   "name": "Archmage of Runes",
@@ -2224,6 +2479,7 @@
     "type_line": "Snow Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Arctic Flats",
@@ -2245,6 +2501,9 @@
     "type_line": "Creature — Wolf"
    }
   ],
+  "keywords": [
+   "Cumulative upkeep"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{G}{G}",
   "name": "Arctic Wolves",
@@ -2263,6 +2522,7 @@
     "type_line": "Snow Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{S}",
   "name": "Arcum's Astrolabe",
@@ -2287,6 +2547,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Exert"
+  ],
   "layout": "normal",
   "mana_cost": "",
   "name": "Arena of Glory",
@@ -2306,6 +2569,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "meld",
   "mana_cost": "",
@@ -2333,6 +2599,9 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{1}{B}",
   "name": "Arguel's Blood Fast // Temple of Aclazotz",
@@ -2352,6 +2621,9 @@
     "power": null,
     "type_line": "Land — Desert"
    }
+  ],
+  "keywords": [
+   "Surveil"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -2373,6 +2645,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Arid Mesa",
@@ -2391,6 +2664,7 @@
     "type_line": "Legendary Creature — Kraken"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "Arixmethes, Slumbering Isle",
@@ -2412,6 +2686,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{2}{U}{R}",
   "name": "Armor Wars",
@@ -2429,6 +2704,9 @@
     "power": null,
     "type_line": "Enchantment — Saga"
    }
+  ],
+  "keywords": [
+   "Fight"
   ],
   "layout": "saga",
   "mana_cost": "{R}{G}",
@@ -2450,6 +2728,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{1}{R}",
   "name": "Artist's Talent",
@@ -2468,6 +2747,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{1}{W}{B}",
   "name": "Ascent of the Worthy",
@@ -2485,6 +2765,9 @@
     "power": null,
     "type_line": "Legendary Planeswalker — Ashiok"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{4}{U}{B}",
@@ -2504,6 +2787,9 @@
     "type_line": "Kindred Instant — Elemental"
    }
   ],
+  "keywords": [
+   "Treasure"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{R}",
   "name": "Ashling's Command",
@@ -2521,6 +2807,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Elemental Shaman"
    }
+  ],
+  "keywords": [
+   "Magecraft"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}{R}",
@@ -2542,6 +2831,9 @@
     "type_line": "Legendary Creature — Human Artificer"
    }
   ],
+  "keywords": [
+   "Deathtouch"
+  ],
   "layout": "normal",
   "mana_cost": "{B}",
   "name": "Ashnod, Flesh Mechanist",
@@ -2560,6 +2852,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{X}{X}{X}",
   "name": "Astral Cornucopia",
@@ -2584,6 +2877,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{R}{G}",
   "name": "Atarka's Command",
@@ -2601,6 +2895,10 @@
     "power": "2",
     "type_line": "Legendary Creature — God Archer"
    }
+  ],
+  "keywords": [
+   "Reach",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}{R}",
@@ -2626,6 +2924,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{1}{G}{G}",
   "name": "Augmenter Pugilist // Echoing Equation",
@@ -2644,6 +2945,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Auntie's Hovel",
@@ -2665,6 +2967,11 @@
     "type_line": "Legendary Creature — Angel"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Haste"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{R}{W}",
   "name": "Aurelia, the Law Above",
@@ -2683,6 +2990,7 @@
     "type_line": "Creature — Human Monk"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}",
   "name": "Avacyn's Pilgrim",
@@ -2709,6 +3017,11 @@
     "type_line": "Legendary Creature — Avatar Ally"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Transform",
+   "Firebending"
+  ],
   "layout": "transform",
   "mana_cost": "{R}{G}{W}{U}",
   "name": "Avatar Aang // Aang, Master of Elements",
@@ -2727,6 +3040,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Avengers Hangar",
@@ -2748,6 +3062,9 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [
+   "Treasure"
+  ],
   "layout": "saga",
   "mana_cost": "{2}{B}{R}",
   "name": "Avengers: Under Siege",
@@ -2766,6 +3083,7 @@
     "type_line": "Legendary Creature — Elemental Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{U}{R}",
   "name": "Averna, the Chaos Bloom",
@@ -2783,6 +3101,9 @@
     "power": null,
     "type_line": "Enchantment — Saga"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "saga",
   "mana_cost": "{B}{G}{U}",
@@ -2802,6 +3123,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Aysen Abbey",
@@ -2825,6 +3147,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Azorius Chancery",
@@ -2852,6 +3175,9 @@
     "type_line": "Enchantment Creature — Human Monk"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{1}{G}",
   "name": "Azusa's Many Journeys // Likeness of the Seeker",
@@ -2870,6 +3196,7 @@
     "type_line": "Legendary Creature — Human Monk"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Azusa, Lost but Seeking",
@@ -2887,6 +3214,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Earthbend"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -2908,6 +3238,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bad River",
@@ -2926,6 +3257,7 @@
     "type_line": "Land — Swamp Mountain"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Badlands",
@@ -2946,6 +3278,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Elf Shaman"
    }
+  ],
+  "keywords": [
+   "Goad",
+   "Choose a background",
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
@@ -2971,6 +3308,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{2}{G}",
   "name": "Bala Ged Recovery // Bala Ged Sanctuary",
@@ -2997,6 +3335,11 @@
     "type_line": "Legendary Artifact — Vehicle"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Transform",
+   "Crew"
+  ],
   "layout": "transform",
   "mana_cost": "",
   "name": "Balamb Garden, SeeD Academy // Balamb Garden, Airborne",
@@ -3018,6 +3361,7 @@
     "type_line": "Legendary Land — Gate"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Baldur's Gate",
@@ -3043,6 +3387,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Balduvian Trading Post",
@@ -3064,6 +3409,7 @@
     "type_line": "Creature — Elemental"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{B}{B}{B}",
   "name": "Baleful Force",
@@ -3081,6 +3427,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Investigate"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -3103,6 +3452,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{1}{B}",
   "name": "Bandit's Talent",
@@ -3121,6 +3471,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bant Panorama",
@@ -3140,6 +3491,9 @@
     "power": null,
     "type_line": "Legendary Land"
    }
+  ],
+  "keywords": [
+   "Amass"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -3161,6 +3515,7 @@
     "type_line": "Legendary Creature — Human Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Baral, Chief of Compliance",
@@ -3179,6 +3534,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{R}",
   "name": "Barbarian Class",
@@ -3196,6 +3552,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Threshold"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -3217,6 +3576,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{R}{G}",
   "name": "Bard Class",
@@ -3241,6 +3601,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Barkchannel Pathway // Tidechannel Pathway",
@@ -3262,6 +3623,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "",
   "name": "Barren Moor",
@@ -3282,6 +3646,9 @@
     "type_line": "Artifact Creature — Juggernaut"
    }
   ],
+  "keywords": [
+   "Improvise"
+  ],
   "layout": "normal",
   "mana_cost": "{7}",
   "name": "Barricade Breaker",
@@ -3300,6 +3667,7 @@
     "type_line": "Creature — Human Artificer"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "Battery Bearer",
@@ -3320,6 +3688,11 @@
     "type_line": "Creature — Angel Knight"
    }
   ],
+  "keywords": [
+   "Myriad",
+   "Flying",
+   "Treasure"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{W}{W}",
   "name": "Battle Angels of Tyr",
@@ -3338,6 +3711,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Battlefield Forge",
@@ -3360,6 +3734,7 @@
     "type_line": "Legendary Creature — Rabbit Warrior"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{R}{G}{W}",
   "name": "Baylen, the Haymaker",
@@ -3384,6 +3759,7 @@
     "type_line": "Land — Swamp Forest"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bayou",
@@ -3405,6 +3781,11 @@
     "type_line": "Legendary Creature — Demon Noble"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Prince of Chaos",
+   "Lord of Torment"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{B}{R}",
   "name": "Be'lakor, the Dark Master",
@@ -3423,6 +3804,7 @@
     "type_line": "Creature — Human Artificer"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{B}",
   "name": "Beamsaw Prospector",
@@ -3447,6 +3829,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{6}{G} // {2}{G}",
   "name": "Beanstalk Giant // Fertile Footsteps",
@@ -3471,6 +3854,9 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Reach"
+  ],
   "layout": "adventure",
   "mana_cost": "{4}{G} // {1}{G}",
   "name": "Beanstalk Wurm // Plant Beans",
@@ -3488,6 +3874,10 @@
     "power": "2",
     "type_line": "Creature — Human Warrior"
    }
+  ],
+  "keywords": [
+   "Level Up",
+   "Trample"
   ],
   "layout": "leveler",
   "mana_cost": "{1}{G}",
@@ -3507,6 +3897,11 @@
     "type_line": "Legendary Creature — Boar Mutant"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Deathtouch"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{B}",
   "name": "Bebop, Skull & Crossbones",
@@ -3524,6 +3919,13 @@
     "power": "5",
     "type_line": "Legendary Creature — Boar Mutant Warrior"
    }
+  ],
+  "keywords": [
+   "Landcycling",
+   "Menace",
+   "Typecycling",
+   "Cycling",
+   "Swampcycling"
   ],
   "layout": "normal",
   "mana_cost": "{4}{B}",
@@ -3549,6 +3951,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Fuse"
+  ],
   "layout": "split",
   "mana_cost": "{G}{U} // {4}{W}{U}",
   "name": "Beck // Call",
@@ -3566,6 +3971,9 @@
     "power": null,
     "type_line": "Instant"
    }
+  ],
+  "keywords": [
+   "Delve"
   ],
   "layout": "normal",
   "mana_cost": "{5}{G}",
@@ -3585,6 +3993,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{G}{G}",
   "name": "Become the Avalanche",
@@ -3602,6 +4011,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Elder Dragon"
    }
+  ],
+  "keywords": [
+   "Flying"
   ],
   "layout": "normal",
   "mana_cost": "{5}{B}{G}",
@@ -3627,6 +4039,10 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [
+   "Trample",
+   "Mill"
+  ],
   "layout": "adventure",
   "mana_cost": "{G}{U}{R} // {2}{G}{U}{R}",
   "name": "Beluna Grandsquall // Seek Thrills",
@@ -3644,6 +4060,9 @@
     "power": "3",
     "type_line": "Legendary Creature — Elf Druid"
    }
+  ],
+  "keywords": [
+   "Convoke"
   ],
   "layout": "normal",
   "mana_cost": "{3}{W}",
@@ -3669,6 +4088,9 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "adventure",
   "mana_cost": "{4}{G} // {1}{G}",
   "name": "Beorn, Reluctant Host // Till and Tend",
@@ -3693,6 +4115,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{U}",
   "name": "Beyeen Veil // Beyeen Coast",
@@ -3712,6 +4135,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Elemental Elk"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}{W}",
@@ -3737,6 +4163,9 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Scry"
+  ],
   "layout": "adventure",
   "mana_cost": "{2}{U} // {U}",
   "name": "Bilbo Baggins, Burglar // Take a Glance",
@@ -3754,6 +4183,10 @@
     "power": null,
     "type_line": "Instant"
    }
+  ],
+  "keywords": [
+   "Gift",
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{1}{W}",
@@ -3785,6 +4218,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{1}{U} // {4}{U}",
   "name": "Bilbo, Luckwearer // Burglar's Plot",
@@ -3803,6 +4237,7 @@
     "type_line": "Creature — Insect Artificer"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{U}",
   "name": "Biomechan Engineer",
@@ -3827,6 +4262,7 @@
     "type_line": "Legendary Artifact"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{2}{R}",
   "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
@@ -3847,6 +4283,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{B}",
   "name": "Bitter Revelation",
@@ -3864,6 +4301,10 @@
     "power": "1",
     "type_line": "Legendary Creature — Human"
    }
+  ],
+  "keywords": [
+   "Goad",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{U}{R}",
@@ -3883,6 +4324,7 @@
     "type_line": "Legendary Creature — Mutant Villain"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Black Tom Cassidy",
@@ -3909,6 +4351,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Menace"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{B}",
   "name": "Blackbloom Rogue // Blackbloom Bog",
@@ -3929,6 +4374,7 @@
     "type_line": "Artifact Creature — Serpent"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{X}{6}",
   "name": "Bladecoil Serpent",
@@ -3946,6 +4392,10 @@
     "power": "2",
     "type_line": "Creature — Azra Warrior"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{B}",
@@ -3965,6 +4415,10 @@
     "type_line": "Creature — Elf Warrior"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}",
   "name": "Blaring Recruiter",
@@ -3983,6 +4437,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{U}{R}",
   "name": "Blast of Genius",
@@ -4007,6 +4462,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{2}{R} // {2}{R}",
   "name": "Blazing Firesinger // Seething Song",
@@ -4027,6 +4485,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bleachbone Verge",
@@ -4048,6 +4507,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bleeding Woods",
@@ -4068,6 +4528,11 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Incubate",
+   "Transform",
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -4093,6 +4558,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Blighted Woodland",
@@ -4119,6 +4585,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Blightstep Pathway // Searstep Pathway",
@@ -4146,6 +4613,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{5}{B/R}{B/R}",
   "name": "Bloodsoaked Insight // Sanguine Morass",
@@ -4167,6 +4635,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bloodstained Mire",
@@ -4185,6 +4654,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Blooming Marsh",
@@ -4212,6 +4682,9 @@
     "type_line": "Sorcery — Omen"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "adventure",
   "mana_cost": "{3}{G}{G} // {2}{G}",
   "name": "Bloomvine Regent // Claim Territory",
@@ -4229,6 +4702,10 @@
     "power": "5",
     "type_line": "Legendary Creature — Dinosaur"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
@@ -4254,6 +4731,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{2}{B}",
   "name": "Boggart Trawler // Boggart Bog",
@@ -4274,6 +4752,9 @@
     "type_line": "Legendary Creature — Giant Scout"
    }
   ],
+  "keywords": [
+   "Reach"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{G}{U}{U}",
   "name": "Bonny Pall, Clearcutter",
@@ -4291,6 +4772,9 @@
     "power": "7",
     "type_line": "Creature — Wurm"
    }
+  ],
+  "keywords": [
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{7}{G}",
@@ -4310,6 +4794,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Boros Garrison",
@@ -4331,6 +4816,9 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [
+   "Channel"
+  ],
   "layout": "normal",
   "mana_cost": "",
   "name": "Boseiju, Who Endures",
@@ -4351,6 +4839,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Boseiju, Who Shelters All",
@@ -4371,6 +4860,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Botanical Sanctum",
@@ -4398,6 +4888,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{U} // {4}{U}",
   "name": "Bottomless Pool // Locker Room",
@@ -4416,6 +4907,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bottomless Vault",
@@ -4435,6 +4927,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -4456,6 +4951,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bountiful Promenade",
@@ -4477,6 +4973,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "Bounty of the Luxa",
@@ -4498,6 +4995,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Shaman"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{R}",
@@ -4522,6 +5023,9 @@
     "power": null,
     "type_line": "Sorcery — Adventure"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "adventure",
   "mana_cost": "{1}{G} // {5}{G}{G}",
@@ -4549,6 +5053,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Branchloft Pathway // Boulderloft Pathway",
@@ -4570,6 +5075,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Brass Infiniscope",
@@ -4589,6 +5095,9 @@
     "power": "1",
     "type_line": "Legendary Creature — Gamma Scientist Hero"
    }
+  ],
+  "keywords": [
+   "Power-up"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G/U}",
@@ -4614,6 +5123,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Mill",
+   "Fuse"
+  ],
   "layout": "split",
   "mana_cost": "{U}{B} // {4}{B}{R}",
   "name": "Breaking // Entering",
@@ -4631,6 +5144,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Goblin Pirate"
    }
+  ],
+  "keywords": [
+   "First strike",
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
@@ -4650,6 +5167,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bretagard Stronghold",
@@ -4675,6 +5193,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Fight"
   ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{G}",
@@ -4702,6 +5223,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{3}{G} // {2}{G}",
   "name": "Brightcap Badger // Fungus Frolic",
@@ -4728,6 +5250,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Brightclimb Pathway // Grimclimb Pathway",
@@ -4749,6 +5272,9 @@
     "type_line": "Creature — Bringer"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "normal",
   "mana_cost": "{7}{U}{U}",
   "name": "Bringer of the Blue Dawn",
@@ -4766,6 +5292,12 @@
     "power": "9",
     "type_line": "Legendary Creature — Eldrazi Angel"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Vigilance",
+   "First strike"
   ],
   "layout": "meld",
   "mana_cost": "",
@@ -4785,6 +5317,7 @@
     "type_line": "Land — Desert"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Bristling Backwoods",
@@ -4806,6 +5339,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Brokers Hideout",
@@ -4823,6 +5357,10 @@
     "power": "6",
     "type_line": "Legendary Creature — Nightmare Beast Elemental"
    }
+  ],
+  "keywords": [
+   "Mutate",
+   "Trample"
   ],
   "layout": "mutate",
   "mana_cost": "{2}{B}{G}{U}",
@@ -4848,6 +5386,12 @@
     "type_line": "Legendary Creature — Gamma Berserker Hero"
    }
   ],
+  "keywords": [
+   "Reach",
+   "Enrage",
+   "Transform",
+   "Trample"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{U}",
   "name": "Bruce Banner // The Incredible Hulk",
@@ -4865,6 +5409,10 @@
     "power": "5",
     "type_line": "Legendary Creature — Angel Horror"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Vigilance"
   ],
   "layout": "meld",
   "mana_cost": "{5}{W}{W}",
@@ -4884,6 +5432,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Brushland",
@@ -4912,6 +5461,7 @@
     "type_line": "Legendary Creature — Human Monk"
    }
   ],
+  "keywords": [],
   "layout": "flip",
   "mana_cost": "{1}{G}",
   "name": "Budoka Gardener // Dokai, Weaver of Life",
@@ -4930,6 +5480,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Buried Alive",
@@ -4947,6 +5498,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{W}",
@@ -4972,6 +5526,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Cabal Coffers",
@@ -4991,6 +5546,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Threshold"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -5012,6 +5570,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Cabaretti Courtyard",
@@ -5030,6 +5589,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{R}{W}",
   "name": "Campus Renovation",
@@ -5048,6 +5608,7 @@
     "type_line": "Creature — Elf Warrior"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Canopy Tactician",
@@ -5067,6 +5628,9 @@
     "power": "6",
     "type_line": "Artifact — Vehicle"
    }
+  ],
+  "keywords": [
+   "Crew"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -5092,6 +5656,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared",
+   "Deathtouch"
+  ],
   "layout": "prepare",
   "mana_cost": "{1}{G} // {G}",
   "name": "Carnivorous Cultivator // Enroot",
@@ -5116,6 +5684,11 @@
     "type_line": "Legendary Creature — Bird Bear"
    }
   ],
+  "keywords": [
+   "Vigilance",
+   "Transform",
+   "Trample"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{G}",
   "name": "Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear",
@@ -5134,6 +5707,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Cascade Bluffs",
@@ -5156,6 +5730,9 @@
     "type_line": "Enchantment — Case"
    }
   ],
+  "keywords": [
+   "Solved"
+  ],
   "layout": "case",
   "mana_cost": "{1}{R}{R}",
   "name": "Case of the Burning Masks",
@@ -5173,6 +5750,10 @@
     "power": null,
     "type_line": "Enchantment — Case"
    }
+  ],
+  "keywords": [
+   "Investigate",
+   "Solved"
   ],
   "layout": "case",
   "mana_cost": "{U}",
@@ -5192,6 +5773,9 @@
     "type_line": "Enchantment — Case"
    }
   ],
+  "keywords": [
+   "Solved"
+  ],
   "layout": "case",
   "mana_cost": "{3}{G}",
   "name": "Case of the Locked Hothouse",
@@ -5209,6 +5793,9 @@
     "power": null,
     "type_line": "Enchantment — Case"
    }
+  ],
+  "keywords": [
+   "Solved"
   ],
   "layout": "case",
   "mana_cost": "{2}{U}",
@@ -5228,6 +5815,9 @@
     "type_line": "Enchantment — Case"
    }
   ],
+  "keywords": [
+   "Solved"
+  ],
   "layout": "case",
   "mana_cost": "{2}",
   "name": "Case of the Shattered Pact",
@@ -5246,6 +5836,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Castle Sengir",
@@ -5269,6 +5860,10 @@
     "type_line": "Legendary Creature — Human Warrior"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Cazur, Ruthless Stalker",
@@ -5286,6 +5881,9 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Wizard"
    }
+  ],
+  "keywords": [
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}{B}{R}",
@@ -5305,6 +5903,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Celebrate the Harvest",
@@ -5322,6 +5921,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Threshold"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -5343,6 +5945,10 @@
     "type_line": "Creature — Elemental Dog"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{U}",
   "name": "Chakram Retriever",
@@ -5361,6 +5967,10 @@
     "type_line": "Creature — Human Warrior"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
   "name": "Chakram Slinger",
@@ -5378,6 +5988,9 @@
     "power": null,
     "type_line": "Artifact"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{4}",
@@ -5409,6 +6022,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{3}{R} // {4}{R}{R}",
   "name": "Charred Foyer // Warped Space",
@@ -5427,6 +6041,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Choked Estuary",
@@ -5447,6 +6062,9 @@
     "power": null,
     "type_line": "Artifact"
    }
+  ],
+  "keywords": [
+   "Imprint"
   ],
   "layout": "normal",
   "mana_cost": "{0}",
@@ -5472,6 +6090,10 @@
     "type_line": "Creature — Human Shaman"
    }
   ],
+  "keywords": [
+   "Vigilance",
+   "Formidable"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}{G}",
   "name": "Circle of Elders",
@@ -5492,6 +6114,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "City of Shadows",
@@ -5518,6 +6141,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Clearwater Pathway // Murkwater Pathway",
@@ -5538,6 +6162,9 @@
     "power": "3",
     "type_line": "Legendary Creature — Frog Druid"
    }
+  ],
+  "keywords": [
+   "Vigilance"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}{U}",
@@ -5560,6 +6187,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{W}",
   "name": "Cleric Class",
@@ -5578,6 +6206,7 @@
     "type_line": "Land — Locus"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Cloudpost",
@@ -5598,6 +6227,9 @@
     "type_line": "Creature — Beast"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{G}{G}",
   "name": "Coliseum Behemoth",
@@ -5615,6 +6247,10 @@
     "power": "3",
     "type_line": "Artifact Creature — Construct"
    }
+  ],
+  "keywords": [
+   "Double strike",
+   "Prototype"
   ],
   "layout": "prototype",
   "mana_cost": "{7}",
@@ -5640,6 +6276,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Aftermath"
+  ],
   "layout": "split",
   "mana_cost": "{3}{U} // {4}{U}{U}",
   "name": "Commit // Memory",
@@ -5658,6 +6297,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Component Pouch",
@@ -5682,6 +6322,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Concealed Courtyard",
@@ -5708,6 +6349,9 @@
     "power": "5",
     "type_line": "Creature — Eldrazi Werewolf"
    }
+  ],
+  "keywords": [
+   "Transform"
   ],
   "layout": "transform",
   "mana_cost": "{2}{R}",
@@ -5736,6 +6380,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Surveil"
+  ],
   "layout": "split",
   "mana_cost": "{2}{U/B}{U/B} // {3}{U}{B}",
   "name": "Connive // Concoct",
@@ -5753,6 +6400,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Shapeshifter Detective"
    }
+  ],
+  "keywords": [
+   "Investigate"
   ],
   "layout": "normal",
   "mana_cost": "{3}{W/U}{W/U}",
@@ -5772,6 +6422,12 @@
     "type_line": "Creature — Phyrexian Druid"
    }
   ],
+  "keywords": [
+   "Toxic",
+   "Trample",
+   "Corrupted",
+   "Proliferate"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{G}",
   "name": "Contaminant Grafter",
@@ -5789,6 +6445,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -5810,6 +6469,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Conversion Apparatus",
@@ -5835,6 +6495,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Coral Atoll",
@@ -5856,6 +6517,9 @@
     "type_line": "Legendary Creature — Human Villain"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{B}",
   "name": "Count Nefaria",
@@ -5874,6 +6538,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{6}",
   "name": "Coveted Jewel",
@@ -5897,6 +6562,9 @@
     "power": "3",
     "type_line": "Artifact Creature — Golem"
    }
+  ],
+  "keywords": [
+   "Prototype"
   ],
   "layout": "prototype",
   "mana_cost": "{6}",
@@ -5924,6 +6592,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Cragcrown Pathway // Timbercrown Pathway",
@@ -5945,6 +6614,7 @@
     "type_line": "Land — Lair"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Crosis's Catacombs",
@@ -5967,6 +6637,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Crucible of the Spirit Dragon",
@@ -5992,6 +6663,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Crumbling Necropolis",
@@ -6014,6 +6686,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Crypt of Agadeem",
@@ -6040,6 +6713,11 @@
     "type_line": "Creature — Eldrazi Reflection"
    }
   ],
+  "keywords": [
+   "Deathtouch",
+   "Flying",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{3}",
   "name": "Cryptolith Fragment // Aurora of Emrakul",
@@ -6064,6 +6742,9 @@
     "type_line": "Creature — Plant Beast"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{G}{G}{G}",
   "name": "Cultivator Colossus",
@@ -6081,6 +6762,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Gorgon Wizard"
    }
+  ],
+  "keywords": [
+   "Deathtouch"
   ],
   "layout": "normal",
   "mana_cost": "{4}{B}{G}{U}",
@@ -6100,6 +6784,10 @@
     "type_line": "Legendary Creature — Giant Pirate"
    }
   ],
+  "keywords": [
+   "Partner",
+   "Trample"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{R}",
   "name": "Dargo, the Shipwrecker",
@@ -6118,6 +6806,7 @@
     "type_line": "Land — Lair"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Darigaaz's Caldera",
@@ -6146,6 +6835,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Darkbore Pathway // Slitherbore Pathway",
@@ -6166,6 +6856,9 @@
     "power": null,
     "type_line": "Artifact Land"
    }
+  ],
+  "keywords": [
+   "Indestructible"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -6188,6 +6881,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Darkwater Catacombs",
@@ -6208,6 +6902,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -6233,6 +6930,7 @@
     "type_line": "Creature — Human Warlock"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Dawnhart Rejuvenator",
@@ -6263,6 +6961,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{3}{W} // {2}{W}",
   "name": "Dazzling Theater // Prop Room",
@@ -6281,6 +6980,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{B}{G}{U}",
   "name": "Death Begets Life",
@@ -6305,6 +7005,11 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Treasure",
+   "Trample"
+  ],
   "layout": "adventure",
   "mana_cost": "{2}{R}{R} // {2}{B}",
   "name": "Decadent Dragon // Expensive Taste",
@@ -6322,6 +7027,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -6343,6 +7051,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Demonic Lore",
@@ -6360,6 +7069,9 @@
     "power": null,
     "type_line": "Land — Desert"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -6381,6 +7093,9 @@
     "type_line": "Land — Desert"
    }
   ],
+  "keywords": [
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "",
   "name": "Desert of the Mindful",
@@ -6401,6 +7116,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Delve"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{U}{U}",
   "name": "Dig Through Time",
@@ -6419,6 +7137,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Dimir Aqueduct",
@@ -6446,6 +7165,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{2}{U} // {X}{U}{U}",
   "name": "Dirgur Focusmage // Braingeyser",
@@ -6469,6 +7191,10 @@
     "power": null,
     "type_line": "Instant — Omen"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Ward"
   ],
   "layout": "adventure",
   "mana_cost": "{5}{U} // {1}{U}",
@@ -6494,6 +7220,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{3}{G}{G}{G}",
   "name": "Disciple of Freyalise // Garden of Freyalise",
@@ -6520,6 +7247,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Surveil"
+  ],
   "layout": "split",
   "mana_cost": "{1}{U/B} // {3}{U}{B}",
   "name": "Discovery // Dispersal",
@@ -6537,6 +7267,10 @@
     "power": null,
     "type_line": "Enchantment"
    }
+  ],
+  "keywords": [
+   "Manifest",
+   "Manifest dread"
   ],
   "layout": "normal",
   "mana_cost": "{B}{R}",
@@ -6556,6 +7290,7 @@
     "type_line": "Legendary Creature — Mutant Ninja Turtle"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Donatello, Turtle Techie",
@@ -6573,6 +7308,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Mutant Ninja Turtle"
    }
+  ],
+  "keywords": [
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
@@ -6592,6 +7330,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Dormant Volcano",
@@ -6613,6 +7352,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}{R}",
   "name": "Dragon's Desire",
@@ -6633,6 +7373,10 @@
     "type_line": "Creature — Elemental Bird"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Mutate"
+  ],
   "layout": "mutate",
   "mana_cost": "{4}{U}",
   "name": "Dreamtail Heron",
@@ -6651,6 +7395,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{X}{4}{B}",
   "name": "Dregs of Sorrow",
@@ -6675,6 +7420,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Aftermath"
+  ],
   "layout": "split",
   "mana_cost": "{1}{G} // {1}{B}",
   "name": "Driven // Despair",
@@ -6693,6 +7441,7 @@
     "type_line": "Land — Lair"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Dromar's Cavern",
@@ -6721,6 +7470,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Devoid"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{5}{G/U}{G/U}",
   "name": "Drowner of Truth // Drowned Jungle",
@@ -6743,6 +7495,9 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [
+   "Landfall"
+  ],
   "layout": "class",
   "mana_cost": "{1}{G}",
   "name": "Druid Class",
@@ -6760,6 +7515,10 @@
     "power": "2",
     "type_line": "Creature — Plant Druid"
    }
+  ],
+  "keywords": [
+   "Reach",
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -6785,6 +7544,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Dwarven Hold",
@@ -6805,6 +7565,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Dwarven Ruins",
@@ -6825,6 +7586,7 @@
     "type_line": "Land — Planet"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Earth, Sector 001",
@@ -6846,6 +7608,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ebon Stronghold",
@@ -6872,6 +7635,11 @@
     "type_line": "Legendary Creature — Elemental God"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{W}{W}",
   "name": "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight",
@@ -6889,6 +7657,9 @@
     "power": "2",
     "type_line": "Creature — Spirit"
    }
+  ],
+  "keywords": [
+   "Soulshift"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -6908,6 +7679,7 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Elfhame Druid",
@@ -6934,6 +7706,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{W} // {1}{W}",
   "name": "Elite Interceptor // Rejoinder",
@@ -6951,6 +7726,10 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Survivor"
    }
+  ],
+  "keywords": [
+   "Distract the Horde",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
@@ -6970,6 +7749,11 @@
     "type_line": "Legendary Creature — Human"
    }
   ],
+  "keywords": [
+   "Investigate",
+   "Haste",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}",
   "name": "Elmar, Ulvenwald Informant",
@@ -6987,6 +7771,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Behold"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -7006,6 +7793,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}{U}",
   "name": "Embrace the Paradox",
@@ -7023,6 +7811,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Retrace"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
@@ -7048,6 +7839,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{4}{W}{W}{W}",
   "name": "Emeria's Call // Emeria, Shattered Skyclave",
@@ -7074,6 +7866,11 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Prepared",
+   "Ward"
+  ],
   "layout": "prepare",
   "mana_cost": "{3}{U}{U} // {U}",
   "name": "Emeritus of Ideation // Ancestral Recall",
@@ -7091,6 +7888,11 @@
     "power": "12",
     "type_line": "Legendary Creature — Eldrazi"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Trample",
+   "Ward"
   ],
   "layout": "normal",
   "mana_cost": "{10}",
@@ -7112,6 +7914,9 @@
     "type_line": "Creature — Merfolk Wizard"
    }
   ],
+  "keywords": [
+   "Level Up"
+  ],
   "layout": "leveler",
   "mana_cost": "{U}",
   "name": "Enclave Cryptologist",
@@ -7130,6 +7935,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Encroaching Dragonstorm",
@@ -7148,6 +7954,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{8}{U}{U}{U}{U}",
   "name": "Enter the Infinite",
@@ -7165,6 +7972,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Threshold"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
@@ -7184,6 +7994,10 @@
     "type_line": "Legendary Creature — Halfling Ranger"
    }
   ],
+  "keywords": [
+   "Choose a background",
+   "Deathtouch"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Erinis, Gloom Stalker",
@@ -7202,6 +8016,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{R}{G}",
   "name": "Escape to the Wilds",
@@ -7225,6 +8040,9 @@
     "power": null,
     "type_line": "Legendary Enchantment"
    }
+  ],
+  "keywords": [
+   "Vigilance"
   ],
   "layout": "modal_dfc",
   "mana_cost": "{1}{G}{G}",
@@ -7250,6 +8068,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Esper Panorama",
@@ -7270,6 +8089,9 @@
     "type_line": "Artifact Creature — Golem"
    }
   ],
+  "keywords": [
+   "Disguise"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}{W}",
   "name": "Essence of Antiquity",
@@ -7287,6 +8109,9 @@
     "power": null,
     "type_line": "Land — Planet"
    }
+  ],
+  "keywords": [
+   "Station"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -7308,6 +8133,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Everglades",
@@ -7329,6 +8155,10 @@
     "type_line": "Legendary Creature — Human Assassin"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Evie Frye",
@@ -7347,6 +8177,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Execute",
@@ -7371,6 +8202,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{U/R}{U/R} // {X}{U}{U}{R}{R}",
   "name": "Expansion // Explosion",
@@ -7389,6 +8221,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{R}",
   "name": "Experimental Synthesizer",
@@ -7407,6 +8240,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Explore",
@@ -7425,6 +8259,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{8}{R}{R}",
   "name": "Explosive Singularity",
@@ -7448,6 +8283,10 @@
     "power": null,
     "type_line": "Artifact"
    }
+  ],
+  "keywords": [
+   "Craft",
+   "Transform"
   ],
   "layout": "transform",
   "mana_cost": "{3}",
@@ -7473,6 +8312,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Eye of Ugin",
@@ -7497,6 +8337,10 @@
     "type_line": "Enchantment Creature — Goblin Shaman"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Treasure"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{R}",
   "name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
@@ -7515,6 +8359,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Fabled Passage",
@@ -7533,6 +8378,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}",
   "name": "Fabrication Foundry",
@@ -7553,6 +8399,9 @@
     "type_line": "Legendary Enchantment Creature — Background"
    }
   ],
+  "keywords": [
+   "Choose a background"
+  ],
   "layout": "normal",
   "mana_cost": "{5}",
   "name": "Faceless One",
@@ -7571,6 +8420,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Fact or Fiction",
@@ -7589,6 +8439,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}",
   "name": "False Dawn",
@@ -7606,6 +8457,10 @@
     "power": "1",
     "type_line": "Creature — Snake Druid"
    }
+  ],
+  "keywords": [
+   "Ferocious",
+   "Eternalize"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -7627,6 +8482,7 @@
     "type_line": "Legendary Creature — Human Warrior"
    }
   ],
+  "keywords": [],
   "layout": "meld",
   "mana_cost": "{2}{B}",
   "name": "Fang, Fearless l'Cie",
@@ -7644,6 +8500,10 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Council's dilemma",
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
@@ -7663,6 +8523,9 @@
     "type_line": "Creature — Elemental Turtle"
    }
   ],
+  "keywords": [
+   "Reach"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{G}{G}",
   "name": "Fecund Greenshell",
@@ -7680,6 +8543,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Surveil"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -7700,6 +8566,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -7725,6 +8594,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Fetid Heath",
@@ -7747,6 +8617,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Fiery Gambit",
@@ -7771,6 +8642,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{B/G}{B/G} // {4}{B}{G}",
   "name": "Find // Finality",
@@ -7789,6 +8661,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Fire Nation Palace",
@@ -7809,6 +8682,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Fire-Lit Thicket",
@@ -7831,6 +8705,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "First Family",
@@ -7849,6 +8724,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{2}{G}{U}",
   "name": "Fisher's Talent",
@@ -7867,6 +8743,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Flagstones of Trokair",
@@ -7893,6 +8770,13 @@
     "type_line": "Legendary Artifact — Vehicle"
    }
   ],
+  "keywords": [
+   "Living metal",
+   "Convert",
+   "Menace",
+   "More Than Meets the Eye",
+   "Deathtouch"
+  ],
   "layout": "transform",
   "mana_cost": "{1}{B}{R}",
   "name": "Flamewar, Brash Veteran // Flamewar, Streetwise Operative",
@@ -7911,6 +8795,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{U}",
   "name": "Fleeting Distraction",
@@ -7928,6 +8813,10 @@
     "power": "4",
     "type_line": "Creature — Human Knight"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Convoke"
   ],
   "layout": "normal",
   "mana_cost": "{7}{W}",
@@ -7947,6 +8836,9 @@
     "type_line": "Enchantment — Aura"
    }
   ],
+  "keywords": [
+   "Enchant"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Flight of Fancy",
@@ -7965,6 +8857,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Flood Plain",
@@ -7983,6 +8876,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Flooded Grove",
@@ -8005,6 +8899,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Flooded Strand",
@@ -8023,6 +8918,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Flow State",
@@ -8041,6 +8937,7 @@
     "type_line": "Legendary Enchantment — Background"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}",
   "name": "Folk Hero",
@@ -8059,6 +8956,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Font of Mythos",
@@ -8077,6 +8975,7 @@
     "type_line": "Sorcery — Arcane"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Footsteps of the Goryo",
@@ -8094,6 +8993,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -8121,6 +9023,9 @@
     "type_line": "Artifact Creature — Construct"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{3}",
   "name": "Foreboding Statue // Forsaken Thresher",
@@ -8145,6 +9050,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Foreshadow",
@@ -8163,6 +9071,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Fork in the Road",
@@ -8181,6 +9090,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Fountain of Cho",
@@ -8201,6 +9111,11 @@
     "type_line": "Legendary Creature — Halfling Scout"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Vigilance",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{W}{B}",
   "name": "Frodo, Adventurous Hobbit",
@@ -8218,6 +9133,10 @@
     "power": "4",
     "type_line": "Artifact Creature — Frog Myr"
    }
+  ],
+  "keywords": [
+   "Affinity",
+   "Prototype"
   ],
   "layout": "prototype",
   "mana_cost": "{7}",
@@ -8237,6 +9156,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Frontier Bivouac",
@@ -8259,6 +9179,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Frostboil Snarl",
@@ -8286,6 +9207,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{2}{B} // {6}{B}{B}",
   "name": "Funeral Room // Awakening Hall",
@@ -8303,6 +9225,10 @@
     "power": "5",
     "type_line": "Artifact Creature — Dragon"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Affinity"
   ],
   "layout": "normal",
   "mana_cost": "{5}{R}{R}",
@@ -8322,6 +9248,9 @@
     "type_line": "Enchantment — Aura"
    }
   ],
+  "keywords": [
+   "Enchant"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}{U}",
   "name": "Future Flight",
@@ -8340,6 +9269,7 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Fyndhorn Elder",
@@ -8360,6 +9290,7 @@
     "type_line": "Legendary Creature — Human Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{X}{U}{U}{U}",
   "name": "Gadwick, the Wizened",
@@ -8378,6 +9309,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Gaea's Cradle",
@@ -8397,6 +9329,9 @@
     "power": null,
     "type_line": "Legendary Land"
    }
+  ],
+  "keywords": [
+   "Surveil"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -8429,6 +9364,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{3}{U} // {5}{U}{U}",
   "name": "Galvanic Giant // Storm Reading",
@@ -8446,6 +9382,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Dragon"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Choose a background",
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
@@ -8471,6 +9412,7 @@
     "type_line": "Legendary Planeswalker — Garruk"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}{G}",
   "name": "Garruk, Curse Breaker",
@@ -8489,6 +9431,7 @@
     "type_line": "Artifact Creature — Robot Insect"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}",
   "name": "Gene Pollinator",
@@ -8513,6 +9456,7 @@
     "type_line": "Creature — Human Artificer"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
   "name": "Geology Enthusiast",
@@ -8533,6 +9477,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Geothermal Crevice",
@@ -8555,6 +9500,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ghost Quarter",
@@ -8581,6 +9527,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{W} // {2}{W}",
   "name": "Giant Killer // Chop Down",
@@ -8598,6 +9545,9 @@
     "power": "1",
     "type_line": "Legendary Creature — Elf Druid"
    }
+  ],
+  "keywords": [
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -8618,6 +9568,12 @@
     "power": "4",
     "type_line": "Legendary Creature — Angel Horror"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink",
+   "First strike",
+   "Meld"
   ],
   "layout": "meld",
   "mana_cost": "{2}{W}{W}",
@@ -8643,6 +9599,10 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Equip",
+   "Mill"
+  ],
   "layout": "adventure",
   "mana_cost": "{2} // {3}{U}",
   "name": "Glamdring, Foe-hammer // Gleam of Death",
@@ -8660,6 +9620,9 @@
     "power": "4",
     "type_line": "Creature — Vampire Rogue"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}{B}{R}",
@@ -8689,6 +9652,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Enchant"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{3}{W/B}{W/B}",
   "name": "Glasswing Grace // Age-Graced Chapel",
@@ -8710,6 +9676,12 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{W}",
   "name": "Gleam of Resistance",
@@ -8728,6 +9700,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Glimmerburst",
@@ -8746,6 +9719,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Glimpse the Impossible",
@@ -8766,6 +9740,11 @@
     "type_line": "Creature — Spirit Scout"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Max speed",
+   "Start your engines!"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Glitch Ghost Surveyor",
@@ -8783,6 +9762,9 @@
     "power": null,
     "type_line": "Snow Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -8807,6 +9789,9 @@
     "power": "1",
     "type_line": "Creature — Elf Rogue"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -8838,6 +9823,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{3}{R} // {2}{R}",
   "name": "Glóin the Mighty // Easy Pickings",
@@ -8858,6 +9844,7 @@
     "type_line": "Creature — Goblin Artificer"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}",
   "name": "Goblin Engineer",
@@ -8881,6 +9868,10 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Treasure",
+   "Prepared"
   ],
   "layout": "prepare",
   "mana_cost": "{1}{R} // {R}",
@@ -8906,6 +9897,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Golgari Rot Farm",
@@ -8927,6 +9919,9 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [
+   "Corrupted"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{G}{G}",
   "name": "Goliath Hatchery",
@@ -8944,6 +9939,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Giant Warrior"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Vigilance",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -8969,6 +9969,10 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [
+   "Reach",
+   "Treasure"
+  ],
   "layout": "adventure",
   "mana_cost": "{3}{R} // {1}{R}",
   "name": "Grabby Giant // That's Mine",
@@ -8987,6 +9991,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Grasslands",
@@ -9011,6 +10016,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Surveil",
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{2}{B} // {B}",
   "name": "Grave Researcher // Reanimate",
@@ -9028,6 +10037,10 @@
     "power": "7",
     "type_line": "Legendary Creature — Demon"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Lifelink"
   ],
   "layout": "normal",
   "mana_cost": "{4}{B}{B}{B}{B}",
@@ -9047,6 +10060,9 @@
     "type_line": "Legendary Planeswalker — Grist"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{B}{G}",
   "name": "Grist, the Hunger Tide",
@@ -9065,6 +10081,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Grixis Panorama",
@@ -9085,6 +10102,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{U}",
   "name": "Growth Spiral",
@@ -9103,6 +10121,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Gruul Locket",
@@ -9124,6 +10143,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Gruul Turf",
@@ -9145,6 +10165,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Guardian Idol",
@@ -9164,6 +10185,9 @@
     "power": null,
     "type_line": "Legendary Enchantment — Background"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
@@ -9189,6 +10213,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Guildless Commons",
@@ -9209,6 +10234,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{U}",
   "name": "Gush",
@@ -9233,6 +10259,12 @@
     "type_line": "Legendary Creature — Spider Human Hero"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Vigilance",
+   "Transform",
+   "Haste"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{1}{R}",
   "name": "Gwen Stacy // Ghost-Spider",
@@ -9251,6 +10283,7 @@
     "type_line": "Legendary Creature — Elf Druid Scout"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Gwenna, Eyes of Gaea",
@@ -9275,6 +10308,9 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [
+   "Evolve"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Gyre Sage",
@@ -9295,6 +10331,10 @@
     "type_line": "Legendary Creature — Human Wizard"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Haldan, Avid Arcanist",
@@ -9313,6 +10353,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Hall of the Bandit Lord",
@@ -9332,6 +10373,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Meld"
   ],
   "layout": "meld",
   "mana_cost": "",
@@ -9353,6 +10397,7 @@
     "type_line": "Creature — Human Soldier"
    }
   ],
+  "keywords": [],
   "layout": "meld",
   "mana_cost": "{2}{R}",
   "name": "Hanweir Garrison",
@@ -9377,6 +10422,10 @@
     "type_line": "Creature — Werewolf"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Defender"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{R}",
   "name": "Hanweir Watchkeep // Bane of Hanweir",
@@ -9394,6 +10443,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Human"
    }
+  ],
+  "keywords": [
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}{U}",
@@ -9415,6 +10467,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Convoke"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{U}{U}",
   "name": "Harmonized Crescendo",
@@ -9432,6 +10487,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Treefolk Mutant"
    }
+  ],
+  "keywords": [
+   "Reach",
+   "Vigilance"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -9457,6 +10516,7 @@
     "type_line": "Legendary Enchantment — Background"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Haunted One",
@@ -9475,6 +10535,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Haunted Ridge",
@@ -9502,6 +10563,10 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [
+   "Investigate",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "",
   "name": "Havengul Laboratory // Havengul Mystery",
@@ -9523,6 +10588,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Havenwood Battleground",
@@ -9543,6 +10609,7 @@
     "type_line": "Legendary Creature — Squirrel Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}{G}",
   "name": "Hazel of the Rootbloom",
@@ -9567,6 +10634,7 @@
     "type_line": "Legendary Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Hazoret's Monument",
@@ -9585,6 +10653,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Heart of Yavimaya",
@@ -9611,6 +10680,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{5}{R} // {1}{R}",
   "name": "Hearth Elemental // Stoke Genius",
@@ -9628,6 +10698,9 @@
     "power": "6",
     "type_line": "Legendary Artifact — Spacecraft"
    }
+  ],
+  "keywords": [
+   "Station"
   ],
   "layout": "normal",
   "mana_cost": "{1}{B}{R}{G}",
@@ -9647,6 +10720,9 @@
     "type_line": "Sorcery — Arcane"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
   "name": "Heed the Mists",
@@ -9665,6 +10741,7 @@
     "type_line": "Legendary Creature — Frog Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{W}{U}",
   "name": "Helga, Skittish Seer",
@@ -9689,6 +10766,7 @@
     "type_line": "Legendary Creature — Human Noble Villain"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Helmut Zemo, Mastermind",
@@ -9713,6 +10791,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Hengegate Pathway // Mistgate Pathway",
@@ -9740,6 +10819,12 @@
     "type_line": "Legendary Creature — Vampire"
    }
   ],
+  "keywords": [
+   "Deathtouch",
+   "Flying",
+   "Lifelink",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{B}{B}",
   "name": "Henrika Domnathi // Henrika, Infernal Seer",
@@ -9758,6 +10843,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Herald's Horn",
@@ -9775,6 +10861,9 @@
     "power": "6",
     "type_line": "Creature — Chimera Horror"
    }
+  ],
+  "keywords": [
+   "Vigilance"
   ],
   "layout": "normal",
   "mana_cost": "{G}{G}{G}{G}",
@@ -9794,6 +10883,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Hickory Woodlot",
@@ -9813,6 +10903,9 @@
     "power": "5",
     "type_line": "Legendary Creature — Ogre Demon Dragon"
    }
+  ],
+  "keywords": [
+   "Flying"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}{U}{B}",
@@ -9838,6 +10931,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{1}{W} // {2}{B}",
   "name": "Hildibrand Manderville // Gentleman's Rise",
@@ -9862,6 +10956,7 @@
     "type_line": "Legendary Creature — Spirit"
    }
   ],
+  "keywords": [],
   "layout": "flip",
   "mana_cost": "{1}{B}{B}",
   "name": "Hired Muscle // Scarmaker",
@@ -9880,6 +10975,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Hithlain Rope",
@@ -9897,6 +10993,11 @@
     "power": "8",
     "type_line": "Legendary Creature — Avatar"
    }
+  ],
+  "keywords": [
+   "Delve",
+   "Trample",
+   "Convoke"
   ],
   "layout": "normal",
   "mana_cost": "{5}{B/G}{B/G}",
@@ -9916,6 +11017,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Hollow Trees",
@@ -9942,6 +11044,7 @@
     "type_line": "Legendary Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "flip",
   "mana_cost": "{4}{R}{R}",
   "name": "Homura, Human Ascendant // Homura's Essence",
@@ -9960,6 +11063,7 @@
     "type_line": "Legendary Creature — Human Warlock"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{B}{G}",
   "name": "Honest Rutstein",
@@ -9984,6 +11088,9 @@
     "type_line": "Artifact Creature — Horror Construct"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "",
   "name": "Hostile Hostel // Creeping Inn",
@@ -10004,6 +11111,9 @@
     "type_line": "Legendary Creature — Badger Warrior"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "normal",
   "mana_cost": "{X}{R}{R}{G}{G}",
   "name": "Hugs, Grisly Guardian",
@@ -10021,6 +11131,9 @@
     "power": "7",
     "type_line": "Artifact Creature — Shapeshifter"
    }
+  ],
+  "keywords": [
+   "Prototype"
   ],
   "layout": "prototype",
   "mana_cost": "{9}",
@@ -10040,6 +11153,10 @@
     "type_line": "Artifact — Vehicle"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Crew"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
   "name": "Hulldrifter",
@@ -10058,6 +11175,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{1}{G}",
   "name": "Hunter's Talent",
@@ -10082,6 +11200,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Flash"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{U}",
   "name": "Hydroelectric Specimen // Hydroelectric Laboratory",
@@ -10102,6 +11223,10 @@
     "type_line": "Legendary Creature — Human Rogue Wizard"
    }
   ],
+  "keywords": [
+   "Choose a background",
+   "Ward"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Imoen, Mystic Trickster",
@@ -10119,6 +11244,10 @@
     "power": "0",
     "type_line": "Creature — Human Warrior"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
@@ -10138,6 +11267,9 @@
     "type_line": "Legendary Creature — Demon"
    }
   ],
+  "keywords": [
+   "Affinity"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{B}{R}",
   "name": "Imskir Iron-Eater",
@@ -10156,6 +11288,7 @@
     "type_line": "Legendary Creature — Spirit"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{B}{B}",
   "name": "Iname, Death Aspect",
@@ -10173,6 +11306,9 @@
     "power": "0",
     "type_line": "Creature — Elf Druid"
    }
+  ],
+  "keywords": [
+   "Adapt"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -10197,6 +11333,9 @@
     "power": null,
     "type_line": "Land — Plains Swamp Forest"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -10226,6 +11365,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Treasure",
+   "Aftermath"
+  ],
   "layout": "split",
   "mana_cost": "{2}{R} // {1}{R}",
   "name": "Indulge // Excess",
@@ -10244,6 +11387,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{B}",
   "name": "Infernal Offering",
@@ -10262,6 +11406,7 @@
     "type_line": "Legendary Creature — Human God"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "Inga and Esika",
@@ -10286,6 +11431,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Treasure",
+   "Scry"
+  ],
   "layout": "normal",
   "mana_cost": "{X}{2}{U}",
   "name": "Ingenious Mastery",
@@ -10303,6 +11452,10 @@
     "power": "3",
     "type_line": "Creature — Centaur Detective"
    }
+  ],
+  "keywords": [
+   "Investigate",
+   "Parley"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -10322,6 +11475,9 @@
     "type_line": "Legendary Creature — Human Inquisitor"
    }
   ],
+  "keywords": [
+   "Investigate"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}{B}",
   "name": "Inquisitor Eisenhorn",
@@ -10339,6 +11495,10 @@
     "power": "3",
     "type_line": "Creature — Nightmare"
    }
+  ],
+  "keywords": [
+   "Mutate",
+   "Deathtouch"
   ],
   "layout": "mutate",
   "mana_cost": "{3}{B}",
@@ -10358,6 +11518,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Suspend"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{U}{U}",
   "name": "Inspiring Refrain",
@@ -10376,6 +11539,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Interdimensional Web Watch",
@@ -10400,6 +11564,10 @@
     "type_line": "Creature — Elemental Fractal"
    }
   ],
+  "keywords": [
+   "Ward",
+   "Convoke"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{U}{U}",
   "name": "Interdisciplinary Mascot",
@@ -10418,6 +11586,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{1}{B}",
   "name": "Intermediate Chirography",
@@ -10435,6 +11604,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "{5}{U}",
@@ -10460,6 +11632,12 @@
     "type_line": "Creature — Beast"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Trample",
+   "Ward",
+   "Scry"
+  ],
   "layout": "transform",
   "mana_cost": "{G}{U}",
   "name": "Invasion of Pyrulea // Gargantuan Slabhorn",
@@ -10483,6 +11661,9 @@
     "power": null,
     "type_line": "Enchantment"
    }
+  ],
+  "keywords": [
+   "Transform"
   ],
   "layout": "transform",
   "mana_cost": "{3}{W}{B}",
@@ -10508,6 +11689,9 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{U}",
   "name": "Invasion of Vryn // Overloaded Mage-Ring",
@@ -10531,6 +11715,11 @@
     "power": "4",
     "type_line": "Creature — Elemental"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "Transform",
+   "Haste"
   ],
   "layout": "transform",
   "mana_cost": "{3}{G}",
@@ -10556,6 +11745,9 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [
+   "Scry"
+  ],
   "layout": "saga",
   "mana_cost": "{U}{R}",
   "name": "Invasion of the Giants",
@@ -10574,6 +11766,7 @@
     "type_line": "Artifact Creature — Myr"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Iron Myr",
@@ -10594,6 +11787,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Irrigation Ditch",
@@ -10622,6 +11816,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{3}{W}{W}",
   "name": "Ishgard, the Holy See // Faith & Grief",
@@ -10642,6 +11837,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Izzet Boilerworks",
@@ -10663,6 +11859,10 @@
     "type_line": "Legendary Creature — Human Citizen"
    }
   ],
+  "keywords": [
+   "Suspect",
+   "Treasure"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "J. Jonah Jameson",
@@ -10681,6 +11881,7 @@
     "type_line": "Legendary Planeswalker — Jace"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}{U}{B}{R}",
   "name": "Jace, Multiverse Architect",
@@ -10698,6 +11899,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Assassin"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{B}",
@@ -10723,6 +11928,9 @@
     "type_line": "Legendary Enchantment"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{1}{U}",
   "name": "Jacob Hauken, Inspector // Hauken's Insight",
@@ -10741,6 +11949,7 @@
     "type_line": "Creature — Dragon Warrior"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{R}",
   "name": "Jaded Sell-Sword",
@@ -10758,6 +11967,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Elf Druid"
    }
+  ],
+  "keywords": [
+   "Choose a background"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -10779,6 +11991,10 @@
     "type_line": "Legendary Creature — Human Warrior"
    }
   ],
+  "keywords": [
+   "Trample",
+   "Doctor's companion"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Jamie McCrimmon",
@@ -10797,6 +12013,7 @@
     "type_line": "Legendary Creature — Human Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}{W}",
   "name": "Jasmine Boreal of the Seven",
@@ -10818,6 +12035,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}",
   "name": "Jefferies Tube",
@@ -10835,6 +12053,9 @@
     "power": "5",
     "type_line": "Legendary Creature — Elemental Elk"
    }
+  ],
+  "keywords": [
+   "Companion"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R/G}",
@@ -10860,6 +12081,12 @@
     "type_line": "Legendary Creature — Human Detective"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Training",
+   "First strike",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{U}{R}",
   "name": "Jenny Flint",
@@ -10878,6 +12105,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Jeska's Will",
@@ -10898,6 +12126,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{U}{R}{W}",
   "name": "Jeskai Revelation",
@@ -10915,6 +12144,9 @@
     "power": null,
     "type_line": "Land — Mountain Forest Plains"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -10937,6 +12169,10 @@
     "power": "1",
     "type_line": "Legendary Creature — Human Artificer"
    }
+  ],
+  "keywords": [
+   "Surveil",
+   "Face a dilemma"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
@@ -10962,6 +12198,9 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "adventure",
   "mana_cost": "{4}{U}{U}",
   "name": "Jidoor, Aristocratic Capital // Overture",
@@ -10982,6 +12221,9 @@
     "type_line": "Legendary Creature — Phyrexian Praetor"
    }
   ],
+  "keywords": [
+   "Flash"
+  ],
   "layout": "normal",
   "mana_cost": "{8}{U}{U}",
   "name": "Jin-Gitaxias, Core Augur",
@@ -11000,6 +12242,10 @@
     "type_line": "Legendary Creature — Human Survivor"
    }
   ],
+  "keywords": [
+   "Partner",
+   "Menace"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{B}{G}",
   "name": "Joel, Resolute Survivor",
@@ -11017,6 +12263,9 @@
     "power": "1",
     "type_line": "Creature — Elf Druid"
    }
+  ],
+  "keywords": [
+   "Level Up"
   ],
   "layout": "leveler",
   "mana_cost": "{G}",
@@ -11038,6 +12287,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Jund Panorama",
@@ -11058,6 +12308,9 @@
     "type_line": "Creature — Plant Wall"
    }
   ],
+  "keywords": [
+   "Defender"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "Jungle Barrier",
@@ -11076,6 +12329,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Jungle Hollow",
@@ -11103,6 +12357,7 @@
     "type_line": "Legendary Creature — Human Wizard"
    }
   ],
+  "keywords": [],
   "layout": "flip",
   "mana_cost": "{1}{U}",
   "name": "Jushi Apprentice // Tomoya the Revealer",
@@ -11127,6 +12382,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{U}",
   "name": "Jwari Disruption // Jwari Ruins",
@@ -11147,6 +12403,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Kabira Crossroads",
@@ -11173,6 +12430,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{W}",
   "name": "Kabira Takedown // Kabira Plateau",
@@ -11193,6 +12451,9 @@
     "type_line": "Creature — Human Knight"
    }
   ],
+  "keywords": [
+   "Level Up"
+  ],
   "layout": "leveler",
   "mana_cost": "{3}{W}",
   "name": "Kabira Vindicator",
@@ -11210,6 +12471,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Vampire Rogue"
    }
+  ],
+  "keywords": [
+   "Lifelink",
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{B}",
@@ -11229,6 +12495,7 @@
     "type_line": "Creature — Spirit"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Kami of Whispered Hopes",
@@ -11253,6 +12520,9 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [
+   "Goad"
+  ],
   "layout": "saga",
   "mana_cost": "{3}{U}",
   "name": "Kang Dynasty",
@@ -11270,6 +12540,10 @@
     "power": "5",
     "type_line": "Legendary Artifact Creature — Golem"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{2/W}{2/U}{2/B}{2/R}{2/G}",
@@ -11289,6 +12563,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Karoo",
@@ -11316,6 +12591,10 @@
     "type_line": "Artifact Creature — Golem"
    }
   ],
+  "keywords": [
+   "Craft",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{G}",
   "name": "Kaslem's Stonetree // Kaslem's Strider",
@@ -11334,6 +12613,9 @@
     "type_line": "Legendary Creature — Bird Scout"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}{U}",
   "name": "Kastral, the Windcrested",
@@ -11351,6 +12633,9 @@
     "power": "1",
     "type_line": "Legendary Creature — Human Warlock"
    }
+  ],
+  "keywords": [
+   "Protection"
   ],
   "layout": "normal",
   "mana_cost": "{G}{W}",
@@ -11376,6 +12661,9 @@
     "type_line": "Creature — Kavu Soldier"
    }
   ],
+  "keywords": [
+   "Menace"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{R}",
   "name": "Kav Landseeker",
@@ -11400,6 +12688,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{1}{W} // {G}",
   "name": "Kellan, Daring Traveler // Journey On",
@@ -11424,6 +12713,11 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Investigate",
+   "Vigilance"
+  ],
   "layout": "adventure",
   "mana_cost": "{2}{G}{U} // {G}{U}",
   "name": "Kellan, Inquisitive Prodigy // Tail the Suspect",
@@ -11447,6 +12741,11 @@
     "power": "3",
     "type_line": "Creature — Werewolf"
    }
+  ],
+  "keywords": [
+   "Transform",
+   "Daybound",
+   "Nightbound"
   ],
   "layout": "transform",
   "mana_cost": "{R}{G}",
@@ -11475,6 +12774,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Fight"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{G}",
   "name": "Khalni Ambush // Khalni Territory",
@@ -11495,6 +12797,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Khalni Gem",
@@ -11519,6 +12822,7 @@
     "type_line": "Legendary Creature — Human Warrior"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{B}{B}",
   "name": "Khan, Vengeful Heart",
@@ -11537,6 +12841,12 @@
     "type_line": "Legendary Creature — Dragon"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Partner with",
+   "Haste",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{R}",
   "name": "Khorvath Brightflame",
@@ -11554,6 +12864,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Noble"
    }
+  ],
+  "keywords": [
+   "Inspired"
   ],
   "layout": "normal",
   "mana_cost": "{2}{B}{B}",
@@ -11585,6 +12898,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared",
+   "Mill"
+  ],
   "layout": "prepare",
   "mana_cost": "{R}{W} // {1}{R}{W}",
   "name": "Kirol, History Buff // Pack a Punch",
@@ -11603,6 +12920,7 @@
     "type_line": "Legendary Creature — Plant Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}{W}",
   "name": "Kirri, Talented Sprout",
@@ -11621,6 +12939,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Kjeldoran Outpost",
@@ -11641,6 +12960,7 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{R}{G}{W}",
   "name": "Knotvine Mystic",
@@ -11662,6 +12982,10 @@
     "power": "6",
     "type_line": "Legendary Creature — Spirit"
    }
+  ],
+  "keywords": [
+   "Reach",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{G}{G}",
@@ -11687,6 +13011,7 @@
     "type_line": "Legendary Artifact"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{2}{G}{G}",
   "name": "Kolvori, God of Kinship // The Ringhart Crest",
@@ -11707,6 +13032,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Konstrari Annex",
@@ -11728,6 +13054,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Koskun Keep",
@@ -11751,6 +13078,9 @@
     "type_line": "Legendary Artifact Creature — Utrom Warrior"
    }
   ],
+  "keywords": [
+   "Affinity"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{U}{U}",
   "name": "Krang, Master Mind",
@@ -11768,6 +13098,11 @@
     "power": "4",
     "type_line": "Legendary Creature — Zombie Horror"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Haste",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}{R}",
@@ -11787,6 +13122,10 @@
     "type_line": "Legendary Creature — Demon"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{B}",
   "name": "Krav, the Unredeemed",
@@ -11805,6 +13144,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Krosan Verge",
@@ -11825,6 +13165,12 @@
     "type_line": "Creature — Elemental Warrior"
    }
   ],
+  "keywords": [
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{R}",
   "name": "Kulrath Zealot",
@@ -11842,6 +13188,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Wizard"
    }
+  ],
+  "keywords": [
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
@@ -11863,6 +13212,7 @@
     "type_line": "Legendary Creature — Human Soldier"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{R}{G}{W}{U}",
   "name": "Kynaios and Tiro of Meletis",
@@ -11881,6 +13231,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Kyren Toy",
@@ -11901,6 +13252,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Lair of the Hydra",
@@ -11921,6 +13273,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Lake of the Dead",
@@ -11941,6 +13294,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Land Cap",
@@ -11968,6 +13322,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{1}{U} // {4}{U}",
   "name": "Landscape Painter // Vibrant Idea",
@@ -11985,6 +13342,12 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Rogue"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Goad",
+   "First strike",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
@@ -12004,6 +13367,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Lava Tubes",
@@ -12025,6 +13389,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Lavaclaw Reaches",
@@ -12046,6 +13411,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{U}{U}",
   "name": "Legacy's Allure",
@@ -12070,6 +13436,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Double"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{1}{R/W}",
   "name": "Legion Leadership // Legion Stronghold",
@@ -12091,6 +13460,9 @@
     "type_line": "Artifact — Food"
    }
   ],
+  "keywords": [
+   "Scry"
+  ],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Lembas",
@@ -12108,6 +13480,10 @@
     "power": "2",
     "type_line": "Creature — Human Druid"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -12127,6 +13503,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{B}{B}",
   "name": "Liliana's Contract",
@@ -12151,6 +13528,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{2}{R}",
   "name": "Lindblum, Industrial Regency // Mage Siege",
@@ -12170,6 +13548,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{1}{B}",
@@ -12196,6 +13577,9 @@
     "type_line": "Legendary Creature — Dragon Shaman"
    }
   ],
+  "keywords": [
+   "Choose a background"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Livaan, Cultist of Tiamat",
@@ -12213,6 +13597,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Double"
   ],
   "layout": "normal",
   "mana_cost": "{5}{W}{U}",
@@ -12232,6 +13619,7 @@
     "type_line": "Creature — Elf Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{G}{G}",
   "name": "Llanowar Tribe",
@@ -12252,6 +13640,7 @@
     "type_line": "Legendary Creature — Beast Noble"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Loot, Exuberant Explorer",
@@ -12270,6 +13659,11 @@
     "type_line": "Creature — Demon"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Ward",
+   "Architect of Deception"
+  ],
   "layout": "normal",
   "mana_cost": "{6}{U}",
   "name": "Lord of Change",
@@ -12287,6 +13681,10 @@
     "power": "2",
     "type_line": "Creature — Human Wizard"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
@@ -12312,6 +13710,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "First strike",
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{1}{R}{W} // {2}{R}{W}",
   "name": "Lorehold Archivist // Restore Relic",
@@ -12329,6 +13731,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -12350,6 +13755,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Hexproof"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -12375,6 +13783,9 @@
     "type_line": "Creature — Human Artificer"
    }
   ],
+  "keywords": [
+   "Vigilance"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Loyal Inventor",
@@ -12392,6 +13803,10 @@
     "power": "*",
     "type_line": "Legendary Creature — Edosian Officer"
    }
+  ],
+  "keywords": [
+   "Trample",
+   "Strange new worlds"
   ],
   "layout": "normal",
   "mana_cost": "{5}{G}{U}",
@@ -12411,6 +13826,12 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Islandcycling",
+   "Landcycling",
+   "Typecycling",
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
   "name": "Lórien Revealed",
@@ -12428,6 +13849,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Lizard Detective"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Food",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
@@ -12447,6 +13873,7 @@
     "type_line": "Land — Mountain"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Madblind Mountain",
@@ -12467,6 +13894,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Maestros Theater",
@@ -12485,6 +13913,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Mage-Ring Network",
@@ -12505,6 +13934,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}{R}",
   "name": "Magnetic Mountain",
@@ -12529,6 +13959,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{B}",
   "name": "Malakir Rebirth // Malakir Mire",
@@ -12548,6 +13979,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Siren Pirate"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Treasure",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
@@ -12573,6 +14009,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R/G}",
   "name": "Manamorphose",
@@ -12597,6 +14034,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Map the Frontier",
@@ -12621,6 +14059,9 @@
     "type_line": "Instant — Omen"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "adventure",
   "mana_cost": "{4}{U}{U} // {3}{U}",
   "name": "Marang River Regent // Coil and Catch",
@@ -12638,6 +14079,9 @@
     "power": "3",
     "type_line": "Legendary Creature — Vampire Assassin"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{1}{B}{B}",
@@ -12657,6 +14101,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Marsh Flats",
@@ -12674,6 +14119,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Cleric"
    }
+  ],
+  "keywords": [
+   "Investigate",
+   "Woman Who Walked the Earth",
+   "Doctor's companion"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
@@ -12693,6 +14143,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{W}{W}",
   "name": "Martyr's Cry",
@@ -12710,6 +14161,10 @@
     "power": "5",
     "type_line": "Creature — Raccoon Rogue"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "Menace"
   ],
   "layout": "normal",
   "mana_cost": "{3}{B}{R}{G}",
@@ -12733,6 +14188,9 @@
     "type_line": "Creature — Human Artificer"
    }
   ],
+  "keywords": [
+   "Improvise"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{R}",
   "name": "Maverick Thopterist",
@@ -12750,6 +14208,9 @@
     "power": null,
     "type_line": "Instant"
    }
+  ],
+  "keywords": [
+   "Convoke"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
@@ -12775,6 +14236,11 @@
     "type_line": "Legendary Artifact — Vehicle"
    }
   ],
+  "keywords": [
+   "Living metal",
+   "Convert",
+   "More Than Meets the Eye"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{R}{W}{B}",
   "name": "Megatron, Tyrant // Megatron, Destructive Force",
@@ -12795,6 +14261,9 @@
     "type_line": "Legendary Artifact Creature — Wizard"
    }
   ],
+  "keywords": [
+   "Indestructible"
+  ],
   "layout": "normal",
   "mana_cost": "{10}",
   "name": "Memnarch, the Warden",
@@ -12813,6 +14282,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Memorial to Folly",
@@ -12833,6 +14303,9 @@
     "type_line": "Creature — Human Assassin"
    }
   ],
+  "keywords": [
+   "Freerunning"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{B}",
   "name": "Merciless Harlequin",
@@ -12851,6 +14324,10 @@
     "type_line": "Legendary Creature — Halfling Advisor"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{G}{W}",
   "name": "Merry, Warden of Isengard",
@@ -12868,6 +14345,9 @@
     "power": null,
     "type_line": "Land — Plains Island"
    }
+  ],
+  "keywords": [
+   "Surveil"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -12890,6 +14370,9 @@
     "type_line": "Legendary Creature — Elf Scout"
    }
   ],
+  "keywords": [
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{B}",
   "name": "Miara, Thorn of the Glade",
@@ -12907,6 +14390,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Mutant Ninja Turtle"
    }
+  ],
+  "keywords": [
+   "Food",
+   "Partner",
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -12932,6 +14420,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{2}{B}",
   "name": "Midgar, City of Mako // Reactor Raid",
@@ -12952,6 +14441,11 @@
     "type_line": "Creature — Insect Druid"
    }
   ],
+  "keywords": [
+   "Warp",
+   "Double",
+   "Landfall"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}{G}",
   "name": "Mightform Harmonizer",
@@ -12969,6 +14463,9 @@
     "power": "3",
     "type_line": "Creature — Beast"
    }
+  ],
+  "keywords": [
+   "Mutate"
   ],
   "layout": "mutate",
   "mana_cost": "{3}{G}",
@@ -12994,6 +14491,7 @@
     "type_line": "Legendary Planeswalker — Lukka"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{W}{W}",
   "name": "Mila, Crafty Companion // Lukka, Wayward Bonder",
@@ -13012,6 +14510,7 @@
     "type_line": "Legendary Artifact Creature — Phyrexian Artificer"
    }
   ],
+  "keywords": [],
   "layout": "meld",
   "mana_cost": "",
   "name": "Mishra, Lost to Phyrexia",
@@ -13029,6 +14528,11 @@
     "power": "5",
     "type_line": "Legendary Creature — Human Villain"
    }
+  ],
+  "keywords": [
+   "Lifelink",
+   "Vigilance",
+   "Darkforce Inversion"
   ],
   "layout": "normal",
   "mana_cost": "{5}{W}{B}",
@@ -13048,6 +14552,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Misty Rainforest",
@@ -13072,6 +14577,10 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [
+   "Manifest",
+   "Manifest dread"
+  ],
   "layout": "split",
   "mana_cost": "{2}{G} // {5}{G}",
   "name": "Moldering Gym // Weight Room",
@@ -13089,6 +14598,10 @@
     "power": "1",
     "type_line": "Legendary Creature — Human Villain"
    }
+  ],
+  "keywords": [
+   "Mill",
+   "Landfall"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -13108,6 +14621,7 @@
     "type_line": "Legendary Creature — Elemental Villain"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Molten Man, Inferno Incarnate",
@@ -13125,6 +14639,9 @@
     "power": "1",
     "type_line": "Legendary Creature — Lizard Mutant"
    }
+  ],
+  "keywords": [
+   "Reach"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -13156,6 +14673,12 @@
     "type_line": "Legendary Creature — Elemental Hero"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Prowess",
+   "Transform",
+   "Hexproof"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{W}",
   "name": "Monica Rambeau // Photon, Living Light",
@@ -13173,6 +14696,9 @@
     "power": null,
     "type_line": "Artifact"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{3}",
@@ -13198,6 +14724,9 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "adventure",
   "mana_cost": "{3}{U} // {1}{U}",
   "name": "Moonshae Pixie // Pixie Dust",
@@ -13215,6 +14744,9 @@
     "power": null,
     "type_line": "Artifact"
    }
+  ],
+  "keywords": [
+   "Channel"
   ],
   "layout": "normal",
   "mana_cost": "{U}",
@@ -13236,6 +14768,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Mossfire Valley",
@@ -13263,6 +14796,9 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Trample"
+  ],
   "layout": "adventure",
   "mana_cost": "{1}{G} // {1}{B}",
   "name": "Mosswood Dreadknight // Dread Whispers",
@@ -13281,6 +14817,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Mountain Valley",
@@ -13299,6 +14836,7 @@
     "type_line": "Legendary Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{0}",
   "name": "Mox Jasper",
@@ -13323,6 +14861,7 @@
     "type_line": "Legendary Creature — Raccoon Warrior"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}",
   "name": "Muerra, Trash Tactician",
@@ -13344,6 +14883,10 @@
     "type_line": "Creature — Elemental"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Evoke"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{U}",
   "name": "Mulldrifter",
@@ -13362,6 +14905,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Multiversal Passage",
@@ -13380,6 +14924,7 @@
     "type_line": "Land — Forest"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Murmuring Bosk",
@@ -13401,6 +14946,10 @@
     "power": "6",
     "type_line": "Creature — Mutant Beast"
    }
+  ],
+  "keywords": [
+   "Warp Vortex",
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{4}{U}{R}",
@@ -13426,6 +14975,9 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [
+   "Equip"
+  ],
   "layout": "adventure",
   "mana_cost": "{3} // {1}{B}",
   "name": "My Precious // Allure of Power",
@@ -13444,6 +14996,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Myriad Landscape",
@@ -13470,6 +15023,9 @@
     "type_line": "Artifact — Book"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{U}",
   "name": "Mysterious Tome // Chilling Chronicle",
@@ -13488,6 +15044,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Mystic Monastery",
@@ -13510,6 +15067,7 @@
     "type_line": "Land — Island"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Mystic Sanctuary",
@@ -13530,6 +15088,9 @@
     "type_line": "Legendary Creature — Kor Artificer"
    }
   ],
+  "keywords": [
+   "Affinity"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{R}{W}",
   "name": "Nahiri, Forged in Fury",
@@ -13547,6 +15108,10 @@
     "power": "1",
     "type_line": "Legendary Artifact Creature — Scientist"
    }
+  ],
+  "keywords": [
+   "Undying",
+   "Doctor's companion"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
@@ -13568,6 +15133,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Naya Panorama",
@@ -13587,6 +15153,10 @@
     "power": "4",
     "type_line": "Creature — Demon"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Delve"
   ],
   "layout": "normal",
   "mana_cost": "{7}{B}{B}",
@@ -13612,6 +15182,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Needleverge Pathway // Pillarverge Pathway",
@@ -13633,6 +15204,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Neglected Manor",
@@ -13654,6 +15226,9 @@
     "type_line": "Enchantment — Aura"
    }
   ],
+  "keywords": [
+   "Enchant"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Nerd Rage",
@@ -13671,6 +15246,11 @@
     "power": "5",
     "type_line": "Legendary Creature — Cat Nightmare Beast"
    }
+  ],
+  "keywords": [
+   "Lifelink",
+   "Mutate",
+   "Deathtouch"
   ],
   "layout": "mutate",
   "mana_cost": "{2}{W}{B}{G}",
@@ -13690,6 +15270,9 @@
     "type_line": "Creature — Bird"
    }
   ],
+  "keywords": [
+   "Flying"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Neurok Familiar",
@@ -13708,6 +15291,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{U}",
   "name": "New Perspectives",
@@ -13726,6 +15310,7 @@
     "type_line": "Legendary Creature — Elder Dinosaur"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{U}{U}",
   "name": "Nezahal, Primal Tide",
@@ -13743,6 +15328,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Cleric"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Menace"
   ],
   "layout": "normal",
   "mana_cost": "{2}{B}",
@@ -13762,6 +15352,9 @@
     "type_line": "Legendary Planeswalker — Nissa"
    }
   ],
+  "keywords": [
+   "Landfall"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{B}{G}",
   "name": "Nissa of Shadowed Boughs",
@@ -13780,6 +15373,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{G}{G}",
   "name": "Nissa's Triumph",
@@ -13797,6 +15391,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Spirit Dragon"
    }
+  ],
+  "keywords": [
+   "Flying"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}{W}{B}{B}",
@@ -13816,6 +15413,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Nomad Outpost",
@@ -13837,6 +15435,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Threshold"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -13864,6 +15465,13 @@
     "type_line": "Legendary Creature — Goblin Human Villain"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Goblin Formula",
+   "Transform",
+   "Menace",
+   "Connive"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{1}{U}",
   "name": "Norman Osborn // Green Goblin",
@@ -13881,6 +15489,9 @@
     "power": "5",
     "type_line": "Legendary Enchantment Creature — God"
    }
+  ],
+  "keywords": [
+   "Indestructible"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -13900,6 +15511,10 @@
     "type_line": "Legendary Creature — Human Scientist"
    }
   ],
+  "keywords": [
+   "Sonic Booster",
+   "Doctor's companion"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Nyssa of Traken",
@@ -13918,6 +15533,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Oakhollow Village",
@@ -13938,6 +15554,9 @@
     "power": "2",
     "type_line": "Creature — Snake Druid"
    }
+  ],
+  "keywords": [
+   "Exert"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -13963,6 +15582,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{3}{R}{W}",
   "name": "Oath of Eorl",
@@ -13981,6 +15601,7 @@
     "type_line": "Legendary Planeswalker — Nixilis"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{B}{B}",
   "name": "Ob Nixilis Reignited",
@@ -13999,6 +15620,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Oboro, Palace in the Clouds",
@@ -14018,6 +15640,10 @@
     "power": "8",
     "type_line": "Legendary Creature — Elemental Octopus"
    }
+  ],
+  "keywords": [
+   "Magecraft",
+   "Ward"
   ],
   "layout": "normal",
   "mana_cost": "{8}{U}{U}",
@@ -14043,6 +15669,10 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Trample"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{G}{G}",
   "name": "Ojer Kaslem, Deepest Growth // Temple of Cultivation",
@@ -14063,6 +15693,11 @@
     "type_line": "Legendary Creature — Cyclops Berserker"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Double"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
   "name": "Okaun, Eye of Chaos",
@@ -14081,6 +15716,10 @@
     "type_line": "Legendary Creature — Vampire Noble"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{B}{R}",
   "name": "Olivia, Crimson Bride",
@@ -14098,6 +15737,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Elemental"
    }
+  ],
+  "keywords": [
+   "Landfall"
   ],
   "layout": "normal",
   "mana_cost": "{R}{G}{W}{U}",
@@ -14128,6 +15770,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{6}{W}{W}",
   "name": "Ondu Inversion // Ondu Skyruins",
@@ -14148,6 +15791,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Opulent Palace",
@@ -14170,6 +15814,7 @@
     "type_line": "Creature — Elf Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Oracle of Mul Daya",
@@ -14188,6 +15833,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Oran-Rief, the Vastwood",
@@ -14208,6 +15854,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{1}{W}",
   "name": "Origin of Spider-Man",
@@ -14226,6 +15873,7 @@
     "type_line": "Creature — Snake Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Orochi Merge-Keeper",
@@ -14246,6 +15894,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Orzhov Basilica",
@@ -14267,6 +15916,7 @@
     "type_line": "Land — Gate"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Orzhov Guildgate",
@@ -14287,6 +15937,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Mayhem"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -14316,6 +15969,12 @@
     "type_line": "Artifact Creature — Golem"
    }
   ],
+  "keywords": [
+   "Scry",
+   "Flying",
+   "Craft",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{W}",
   "name": "Oteclan Landmark // Oteclan Levitator",
@@ -14333,6 +15992,10 @@
     "power": "6",
     "type_line": "Legendary Creature — Nightmare Beast"
    }
+  ],
+  "keywords": [
+   "Mutate",
+   "Trample"
   ],
   "layout": "mutate",
   "mana_cost": "{3}{B}{G}{U}",
@@ -14352,6 +16015,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}",
   "name": "Overabundance",
@@ -14376,6 +16040,9 @@
     "type_line": "Creature — Wall"
    }
   ],
+  "keywords": [
+   "Defender"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Overgrown Battlement",
@@ -14396,6 +16063,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Overgrown Farmland",
@@ -14417,6 +16085,7 @@
     "type_line": "Land — Swamp Forest"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Overgrown Tomb",
@@ -14437,6 +16106,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Soldier Scientist"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}{G}",
@@ -14462,6 +16135,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{2}{R} // {1}{R}",
   "name": "Painter's Studio // Defaced Gallery",
@@ -14479,6 +16153,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Elemental Dog"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Haste",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{R}{G}",
@@ -14498,6 +16177,7 @@
     "type_line": "Artifact Creature — Myr"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Palladium Myr",
@@ -14518,6 +16198,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Paradise Plume",
@@ -14542,6 +16223,9 @@
     "type_line": "Creature — Elemental Beast"
    }
   ],
+  "keywords": [
+   "Mutate"
+  ],
   "layout": "mutate",
   "mana_cost": "{2}{G}{U}",
   "name": "Parcelbeast",
@@ -14559,6 +16243,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Will of the Planeswalkers"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R}",
@@ -14580,6 +16267,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Flashback",
+   "Scry"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Path to the Festival",
@@ -14598,6 +16289,9 @@
     "type_line": "Artifact Creature — Beast"
    }
   ],
+  "keywords": [
+   "Unearth"
+  ],
   "layout": "normal",
   "mana_cost": "{5}",
   "name": "Perennial Behemoth",
@@ -14615,6 +16309,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -14642,6 +16339,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{B}",
   "name": "Pestilent Cauldron // Restorative Burst",
@@ -14660,6 +16360,7 @@
     "type_line": "Artifact Creature — Phyrexian Construct"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{6}",
   "name": "Phyrexian Devourer",
@@ -14678,6 +16379,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Phyrexian Totem",
@@ -14697,6 +16399,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}{B}",
@@ -14722,6 +16427,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Prowess"
+  ],
   "layout": "modal_dfc",
   "mana_cost": "{3}{R}{R}",
   "name": "Pinnacle Monk // Mystic Peak",
@@ -14742,6 +16450,11 @@
     "type_line": "Legendary Creature — Halfling Advisor"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Food",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{B}{G}",
   "name": "Pippin, Warden of Isengard",
@@ -14760,6 +16473,10 @@
     "type_line": "Legendary Creature — Human"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Pir, Imaginative Rascal",
@@ -14777,6 +16494,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{3}{R}",
@@ -14802,6 +16522,7 @@
     "type_line": "Legendary Creature — Starfish Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Plagon, Lord of the Beach",
@@ -14820,6 +16541,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Plaza of Harmony",
@@ -14845,6 +16567,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Polluted Delta",
@@ -14863,6 +16586,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Port Town",
@@ -14884,6 +16608,9 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "",
   "name": "Port of Karfell",
@@ -14904,6 +16631,7 @@
     "type_line": "Creature — Human Cleric"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{B}",
   "name": "Priest of Forgotten Gods",
@@ -14924,6 +16652,7 @@
     "type_line": "Legendary Creature — Human Noble Advisor"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{W}{U}{B}",
   "name": "Princess Irulan Corrino",
@@ -14941,6 +16670,9 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Noble Ally"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
@@ -14961,6 +16693,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -14983,6 +16718,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Prismatic Vista",
@@ -15001,6 +16737,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{X}{B}{B}",
   "name": "Profane Command",
@@ -15019,6 +16756,7 @@
     "type_line": "Legendary Creature — Human Scientist"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Professor Hojo",
@@ -15037,6 +16775,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{X}{U}",
   "name": "Prosperity",
@@ -15054,6 +16793,9 @@
     "power": "1",
     "type_line": "Creature — Halfling Citizen"
    }
+  ],
+  "keywords": [
+   "Treasure"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -15085,6 +16827,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Fuse"
+  ],
   "layout": "split",
   "mana_cost": "{2}{W} // {1}{U}",
   "name": "Protect // Serve",
@@ -15102,6 +16847,10 @@
     "power": "1",
     "type_line": "Creature — Human Warrior"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}",
@@ -15121,6 +16870,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}",
   "name": "Psychotic Fury",
@@ -15139,6 +16889,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Public Thoroughfare",
@@ -15163,6 +16914,10 @@
     "type_line": "Legendary Creature — Human Artificer Villain"
    }
   ],
+  "keywords": [
+   "Goad",
+   "Treasure"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Puppet Master, String Puller",
@@ -15181,6 +16936,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{U}",
   "name": "Pym Particles",
@@ -15199,6 +16955,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}",
   "name": "Pyramid of the Pantheon",
@@ -15229,6 +16986,10 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Prowess",
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{1}{R}{R} // {R}",
   "name": "Pyre Rhymer // Molten Tide",
@@ -15248,6 +17009,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -15270,6 +17034,7 @@
     "type_line": "Creature — Turtle Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}{G/U}{U}",
   "name": "Quandrix Cultivator",
@@ -15294,6 +17059,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{1}{G} // {1}{R}",
   "name": "Questing Druid // Seek the Beast",
@@ -15312,6 +17078,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Racers' Ring",
@@ -15333,6 +17100,7 @@
     "type_line": "Land — Forest Plains"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Radiant Grove",
@@ -15354,6 +17122,7 @@
     "type_line": "Land — Mountain Plains"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Radiant Summit",
@@ -15375,6 +17144,13 @@
     "type_line": "Legendary Creature — Beast Avatar"
    }
   ],
+  "keywords": [
+   "Reach",
+   "Vigilance",
+   "Haste",
+   "Trample",
+   "Menace"
+  ],
   "layout": "meld",
   "mana_cost": "",
   "name": "Ragnarok, Divine Deliverance",
@@ -15393,6 +17169,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Rakdos Carnarium",
@@ -15414,6 +17191,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2/B}{2/G}{2/U}",
   "name": "Rakshasa's Bargain",
@@ -15438,6 +17216,9 @@
     "type_line": "Legendary Planeswalker — Ral"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{1}{R}",
   "name": "Ral, Monsoon Mage // Ral, Leyline Prodigy",
@@ -15456,6 +17237,7 @@
     "type_line": "Land — Desert"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Ramunap Ruins",
@@ -15483,6 +17265,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{1}{R} // {2}{R}",
   "name": "Ratcatcher Trainee // Pest Problem",
@@ -15500,6 +17283,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Warrior"
    }
+  ],
+  "keywords": [
+   "Ward"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
@@ -15519,6 +17305,10 @@
     "type_line": "Creature — Fish"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Haste"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{R}",
   "name": "Ravenous Cosmozoan",
@@ -15536,6 +17326,10 @@
     "power": "3",
     "type_line": "Artifact Creature — Golem"
    }
+  ],
+  "keywords": [
+   "Affinity",
+   "Vigilance"
   ],
   "layout": "normal",
   "mana_cost": "{6}",
@@ -15561,6 +17355,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{W}",
   "name": "Razorgrass Ambush // Razorgrass Field",
@@ -15581,6 +17376,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Realm of Koh",
@@ -15601,6 +17397,7 @@
     "type_line": "Artifact Creature — Borg"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Reconnaissance Partition",
@@ -15618,6 +17415,10 @@
     "power": "2",
     "type_line": "Creature — Homunculus"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "Convoke"
   ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
@@ -15637,6 +17438,10 @@
     "type_line": "Artifact Creature — Zombie Rat"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Affinity"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{B}",
   "name": "Refurbished Familiar",
@@ -15654,6 +17459,11 @@
     "power": "4",
     "type_line": "Legendary Creature — Angel"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{5}{W}",
@@ -15673,6 +17483,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Rejuvenating Springs",
@@ -15694,6 +17505,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Relic of Sauron",
@@ -15716,6 +17528,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Remote Farm",
@@ -15736,6 +17549,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Renewal",
@@ -15754,6 +17568,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{W}{W}",
   "name": "Repair and Recharge",
@@ -15773,6 +17588,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Improvise"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
@@ -15798,6 +17616,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{B/G}",
   "name": "Revitalizing Repast // Old-Growth Grove",
@@ -15819,6 +17638,11 @@
     "type_line": "Legendary Creature — Human Soldier"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Vigilance",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}",
   "name": "Rhoda, Geist Avenger",
@@ -15837,6 +17661,7 @@
     "type_line": "Legendary Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Rhonas's Monument",
@@ -15854,6 +17679,9 @@
     "power": "4",
     "type_line": "Creature — Dinosaur"
    }
+  ],
+  "keywords": [
+   "Enrage"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{G}",
@@ -15873,6 +17701,7 @@
     "type_line": "Land — Lair"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Rith's Grove",
@@ -15895,6 +17724,7 @@
     "type_line": "Legendary Creature — Human Advisor"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{5}{U}{B}",
   "name": "Riven Turnbull",
@@ -15921,6 +17751,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "",
   "name": "Riverglide Pathway // Lavaglide Pathway",
@@ -15942,6 +17773,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Riverpyre Verge",
@@ -15963,6 +17795,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Riveteers Overlook",
@@ -15987,6 +17820,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Aftermath"
+  ],
   "layout": "split",
   "mana_cost": "{2}{G} // {1}{R}{R}",
   "name": "Road // Ruin",
@@ -16004,6 +17840,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Casualty"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
@@ -16023,6 +17862,12 @@
     "type_line": "Legendary Creature — Rhino Mutant"
    }
   ],
+  "keywords": [
+   "Landcycling",
+   "Forestcycling",
+   "Typecycling",
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{G}{G}",
   "name": "Rocksteady, Crash Courser",
@@ -16040,6 +17885,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Rhino Mutant"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
@@ -16059,6 +17909,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Rocky Tar Pit",
@@ -16076,6 +17927,13 @@
     "power": "6",
     "type_line": "Artifact Creature — Construct"
    }
+  ],
+  "keywords": [
+   "Surveil",
+   "Landcycling",
+   "Basic landcycling",
+   "Typecycling",
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "{4}{B}{B}",
@@ -16095,6 +17953,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Rogue's Passage",
@@ -16115,6 +17974,7 @@
     "type_line": "Land — Planet"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Romulus",
@@ -16136,6 +17996,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Roots of Wisdom",
@@ -16154,6 +18017,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Rootwater Depths",
@@ -16175,6 +18039,14 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Soldier"
    }
+  ],
+  "keywords": [
+   "Lifelink",
+   "Investigate",
+   "The Last Centurion",
+   "Partner with",
+   "First strike",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{W}{U}",
@@ -16200,6 +18072,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{2}{G} // {G}",
   "name": "Rosethorn Acolyte // Seasonal Ritual",
@@ -16224,6 +18097,7 @@
     "type_line": "Legendary Creature — Giant Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{R/G}",
   "name": "Rosheen Meanderer",
@@ -16244,6 +18118,9 @@
     "type_line": "Creature — Phyrexian Wolf"
    }
   ],
+  "keywords": [
+   "Infect"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Rot Wolf",
@@ -16261,6 +18138,10 @@
     "power": null,
     "type_line": "Legendary Planeswalker — Rowan"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{R}{R}",
@@ -16286,6 +18167,7 @@
     "type_line": "Legendary Planeswalker — Will"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{2}{R}",
   "name": "Rowan, Scholar of Sparks // Will, Scholar of Frost",
@@ -16310,6 +18192,7 @@
     "type_line": "Legendary Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "flip",
   "mana_cost": "{2}{W}",
   "name": "Rune-Tail, Kitsune Ascendant // Rune-Tail's Essence",
@@ -16334,6 +18217,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{U/R}{U/R}",
   "name": "Rush of Inspiration // Crackling Falls",
@@ -16355,6 +18239,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}{U}",
   "name": "Rush of Knowledge",
@@ -16373,6 +18258,7 @@
     "type_line": "Legendary Creature — Snake Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}{G}",
   "name": "Sachi, Daughter of Seshiro",
@@ -16399,6 +18285,11 @@
     "type_line": "Creature — Werewolf"
    }
   ],
+  "keywords": [
+   "Vigilance",
+   "Transform",
+   "Trample"
+  ],
   "layout": "transform",
   "mana_cost": "{4}{G}",
   "name": "Sage of Ancient Lore // Werewolf of Ancient Hunger",
@@ -16417,6 +18308,7 @@
     "type_line": "Creature — Snake Shaman"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Sakura-Tribe Elder",
@@ -16434,6 +18326,9 @@
     "power": "4",
     "type_line": "Creature — Beast"
    }
+  ],
+  "keywords": [
+   "Affinity"
   ],
   "layout": "normal",
   "mana_cost": "{5}{W}",
@@ -16453,6 +18348,11 @@
     "type_line": "Legendary Creature — Halfling Peasant"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Food",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{G}{W}",
   "name": "Sam, Loyal Attendant",
@@ -16470,6 +18370,12 @@
     "power": "4",
     "type_line": "Legendary Creature — Human Warrior Cleric"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "First strike",
+   "Haste",
+   "Start your engines!"
   ],
   "layout": "normal",
   "mana_cost": "{3}{R}{G}{W}",
@@ -16495,6 +18401,10 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Treasure",
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{U}{R} // {3}{U}{R}",
   "name": "Sanar, Unfinished Genius // Wild Idea",
@@ -16512,6 +18422,9 @@
     "power": "5",
     "type_line": "Creature — Angel Soldier"
    }
+  ],
+  "keywords": [
+   "Flying"
   ],
   "layout": "normal",
   "mana_cost": "{4}{W}{W}",
@@ -16531,6 +18444,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Sand Silos",
@@ -16551,6 +18465,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Saprazzan Cove",
@@ -16571,6 +18486,10 @@
     "type_line": "Legendary Creature — Human Detective"
    }
   ],
+  "keywords": [
+   "Investigate",
+   "Doctor's companion"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{W}",
   "name": "Sarah Jane Smith",
@@ -16588,6 +18507,9 @@
     "power": "3",
     "type_line": "Creature — Wolf"
    }
+  ],
+  "keywords": [
+   "Foretell"
   ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
@@ -16607,6 +18529,7 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U}{B}",
   "name": "Sauron's Ransom",
@@ -16625,6 +18548,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Savage Lands",
@@ -16647,6 +18571,7 @@
     "type_line": "Land — Forest Plains"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Savannah",
@@ -16668,6 +18593,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Scalding Tarn",
@@ -16686,6 +18612,7 @@
     "type_line": "Artifact Creature — Scarecrow"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}",
   "name": "Scarecrone",
@@ -16704,6 +18631,7 @@
     "type_line": "Legendary Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{4}",
   "name": "Sceptre of Eternal Glory",
@@ -16728,6 +18656,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Scorched Ruins",
@@ -16753,6 +18682,10 @@
     "power": "2",
     "type_line": "Creature — Werewolf"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "Transform"
   ],
   "layout": "transform",
   "mana_cost": "{1}{G}",
@@ -16780,6 +18713,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{4}{U}{U}{U}",
   "name": "Sea Gate Restoration // Sea Gate, Reborn",
@@ -16800,6 +18734,7 @@
     "type_line": "Creature — Merfolk Wizard"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{U}",
   "name": "Sea Scryer",
@@ -16821,6 +18756,10 @@
     "type_line": "Creature — Octopus"
    }
   ],
+  "keywords": [
+   "Mutate",
+   "Flash"
+  ],
   "layout": "mutate",
   "mana_cost": "{1}{U}{U}",
   "name": "Sea-Dasher Octopus",
@@ -16839,6 +18778,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Seaside Citadel",
@@ -16861,6 +18801,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{W}{W}",
   "name": "Season of the Burrow",
@@ -16879,6 +18820,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Secluded Glen",
@@ -16900,6 +18842,13 @@
     "type_line": "Creature — Dinosaur"
    }
   ],
+  "keywords": [
+   "Mountaincycling",
+   "Landcycling",
+   "Trample",
+   "Typecycling",
+   "Cycling"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{R}{R}",
   "name": "Seismic Monstrosaur",
@@ -16918,6 +18867,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Selesnya Sanctuary",
@@ -16945,6 +18895,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{2}{W}",
   "name": "Selfless Glyphweaver // Deadly Vanity",
@@ -16963,6 +18914,7 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Serra's Sanctum",
@@ -16983,6 +18935,11 @@
     "type_line": "Legendary Creature — Shark Bird"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}{U}",
   "name": "Shabraz, the Skyshark",
@@ -17000,6 +18957,9 @@
     "power": "3",
     "type_line": "Legendary Creature — Human Elf Cleric"
    }
+  ],
+  "keywords": [
+   "Choose a background"
   ],
   "layout": "normal",
   "mana_cost": "{3}{B}",
@@ -17019,6 +18979,7 @@
     "type_line": "Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}{R}",
   "name": "Share the Spoils",
@@ -17036,6 +18997,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -17063,6 +19027,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{X}{R}{R}",
   "name": "Shatterskull Smashing // Shatterskull, the Hammer Pass",
@@ -17082,6 +19047,9 @@
     "power": "1",
     "type_line": "Legendary Enchantment Creature — Snake Druid"
    }
+  ],
+  "keywords": [
+   "Channel"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
@@ -17107,6 +19075,10 @@
     "type_line": "Legendary Creature — Dragon"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Treasure"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{B}{B}",
   "name": "Sidequest: Hunt the Mark // Yiazmat, Ultimate Mark",
@@ -17124,6 +19096,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Replicate"
   ],
   "layout": "normal",
   "mana_cost": "{1}{R}",
@@ -17143,6 +19118,11 @@
     "type_line": "Legendary Creature — Cat Nightmare"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Menace"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{B}{R}",
   "name": "Silvar, Devourer of the Free",
@@ -17161,6 +19141,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Simic Growth Chamber",
@@ -17182,6 +19163,9 @@
     "type_line": "Creature — Devil"
    }
   ],
+  "keywords": [
+   "Menace"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{R}",
   "name": "Sin Prodder",
@@ -17200,6 +19184,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}",
   "name": "Skycloud Egg",
@@ -17220,6 +19205,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{U}",
@@ -17245,6 +19233,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{2}{R} // {3}{U}",
   "name": "Smoky Lounge // Misty Salon",
@@ -17265,6 +19254,7 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{1}",
   "name": "Sol Ring",
@@ -17285,6 +19275,9 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [
+   "Suspend"
+  ],
   "layout": "normal",
   "mana_cost": "",
   "name": "Sol Talisman",
@@ -17304,6 +19297,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Scry"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -17326,6 +19322,7 @@
     "type_line": "Creature — Human Druid"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Somberwald Sage",
@@ -17350,6 +19347,10 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [
+   "Treasure",
+   "Scry"
+  ],
   "layout": "saga",
   "mana_cost": "{3}{G}{U}",
   "name": "Song of Eärendil",
@@ -17368,6 +19369,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{1}{G}",
   "name": "Song of Freyalise",
@@ -17398,6 +19400,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{3}{R}{R}",
   "name": "Song-Mad Treachery // Song-Mad Ruins",
@@ -17418,6 +19421,7 @@
     "type_line": "Enchantment — Class"
    }
   ],
+  "keywords": [],
   "layout": "class",
   "mana_cost": "{U}{R}",
   "name": "Sorcerer Class",
@@ -17439,6 +19443,11 @@
     "type_line": "Creature — Human Warrior"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Deathtouch"
+  ],
   "layout": "normal",
   "mana_cost": "{4}{B}",
   "name": "Soulblade Corrupter",
@@ -17456,6 +19465,11 @@
     "power": "2",
     "type_line": "Creature — Elf Warrior"
    }
+  ],
+  "keywords": [
+   "Support",
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{G}",
@@ -17475,6 +19489,10 @@
     "type_line": "Creature — Eldrazi Fungus"
    }
   ],
+  "keywords": [
+   "Devoid",
+   "Kicker"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{G}",
   "name": "Sowing Mycospawn",
@@ -17492,6 +19510,9 @@
     "power": null,
     "type_line": "Land — Forest Plains Island"
    }
+  ],
+  "keywords": [
+   "Cycling"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -17515,6 +19536,9 @@
     "type_line": "Artifact"
    }
   ],
+  "keywords": [
+   "Magecraft"
+  ],
   "layout": "normal",
   "mana_cost": "{2}",
   "name": "Spell Satchel",
@@ -17535,6 +19559,9 @@
     "type_line": "Legendary Creature — Vulcan Human Scientist"
    }
   ],
+  "keywords": [
+   "Vigilance"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{U}{U}",
   "name": "Spock, Logical Choice",
@@ -17553,6 +19580,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Springjack Pasture",
@@ -17578,6 +19606,9 @@
     "type_line": "Instant"
    }
   ],
+  "keywords": [
+   "Storm"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}",
   "name": "Sprouting Vines",
@@ -17595,6 +19626,9 @@
     "power": null,
     "type_line": "Legendary Land"
    }
+  ],
+  "keywords": [
+   "Federation"
   ],
   "layout": "normal",
   "mana_cost": "",
@@ -17621,6 +19655,9 @@
     "type_line": "Enchantment — Aura"
    }
   ],
+  "keywords": [
+   "Enchant"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{U}",
   "name": "Stark's Ingenuity",
@@ -17639,6 +19676,7 @@
     "type_line": "Land — Town"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Starting Town",
@@ -17664,6 +19702,9 @@
     "type_line": "Creature — Leviathan"
    }
   ],
+  "keywords": [
+   "Warp"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{U}{U}",
   "name": "Starwinder",
@@ -17682,6 +19723,7 @@
     "type_line": "Land — Island Mountain"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Steam Vents",
@@ -17708,6 +19750,9 @@
     "power": null,
     "type_line": "Land"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "modal_dfc",
   "mana_cost": "{2}{G/W}",
@@ -17736,6 +19781,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Prepared"
+  ],
   "layout": "prepare",
   "mana_cost": "{G} // {1}{G}",
   "name": "Studious First-Year // Rampant Growth",
@@ -17760,6 +19808,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{1}{R/G}",
   "name": "Stump Stomp // Burnwillow Clearing",
@@ -17781,6 +19830,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Sulfur Vent",
@@ -17803,6 +19853,7 @@
     "type_line": "Enchantment Creature — Saga Wolf"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{2}{G}",
   "name": "Summon: Fenrir",
@@ -17820,6 +19871,9 @@
     "power": "6",
     "type_line": "Enchantment Creature — Saga Leviathan"
    }
+  ],
+  "keywords": [
+   "Ward"
   ],
   "layout": "saga",
   "mana_cost": "{4}{U}{U}",
@@ -17839,6 +19893,11 @@
     "type_line": "Enchantment Creature — Saga Giant"
    }
   ],
+  "keywords": [
+   "Reach",
+   "Trample",
+   "Mill"
+  ],
   "layout": "saga",
   "mana_cost": "{3}{G}{G}",
   "name": "Summon: Titan",
@@ -17857,6 +19916,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Sunbaked Canyon",
@@ -17884,6 +19944,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{3}{W/U}{W/U}",
   "name": "Suppression Ray // Orderly Plaza",
@@ -17905,6 +19966,9 @@
     "type_line": "Legendary Creature — Time Lord"
    }
   ],
+  "keywords": [
+   "Doctor's companion"
+  ],
   "layout": "normal",
   "mana_cost": "{1}{G}",
   "name": "Susan Foreman",
@@ -17925,6 +19989,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Svyelunite Temple",
@@ -17945,6 +20010,7 @@
     "type_line": "Basic Land — Swamp"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Swamp",
@@ -17965,6 +20031,7 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{8}{U}{U}",
   "name": "Sway of the Stars",
@@ -17982,6 +20049,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Knight"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Double strike"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}",
@@ -18001,6 +20073,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Tainted Wood",
@@ -18029,6 +20102,11 @@
     "type_line": "Legendary Planeswalker — Tamiyo"
    }
   ],
+  "keywords": [
+   "Flying",
+   "Investigate",
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{U}",
   "name": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
@@ -18053,6 +20131,10 @@
     "type_line": "Legendary Creature — Human Shaman"
    }
   ],
+  "keywords": [
+   "Delve",
+   "Mill"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{B}",
   "name": "Tasigur, the Golden Fang",
@@ -18071,6 +20153,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Terminal Moraine",
@@ -18097,6 +20180,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{5} // {2}{W}",
   "name": "The Arkenstone // Seek the Heart",
@@ -18115,6 +20199,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{1}{B}{R}",
   "name": "The Bloodsky Massacre",
@@ -18135,6 +20220,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{3}{R}",
   "name": "The Brothers' War",
@@ -18152,6 +20238,9 @@
     "power": null,
     "type_line": "Enchantment — Saga"
    }
+  ],
+  "keywords": [
+   "Read Ahead"
   ],
   "layout": "saga",
   "mana_cost": "{3}{B}{B}",
@@ -18171,6 +20260,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{2}{B}",
   "name": "The Death of Gwen Stacy",
@@ -18188,6 +20278,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Time Lord Doctor"
    }
+  ],
+  "keywords": [
+   "Mill"
   ],
   "layout": "normal",
   "mana_cost": "{4}{W}{U}",
@@ -18212,6 +20305,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Demon Noble Wizard"
    }
+  ],
+  "keywords": [
+   "Starfall",
+   "Transform"
   ],
   "layout": "transform",
   "mana_cost": "{U}{R}",
@@ -18240,6 +20337,11 @@
     "type_line": "Legendary Artifact Land"
    }
   ],
+  "keywords": [
+   "Transform",
+   "Descend",
+   "Mill"
+  ],
   "layout": "transform",
   "mana_cost": "{2}{U}",
   "name": "The Everflowing Well // The Myriad Pools",
@@ -18260,6 +20362,9 @@
     "type_line": "Legendary Creature — Time Lord Doctor"
    }
   ],
+  "keywords": [
+   "Food"
+  ],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
   "name": "The Fourth Doctor",
@@ -18277,6 +20382,9 @@
     "power": "4",
     "type_line": "Legendary Creature — Time Lord Doctor"
    }
+  ],
+  "keywords": [
+   "Investigate"
   ],
   "layout": "normal",
   "mana_cost": "{3}{R}{G}",
@@ -18296,6 +20404,9 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [
+   "Treasure"
+  ],
   "layout": "saga",
   "mana_cost": "{3}{G}{W}",
   "name": "The Inner Light",
@@ -18314,6 +20425,7 @@
     "type_line": "Legendary Enchantment"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{2}{W}{B}",
   "name": "The Kenriths' Royal Funeral",
@@ -18332,6 +20444,7 @@
     "type_line": "Legendary Artifact — Powerstone"
    }
   ],
+  "keywords": [],
   "layout": "meld",
   "mana_cost": "{5}",
   "name": "The Mightstone and Weakstone",
@@ -18352,6 +20465,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{1}{R}",
   "name": "The Naked Time",
@@ -18369,6 +20483,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Crocodile Elk Turtle"
    }
+  ],
+  "keywords": [
+   "Defender"
   ],
   "layout": "normal",
   "mana_cost": "{10}{G}",
@@ -18388,6 +20505,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{1}{W}{U}",
   "name": "The Raven's Warning",
@@ -18405,6 +20523,9 @@
     "power": "2",
     "type_line": "Legendary Creature — Time Lord Doctor"
    }
+  ],
+  "keywords": [
+   "How Civil of You"
   ],
   "layout": "normal",
   "mana_cost": "{2}{W}{U}",
@@ -18424,6 +20545,9 @@
     "type_line": "Legendary Creature — Time Lord Doctor"
    }
   ],
+  "keywords": [
+   "Investigate"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}{U}",
   "name": "The Seventh Doctor",
@@ -18441,6 +20565,11 @@
     "power": "2",
     "type_line": "Legendary Creature — Time Lord Doctor"
    }
+  ],
+  "keywords": [
+   "Treasure",
+   "Food",
+   "Trample"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{U}",
@@ -18460,6 +20589,11 @@
     "type_line": "Legendary Creature — Human Samurai Noble"
    }
   ],
+  "keywords": [
+   "Double strike",
+   "Flash",
+   "Convoke"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}{W}",
   "name": "The Wandering Rescuer",
@@ -18477,6 +20611,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Affinity"
   ],
   "layout": "normal",
   "mana_cost": "{4}{U}",
@@ -18496,6 +20633,10 @@
     "type_line": "Legendary Creature — Merfolk Wizard"
    }
   ],
+  "keywords": [
+   "Partner",
+   "Scry"
+  ],
   "layout": "normal",
   "mana_cost": "{G}{U}",
   "name": "Thrasios, Triton Hero",
@@ -18513,6 +20654,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Spirit"
    }
+  ],
+  "keywords": [
+   "Flying",
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{U}",
@@ -18532,6 +20678,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Tinder Farm",
@@ -18554,6 +20701,12 @@
     "type_line": "Legendary Creature — Elemental Avatar"
    }
   ],
+  "keywords": [
+   "Reach",
+   "Vigilance",
+   "Haste",
+   "Trample"
+  ],
   "layout": "meld",
   "mana_cost": "",
   "name": "Titania, Gaea Incarnate",
@@ -18571,6 +20724,10 @@
     "power": "3",
     "type_line": "Legendary Creature — Elemental"
    }
+  ],
+  "keywords": [
+   "Reach",
+   "Meld"
   ],
   "layout": "meld",
   "mana_cost": "{1}{G}{G}",
@@ -18596,6 +20753,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Fuse"
+  ],
   "layout": "split",
   "mana_cost": "{2}{B} // {2}{R}",
   "name": "Toil // Trouble",
@@ -18613,6 +20773,10 @@
     "power": "1",
     "type_line": "Legendary Creature — Illusion"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
@@ -18632,6 +20796,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Tournament Grounds",
@@ -18654,6 +20819,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{R/W}{G}",
@@ -18679,6 +20847,9 @@
     "type_line": "Sorcery"
    }
   ],
+  "keywords": [
+   "Affinity"
+  ],
   "layout": "normal",
   "mana_cost": "{5}{U}{U}",
   "name": "Travel the Overworld",
@@ -18696,6 +20867,9 @@
     "power": null,
     "type_line": "Sorcery"
    }
+  ],
+  "keywords": [
+   "Delve"
   ],
   "layout": "normal",
   "mana_cost": "{7}{U}",
@@ -18715,6 +20889,7 @@
     "type_line": "Land — Lair"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Treva's Ruins",
@@ -18737,6 +20912,10 @@
     "type_line": "Legendary Creature — Human Soldier"
    }
   ],
+  "keywords": [
+   "Partner with",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{W}",
   "name": "Trynn, Champion of Freedom",
@@ -18754,6 +20933,10 @@
     "power": "2",
     "type_line": "Legendary Creature — Whale Wolf"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{1}{U}{B}",
@@ -18773,6 +20956,7 @@
     "type_line": "Enchantment Land — Urza's Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "",
   "name": "Urza's Saga",
@@ -18793,6 +20977,9 @@
     "type_line": "Legendary Creature — Human Artificer"
    }
   ],
+  "keywords": [
+   "Meld"
+  ],
   "layout": "meld",
   "mana_cost": "{1}{W}{U}",
   "name": "Urza, Lord Protector",
@@ -18811,6 +20998,7 @@
     "type_line": "Legendary Planeswalker — Urza"
    }
   ],
+  "keywords": [],
   "layout": "meld",
   "mana_cost": "",
   "name": "Urza, Planeswalker",
@@ -18828,6 +21016,9 @@
     "power": null,
     "type_line": "Enchantment — Aura"
    }
+  ],
+  "keywords": [
+   "Enchant"
   ],
   "layout": "normal",
   "mana_cost": "{G}",
@@ -18859,6 +21050,9 @@
     "type_line": "Legendary Land"
    }
   ],
+  "keywords": [
+   "Transform"
+  ],
   "layout": "transform",
   "mana_cost": "{3}{R}",
   "name": "Vance's Blasting Cannons // Spitfire Bastion",
@@ -18879,6 +21073,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Verdant Catacombs",
@@ -18896,6 +21091,10 @@
     "power": "2",
     "type_line": "Legendary Creature — Human Wizard"
    }
+  ],
+  "keywords": [
+   "Vigilance",
+   "Choose a background"
   ],
   "layout": "normal",
   "mana_cost": "{3}{U}",
@@ -18916,6 +21115,9 @@
     "power": "8",
     "type_line": "Legendary Creature — Demon"
    }
+  ],
+  "keywords": [
+   "Flying"
   ],
   "layout": "normal",
   "mana_cost": "{5}{B}{B}{B}",
@@ -18941,6 +21143,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{5}{G}{G} // {G}",
   "name": "Virtue of Strength // Garenbrig Growth",
@@ -18958,6 +21161,11 @@
     "power": "1",
     "type_line": "Legendary Creature — Azra Assassin"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner",
+   "Deathtouch"
   ],
   "layout": "normal",
   "mana_cost": "{2}{B}",
@@ -18977,6 +21185,11 @@
     "type_line": "Legendary Creature — Rogue"
    }
   ],
+  "keywords": [
+   "Deal with the Black Guardian",
+   "Goad",
+   "Doctor's companion"
+  ],
   "layout": "normal",
   "mana_cost": "{3}{B}",
   "name": "Vislor Turlough",
@@ -18995,6 +21208,7 @@
     "type_line": "Creature — Human Cleric"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "{3}{U}",
   "name": "Vizier of the Anointed",
@@ -19013,6 +21227,7 @@
     "type_line": "Enchantment — Saga"
    }
   ],
+  "keywords": [],
   "layout": "saga",
   "mana_cost": "{4}{R}{G}",
   "name": "Waking the Trolls",
@@ -19037,6 +21252,7 @@
     "type_line": "Enchantment — Room"
    }
   ],
+  "keywords": [],
   "layout": "split",
   "mana_cost": "{2}{G} // {3}{G}{G}",
   "name": "Walk-In Closet // Forgotten Cellar",
@@ -19055,6 +21271,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Waterlogged Grove",
@@ -19082,6 +21299,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "modal_dfc",
   "mana_cost": "{3}{U/B}",
   "name": "Waterlogged Teachings // Inundated Archive",
@@ -19102,6 +21320,9 @@
     "power": null,
     "type_line": "Artifact"
    }
+  ],
+  "keywords": [
+   "Landfall"
   ],
   "layout": "normal",
   "mana_cost": "{3}",
@@ -19128,6 +21349,10 @@
     "type_line": "Legendary Creature — Human"
    }
   ],
+  "keywords": [
+   "Investigate",
+   "Partner"
+  ],
   "layout": "normal",
   "mana_cost": "{W}{B}",
   "name": "Wernog, Rider's Chaplain",
@@ -19145,6 +21370,10 @@
     "power": null,
     "type_line": "Legendary Planeswalker — Will"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{U}{U}",
@@ -19164,6 +21393,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Windswept Heath",
@@ -19182,6 +21412,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Wizards' School",
@@ -19205,6 +21436,9 @@
     "type_line": "Artifact Creature — Construct"
    }
   ],
+  "keywords": [
+   "Prototype"
+  ],
   "layout": "prototype",
   "mana_cost": "{10}",
   "name": "Woodcaller Automaton",
@@ -19223,6 +21457,7 @@
     "type_line": "Land"
    }
   ],
+  "keywords": [],
   "layout": "normal",
   "mana_cost": "",
   "name": "Wooded Foothills",
@@ -19247,6 +21482,7 @@
     "type_line": "Instant — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{2}{W} // {G}",
   "name": "Woodland Acolyte // Mend the Wilds",
@@ -19264,6 +21500,11 @@
     "power": "3",
     "type_line": "Legendary Creature — Hyena Beast"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Vigilance",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{2}{G}{W}",
@@ -19289,6 +21530,10 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [
+   "Scry",
+   "Flying"
+  ],
   "layout": "adventure",
   "mana_cost": "{4}{U} // {1}{U}",
   "name": "Young Blue Dragon // Sand Augury",
@@ -19306,6 +21551,9 @@
     "power": "1",
     "type_line": "Legendary Creature — Human Cleric"
    }
+  ],
+  "keywords": [
+   "Grand Summon"
   ],
   "layout": "normal",
   "mana_cost": "{1}{G}{W}{U}",
@@ -19337,6 +21585,7 @@
     "type_line": "Sorcery — Adventure"
    }
   ],
+  "keywords": [],
   "layout": "adventure",
   "mana_cost": "{4}{G}{G}",
   "name": "Zanarkand, Ancient Metropolis // Lasting Fayth",
@@ -19356,6 +21605,10 @@
     "power": "1",
     "type_line": "Legendary Creature — Homunculus"
    }
+  ],
+  "keywords": [
+   "Partner with",
+   "Partner"
   ],
   "layout": "normal",
   "mana_cost": "{4}{U}",
