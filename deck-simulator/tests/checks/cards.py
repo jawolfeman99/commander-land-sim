@@ -1245,6 +1245,33 @@ NOTE_CASES = [
         "player owns from exile onto the battlefield under your control.",
         "finds lands in a way the sims don't play",
     ),
+    # Card draw that does more, but costs more too: both are said (Great
+    # Intelligence's Plan), the price after any condition (Emergency Powers).
+    (
+        "Plan",
+        "Sorcery",
+        6,
+        "Draw three cards. Create a Treasure token.",
+        "makes Treasure, and costs 6, played as a 4-mana spell that draws "
+        "three",
+    ),
+    (
+        "Powers",
+        "Sorcery",
+        7,
+        "Draw three cards. If you control a Wizard, create a Treasure token.",
+        "makes Treasure, but only if you control a Wizard, and costs 7, "
+        "played as",
+    ),
+    # No price where a discount is the news (Thought Monitor).
+    (
+        "Monitor",
+        "Artifact Creature \u2014 Construct",
+        7,
+        "This spell costs {1} less to cast for each artifact you control.\n"
+        "When this creature enters, draw a card.",
+        "costs 7, played as",
+    ),
     # Not when it does it anyway, or the words lean on what comes before them
     # or say what happens in place of something.
     (

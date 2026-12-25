@@ -105,6 +105,7 @@ def not_modeled(card: Card, kind: str) -> Note:
         note = _at_a_stage(card, kind)
     elif needs := _needs(card, kind, note):
         note = note._replace(does=_but_only(note.does, needs))
+    note = _with_price(note, card, kind)
     if turns := cardtext.turns_late(card):
         late = f"comes {wording.plural(turns, 'turn')} after you pay for it"
         note = _with_catch(note, kind, late, _played_as(kind))
@@ -194,6 +195,28 @@ def _with_catch(note: Note, kind: str, catch: str, played_as: str) -> Note:
         note.played_as or played_as,
         # What a spell leaves out still makes your deck faster.
         too_cheap=kind != "spell" or not note.does,
+    )
+
+
+def _with_price(note: Note, card: Card, kind: str) -> Note:
+    """Adds what card draw costs, if that's more than the sims charge for it.
+
+    What it does besides drawing still counts for more, so it stays with the
+    cards that make your deck faster. Not added to a discount, which says
+    already that the cost isn't the whole story.
+
+    Args:
+        note: What's said about the card already.
+        card: The card.
+        kind: The kind the sims play it as.
+    """
+    if kind not in cardsort.DRAW or not left_out(card, kind):
+        return note
+    price = _draw_note(card, kind)
+    if not price.does:
+        return note
+    return note._replace(
+        does=f"{note.does}, and {price.does}", played_as=price.played_as
     )
 
 
