@@ -1724,6 +1724,32 @@ NOTE_CASES = [
         "",
     ),
     (
+        "Run with the Ancestors",
+        "Sorcery",
+        5,
+        "Return up to one target permanent card from your graveyard to your "
+        "hand. Discover 4.",
+        "can get cards into play for free, which",
+    ),
+    (
+        "Jhoira of the Suspense",
+        "Creature — Human Wizard",
+        3,
+        "{2}, Exile a nonland card from your hand: Put four time counters on "
+        "the exiled card. If it doesn't have suspend, it gains suspend.",
+        "can get cards into play for free, which",
+    ),
+    # Their spell comes back, not one of yours (Delay).
+    (
+        "Postpone",
+        "Instant",
+        2,
+        "Counter target spell. If the spell is countered this way, exile it "
+        "with three time counters on it instead of putting it into its "
+        "owner's graveyard. If it doesn't have suspend, it gains suspend.",
+        "",
+    ),
+    (
         "Transwarp Hut",
         "Artifact — Spacecraft",
         3,

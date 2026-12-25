@@ -1318,8 +1318,7 @@ FROM_GRAVEYARD = re.compile(
 # Time's "if this spell is the first spell you've cast this game, you may cast
 # it").
 FREE_SPELLS = re.compile(
-    r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
-    r"|(?<!\bthis game, )\byou may (?:cast|play) (?!this\b)[^.]*"
+    r"(?<!\bthis game, )\byou may (?:cast|play) (?!this\b)[^.]*"
     r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
     r"|\bspells? [^.]*\b(?:may|can) be cast without paying\b"
     r"|\byou may pay \{0\} rather than pay the mana cost for\b"
@@ -1396,6 +1395,17 @@ def _into_play(sentence: str) -> bool:
     )
 
 
+# Words that mean a free card for you whatever else a line says: Walk with the
+# Ancestors returns a card from your graveyard, then discovers. A card of yours
+# that gains suspend is cast later for nothing (Jhoira of the Ghitu, The Tenth
+# Doctor), and it isn't a spell you counter (Delay) or a creature you exile.
+ALWAYS_FREE = re.compile(
+    r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
+    r"|\b(?:nonland card|card from your hand|exile (?:that card|the spell you "
+    r"cast) with)\b[^\n]*\bgains? suspend\b"
+)
+
+
 def plays_free_cards(card: Card) -> bool:
     """Says whether a card gets others into play without their cost.
 
@@ -1407,7 +1417,11 @@ def plays_free_cards(card: Card) -> bool:
     sink = mana_sink(card)
     pays_x = "{X}" in (cardtext.front_face(card)["mana_cost"] or "")
     for line in text.split("\n"):
-        if FROM_GRAVEYARD.search(line) or (sink and _paid_abilities(line)):
+        if sink and _paid_abilities(line):
+            continue
+        if ALWAYS_FREE.search(line):
+            return True
+        if FROM_GRAVEYARD.search(line):
             continue
         if FREE_SPELLS.search(line):
             return True

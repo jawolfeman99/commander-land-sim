@@ -294,10 +294,11 @@ pairing_partner_with	commander_names	["Pir, Imaginative Rascal", "Toothy, Imagin
 pairing_partner_with	commander_pips	["U", "G"]
 pairing_two_ways	commander	["Amy Pond", "The Eleventh Doctor"]
 pairing_two_ways	commander_ability	{"partner": {"cost": 3}}
-pairing_two_ways	commander_ability_notes	["Amy Pond and The Eleventh Doctor are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out", "Amy Pond's ability isn't played: once it's cast, it does nothing in the sims", "The Eleventh Doctor's ability isn't played: once it's cast, it does nothing in the sims"]
+pairing_two_ways	commander_ability_notes	["The Eleventh Doctor can get cards into play for free, which the sims don't play (your deck gets more done than they show)", "Amy Pond and The Eleventh Doctor are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out", "Amy Pond's ability isn't played: once it's cast, it does nothing in the sims"]
 pairing_two_ways	commander_colors	["R", "WU"]
 pairing_two_ways	commander_costs	[3, 3]
 pairing_two_ways	commander_known	true
+pairing_two_ways	commander_missed	["The Eleventh Doctor can get cards into play for free, which the sims don't play (your deck gets more done than they show)"]
 pairing_two_ways	commander_names	["Amy Pond", "The Eleventh Doctor"]
 pairing_two_ways	commander_pips	["R", "WU"]
 planeswalkers	commander	["Grist, the Hunger Tide"]
