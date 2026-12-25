@@ -469,6 +469,13 @@ def spell_out(text: str) -> str:
         text = re.sub(pattern, meaning, text)
     text = IMPULSE.sub(impulse_as_draw, text)
     text = ANYONE_DRAWS.sub(r"\1you \2", text)
+    # Parley: "each player reveals the top card of their library, then draws a
+    # card" (Alexander, Ship's Fool).
+    text = re.sub(
+        r"\b(each player reveals [^.\n]*?), then draws\b",
+        r"\1. each player draws",
+        text,
+    )
     # "At the beginning of each player's draw step, that player draws an
     # additional card" (Howling Mine): "that player" is everyone, you included.
     # "May draw" too (Academy Loremaster), and "that player loses 2 life and

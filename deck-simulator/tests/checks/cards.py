@@ -309,6 +309,15 @@ CARD_CASES = [
         "a Wizard.",
         "draw2",
     ),
+    # Everyone draws after a look at everyone's top card.
+    (
+        "Ship's Parley",
+        "Creature \u2014 Human",
+        3,
+        "At the beginning of combat on your turn, each player reveals the top "
+        "card of their library, then draws a card.",
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
