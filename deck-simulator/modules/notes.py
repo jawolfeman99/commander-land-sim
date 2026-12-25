@@ -319,7 +319,11 @@ PLAYS_FROM = re.compile(
 # draw in each of your draw steps, draw two cards instead" (Teferi's Ageless
 # Insight).
 DRAWS_DOUBLE = re.compile(
-    r"\bif you would draw [^.]*\bdraw (?:two|three|twice|that many)\b"
+    r"\b(?:if|the first time) you would draw [^.]*"
+    r"\bdraw (?:two|three|four|twice|that many)\b"
+    # Two cards to play this turn in place of one (Eruth, Tormented Prophet).
+    r"|\bif you would draw a card, exile the top (?:two|three) cards of your "
+    r"library instead\. you may play (?:those|them)\b"
 )
 # Lets you cast cards in your graveyard with a keyword: "each nonland card in
 # your graveyard has escape" (Underworld Breach), "target instant or sorcery

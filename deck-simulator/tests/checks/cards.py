@@ -1696,6 +1696,15 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    (
+        "Prophet of Two",
+        "Creature — Human Wizard",
+        3,
+        "If you would draw a card, exile the top two cards of your library "
+        "instead. You may play those cards this turn.",
+        "draws more each time you draw, which the sims don't play, played "
+        "as a plain spell",
+    ),
     # Floodhound: 3 to make the Clue, and 2 to draw with it.
     (
         "Bloodhound",
