@@ -623,6 +623,10 @@ def check_report() -> int:
         ("no clear swap doesn't mean nothing helps",
          "changing several at once can still help" in swap_words(0.2)
          and "balanced" not in swap_words(0.2)),
+        # Sonic's best swap was +0.31 +/- 0.02, and none was "clearly" more.
+        ("a small gain is called small",
+         "helps much" in swap_words(0.31) and
+         f"even {advice.SMALL_MANA} more mana by turn 8" in swap_words(0.31)),
         ("no verdict for an empty row", not any(
             asked.verdict_in({row["folder"]: row for row in empty})
             for asked in questions.QUESTIONS.values())),

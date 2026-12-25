@@ -157,11 +157,12 @@ def _verdict(
     ):
         return advice.finding(
             advice.GOOD,
-            "No single card swap clearly helps",
+            "No single card swap helps much",
             f"Of the {len(swaps)} one-card swaps tried (a land, ramp or card "
-            "draw in, a land or a spell out), none spends clearly more mana "
-            "by turn 8. That's one card at a time: changing several at once "
-            "can still help.",
+            "draw in, a land or a spell out), none clearly spends even "
+            f"{advice.SMALL_MANA} more mana by turn 8, the least worth "
+            "changing a card for. That's one card at a time: changing "
+            "several at once can still help.",
         )
     return advice.finding(
         advice.TRY,
@@ -211,7 +212,7 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         ),
         '<p class="note">Each bar is the change in mana spent by turn 8 '
         "after swapping one card. Right of the line helps, left hurts. "
-        "Gains under about 0.1 mana are within luck.</p>",
+        f"A gain under {advice.SMALL_MANA} mana is too small to notice.</p>",
         *map(charts.number_table, _tables(details)),
     ]
 
