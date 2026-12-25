@@ -2489,6 +2489,10 @@ SMALL_DRAW = (
 HISTORIC_DRAW = "Whenever you cast a historic spell, draw a card."
 LIFE_DRAW = "Whenever you gain life, draw a card."
 HEAL = "You gain 3 life."
+# Idol of Oblivion counted as a card a turn in a deck that made few tokens.
+CREATED_DRAW = (
+    "{T}: Draw a card. Activate only if you created a token this turn."
+)
 DILEMMA_DRAW = "Whenever you face a dilemma, draw a card."
 # The choices go with the ability that offers them.
 DISCARD_DRAW = (
@@ -2652,6 +2656,23 @@ UNFED_CASES = [
     (
         "their life",
         LIFE_DRAW, "Instant", "Its controller gains 4 life.",
+        12, FOX, "", "spell",
+    ),
+    (
+        "tokens every turn",
+        CREATED_DRAW, "Enchantment",
+        "At the beginning of combat on your turn, create a Treasure token.",
+        3, FOX, "", "engine",
+    ),
+    (
+        "one token",
+        CREATED_DRAW, "Instant", "Create a Food token.",
+        1, FOX, "", "spell",
+    ),
+    (
+        "their tokens",
+        CREATED_DRAW, "Instant",
+        "Its controller creates a 3/3 green Elk token.",
         12, FOX, "", "spell",
     ),
     (

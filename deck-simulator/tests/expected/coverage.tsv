@@ -164,7 +164,7 @@ Become Immense	spell	can cost less than its mana value (delve), which the sims d
 Become the Avalanche	draw3	costs 6, played as a 4-mana spell that draws three			how many it counts ("a card for each creature you control with power 4 or greater")
 Beledros Witherbloom	spell	makes mana by untapping lands, played as a plain spell	commander	
 Beluna Grandsquall // Seek Thrills	spell	makes spells cheaper, played as a plain spell	commander	
-Bennie Bracks, Zoologist	engine	can cost less than its mana value (convoke), which the sims don't play, played as card draw only	commander	
+Bennie Bracks, Zoologist	engine	can cost less than its mana value (convoke), which the sims don't play, played as card draw only	commander		a token you control enters
 Beorn, Reluctant Host // Till and Tend	spell	plays extra lands, which the sims don't, played as a plain spell	commander	
 Beyeen Veil // Beyeen Coast	land tapped			U
 Beza, the Bounding Spring	value	makes Treasure, and costs 4, played as a 2-mana creature that draws a card	commander	

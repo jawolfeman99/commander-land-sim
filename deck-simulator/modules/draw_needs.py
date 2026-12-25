@@ -270,6 +270,11 @@ def need_of(ability: str) -> Need | None:
     Args:
         ability: One ability of a card, as it's printed.
     """
+    # Idol of Oblivion and Bennie Bracks wait for a token to enter, too.
+    ability = ability.replace(
+        "if you created a token this turn",
+        "whenever a token you control enters",
+    )
     for thing, (waits, _) in _THINGS.items():
         if waits.search(ability.lower()):
             return Need(thing, thing)

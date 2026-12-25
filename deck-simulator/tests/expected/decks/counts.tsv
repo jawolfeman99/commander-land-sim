@@ -866,7 +866,7 @@ rulebreaker_valko	spell_colors	{"B": 4}
 rulebreaker_whtz_250	avg	2.493333333333333
 rulebreaker_whtz_250	cantrip	3
 rulebreaker_whtz_250	cards	99
-rulebreaker_whtz_250	colorless	{"draw": 0.2916666666666667, "ramp": 1.0, "spell": 0.3883495145631068}
+rulebreaker_whtz_250	colorless	{"draw": 0.2608695652173913, "ramp": 1.0, "spell": 0.3942307692307692}
 rulebreaker_whtz_250	colors	WU
 rulebreaker_whtz_250	commander	3
 rulebreaker_whtz_250	curve	{"1": 10, "2": 10, "3": 11, "4": 6, "5": 2, "6": 1}
