@@ -2087,6 +2087,13 @@ COUNT_CASES = [
         "Draw two cards. If a creature died this turn, draw two cards.",
         "",
     ),
+    # Combustible Gearhulk.
+    (
+        "Creature",
+        "When this creature enters, target opponent may have you draw three "
+        "cards. If the player doesn't, you mill three cards.",
+        "an opponent's choice",
+    ),
     (
         "Creature",
         "When this creature enters, draw cards equal to its power.",
@@ -2258,11 +2265,25 @@ GUESS_CASES = [
         "way, put a +1/+1 counter on this creature.",
         "luck",
     ),
-    # The other side of a card has nothing to do with it.
+    # Someone else decides (Palant\u00edr of Orthanc), which matters less than
+    # what comes first (Bane, Lord of Darkness).
     (
-        "At the beginning of your upkeep, draw a card. // Whenever a Vehicle "
-        "you control deals combat damage to a player, you gain 2 life.",
-        "",
+        "At the beginning of your end step, scry 2. Then target opponent may "
+        "have you draw a card.",
+        "an opponent's choice",
+    ),
+    (
+        "Whenever another creature you control dies, target opponent may have "
+        "you draw a card.",
+        "your creatures dying",
+    ),
+    # Cosima, God of the Voyage draws for her counters, and the other side of
+    # the card has nothing to do with it.
+    (
+        "At the beginning of your upkeep, draw X cards, where X is the number "
+        "of voyage counters on this creature. // Whenever a Vehicle you "
+        "control deals combat damage to a player, you gain 2 life.",
+        "how many counters it has",
     ),
     # What it does besides drawing doesn't count.
     (

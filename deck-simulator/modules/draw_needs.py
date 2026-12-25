@@ -163,6 +163,10 @@ GUESS = (
 # you control", "draw cards equal to its power", "draw X cards, where X is the
 # number of Vampires you control". X alone is the mana you pay, and you know
 # how many opponents you have (Inspired Sphinx).
+# A draw that comes once, if someone else lets you (Combustible Gearhulk).
+_IF_THEY_LET_YOU = re.compile(
+    r"\b(?:opponent|player) may have you draw\b", re.I
+)
 _COUNTS = re.compile(
     rf"\b[Dd]raws? ({cardtext.COUNT} cards? for each "
     r"(?!opponent\b(?! who\b))[^.,\n]+"
@@ -174,6 +178,7 @@ _COUNTS = re.compile(
 _IF_ONE_DIES = re.compile(
     r"\b(?:when(?:ever)?|if) [^,.\n]*\bdie[sd]\b[^,.\n]*,", re.I
 )
+THEIR_CHOICE = "an opponent's choice"
 # What the sims don't play, by what a triggered ability says it waits for:
 # whether your creatures get through, and what anyone else does or has. No
 # creature of yours dies, leaves or is sacrificed in them (Krav's "Sacrifice X
@@ -197,6 +202,10 @@ _UNSEEN = {
     "doing something twice in a turn": re.compile(
         r"\b(?:second|third) (?:spell|card|time)\b"
     ),
+    # Combustible Gearhulk's "target opponent may have you draw three cards".
+    THEIR_CHOICE: re.compile(r"^may have you$"),
+    # Cosima, God of the Voyage's voyage counters.
+    "how many counters it has": re.compile(r"\bnumber of [\w+/-]+ counters\b"),
 }
 # The same for a draw that only luck gives you (draw_cards.only_by_luck).
 _LUCK = "luck"
@@ -212,6 +221,8 @@ _DEPENDS_ON = re.compile(
     r"|\bdraws? [^.\n]*?\b(?:if|unless|for each) ([^.\n]*)"
     r"|\bwhere x is ([^.\n]*)"
     r"|\bactivate only if ([^.\n]*)"
+    # Someone else decides: "target opponent may have you draw a card".
+    r"|\b(?:opponent|player) (may have you) draw\b"
     # "{2}, Sacrifice another creature: Draw a card."
     r"|^([^:\n]*\bsacrifice\b[^:\n]*):"
 )
@@ -525,6 +536,8 @@ def depends_on(card: scryfall.Card, kind: str) -> str:
     ]
     if drawing and all(map(_IF_ONE_DIES.search, drawing)):
         return "a creature dying"
+    if drawing and all(map(_IF_THEY_LET_YOU.search, drawing)):
+        return THEIR_CHOICE
     # A cantrip draws the one card it's counted as.
     if kind == "cantrip":
         return ""
