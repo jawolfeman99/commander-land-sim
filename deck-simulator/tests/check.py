@@ -94,6 +94,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "pairings": command_zone.check_pairings,
     "pairs": command_zone.check_pair_abilities,
     "explain": cards.check_explain,
+    "misreads": cards.check_misreads,
     "pinned": cards.check_pinned_check,
     "judgments": cards.check_judgments,
     "brackets": card_data.check_brackets,

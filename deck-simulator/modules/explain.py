@@ -39,7 +39,32 @@ LOOKS_LIKE = {
     "exiling cards you may play": r"\bexile the top\b",
     "Treasure": r"\btreasure\b",
     "an extra land each turn": r"\badditional land\b",
+    "a land put into play": r"\blands?\b[^.]*\bonto the battlefield\b",
+    "free or cheaper spells": r"\bwithout paying\b|\bless to cast\b"
+    r"|\brather than pay\b",
+    # Not "you may cast this card", nor "as though they had flash".
+    "playing cards from elsewhere": r"\byou may (?:play|cast) (?!this\b)"
+    r"(?![^.]*\bas though (?:it|they) had\b)",
 }
+
+
+def looks_counted(kind: str, text: str) -> list[str]:
+    """Names what a plain spell's text mentions that the sims count.
+
+    Args:
+        kind: The card's kind.
+        text: Its text as cardtext.text_of gives it.
+
+    Returns:
+        The labels in LOOKS_LIKE; none for a card that isn't a plain spell.
+    """
+    if kind != "spell":
+        return []
+    return [
+        label
+        for label, pattern in LOOKS_LIKE.items()
+        if re.search(pattern, text)
+    ]
 
 
 def patterns_matching(text: str) -> list[str]:
@@ -141,13 +166,10 @@ def _draw_need_lines(card: scryfall.Card) -> list[str]:
 
 def _hints(kind: str, text: str) -> list[str]:
     """Points out a plain spell whose text looks like something counted."""
-    if kind != "spell":
-        return []
     return [
         f"  Its text mentions {label}, but no rule counted it: a misread, or "
         "on purpose (once, only in combat, or at a cost)"
-        for label, pattern in LOOKS_LIKE.items()
-        if re.search(pattern, text)
+        for label in looks_counted(kind, text)
     ]
 
 

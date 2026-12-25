@@ -4,7 +4,9 @@
 # breaks someone's deck. Wordings the code can't read yet are listed in the
 # log. The pinned check fails if Scryfall reworded a card the tests pin and the
 # new wording sorts differently (the tests would still pass on the old copy),
-# or a pinned card is gone; the run's summary page lists them.
+# or a pinned card is gone; the run's summary page lists them. It also lists
+# new cards that look misread (misreads.py), which never fails the run: most
+# turn out to be right.
 name: every card
 
 on:
@@ -34,3 +36,7 @@ jobs:
         if: ${{ !cancelled() }}
         working-directory: deck-simulator
         run: python tests/every_card.py --pinned-check
+      - name: List cards that look misread (fetches Scryfall's tags)
+        if: ${{ !cancelled() }}
+        working-directory: deck-simulator
+        run: python tests/misreads.py

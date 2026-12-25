@@ -1,0 +1,2125 @@
+# Cards the sorter may have misread, and why each one read so far is right.
+#
+# python tests/misreads.py finds them; its --update adds new ones here and
+# drops those that no longer look wrong, and keeps the reasons. A card with no
+# reason hasn't been read yet.
+#
+# Columns, tab-separated: the card; what looks wrong; why it's right.
+Aang's Journey	mentions a land search	
+Abomination of Gudul	mentions card draw; tagged: draws again and again	
+Abstruse Appropriation	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Abundance	mentions card draw	
+Abzan Devotee	mentions mana	
+Academy Elite	mentions card draw	
+Academy Journeymage	mentions free or cheaper spells	
+Academy Loremaster	mentions card draw; tagged: draws again and again	
+Academy Raider	mentions card draw; tagged: draws again and again	
+Academy Wall	mentions card draw; tagged: draws again and again	
+Acolyte Hybrid	mentions card draw; tagged: draws again and again	
+Acrobatic Maneuver	mentions card draw	
+Action News Crew	mentions card draw	
+Advancing the Spirit	mentions card draw; mentions free or cheaper spells; tagged: makes something cheaper	
+Adventurer's Airship	mentions card draw; tagged: draws again and again	
+Aerid Konstrari	tagged: ramp	
+Aether Rift	tagged: puts cards into play	
+Aether Spellbomb	mentions card draw	
+Aetherblade Agent // Gitaxian Mindstinger	tagged: draws again and again	
+Afflict	mentions card draw	
+Agatha of the Vile Cauldron	tagged: makes something cheaper	
+Agency Outfitter	tagged: puts cards into play	
+Agent of Stromgald	mentions mana	
+Agent's Toolkit	mentions card draw	
+Ainok Guide	mentions a land search	
+Airbending Lesson	mentions card draw	
+Ajani, Sleeper Agent	counts as drawing every turn, not tagged	
+Akal Pakal, First Among Equals	counts as drawing every turn, not tagged	
+Akki Ronin	mentions card draw; tagged: draws again and again	
+Akoum Flameseeker	mentions card draw; tagged: draws again and again	
+Aladdin's Lamp	counts as drawing every turn, not tagged	
+Alandra, Sky Dreamer	mentions card draw	
+Alania, Divergent Storm	mentions card draw	
+Alchemist's Apprentice	mentions card draw	
+Alexander, Ship's Fool	mentions card draw; tagged: draws again and again	
+Allure of the Unknown	mentions free or cheaper spells	
+Alluring Suitor // Deadly Dancer	tagged: ramp	
+Alms	mentions exiling cards you may play	
+Alms Collector	mentions card draw; tagged: draws again and again	
+Aluren	mentions free or cheaper spells	
+Amareth, the Lustrous	counts as drawing every turn, not tagged	
+Ambassador K'Ehleyr	mentions card draw; tagged: draws again and again	
+Amber Gristle O'Maul	mentions card draw; tagged: draws again and again	
+Ambitious Assault	mentions card draw	
+Aminatou, the Fateshifter	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Analyze the Pollen	mentions a land search	
+Anep, Vizier of Hazoret	mentions card draw	
+Animist's Might	mentions free or cheaper spells	
+Anje Falkenrath	mentions card draw; tagged: draws again and again	
+Anje's Ravager	mentions card draw; tagged: draws again and again	
+Anje, Maid of Dishonor	tagged: draws again and again	
+Annex	tagged: ramp	
+Annihilate	mentions card draw	
+Anvil of Bogardan	mentions card draw; tagged: draws again and again	
+Applied Geometry	tagged: ramp	
+April, Reporter of the Weird	mentions card draw; tagged: draws again and again	
+Arbiter of the Ideal	mentions a land put into play	
+Arc-Slogger	mentions exiling cards you may play	
+Arcanum Wings	tagged: puts cards into play	
+Archaic's Agony	mentions playing cards from elsewhere	
+Archghoul of Thraben	counts as drawing every turn, not tagged	
+Archmage Ascension	mentions card draw	
+Argent Dais	mentions card draw; tagged: draws again and again	
+Argent Mutation	mentions card draw	
+Ark of Hunger	mentions playing cards from elsewhere	
+Arlinn, the Pack's Hope // Arlinn, the Moon's Fury	tagged: ramp	
+Armageddon Clock	mentions card draw	
+Armed with Proof	mentions card draw	
+Armillary Sphere	mentions a land search	
+Arms Race	tagged: puts cards into play	
+Arni, Humble Scribe	mentions card draw; tagged: draws again and again	
+Arrester's Admonition	mentions card draw	
+Arzakon	mentions card draw	
+Ashaya, Soul of the Wild	tagged: ramp	
+Ashling, Rekindled // Ashling, Rimebound	mentions card draw; tagged: draws again and again; tagged: ramp	
+Assassin Gauntlet	mentions card draw; tagged: draws again and again	
+Assassin's Ink	mentions free or cheaper spells	
+Assassin's Trophy	mentions a land put into play	The land goes to the owner of what you removed, not to you.
+Astonishing Spider-Man	mentions card draw; tagged: draws again and again	
+Astor, Bearer of Blades	tagged: makes something cheaper	
+Astral Dragon	tagged: ramp	
+Astrologian's Planisphere	mentions card draw	
+Atlantean Cavalry	mentions card draw	
+Atlantean Skirmisher	tagged: draws again and again	
+Atreus, Impulsive Son	mentions card draw; tagged: draws again and again	
+Attune with Aether	mentions a land search	
+Attunement	mentions card draw; tagged: draws again and again	
+Audacious Swap	mentions a land put into play; mentions free or cheaper spells	
+Audacity	mentions card draw	
+Augury Adept	counts as drawing every turn, not tagged	
+Auriok Steelshaper	tagged: makes something cheaper	
+Author of Shadows	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Avatar Roku, Firebender	tagged: ramp	
+Avatar of Burgeoning Echoes	tagged: draws again and again	
+Aven Fisher	mentions card draw	
+Aven Heartstabber	mentions card draw	
+Avenge	mentions free or cheaper spells	
+Avengers Disassembled	mentions a land put into play	
+Avenging Druid	tagged: ramp	
+Awaken the Woods	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
+Awakening	tagged: ramp	
+Axiom Engraver	mentions card draw; tagged: draws again and again	
+Azra Bladeseeker	mentions card draw	
+Azra Smokeshaper	tagged: puts cards into play	
+Bad Deal	mentions card draw	
+Bag of Holding	mentions card draw; tagged: draws again and again	
+Bagel and Schmear	mentions card draw	
+Balduvian Rage	mentions card draw	
+Balin, Loremaster	mentions card draw; tagged: draws again and again	
+Balor	mentions card draw	
+Bane Alley Broker	mentions card draw; tagged: draws again and again	
+Bane's Contingency	mentions card draw	
+Banish from Edoras	mentions free or cheaper spells	
+Banon, the Returners' Leader	mentions card draw; mentions playing cards from elsewhere; tagged: draws again and again	
+Barbed Sextant	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Barbed Shocker	mentions card draw	
+Bard the Bowman	mentions card draw	
+Bard's Company	tagged: draws again and again	
+Bargain	mentions card draw	
+Barrels of Blasting Jelly	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
+Barrin's Codex	mentions card draw	
+Barrow Ghoul	mentions exiling cards you may play	
+Basilica Skullbomb	mentions card draw	
+Battle of Frost and Fire	mentions card draw	
+Battlefield Scavenger	mentions card draw; tagged: draws again and again	
+Battlewing Mystic	mentions card draw	
+Baxter, Fly in the Ointment	mentions card draw	
+Bazaar Trademage	mentions card draw	
+Bazaar of Baghdad	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Befuddle	mentions card draw	
+Belbe's Portal	tagged: puts cards into play	
+Belligerent Guest	tagged: draws again and again	
+Bellowing Crier	mentions card draw	
+Benthic Biomancer	mentions card draw; tagged: draws again and again	
+Bequeathal	mentions card draw	
+Beseech the Queen	mentions a land search	
+Bestial Fury	counts as drawing every turn, not tagged	
+Beverly Crusher, Ship's Doctor	mentions card draw	
+Bewilder	mentions card draw	
+Big Wheel	mentions card draw	
+Bilbo's Gambit	mentions Treasure	The Treasure is a gift to an opponent.
+Bilbo, Luckwearer // Burglar's Plot	mentions card draw; tagged: draws again and again	
+Biomancer's Familiar	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
+Bioplasm	mentions exiling cards you may play	
+Bite Down on Crime	mentions free or cheaper spells	
+Biting-Palm Ninja	tagged: puts cards into play	
+Bitter Chill	mentions card draw	
+Blade-Blizzard Kitsune	tagged: puts cards into play	
+Bladehold War-Whip	tagged: makes something cheaper	
+Blatant Thievery	tagged: ramp	
+Blazing Shoal	mentions free or cheaper spells	
+Blindblast	mentions card draw	
+Blinding Spray	mentions card draw	
+Blink	counts as card draw, not tagged	
+Blood Celebrant	mentions mana	
+Blood Sun	mentions card draw	
+Bloodfire Mentor	mentions card draw; tagged: draws again and again	
+Bloodhaze Wolverine	mentions card draw	
+Bloodline Recollector // Ancestral Craving	mentions card draw; tagged: draws again and again	
+Bloodline Shaman	counts as drawing every turn, not tagged	
+Bloodtracker	mentions card draw	
+Blooming Blast	mentions Treasure	
+Blue Marvel, Adam Brashear	mentions card draw	
+Blur	mentions card draw	
+Blur of Heroism	mentions card draw	
+Bog Glider	mentions a land put into play	
+Bog Initiate	mentions mana	
+Boiling Blood	mentions card draw	
+Bold Biochemist	counts as drawing every turn, not tagged	
+Bomat Bazaar Barge	mentions card draw	
+Bomat Courier	mentions exiling cards you may play	
+Bonded Fetch	mentions card draw; tagged: draws again and again	
+Bone Devourer	mentions card draw	
+Bone Harvest	mentions card draw	
+Bone to Ash	mentions card draw	
+Booby Trap	mentions card draw	
+Book Devourer	mentions card draw; tagged: draws again and again	
+Boom Scholar	tagged: makes something cheaper	
+Boonweaver Giant	tagged: puts cards into play	
+Boosted Sloop	mentions card draw; tagged: draws again and again	
+Borborygmos and Fblthp	mentions card draw; tagged: draws again and again	
+Borderland Ranger	mentions a land search	
+Borg Scout Sphere	mentions card draw	
+Borrowed Knowledge	mentions card draw	
+Bouncer's Beatdown	mentions free or cheaper spells	
+Boundary Lands Ranger	mentions card draw; tagged: draws again and again	
+Braided Net // Braided Quipu	tagged: draws again and again	
+Braids's Frightful Return	mentions card draw	
+Braids, Conjurer Adept	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
+Braidwood Sextant	mentions a land search	
+Brain in a Jar	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Brainbite	mentions card draw	
+Brainstone	mentions card draw	
+Brass Secretary	mentions card draw	
+Brave the Wilds	mentions a land search	
+Break Down	mentions card draw	
+Breakthrough	mentions card draw	
+Breathstealer's Crypt	mentions card draw	
+Breeches, Brazen Plunderer	mentions exiling cards you may play; mentions playing cards from elsewhere; tagged: casts other players' cards	
+Breena, the Demagogue	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
+Briarbridge Tracker	counts as card draw, not tagged	
+Bright Reprisal	mentions card draw	
+Brigid, Clachan's Heart // Brigid, Doun's Mind	tagged: ramp	
+Brilliant Ultimatum	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	
+Broadside Barrage	mentions card draw	
+Bruenor Battlehammer	mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
+Bruna, Light of Alabaster	tagged: puts cards into play	
+Bruse Tarl, Roving Rancher	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Brush Off	mentions free or cheaper spells	
+Budding Insurgent	mentions card draw	
+Burlfist Oak	mentions card draw	
+Burning Curiosity	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Burning Inquiry	mentions card draw	
+Burning-Tree Vandal	mentions card draw; tagged: draws again and again	
+Bury in Books	mentions free or cheaper spells	
+Bushwhack	mentions a land search	It puts one land in your hand, which replaces the card you spent: no mana or cards ahead.
+Buzz Bots	mentions card draw	
+Byway Barterer	mentions card draw; tagged: draws again and again	
+Byway Courier	mentions card draw	
+Cabaretti Ascendancy	counts as drawing every turn, not tagged	
+Cait, Cage Brawler	mentions card draw; tagged: draws again and again	
+Calamitous Tide	mentions card draw	
+Call to Heel	mentions card draw	
+Campus Guide	mentions a land search	
+Candlekeep Sage	mentions card draw; tagged: draws again and again	
+Candlestick	mentions card draw	
+Candy Trail	mentions card draw	
+Canyon Crab	mentions card draw; tagged: draws again and again	
+Capashen Standard	mentions card draw	
+Capenna Express	mentions Treasure	
+Captain Benjamin Sisko	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	
+Captain James T. Kirk	mentions card draw; tagged: draws again and again	
+Captain of Umbar	mentions card draw; tagged: draws again and again	
+Careful Consideration	mentions card draw	
+Careful Study	mentions card draw	
+Carnage Interpreter	mentions card draw	
+Carnival Elephant Meteor	mentions card draw	
+Carrier Pigeons	counts as drawing every turn, not tagged	
+Case of the Crimson Pulse	mentions card draw; tagged: draws again and again	
+Case of the Pilfered Proof	tagged: draws again and again	
+Case of the Shattered Pact	mentions a land search	
+Casting of Bones	mentions card draw	
+Catalog	mentions card draw	
+Catalyst Stone	tagged: makes something cheaper	
+Cathartic Pyre	mentions card draw	
+Caustic Bronco	counts as drawing every turn, not tagged	
+Cavalier of Flame	mentions card draw	
+Cease // Desist	mentions card draw	
+Cease-Fire	mentions card draw	
+Celes, Rune Knight	mentions card draw	
+Celestial Convergence	mentions card draw	
+Celestial Prism	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
+Cephalid Broker	mentions card draw; tagged: draws again and again	
+Cephalid Looter	mentions card draw; tagged: draws again and again	
+Ceremonial Knife	tagged: draws again and again	
+Ceta Disciple	mentions mana	
+Ceta Sanctuary	mentions card draw; tagged: draws again and again	
+Chains of Mephistopheles	mentions card draw	
+Chandra Ablaze	mentions card draw; mentions free or cheaper spells; tagged: draws again and again	
+Chandra's Defeat	mentions card draw	
+Chandra's Regulator	mentions card draw; tagged: draws again and again	
+Chandra, Flamecaller	mentions card draw; tagged: draws again and again	
+Chandra, Heart of Fire	mentions card draw; mentions playing cards from elsewhere; tagged: ramp	
+Chandra, Spark Hunter	mentions card draw; tagged: draws again and again	
+Change of Fortune	mentions card draw	
+Changeling Wayfinder	mentions a land search	
+Chaos Harlequin	mentions exiling cards you may play	
+Charging Strifeknight	mentions card draw; tagged: draws again and again	
+Charitable Levy	counts as drawing every turn, not tagged	
+Chase Stein, Runaway	mentions card draw	
+Chasm Skulker	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Chief Miles O'Brien	mentions card draw	
+Chief Montgomery Scott	tagged: puts cards into play	
+Chill of the Grave	mentions card draw; mentions free or cheaper spells	
+Chromatic Sphere	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Chromatic Star	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Circling Vultures	mentions exiling cards you may play	
+Circu, Dimir Lobotomist	mentions exiling cards you may play	
+Circuit Mender	mentions card draw	
+Civic Gardener	tagged: ramp	
+Civic Wayfinder	mentions a land search	
+Civilized Scholar // Homicidal Brute	mentions card draw; tagged: draws again and again	
+Clan Crafter	mentions card draw; tagged: draws again and again	
+Clear the Land	mentions a land put into play; tagged: ramp	
+Clear the Mind	mentions card draw	
+Clever Conjurer	tagged: ramp	
+Clinquant Skymage	mentions card draw	
+Clive, Ifrit's Dominant // Ifrit, Warden of Inferno	mentions card draw; tagged: ramp	
+Clockwork Fox	mentions card draw	
+Clockwork Percussionist	mentions card draw	
+Cloistered Telepath	mentions card draw	
+Closing Statement	mentions free or cheaper spells	
+Cloud, Planet's Champion	tagged: makes something cheaper	
+Coal Golem	mentions mana; tagged: ramp	
+Cobbled Lancer	mentions card draw	
+Code of Constraint	mentions card draw	
+Coiling Stalker	tagged: puts cards into play	
+Cold Case Cracker	mentions card draw	
+Colfenor's Plans	mentions card draw; mentions exiling cards you may play; mentions playing cards from elsewhere	
+Collective Defiance	mentions card draw	
+Collective Voyage	mentions a land put into play; tagged: ramp	
+Colossus of the Blood Age	mentions card draw	
+Combat Courier	mentions card draw	
+Commander Raffi Musiker	mentions card draw	
+Commence the Endgame	counts as card draw, not tagged	
+Commit // Memory	mentions card draw	
+Communal Brewing	mentions card draw	
+Compass Gnome	mentions a land search	
+Compulsion	mentions card draw; tagged: draws again and again	
+Conch Horn	mentions card draw	
+Confirm Suspicions	mentions card draw	
+Confiscate	tagged: ramp	
+Confusticate and Bebother	mentions card draw	
+Conjured Currency	tagged: ramp	
+Conjurer's Bauble	mentions card draw	
+Connecting the Dots	mentions exiling cards you may play	
+Conquer	tagged: ramp	
+Consider the Prime Directive	mentions card draw	
+Conspiracy Theorist	mentions card draw; mentions playing cards from elsewhere; tagged: draws again and again	
+Construct a Cosmic Cube	mentions card draw	
+Containment Construct	mentions playing cards from elsewhere	
+Contradict	mentions card draw	
+Convergence of Dominion	tagged: makes something cheaper	
+Cool Fluffy Loxodon	mentions card draw	
+Cool but Rude	mentions card draw; tagged: draws again and again	
+Copy Land	tagged: ramp	
+Copycrook	tagged: draws again and again	
+Coralhelm Chronicler	mentions card draw; tagged: draws again and again	
+Coram, the Undertaker	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Corpse Augur	mentions card draw	
+Courageous Resolve	mentions card draw	
+Courier's Capsule	mentions card draw	
+Coveted Falcon	mentions card draw; tagged: draws again and again	
+Cranial Archive	mentions card draw	
+Crashing Tide	mentions card draw	
+Credit Voucher	mentions card draw	
+Crippling Chill	mentions card draw	
+Crossroads Candleguide	mentions mana	
+Crypt Lurker	mentions card draw	
+Cryptic Command	mentions card draw	
+Cryptic Pursuit	mentions playing cards from elsewhere	
+Crystal Spray	mentions card draw	
+Crystalline Resonance	tagged: ramp	
+Culling Dais	mentions card draw	
+Cunning Strike	mentions card draw	
+Curator's Ward	mentions card draw	
+Curse of Chaos	mentions card draw; tagged: draws again and again	
+Curse of Fool's Wisdom	mentions card draw	
+Curse of Hospitality	tagged: casts other players' cards	
+Curse of Obsession	mentions card draw; tagged: draws again and again	
+Curse of Silence	counts as drawing every turn, not tagged	
+Curse of Vengeance	mentions card draw	
+Curzon Dax, Bound by Blood	tagged: puts cards into play	
+Customs Depot	mentions card draw; tagged: draws again and again	
+Cyclonus, the Saboteur // Cyclonus, Cybertronian Fighter	tagged: draws again and again	
+D'Vana Tendi, Optimistic Ensign	tagged: ramp	
+Dack Fayden	mentions card draw; tagged: draws again and again	
+Daemogoth Woe-Eater	mentions card draw	
+Dangerous Wager	mentions card draw	
+Daredevil Dragster	mentions card draw	
+Daredevil, Fearless Fighter	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Daredevil, Man Without Fear	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Daring Saboteur	mentions card draw; tagged: draws again and again	
+Daring Sleuth // Bearer of Overwhelming Truths	tagged: draws again and again	
+Dark Confidant	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
+Dark Dabbling	mentions card draw	
+Dark Deal	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
+Dark Endurance	mentions free or cheaper spells	
+Dark Intimations	mentions card draw	
+Dark Supplicant	tagged: puts cards into play	
+Dark Tutelage	counts as drawing every turn, not tagged	
+Darkslick Drake	mentions card draw	
+Darkwater Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Data, New Life	mentions card draw	
+Data, Professor of Humanities	mentions card draw	
+Daughter of the Deep	mentions card draw	
+Davros, Dalek Creator	mentions card draw; tagged: draws again and again	
+Dawnhand Dissident	mentions playing cards from elsewhere	
+Dazzling Beauty	mentions card draw	
+Dead Man's Chest	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Deadly Cover-Up	mentions card draw	
+Deadpool, Trading Card	mentions card draw	Someone else draws the card, not you.
+Deal Broker	mentions card draw; tagged: draws again and again	
+Decaying Time Loop	mentions card draw; tagged: draws again and again	
+Declaration in Stone	mentions card draw	
+Decoy Gambit	mentions card draw	
+Defacing Duskmage // Vandal's Edit	mentions card draw; tagged: draws again and again	
+Demonic Bargain	mentions exiling cards you may play	
+Demonic Consultation	mentions exiling cards you may play	It finds one named card and exiles the rest: a search, not card draw.
+Demonic Pact	mentions card draw	
+Demonic Ruckus	mentions card draw	
+Dennick, Pious Apprentice // Dennick, Pious Apparition	tagged: draws again and again	
+Deny Entry	mentions card draw	
+Depopulate	mentions card draw	
+Depower	mentions card draw; mentions free or cheaper spells	
+Depth Defiler	mentions card draw	
+Derelict Attic // Widow's Walk	mentions card draw	
+Derevi, Empyrial Tactician	tagged: ramp	
+Desert Warfare	tagged: ramp	
+Detective of the Month	mentions card draw	
+Detective's Satchel	mentions card draw	
+Devour Intellect	mentions Treasure	
+Didgeridoo	tagged: puts cards into play	
+Dig Up	mentions a land search	
+Dihada's Ploy	mentions card draw	
+Dimir Cutpurse	mentions card draw; tagged: draws again and again	
+Dire Downdraft	mentions free or cheaper spells	
+Dire-Strain Rampage	mentions a land put into play; tagged: ramp	
+Discerning Peddler	mentions card draw	
+Disciple of Perdition	mentions card draw	
+Disinformation Campaign	mentions card draw; tagged: draws again and again	
+Dismiss	mentions card draw	
+Dismissive Pyromancer	mentions card draw; tagged: draws again and again	
+Disorder in the Court	mentions card draw	
+Disrupting Shoal	mentions free or cheaper spells	
+District Guide	mentions a land search	
+Divine Intervention	mentions card draw	
+Diviner's Lockbox	mentions card draw	
+Divining Duelist	mentions card draw	
+Divining Witch	mentions exiling cards you may play	
+Djinn of Wishes	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Doc Ock's Henchmen	tagged: draws again and again	
+Doctor Doom, King of Latveria	tagged: draws again and again	
+Dodecapod	tagged: puts cards into play	
+Does Machines	mentions card draw	
+Dogged Detective	mentions card draw	
+Dokuchi Shadow-Walker	tagged: puts cards into play	
+Dokuchi Silencer	tagged: puts cards into play	
+Dominus of Fealty	tagged: ramp	
+Domri Rade	counts as drawing every turn, not tagged	
+Don & Raph, Hard Science	tagged: makes something cheaper	
+Donatello's Science Lesson	mentions card draw	
+Donnie & April, Adorkable Duo	mentions card draw	
+Doom Foretold	mentions card draw	
+Doom Weaver	mentions card draw; tagged: draws again and again	
+Doppelgang	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
+Dosan's Oldest Chant	mentions card draw	
+Doubling Cube	tagged: ramp	
+Dovin's Acuity	mentions card draw; tagged: draws again and again	
+Down in the Valley	mentions a land search	
+Dr. Pulaski, Cynical Clinician	mentions card draw	
+Drag Under	mentions card draw	
+Drag to the Roots	mentions free or cheaper spells	
+Dragon Mage	mentions card draw; tagged: draws again and again	
+Dragonborn Looter	mentions card draw; tagged: draws again and again	
+Dragonfly Swarm	mentions card draw	
+Dragonhawk, Fate's Tempest	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Dragonkin Berserker	tagged: makes something cheaper	
+Dragonlord Ojutai	counts as drawing every turn, not tagged	
+Draugr Necromancer	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Dreadwing Scavenger	mentions card draw; tagged: draws again and again	
+Dream Fracture	mentions card draw	
+Dream Halls	mentions free or cheaper spells	
+Dream Leash	tagged: ramp	
+Dream Pillager	mentions playing cards from elsewhere	
+Dream Salvage	mentions card draw	
+Dreamcatcher	counts as drawing every turn, not tagged	
+Driven // Despair	mentions card draw	
+Dross Skullbomb	mentions card draw	
+Drowned Rusalka	mentions card draw; tagged: draws again and again	
+Dryad Greenseeker	counts as drawing every turn, not tagged	
+Duelist of the Mind	mentions card draw; tagged: draws again and again	
+Dune Chanter	mentions mana	
+Dune Mover	mentions a land search	
+Duplicity	mentions exiling cards you may play	
+Durnan of the Yawning Portal	mentions playing cards from elsewhere; tagged: makes something cheaper	
+Dusk Feaster	mentions free or cheaper spells	
+Dusk Urchins	mentions card draw	
+Duskmantle Seer	counts as drawing every turn, not tagged	
+Duskwatch Recruiter // Krallenhorde Howler	tagged: makes something cheaper	
+Dwarven Mauler	tagged: makes something cheaper	
+ED-E, Lonesome Eyebot	mentions card draw	
+Early Harvest	tagged: ramp	
+Ecologist's Terrarium	mentions a land search	
+Ecstatic Awakener // Awoken Demon	counts as drawing every turn, not tagged	
+Ecstatic Electromancer	mentions card draw	
+Edge Rover	tagged: ramp	
+Edric, Spymaster of Trest	mentions card draw; tagged: draws again and again	
+Eidolon of Philosophy	mentions card draw	
+Eivor, Wolf-Kissed	mentions a land put into play; tagged: ramp	
+Eject	mentions card draw	
+Elder Druid	tagged: ramp	
+Eldrazi Ravager	tagged: draws again and again	
+Electrolyze	mentions card draw	
+Elemental Teachings	mentions a land search; tagged: ramp	
+Elfhame Sanctuary	mentions card draw; mentions a land search	
+Eligeth, Crossroads Augur	mentions card draw; tagged: draws again and again	
+Elite Arcanist	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Elite Instructor	mentions card draw	
+Elspeth Resplendent	tagged: ramp	
+Elvish Pioneer	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
+Embalmer's Tools	tagged: makes something cheaper	
+Ember Shot	mentions card draw	
+Emergency Eject	tagged: ramp	
+Emet-Selch, Unsundered // Hades, Sorcerer of Eld	mentions card draw; tagged: draws again and again	
+End-Blaze Epiphany	mentions playing cards from elsewhere	
+Enduring Renewal	mentions card draw	
+Environmental Sciences	mentions a land search	
+Environmental Scientist	mentions a land search	
+Ephara's Dispersal	mentions free or cheaper spells	
+Epiphany Storm	mentions card draw; tagged: draws again and again	
+Era of Innovation	mentions card draw	
+Erdwal Illuminator	counts as card draw, not tagged	
+Erode	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
+Erratic Visionary	mentions card draw; tagged: draws again and again	
+Ertai Resurrected	mentions card draw	
+Ertai's Scorn	mentions free or cheaper spells	
+Erudite Wizard	mentions card draw	
+Eruth, Tormented Prophet	mentions card draw; mentions exiling cards you may play; mentions playing cards from elsewhere	
+Escape Detection	mentions card draw	
+Esoteric Duplicator	mentions card draw; tagged: draws again and again	
+Esper Origins // Summon: Esper Maduin	tagged: ramp	
+Eternal Dominion	tagged: ramp	
+Eternity Snare	mentions card draw	
+Etrata, Deadly Fugitive	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	
+Evangel of Synthesis	mentions card draw	
+Eventide's Shadow	mentions card draw	
+Evereth, Viceroy of Plunder	mentions Treasure	
+Everything Pizza	mentions card draw; mentions a land search	
+Evie Frye	mentions card draw; tagged: draws again and again	
+Evolution Charm	mentions a land search	
+Evolving Door	mentions playing cards from elsewhere	
+Exclude	mentions card draw	
+Execute	mentions card draw	
+Expedition Diviner	mentions card draw	
+Expedition Map	mentions a land search	It puts one land in your hand, which replaces the card you spent: no mana or cards ahead.
+Expert-Level Safe	mentions exiling cards you may play	
+Explosion of Riches	mentions card draw	
+Expropriate	tagged: ramp	
+Exsanguinator Cavalry	tagged: draws again and again	
+Extus, Oriq Overlord // Awaken the Blood Avatar	mentions free or cheaper spells	
+Exultant Cultist	mentions card draw	
+Eye of Duskmantle	mentions playing cards from elsewhere	
+Eye of the Storm	mentions free or cheaper spells	
+Eyes of Gitaxias	mentions card draw	
+Facet Reader	mentions card draw; tagged: draws again and again	
+Faerie Dreamthief	mentions card draw	
+Faerie Vandal	mentions card draw	
+Failed Inspection	mentions card draw	
+Faithful Mending	mentions card draw	
+Faithless Salvaging	mentions card draw	
+Faldorn, Dread Wolf Herald	mentions card draw	
+Falkenrath Forebear	tagged: draws again and again	
+Falkenrath Pit Fighter	mentions card draw; tagged: draws again and again	
+Fall of Gil-galad	mentions card draw	
+Faller's Faithful	mentions card draw	
+Fanatic of the Harrowing	mentions card draw	
+Fangorn, Tree Shepherd	tagged: ramp	
+Fantastic Bounce	mentions card draw; mentions free or cheaper spells	
+Farfinder	mentions a land search	
+Farid, Enterprising Salvager	mentions card draw; tagged: draws again and again	
+Farm // Market	mentions card draw	
+Farrelite Priest	mentions mana	
+Fast // Furious	mentions card draw	
+Fasting	mentions card draw	
+Fate Unraveler	mentions card draw	
+Fate of the Sun-Cryst	mentions free or cheaper spells	
+Fateful Absence	mentions card draw	
+Fateful Showdown	mentions card draw	
+Fateful Tempest	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Fatespinner	mentions card draw	
+Fatestitcher	tagged: ramp	
+Fathom Seer	mentions card draw	
+Fatigue	mentions card draw	
+Fblthp, Impossibly Lost	mentions card draw	
+Fblthp, Knows the Way	mentions a land search	
+Fear of Missing Out	mentions card draw	
+Feast of Succession	mentions card draw; tagged: draws again and again	
+Fecund Greenshell	counts as drawing every turn, not tagged	
+Fecundity	mentions card draw; tagged: draws again and again	
+Feldon, Ronom Excavator	mentions playing cards from elsewhere	
+Fell Stinger	mentions card draw	
+Felothar the Steadfast	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Feral Encounter	mentions playing cards from elsewhere	
+Feral Prowler	mentions card draw	
+Fertilid	mentions a land put into play; tagged: ramp	
+Fertilid's Favor	mentions a land put into play; tagged: ramp	
+Fervent Champion	tagged: makes something cheaper	
+Festival of the Guildpact	mentions card draw	
+Fevered Strength	mentions card draw	
+Fiery Encore	mentions card draw	
+Fighter Class	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
+Filigree Familiar	mentions card draw	
+Filigree Fracture	mentions card draw	
+Fire Giant's Fury	mentions playing cards from elsewhere	
+Fire Sprites	mentions mana	
+Firebrand Ranger	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
+Firion, Wild Rose Warrior	tagged: makes something cheaper	
+Firja, Judge of Valor	counts as drawing every turn, not tagged	
+Fissure Wizard	mentions card draw	
+Flameskull	mentions card draw	
+Flare	mentions card draw	
+Flaring Cinder	mentions card draw; tagged: draws again and again	
+Flash Foliage	mentions card draw	
+Flash Photography	tagged: ramp	
+Fleeting Memories	mentions card draw	
+Flight Spellbomb	mentions card draw	
+Flitterwing Nuisance	counts as drawing every turn, not tagged	
+Floating-Dream Zubera	mentions card draw	
+Florian, Voldaren Scion	mentions playing cards from elsewhere	
+Flow of Knowledge	mentions card draw	
+Fluctuator	tagged: makes something cheaper	
+Flux	mentions card draw	
+Flying Drone	mentions card draw; tagged: draws again and again	
+Foggy Swamp Spirit Keeper	mentions card draw	
+Fold into Aether	tagged: puts cards into play	
+Follow the Bodies	mentions card draw	
+Font of Fortunes	mentions card draw	
+Footbottom Feast	mentions card draw	
+Foraging Wickermaw	mentions mana	
+Forbidden Crypt	mentions card draw	
+Force Away	mentions card draw	
+Force Void	mentions card draw	
+Forced Fruition	mentions card draw	
+Forensic Researcher	tagged: ramp	
+Forget	mentions card draw	
+Forgotten Creation	mentions card draw; tagged: draws again and again	
+Fork in the Road	mentions a land search	
+Forth Eorlingas!	mentions card draw; tagged: draws again and again	It draws for one turn's combat damage, or once, like Hunter's Insight.
+Fortune's Favor	counts as card draw, not tagged	
+Foulmire Knight // Profane Insight	mentions card draw	
+Found Footage	mentions card draw	
+Founding of Omashu	mentions card draw	
+Fountain of Renewal	mentions card draw	
+Fountainport Bell	mentions card draw; mentions a land search	
+Foxfire	mentions card draw	
+Frantic Salvage	mentions card draw	
+Frantic Search	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Frenzied Fugue	tagged: ramp	
+Friendly Teddy	mentions card draw	
+From the Ashes	mentions a land put into play	
+Frontline Sage	mentions card draw; tagged: draws again and again	
+Frost Augur	counts as drawing every turn, not tagged	
+Frostbite Pyromental	counts as drawing every turn, not tagged	
+Frostpyre Arcanist	mentions free or cheaper spells	
+Fruit of the First Tree	mentions card draw	
+Fugitive Codebreaker	mentions card draw	
+Fungal Shambler	mentions card draw; tagged: draws again and again	
+Furnace Skullbomb	mentions card draw	
+Furtive Analyst	mentions card draw; tagged: draws again and again	
+Furtive Courier	mentions card draw; tagged: draws again and again	
+Galadriel of Lothlórien	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
+Galestrike	mentions card draw	
+Gallia of the Endless Dance	mentions card draw; tagged: draws again and again	
+Galvanic Relay	mentions card draw	
+Game Over	mentions free or cheaper spells	
+Gamma Grotesque	counts as drawing every turn, not tagged	
+Gandalf, Goblins' Bane // Flameshape	mentions playing cards from elsewhere	
+Gandalf, Wandering Wizard	mentions card draw	
+Garland, Royal Kidnapper	tagged: draws again and again	
+Garruk, Savage Herald	counts as drawing every turn, not tagged	
+Garth One-Eye	mentions playing cards from elsewhere; tagged: ramp	
+Gate to the Aether	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
+Gate to the Afterlife	mentions card draw; tagged: draws again and again	
+Gatecreeper Vine	mentions a land search	
+Gathering Stone	counts as drawing every turn, not tagged	
+Gavi, Nest Warden	mentions card draw; mentions free or cheaper spells; tagged: makes something cheaper	
+Geistlight Snare	mentions free or cheaper spells	
+Geomancer's Gambit	mentions card draw; mentions a land put into play	
+Geometer's Arthropod	counts as drawing every turn, not tagged	
+Gert and Old Lace, Runaways	mentions a land search	
+Geth's Grimoire	mentions card draw; tagged: draws again and again	
+Geyser Leaper	mentions card draw; tagged: draws again and again	
+Ghastly Discovery	mentions card draw	
+Ghostfire Slice	mentions free or cheaper spells	
+Giant Ladybug	mentions a land search	
+Giant Oyster	mentions card draw	
+Giant's Boulder	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
+Giant's Ire	mentions card draw	
+Giott, King of the Dwarves	mentions card draw; tagged: draws again and again	
+Give // Take	mentions card draw	
+Gixian Puppeteer	mentions card draw	
+Glacial Dragonhunt	mentions card draw	
+Glacial Grasp	mentions card draw	
+Glademuse	mentions card draw; tagged: draws again and again	
+Glamorous Outlaw	mentions mana	
+Glass Asp	mentions card draw	
+Glass-Cast Heart	tagged: draws again and again	
+Glen Elendra Guardian	mentions card draw	
+Glint-Horn Buccaneer	mentions card draw; tagged: draws again and again	
+Go Forth	mentions a land search	
+Goblin Picker	mentions card draw; tagged: draws again and again	
+God-Eternal Kefnet	mentions card draw; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: makes something cheaper	
+Goldbug, Humanity's Ally // Goldbug, Scrappy Scout	tagged: draws again and again	
+Goliath, Mass Manipulator	counts as drawing every turn, not tagged	
+Gollum, Riddle Master	mentions card draw	
+Gone Missing	mentions card draw	
+Grand Warlord Radha	tagged: ramp	
+Grave-Shell Scarab	mentions card draw; tagged: draws again and again	
+Gravepurge	mentions card draw	
+Gravestone Strider	mentions mana	
+Graviton, Fundamental Force	mentions card draw	
+Greasewrench Goblin	mentions card draw	
+Great Gilded Boat	tagged: draws again and again	
+Greater Good	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Green Goblin, Revenant	mentions card draw; tagged: draws again and again	
+Greenhouse // Rickety Gazebo	mentions mana	
+Greenseeker	mentions a land search	
+Greenside Watcher	tagged: ramp	
+Grimoire Thief	mentions exiling cards you may play	
+Grisly Transformation	mentions card draw	
+Gristle Glutton	mentions card draw; tagged: draws again and again	
+Grixis Battlemage	mentions card draw; tagged: draws again and again	
+Grolnok, the Omnivore	mentions playing cards from elsewhere	
+Grothama, All-Devouring	mentions card draw	
+Grow Extra Arms	mentions free or cheaper spells	
+Guff Rewrites History	mentions free or cheaper spells	
+Guidance Failure	mentions free or cheaper spells	
+Guildsworn Prowler	mentions card draw	
+Gunner Conscript	mentions card draw	
+Gust of Wind	mentions card draw; mentions free or cheaper spells	
+Gwafa Hazid, Profiteer	mentions card draw	
+Gwaihir the Windlord	mentions free or cheaper spells	
+Haldan, Avid Arcanist	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Hallway Heckler // Vicious Verse	mentions card draw; tagged: draws again and again	
+Halo Forager	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	
+Halt Order	mentions card draw	
+Hamlet Glutton	mentions free or cheaper spells	
+Hangar Scrounger	mentions card draw; tagged: draws again and again	
+Hapless Researcher	mentions card draw	
+Happily Ever After	mentions card draw	
+Harbor Guardian	mentions card draw	
+Hard Cover	mentions card draw; tagged: draws again and again	
+Harmonized Trio // Brainstorm	mentions card draw; tagged: draws again and again	
+Harrier Strix	mentions card draw; tagged: draws again and again	
+Hatching Plans	mentions card draw	
+Havengul Lich	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Hawkeye's Shot	mentions free or cheaper spells	
+Hawkeye, Master Marksman	mentions card draw; tagged: draws again and again	
+Headliner Scarlett	mentions exiling cards you may play	
+Healing Hands	mentions card draw	
+Heart of Kiran	mentions free or cheaper spells	
+Heartless Conscription	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Heartstone	tagged: makes something cheaper	
+Heartwarming Redemption	mentions card draw	
+Heartwood Storyteller	mentions card draw; tagged: draws again and again	
+Hedge Shredder	mentions a land put into play; tagged: ramp	It puts a land into play only for lands milled when it attacks, which is up to luck.
+Heirloom Mirror // Inherited Fiend	mentions card draw	
+Heliod, the Radiant Dawn // Heliod, the Warped Eclipse	tagged: makes something cheaper	
+Helionaut	mentions mana	
+Helitrooper	tagged: makes something cheaper	
+Hemmer, Fixing What Is Broken	mentions card draw; tagged: draws again and again	
+Henrika Domnathi // Henrika, Infernal Seer	mentions card draw	
+Henzie "Toolbox" Torre	tagged: draws again and again	
+Herald of Leshrac	tagged: ramp	
+Herald's Horn	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
+Herd Migration	mentions a land search	
+Herigast, Erupting Nullkite	mentions card draw	
+Heroic Teamwork	mentions card draw	
+Hex Magic	mentions card draw; mentions playing cards from elsewhere	
+Higure, the Still Wind	tagged: puts cards into play	
+Hildibrand Manderville // Gentleman's Rise	mentions playing cards from elsewhere	
+Hired Giant	mentions a land put into play	
+Historian's Wisdom	mentions card draw	
+Hoarder's Overflow	mentions card draw	
+Hobble	mentions card draw	
+Hold for Questioning	mentions card draw	
+Hold for Ransom	mentions card draw	
+Hollowhead Sliver	mentions card draw; tagged: draws again and again	
+Homunculus Horde	mentions card draw	
+Hoofprints of the Stag	mentions card draw	
+Horizon Chimera	mentions card draw	
+Horizon Seeker	mentions a land search	
+Horizon Spellbomb	mentions card draw; mentions a land search	
+Horizon Stone	tagged: ramp	
+Horn of Greed	mentions card draw; tagged: draws again and again	
+Horn of Plenty	mentions card draw; tagged: draws again and again	
+Hostage Taker	mentions playing cards from elsewhere; tagged: casts other players' cards	It takes a card another player has in play, once: removal, not card draw.
+Hostile Investigator	mentions card draw; tagged: draws again and again	
+Hostile Negotiations	mentions exiling cards you may play	
+Huatli, Poet of Unity // Roar of the Fifth People	mentions a land search; tagged: ramp	
+Huddle Up	mentions card draw	
+Hulk, Gamma Goliath	tagged: makes something cheaper	
+Human Torch, Johnny Storm	mentions card draw	
+Humble Defector	mentions card draw; tagged: draws again and again	
+Humble the Brute	mentions card draw	
+Hungering Puppetbeast	tagged: ramp	
+Hunter's Prowess	mentions card draw	
+Hunting Grounds	tagged: puts cards into play	
+Hurl Through Hell	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Hydroid Krasis	mentions card draw	It draws half of X, and the sims cast an X spell at X = 0.
+Hydrolash	mentions card draw	
+Hylda's Crown of Winter	mentions card draw	
+Hypnotic Grifter	tagged: draws again and again	
+I Am Iron Man	mentions card draw	
+Ian Malcolm, Chaotician	mentions card draw; tagged: casts other players' cards	
+Ice Cauldron	mentions playing cards from elsewhere; tagged: ramp	
+Ice Out	mentions free or cheaper spells	
+Iceman and Firestar	mentions card draw; tagged: draws again and again	
+Icewind Elemental	mentions card draw	
+Identity Echo	tagged: puts cards into play	
+Idol of False Gods	mentions mana; tagged: ramp	
+Igneous Elemental	mentions free or cheaper spells	
+Illuminate History	mentions card draw	
+Illuminated Wings	mentions card draw	
+Illuminator Virtuoso	tagged: draws again and again	
+Illusionary Mask	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Illusionist's Stratagem	mentions card draw	
+Illusory Ambusher	counts as drawing every turn, not tagged	
+Illvoi Galeblade	mentions card draw	
+Immersturm Raider	mentions card draw	
+Impaler Shrike	counts as drawing every turn, not tagged	
+Implement of Combustion	mentions card draw	
+Implement of Examination	mentions card draw	
+Implement of Ferocity	mentions card draw	
+Implement of Improvement	mentions card draw	
+Implement of Malice	mentions card draw	
+Implode	mentions card draw	
+Imposing Grandeur	mentions card draw	
+Impossible Inferno	mentions card draw	
+Improbable Alliance	mentions card draw; tagged: draws again and again	
+In Bolas's Clutches	tagged: ramp	
+In Too Deep	mentions card draw	
+In the Pale Moonlight	mentions card draw	
+Incendiary Command	mentions card draw	
+Incinerating Blast	mentions card draw	
+Indentured Djinn	mentions card draw	
+Induced Amnesia	mentions card draw	
+Infernal Scarring	mentions card draw	
+Information Booth	mentions card draw; tagged: draws again and again	
+Infuse	mentions card draw	
+Inga Rune-Eyes	mentions card draw	
+Inga and Esika	counts as ramp, not tagged	It does make mana: your creatures tap for it, its own body included.
+Initiate's Companion	tagged: ramp	
+Initiates of the Ebon Hand	mentions mana	
+Inscribed Tablet	mentions card draw	
+Insolent Neonate	mentions card draw	
+Inspired Sprite	mentions card draw; tagged: draws again and again	
+Inspired Tethermage	tagged: draws again and again	
+Instill Infection	mentions card draw	
+Intet, the Dreamer	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	
+Inti, Seneschal of the Sun	mentions card draw	
+Intimidation Campaign	mentions card draw; tagged: draws again and again	
+Into the Fire	mentions card draw	
+Into the Night	mentions card draw	
+Introduction to Annihilation	mentions card draw	
+Introduction to Prophecy	mentions card draw	
+Invasion of Amonkhet // Lazotep Convert	mentions card draw	
+Invasion of Dominaria // Serra Faithkeeper	mentions card draw	
+Invasion of Fiora // Marchesa, Resolute Monarch	tagged: draws again and again	
+Invasion of Kaldheim // Pyre of the World Tree	mentions card draw; mentions playing cards from elsewhere	
+Invasion of Kamigawa // Rooftop Saboteurs	tagged: draws again and again	
+Invasion of New Phyrexia // Teferi Akosa of Zhalfir	tagged: draws again and again	
+Invasion of Segovia // Caetus, Sea Tyrant of Segovia	tagged: makes something cheaper	
+Invasion of Shandalar // Leyline Surge	tagged: ramp; tagged: puts cards into play	
+Invasion of Theros // Ephara, Ever-Sheltering	tagged: draws again and again	
+Inventive Iteration // Living Breakthrough	mentions card draw	
+Invoke Despair	mentions card draw	
+Ior Ruin Expedition	mentions card draw	
+Ioreth of the Healing House	tagged: ramp	
+Ire Shaman	mentions card draw	
+Irencrag Feat	tagged: ramp	
+Irencrag Pyromancer	mentions card draw	
+Iron Man, Armored Avenger	mentions card draw	
+Irreverent Gremlin	mentions card draw; tagged: draws again and again	
+Island Sanctuary	mentions card draw	
+Itazura, Lingering Wick	mentions exiling cards you may play; mentions free or cheaper spells	
+Ithilien Kingfisher	mentions card draw	
+Ivora, Insatiable Heir	tagged: draws again and again	
+Ivory Gargoyle	mentions card draw	
+Ixhel, Scion of Atraxa	tagged: casts other players' cards	
+Izzet Charm	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Izzet Chemister	mentions free or cheaper spells	
+Jace Reawakened	mentions card draw; tagged: draws again and again	
+Jace's Archivist	mentions card draw	
+Jace's Erasure	mentions card draw	
+Jace's Projection	mentions card draw	
+Jace, Cunning Castaway	mentions card draw; tagged: draws again and again	
+Jace, Reality Sculptor	tagged: draws again and again	
+Jace, Vryn's Prodigy // Jace, Telepath Unbound	mentions card draw; tagged: draws again and again	
+Jace, the Mind Sculptor	counts as drawing every turn, not tagged	
+Jack of Hearts, Volatile Hero	mentions card draw	
+Jack-o'-Lantern	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Jackdaw	mentions card draw; tagged: draws again and again	
+Jacob Frye	mentions playing cards from elsewhere	
+Jacob Hauken, Inspector // Hauken's Insight	mentions card draw; tagged: draws again and again	
+Jaded Analyst	mentions card draw	
+Jaded Sell-Sword	mentions Treasure	
+Jadzi, Steward of Fate // Oracle's Gift	mentions card draw	
+Jalum Tome	mentions card draw; tagged: draws again and again	
+Jandor's Ring	mentions card draw; tagged: draws again and again	
+Jared Carthalion, True Heir	tagged: draws again and again	
+Jaws, Relentless Predator	tagged: draws again and again	
+Jenson Carthalion, Druid Exile	mentions mana	
+Jerren, Corrupted Bishop // Ormendahl, the Corrupter	tagged: draws again and again	
+Jeskai Ascendancy	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Jeskai Devotee	mentions mana	
+Jeskai Elder	mentions card draw; tagged: draws again and again	
+Jeskai Sage	mentions card draw	
+Jessica Jones, Private Eye	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Jester's Scepter	mentions exiling cards you may play	
+Jetfire, Ingenious Scientist // Jetfire, Air Guardian	tagged: ramp	
+Jetmir's Fixer	mentions Treasure	
+Jhoira of the Ghitu	tagged: ramp; tagged: puts cards into play	
+Jiang Yanggu, Alone	mentions card draw; tagged: draws again and again	
+Jo Grant	tagged: draws again and again	
+Johann's Stopgap	mentions card draw; mentions free or cheaper spells	
+Joined Researchers // Secret Rendezvous	mentions card draw; tagged: draws again and again	
+Joiner Adept	mentions mana	
+Jolrael, Mwonvuli Recluse	mentions card draw	
+Jolt	mentions card draw	
+Joshua, Phoenix's Dominant // Phoenix, Warden of Fire	mentions card draw	
+Journey of Discovery	mentions a land search; mentions playing cards from elsewhere; tagged: ramp	
+Journeyer's Kite	mentions a land search	
+June, Bounty Hunter	tagged: draws again and again	
+K'un-Lun Warrior	mentions card draw	
+Kaervek, the Punisher	mentions playing cards from elsewhere	
+Kaho, Minamo Historian	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Kaito, Cunning Infiltrator	mentions card draw; tagged: draws again and again	
+Kamber, the Plunderer	tagged: draws again and again	
+Kamiz, Obscura Oculus	tagged: draws again and again	
+Kang Dynasty	mentions card draw	
+Kang, Temporal Tyrant	mentions card draw; tagged: draws again and again	
+Kappa Tech-Wrecker	tagged: puts cards into play	
+Katara, Seeking Revenge	mentions card draw	
+Kavu Lair	mentions card draw; tagged: draws again and again	
+Kayla's Music Box	mentions playing cards from elsewhere	
+Kederekt Parasite	mentions card draw	
+Keen Buccaneer	mentions card draw	
+Keen Duelist	counts as drawing every turn, not tagged	
+Kefka, Court Mage // Kefka, Ruler of Ruin	mentions card draw; tagged: draws again and again	What it draws depends on what every player discards, and you discard too.
+Keldon Raider	mentions card draw	
+Kellan, Daring Traveler // Journey On	counts as drawing every turn, not tagged	
+Kelpie Guide	tagged: ramp	
+Kentaro, the Smiling Cat	mentions free or cheaper spells	
+Key to the City	mentions card draw; tagged: draws again and again	
+Key to the Side-Door	mentions card draw; tagged: draws again and again	
+Keys to the House	mentions a land search	
+Khorvath's Fury	mentions card draw	
+Khârn the Betrayer	mentions card draw; tagged: draws again and again	
+Kianne, Corrupted Memory	mentions card draw	
+Kianne, Dean of Substance // Imbraham, Dean of Theory	counts as card draw, not tagged	
+Kid Loki	mentions card draw	
+Kinetic Augur	mentions card draw	
+King Narfi's Betrayal	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Kingfisher	mentions card draw	
+Kiora Bests the Sea God	tagged: ramp	
+Kiora's Follower	tagged: ramp	
+Kiora, Master of the Depths	tagged: ramp	
+Kiora, the Rising Tide	mentions card draw	
+Kitsa, Otterball Elite	mentions card draw; tagged: draws again and again	
+Knife	mentions card draw	
+Knights of Dol Amroth	mentions card draw	
+Knockout Blow	mentions free or cheaper spells	
+Knollspine Dragon	mentions card draw	
+Knowledge Pool	mentions free or cheaper spells; tagged: casts other players' cards	
+Knowledge Seeker	mentions card draw	
+Knowledge Vault	mentions exiling cards you may play	
+Kobayashi Maru Scenario	mentions card draw	
+Kogla and Yidaro	mentions card draw	Discarding it to draw is cycling: one card for one card.
+Konstrari Improviser // Soul Tether	tagged: ramp	
+Kozilek, Butcher of Truth	mentions card draw	
+Kozilek, the Broken Reality	mentions card draw	
+Kozilek, the Great Distortion	mentions card draw	
+Krang, the All-Powerful	mentions card draw	
+Krenko's Buzzcrusher	mentions a land put into play	
+Krosan Tusker	mentions a land search	
+Krovikan Fetish	counts as drawing every turn, not tagged	
+Krovikan Plague	counts as drawing every turn, not tagged	
+Krovikan Sorcerer	mentions card draw; tagged: draws again and again	
+Kruphix, God of Horizons	tagged: ramp	
+Kura, the Boundless Sky	mentions a land search	
+Kylox's Voltstrider	mentions playing cards from elsewhere	
+Kyren Archive	mentions exiling cards you may play	
+Laboratory Maniac	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
+Lace with Moonglove	mentions card draw	
+Lakeshore Apothecary	mentions card draw	
+Lambholt Elder // Silverpelt Werewolf	tagged: draws again and again	
+Lamplighter of Selhoff	mentions card draw	
+Land Equilibrium	mentions a land put into play	
+Lantern of the Lost	mentions card draw	
+Laquatus's Creativity	mentions card draw	
+Lashknife Barrier	mentions card draw	
+Lashwhip Predator	mentions free or cheaper spells	
+Last Caress	mentions card draw	
+Last Stand	mentions card draw	
+Last Thoughts	mentions card draw; tagged: draws again and again	
+Lat-Nam Adept	mentions card draw	
+Lay Claim	tagged: ramp	
+Lay of the Land	mentions a land search	
+Lead Pipe	mentions card draw	
+Leader, Super-Genius	mentions card draw; tagged: draws again and again	
+Leadership Vacuum	mentions card draw	
+Learn from the Past	mentions card draw	
+Leave // Chance	mentions card draw	
+Leave in the Dust	mentions card draw	
+Leaves from the Vine	mentions card draw	
+Ledger Shredder	tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Leela, Sevateem Warrior	mentions card draw	
+Legacy's Allure	mentions Treasure	
+Leonardo da Vinci	mentions card draw; tagged: draws again and again	
+Leyline Tyrant	tagged: ramp	
+Lich	mentions card draw; tagged: draws again and again	
+Lich's Mirror	mentions card draw	
+Liesa, Shroud of Dusk	mentions free or cheaper spells	
+Life and Limb	tagged: ramp	
+Life of Toshiro Umezawa // Memory of Toshiro	tagged: ramp	
+Lifeblood Hydra	mentions card draw	
+Lifespark Spellbomb	mentions card draw	
+Likeness Looter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Lim-Dûl's Paladin	counts as drawing every turn, not tagged	
+Limestone Golem	mentions card draw	
+Living Conundrum	mentions card draw	
+Living Lectern	mentions card draw	
+Living Lies of Loki	mentions card draw	
+Llanowar Druid	tagged: ramp	
+Llanowar Envoy	mentions mana	
+Llanowar Mentor	mentions mana; tagged: ramp	
+Loam Larva	mentions a land search	
+Loch Dragon	mentions card draw; tagged: draws again and again	
+Locke Cole	mentions card draw; tagged: draws again and again	
+Lodestone Bauble	mentions card draw	
+Lone Revenant	counts as drawing every turn, not tagged	
+Lookout's Dispersal	mentions free or cheaper spells	
+Loot, the Key to Everything	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Loot, the Pathfinder	counts as drawing every turn, not tagged	
+Looter il-Kor	mentions card draw; tagged: draws again and again	
+Lord of Tresserhorn	mentions card draw	
+Lore Broker	mentions card draw; tagged: draws again and again	
+Lorehold, the Historian	mentions card draw; tagged: draws again and again	
+Lorescale Coatl	mentions card draw	
+Lost Isle Calling	mentions card draw	
+Lost Legacy	mentions card draw	
+Ludevic, Necro-Alchemist	mentions card draw; tagged: draws again and again	
+Lullmage's Domination	mentions free or cheaper spells	
+Lumengrid Augur	mentions card draw; tagged: draws again and again	
+Lyla, Holographic Assistant	mentions card draw	
+M'Baku, Jabari Chieftain	tagged: draws again and again	
+M.O.D.O.K.	tagged: draws again and again	
+M.O.D.O.K., Evil Intellect	mentions card draw	
+Macabre Reconstruction	mentions free or cheaper spells	
+Machine Over Matter	mentions free or cheaper spells	
+Mad Prophet	mentions card draw; tagged: draws again and again	
+Mad Ratter	mentions card draw	
+Madame Masque	mentions card draw	
+Madame Vastra	tagged: draws again and again	
+Maestros Initiate	mentions card draw	
+Magar of the Magic Strings	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Mage Duel	mentions free or cheaper spells	
+Magmatic Channeler	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Magmatic Hellkite	mentions a land put into play	
+Magus of the Bazaar	mentions card draw; tagged: draws again and again	
+Magus of the Coffers	mentions mana; tagged: ramp	
+Magus of the Jar	mentions card draw	
+Magus of the Wheel	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
+Majestic Metamorphosis	mentions card draw	
+Malcator's Watcher	mentions card draw	
+Malignant Growth	mentions card draw	
+Mana Cylix	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
+Mana Seism	tagged: ramp	
+Mana Severance	mentions a land search	
+Manaforge Cinder	mentions mana	
+Manascape Refractor	tagged: ramp	
+Mangara's Tome	mentions card draw	
+Manhole Cover	mentions card draw	
+Mantle of Tides	mentions card draw	
+Many Partings	mentions a land search	
+Maralen of the Mornsong	mentions card draw	
+Marauding Looter	mentions card draw; tagged: draws again and again	
+March of Burgeoning Life	mentions free or cheaper spells	
+March of Otherworldly Light	mentions free or cheaper spells	
+March of Reckless Joy	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	
+March of Swirling Mist	mentions free or cheaper spells	
+March of Wretched Sorrow	mentions free or cheaper spells	
+Marchesa, Dealer of Death	counts as drawing every turn, not tagged	
+Mardu Devotee	mentions mana	
+Mark of Sakiko	tagged: ramp	
+Marker Beetles	mentions card draw	
+Market Gnome	mentions card draw	
+Marketback Walker	mentions card draw	
+Markov Enforcer	tagged: draws again and again	
+Marshals' Pathcruiser	mentions a land search	
+Marshland Bloodcaster	mentions free or cheaper spells	
+Martyr's Cry	mentions card draw	
+Mask of the Schemer	tagged: draws again and again	
+Masked Bandits	mentions mana	
+Masked Meower	mentions card draw	
+Master of the Feast	mentions card draw	
+Master the Way	mentions card draw	
+Master's Councillors	mentions card draw	
+Mathas, Fiend Seeker	mentions card draw; tagged: draws again and again	
+Mathemagics	mentions card draw	
+Matter Reshaper	tagged: ramp	
+Maze Skullbomb	mentions card draw	
+Mazzy, Truesword Paladin	mentions playing cards from elsewhere	
+Meat Locker // Drowned Diner	mentions card draw	
+Mechan Navigator	mentions card draw; tagged: draws again and again	
+Medomai's Prophecy	mentions card draw	
+Memnarch	tagged: ramp	
+Memorial Vault	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Memory Crystal	tagged: makes something cheaper	
+Memory Jar	mentions card draw	
+Memory Worm	mentions card draw; tagged: draws again and again	
+Mental Discipline	mentions card draw; tagged: draws again and again	
+Mentor's Guidance	mentions card draw	
+Merchant of the Vale // Haggle	mentions card draw; tagged: draws again and again	
+Merchant's Dockhand	counts as drawing every turn, not tagged	
+Merfolk Looter	mentions card draw; tagged: draws again and again	
+Merfolk Pupil	mentions card draw	
+Merfolk Seer	mentions card draw	
+Merfolk Traders	mentions card draw	
+Merfolk Windrobber	mentions card draw	
+Mesmeric Trance	mentions card draw; tagged: draws again and again	
+Messenger Drake	mentions card draw	
+Metamorphose	mentions a land put into play	
+Metathran Aerostat	tagged: puts cards into play	
+Mightstone's Animation	mentions card draw	
+Mild-Mannered Librarian	counts as drawing every turn, not tagged	
+Mimeofacture	tagged: ramp	
+Mind Over Matter	tagged: ramp	
+Mind Ravel	mentions card draw	
+Mind Transfer Protocol	mentions card draw	
+Mind's Desire	mentions card draw	
+Mindculling	mentions card draw	
+Mindless Conscription	mentions card draw	
+Mindmoil	counts as drawing every turn, not tagged	
+Mindreaver	mentions exiling cards you may play	
+Mindspring Merfolk	counts as drawing every turn, not tagged	
+Mindwrack Liege	tagged: puts cards into play	
+Mirrodin Besieged	mentions card draw; tagged: draws again and again	
+Mirrorform	tagged: ramp	
+Mischievous Mystic	mentions card draw	
+Mishra's Bauble	mentions card draw	
+Mishra's Command	mentions card draw	
+Mishra's Research Desk	mentions card draw	
+Mishra, Artificer Prodigy	tagged: puts cards into play	
+Miss Highwater	mentions card draw	
+Mission Briefing	mentions playing cards from elsewhere	
+Mist-Syndicate Naga	tagged: puts cards into play	
+Mistblade Shinobi	tagged: puts cards into play	
+Mistway Spy	counts as drawing every turn, not tagged	
+Misty Knight, Hero for Hire	mentions card draw; tagged: draws again and again	
+Mitotic Manipulation	tagged: ramp	
+Mjölnir's Might	mentions card draw	
+Mnemonic Betrayal	mentions playing cards from elsewhere; tagged: casts other players' cards	It's one turn with opponents' graveyards, and the sims play without opponents.
+Mnemonic Sliver	mentions card draw; tagged: draws again and again	
+Mnemonic Sphere	mentions card draw	
+Mob Verdict	mentions card draw	
+Mog, Moogle Warrior	mentions card draw; tagged: draws again and again	
+Mohiam, Imperial Truthsayer	mentions exiling cards you may play	
+Molten Firebird	mentions card draw	
+Molten Psyche	mentions card draw	
+Moment of Defiance	mentions card draw	
+Momir Vig, Simic Visionary	counts as card draw, not tagged	
+Monastery Raid	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Monastery Siege	mentions card draw; tagged: draws again and again	
+Monument to Perfection	mentions a land search	
+Moon-Circuit Hacker	mentions card draw; tagged: draws again and again; tagged: puts cards into play	
+Moonblade Shinobi	tagged: puts cards into play	
+Moonrager's Slash	mentions free or cheaper spells	
+Moonring Mirror	mentions card draw; mentions exiling cards you may play	
+Moonsilver Key	mentions a land search	
+Moonsnare Specialist	tagged: puts cards into play	
+Moonstone Eulogist	tagged: draws again and again	
+Moonstone, Harsh Mistress	mentions playing cards from elsewhere	
+Moonveil Regent	mentions card draw; tagged: draws again and again	
+Moria Scavenger	mentions card draw; tagged: draws again and again	
+Moriok Replica	mentions card draw	
+Moritte of the Frost	tagged: ramp	
+Mornsong Aria	mentions card draw	
+Mortality Spear	mentions free or cheaper spells	It costs {2} less only if you gained life: too little to say so (notes.BIG_DISCOUNT).
+Mossfire Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Mouth // Feed	mentions card draw	
+Muad'Dib, Prophet Foretold	mentions playing cards from elsewhere	
+Mukotai Ambusher	tagged: puts cards into play	
+Multiple Choice	mentions card draw	
+Murasa Rootgrazer	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
+Murder of Crows	mentions card draw; tagged: draws again and again	
+Mutable Explorer	tagged: ramp	
+Mutagen Man, Living Ooze	tagged: makes something cheaper	
+Mycosynth Wellspring	mentions a land search	
+Myojin of Seeing Winds	counts as drawing every turn, not tagged	
+Myra the Magnificent	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Mystery Key	mentions card draw	
+Mystic Confluence	mentions card draw	The draw is one of its choices, and it's played for the others.
+Mystic Melting	mentions card draw	
+Mystic Skull // Mystic Monstrosity	mentions mana	
+Mystic Skyfish	mentions card draw	
+Mystical Dispute	mentions free or cheaper spells	
+Mythos of Illuna	tagged: ramp	
+Nadir Kraken	mentions card draw	
+Nafs Asp	mentions card draw	
+Nahiri's Lithoforming	mentions card draw; mentions playing cards from elsewhere; tagged: ramp	
+Nahiri's Warcrafting	mentions playing cards from elsewhere	
+Nahiri, Storm of Stone	tagged: makes something cheaper	
+Naktamun Lorespinner // Wheel of Fortune	mentions card draw; tagged: draws again and again	
+Namor, Scourge of the Seas	tagged: draws again and again	
+Narset Transcendent	counts as drawing every turn, not tagged	
+Narset, Jeskai Waymaster	mentions card draw; tagged: draws again and again	
+Narset, Parter of Veils	mentions card draw	Its minus ability finds one card, twice at most: too little to count as drawing each turn.
+Nashi, Moon's Legacy	mentions playing cards from elsewhere	
+Natural Balance	mentions a land put into play	
+Nature's Chosen	tagged: ramp	
+Nature's Kiss	mentions exiling cards you may play	
+Necra Disciple	mentions mana	
+Necratog	mentions exiling cards you may play	
+Necrogen Spellbomb	mentions card draw	
+Necromancer's Stockpile	mentions card draw; tagged: draws again and again	
+Necropotence	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
+Nefarious Lich	mentions card draw; tagged: draws again and again	
+Neheb, Dreadhorde Champion	mentions card draw; tagged: draws again and again; tagged: ramp	
+Neonate's Rush	mentions card draw; mentions free or cheaper spells	
+Neriv, Crackling Vanguard	mentions playing cards from elsewhere	
+Nervous Gardener	mentions a land search	
+Nessian Boar	mentions card draw	
+New Frontiers	mentions a land put into play; tagged: ramp	
+New Way Forward	mentions card draw	
+Nexos	mentions mana; tagged: ramp	
+Neyam Shai Murad	tagged: ramp	
+Nezumi Freewheeler // Hideous Fleshwheeler	tagged: ramp	
+Nezumi Prowler	tagged: puts cards into play	
+Niambi, Esteemed Speaker	mentions card draw; tagged: draws again and again	
+Nibelheim Aflame	mentions card draw	
+Nico Minoru, Runaway	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Nicol Bolas, the Ravager // Nicol Bolas, the Arisen	tagged: draws again and again	
+Nightmares and Daydreams	mentions card draw	
+Nihil Spellbomb	mentions card draw	
+Niko Aris	tagged: draws again and again	
+Nimbleclaw Adept	tagged: ramp	
+Nin, the Pain Artist	mentions card draw; tagged: draws again and again	
+Nine-Fingers Keene	tagged: ramp	
+Ninja of the New Moon	tagged: puts cards into play	
+Ninja's Blades	mentions card draw; tagged: draws again and again	
+Nissa's Defeat	mentions card draw	
+Nissa's Triumph	mentions a land search	
+Nissa, Genesis Mage	mentions a land put into play; tagged: ramp	
+Nissa, Vastwood Seer // Nissa, Sage Animist	tagged: ramp	
+Nissa, Worldsoul Speaker	mentions free or cheaper spells	
+Nivix Guildmage	mentions card draw; tagged: draws again and again	
+No Witnesses	mentions card draw	
+Noggle Ransacker	mentions card draw	
+Nomadic Elf	mentions mana	
+Norin, Swift Survivalist	mentions playing cards from elsewhere	
+Norn's Decree	mentions card draw; tagged: draws again and again	
+North Pole Patrol	tagged: ramp	
+Nothic	mentions card draw	
+Notion Thief	mentions card draw; tagged: draws again and again	It draws only when opponents draw extra cards, and the sims play without opponents.
+Nourishing Shoal	mentions free or cheaper spells	
+Novice Occultist	mentions card draw	
+Null Group Biological Assets	mentions card draw; tagged: draws again and again	
+Nutrient Block	mentions card draw	
+Nylea's Intervention	mentions a land search	
+Nylea, Keen-Eyed	counts as drawing every turn, not tagged	
+Oath of Jace	mentions card draw	
+Oath of Lieges	mentions a land put into play; tagged: ramp	
+Oath of Scholars	mentions card draw; tagged: draws again and again	
+Ob Nixilis, the Hate-Twisted	mentions card draw; tagged: draws again and again	
+Obelisk of Alara	mentions card draw; tagged: draws again and again	
+Oblivious Bookworm	mentions card draw; tagged: draws again and again	
+Observed Stasis	mentions card draw	
+Obsessive Astronomer	mentions card draw; tagged: draws again and again	
+Obsessive Pursuit	tagged: draws again and again	
+Obstinate Baloth	tagged: puts cards into play	
+Obstinate Familiar	mentions card draw	
+Occult Epiphany	mentions card draw	
+Ocular Halo	mentions card draw; tagged: draws again and again	
+Oculus	mentions card draw	
+Oculus Whelp	mentions card draw	
+Of Herbs and Stewed Rabbit	mentions card draw	
+Oft-Nabbed Goat	counts as drawing every turn, not tagged	
+Ogre-Head Helm	mentions card draw; tagged: draws again and again	
+Oildeep Gearhulk	mentions card draw	
+Ojutai's Command	mentions card draw	
+Okiba-Gang Shinobi	tagged: puts cards into play	
+Old Thrush	mentions a land search	
+Old-Growth Dryads	mentions a land put into play	
+Olivia's Attendants	tagged: draws again and again	
+Omen Machine	mentions card draw; mentions a land put into play; mentions free or cheaper spells; tagged: ramp	
+Omenpath Journey	mentions a land search; tagged: ramp	
+Ominous Harvest	mentions card draw	
+Ominous Parcel	mentions a land search	
+Ominous Seas	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Omnath, Locus of Mana	tagged: ramp	
+Omnispell Adept	mentions free or cheaper spells; mentions playing cards from elsewhere	
+On the Job	mentions card draw	
+Once Upon a Time	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Oneirophage	mentions card draw	
+Oona's Grace	mentions card draw	
+Open into Wonder	mentions card draw	
+Open the Gates	mentions a land search	
+Oracle of Dust	mentions card draw; tagged: draws again and again	
+Oracle of Tragedy	mentions card draw	
+Oracle's Insight	mentions card draw; tagged: draws again and again	
+Orcish Bowmasters	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Orcish Cannonade	mentions card draw	
+Orcish Squatters	tagged: ramp	
+Ordeal of Thassa	mentions card draw	
+Oread of Mountain's Blaze	mentions card draw; tagged: draws again and again	
+Oreskos Explorer	mentions a land search	
+Origin Spellbomb	mentions card draw	
+Origin of the Avengers	mentions card draw; tagged: puts cards into play	
+Ormos, Archive Keeper	mentions card draw; tagged: draws again and again	
+Orochi Leafcaller	mentions mana	
+Orvar, the All-Form	tagged: ramp	
+Otter-Penguin	mentions card draw	
+Out Cold	mentions card draw	
+Out of Air	mentions free or cheaper spells	
+Out of the Way	mentions card draw; mentions free or cheaper spells	
+Outcaster Greenblade	mentions a land search	
+Outlaw Medic	mentions card draw	
+Outlaws' Fury	mentions card draw	
+Outrageous Robbery	tagged: casts other players' cards	
+Over the Top	tagged: ramp	
+Overlaid Terrain	mentions mana; tagged: ramp	
+Overlord of the Hauntwoods	tagged: ramp	
+Overwhelmed Archivist // Archive Haunt	mentions card draw; tagged: draws again and again	
+Owl Familiar	mentions card draw	
+Ox of Agonas	mentions card draw	
+Pack Attack	mentions card draw	
+Pain Seer	counts as drawing every turn, not tagged	
+Painter's Studio // Defaced Gallery	mentions card draw	
+Palace Familiar	mentions card draw	
+Paleontologist's Pick-Axe // Dinosaur Headdress	mentions card draw; tagged: draws again and again	
+Panic Spellbomb	mentions card draw	
+Papercraft Decoy	mentions card draw	
+Parallel Thoughts	mentions card draw	
+Parcel Myr	mentions card draw	
+Parcelbeast	counts as drawing every turn, not tagged	
+Parker Luck	counts as drawing every turn, not tagged	
+Party Thrasher	mentions exiling cards you may play; mentions playing cards from elsewhere; tagged: makes something cheaper	
+Path to Exile	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
+Path to the World Tree	mentions card draw; mentions a land search	
+Patron of the Orochi	tagged: ramp	
+Pavel Chekov, First Posting	mentions card draw	
+Peace in Our Time	mentions card draw; tagged: draws again and again	
+Peema Trailblazer	counts as drawing every turn, not tagged	
+Pelakka Wurm	mentions card draw	
+Pendulum of Patterns	mentions card draw	
+Pentarch Ward	mentions card draw	
+Peri Brown	tagged: makes something cheaper	
+Phantasmal Form	mentions card draw	
+Phantasmal Shieldback	mentions card draw	
+Pharaoh Rama-Tut	tagged: draws again and again	
+Phelddagrif	mentions card draw	
+Photon, Mighty Marvel	tagged: ramp	
+Phyrexian Devourer	mentions exiling cards you may play	
+Phyrexian Dragon Engine	mentions card draw	
+Phyrexian Furnace	mentions card draw	
+Phyrexian Tyranny	mentions card draw	
+Pick Up the Pace	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Pilfering Hawk	mentions card draw; tagged: draws again and again	
+Pilgrim's Eye	mentions a land search	
+Pili-Pala	mentions mana	
+Pin Collection	mentions free or cheaper spells	
+Pir's Whim	mentions a land put into play; tagged: ramp	
+Piracy	tagged: ramp	
+Pirate Hat	mentions card draw; tagged: draws again and again	
+Pitiless Carnage	mentions card draw	
+Plagiarize	mentions card draw	
+Plague Dogs	mentions card draw	
+Plan for All Outcomes	tagged: draws again and again	
+Planar Birth	tagged: ramp	
+Planar Bridge	tagged: ramp	
+Plargg, Dean of Chaos // Augusta, Dean of Order	mentions card draw; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: draws again and again	
+Plasma Cascade	mentions card draw	
+Playable Delusionary Hydra	mentions card draw; tagged: draws again and again	
+Plundering Predator	mentions card draw	
+Political Triumph	mentions card draw	
+Pompous Battlemage // Improvised Act	mentions card draw	
+Pop Quiz	mentions card draw	
+Pore Over the Pages	mentions card draw	
+Possessed Portal	mentions card draw	
+Possibility Storm	mentions free or cheaper spells	
+Power Artifact	tagged: makes something cheaper	
+Practiced Scrollsmith	mentions playing cards from elsewhere	
+Predators' Hour	mentions exiling cards you may play; tagged: casts other players' cards	
+Prehistoric Turtlesaurus	mentions free or cheaper spells	
+Price of Fame	mentions free or cheaper spells	
+Price of Loyalty	mentions Treasure	
+Primordial Mist	mentions playing cards from elsewhere	
+Prince Imrahil the Fair	mentions card draw	
+Priority Boarding	mentions playing cards from elsewhere	
+Prismite	mentions mana	
+Private Eye	mentions card draw	
+Private Research	mentions card draw	
+Probe	mentions card draw	
+Professor Onyx	counts as drawing every turn, not tagged	
+Professor Zei, Anthropologist	mentions card draw; tagged: draws again and again	
+Projektor Inspector	mentions card draw; tagged: draws again and again	
+Promising Duskmage	mentions card draw	
+Propagator Drone	mentions mana; tagged: ramp	
+Prophesied End	mentions card draw	
+Prophetic Ravings	mentions card draw; tagged: draws again and again	
+Protege's Awakening	mentions card draw	
+Prowler, Clawed Thief	tagged: draws again and again	
+Psychic Corrosion	mentions card draw	
+Psychic Symbiont	mentions card draw	
+Psychic Vortex	mentions card draw; tagged: draws again and again	
+Psychosis Crawler	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Public Enemy	mentions card draw	
+Pulse of the Grid	mentions card draw; tagged: draws again and again	
+Pumpkin Bombs	mentions card draw; tagged: draws again and again	
+Punishing Punch	mentions free or cheaper spells	
+Purphoros, Bronze-Blooded	tagged: puts cards into play	
+Purple Worm	mentions free or cheaper spells	
+Purple-Crystal Crab	mentions card draw	
+Pursuit of Knowledge	mentions card draw	
+Pyknite	counts as drawing every turn, not tagged	
+Pyretic Charge	mentions card draw	
+Pyrite Spellbomb	mentions card draw	
+Pyrrhic Blast	mentions card draw	
+Q, Stacking the Deck	mentions playing cards from elsewhere	
+Qasali Ambusher	mentions free or cheaper spells	
+Qiqirn Merchant	mentions card draw; tagged: draws again and again	
+Queen Kayla bin-Kroog	mentions card draw; tagged: draws again and again; tagged: puts cards into play	
+Questing Phelddagrif	mentions card draw	
+Queza, Augur of Agonies	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Quicksilver Amulet	tagged: puts cards into play	
+Quicksilver Dagger	mentions card draw; tagged: draws again and again	
+Quicksilver Fisher	mentions card draw	
+Quicksmith Genius	mentions card draw; tagged: draws again and again	
+Quintorius, Loremaster	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Quistis Trepe	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Rabid Attack	mentions card draw	
+Radiant Scrollwielder	mentions playing cards from elsewhere	
+Raffine, Scheming Seer	tagged: draws again and again	
+Rage into the Valley	mentions card draw	
+Rakish Revelers	mentions mana	
+Ral Zarek	tagged: ramp	
+Rally the Horde	mentions exiling cards you may play	
+Rally the Monastery	mentions free or cheaper spells	
+Ranar the Ever-Watchful	tagged: makes something cheaper	
+Rankle, Master of Pranks	mentions card draw; tagged: draws again and again	Everyone draws, for combat damage, as one choice of three.
+Ransom Note	mentions card draw	
+Raphael's Technique	mentions card draw	
+Raphael, Most Attitude	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Raphael, Ninja Destroyer	tagged: ramp	
+Raul, Trouble Shooter	mentions playing cards from elsewhere	
+Raven Eagle	mentions card draw; tagged: draws again and again	
+Ravenhill Flock	mentions card draw	
+Raze to the Ground	mentions card draw	
+Razorkin Needlehead	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Razormane Masticore	mentions card draw	
+Reach for the Sky	mentions card draw	
+Realm Seekers	mentions a land search	
+Realms Uncharted	mentions a land search	
+Rebuild the City	tagged: ramp	
+Recalibrate	mentions card draw	
+Reckless Detective	mentions card draw; tagged: draws again and again	
+Reckless Racer	mentions card draw; tagged: draws again and again	
+Reckless Scholar	mentions card draw; tagged: draws again and again	
+Reclaim the Wastes	mentions a land search	
+Reconnaissance Partition	counts as drawing every turn, not tagged	
+Recover	mentions card draw	
+Red Alert!	mentions free or cheaper spells	
+Red Ghost, Intangible Genius	mentions card draw	
+Red Herring	mentions card draw	
+Redemption Choir	tagged: ramp	
+Reed Richards, Smartest Man	mentions card draw; tagged: draws again and again	
+Refresh	mentions card draw	
+Refute	mentions card draw	
+Reg Barclay, Fidgety Fantasist	mentions card draw	
+Reinforced Ronin	mentions card draw	
+Release to the Wind	mentions free or cheaper spells	
+Relentless Drednok	mentions card draw	
+Relic of Progenitus	mentions card draw	
+Relm's Sketching	tagged: ramp	
+Render Inert	mentions card draw	
+Rending Vines	mentions card draw	
+Renegade Map	mentions a land search	
+Renegade Rallier	tagged: ramp	
+Repeal	mentions card draw	
+Repel the Darkness	mentions card draw	
+Replication Technique	tagged: ramp	
+Repulse	mentions card draw	
+Repurposed Enforcer	tagged: draws again and again	
+Rescue Leopard	mentions card draw; tagged: draws again and again	
+Research Assistant	mentions card draw; tagged: draws again and again	
+Resonance Technician	mentions card draw	
+Restless Bloodseeker // Bloodsoaked Reveler	tagged: draws again and again	
+Restorative Technique	mentions a land put into play; tagged: ramp	
+Restrain	mentions card draw	
+Resupply	mentions card draw	
+Retraced Image	tagged: ramp; tagged: puts cards into play	
+Reverberating Summons	mentions card draw	
+Reviving Dose	mentions card draw	
+Rewrite History	mentions card draw; tagged: draws again and again	
+Rhet-Tomb Mystic	tagged: draws again and again	
+Ribbons of Night	mentions card draw	
+Ribskiff	mentions card draw	
+Riddlesmith	mentions card draw; tagged: draws again and again	
+Rielle, the Everwise	mentions card draw; tagged: draws again and again	
+Righteous Authority	mentions card draw; tagged: draws again and again	
+Rime Tender	tagged: ramp	
+Ring of Ma'rûf	mentions card draw	
+Ring of Renewal	mentions card draw; tagged: draws again and again	
+Riptide Crab	mentions card draw	
+Riptide Survivor	mentions card draw	
+Risen Reef	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
+Rites of Spring	mentions a land search	
+Ritual of Rejuvenation	mentions card draw	
+Ritual of Steel	counts as drawing every turn, not tagged	
+River Song	mentions card draw	
+Riverwheel Sweep	mentions card draw	
+Rix Maadi Reveler	mentions card draw	
+Ro Laren, Double Agent	mentions card draw; tagged: draws again and again	
+Roadside Blowout	mentions card draw; mentions free or cheaper spells	
+Robber Fly	mentions card draw	
+Rod of Absorption	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	
+Roilmage's Trick	mentions card draw	
+Romantic Rendezvous	mentions card draw	
+Rona, Disciple of Gix	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Rona, Herald of Invasion // Rona, Tolarian Obliterator	mentions card draw; tagged: draws again and again; tagged: ramp; tagged: casts other players' cards	
+Rooftop Nuisance	mentions card draw	
+Rook Turret	mentions card draw; tagged: draws again and again	
+Root Out	mentions card draw	
+Rootgrapple	mentions card draw	
+Rooting Moloch	mentions playing cards from elsewhere	
+Rootweaver Druid	tagged: ramp	
+Rope	mentions card draw	
+Rory Williams	mentions card draw	
+Rotisserie Elemental	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Rousing Read	mentions card draw	
+Rousing of Souls	mentions card draw	
+Royal Herbalist	mentions exiling cards you may play	
+Ruin Raider	counts as drawing every turn, not tagged	
+Rummaging Goblin	mentions card draw; tagged: draws again and again	
+Run Behind	mentions free or cheaper spells	
+Run Over	mentions free or cheaper spells	
+Runeboggle	mentions card draw	
+Runed Servitor	mentions card draw	
+Runeforge Champion	mentions free or cheaper spells; tagged: makes something cheaper	
+Runehorn Hellkite	mentions card draw	
+Runewing	mentions card draw	
+Rushing-Tide Zubera	mentions card draw	
+Sabin, Master Monk	tagged: draws again and again	
+Sage of the Falls	mentions card draw; tagged: draws again and again	
+Sage's Dousing	mentions card draw	
+Sage's Reverie	mentions card draw	
+Sages of the Anima	mentions card draw	
+Sagu Wildling // Roost Seek	mentions a land search	
+Saheeli, the Gifted	tagged: makes something cheaper	
+Sail into the West	mentions card draw	
+Sakashima's Student	tagged: puts cards into play	
+Sakiko, Mother of Summer	tagged: ramp	
+Salt Vampire	mentions card draw	
+Salvage Drone	mentions card draw	
+Salvaged Manaworker	mentions mana	
+Sam, Loyal Attendant	tagged: makes something cheaper	
+Sanar, Innovative First-Year	mentions playing cards from elsewhere	
+Sanctum Lurker	tagged: draws again and again	
+Sandworm	mentions a land put into play	
+Sanwell, Avenger Ace	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Sapling of Colfenor	counts as drawing every turn, not tagged	
+Sarcomite Myr	mentions card draw	
+Sarinth Steelseeker	counts as card draw, not tagged	
+Sarkhan the Mad	counts as drawing every turn, not tagged	
+Sasaya, Orochi Ascendant // Sasaya's Essence	tagged: ramp	
+Satoru Umezawa	counts as drawing every turn, not tagged	
+Saurian Explorer	mentions mana; tagged: ramp	
+Sauron, the Dark Lord	mentions card draw; tagged: draws again and again	
+Savage Gorilla	mentions card draw	
+Savage Stomp	mentions free or cheaper spells	
+Saved by the Shell	mentions free or cheaper spells	
+Sawtooth Loon	mentions card draw	
+Sazh Katzroy	mentions a land search	
+Scarab of the Unseen	mentions card draw	
+Scarecrow Guide	mentions mana	
+Scatter Arc	mentions card draw	
+Scavenged Weaponry	mentions card draw	
+Scheming Silvertongue // Sign in Blood	mentions card draw; tagged: draws again and again	Its other half, Sign in Blood, comes only after you gain 2 life in a turn.
+Scholar of Combustion	mentions playing cards from elsewhere	
+Scholar of New Horizons	mentions a land put into play; tagged: ramp	
+Scholarship Sponsor	mentions a land put into play; tagged: ramp	
+Scion of Halaster	mentions card draw	
+Scorn-Blade Berserker	mentions card draw	
+Scorpion, Seething Striker	tagged: draws again and again	
+Scouting Trek	mentions a land search	
+Scrabbling Claws	mentions card draw	
+Scrapwork Mutt	mentions card draw	
+Screeching Drake	mentions card draw	
+Scrib Nibblers	mentions exiling cards you may play	
+Scroll of Avacyn	mentions card draw	
+Scroll of Isildur	mentions card draw	
+Scrollshift	mentions card draw	
+Sculptor of Winter	tagged: ramp	
+Scurrilous Sentry	tagged: draws again and again	
+Search the City	mentions exiling cards you may play	
+Season of Weaving	mentions card draw	
+Season of the Burrow	mentions card draw; tagged: ramp	
+Seasoned Cryomancer	mentions card draw	
+Seasoned Pyromancer	mentions card draw	
+Seasoned Tactician	mentions exiling cards you may play	
+Second Thoughts	mentions card draw	
+Security Bypass	tagged: draws again and again	
+Seek the Horizon	mentions a land search	
+Seeker of Insight	mentions card draw; tagged: draws again and again	
+Seizan, Perverter of Truth	mentions card draw; tagged: draws again and again	
+Selhoff Entomber	mentions card draw; tagged: draws again and again	
+Selvala's Charge	mentions card draw	
+Senate Guildmage	mentions card draw; tagged: draws again and again	
+Senator Peacock	mentions card draw; tagged: draws again and again	
+Sensation Gorger	mentions card draw; tagged: draws again and again	
+Serpent's Soul-Jar	mentions playing cards from elsewhere	
+Settle the Wreckage	mentions a land put into play; tagged: ramp	
+Seven of Nine, Tertiary Adjunct	mentions card draw; tagged: draws again and again	
+Sevinne's Reclamation	tagged: ramp	It can bring back a land, but it's played for any small permanent.
+Sewer-veillance Cam	mentions card draw	
+Shabraz, the Skyshark	mentions card draw	
+Shadow Urchin	mentions playing cards from elsewhere	
+Shadow of the Goblin	mentions card draw; tagged: draws again and again	
+Shadow of the Second Sun	tagged: draws again and again	
+Shadowblood Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Shah of Naar Isle	mentions card draw	
+Shake the Foundations	mentions card draw	
+Shaman's Trance	mentions playing cards from elsewhere; tagged: casts other players' cards	
+Shang-Chi and the Ten Rings	mentions card draw	
+Share the Spoils	mentions exiling cards you may play; tagged: casts other players' cards	
+Shared Fate	mentions card draw; tagged: casts other players' cards	
+Shatter the Sky	mentions card draw	
+Shattered Perception	mentions card draw	
+Shattered Seraph	mentions mana	
+Shell of the Last Kappa	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	
+Sheltering Boughs	mentions card draw	
+Sheoldred, the Apocalypse	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Shepherd of the Clouds	tagged: ramp	
+Shepherd of the Cosmos	tagged: ramp	
+Shielding Plax	mentions card draw	
+Shining Shoal	mentions free or cheaper spells	
+Shipwreck Looter	mentions card draw	
+Shipwreck Sifters	mentions card draw	
+Shire Scarecrow	mentions mana	
+Shoal Kraken	mentions card draw; tagged: draws again and again	
+Shocker	mentions card draw	
+Shore Keeper	mentions card draw	
+Shoulder to Shoulder	mentions card draw	
+Sibilant Spirit	mentions card draw	
+Sickening Shoal	mentions free or cheaper spells	
+Sidequest: Card Collection // Magicked Card	mentions card draw	
+Sidequest: Catch a Fish // Cooking Campsite	counts as drawing every turn, not tagged	
+Sidequest: Raise a Chocobo // Black Chocobo	tagged: ramp	
+Signpost Scarecrow	mentions mana	
+Silas Renn, Seeker Adept	mentions playing cards from elsewhere	
+Silent Gravestone	counts as drawing every turn, not tagged	
+Silent Hallcreeper	mentions card draw	It draws for one turn's combat damage, or once, like Hunter's Insight.
+Silvan Reveler	mentions card draw; mentions a land put into play; tagged: ramp	
+Silver Deputy	mentions a land search	
+Silver-Fur Master	tagged: makes something cheaper; tagged: puts cards into play	It lowers what abilities or equipping cost, which the sims never pay for.
+Silverback Shaman	mentions card draw	
+Silvergill Peddler	mentions card draw; tagged: draws again and again	
+Silverquill Command	mentions card draw	
+Silversmote Ghoul	mentions card draw; tagged: draws again and again	
+Sin, Spira's Punishment	tagged: ramp	
+Sinister Monolith	mentions card draw	
+Siren Reaver	mentions free or cheaper spells	
+Sizzling Changeling	mentions card draw	
+Skeleton Key	mentions card draw; tagged: draws again and again	
+Skittering Surveyor	mentions a land search	
+Skull Raid	mentions card draw	
+Skullknocker Ogre	mentions card draw	
+Skullsnatcher	tagged: puts cards into play	
+Sky-Eel School	mentions card draw	
+Skyclave Aerialist // Skyclave Invader	tagged: ramp	
+Skyclave Shade	mentions playing cards from elsewhere	
+Skycloud Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Skyswimmer Koi	mentions card draw; tagged: draws again and again	
+Slate of Ancestry	mentions card draw; tagged: draws again and again	
+Slay	mentions card draw	
+Slice in Twain	mentions card draw	
+Slinking Skirge	mentions card draw	
+Slithermuse	mentions card draw	
+Smash	mentions card draw	
+Smellerbee, Rebel Fighter	mentions card draw; tagged: draws again and again	
+Smuggler's Copter	mentions card draw; tagged: draws again and again	
+Sméagol, Helpful Guide	tagged: ramp	
+Snakeform	mentions card draw	
+Snazzy Aether Homunculus	mentions card draw; tagged: draws again and again	
+Sneaky Snacker	mentions card draw	
+Snort	mentions card draw	
+Snow Day	mentions card draw	
+Sokka, Bold Boomeranger	mentions card draw	
+Sokrates, Athenian Teacher	mentions card draw; tagged: draws again and again	
+Sol'Kanar the Tainted	mentions card draw; tagged: draws again and again	
+Soldevi Heretic	mentions card draw	
+Soldevi Sage	mentions card draw; tagged: draws again and again	
+Soldevi Sentry	mentions card draw	
+Solfatara	mentions card draw	
+Solitary Cell	mentions card draw; tagged: draws again and again	
+Solitary Confinement	mentions card draw	
+Soothsayer Adept	mentions card draw; tagged: draws again and again	
+Soratami Cloudskater	mentions card draw; tagged: draws again and again	
+Soratami Seer	mentions card draw; tagged: draws again and again	
+Sorcerer's Strongbox	mentions card draw	
+Sorin the Mirthless	counts as drawing every turn, not tagged	
+Sorin, Grim Nemesis	counts as drawing every turn, not tagged	
+Soul Ransom	mentions card draw	
+Soul-Guide Lantern	mentions card draw	
+Soulcipher Board // Cipherbound Spirit	tagged: draws again and again	
+Soulfire Eruption	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Spara's Adjudicators	mentions mana	
+Spark Rupture	mentions card draw	
+Spark of Creativity	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Spawnsire of Ulamog	mentions mana; mentions free or cheaper spells; tagged: ramp	
+Spectral Denial	mentions free or cheaper spells	
+Spell Queller	mentions free or cheaper spells	
+Spell Snuff	mentions card draw	
+Spellbook Seeker // Careful Study	mentions card draw	
+Spellbound Dragon	mentions card draw; tagged: draws again and again	
+Spellgorger Barbarian	mentions card draw	
+Spellshift	mentions free or cheaper spells	
+Spelltwine	mentions free or cheaper spells; tagged: casts other players' cards	
+Sphinx of False Conclusions	mentions card draw; tagged: draws again and again	
+Sphinx of the Chimes	mentions card draw; tagged: draws again and again	
+Sphinx of the Second Sun	tagged: draws again and again	
+Sphinx's Tutelage	mentions card draw; tagged: draws again and again	
+Spider-Bot	mentions a land search	
+Spider-Gwen, Free Spirit	mentions card draw; tagged: draws again and again	
+Spineseeker Centipede	mentions a land search	
+Spinewoods Armadillo	mentions a land search	
+Spirit of the Aldergard	mentions a land search	
+Spirit of the Labyrinth	mentions card draw	
+Spiritual Focus	mentions card draw; tagged: draws again and again	
+Spiritualize	mentions card draw	
+Splinter, Aging Champion	mentions card draw	
+Spoils of the Hunt	mentions Treasure	
+Spore Crawler	mentions card draw	
+Spring-Leaf Avenger	tagged: puts cards into play	
+Sprouting Vines	mentions a land search	
+Squall, SeeD Mercenary	tagged: ramp	
+Squee's Revenge	mentions card draw	
+Stadium Tidalmage	mentions card draw; tagged: draws again and again	
+Staff of Titania	tagged: ramp	
+Stall for Time	mentions card draw	
+Stalwarts of Osgiliath	mentions card draw	
+Standing Stones	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
+Standstill	mentions card draw	
+Starfleet Security	mentions card draw	
+Starscream, Power Hungry // Starscream, Seeker Leader	mentions card draw; tagged: draws again and again	
+Statute of Denial	mentions card draw	
+Steady Progress	mentions card draw	
+Steal the Show	mentions card draw	
+Steelgaze Griffin	mentions card draw	
+Stensia Banquet	mentions card draw	
+Stirge	mentions card draw	
+Stitched Assistant	mentions card draw	
+Stoic Rebuttal	mentions free or cheaper spells	
+Stone of Erech	mentions card draw	
+Stonework Packbeast	mentions mana	
+Storm Elemental	mentions exiling cards you may play	
+Storybook Ride	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Strata Scythe	mentions a land search	
+Striding Shotcaller // Run the Play	mentions card draw; tagged: draws again and again	
+Strix Lookout	mentions card draw; tagged: draws again and again	
+Strixhaven Skycoach	mentions a land search	
+Stronghold Arena	counts as drawing every turn, not tagged	
+Stronghold Gambit	tagged: puts cards into play	
+Stunning Reversal	mentions card draw	
+Su-Chi Cave Guard	tagged: ramp	
+Subira, Tulzidi Caravanner	mentions card draw; tagged: draws again and again	
+Sublime Epiphany	mentions card draw	
+Subterfuge	counts as drawing every turn, not tagged	
+Subway Train	mentions a land search	
+Sudden Strength	mentions card draw	
+Suit Up	mentions card draw	
+Sultai Charm	mentions card draw	It draws two and discards one, as one choice of several: one card ahead at most, and not each time.
+Sultai Devotee	mentions mana	
+Summer Bloom	mentions playing cards from elsewhere; tagged: ramp	
+Summit Sentinel	mentions card draw	
+Summon: Kujata	mentions card draw	
+Summon: Leviathan	mentions card draw; tagged: draws again and again	
+Sun Titan	tagged: ramp	It can bring back a land, but it's played for any small permanent.
+Sunbeam Spellbomb	mentions card draw	
+Sunforger	mentions free or cheaper spells	It finds one instant for each {R}{W} and unattaching: a cost each time, not a free card.
+Sungrass Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Sunscape Battlemage	counts as card draw, not tagged	
+Super Intelligence	mentions card draw; tagged: draws again and again	
+Supply Drop	mentions card draw	
+Surge Engine	counts as drawing every turn, not tagged	
+Surge Mare	mentions card draw; tagged: draws again and again	
+Surgical Skullbomb	mentions card draw	
+Surveilling Sprite	mentions card draw	
+Survey Mechan	mentions card draw	
+Survival Cache	mentions card draw	
+Survive the Night	mentions card draw	
+Survivor's Med Kit	mentions card draw	
+Suspicious Stowaway // Seafaring Werewolf	mentions card draw; tagged: draws again and again	
+Suurok-Class Science Vessel	mentions card draw	
+Svella, Ice Shaper	mentions mana; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: ramp	
+Swampsnare Trap	mentions free or cheaper spells	
+Swans of Bryn Argoll	mentions card draw; tagged: draws again and again	
+Swat Away	mentions free or cheaper spells	
+Swift Warkite	tagged: puts cards into play	
+Swindler's Scheme	mentions free or cheaper spells	
+Swordsman's Steel	mentions card draw	
+Swordsman, Sharp Scoundrel	tagged: draws again and again	
+Sycorax Commander	mentions card draw	
+Sygg's Command	mentions card draw	
+Sylvan Ranger	mentions a land search	
+Sylvan Scrying	mentions a land search	It puts one land in your hand, which replaces the card you spent: no mana or cards ahead.
+Symbol of Unsummoning	mentions card draw	
+Synapse Sliver	mentions card draw; tagged: draws again and again	
+Synchronized Eviction	mentions free or cheaper spells	
+Synth Eradicator	mentions exiling cards you may play; mentions playing cards from elsewhere	
+T'Pring, Never Parted	counts as drawing every turn, not tagged	
+Taigam, Sidisi's Hand	counts as drawing every turn, not tagged	
+Tainted Well	mentions card draw	
+Take Out the Trash	mentions card draw	
+Take Possession	tagged: ramp	
+Tale of Momo	mentions free or cheaper spells	
+Talion's Messenger	mentions card draw; tagged: draws again and again	
+Tam, Observant Sequencer // Deep Sight	mentions card draw; tagged: draws again and again	
+Tamiyo Meets the Story Circle	mentions card draw	
+Tangletrove Kelp	mentions card draw	
+Tasha Yar, Out of Time	mentions card draw	
+Tavern Brawler	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Tayam, Luminous Enigma	tagged: ramp	
+Tectonic Reformation	tagged: draws again and again	
+Tectonic Split	mentions mana; tagged: ramp	
+Teferi's Protege	mentions card draw; tagged: draws again and again	
+Teferi's Puzzle Box	mentions card draw; tagged: draws again and again	
+Teferi's Talent	mentions card draw	
+Teferi's Tutelage	mentions card draw	
+Teferi, Master of Time	mentions card draw; tagged: draws again and again	
+Teferi, Temporal Archmage	counts as drawing every turn, not tagged	
+Temmet, Naktamun's Will	mentions card draw; tagged: draws again and again	
+Tempest Hart // Scan the Clouds	mentions card draw	
+Tempest Harvester	mentions card draw; tagged: draws again and again	
+Temporal Aperture	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Temporal Intervention	mentions free or cheaper spells	
+Temporal Machinations	mentions card draw	
+Tempt with Bunnies	mentions card draw	
+Tempting Wurm	mentions a land put into play; tagged: puts cards into play	
+Temur Devotee	mentions mana	
+Temur Tawnyback	mentions card draw	
+Tenacious Underdog	tagged: draws again and again	
+Tenured Tethermage	tagged: ramp	
+Teo, Spirited Glider	mentions card draw; tagged: draws again and again	
+Terra, Magical Adept // Esper Terra	tagged: ramp	
+Terrarion	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Terrific Team-Up	mentions free or cheaper spells	
+Territorial Bruntar	mentions playing cards from elsewhere	
+Territorial Kavu	mentions card draw; tagged: draws again and again	
+Territory Culler	counts as drawing every turn, not tagged	
+Territory Forge	tagged: ramp	
+Tersa Lightshatter	mentions card draw; mentions playing cards from elsewhere	
+Test of Talents	mentions card draw	
+Teval, Arbiter of Virtue	tagged: makes something cheaper	
+Thalakos Seer	mentions card draw	
+The Ancient One	mentions card draw; tagged: draws again and again	
+The Astonishing Ant-Man	mentions card draw	
+The Chase Is On	mentions card draw	
+The Clone Saga	mentions card draw	
+The Day of the Doctor	mentions playing cards from elsewhere	
+The Destined Thief	mentions card draw; tagged: draws again and again	
+The Echoverse Fulcrum	mentions card draw	
+The Elder Dragon War	mentions card draw	
+The End	mentions card draw; mentions free or cheaper spells	
+The Face of Boe	mentions playing cards from elsewhere	
+The Fifteenth Doctor	tagged: makes something cheaper	
+The Horus Heresy	mentions card draw	
+The Huntsman's Redemption	mentions a land search	
+The Last Agni Kai	tagged: ramp	Its mana needs a fight that deals more damage than needed, against an opponent.
+The Legend of Kyoshi // Avatar Kyoshi	mentions card draw; tagged: ramp	
+The Locust God	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+The Lunar Whale	mentions playing cards from elsewhere	
+The Master of Lake-town	mentions card draw	
+The Measure of a Man	mentions card draw	
+The Mechanist, Aerial Artisan	tagged: draws again and again	
+The Modern Age // Vector Glider	mentions card draw	
+The Naked Time	counts as ramp, not tagged	
+The Parting of the Ways	mentions exiling cards you may play	
+The Queen of Dale	tagged: draws again and again	It recruits when opponents cast spells, and the sims play without opponents.
+The Raven's Warning	mentions card draw	
+The Restoration of Eiganjo // Architect of Restoration	tagged: ramp	
+The Rise of Sozin // Fire Lord Sozin	tagged: ramp	
+The Ruinous Wrecking Crew	mentions card draw	
+The Spear of Leonidas	mentions card draw; tagged: draws again and again	
+The Stone Brain	mentions card draw	
+The Tale of Tamiyo	mentions card draw; mentions playing cards from elsewhere	
+The Temporal Anchor	mentions playing cards from elsewhere	
+The Watcher in the Water	mentions card draw	
+The Wrath of Khan	mentions card draw	
+Theater of Horrors	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Thick-Skinned Goblin	mentions free or cheaper spells	
+Thief of Existence	mentions card draw	
+Thing Swing	mentions free or cheaper spells	
+Thirsting Roots	mentions a land search	
+Thopter Fabricator	mentions card draw	
+Thopter Mechanic	mentions card draw	
+Thor, God of Thunder	mentions playing cards from elsewhere	
+Thor, Guardian of Midgard	mentions playing cards from elsewhere	
+Those Old Scientists	mentions card draw	
+Thought Courier	mentions card draw; tagged: draws again and again	
+Thought Gorger	mentions card draw	
+Thought Lash	mentions exiling cards you may play	
+Thought Shucker	counts as drawing every turn, not tagged	
+Thought Sponge	mentions card draw	
+Thought-Knot Seer	mentions card draw	
+Thousand-Faced Shadow	tagged: puts cards into play	
+Thran Temporal Gateway	tagged: puts cards into play	
+Three Steps Ahead	mentions card draw	It draws two and discards one, as one choice of several: one card ahead at most, and not each time.
+Three Tree Mascot	mentions mana	
+Three Wishes	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Thrill-Kill Disciple	mentions card draw	
+Throat Slitter	tagged: puts cards into play	
+Thrór's Map	mentions card draw; mentions a land search; tagged: draws again and again	
+Thunderblade Charge	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Thunderhead Gunner	mentions card draw; tagged: draws again and again	
+Tibalt's Trickery	mentions free or cheaper spells	The player whose spell you counter gets the free one.
+Tibalt, the Fiend-Blooded	mentions card draw; tagged: draws again and again	
+Tidal Force	tagged: ramp	
+Tidewater Minion	tagged: ramp	
+Tiger Shark, Abyssal Hunter	tagged: draws again and again	
+Tiger-Seal	mentions card draw	
+Tin Street Market	mentions card draw; tagged: draws again and again	
+Tinybones, Trinket Thief	mentions card draw; tagged: draws again and again	
+Titanic Brawl	mentions free or cheaper spells	
+Tolarian Geyser	mentions card draw	
+Tolarian Kraken	mentions card draw	
+Tolarian Winds	mentions card draw	
+Tom Paris, Risk-Taker	mentions card draw	
+Tom, Bert, and William	mentions card draw; tagged: draws again and again	
+Tomebound Lich	mentions card draw; tagged: draws again and again	
+Tomorrow, Azami's Familiar	mentions card draw	
+Toothy, Imaginary Friend	mentions card draw	
+Topple the Statue	mentions card draw	
+Torch Breath	mentions free or cheaper spells	
+Torch the Witness	mentions card draw	
+Torrent Sculptor // Flamethrower Sonata	mentions card draw	
+Touch of Death	mentions card draw	
+Touch of Invisibility	mentions card draw	
+Touch of Vitae	mentions card draw	
+Toxicrene	mentions mana	
+Trade Routes	mentions card draw; tagged: draws again and again	
+Trail of Mystery	mentions a land search	
+Training Grounds	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
+Tranquil Path	mentions card draw	
+Transforming Flourish	mentions free or cheaper spells	
+Transmutation Font	tagged: draws again and again	
+Transplant Theorist	mentions card draw; tagged: draws again and again	
+Transpose	mentions card draw	
+Traumatic Critique	mentions card draw	
+Traveler's Amulet	mentions a land search	
+Traveler's Cloak	mentions card draw	
+Traveling Botanist	counts as drawing every turn, not tagged	
+Traverse the Ulvenwald	mentions a land search	
+Traxos, Academy Guardian	mentions free or cheaper spells	
+Treasure Nabber	tagged: ramp	
+Treeshaker Chimera	mentions card draw	
+Trench Gorger	mentions a land search	
+Treva's Charm	mentions card draw	
+Triad of Fates	mentions card draw; tagged: draws again and again	
+Tribute to Horobi // Echo of Death's Wail	tagged: draws again and again	
+Troi, Winging It	mentions card draw	
+Trove Tracker	mentions card draw	
+Trove Warden	tagged: ramp	
+Truck Toss	mentions free or cheaper spells	
+True Love's Kiss	mentions card draw	
+Turf War	tagged: ramp	
+Turf Wound	mentions card draw	
+Turn into a Pumpkin	mentions card draw	
+Turtle Tracks	mentions a land put into play; tagged: ramp	
+Tweeze	mentions card draw	
+Twilight Prophet	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
+Twitch	mentions card draw	
+U.S.S. Enterprise-C, Time-Tossed	mentions card draw	
+Uba Mask	mentions card draw	
+Uldaros Theorix	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Ultron, Unlimited	tagged: draws again and again	
+Umaro, Raging Yeti	mentions card draw; tagged: draws again and again	
+Unbender Tine	tagged: ramp	
+Uncomfortable Chill	mentions card draw	
+Unctus, Grand Metatect	mentions card draw; tagged: draws again and again	
+Undead Gladiator	tagged: draws again and again	
+Underrealm Lich	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
+Underworld Connections	mentions card draw; tagged: draws again and again	
+Underworld Dreams	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Uneasy Partings	mentions free or cheaper spells	
+Unfulfilled Desires	mentions card draw; tagged: draws again and again	
+Unhinge	mentions card draw	
+Unifying Theory	mentions card draw; tagged: draws again and again	
+Union of the Third Path	mentions card draw	
+Unite the Coalition	mentions card draw	The draw is one of its choices, and it's played for the others.
+Unlucky Witness	mentions card draw	
+Unmoored Ego	mentions card draw	
+Unnatural Moonrise	mentions card draw	
+Unquestioned Authority	mentions card draw	
+Unravel	mentions card draw	
+Unwilling Ingredient	mentions card draw	
+Upwelling	tagged: ramp	
+Urban Burgeoning	tagged: ramp	
+Urborg Uprising	mentions card draw	
+Urn of Godfire	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
+Urza's Bauble	mentions card draw	
+Urza's Guilt	mentions card draw	
+Uthros Scanship	mentions card draw	
+Valentina Allegra de Fontaine	tagged: draws again and again	
+Vampirism	counts as drawing every turn, not tagged	
+Vannifar, Evolved Enigma	tagged: puts cards into play	
+Variable Chaser // Arc of Fortune	mentions card draw	
+Varina, Lich Queen	mentions card draw; tagged: draws again and again	
+Vault 11: Voter's Dilemma	mentions card draw	
+Vault 87: Forced Evolution	mentions card draw	
+Vaultguard Trooper	mentions card draw; tagged: draws again and again	
+Vendilion Clique	mentions card draw	
+Vengeful Possession	mentions card draw	
+Venom's Hunger	mentions free or cheaper spells	
+Verdant Kraken	tagged: ramp	It costs 7: a land then is too late to be ramp.
+Veronica, Dissident Scribe	mentions card draw; tagged: draws again and again	
+Vessel of Paramnesia	mentions card draw	
+Veteran Explorer	mentions a land put into play; tagged: ramp	
+Vex	mentions card draw	
+Vexing Bauble	mentions card draw	
+Vexing Sphinx	mentions card draw	
+Viashino Racketeer	mentions card draw	
+Vibrance	mentions a land search	
+Vic Fontaine, One Night Only	mentions card draw	
+Victor Mancha, Runaway	mentions playing cards from elsewhere	
+Vile Redeemer	mentions mana; tagged: ramp	
+Vindictive Flamestoker	mentions card draw	
+Viridian Acolyte	mentions mana	
+Virtue of Courage // Embereth Blaze	mentions playing cards from elsewhere	
+Visions of Dominance	mentions free or cheaper spells	
+Visions of Duplicity	mentions free or cheaper spells	
+Visions of Glory	mentions free or cheaper spells	
+Vivien's Grizzly	counts as drawing every turn, not tagged	
+Vivien, Champion of the Wilds	mentions playing cards from elsewhere	
+Vivify	mentions card draw	
+Vizier of Tumbling Sands	tagged: ramp	
+Vodalian Merchant	mentions card draw	
+Vodalian Wave-Knight	mentions card draw	
+Vogar, Necropolis Tyrant	mentions card draw	
+Void Attendant	mentions mana; tagged: ramp	
+Volatile Wanderglyph	mentions card draw; tagged: draws again and again	
+Voldaren Bloodcaster // Bloodbat Summoner	tagged: draws again and again	
+Volition Reins	tagged: ramp	
+Vorinclex // The Grand Evolution	tagged: ramp	
+Vraska, the Silencer	mentions mana; mentions Treasure; tagged: ramp	
+Vulcan Mind-Meld	tagged: casts other players' cards	
+Vulturous Aven	mentions card draw	
+Võx, Child of the Collective	tagged: makes something cheaper	
+Walker of Secret Ways	tagged: puts cards into play	
+Waltz of Rage	mentions card draw	
+Wanderer's Twig	mentions a land search	
+Wandering Champion	mentions card draw; tagged: draws again and again	
+Wargate	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
+Warhost's Frenzy	mentions card draw	
+Warp Core	mentions a land search	
+Warp World	mentions a land put into play	
+Warriors' Lesson	mentions card draw	
+Watchful Blisterzoa	mentions card draw	
+Watchful Naga	mentions card draw; tagged: draws again and again	
+Wave of Terror	mentions card draw	
+Wave of Vitriol	mentions a land put into play	
+Way of the Mentor	tagged: draws again and again	
+Way of the Necromancer	tagged: draws again and again	
+Weathered Wayfarer	mentions a land search	It works only while an opponent has more lands than you, like Land Tax.
+Welcome the Dead	mentions card draw	
+Wellspring	tagged: ramp	
+Wesley Crusher, Starfleet Cadet	mentions card draw	
+Wharf Infiltrator	mentions card draw; tagged: draws again and again	
+Wheel and Deal	mentions card draw	
+Wheel of Misfortune	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
+Wheel of Potential	mentions card draw; mentions playing cards from elsewhere	
+Whirling Catapult	mentions exiling cards you may play	
+Whirlwind Technique	mentions card draw	
+Whiskerquill Scribe	mentions card draw; tagged: draws again and again	
+Whispering Madness	mentions card draw	
+White Orchid Phantom	mentions a land put into play	
+Wickerfolk Thresher	counts as drawing every turn, not tagged	
+Wild Evocation	mentions a land put into play; mentions free or cheaper spells; tagged: ramp; tagged: puts cards into play	
+Wild-Field Scarecrow	mentions a land search	
+Wildsize	mentions card draw	
+Will of the Jeskai	mentions card draw	
+Wilt in the Heat	mentions free or cheaper spells	
+Wilt-Leaf Liege	tagged: puts cards into play	
+Windrider Wizard	mentions card draw; tagged: draws again and again	
+Winds of Change	mentions card draw	
+Winter Sky	mentions card draw	
+Wish	mentions playing cards from elsewhere	
+Wistful Thinking	mentions card draw	
+Witch-king, Sky Scourge	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Witching Well	mentions card draw	
+Withstand	mentions card draw	
+Wizard's Lightning	mentions free or cheaper spells	
+Wizard's Retort	mentions free or cheaper spells	
+Wolfbat	mentions card draw	
+Wolfkin Outcast // Wedding Crasher	mentions free or cheaper spells; tagged: draws again and again	
+Woodwork Prodigy // Soul Tether	tagged: ramp	
+Words of War	mentions card draw	
+Words of Waste	mentions card draw	
+Words of Wilding	mentions card draw	
+Words of Wind	mentions card draw	
+Words of Worship	mentions card draw	
+Worf, Defiant Commander	mentions exiling cards you may play; mentions playing cards from elsewhere	
+Worf, Son of Mogh	mentions card draw	
+World Map	mentions a land search	
+World War Hulk	mentions free or cheaper spells	
+Wrath of the Bloodmane	mentions free or cheaper spells	
+Wrench	mentions card draw	
+Wretched Confluence	mentions card draw	
+Wretched Gryff	mentions card draw	
+Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	
+Yavimaya Elder	mentions card draw; mentions a land search	
+Yedora, Grave Gardener	tagged: ramp	
+Yes Man, Personal Securitron	mentions card draw	
+Yggdrasil, Rebirth Engine	mentions exiling cards you may play	
+You Find the Villains' Lair	mentions card draw	
+You Happen On a Glade	mentions a land search	
+Youthful Scholar	mentions card draw	
+Yue, the Moon Spirit	mentions free or cheaper spells; mentions playing cards from elsewhere	
+Yuffie, Materia Hunter	tagged: puts cards into play	
+Yume, Chronicler of Valor	mentions card draw; tagged: draws again and again	
+Yuriko, the Tiger's Shadow	counts as drawing every turn, not tagged	
+Yuyan Archers	mentions card draw	
+Zap	mentions card draw	
+Zenith Chronicler	mentions card draw; tagged: draws again and again	
+Zephyr Boots	mentions card draw; tagged: draws again and again	
+Zephyr Scribe	mentions card draw; tagged: draws again and again	
+Zethi, Arcane Blademaster	mentions playing cards from elsewhere	
+Zirda, the Dawnwaker	tagged: makes something cheaper	
+Zombie Cheese Magician	mentions card draw; tagged: draws again and again	
+Zombie Scavengers	mentions exiling cards you may play	
+Zur's Weirding	mentions card draw	
+Zurgo and Ojutai	counts as drawing every turn, not tagged	
+Zurzoth, Chaos Rider	mentions card draw; tagged: draws again and again	
+Éowyn, Lady of Rohan	tagged: makes something cheaper	
+Óin the Brave	mentions card draw; tagged: draws again and again	

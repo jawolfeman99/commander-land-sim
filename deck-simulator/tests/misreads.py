@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Finds the cards the sorter may have misread, without needing a deck.
+
+It reads every Commander-legal card (every_card.py's download) and lists the
+ones that look wrong:
+
+    python tests/misreads.py              # the ones nobody has listed yet
+    python tests/misreads.py --unread     # the ones listed but not read yet
+    python tests/misreads.py --update     # save the list as it is now
+    python tests/misreads.py --download   # fetch the cards and tags again
+
+A card looks wrong in one of two ways:
+
+    Its own text. A plain spell with no note, whose text has words for
+    something the sims count (explain.LOOKS_LIKE): "draw", "add {G}", "without
+    paying". Either no rule knows that wording, or it's left out on purpose.
+
+    Scryfall's community tags (Scryfall Tagger), a second opinion on every
+    card. A card tagged as ramp that has no note, or one the sims count as
+    card draw that nobody tagged as card advantage. The tags aren't an answer
+    key: they count looting, wheels and an opponent's draws as draw, and
+    stealing a land as ramp, which the sims don't.
+
+misreads.tsv lists every card found so far, and why the sorter is right about
+each one that has been read. The rest say nothing there yet. So a new set's
+cards, and any a sorter change leaves without a note, stand out as new. To go
+through some: read the card (analyze.py --explain "Card"), then fix the rule
+if it's wrong (never the one card), or write why it's right in the last
+column. check.py misreads fails if a popular card is found and has no reason.
+
+The first run downloads the cards and the tags (needs internet, a few
+minutes) into tests/every_card/, which git ignores. CI runs it every week on
+fresh ones and lists what's new on the run's page.
+"""
+
+import argparse
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# The simulator's folder, so "from modules import ..." works.
+sys.path.insert(0, os.path.dirname(HERE))
+from modules import (  # noqa: E402
+    cardsort,
+    cardtext,
+    console,
+    explain,
+    notes,
+    safe_write,
+    scryfall,
+)
+from tests import card_rows, every_card  # noqa: E402
+from tests.checks import support  # noqa: E402
+
+LIST = os.path.join(HERE, "misreads.tsv")
+SAVED_TAGS = os.path.join(every_card.WORK, "tags.json")
+HEADING = """\
+# Cards the sorter may have misread, and why each one read so far is right.
+#
+# python tests/misreads.py finds them; its --update adds new ones here and
+# drops those that no longer look wrong, and keeps the reasons. A card with no
+# reason hasn't been read yet.
+#
+# Columns, tab-separated: the card; what looks wrong; why it's right.
+"""
+# The tags that say a card is card draw, or draws again and again.
+ANY_DRAW = "card-advantage"
+DRAWS_AGAIN = ("repeatable-draw", "impulse-draw")
+RAMP = "ramp"
+# A plain spell with one of these tags should have a note, and what each says.
+NEEDS_NOTE = {
+    "repeatable-draw": "draws again and again",
+    RAMP: "ramp",
+    "cost-reducer": "makes something cheaper",
+    "theft-cast": "casts other players' cards",
+    "cheat-into-play": "puts cards into play",
+}
+TAGS = (ANY_DRAW, *DRAWS_AGAIN, *(t for t in NEEDS_NOTE if t != DRAWS_AGAIN[0]))
+
+# {tag: the names of the cards that have it}.
+Tags = dict[str, set[str]]
+# {card: (what looks wrong, why it's right)}.
+Listed = dict[str, tuple[str, str]]
+
+
+def load_tags(fetch: bool = False) -> Tags:
+    """Returns each tag's cards, downloading them if needed.
+
+    Args:
+        fetch: Download them again even if a copy is saved.
+    """
+    if fetch or not os.path.exists(SAVED_TAGS):
+        print("downloading Scryfall's community tags (a few minutes)...")
+        found = {
+            tag: [card["name"] for card in scryfall.search(f"otag:{tag} f:edh")]
+            for tag in TAGS
+        }
+        safe_write.json_file(
+            SAVED_TAGS, {"date": time.strftime("%Y-%m-%d"), "tags": found}
+        )
+    saved = support.read_json(SAVED_TAGS)
+    print(f"{len(saved['tags'])} tags from Scryfall, {saved['date']}")
+    return {tag: set(names) for tag, names in saved["tags"].items()}
+
+
+def looks_wrong(card: scryfall.Card, tags: Tags | None = None) -> str:
+    """Says what looks wrong about how a card is sorted, or "".
+
+    Args:
+        card: The card.
+        tags: Scryfall's tags, or None to go by its own text alone.
+    """
+    kind = cardsort.classify_card(card)["kind"]
+    silent = not notes.not_modeled(card, kind).text
+    found = []
+    if silent:
+        text = cardtext.text_of(card)
+        found = [
+            f"mentions {label}" for label in explain.looks_counted(kind, text)
+        ]
+    if tags:
+        has = {tag for tag, names in tags.items() if card["name"] in names}
+        found += against_tags(kind, silent, has)
+    return "; ".join(found)
+
+
+def against_tags(kind: str, silent: bool, has: set[str]) -> list[str]:
+    """Says where a card's kind and note disagree with its tags.
+
+    Args:
+        kind: Its kind.
+        silent: Whether it has no note.
+        has: Its tags, of those in TAGS.
+    """
+    if kind == "spell" and silent:
+        return [
+            f"tagged: {says}" for tag, says in NEEDS_NOTE.items() if tag in has
+        ]
+    if kind in cardsort.DRAW and ANY_DRAW not in has:
+        return ["counts as card draw, not tagged"]
+    if kind == "engine" and not has.intersection(DRAWS_AGAIN):
+        return ["counts as drawing every turn, not tagged"]
+    if kind in cardsort.RAMP and RAMP not in has:
+        return ["counts as ramp, not tagged"]
+    return []
+
+
+def read_list() -> Listed:
+    """Reads misreads.tsv."""
+    listed = {}
+    with open(LIST, encoding="utf-8") as saved:
+        for line in saved:
+            if line.strip() and not line.startswith("#"):
+                name, looks, why = line.rstrip("\n").split("\t")
+                listed[name] = (looks, why)
+    return listed
+
+
+def write_list(found: dict[str, str], listed: Listed) -> None:
+    """Saves what looks wrong now, keeping the reasons written before."""
+    lines = [
+        f"{name}\t{looks}\t{listed.get(name, ('', ''))[1]}\n"
+        for name, looks in sorted(found.items())
+    ]
+    with open(LIST, "w", encoding="utf-8", newline="\n") as out:
+        out.write(HEADING + "".join(lines))
+
+
+def find(
+    cards: dict[str, scryfall.Card], tags: Tags | None = None
+) -> dict[str, str]:
+    """Returns {card: what looks wrong}, without the ones judged already.
+
+    A card in judgments.tsv has its reason there.
+    """
+    judged = {fields[0] for fields in support.read_judgments()}
+    found = {
+        name: looks_wrong(card, tags)
+        for name, card in cards.items()
+        if name not in judged
+    }
+    return {name: looks for name, looks in found.items() if looks}
+
+
+def _lines(
+    title: str,
+    names: list[str],
+    found: dict[str, str],
+    cards: dict[str, scryfall.Card],
+) -> list[str]:
+    """Lists cards that look wrong, each with how it's sorted."""
+    lines = [f"{title}: {len(names)}"]
+    for name in names[: card_rows.SHOWN]:
+        row = card_rows.show(card_rows.card_row(cards[name]))
+        lines.append(f"    {name}: {row} | {found[name]}")
+    if len(names) > card_rows.SHOWN:
+        lines.append(f"    ... and {len(names) - card_rows.SHOWN} more")
+    return lines
+
+
+def main() -> None:
+    """Lists the cards that look wrong and aren't in misreads.tsv."""
+    console.utf8_output()
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--download",
+        action="store_true",
+        help="fetch every card and tag from Scryfall again",
+    )
+    parser.add_argument(
+        "--update",
+        action="store_true",
+        help="save what's found in misreads.tsv, keeping its reasons",
+    )
+    parser.add_argument(
+        "--unread",
+        action="store_true",
+        help="list the cards in misreads.tsv with no reason yet",
+    )
+    args = parser.parse_args()
+    cards = every_card.load_cards(args.download)
+    found = find(cards, load_tags(args.download))
+    # A reason holds while the card looks wrong in the same way.
+    listed = {
+        name: row
+        for name, row in read_list().items()
+        if row[0] == found.get(name)
+    }
+    unread = [
+        name for name in sorted(found) if not listed.get(name, ("", ""))[1]
+    ]
+    new = [name for name in unread if name not in listed]
+    report = (
+        _lines("Listed, not read yet", unread, found, cards)
+        if args.unread
+        else _lines("Not in misreads.tsv yet", new, found, cards)
+    )
+    every_card.show_report(
+        [
+            *report,
+            f"misreads: {len(found)} cards look wrong; "
+            f"{len(found) - len(unread)} were read and are right, "
+            f"{len(unread)} not read yet, {len(new)} of them new",
+        ]
+    )
+    if args.update:
+        write_list(found, listed)
+        print(f"saved {os.path.relpath(LIST)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -23,7 +23,7 @@ from modules import (
     scryfall,
     stages,
 )
-from tests import card_rows, every_card
+from tests import card_rows, every_card, misreads
 from tests.checks import support
 
 # Fiery Gambit: nine cards, one time in eight.
@@ -2950,6 +2950,26 @@ EXPLAIN_CASES = [
 ]
 
 
+# How a card's kind and note look next to Scryfall's tags: (case, its kind,
+# whether it has no note, its tags, whether that looks wrong).
+MISREAD_CASES: list[tuple[str, str, bool, set[str], bool]] = [
+    ("ramp with no note", "spell", True, {"ramp"}, True),
+    ("ramp with a note", "spell", False, {"ramp"}, False),
+    ("draw nobody tagged", "draw2", True, set(), True),
+    ("draw", "draw2", True, {"card-advantage"}, False),
+    ("one draw counted every turn", "engine", True, {"card-advantage"}, True),
+    (
+        "draw every turn",
+        "engine",
+        True,
+        {"card-advantage", "repeatable-draw"},
+        False,
+    ),
+    ("ramp nobody tagged", "rock", True, set(), True),
+    ("a plain spell", "spell", True, set(), False),
+]
+
+
 def check_explain() -> int:
     """Checks what --explain says about made-up cards."""
     results = support.Results("explain")
@@ -2965,6 +2985,28 @@ def check_explain() -> int:
         if missing:
             results.fail(f"{name!r}: no line starting {missing}")
     return results.finish(len(EXPLAIN_CASES))
+
+
+def check_misreads() -> int:
+    """Checks each popular card that looks misread has a reason it's right.
+
+    So a rule that stops matching one says so here, and not in a deck's
+    report. Goes by the cards' own text: Scryfall's tags aren't saved.
+    """
+    listed = misreads.read_list()
+    popular = support.read_json(support.POPULAR)
+    results = support.Results("misreads")
+    for name, looks in misreads.find(popular).items():
+        if not listed.get(name, ("", ""))[1]:
+            results.fail(
+                f"{name}: a plain spell with no note, but it {looks}. Fix the "
+                "rule, or say in misreads.tsv why it's right"
+            )
+    for case, kind, silent, tags, expected in MISREAD_CASES:
+        found = misreads.against_tags(kind, silent, tags)
+        if bool(found) != expected:
+            results.fail(f"{case}: {found}")
+    return results.finish(len(popular) + len(MISREAD_CASES))
 
 
 def check_pinned_check() -> int:

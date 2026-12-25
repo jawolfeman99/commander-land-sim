@@ -443,6 +443,16 @@ def text_changes(old: scryfall.Card, new: scryfall.Card) -> list[str]:
     return lines
 
 
+def show_report(lines: list[str]) -> None:
+    """Prints a check's report, and shows it on the run's page in CI."""
+    for line in lines:
+        print(line)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write("```\n" + "\n".join(lines) + "\n```\n")
+
+
 def pinned_check(cards: dict[str, scryfall.Card]) -> int:
     """Compares the pinned test cards with the download.
 
@@ -497,12 +507,7 @@ def pinned_check(cards: dict[str, scryfall.Card]) -> int:
         f"differently, {len(same)} reworded the same way, "
         f"{len(gone)} gone"
     )
-    for line in report:
-        print(line)
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8") as out:
-            out.write("```\n" + "\n".join(report) + "\n```\n")
+    show_report(report)
     return 1 if moved or gone else 0
 
 
