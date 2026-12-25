@@ -198,7 +198,7 @@ Boros Garrison	land tapped	land that makes 2 or more mana, played as 1 mana		WR
 Boseiju, Who Endures	land			G
 Boseiju, Who Shelters All	land tapped			C
 Botanical Sanctum	land			UG
-Bottomless Pool // Locker Room	engine				combat
+Bottomless Pool // Locker Room	engine	costs 5, played as a 3-mana card that draws an extra card every turn			combat
 Bottomless Vault	land tapped	land that makes more mana as the game goes on, played as 1 mana		B
 Bountiful Landscape	land tapped fetch			URG
 Bountiful Promenade	land			WG
@@ -293,7 +293,7 @@ Desert of the Mindful	land tapped			U
 Dig Through Time	draw2	can cost less than its mana value (delve), which the sims don't play, played as card draw only		
 Dimir Aqueduct	land tapped	land that makes 2 or more mana, played as 1 mana		UB
 Dirgur Focusmage // Braingeyser	spell	makes spells cheaper, played as a plain spell		
-Dirgur Island Dragon // Skimming Strike	cantrip	costs 6, played as a 1-mana spell that draws a card		
+Dirgur Island Dragon // Skimming Strike	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Disciple of Freyalise // Garden of Freyalise	land			G
 Discovery // Dispersal	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Disturbing Mirth	draw2			
@@ -331,7 +331,7 @@ Esper Panorama	land	land that finds another land for mana, played as a land that
 Evendo, Waking Haven	land tapped	land that makes more mana as the game goes on, but only with 12 or more charge counters, played as 1 mana		G
 Everglades	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Evie Frye	spell		commander partner with Jacob Frye	
-Expansion // Explosion	draw3			
+Expansion // Explosion	draw3	costs 7, played as a 4-mana spell that draws three		
 Experimental Synthesizer	cantrip			
 Explore	cantrip	plays extra lands, which the sims don't, and costs 2, played as a 1-mana spell that draws a card		
 Explosive Singularity	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
@@ -381,7 +381,7 @@ Fyndhorn Elder	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1
 Gadwick, the Wizened	value	costs 6, played as a 2-mana creature that draws a card	commander	
 Gaea's Cradle	land	land that makes more mana as the game goes on, played as 1 mana		G
 Gallifrey Council Chamber	land			WUBRG
-Galvanic Giant // Storm Reading	draw2	costs 4, played as a 2-mana spell that draws two		
+Galvanic Giant // Storm Reading	draw2	costs 7, played as a 2-mana spell that draws two		
 Ganax, Astral Hunter	spell	makes Treasure, played as a plain spell	commander chooses background	
 Garruk, Curse Breaker	engine	makes mana by untapping lands, and costs 5, played as a 3-mana card that draws an extra card every turn			a creature you control with power 4 or greater enters
 Gene Pollinator	dork	costs 1 and adds 1, but only if you tap an untapped permanent you control, played as a 1-mana creature that adds 1		
@@ -416,7 +416,7 @@ Guardian Idol	rock
 Guild Artisan	spell	makes Treasure, but only if no opponent has more life than that player, played as a plain spell	background background	
 Guildless Commons	land tapped	land that makes 2 or more mana, played as 1 mana		C
 Gush	draw2	costs 5, played as a 2-mana spell that draws two		
-Gwen Stacy // Ghost-Spider	engine		commander		how many counters you have
+Gwen Stacy // Ghost-Spider	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		how many counters you have
 Gwenna, Eyes of Gaea	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1	commander	
 Gyre Sage	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Haldan, Avid Arcanist	spell		commander partner with Pako, Arcane Retriever	
@@ -526,7 +526,7 @@ Kirri, Talented Sprout	spell	gets lands back from your graveyard, which the sims
 Kjeldoran Outpost	land	land that takes one of your lands back as it enters, played as a land of its own		W
 Knotvine Mystic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Kodama of the East Tree	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander partner	
-Kolvori, God of Kinship // The Ringhart Crest	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
+Kolvori, God of Kinship // The Ringhart Crest	rock		commander	
 Konstrari Annex	land			RG
 Koskun Keep	land			BRG
 Krang, Master Mind	value	can cost less than its mana value (affinity), which the sims don't play, played as card draw only	commander		how many it counts ("cards equal to the difference")
@@ -568,7 +568,7 @@ Malakir Rebirth // Malakir Mire	land tapped			B
 Malcolm, Keen-Eyed Navigator	spell	makes Treasure, played as a plain spell	commander partner	
 Manamorphose	cantrip	one-shot mana (a ritual), and costs 2, played as a 1-mana spell that draws a card		
 Map the Frontier	cultivate	costs 4, played as a 3-mana spell that finds two lands		
-Marang River Regent // Coil and Catch	draw2	costs 6, played as a 2-mana spell that draws two		
+Marang River Regent // Coil and Catch	draw2	costs 4, played as a 2-mana spell that draws two		
 Mari, the Killing Quill	engine	makes Treasure, played as card draw only	commander		combat
 Marsh Flats	land fetch			WB
 Martha Jones	value	costs 3 and draws only for 2 mana more, played as a 2-mana creature that draws a card	commander doctor's companion	
@@ -606,7 +606,7 @@ Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card
 Multiversal Passage	land			WUBRG
 Murmuring Bosk	land			WBG
 Mutalith Vortex Beast	value	costs 6 and draws only with luck, played as a 2-mana creature that draws a card		
-My Precious // Allure of Power	draw2	costs 3, played as a 2-mana spell that draws two		
+My Precious // Allure of Power	draw2			
 Myriad Landscape	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Mysterious Tome // Chilling Chronicle	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn		
 Mystic Monastery	land tapped			WUR
@@ -877,7 +877,7 @@ Woodcaller Automaton	spell	makes mana by untapping lands, but only if you cast i
 Wooded Foothills	land fetch			RG
 Woodland Acolyte // Mend the Wilds	value	costs 3, played as a 2-mana creature that draws a card		
 Yannik, Scavenging Sentinel	spell		commander partner with Nikara, Lair Scavenger	
-Young Blue Dragon // Sand Augury	cantrip	costs 5, played as a 1-mana spell that draws a card		
+Young Blue Dragon // Sand Augury	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Yuna, Grand Summoner	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	commander	
 Zanarkand, Ancient Metropolis // Lasting Fayth	land tapped			G
 Zndrsplt, Eye of Wisdom	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner with Okaun, Eye of Chaos		you win a coin flip; luck

@@ -2314,6 +2314,18 @@ def check_made_up_cards() -> int:
     got = notes.not_modeled(giant, "growth").text
     if got != "costs 3, played as a 2-mana spell that finds a land":
         results.fail(f"a land found by the cheaper half: {got!r}")
+    # Gwen Stacy costs 2 and draws once. Ghost-Spider, who keeps drawing, 5.
+    stacy = giant | {"layout": "modal_dfc", "cmc": 2}
+    stacy["faces"] = [
+        {"type_line": "Creature", "oracle_text": words, "mana_cost": cost}
+        for words, cost in (
+            ("When this creature enters, draw a card.", "{1}{R}"),
+            ("At the beginning of your upkeep, draw a card.", "{2}{U}{R}{W}"),
+        )
+    ]
+    got = notes.not_modeled(stacy, "engine").text
+    if not got.startswith("costs 5"):
+        results.fail(f"card draw on the pricier half: {got!r}")
     for mana_cost, text, free in FREE_CARD_CASES:
         card = support.made_up_card("Free Card", "Enchantment", 5, text)
         card["mana_cost"] = mana_cost

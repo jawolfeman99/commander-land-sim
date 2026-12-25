@@ -554,6 +554,30 @@ def full_value(card: Card) -> int:
 FRONT_FACE_ONLY = ("transform", "flip", "meld")
 
 
+def halves(card: Card) -> list[Card]:
+    """Returns each half you can cast as a card of its own, or [] with one.
+
+    Fire and Ice, a creature and its Adventure, or both faces of Kolvori, God
+    of Kinship // The Ringhart Crest. Not a back face the card turns into.
+    """
+    faces = card.get("faces") or []
+    if len(faces) < 2 or card.get("layout") in FRONT_FACE_ONLY:
+        return []
+    return [
+        dict(
+            card,
+            layout="normal",
+            faces=[],
+            type_line=face["type_line"],
+            oracle_text=face["oracle_text"],
+            mana_cost=face["mana_cost"],
+            cmc=cost_value(face["mana_cost"]),
+            power=face.get("power"),
+        )
+        for face in faces
+    ]
+
+
 def playable_face(card: Card) -> Card:
     """Returns the card as it's cast.
 

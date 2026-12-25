@@ -53,32 +53,14 @@ def two_halves(card: Card) -> cardtext.Sorted:
     creature "enters prepared": one that waits for a trigger (three creatures
     died this turn) may never cast it.
     """
-    creature_face, spell_face = card["faces"]
-
-    def half(face: Card, mana_value: float) -> Card:
-        return dict(
-            card,
-            layout="normal",
-            faces=[],
-            type_line=face["type_line"],
-            oracle_text=face["oracle_text"],
-            mana_cost=face["mana_cost"],
-            cmc=mana_value,
-            power=face.get("power"),
-        )
-
-    creature = classify_card(half(creature_face, card["cmc"]))
+    creature_half, spell_half = cardtext.halves(card)
+    creature = classify_card(creature_half)
     if creature["kind"] != "spell":
         return creature
-    if card[
-        "layout"
-    ] == "prepare" and "enters prepared" not in cardtext.text_of(
-        half(creature_face, 0)
-    ):
+    waits = "enters prepared" not in cardtext.text_of(creature_half)
+    if card["layout"] == "prepare" and waits:
         return creature
-    spell = classify_card(
-        half(spell_face, cardtext.cost_value(spell_face["mana_cost"]))
-    )
+    spell = classify_card(spell_half)
     if spell["kind"] == "spell":
         return creature
     how = "Adventure" if card["layout"] == "adventure" else "prepared"

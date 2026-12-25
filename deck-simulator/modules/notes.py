@@ -488,7 +488,7 @@ def _draw_note(card: Card, kind: str) -> Note:
         when = _condition(
             card, lambda says: draw_cards.you_draw(says.lower())
         ) or pays_to_draw(text, "more")
-    note = _price_note(cardtext.card_mana_value(card), kind)
+    note = _price_note(_cost_as(card, kind), kind)
     return _only_when(note, kind, "draws", when)
 
 
@@ -593,19 +593,21 @@ def _price_note(cost: int, kind: str) -> Note:
     return Note(f"costs {cost}", sim_card.played_as, too_cheap=True)
 
 
-def _land_ramp_cost(card: Card) -> int:
-    """Returns what a card costs as land ramp.
+def _cost_as(card: Card, kind: str) -> int:
+    """Returns what a card costs as the kind the sims play it as.
 
-    That's its other half's cost, if that finds the land for less: 3 for
-    Fertile Footsteps, not the 7 of Beanstalk Giant on the same card.
+    That's the cost of the half that is one: 3 for Fertile Footsteps, which
+    finds a land, not the 7 of Beanstalk Giant on the same card, and 5 for
+    Ghost-Spider, who keeps drawing, not the 2 of Gwen Stacy. A prepare
+    card's spell can't be cast without its creature.
     """
-    halves = [
-        cardtext.mana_to_pay(face["mana_cost"])
-        for face in (card.get("faces") or [])[1:]
-        if face["mana_cost"]
-        and cardtext.LAND_SEARCH.search(face["oracle_text"].lower())
+    halves = [] if card.get("layout") == "prepare" else cardtext.halves(card)
+    costs = [
+        cardtext.card_mana_value(half)
+        for half in halves
+        if cardsort.classify_card(half)["kind"] == kind
     ]
-    return min([cardtext.card_mana_value(card), *halves])
+    return min(costs, default=cardtext.card_mana_value(card))
 
 
 # A land that costs you a land to play: the Lairs' "When this land enters,
@@ -674,7 +676,7 @@ def _ramp_note(card: Card, kind: str) -> Note:
         ]
         sure = all(lands) or not any(lands)
         return _only_when(
-            _price_note(_land_ramp_cost(card), kind),
+            _price_note(_cost_as(card, kind), kind),
             kind,
             "puts a land into play",
             _condition(card, lambda says: "onto the battlefield" in says)
@@ -687,7 +689,7 @@ def _ramp_note(card: Card, kind: str) -> Note:
     mana = ramp_cards.tap_mana(text)
     if mana.grows:
         return Note("makes more mana as the game goes on", sim_card.played_as)
-    cost, adds = cardtext.card_mana_value(card), max(mana.most, 1)
+    cost, adds = _cost_as(card, kind), max(mana.most, 1)
     if (cost, adds) == (sim_card.cost, sim_card.adds) and not mana.needs:
         return Note()
     return Note(
