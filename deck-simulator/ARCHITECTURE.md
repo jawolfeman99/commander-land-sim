@@ -69,7 +69,7 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    its mana value. The rules read the card's text, so they're heuristics; users correct them with `--overrides` or
    `--as`. Each module uses only those before it in `classify.py`'s list, so a fix to one kind of card stays in its
    file. `build` sorts the cards one by one, then settles the few that depend on the rest of the deck (a land that needs
-   two basics or whose colors pay only for Vehicles, a draw engine or a commander that needs Vehicles). What a card or
+   certain cards or whose colors pay only for Vehicles, a draw engine or a commander that needs Vehicles). What a card or
    commander does that the sims don't play is said in a note, and a note about mana or cards a commander makes, or that
    its draw is a guess, puts a warning on the plan. A rule the code can't read is reported and its check skipped, never
    guessed. A deck of another size is scaled to 99 cards; one under 60 is sorted, but not played.

@@ -224,7 +224,7 @@ def build(
         + [(leader, 1) for leader in leaders],
         leaders,
     )
-    land_cards.tap_for_few_basics(entries, cards, overridden)
+    land_cards.tap_by_the_deck(entries, cards, deck, overridden)
     draw_needs.check_draws(entries, cards, deck, overridden)
     partners.mark(entries, cards)
     for entry in entries:

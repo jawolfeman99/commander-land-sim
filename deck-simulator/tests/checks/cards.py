@@ -2388,10 +2388,12 @@ def check_names() -> int:
 
 
 def check_few_basics() -> int:
-    """Checks when a "two or more basic lands" land is counted tapped.
+    """Checks when a land that needs certain cards is counted tapped.
 
     Prairie Stream with 7 basics of 36 lands is tapped; with 19 of 36 (more
-    than half) it isn't; an override keeps it untapped.
+    than half) it isn't; an override keeps it untapped. Flamekin Village needs
+    an Elemental in your hand and Sulfur Falls an Island in play, so it takes
+    more Elementals than Islands.
     """
     saved = support.read_json(support.CARDS)
     names = ("Prairie Stream", "Plains", "Island", "Command Tower")
@@ -2413,7 +2415,37 @@ def check_few_basics() -> int:
         stream = next(e for e in entries if e["name"] == "Prairie Stream")
         if stream["tapped"] != expected:
             results.fail(f"{label}: tapped {stream['tapped']}")
-    return results.finish(len(cases))
+    village = support.made_up_card(
+        "Village",
+        "Land",
+        0,
+        "As this land enters, you may reveal an Elemental card from your "
+        "hand. If you don't, this land enters tapped.\n{T}: Add {R}.",
+    )
+    falls = support.made_up_card(
+        "Falls",
+        "Land",
+        0,
+        "This land enters tapped unless you control an Elemental or a Bear."
+        "\n{T}: Add {R}.",
+    )
+    spark = support.made_up_card("Spark", "Creature \u2014 Elemental", 1, "")
+    wall = support.made_up_card("Wall", "Creature \u2014 Wall", 1, "")
+    by_type = [
+        ("no Elementals to reveal", village, 0, True),
+        ("8 to reveal", village, 8, True),
+        ("12 to reveal", village, 12, False),
+        ("4 to control", falls, 4, True),
+        ("8 to control", falls, 8, False),
+    ]
+    for label, land, sparks, expected in by_type:
+        text = f"1 {land['name']}\n{sparks} Spark\n{98 - sparks} Wall\n"
+        made_up = {str(c["name"]): c for c in (land, spark, wall)}
+        entries, _ = classify.build(deckfile.parse(text), made_up, [], None)
+        tapped = next(e for e in entries if e["kind"] == "land")["tapped"]
+        if tapped != expected:
+            results.fail(f"{label}: tapped {tapped}")
+    return results.finish(len(cases) + len(by_type))
 
 
 # Draw engines a deck may be short of cards for: (what the case is, the

@@ -13,6 +13,7 @@ Typical use:
     land_cards.land_colors(card)              # "UG" for Breeding Pool
 """
 
+import math
 import re
 from collections.abc import Iterable
 from typing import NamedTuple
@@ -50,13 +51,23 @@ def free_land_search(text: str) -> bool:
     return False
 
 
-# "This land enters tapped unless you control two or more basic lands"
-# (Prairie Stream, the Eclipsed lands): how often that holds depends on the
-# deck, so build decides (see tap_for_few_basics).
+# How often a land's condition holds depends on the deck, so build decides (see
+# tap_by_the_deck): "This land enters tapped unless you control two or more
+# basic lands" (Prairie Stream, the Eclipsed lands).
 NEEDS_BASICS = re.compile(
     r"enters (?:the battlefield )?tapped unless you control two or more "
     r"basic lands"
 )
+# The same for a type of card, in play or in your hand: "unless you control an
+# Island or a Mountain" (Sulfur Falls), "you may reveal an Elemental card from
+# your hand. If you don't, this land enters tapped" (Flamekin Village).
+NEEDS_TYPE = re.compile(
+    rf"\b(?:(may reveal)|enters tapped unless you control) "
+    rf"(an? ({card_types.TYPES})(?: card(?= from your hand))?)(?= from|\.)"
+)
+# Turn 4, the middle of the turns 2 to 6 when a tapped land costs you most:
+# you've seen 11 cards, and have about 7 in hand, since you play one a turn.
+SEEN = {"in play": 11, "in hand": 7}
 
 
 def land_flags(card: Card) -> tuple[bool, bool, str]:
@@ -158,20 +169,21 @@ def spell_lands(entries: list[cardtext.Entry]) -> list[cardtext.Entry]:
     ]
 
 
-def tap_for_few_basics(
-    entries: list[cardtext.Entry], cards: dict[str, Card], overridden: set[str]
+def tap_by_the_deck(
+    entries: list[cardtext.Entry],
+    cards: dict[str, Card],
+    deck: cardtext.DeckCards,
+    overridden: set[str],
 ) -> None:
-    """Counts the lands that need two basic lands as tapped, if basics are few.
+    """Counts a land as tapped if your deck has few of the cards it needs.
 
-    A land that "enters tapped unless you control two or more basic lands"
-    enters untapped more often than not on turns 2 to 6 only once more than
-    half a deck's lands are basics: about one time in ten with 7 basics in
-    36 lands, 45% with 18. So below that it's counted tapped, like a land
-    that always enters tapped. An override ("land" with --as) is left alone.
+    It's counted untapped only if it enters that way more often than not on
+    turns 2 to 6. An override ("land" with --as) is left alone.
 
     Args:
         entries: The deck's entries, as build makes them; changed in place.
         cards: {name as listed: card}.
+        deck: The whole deck.
         overridden: Names as listed that an override sorted.
     """
     lands = [entry for entry in entries if entry["kind"] == "land"]
@@ -181,21 +193,55 @@ def tap_for_few_basics(
         for entry in lands
         if "basic" in cards[entry["listed_as"]]["type_line"].lower()
     )
-    if basics * 2 > total:
-        return
     for entry in lands:
+        if entry["tapped"] or entry["listed_as"] in overridden:
+            continue
         card = cards[entry["listed_as"]]
-        if (
-            entry["listed_as"] not in overridden
-            and not entry["tapped"]
-            and NEEDS_BASICS.search(cardtext.text_of(card))
-        ):
-            entry["tapped"] = True
-            entry["why"] = (
-                "enters tapped unless you control two basic lands, and "
-                f"only {basics} of your {total} lands are basics "
-                "(counted tapped)"
+        # Two basics by then are likely only once more than half your lands
+        # are: about one time in ten with 7 of 36, 45% with 18.
+        if NEEDS_BASICS.search(cardtext.text_of(card)):
+            few = (
+                ""
+                if basics * 2 > total
+                else (
+                    "you control two basic lands, and only "
+                    f"{basics} of your {total} lands are basics"
+                )
             )
+        else:
+            few = _few_of_type(card, deck)
+        if few:
+            entry["tapped"] = True
+            entry["why"] = f"enters tapped unless {few} (counted tapped)"
+
+
+def _few_of_type(card: Card, deck: cardtext.DeckCards) -> str:
+    """Says what type of card a land needs, if the deck has too few, or "".
+
+    Returns:
+        Such as "you reveal an Elemental card, and your deck has only 2".
+    """
+    needs = NEEDS_TYPE.search(cardtext.front_face(card)["oracle_text"])
+    if not needs:
+        return ""
+    has = sum(
+        quantity
+        for other, quantity in deck.cards
+        if other is not card
+        and card_types.is_type(
+            needs[3],
+            cardtext.front_face(other)["type_line"],
+            other.get("colors") or [],
+        )
+    )
+    seen = SEEN["in hand" if needs[1] else "in play"]
+    without = math.comb(deck.size - has, seen)
+    if has and without * 2 <= math.comb(deck.size, seen):
+        return ""
+    return (
+        f"you {'reveal' if needs[1] else 'control'} {needs[2]}, and your deck "
+        f"has {f'only {has}' if has else 'none'}"
+    )
 
 
 WUBRG = "WUBRG"
