@@ -59,13 +59,26 @@ LANDS = (LAND, TAPLAND, FETCH)
 MDFC = "mdfc"         # land side can come in untapped (Shatterskull Smashing: pay 3 life)
 MDFC_T = "mdfc_t"     # land side always enters tapped (Bala Ged Recovery)
 MDFCS = (MDFC, MDFC_T)
+# Fast mana (added for bonus video 2). Moxes cost nothing and stay on the table.
+MOX = "mox"           # no drawback, on right away (Mox Opal in a full artifact deck)
+CHROME = "chrome"     # Chrome Mox: exile a nonland card from your hand
+DIAMOND = "diamond"   # Mox Diamond: discard a land
+AMBER = "amber"       # Mox Amber: only makes mana while your commander is out
+MOXES = (MOX, CHROME, DIAMOND, AMBER)
+# Rituals make mana once. RITUAL_MANA is what you get back for the card's cost.
+PETAL = "petal"       # Lotus Petal, 0 mana for 1
+RITUAL = "ritual"     # Dark Ritual, 1 mana for 3
+SONG = "song"         # Seething Song, 3 mana for 5
+RITUALS = (PETAL, RITUAL, SONG)
+RITUAL_MANA = {PETAL: 1, RITUAL: 3, SONG: 5}
 SOL, ROCK, DORK, GROWTH, CULT = "sol", "rock", "dork", "growth", "cultivate"
 CANTRIP, DRAW2, DRAW3, ENGINE, VALUE = "cantrip", "draw2", "draw3", "engine", "value"
 RAMP = (SOL, DORK, ROCK, GROWTH, CULT)          # cast in this order
 DRAWS = (CANTRIP, DRAW2, DRAW3, ENGINE, VALUE)
 DRAW_SPELLS = (CANTRIP, DRAW2, DRAW3)            # one-shot draw, cast like this
 COST = {SOL: 1, DORK: 1, ROCK: 2, GROWTH: 2, CULT: 3,
-        CANTRIP: 1, DRAW2: 2, DRAW3: 4, ENGINE: 3, VALUE: 2}
+        CANTRIP: 1, DRAW2: 2, DRAW3: 4, ENGINE: 3, VALUE: 2,
+        MOX: 0, CHROME: 0, DIAMOND: 0, AMBER: 0, PETAL: 0, RITUAL: 1, SONG: 3}
 CARDS = {CANTRIP: 1, DRAW2: 2, DRAW3: 3, VALUE: 1}
 TURNS = 12
 RAMP_FIRST_UNTIL = 4
@@ -268,7 +281,8 @@ def mulligan(deck, rng):
 def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
          cmdr_pips=2, tap_policy="smart", ramp_thins=True, search_rng=None,
          cmdr_ability=None, mdfc_land_until=99, mdfc_smart=True,
-         exact_lookahead=False):
+         exact_lookahead=False, chrome_until=4, diamond_spare=1,
+         ritual_policy="commander", cmdr_removed=False):
     """One goldfish game. colors=True (added for the Sol Ring episode) adds a
     simple color rule: Sol Ring makes colorless mana, everything else makes
     colored mana. Your commander needs cmdr_pips colored mana, every other
@@ -322,13 +336,32 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
     land rule plays the turn both ways, and a random land search in the
     first try moves search_rng along. True saves and restores it, so both
     tries see the same search. Off by default because bonus video 3's
-    numbers were made without it."""
+    numbers were made without it.
+
+    Moxes and rituals (added for bonus video 2) only matter if the deck has
+    some (put them in build_deck's ramp dict, e.g. {CHROME: 1, RITUAL: 4}).
+    Moxes are played as soon as you can. Chrome Mox exiles the most expensive
+    spell in your hand, and only through turn chrome_until (later on the card
+    is worth more than the mana). Mox Diamond discards a land once you have
+    diamond_spare lands in hand besides the one you play this turn. Mox Amber
+    makes mana from the moment your commander is out.
+    Rituals are cast when they get your commander out this turn. Otherwise you
+    cast one when it lets you spend all of its extra mana on spells this turn:
+    ritual_policy "commander" holds them until your commander is out, "asap"
+    doesn't wait (and will also power out a draw engine).
+
+    cmdr_removed (also bonus video 2): an opponent removes your commander once,
+    right after the turn you first cast it. It costs 2 more the second time.
+    cmdr_turn is still the first cast, cmdr_back_turn is the second.
+
+    Not modeled together, so asking for both is an error: cmdr_removed with
+    cmdr_ability, and two commanders with Moxes or rituals."""
     hand = list(hand)
     lib = list(lib)
     st = dict(pos=0, lands=0, rocks=0, dorks_ready=0, dorks_new=0, engines=0,
               engines_new=0, cmdr=None, spent=0, other=0, wasted=0, drawn=0,
               discards=0, missed=0, played=False, avail=0, t=0, cast=0,
-              sol=0, cavail=0, tapped=0)
+              sol=0, cavail=0, tapped=0, amber=0, first=None, back=None)
     out = {k: [] for k in ("lands", "mana", "spent", "wasted", "drawn", "gas",
                            "discards", "missed", "empty", "cast", "idle", "dead",
                            "land_draws", "need", "had")}
@@ -342,6 +375,13 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
     st["thinned"] = 0
     st["mdfc_land"] = 0
     st["mdfc_spell"] = 0
+    st["mox_played"] = 0
+    st["rituals_cast"] = 0
+    fast = any(c[0] in MOXES or c[0] in RITUALS for c in hand + lib)
+    if cmdr_removed and cmdr_ability:
+        raise ValueError("cmdr_removed doesn't work with cmdr_ability")
+    if fast and partner:
+        raise ValueError("two commanders don't work with Moxes or rituals")
 
     def draw(n):
         for _ in range(n):
@@ -461,19 +501,29 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
                 st[key] = st["t"]
                 use_ability(ability)
                 if st["main"] is not None and st["partner"] is not None:
-                    st["cmdr"] = st["t"]
+                    st["cmdr"] = st["first"] = st["t"]
                     use_ability(cmdr_ability.get("together"))
                 return True
         return False
+
+    def cmdr_cost():
+        return commander if st["first"] is None else commander + 2
 
     def try_commander():
         need = cmdr_pips if colors else 0
         if partner:
             return try_pair(need)
-        if st["cmdr"] is None and can_pay(commander, need):
-            spend(commander, need)
-            st["spent"] += commander
+        cost = cmdr_cost()
+        if st["cmdr"] is None and can_pay(cost, need):
+            spend(cost, need)
+            st["spent"] += cost
             st["cmdr"] = st["t"]
+            if st["first"] is None:
+                st["first"] = st["t"]
+            else:
+                st["back"] = st["t"]
+            st["avail"] += st["amber"]        # Mox Amber wakes up
+            st["cavail"] += st["amber"]
             if cmdr_ability:
                 st["engines_new"] += cmdr_ability.get("draws", 0)
                 st["dorks_new"] += cmdr_ability.get("mana", 0)
@@ -481,6 +531,108 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
                     draw(cmdr_ability["cast_draw"])
                     land_drop()
             return True
+        return False
+
+    def mox_mana():
+        st["avail"] += 1
+        st["cavail"] += 1
+
+    def try_mox():
+        """Play a Mox if you can pay its price. They cost no mana."""
+        for k in (MOX, AMBER, DIAMOND, CHROME):
+            c = (k, 0)
+            if c not in hand:
+                continue
+            if k == AMBER:
+                st["amber"] += 1
+                if st["cmdr"] is not None:
+                    mox_mana()
+            else:
+                if k == DIAMOND:
+                    if count(hand, *LANDS) < max(1, diamond_spare + (not st["played"])):
+                        continue
+                    hand.remove(spare_land(hand))
+                elif k == CHROME:
+                    # Exile a colored card: a spell if you have one, or else
+                    # draw or green ramp. Never a rock or another Mox.
+                    if st["t"] > chrome_until:
+                        continue
+                    pitch = ([x for x in hand if x[0] == SPELL]
+                             or [x for x in hand if x[0] in DRAWS + (DORK, GROWTH, CULT)])
+                    if not pitch:
+                        continue
+                    hand.remove(max(pitch, key=lambda x: x[1]))
+                st["rocks"] += 1
+                mox_mana()
+            hand.remove(c)
+            st["mox_played"] += 1
+            return True
+        return False
+
+    def ritual_chain(enough):
+        """The fewest rituals from your hand, cheapest first, that get you to
+        a point where enough(mana, colored mana, mana gained) is true."""
+        have = sorted((c for c in hand if c[0] in RITUALS), key=lambda c: c[1])
+        for n in range(1, len(have) + 1):
+            for start in range(len(have) - n + 1):
+                a, ca, chain = st["avail"], st["cavail"], []
+                for c in have[start:start + n]:
+                    if a < c[1] or (colors and ca < min(c[1], 1)):
+                        break
+                    colorless = min(c[1] - min(c[1], 1), a - ca)
+                    a += RITUAL_MANA[c[0]] - c[1]
+                    ca += RITUAL_MANA[c[0]] - (c[1] - colorless)
+                    chain.append(c)
+                else:
+                    if enough(a, ca, a - st["avail"]):
+                        return chain
+        return []
+
+    def cast_rituals(chain):
+        for c in chain:
+            pay(c)
+            st["avail"] += RITUAL_MANA[c[0]]
+            st["cavail"] += RITUAL_MANA[c[0]]
+            st["other"] += c[1]
+            st["rituals_cast"] += 1
+
+    def try_ritual_commander():
+        if st["cmdr"] is not None:
+            return False
+        need = cmdr_pips if colors else 0
+        chain = ritual_chain(lambda a, ca, gain: a >= cmdr_cost() and ca >= need)
+        if not chain:
+            return False
+        sol = (SOL, COST[SOL])
+        if sol in hand and can_pay(1, 0):     # Sol Ring first, it may be enough
+            return False
+        cast_rituals(chain)
+        return try_commander()
+
+    def spells_for(mana):
+        """Mana spent if you keep casting the biggest spell that fits."""
+        left = mana
+        for c in sorted((c for c in hand if c[0] in (SPELL, VALUE)), key=lambda c: -c[1]):
+            if c[1] <= left:
+                left -= c[1]
+        return mana - left
+
+    def try_ritual_spell():
+        if st["cmdr"] is None and ritual_policy == "commander":
+            return False
+        now = spells_for(st["avail"])
+        chain = ritual_chain(lambda a, ca, gain: spells_for(a) - now >= gain)
+        if chain:
+            cast_rituals(chain)
+            while try_spell():
+                pass
+            return True
+        eng = (ENGINE, COST[ENGINE])
+        if ritual_policy == "asap" and eng in hand and st["avail"] < COST[ENGINE]:
+            chain = ritual_chain(lambda a, ca, gain: a >= COST[ENGINE])
+            if chain:
+                cast_rituals(chain)
+                return try_engine()
         return False
 
     def try_ramp():
@@ -563,17 +715,25 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
         st["played"] = False
         draw(1 + st["engines"])
         st["avail"] = st["lands"] + st["rocks"] + st["dorks_ready"]
+        if st["cmdr"] is not None:
+            st["avail"] += st["amber"]
         st["cavail"] = st["avail"] - 2 * st["sol"]
         before = st["spent"] + st["other"]
         early = t <= RAMP_FIRST_UNTIL
 
         def main_phase():
             while True:
+                if fast and try_mox():
+                    continue
                 if try_commander():
+                    continue
+                if fast and try_ritual_commander():
                     continue
                 if early and (try_ramp() or (engine_early and try_engine())):
                     continue
                 if need_cards() and try_draw_spell():
+                    continue
+                if fast and try_ritual_spell():
                     continue
                 if try_spell():
                     continue
@@ -587,7 +747,8 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
             land_drop(kind)
             # Mana you have this turn before casting anything (tapped land
             # not counted).
-            st["mana_now"] = st["lands"] - st["tapped"] + st["rocks"] + st["dorks_ready"]
+            st["mana_now"] = (st["lands"] - st["tapped"] + st["rocks"] + st["dorks_ready"]
+                              + (st["amber"] if st["cmdr"] is not None else 0))
             main_phase()
             return st["spent"] + st["other"]
 
@@ -621,6 +782,8 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
             if run_turn(TAPLAND) < got_untapped:
                 restore()
                 run_turn(LAND)
+        if cmdr_removed and st["first"] == t:
+            st["cmdr"] = None
         if not st["played"]:
             st["missed"] += 1
         mana_now = st["mana_now"]
@@ -653,7 +816,10 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
     out["thinned"] = st["thinned"]
     out["mdfc_land"] = st["mdfc_land"]
     out["mdfc_spell"] = st["mdfc_spell"]
-    out["cmdr_turn"] = st["cmdr"] or turns + 1
+    out["mox_played"] = st["mox_played"]
+    out["rituals_cast"] = st["rituals_cast"]
+    out["cmdr_turn"] = st["first"] or turns + 1
+    out["cmdr_back_turn"] = st["back"] or turns + 1
     return out
 
 

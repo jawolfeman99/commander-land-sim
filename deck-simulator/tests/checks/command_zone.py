@@ -668,9 +668,19 @@ def check_pair_abilities() -> int:
             f"in curve.play: turn {game['cmdr_turn']}, spent "
             f"{game['spent'][:5]}"
         )
+    # What the engine doesn't model together is refused, not played wrong.
+    for card, options in (
+        (land, {"cmdr_ability": {"draws": 1}, "cmdr_removed": True}),
+        ((curve.AMBER, 0), {"cmdr_ability": {"partner": {"cost": 3}}}),
+    ):
+        try:
+            curve.play([card], [land] * 30, 5, **options)
+        except ValueError:
+            continue
+        results.fail(f"in curve.play: {card[0]} with {options} was played")
     for problem in _pair_in_colorsim(curve):
         results.fail(problem)
-    return results.finish(len(PAIR_ABILITY_CASES) + 8)
+    return results.finish(len(PAIR_ABILITY_CASES) + 10)
 
 
 # Games the missing color sim plays against curve.play with a partner.

@@ -46,6 +46,17 @@ RUNS = {
         ["fivelands.py", "hand", "--cards", "2", "3"],
     ),
     "turn3_commander": ("bonus-01-turn3-commander", ["t3cmdr.py", "deck"]),
+    "fast_mana": (
+        "bonus-02-fast-mana",
+        [
+            "fastmana.py",
+            "deck",
+            "--cut-lands",
+            "4",
+            "--add",
+            *("chrome", "diamond", "amber", "mox", "petal", "ritual", "song"),
+        ],
+    ),
     "mdfc": ("bonus-03-mdfc", ["mdfc.py", "deck"]),
     "deck_thinning": ("bonus-04-deck-thinning", ["thin.py", "deck"]),
     "missing_color": ("missing-color", ["missingcolor.py", "hand"]),

@@ -170,6 +170,16 @@ cd bonus-04-deck-thinning
 python3 thin.py deck --fetches 10 --compare
 ```
 
+## New: are Moxes and rituals worth a land slot?
+
+The [`bonus-02-fast-mana/`](bonus-02-fast-mana/) folder has the code behind bonus video 2. Swap lands for fast mana and
+see how much earlier your commander shows up, and what it costs you later:
+
+```
+cd bonus-02-fast-mana
+python3 fastmana.py deck --add ritual chrome --cut-lands 2
+```
+
 ## Rebuild the video's charts
 
 ```
