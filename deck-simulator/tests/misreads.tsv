@@ -40,7 +40,6 @@ Allure of the Unknown	mentions free or cheaper spells
 Alluring Suitor // Deadly Dancer	tagged: ramp	
 Alms	mentions exiling cards you may play	
 Alms Collector	mentions card draw; tagged: draws again and again	
-Aluren	mentions free or cheaper spells	
 Amareth, the Lustrous	counts as drawing every turn, not tagged	
 Ambitious Assault	mentions card draw	
 Aminatou, the Fateshifter	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -178,7 +177,6 @@ Breeches, Brazen Plunderer	mentions exiling cards you may play; mentions playing
 Briarbridge Tracker	counts as card draw, not tagged	
 Bright Reprisal	mentions card draw	
 Brigid, Clachan's Heart // Brigid, Doun's Mind	tagged: ramp	
-Brilliant Ultimatum	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	
 Broadside Barrage	mentions card draw	
 Bruenor Battlehammer	mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Bruna, Light of Alabaster	tagged: puts cards into play	
@@ -455,7 +453,6 @@ Exsanguinator Cavalry	tagged: draws again and again
 Extus, Oriq Overlord // Awaken the Blood Avatar	mentions free or cheaper spells	
 Exultant Cultist	mentions card draw	
 Eye of Duskmantle	mentions playing cards from elsewhere	
-Eye of the Storm	mentions free or cheaper spells	
 Eyes of Gitaxias	mentions card draw	
 Facet Reader	mentions card draw; tagged: draws again and again	
 Faerie Dreamthief	mentions card draw	
@@ -602,7 +599,6 @@ Grixis Battlemage	mentions card draw; tagged: draws again and again
 Grolnok, the Omnivore	mentions playing cards from elsewhere	
 Grothama, All-Devouring	mentions card draw	
 Grow Extra Arms	mentions free or cheaper spells	
-Guff Rewrites History	mentions free or cheaper spells	
 Guidance Failure	mentions free or cheaper spells	
 Guildsworn Prowler	mentions card draw	
 Gunner Conscript	mentions card draw	
@@ -1082,7 +1078,6 @@ Okiba-Gang Shinobi	tagged: puts cards into play
 Old Thrush	mentions a land search	
 Old-Growth Dryads	mentions a land put into play	
 Olivia's Attendants	tagged: draws again and again	
-Omen Machine	mentions card draw; mentions a land put into play; mentions free or cheaper spells; tagged: ramp	
 Ominous Harvest	mentions card draw	
 Ominous Seas	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Omnath, Locus of Mana	tagged: ramp	
@@ -1755,7 +1750,6 @@ Whirlwind Technique	mentions card draw
 Whiskerquill Scribe	mentions card draw; tagged: draws again and again	
 White Orchid Phantom	mentions a land put into play	
 Wickerfolk Thresher	counts as drawing every turn, not tagged	
-Wild Evocation	mentions a land put into play; mentions free or cheaper spells; tagged: ramp; tagged: puts cards into play	
 Wildsize	mentions card draw	
 Wilt in the Heat	mentions free or cheaper spells	
 Wilt-Leaf Liege	tagged: puts cards into play	

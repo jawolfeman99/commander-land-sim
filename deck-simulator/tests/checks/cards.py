@@ -1623,6 +1623,26 @@ NOTE_CASES = [
         "",
     ),
     (
+        "Bright Ultimatum",
+        "Sorcery",
+        7,
+        "Exile the top five cards of your library. An opponent separates "
+        "those cards into two piles. You may play lands and cast spells from "
+        "one of those piles. If you cast a spell this way, you cast it "
+        "without paying its mana cost.",
+        "can get cards into play for free, which the sims don't play, played "
+        "as a plain spell",
+    ),
+    (
+        "Free for All",
+        "Enchantment",
+        4,
+        "Any player may cast creature spells with mana value 3 or less "
+        "without paying their mana costs and as though they had flash.",
+        "can get cards into play for free, which the sims don't play, played "
+        "as a plain spell",
+    ),
+    (
         "Flash Giver",
         "Creature — Faerie",
         4,

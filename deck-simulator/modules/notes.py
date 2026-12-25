@@ -1300,7 +1300,14 @@ FREE_SPELLS = re.compile(
     # Your spells are cast a second time (Cast Through Time, Narset
     # Transcendent).
     r"|\b(?:spells you [^.]*\bhave|(?:it|that spell) gains) rebound\b"
-    # You're one of "each player" (Hypergenesis, Show and Tell).
+    # "If you cast a spell this way, you cast it without paying" (Brilliant
+    # Ultimatum).
+    r"|\byou cast it without paying its mana cost\b"
+    # You're one of "any player" (Aluren), "each player" (Guff Rewrites
+    # History) and the player whose turn it is (Omen Machine).
+    r"|(?<!of )\b(?:any|each|the) player (?:may )?casts? [^.\n]*"
+    r"\bwithout paying (?:its|their) mana costs?\b"
+    # And of "each player" here (Hypergenesis, Show and Tell).
     r"|\beach player (?:may )?puts? [^.]*\b(?:creature|permanent)\b[^.]*"
     r"\bcards? from their hand onto the battlefield"
 )
