@@ -216,6 +216,10 @@ _UNSEEN = {
     "putting counters on your cards": re.compile(
         r"\bcounters? (?:is|are) put on\b|\byou put [^,]*\bcounters? on\b"
     ),
+    # Satoru, the Infiltrator: every creature the sims play is cast.
+    "getting creatures into play without casting them": re.compile(
+        r"\b(?:none of them were|wasn't|weren't) cast\b"
+    ),
     # Combustible Gearhulk's "target opponent may have you draw three cards".
     THEIR_CHOICE: re.compile(r"^may have you$"),
     # Cosima, God of the Voyage's voyage counters. Gwen Stacy's other side

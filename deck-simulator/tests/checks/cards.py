@@ -3791,6 +3791,11 @@ GUESS_CASES = [
         "each opponent who has one or fewer cards in hand.",
         "your opponents",
     ),
+    (
+        "Whenever one or more nontoken creatures you control enter, if none "
+        "of them were cast or no mana was spent to cast them, draw a card.",
+        "getting creatures into play without casting them",
+    ),
     # Commas that don't end what it waits for.
     ("Whenever Engine, Prince of Tests attacks, draw a card.", "combat"),
     (
