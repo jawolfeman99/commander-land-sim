@@ -656,6 +656,31 @@ CARD_CASES = [
 # rules text, how the note starts).
 NOTE_CASES = [
     (
+        "Sunpearl Kirin",
+        "Creature \u2014 Kirin",
+        2,
+        "Flash\nFlying\nWhen this creature enters, return up to one other "
+        "target nonland permanent you control to its owner's hand. If it was "
+        "a token, draw a card.",
+        "draws only sometimes (if it was a token), played as",
+    ),
+    (
+        "Unagi's Spray",
+        "Instant",
+        1,
+        "Target creature gets -4/-0 until end of turn. If you control a Fish, "
+        "Octopus, Otter, Seal, Serpent, or Whale, draw a card.",
+        "draws only if you control a Fish, Octopus, Otter, Seal, Serpent, or "
+        "Whale, played as",
+    ),
+    (
+        "Sure Spray",
+        "Instant",
+        1,
+        "Draw a card. If you control a Fish, draw a card.",
+        "",
+    ),
+    (
         "Spectral Sailor",
         "Creature — Spirit Pirate",
         1,

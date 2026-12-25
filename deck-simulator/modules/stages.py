@@ -33,6 +33,11 @@ _COUNTED = re.compile(r"^(\d+)\+ \| (.*)")
 _COUNTERS = re.compile(r"\([^)]*\bput (\w+ counters) equal to\b", re.I)
 
 
+# The rest of "a Fish, Octopus, Otter, Seal, Serpent, or Whale", after its
+# first.
+MORE_OF_A_LIST = r"(?:(?:, [\w-]+)+, or [\w-]+)?"
+
+
 # Stages that some cards name without the reminder text that says so
 # (Howlsquad Heavy). Every other card with that name has it.
 UNEXPLAINED = ("Max speed",)
@@ -50,7 +55,7 @@ _CONDITION = re.compile(
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
     r"|(?<=\bduring) (?:each of )?your turns?\b(?! and\b))"
     r"(?![^,.\n]*\b(?:this way|can't|don't|would)\b)"
-    r" [^,.\n]*)",
+    rf" [^,.\n]*{MORE_OF_A_LIST})",
     re.I,
 )
 

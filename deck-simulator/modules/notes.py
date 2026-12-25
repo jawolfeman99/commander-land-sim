@@ -478,10 +478,43 @@ def _draw_note(card: Card, kind: str) -> Note:
     text = cardtext.text_of(card)
     if kind == "engine":
         when = _pays_to_draw(text)
+    elif draw_cards.only_by_luck(text):
+        when = "with luck"
     else:
-        when = "with luck" if draw_cards.only_by_luck(text) else ""
+        when = _condition(card, lambda says: draw_cards.you_draw(says.lower()))
     price = _price_note(cardtext.card_mana_value(card), kind)
     return _only_when(price, kind, "draws", when)
+
+
+# "If it was a token, draw a card": what "it" is, the card says before that.
+# Not "if you do", which is up to you.
+THEN_ONLY = re.compile(
+    rf"(?:^|, )(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST})", re.I
+)
+
+
+def _condition(card: Card, does: Callable[[str], bool]) -> str:
+    """Returns what a card needs before it does something, or "".
+
+    Args:
+        card: The card.
+        does: Tells whether one of its sentences does that.
+
+    Returns:
+        Such as "if an opponent controls more lands than you" (Knight of the
+        White Orchid), or "sometimes (if it was a token)" for one that means
+        little without the rest of the card (Sunpearl Kirin). "" if any part
+        of the card does that whatever happens.
+    """
+    needs = []
+    for sentence in filter(does, cardtext.sentences(card["oracle_text"])):
+        if stated := stages.condition(sentence):
+            needs.append(stated)
+        elif found := THEN_ONLY.search(sentence):
+            needs.append(f"sometimes ({found[1][0].lower()}{found[1][1:]})")
+        else:
+            return ""
+    return needs[0] if needs else ""
 
 
 def _pays_to_draw(text: str) -> str:
@@ -602,20 +635,6 @@ def _land_note(card: Card) -> Note:
     return Note()
 
 
-def _land_condition(card: Card) -> str:
-    """Returns what a card needs before it puts a land into play, or "".
-
-    "If an opponent controls more lands than you" (Knight of the White
-    Orchid). Nothing if any part of it does that whatever happens.
-    """
-    needs = [
-        stages.condition(sentence)
-        for sentence in cardtext.sentences(card["oracle_text"])
-        if "onto the battlefield" in sentence
-    ]
-    return needs[0] if needs and all(needs) else ""
-
-
 def _ramp_note(card: Card, kind: str) -> Note:
     """Says how a ramp card differs from the sims' version.
 
@@ -636,7 +655,9 @@ def _ramp_note(card: Card, kind: str) -> Note:
             _price_note(_land_ramp_cost(card), kind),
             kind,
             "puts a land into play",
-            _land_condition(card) if sure else "with luck",
+            _condition(card, lambda says: "onto the battlefield" in says)
+            if sure
+            else "with luck",
         )
     if "multikicker" in text:
         return Note()
