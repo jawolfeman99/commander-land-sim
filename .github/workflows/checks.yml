@@ -62,13 +62,8 @@ jobs:
           commander-sim --help
       # The double-click launchers find this Python and start analyze.py.
       # GitHub sets CI, so the Windows one doesn't wait for a key press.
-      - name: Windows launcher finds Python
-        if: runner.os == 'Windows'
-        shell: cmd
-        run: check-decks.bat --help
-      - name: Mac and Linux launcher finds Python
-        if: runner.os != 'Windows'
-        run: ./check-decks.command --help
+      - name: The launcher works, from its menu to an open report
+        run: python tests/launcher.py
 
   web:
     runs-on: ubuntu-latest

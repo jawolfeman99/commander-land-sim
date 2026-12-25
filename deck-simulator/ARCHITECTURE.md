@@ -248,6 +248,7 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python tests/check.py` | The list reader, the card sorter, legality, links, every sim's numbers, the charts and the pages. The checks are in `tests/checks/`; `--list` names them, and `python tests/check.py report charts` runs only those two | After any change to `modules/` or `analyze.py` |
 | `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
+| `python tests/launcher.py` | `check-decks` as people use it: each choice in its menu ends with that deck's report open in the browser (a stand-in for one), from a folder with an awkward name | After a change to the launchers, `browser.py`, or where files are kept |
 | `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to the sorter |
 | `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
 | `python tests/every_card.py --pinned-check` | Scryfall didn't reword a test card so that it sorts differently (the tests would pass on the old copy) | CI runs it every Monday; `--refresh-pinned` then `check.py` to take the new wording |
@@ -256,7 +257,7 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python tests/made_up_decks.py` | Reports that contradict themselves, on made-up decks: each is full of something in `THEMES` (Sagas, two commanders...). With `--every-card` they come from every card in the game | CI runs a few on every push, and more from every card every Monday; run more after a change to the questions or the pages |
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 
-On every push, CI (`.github/workflows/checks.yml`) runs the first three, and a few made-up decks, on Linux, Windows
+On every push, CI (`.github/workflows/checks.yml`) runs the first four, and a few made-up decks, on Linux, Windows
 and Mac with Python 3.10, 3.13 and 3.14, the style checks, and the web page's check.
 
 The tests need no internet: the Scryfall data of every card they sort is saved in `tests/`, and so is the banned list
