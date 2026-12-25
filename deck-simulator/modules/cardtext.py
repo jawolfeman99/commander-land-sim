@@ -309,11 +309,15 @@ SPELLED_OUT = [
 # your own library: "each opponent's library" is stealing, not drawing.
 # Also with a choice in between (Jaya, Fiery Negotiator: "Exile the top two
 # cards of your library. Choose one of them. You may play that card this
-# turn") or a count from the game (Dream Pillager: "exile that many cards").
+# turn"), a count from the game (Dream Pillager: "exile that many cards"), or
+# something else it does first (Daredevil, Man Without Fear: "If that card is a
+# Hero card, Daredevil gets +2/+1 until end of turn"). Not one you
+# may play only if it's of a type (Hidetsugu and Kairi).
 IMPULSE = re.compile(
     r"\bexile the top (card|(that many|" + COUNT + r") cards) of your library"
-    r"(?: face down)?\.\s*(choose one of them\.\s*)?"
-    r"[^.]*?\byou may (?:play|cast) "
+    r"(?: face down)?\.\s*(choose one(?: of them)?\.\s*)?"
+    r"(?:(?![^.]*\byou may\b)[^.]*\.\s*(?=you may\b|until\b))?"
+    r"[^.]*?\byou may (?:look at and )?(?:play|cast) "
     r"(one of (?:them|those cards)|that card|those cards|them|it|"
     r"cards exiled this way)[^.]*"
 )

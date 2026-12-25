@@ -290,6 +290,24 @@ CARD_CASES = [
         "When this creature enters, draw two cards, then discard a card.",
         "value",
     ),
+    # Headliner Scarlett and Daredevil, Man Without Fear play the top card.
+    (
+        "Headliner",
+        "Creature",
+        4,
+        "At the beginning of your upkeep, exile the top card of your library "
+        "face down. You may look at and play that card this turn.",
+        "engine",
+    ),
+    (
+        "Devil",
+        "Creature",
+        4,
+        "Whenever you attack, you may exile the top card of your library. If "
+        "that card is a Hero card, this creature gets +2/+1 until end of "
+        "turn. You may play that card this turn.",
+        "engine",
+    ),
     (
         "Pages",
         "Sorcery",
