@@ -26,6 +26,7 @@ banned_and_game_changers	Channel	one-shot mana (a ritual), played as a plain spe
 banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Contract from Below	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play, played as a plain spell
+banned_and_game_changers	Demonic Consultation	finds you a card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
@@ -156,6 +157,7 @@ cedh_fast_mana	Carpet of Flowers	makes mana in a way the sims don't play, played
 cedh_fast_mana	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	City of Traitors	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Dark Ritual	one-shot mana (a ritual), played as a plain spell
+cedh_fast_mana	Demonic Consultation	finds you a card, which the sims don't play, played as a plain spell
 cedh_fast_mana	Dockside Extortionist	makes Treasure, played as a plain spell
 cedh_fast_mana	Elvish Spirit Guide	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell

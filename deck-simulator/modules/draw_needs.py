@@ -520,7 +520,7 @@ def _unseen_in(ability: str) -> list[str]:
     """Names what an ability's draw depends on that no sim plays."""
     clauses = [
         clause
-        for found in _DEPENDS_ON.finditer(ability.lower())
+        for found in _DEPENDS_ON.finditer(cardtext.spell_out(ability.lower()))
         for clause in found.groups("")
     ]
     found_in = [

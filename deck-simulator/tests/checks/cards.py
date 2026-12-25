@@ -46,6 +46,45 @@ CARD_CASES = [
         "Stock Take in your graveyard.",
         "cantrip",
     ),
+    # Revealing until you find a card gets you one (Treasure Hunt, Abundant
+    # Harvest, Fathom Trawl). A land is a land drop, and one in place of a
+    # draw (Abundance) is no extra card.
+    (
+        "Dig Down",
+        "Sorcery",
+        1,
+        "Reveal cards from the top of your library until you reveal a "
+        "nonland card. Put that card into your hand and the rest on the "
+        "bottom of your library in a random order.",
+        "cantrip",
+    ),
+    (
+        "Dig Deep",
+        "Sorcery",
+        5,
+        "Reveal cards from the top of your library until you reveal three "
+        "nonland cards. Put the nonland cards revealed this way into your "
+        "hand, then put the rest on the bottom of your library.",
+        "draw3",
+    ),
+    (
+        "Dig for Land",
+        "Sorcery",
+        1,
+        "Reveal cards from the top of your library until you reveal a land "
+        "card. Put that card into your hand and the rest on the bottom of "
+        "your library in a random order.",
+        "spell",
+    ),
+    (
+        "Dig Instead",
+        "Enchantment",
+        4,
+        "If you would draw a card, you may instead choose land or nonland "
+        "and reveal cards from the top of your library until you reveal a "
+        "card of the chosen kind. Put that card into your hand.",
+        "spell",
+    ),
     # What luck gives you counts as it comes out on average: half a card
     # (Winter Sky), about one of nine (Fiery Gambit), two (Contact Other
     # Plane), one of two (Predict).
@@ -776,6 +815,16 @@ NOTE_CASES = [
         "Octopus, Otter, Seal, Serpent, or Whale, draw a card.",
         "draws only if you control a Fish, Octopus, Otter, Seal, Serpent, or "
         "Whale, played as",
+    ),
+    # The card you name is the one you want (Demonic Consultation).
+    (
+        "Name It",
+        "Instant",
+        1,
+        "Choose a card name. Reveal cards from the top of your library until "
+        "you reveal a card with the chosen name. Put that card into your hand "
+        "and exile all other cards revealed this way.",
+        "finds you a card, which the sims don't play",
     ),
     (
         "Sure Spray",
@@ -2917,6 +2966,14 @@ GUESS_CASES = [
         "beginning of your upkeep, create a Treasure token.\nSacrifice a "
         "Treasure: Draw a card.",
         "",
+    ),
+    # Nissa, Resurgent Animist.
+    (
+        "Whenever a land you control enters, add one mana of any color. Then "
+        "if this is the second time this ability has resolved this turn, "
+        "reveal cards from the top of your library until you reveal an Elf or "
+        "Elemental card. Put that card into your hand.",
+        "doing something twice in a turn",
     ),
     # Toxrill, the Corrosive.
     (

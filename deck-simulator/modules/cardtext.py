@@ -283,6 +283,13 @@ def text_of(card: Card) -> str:
 # text_of drops: say it out loud so the draw rules see it. A Clue (Tireless
 # Tracker's investigate) is a card for {2}; the monarch draws each end step.
 CLUE = "draw a card for {2}"
+REVEAL_UNTIL = (
+    r"(?<!\bnonland and )\breveal cards from the top of your library until you "
+    r"reveal {}[^.\n]*\bcards?\b[^.\n]*?"
+    r"(?:\. (?!if\b)[^.\n]*)??(?:\. |, then )"
+    r"put (?:that card|it|the [\w-]+ cards?(?: revealed this way)?"
+    r"|all cards revealed this way) into your hand[^.\n]*"
+)
 SPELLED_OUT = [
     (r"\binvestigates?\b", CLUE),
     # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
@@ -306,6 +313,17 @@ SPELLED_OUT = [
         r"(?:this turn|for as long as|until)\b[^.\n]*",
         "draw a card",
     ),
+    # "Reveal cards from the top of your library until you reveal a creature
+    # card. Put that card into your hand" (Yuna's Whistle, Abundant Harvest)
+    # always gets you one, unlike a look at the top four. Not a land, which is
+    # a land drop, nor a card you name, which is a tutor (Demonic
+    # Consultation), nor in place of a draw (Abundance's "you may instead
+    # choose land or nonland and reveal").
+    (
+        REVEAL_UNTIL.format("an? (?!(?:[^.\\n]* )?(?:land|name)\\b)"),
+        "draw a card",
+    ),
+    (REVEAL_UNTIL.format("(two|three|four|x) "), r"draw \1 cards"),
     # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
     # library. You may play that card this turn", impulse draw for later.
     (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),

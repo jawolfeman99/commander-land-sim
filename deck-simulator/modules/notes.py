@@ -439,6 +439,14 @@ MAY_FIND_CARD = re.compile(
     r"[^\n]*?\binto your hand\b",
     re.I,
 )
+# "Choose a card name. ... reveal cards from the top of your library until you
+# reveal a card with the chosen name. Put that card into your hand" (Demonic
+# Consultation): the card you want, as from Demonic Tutor.
+FINDS_NAMED = re.compile(
+    r"\buntil you reveal (a card) with (?:the chosen|that) name\b"
+    r"[^\n]*?\bput that card into your hand\b",
+    re.I,
+)
 
 
 # "Search your library for an artifact card, reveal it, put it into your hand"
@@ -467,6 +475,8 @@ def _finds_card(card: Card, kind: str) -> str:
         # With no opponents, Land Tax finds nothing in the sims either.
         if found and "opponent" not in stages.condition(sentence):
             return f"finds you {found[1]}{UNPLAYED}"
+    if found := FINDS_NAMED.search(text):
+        return f"finds you {found[1]}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text):
         return f"may find you {found[1]}{UNPLAYED}"
     return ""
@@ -494,7 +504,8 @@ def _draw_note(card: Card, kind: str) -> Note:
         when = "with luck"
     else:
         when = _condition(
-            card, lambda says: draw_cards.you_draw(says.lower())
+            card,
+            lambda says: draw_cards.you_draw(cardtext.spell_out(says.lower())),
         ) or pays_to_draw(text, "more")
     note = _price_note(_cost_as(card, kind), kind)
     return _only_when(note, kind, "draws", when)
