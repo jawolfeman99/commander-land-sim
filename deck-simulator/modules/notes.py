@@ -1078,9 +1078,11 @@ CARD_BACK_LATER = re.compile(
     r"\benchant creature card in a graveyard"
     r"|\bcreature (?:or planeswalker )?cards? (?:from|in) [^.]*\bgraveyards?\b"
     r"(?s:.)*\bputs? (?:all|those|that) cards?\b[^.]* onto the battlefield"
+    # Whatever it asks for in between: Victimize's "Sacrifice a creature. If
+    # you do, return the chosen cards to the battlefield tapped".
     r"|\bchooses? [^.\n]*\bcards? in [^.\n]*\bgraveyards?\b[^.\n]*\."
-    r"[^.\n]*\breturns? (?:it|them|(?:that|the \w+) card|those cards) to the "
-    r"battlefield"
+    r"[^\n]*\breturns? (?:it|them|(?:that|the \w+) cards?|those cards)"
+    r"(?: from your graveyard| and [^.\n]*)? to the battlefield"
 )
 # What only brings back small cards (Sun Titan) saves you little mana, and
 # Jailbreak's goes to an opponent. Nor is it about a card that brings back

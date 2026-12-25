@@ -1306,6 +1306,16 @@ NOTE_CASES = [
         "with this enchantment and put it onto the battlefield tapped.",
         "finds lands in a way the sims don't play",
     ),
+    # Victimize had no note: it sacrifices a creature in between.
+    (
+        "Victimizer",
+        "Sorcery",
+        3,
+        "Choose two target creature cards in your graveyard. Sacrifice a "
+        "creature. If you do, return the chosen cards to the battlefield "
+        "tapped.",
+        "brings cards back from the graveyard",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",
