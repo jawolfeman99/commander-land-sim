@@ -1256,6 +1256,10 @@ FREE_SPELLS = re.compile(
     r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
     r"|\bspells? [^.]*\b(?:may|can) be cast without paying\b"
     r"|\byou may pay \{0\} rather than pay the mana cost for\b"
+    # A card of yours that becomes plotted is cast later for nothing (Kellan
+    # Joins Up, Lilah, Undefeated Slickshot).
+    r"|\bexile (?:a nonland card|that spell) [^.]*\. if you do, it becomes "
+    r"plotted\b"
     # You're one of "each player" (Hypergenesis, Show and Tell).
     r"|\beach player (?:may )?puts? [^.]*\b(?:creature|permanent)\b[^.]*"
     r"\bcards? from their hand onto the battlefield"

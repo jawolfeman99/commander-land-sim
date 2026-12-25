@@ -1268,6 +1268,15 @@ NOTE_CASES = [
         "cost is equal to its mana cost.",
         "can play cards from your graveyard",
     ),
+    # A plotted card is free later (Kellan Joins Up).
+    (
+        "Plotting Along",
+        "Enchantment",
+        3,
+        "When this enchantment enters, you may exile a nonland card with mana "
+        "value 3 or less from your hand. If you do, it becomes plotted.",
+        "can get cards into play for free",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",
