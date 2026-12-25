@@ -361,6 +361,57 @@ SPELLED_OUT = [
         r"you may play the exiled card this turn\b",
         r"put two of them into your hand, \1exile none",
     ),
+    # Cards of your library put into your hand in other words. One pile of
+    # Fact or Fiction's five is about two cards, whether you take it or an
+    # opponent gives you "that pile" (Steam Augury). Not cards from your
+    # graveyard (Split the Spoils).
+    (
+        r"\b(?:(?:target opponent|they) )?(?:reveal|looks? at|exile) the top "
+        r"[^\n]*?\bcards of your library\b"
+        r"[^\n]*?\bput (?:one|that) pile into your hand\b",
+        "draw two cards",
+    ),
+    # Karn, Scion of Urza and Ashiok, Wicked Manipulator get one of two.
+    (
+        r"\b(?:reveal|look at) the top two cards of your library\. (?:an "
+        r"opponent chooses one of them\. put that card|exile one of them and "
+        r"put the other) into your hand\b",
+        "draw a card",
+    ),
+    # Murmurs from Beyond gets two of three, and Guided Passage any three.
+    (
+        r"\breveal the top three cards of your library\. an opponent chooses "
+        r"one of them\. put that card into your graveyard and the rest into "
+        r"your hand\b",
+        "draw two cards",
+    ),
+    (
+        r"\breveal the cards in your library\. an opponent chooses from among "
+        r"them an? [^.\n]*, an? [^.\n]*, and an? [^.\n]*\. you put the chosen "
+        r"cards into your hand\b",
+        "draw three cards",
+    ),
+    # Stargaze's X is yours to choose, and so is what Moonlight Bargain costs.
+    (
+        r"\blook at twice x cards from the top of your library\. put x cards "
+        r"from among them into your hand\b"
+        r"|\blook at the top \w+ cards of your library\. for each card, put "
+        r"that card into your graveyard unless you pay \d+ life\. then put "
+        r"the rest into your hand\b",
+        "draw x cards",
+    ),
+    # Itazura, Lingering Wick, after an opponent casts one of three.
+    (
+        r"\byou put a card from among them that wasn't cast this way into "
+        r"your hand\b",
+        "draw a card",
+    ),
+    # Demonlord Belzenlok.
+    (
+        r"\bexile cards from the top of your library until you exile a "
+        r"nonland card, then put that card into your hand\b",
+        "draw a card",
+    ),
     # "Draw half X cards" (Hydroid Krasis): X is yours to choose.
     (r"\bdraw half x cards\b", "draw x cards"),
     # Exerting happens each time it attacks (Watchful Naga, Anep).

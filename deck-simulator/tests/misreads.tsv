@@ -63,6 +63,7 @@ Armed with Proof	mentions card draw
 Arms Race	tagged: puts cards into play	
 Arni, Humble Scribe	mentions card draw; tagged: draws again and again	
 Arrester's Admonition	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Ashiok, Wicked Manipulator	counts as drawing every turn, not tagged	
 Ashling, Rekindled // Ashling, Rimebound	mentions card draw; tagged: draws again and again; tagged: ramp	
 Assassin Gauntlet	mentions card draw; tagged: draws again and again	
 Assassin's Ink	mentions free or cheaper spells	
@@ -72,6 +73,7 @@ Astrologian's Planisphere	mentions card draw	It watches for cards drawn; it does
 Atlantean Cavalry	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Atlantean Skirmisher	tagged: draws again and again	
 Atreus, Impulsive Son	mentions card draw; tagged: draws again and again	
+Atris, Oracle of Half-Truths	counts as card draw, not tagged	
 Attunement	mentions card draw; tagged: draws again and again	
 Audacious Swap	mentions a land put into play; mentions free or cheaper spells	
 Audacity	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -587,6 +589,7 @@ Grixis Battlemage	mentions card draw; tagged: draws again and again
 Grothama, All-Devouring	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Grow Extra Arms	mentions free or cheaper spells	
 Guidance Failure	mentions free or cheaper spells	
+Guided Passage	counts as card draw, not tagged	
 Guildsworn Prowler	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Gunner Conscript	mentions card draw	
 Gust of Wind	mentions card draw; mentions free or cheaper spells	
@@ -716,7 +719,7 @@ Irencrag Pyromancer	mentions card draw	It watches for cards drawn; it doesn't dr
 Iron Man, Armored Avenger	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Irreverent Gremlin	mentions card draw; tagged: draws again and again	
 Island Sanctuary	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
-Itazura, Lingering Wick	mentions exiling cards you may play; mentions free or cheaper spells	
+Itazura, Lingering Wick	counts as drawing every turn, not tagged	
 Ithilien Kingfisher	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Ivora, Insatiable Heir	tagged: draws again and again	
 Ivory Gargoyle	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -764,6 +767,7 @@ Kamiz, Obscura Oculus	tagged: draws again and again
 Kang Dynasty	mentions card draw	
 Kang, Temporal Tyrant	mentions card draw; tagged: draws again and again	
 Kappa Tech-Wrecker	tagged: puts cards into play	
+Karn, Scion of Urza	counts as drawing every turn, not tagged	
 Katara, Seeking Revenge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Kayla's Music Box	mentions playing cards from elsewhere	
 Kederekt Parasite	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1415,6 +1419,7 @@ Spellbook Seeker // Careful Study	mentions card draw	It draws, then discards or 
 Spellbound Dragon	mentions card draw; tagged: draws again and again	
 Spellgorger Barbarian	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Spellshift	mentions free or cheaper spells	
+Sphinx of Clear Skies	counts as drawing every turn, not tagged	
 Sphinx of False Conclusions	mentions card draw; tagged: draws again and again	
 Sphinx of the Chimes	mentions card draw; tagged: draws again and again	
 Sphinx's Tutelage	mentions card draw; tagged: draws again and again	
@@ -1533,6 +1538,7 @@ Tezzeret, Master of Metal	counts as drawing every turn, not tagged
 Thalakos Seer	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 The Ancient One	mentions card draw; tagged: draws again and again	
 The Astonishing Ant-Man	mentions card draw	It watches for cards drawn; it doesn't draw any.
+The Celestial Toymaker	counts as drawing every turn, not tagged	
 The Chase Is On	mentions card draw	
 The Clone Saga	mentions card draw	
 The Destined Thief	mentions card draw; tagged: draws again and again	
@@ -1634,6 +1640,7 @@ Undead Gladiator	tagged: draws again and again
 Underrealm Lich	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Underworld Dreams	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Uneasy Partings	mentions free or cheaper spells	
+Unesh, Criosphinx Sovereign	counts as drawing every turn, not tagged	
 Unfulfilled Desires	mentions card draw; tagged: draws again and again	
 Unhinge	mentions card draw	
 Unifying Theory	mentions card draw; tagged: draws again and again	

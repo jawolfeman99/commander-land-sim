@@ -1117,6 +1117,72 @@ CARD_CASES = [
         "Put that pile into your hand and the other into your graveyard.",
         "spell",
     ),
+    # Sphinx of Uthuun, Murmurs from Beyond, Guided Passage, Stargaze, Karn,
+    # Scion of Urza, Itazura, Lingering Wick and Demonlord Belzenlok.
+    (
+        "Pile Sphinx",
+        "Creature — Sphinx",
+        7,
+        "When this creature enters, reveal the top five cards of your "
+        "library. An opponent separates those cards into two piles. Put one"
+        " pile into your hand and the other into your graveyard.",
+        "value",
+    ),
+    (
+        "Murmurs",
+        "Instant",
+        3,
+        "Reveal the top three cards of your library. An opponent chooses "
+        "one of them. Put that card into your graveyard and the rest into "
+        "your hand.",
+        "draw2",
+    ),
+    (
+        "Guided Walk",
+        "Sorcery",
+        3,
+        "Reveal the cards in your library. An opponent chooses from among "
+        "them a creature card, a land card, and a noncreature, nonland "
+        "card. You put the chosen cards into your hand. Then shuffle.",
+        "draw3",
+    ),
+    (
+        "Star Watch",
+        "Sorcery",
+        3,
+        "Look at twice X cards from the top of your library. Put X cards "
+        "from among them into your hand and the rest into your graveyard. "
+        "You lose X life.",
+        "draw3",
+    ),
+    (
+        "Scion Walker",
+        "Legendary Planeswalker — Zed",
+        4,
+        "+1: Reveal the top two cards of your library. An opponent chooses "
+        "one of them. Put that card into your hand and exile the other with"
+        " a silver counter on it.",
+        "engine",
+    ),
+    (
+        "Lingering Flame",
+        "Creature — Spirit",
+        4,
+        "At the beginning of your upkeep, exile the top three cards of your"
+        " library. Each opponent may cast a spell from among those cards "
+        "without paying its mana cost. You put a card from among them that "
+        "wasn't cast this way into your hand.",
+        "engine",
+    ),
+    (
+        "Demonlord",
+        "Creature — Demon",
+        6,
+        "When this creature enters, exile cards from the top of your "
+        "library until you exile a nonland card, then put that card into "
+        "your hand.",
+        "value",
+    ),
     # One pile of five cards is about two (Fact or Fiction).
     (
         "Piles",
