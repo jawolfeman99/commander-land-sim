@@ -175,7 +175,7 @@ def _verdict(
         return advice.finding(
             advice.GOOD,
             f"Your land count ({lands}) works",
-            _none_better(details) + _room(details, stuck),
+            _none_better(details) + _room(details, rows),
         )
     count = abs(best - lands)
     one, many = card_changes.spells_of(cost)
@@ -218,7 +218,24 @@ def _none_better(details: Details) -> str:
     )
 
 
-def _room(details: Details, stuck: health.Comparison | None) -> str:
+def _stuck(
+    details: Details, rows: sim_rows.Rows, count: int
+) -> health.Comparison | None:
+    """Judges how often your deck is stuck on 2 lands with this many lands.
+
+    As the health check judges it, so a number just past green's limit isn't
+    healthy in one place and too high in another.
+
+    Returns:
+        None if that count wasn't played, or your deck wasn't played whole.
+    """
+    played = details["by_lands"].get(count)
+    return (
+        your_deck.vital_signs(rows, played).get("stuck_t4") if played else None
+    )
+
+
+def _room(details: Details, rows: sim_rows.Rows) -> str:
     """Says how many lands could go for something else, or why none can.
 
     A deck was told it could spare "a land or two" when one fewer got it stuck
@@ -226,25 +243,19 @@ def _room(details: Details, stuck: health.Comparison | None) -> str:
 
     Args:
         details: Your deck by land count.
-        stuck: How often it's stuck on 2 lands, if your deck was played whole.
+        rows: Each sim's row.
     """
-    lands, by_lands = details["lands"], details["by_lands"]
-
-    def stuck_with(count: int) -> bool:
-        """Tells whether this many lands gets it stuck too often."""
-        return (
-            stuck is not None
-            and count in by_lands
-            and by_lands[count]["stuck_t4"] > stuck.green_to
-        )
-
-    if stuck and stuck_with(lands - 1):
-        share = stuck.show(by_lands[lands - 1]["stuck_t4"])
+    lands = details["lands"]
+    one_fewer, two_fewer = (
+        _stuck(details, rows, lands - fewer) for fewer in (1, 2)
+    )
+    if one_fewer and one_fewer.off:
         return (
             f" Don't go lower, though: with {lands - 1} you'd be stuck on 2 "
-            f"lands on turn 4 in {share} of games, more than is healthy."
+            f"lands on turn 4 in {one_fewer.yours.text} of games, more than "
+            "is healthy."
         )
-    spare = "a land" if stuck_with(lands - 2) else "a land or two"
+    spare = "a land" if two_fewer and two_fewer.off else "a land or two"
     return (
         f" So there's room to swap {spare} for something your deck needs "
         "more, if the plan finds one."
@@ -274,8 +285,10 @@ def _too_few(
     enough = min(
         (
             count
-            for count, played in by_lands.items()
-            if count > lands and played["stuck_t4"] <= stuck.green_to
+            for count in by_lands
+            if count > lands
+            and (then := _stuck(details, rows, count))
+            and not then.off
         ),
         default=max(by_lands),
     )

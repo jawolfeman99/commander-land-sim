@@ -236,19 +236,24 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
 
 
 def vital_signs(
-    rows: sim_rows.Rows,
+    rows: sim_rows.Rows, changed: sim_rows.GameStats | None = None
 ) -> dict[health.SignKey, health.Comparison]:
     """Returns your deck's vital signs, or none if it wasn't played whole.
 
     The top of the report and every topic that touches on one read it here,
     so they can't say different things about it. The plan plays the same
     games, so its numbers do when it's asked on its own.
+
+    Args:
+        rows: Each sim's row.
+        changed: How your deck plays after a change, for its signs then.
     """
     played = _played(rows)
     if not played:
         return {}
     yours, benchmark = played
-    return {seen.sign.key: seen for seen in health.compare([yours], benchmark)}
+    signs = health.compare([changed or yours], benchmark)
+    return {seen.sign.key: seen for seen in signs}
 
 
 def _played(

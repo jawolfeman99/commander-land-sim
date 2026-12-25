@@ -406,6 +406,20 @@ def plan_row(worth: float) -> sim_rows.Row:
     )
 
 
+def _one_run(sweep: sim_rows.Row) -> sim_rows.Row:
+    """Returns the land counts' row without its batches.
+
+    A made-up deck beside it has none to compare them with.
+    """
+    by_lands = {
+        lands: stats | {"by_batch": {}}
+        for lands, stats in sweep["details"]["by_lands"].items()
+    }
+    details = sweep["details"] | {"by_lands": by_lands}
+    alone: sim_rows.Row = sweep | {"details": details}
+    return alone
+
+
 def plan_rows(played: list[sim_rows.Row], worth: float) -> list[sim_rows.Row]:
     """Returns the played rows with plan_row's plan, and the deck it's for."""
     planned = plan_row(worth)
@@ -421,6 +435,8 @@ def plan_rows(played: list[sim_rows.Row], worth: float) -> list[sim_rows.Row]:
         if row["folder"] == "plan"
         else row | {"details": whole}
         if row["folder"] == "your-deck"
+        else _one_run(row)
+        if row["folder"] == "land-sweep"
         else row
         for row in played
     ]
@@ -575,6 +591,7 @@ def check_report() -> int:
     checks += _spare_lands()
     checks += _other_plans()
     checks += _small_shortfall()
+    checks += _within_luck()
     checks += _enough_lands()
     checks += _commander_note(played)
     checks += _partner_words()
@@ -1127,12 +1144,7 @@ def _with_off(played: list[sim_rows.Row], *off: str) -> sim_rows.Rows:
     off_rows = {"your-deck": rows["your-deck"] | {"details": played_whole}}
     # The same games by land count, which are compared with these.
     if sweep := rows.get("land-sweep"):
-        by_lands = {
-            lands: stats | {"by_batch": {}}
-            for lands, stats in sweep["details"]["by_lands"].items()
-        }
-        swept = sweep["details"] | {"by_lands": by_lands}
-        off_rows["land-sweep"] = sweep | {"details": swept}
+        off_rows["land-sweep"] = _one_run(sweep)
     return rows | off_rows
 
 
@@ -1572,6 +1584,38 @@ def _spare_lands() -> list[tuple[str, bool]]:
     return checks
 
 
+def _within_luck() -> list[tuple[str, bool]]:
+    """Checks a land count just past green by luck isn't called unhealthy.
+
+    A Sonic deck of 37 lands was told not to play 36, stuck in 3.7% of games,
+    beside a plan that showed the same 3.7% as healthy.
+    """
+    checks = []
+    for shares in ((0.037, 0.037), (0.017, 0.057)):
+        by_lands = {
+            lands: support.game_stats(0.016) | {"by_batch": {"stuck_t4": each}}
+            for lands, each in ((36, [*shares]), (37, [0.033, 0.033]))
+        }
+        by_lands[36]["stuck_t4"] = 0.037
+        typical = support.game_stats(0.016) | {
+            "by_batch": {"stuck_t4": [0.016, 0.016]}
+        }
+        whole = {"yours": by_lands[37], "typical": typical, "typical_deck": {}}
+        details = {"lands": 37, "best": 37, "cost": 2, "by_lands": by_lands}
+        rows = [sim_row("your-deck", whole), sim_row("land-sweep", details)]
+        verdict = questions.QUESTIONS["land-sweep"].verdict_in(
+            {row["folder"]: row for row in rows}
+        )
+        assert verdict is not None
+        checks.append(
+            (
+                f"36 lands stuck in {shares} of games: {verdict['text']}",
+                ("Don't go lower" in verdict["text"]) == (len({*shares}) == 1),
+            )
+        )
+    return checks
+
+
 def _out_of_cards(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     """Checks a deck that runs out of cards gets one piece of advice.
 
@@ -1600,7 +1644,7 @@ def _land_count(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     details = {"lands": 38, "best": 38, "cost": 2, "by_lands": by_lands}
     rows = [
         row if row["folder"] != "land-sweep" else sim_row("land-sweep", details)
-        for row in played
+        for row in _with_off(played).values()
     ]
     verdict = questions.QUESTIONS["land-sweep"].verdict_in(
         {row["folder"]: row for row in rows if row["folder"] == "land-sweep"}
