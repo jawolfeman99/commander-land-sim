@@ -2,6 +2,7 @@ all_cards_finds	Arbor Elf	makes mana by untapping lands, played as a plain spell
 all_cards_finds	Beamsaw Prospector	makes Lander tokens (a land later), played as a plain spell
 all_cards_finds	Cavalier of Thorns	finds lands in a way the sims don't play, played as a plain spell
 all_cards_finds	Collective Unconscious	costs 6, played as a 4-mana spell that draws three
+all_cards_finds	Dream Pillager	costs 7, played as a 3-mana card that draws an extra card every turn
 all_cards_finds	Ether	makes mana in a way the sims don't play, played as a plain spell
 all_cards_finds	Karametra's Acolyte	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 all_cards_finds	Planar Engineering	costs 4, played as a 3-mana spell that finds two lands

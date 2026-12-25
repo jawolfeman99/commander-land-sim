@@ -46,6 +46,44 @@ CARD_CASES = [
         "Stock Take in your graveyard.",
         "cantrip",
     ),
+    # Exiling cards you may play is drawing them, however it says how many
+    # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
+    # player's library isn't yours to draw from.
+    (
+        "Key Lemur",
+        "Creature",
+        4,
+        "At the beginning of your upkeep, exile the top X cards of your "
+        "library, where X is the number of card types among other nonland "
+        "permanents you control. You may play those cards this turn.",
+        "engine",
+    ),
+    (
+        "Dream Raider",
+        "Creature",
+        7,
+        "Whenever this creature deals combat damage to a player, exile that "
+        "many cards from the top of your library. Until end of turn, you may "
+        "cast spells from among those exiled cards.",
+        "engine",
+    ),
+    (
+        "Last Words",
+        "Instant",
+        3,
+        "Exile a number of cards from the top of your library equal to the "
+        "number of creatures you control. You may play those cards this turn.",
+        "draw3",
+    ),
+    (
+        "Dream Thief",
+        "Creature",
+        7,
+        "Whenever this creature deals combat damage to a player, exile the "
+        "top X cards of that player's library, where X is this creature's "
+        "power. You may play those cards this turn.",
+        "spell",
+    ),
     # Restorative Technique is Rampant Growth for a player you choose.
     (
         "Restoring",

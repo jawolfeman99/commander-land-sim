@@ -385,31 +385,41 @@ SPELLED_OUT = [
 # your own library: "each opponent's library" is stealing, not drawing.
 # Also with a choice in between (Jaya, Fiery Negotiator: "Exile the top two
 # cards of your library. Choose one of them. You may play that card this
-# turn"), a count from the game (Dream Pillager: "exile that many cards"), or
-# something else it does first (Daredevil, Man Without Fear: "If that card is a
-# Hero card, Daredevil gets +2/+1 until end of turn"). Not one you
-# may play only if it's of a type (Hidetsugu and Kairi).
+# turn"), a count from the game (Dream Pillager: "exile that many cards from
+# the top of your library"; Witch-king, Sky Scourge: "exile the top X cards of
+# your library, where X is their total power"), or something else it does first
+# (Daredevil, Man Without Fear: "If that card is a Hero card, Daredevil gets
+# +2/+1 until end of turn"). Not one you may play only if it's of a type
+# (Hidetsugu and Kairi).
 IMPULSE = re.compile(
-    r"\bexile the top (card|(that many|" + COUNT + r") cards) of your library"
-    r"(?: face down)?\.\s*(choose one(?: of them)?\.\s*)?"
+    r"\bexile (?:the top (?:(?P<single>card)|(?P<count>that many|"
+    + COUNT
+    + r") cards) of your library"
+    r"|(?P<many>that many) cards from the top of your library"
+    r"|(?:a number of )?cards from the top of your library"
+    r"(?P<equal> equal to [^.]*))"
+    r"(?: face down)?(?P<where>, where x is [^.]*)?\.\s*"
+    r"(?P<choice>choose one(?: of them)?\.\s*)?"
     r"(?:(?![^.]*\byou may\b)[^.]*\.\s*(?=you may\b|until\b))?"
     r"[^.]*?\byou may (?:look at and )?(?:play|cast) "
-    r"(one of (?:them|those cards)|that card|those cards|them|it|"
-    r"cards exiled this way)[^.]*"
+    r"(?:(?P<one>one of (?:them|those cards))|up to (?P<few>"
+    + COUNT
+    + r") of (?:them|those cards)|that card|those cards|them|it|"
+    r"cards exiled this way|"
+    r"spells from among (?:those|the) (?:exiled )?cards)[^.]*"
 )
 
 
 def impulse_as_draw(match: re.Match[str]) -> str:
     """Rewrites one IMPULSE match as the draw it amounts to."""
-    if (
-        match.group(1) == "card"
-        or match.group(3)
-        or match.group(4).startswith("one of")
-    ):
+    if match["single"] or match["choice"] or match["one"]:
         return "draw a card"
-    if match.group(2) == "that many":
-        return "draw that many cards"
-    return f"draw {match.group(2)} cards"
+    if match["equal"]:
+        return f"draw cards{match['equal']}"
+    if match["few"]:
+        return f"draw {match['few']} cards"
+    count = match["count"] or match["many"]
+    return f"draw {count} cards{match['where'] or ''}"
 
 
 def spell_out(text: str) -> str:

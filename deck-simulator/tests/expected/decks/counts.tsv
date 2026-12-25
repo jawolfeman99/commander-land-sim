@@ -3,10 +3,10 @@ all_cards_finds	cards	20
 all_cards_finds	colorless	{"draw": 1.0, "ramp": 1.0, "spell": 1.0}
 all_cards_finds	commander	4
 all_cards_finds	cult	1
-all_cards_finds	curve	{"1": 3, "2": 3, "3": 4, "4": 3, "5": 1, "7": 1}
-all_cards_finds	draw	3
+all_cards_finds	curve	{"1": 3, "2": 3, "3": 4, "4": 3, "5": 1}
+all_cards_finds	draw	4
 all_cards_finds	draw3	1
-all_cards_finds	engine	2
+all_cards_finds	engine	3
 all_cards_finds	pips	1
 all_cards_finds	ramp	2
 all_cards_finds	rocks	1
