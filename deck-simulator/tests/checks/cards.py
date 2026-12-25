@@ -2418,6 +2418,30 @@ COUNT_CASES = [
 ]
 # What a draw engine says, and what the report says its draw depends on.
 GUESS_CASES = [
+    # Professional Face-Breaker's Treasure comes from combat; one that also
+    # makes them without it doesn't depend on it.
+    (
+        "Whenever one or more creatures you control deal combat damage to a "
+        "player, create a Treasure token.\nSacrifice a Treasure: Draw a card.",
+        "combat",
+    ),
+    (
+        "Whenever Engine, Prince of Tests attacks, create a Food token.\n"
+        "Sacrifice two Foods: Draw a card.",
+        "combat",
+    ),
+    (
+        "Whenever this creature attacks, create a Treasure token.\nAt the "
+        "beginning of your upkeep, create a Treasure token.\nSacrifice a "
+        "Treasure: Draw a card.",
+        "",
+    ),
+    # Toxrill, the Corrosive.
+    (
+        "Whenever a creature you don't control dies, create a 1/1 black Slug "
+        "creature token.\n{U}{B}, Sacrifice a Slug: Draw a card.",
+        "your opponents",
+    ),
     (
         "Whenever a creature you control deals combat damage to a player, "
         "draw a card.",

@@ -190,6 +190,7 @@ _UNSEEN = {
     ),
     "your opponents": re.compile(
         r"\bopponents?\b|\banother player\b|\benchanted player\b"
+        r"|\byou don't control\b"
         # "If you control the artifact with the greatest mana value" (Padeem):
         # of all artifacts, theirs too.
         r"|\bwith the greatest\b"
@@ -439,15 +440,23 @@ def _draws(text: str) -> bool:
     )
 
 
+def _unnamed(card: scryfall.Card, ability: str) -> str:
+    """Returns a card's ability with "this card" for its name.
+
+    "Whenever Gregor, Shrewd Magistrate deals": a comma that ends nothing.
+    """
+    for name in card["name"].split(" // "):
+        ability = ability.replace(name, "this card")
+    return ability
+
+
 def _draw_part(card: scryfall.Card, ability: str) -> str:
     """Returns the part of a card's ability that draws cards, or "".
 
     Its first line, and the choices under it that draw: Hollowmurk Siege's
     Sultai draws for counters, whatever its Abzan does in combat.
     """
-    # "Whenever Gregor, Shrewd Magistrate deals": a comma that ends nothing.
-    for name in card["name"].split(" // "):
-        ability = ability.replace(name, "this card")
+    ability = _unnamed(card, ability)
     # Which one you get is luck, so the others matter too (Cult of Skaro).
     if "at random" in ability and _draws(ability):
         return ability
@@ -500,6 +509,37 @@ def _unseen_in(ability: str) -> list[str]:
     return found_in[:1] + [_LUCK] * by_luck
 
 
+# "Sacrifice a Treasure: Draw a card" (Professional Face-Breaker).
+_USES_UP = re.compile(
+    rf"^[^:\n]*\b[Ss]acrifice (?:{cardtext.COUNT}|another) ([\w'-]+?)s?\b"
+    r"[^:\n]*:"
+)
+
+
+def _waits_for(card: scryfall.Card, draws: str) -> list[str]:
+    """Names what a card's draw depends on that no sim plays.
+
+    A draw that uses up tokens the card makes depends on what they do:
+    Professional Face-Breaker's Treasure comes from combat damage.
+
+    Args:
+        card: The card.
+        draws: The part of one of its abilities that draws (_draw_part).
+    """
+    waits = _unseen_in(draws)
+    used = _USES_UP.search(draws)
+    if waits or not used:
+        return waits
+    makes = re.compile(rf"\bcreate [^.\n]*\b{used[1]} [^.\n]*\btoken", re.I)
+    made_by = [
+        _unseen_in(_unnamed(card, ability))
+        for ability in cardtext.abilities(card["oracle_text"])
+        if makes.search(ability)
+    ]
+    # One that makes them whatever happens is enough.
+    return made_by[0] if made_by and all(made_by) else []
+
+
 def unseen(card: scryfall.Card) -> str:
     """Names what a draw engine waits for that no sim plays.
 
@@ -507,13 +547,13 @@ def unseen(card: scryfall.Card) -> str:
         "combat", "your opponents and life totals" or the like; "" if it also
         draws without them.
     """
-    _, left = _sorted_without(card, lambda each: bool(_unseen_in(each)))
+    _, left = _sorted_without(card, lambda each: bool(_waits_for(card, each)))
     if left["kind"] == "engine":
         return ""
     waits = [
         name
         for ability in cardtext.abilities(card["oracle_text"])
-        for name in _unseen_in(_draw_part(card, ability))
+        for name in _waits_for(card, _draw_part(card, ability))
     ]
     return " and ".join(name for name in (*_UNSEEN, _LUCK) if name in waits)
 

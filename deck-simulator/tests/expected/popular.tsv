@@ -1457,7 +1457,7 @@ Prismatic Geoscope	spell	makes mana in a way the sims don't play, played as a pl
 Prismatic Lens	rock			
 Prismatic Vista	land fetch			WUBRG
 Pristine Talisman	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Professional Face-Breaker	engine	makes Treasure, played as card draw only		
+Professional Face-Breaker	engine	makes Treasure, played as card draw only			combat
 Professor Dellian Fel	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Progenitor's Icon	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Progenitus	spell		commander	
@@ -1639,7 +1639,7 @@ Savage Ventmaw	spell	makes mana in a way the sims don't play, played as a plain 
 Savai Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Savai Triome	land tapped			WBR
 Savannah	land			WG
-Savvy Hunter	engine			
+Savvy Hunter	engine				combat
 Scabland	land tapped			WR
 Scalding Tarn	land fetch			UR
 Scapeshift	spell	finds lands in a way the sims don't play, played as a plain spell		
@@ -2112,7 +2112,7 @@ Torbran, Thane of Red Fell	spell		commander
 Toski, Bearer of Secrets	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
 Tournament Grounds	land			WBR
 Tower of the Magistrate	land			C
-Toxrill, the Corrosive	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander	
+Toxrill, the Corrosive	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Training Center	land			UR
 Training Compound	land			RG
 Tramway Station	land tapped			BR

@@ -236,9 +236,10 @@ when you're ahead of them (Padeem, Consul of Innovation) or when luck is with yo
 card on top (Domri Rade). Others need a creature of yours to die or be sacrificed (Skullclamp; Krav, the Unredeemed), or
 something done twice in a turn (Alphinaud Leveilleur's second spell). An opponent may get to choose (Combustible
 Gearhulk), or counters set how many you draw (Cosima, God of the Voyage). No sim plays that, so each still counts as an
-extra card every turn, and the report lists them as a guess. So is a card that draws for each of something (Shamanic
-Revelation's creatures, Duskana, the Rage Mother's 2/2s): it counts as three cards, or as one if it's a creature. If one hardly ever draws in your games, check the deck again
-with `--as "Coastal Piracy=spell"`. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer,
+extra card every turn, and the report lists them as a guess. So is one that draws by using up tokens you only get that
+way (Professional Face-Breaker's Treasure). So is a card that draws for each of something (Shamanic Revelation's
+creatures, Duskana, the Rage Mother's 2/2s): it counts as three cards, or as one if it's a creature. If one hardly ever draws in your games, check the deck
+again with `--as "Coastal Piracy=spell"`. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer,
 Wandering Gambler).
 
 When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and
