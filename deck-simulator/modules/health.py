@@ -28,7 +28,7 @@ Typical use:
 """
 
 import dataclasses
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Literal, NamedTuple
 
 from modules import batch_math, sim_cards, sim_rows
@@ -64,6 +64,13 @@ SignKey = Literal[
 ]
 
 
+# A part of the deck that advice adds to or cuts from: spells of one cost by
+# that cost, and those from card_changes.PRICEY up as "big".
+Part = Literal["lands", "ramp", "draw", "big"] | int
+# How many cards of each part a change adds, or cuts (below 0).
+Moves = Mapping[Part, int]
+
+
 class Remedy(NamedTuple):
     """Something that usually helps a vital sign that's off.
 
@@ -71,10 +78,24 @@ class Remedy(NamedTuple):
         words: What to do: "more card draw".
         against: The signs that ask for the opposite when they're off, so it
             isn't said then: no "fewer lands" to a deck stuck on two.
+        parts: The parts of the deck it changes, or none if swapping a card
+            for its like is enough.
+        more: Whether it adds to them.
     """
 
     words: str
     against: tuple[SignKey, ...] = ()
+    parts: tuple[Part, ...] = ()
+    more: bool = True
+
+    def undone_by(self, moves: Moves) -> bool:
+        """Says whether a change does the opposite of this."""
+        change = sum(moves.get(part, 0) for part in self.parts)
+        return change < 0 if self.more else change > 0
+
+
+# What helps a sign when the plan does the opposite of all that usually does.
+SEE_PLAN = "the change under What to change, which the sims played"
 
 
 def _either(remedies: Sequence[Remedy]) -> str:
@@ -148,7 +169,7 @@ SIGNS = [
         percent=True,
         unit="",
         remedies=(
-            Remedy("more cheap spells (1-2 mana)"),
+            Remedy("more cheap spells (1-2 mana)", parts=(1, 2)),
             Remedy("fewer lands that enter tapped"),
         ),
     ),
@@ -167,8 +188,8 @@ SIGNS = [
         percent=True,
         unit="",
         remedies=(
-            Remedy("a land or two more"),
-            Remedy("cheap ramp", against=("wasted_t1_t8",)),
+            Remedy("a land or two more", parts=("lands",)),
+            Remedy("cheap ramp", against=("wasted_t1_t8",), parts=("ramp",)),
         ),
     ),
     Sign(
@@ -189,7 +210,8 @@ SIGNS = [
         remedies=(
             Remedy(
                 "more cheap ramp (Sol Ring, "
-                f"{sim_cards.CARDS['rock'].cost}-mana rocks)"
+                f"{sim_cards.CARDS['rock'].cost}-mana rocks)",
+                parts=("ramp",),
             ),
         ),
     ),
@@ -201,17 +223,20 @@ SIGNS = [
         healthy=0.05,
         watch=0.15,
         notice=0.03,
-        afford="cheaper spells, more lands or more ramp",
+        # Not more ramp: the ramp question plays your deck with less of it,
+        # and may find that you have too much.
+        afford="cheaper spells or more lands",
         strains="wasted_t1_t8",
         better="your hand runs out less often",
         worse="your hand runs out more often",
         percent=True,
         unit="",
         remedies=(
-            Remedy("more card draw"),
+            Remedy("more card draw", parts=("draw",)),
             Remedy(
                 "a few bigger spells in place of cheap ones",
                 against=("idle_t2_t4",),
+                parts=("big",),
             ),
         ),
     ),
@@ -224,7 +249,7 @@ SIGNS = [
         healthy=1.0,
         watch=2.5,
         notice=0.3,
-        # More lands or ramp empty your hand too, so "Cards to play" says if
+        # More lands empty your hand too, so "Cards to play" says if
         # you can afford them.
         afford="",
         strains=None,
@@ -233,10 +258,22 @@ SIGNS = [
         percent=False,
         unit="mana",
         remedies=(
-            Remedy("more card draw"),
-            Remedy("a few bigger spells", against=("idle_t2_t4",)),
-            Remedy("fewer lands", against=("stuck_t4", "cmdr_turn")),
-            Remedy("less ramp", against=("cmdr_turn",)),
+            Remedy("more card draw", parts=("draw",)),
+            Remedy(
+                "a few bigger spells", against=("idle_t2_t4",), parts=("big",)
+            ),
+            Remedy(
+                "fewer lands",
+                against=("stuck_t4", "cmdr_turn"),
+                parts=("lands",),
+                more=False,
+            ),
+            Remedy(
+                "less ramp",
+                against=("cmdr_turn",),
+                parts=("ramp",),
+                more=False,
+            ),
         ),
     ),
 ]
@@ -354,8 +391,8 @@ class Comparison:
         green_to: The highest number that's still healthy.
         red_past: The highest number that only needs a look.
         extra: How many more decimals than usual its numbers have.
-        fix: What usually helps, if it's off: none that would make worse
-            another sign that's off too.
+        remedies: What usually helps, if it's off: none that would make
+            worse another sign that's off too, or that the plan undoes.
     """
 
     sign: Sign
@@ -364,7 +401,14 @@ class Comparison:
     green_to: float
     red_past: float
     extra: int
-    fix: str = ""
+    remedies: tuple[Remedy, ...] = ()
+
+    @property
+    def fix(self) -> str:
+        """What usually helps, in words, or "" if it's healthy."""
+        if not self.off:
+            return ""
+        return _either(self.remedies) or SEE_PLAN
 
     @property
     def yours(self) -> Reading:
@@ -394,7 +438,9 @@ class Comparison:
 
 
 def compare(
-    decks: Sequence[sim_rows.GameStats], benchmark: sim_rows.GameStats
+    decks: Sequence[sim_rows.GameStats],
+    benchmark: sim_rows.GameStats,
+    planned: Moves | None = None,
 ) -> list[Comparison]:
     """Judges every vital sign of some decks against the benchmark deck's.
 
@@ -404,18 +450,18 @@ def compare(
     Args:
         decks: How each deck plays, yours first.
         benchmark: How the benchmark deck plays.
+        planned: What the plan changes, so no sign asks for the opposite.
     """
     signs = [_compare(sign, decks, benchmark) for sign in SIGNS]
     off = {seen.sign.key for seen in signs if seen.off}
     return [
         dataclasses.replace(
             seen,
-            fix=_either(
-                [
-                    remedy
-                    for remedy in seen.sign.remedies
-                    if off.isdisjoint(remedy.against)
-                ]
+            remedies=tuple(
+                remedy
+                for remedy in seen.sign.remedies
+                if off.isdisjoint(remedy.against)
+                and not remedy.undone_by(planned or {})
             ),
         )
         if seen.off

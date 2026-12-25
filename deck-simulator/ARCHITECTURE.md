@@ -207,7 +207,9 @@ nobody has read yet; no deck is needed. For each, fix the rule, or write in `tes
 right. A popular card can't be left out: `check.py misreads` fails until it has a reason.
 
 **A report contradicts itself.** Add the mistake to `PROBLEMS` in `tests/made_up_decks.py`, which then looks for it in
-every made-up deck, and see it fail before you fix it.
+every made-up deck, and see it fail before you fix it. `conflicting_advice` there already compares every piece of
+advice in a report with every other, reading each by the words in `ASKS`: advice worded in a new way needs its words
+there. Advice that may go against the plan or a vital sign adds `plan.other_way`, which says so when it does.
 
 **A new set brings a new keyword or token.** `python tests/new_keywords.py --download` lists the ones the sorter
 doesn't know and that matter to the sims, each with a card that explains it. Each takes one line in `KEYWORDS` in

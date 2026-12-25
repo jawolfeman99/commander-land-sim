@@ -7,6 +7,7 @@ many adds a little luck to it, so a gain inside its margin of error isn't one
 to act on.
 """
 
+import collections
 from typing import TypedDict
 
 from modules import (
@@ -14,12 +15,14 @@ from modules import (
     card_changes,
     charts,
     deck_results,
+    health,
     question,
     sim_rows,
     sim_run,
     sim_tables,
     whole_deck,
 )
+from modules.questions import land_sweep, plan
 
 # What can come in, and what the answer calls it.
 ADDS: list[tuple[str, card_changes.AddKind]] = [
@@ -38,8 +41,21 @@ SMALLEST_GAIN = 0.05
 SHOWN_SWAPS = 8
 
 
-class Swap(TypedDict):
-    """One card swap: what it is, and the mana it gains by turns 8 and 12."""
+class _Step(TypedDict, total=False):
+    """What results saved before December 2026 leave out."""
+
+    step: card_changes.Step
+
+
+class Swap(_Step):
+    """One card swap: what it is, and the mana it gains by turns 8 and 12.
+
+    Attributes:
+        swap: What it is, in words.
+        step: The change itself.
+        t8: The mana it gains by turn 8.
+        t12: The mana it gains by turn 12.
+    """
 
     swap: str
     t8: float
@@ -99,9 +115,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
                 continue
             if not card_changes.fits_colors(add, run.deck):
                 continue
-            changes = card_changes.changes(
-                run, sim, [{"cut": cut, "add": add, "count": 1}]
-            )
+            step: card_changes.Step = {"cut": cut, "add": add, "count": 1}
+            changes = card_changes.changes(run, sim, [step])
             if changes is None:
                 continue
             result = whole_deck.play(run, sim, changes)
@@ -110,6 +125,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
                     result["spent_t1_t8"] - yours["spent_t1_t8"],
                     result["spent_t1_t12"] - yours["spent_t1_t12"],
                     f"cut {gone} for {new}",
+                    step,
                 )
             )
     gains.sort(key=lambda gain: -gain[0])
@@ -117,7 +133,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     if best:
         answer = "; ".join(
             f"{swap}: mana spent T1-8 {t8:+.1f}, T1-12 {t12:+.1f}"
-            for t8, t12, swap in best
+            for t8, t12, swap, _ in best
         ) + (
             f" (your deck: {yours['spent_t1_t8']:.1f} by turn 8; "
             f"{len(gains)} swaps tried)"
@@ -135,7 +151,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             yours=yours["spent_t1_t8"],
             smallest_gain=SMALLEST_GAIN,
             swaps=[
-                {"swap": swap, "t8": t8, "t12": t12} for t8, t12, swap in gains
+                {"swap": swap, "step": step, "t8": t8, "t12": t12}
+                for t8, t12, swap, step in gains
             ],
         ),
         question="What one card swap helps your deck most (mana spent by turn "
@@ -147,7 +164,6 @@ def _verdict(
     details: Details, margin: advice.Margin, rows: sim_rows.Rows
 ) -> advice.Finding:
     """The one card swap that helps most, if any clearly does."""
-    del rows
     swaps = details["swaps"]
     best = swaps[0] if swaps else None
     if (
@@ -164,14 +180,48 @@ def _verdict(
             "changing a card for. That's one card at a time: changing "
             "several at once can still help.",
         )
+    later = f"{abs(best['t12']):.1f} {'more' if best['t12'] >= 0 else 'less'}"
     return advice.finding(
         advice.TRY,
         f"Best single swap: {best['swap']}",
         f"It spends {best['t8']:.1f} more mana on spells by turn 8 and "
-        f"{best['t12']:.1f} more by turn 12. Picking the best of "
+        f"{later} by turn 12. Picking the best of "
         f"{len(swaps)} swaps adds a little luck, so treat a small gain as "
-        "a hint.",
+        "a hint." + _other_way(rows, _moves(best)),
     )
+
+
+def _other_way(
+    rows: sim_rows.Rows, asked: collections.Counter[health.Part]
+) -> str:
+    """Says what else in the report goes against the best swap, or "".
+
+    Both count the mana you spend, but the land count swaps lands for your
+    most common spells, and this may cut another.
+    """
+    if against := plan.other_way(rows, asked):
+        return against
+    change = card_changes.opposite(land_sweep.advised(rows), asked)
+    if not change:
+        return ""
+    return (
+        f" The advice on your land count {change} instead, for spells of "
+        "another cost. Make one change, then check the deck again."
+    )
+
+
+def _moves(swap: Swap) -> collections.Counter[health.Part]:
+    """Counts what a swap adds to each part of the deck, or cuts."""
+    step = swap.get("step")
+    return card_changes.moves([step] if step else [])
+
+
+def advised(rows: sim_rows.Rows) -> collections.Counter[health.Part]:
+    """Counts what the best swap changes, if it's worth making."""
+    details, verdict = QUESTION.details_in(rows), QUESTION.verdict_in(rows)
+    if not details or not verdict or verdict["status"] != advice.TRY:
+        return collections.Counter()
+    return _moves(details["swaps"][0])
 
 
 def _gain(value: float) -> str:

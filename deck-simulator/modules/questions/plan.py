@@ -14,6 +14,7 @@ A question's calls mustn't depend on their results (see sim_run), so it plays
 every plan and picks at the end.
 """
 
+import collections
 import html
 import itertools
 from typing import TypedDict
@@ -62,10 +63,6 @@ class Plan(TypedDict):
     cards: int
     shortfall: float
     result: sim_rows.GameStats
-
-
-# The cuts that take out a land.
-LAND_CUTS = ("land", "tapped")
 
 
 class Details(TypedDict):
@@ -290,64 +287,67 @@ def as_good(details: Details, best: Plan) -> list[Plan]:
     ]
 
 
-def lands_changed(steps: list[card_changes.Step]) -> int:
-    """Counts the lands a plan adds, or cuts (below 0)."""
-    return sum(
-        step["count"]
-        * ((step["add"] == "lands") - (step["cut"]["what"] in LAND_CUTS))
-        for step in steps
+def planned(rows: sim_rows.Rows) -> collections.Counter[health.Part]:
+    """Counts the cards the plan adds to each part of the deck, or cuts."""
+    best = recommended(rows)
+    return card_changes.moves(best["steps"] if best else [])
+
+
+def cuts_ramp(rows: sim_rows.Rows) -> str:
+    """Says that the plan cuts ramp all the same, or ""."""
+    cut = -planned(rows)["ramp"]
+    if cut <= 0:
+        return ""
+    return (
+        f" The plan still cuts {wording.plural(cut, 'ramp card')}, to help "
+        "another vital sign."
     )
 
 
-def _spells_changed(steps: list[card_changes.Step], cost: int) -> int:
-    """Counts the spells of one cost a plan adds, or cuts (below 0)."""
-    return sum(
-        step["count"]
-        * (
-            (card_changes.SPELL_COSTS.get(step["add"]) == cost)
-            - (step["cut"].get("cost") == cost)
-        )
-        for step in steps
-    )
-
-
-def other_way(rows: sim_rows.Rows, lands: int, cost: int) -> str:
-    """Says why a plan goes against an answer about your land count, or "".
+def other_way(rows: sim_rows.Rows, asked: health.Moves) -> str:
+    """Says why the plan or a vital sign goes against some advice, or "".
 
     Args:
         rows: Each sim's row; without the plan's, there's nothing to say.
-        lands: How many lands the answer adds, or cuts (below 0).
-        cost: What the spells it swaps them for cost.
+        asked: What the advice, which goes by the mana you spend, changes.
     """
-    best, details = recommended(rows), QUESTION.details_in(rows)
-    if not best or not details:
+    details = QUESTION.details_in(rows)
+    if not details:
         return ""
-    change, moved = lands_changed(best["steps"]), "lands"
-    clashes = change * lands < 0
-    if not clashes:
+    change = card_changes.opposite(planned(rows), asked)
+    if change:
         # The Ur-Dragon's deck was told to add four 2-mana spells, and to cut
         # two for lands.
-        change = _spells_changed(best["steps"], cost)
-        moved = card_changes.spells_of(cost)[1]
-        clashes = change * lands > 0
-    if not clashes:
-        # Tiamat's deck was told to try 41 lands instead of 38, and that a
-        # plan with two fewer works about as well.
-        if any(
-            lands_changed(other["steps"]) * lands < 0
-            for other in as_good(details, best)
-        ):
+        return (
+            f" The plan {change} instead: it goes by your vital signs, and "
+            "this by the mana you spend. Make one change or the other, then "
+            "check the deck again."
+        )
+    best = recommended(rows)
+    # Tiamat's deck was told to try 41 lands instead of 38, and that a plan
+    # with two fewer works about as well.
+    for other in as_good(details, best) if best else []:
+        change = card_changes.opposite(
+            card_changes.moves(other["steps"]), asked, ending=""
+        )
+        if change:
             return (
-                " Some of the other changes listed under the plan "
-                f"{'cut' if lands > 0 else 'add'} lands instead: they go by "
-                "your vital signs, and this by the mana you spend."
+                f" Some of the other changes listed under the plan {change} "
+                "instead: they go by your vital signs, and this by the mana "
+                "you spend."
             )
-        return ""
-    return (
-        f" The plan {'adds' if change > 0 else 'cuts'} {moved} instead: it "
-        "goes by your vital signs, and this by the mana you spend. Make "
-        "one change or the other, then check the deck again."
+    signs = health.compare(
+        [details["yours"]], details["standard"], planned(rows)
     )
+    for seen in signs:
+        for remedy in seen.remedies:
+            if remedy.undone_by(asked):
+                return (
+                    f" {seen.sign.name}, one of your vital signs, usually "
+                    f"asks for {remedy.words} instead: this goes by the mana "
+                    "you spend. Make one change, then check the deck again."
+                )
+    return ""
 
 
 def section(found: deck_results.DeckResults) -> list[str]:

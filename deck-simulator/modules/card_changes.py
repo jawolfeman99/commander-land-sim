@@ -13,11 +13,13 @@ Typical use:
     card_changes.cut_words(step["cut"], 2, entries)   # two basic lands (...)
 """
 
+import collections
 from typing import Any, Literal, TypedDict
 
 from modules import (
     cardtext,
     classify,
+    health,
     land_cards,
     sim_cards,
     sim_run,
@@ -109,6 +111,39 @@ EXAMPLES: dict[AddKind, dict[str, list[str]]] = {
     "dork": {"G": ["Llanowar Elves", "Elvish Mystic", "Birds of Paradise"]},
     "growth": {"G": ["Rampant Growth", "Nature's Lore", "Three Visits"]},
 }
+
+
+def _spell_part(cost: int) -> health.Part:
+    """Returns which part of the deck a spell of this cost is."""
+    return "big" if cost >= PRICEY else cost
+
+
+# The part of the deck each card added is.
+ADD_PARTS: dict[AddKind, health.Part] = {
+    "lands": "lands",
+    "rock": "ramp",
+    "dork": "ramp",
+    "growth": "ramp",
+    "draw2": "draw",
+    "engine": "draw",
+    "spell": _spell_part(SPELL_COSTS["spell"]),
+    "big": _spell_part(SPELL_COSTS["big"]),
+}
+
+
+def moves(steps: list[Step]) -> collections.Counter[health.Part]:
+    """Counts the cards some changes add to each part, or cut (below 0)."""
+    moved: collections.Counter[health.Part] = collections.Counter()
+    for step in steps:
+        cut = step["cut"]
+        gone: health.Part = "lands"
+        if cut["what"] == "ramp":
+            gone = "ramp"
+        elif cut["what"] == "spell":
+            gone = _spell_part(cut["cost"])
+        moved[gone] -= step["count"]
+        moved[ADD_PARTS[step["add"]]] += step["count"]
+    return moved
 
 
 def _priced(cost: int, name: str) -> tuple[str, str]:
@@ -204,6 +239,30 @@ def spells_of(cost: int) -> tuple[str, str]:
         words = cost_words(cost)
         return f"spell that costs {words}", f"spells that cost {words}"
     return f"{cost}-mana spell", f"{cost}-mana spells"
+
+
+def part_words(part: health.Part) -> str:
+    """Names a part of the deck: "ramp", "3-mana spells"."""
+    if isinstance(part, int):
+        return spells_of(part)[1]
+    return {"draw": "card draw", "big": "big spells"}.get(part, part)
+
+
+def opposite(
+    moved: health.Moves, asked: health.Moves, ending: str = "s"
+) -> str:
+    """Says how a change goes against some advice: "cuts lands", or "".
+
+    Args:
+        moved: What the change adds and cuts.
+        asked: What the advice does.
+        ending: The verb's ending: none for several changes.
+    """
+    for part, change in asked.items():
+        if change * moved.get(part, 0) < 0:
+            verb = "cut" if change > 0 else "add"
+            return f"{verb}{ending} {part_words(part)}"
+    return ""
 
 
 def cheap_costs(curve: dict[int, int]) -> list[int]:

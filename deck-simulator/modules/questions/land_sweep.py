@@ -9,6 +9,7 @@ more: it's the smallest change that leaves nothing worth having (see
 best_count). The value is how much more mana it spends by turn 8 than yours.
 """
 
+import collections
 import html
 from typing import TypedDict
 
@@ -193,8 +194,29 @@ def _verdict(
         f"{advice.mana(by_lands[lands]['spent_t1_t8'])})."
         + _at_the_end(details)
         + your_deck.gives_up(rows, by_lands[best])
-        + plan.other_way(rows, best - lands, cost),
+        + plan.other_way(rows, _moves(details)),
     )
+
+
+def _moves(details: Details) -> collections.Counter[health.Part]:
+    """Counts what playing the best land count adds and cuts."""
+    return card_changes.moves(
+        [
+            {
+                "cut": {"what": "spell", "cost": details["cost"]},
+                "add": "lands",
+                "count": details["best"] - details["lands"],
+            }
+        ]
+    )
+
+
+def advised(rows: sim_rows.Rows) -> collections.Counter[health.Part]:
+    """Counts what the best land count changes, if it's worth trying."""
+    details, verdict = QUESTION.details_in(rows), QUESTION.verdict_in(rows)
+    if not details or not verdict or verdict["status"] != advice.TRY:
+        return collections.Counter()
+    return _moves(details)
 
 
 def _at_the_end(details: Details) -> str:
@@ -243,7 +265,7 @@ def _planned(rows: sim_rows.Rows, cuts_only: bool = False) -> str:
         cuts_only: Whether only a plan that cuts lands needs saying.
     """
     best = plan.recommended(rows)
-    change = plan.lands_changed(best["steps"]) if best else 0
+    change = plan.planned(rows)["lands"]
     if not best or not change or (cuts_only and change > 0):
         return ""
     stuck = health.sign_for("stuck_t4")

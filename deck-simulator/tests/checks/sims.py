@@ -1336,7 +1336,7 @@ def check_trade_offs() -> int:
     spare_mana["wasted_t1_t8"] = benchmark["wasted_t1_t8"]
     full_hand = tight.copy()
     full_hand["empty_t8"] = benchmark["empty_t8"]
-    room_for_ramp = trade_offs.roomiest(full_hand, benchmark)
+    room_for_cards = trade_offs.roomiest(full_hand, benchmark)
     full_hand["wasted_t1_t8"] += health.sign_for("wasted_t1_t8").healthy
     # Ezio's deck was told "a land or two more, or cheap ramp" and, for its
     # unused mana, "fewer lands or ramp".
@@ -1345,6 +1345,12 @@ def check_trade_offs() -> int:
     apart["wasted_t1_t8"] += 10
     helps = {
         seen.sign.key: seen.fix for seen in health.compare([apart], benchmark)
+    }
+    planned = {
+        seen.sign.key: seen.fix
+        for seen in health.compare(
+            [apart], benchmark, {"lands": -2, "draw": -1, "big": 3}
+        )
     }
     big: list[card_changes.Step] = [
         {"cut": {"what": "spell", "cost": 2}, "add": "big", "count": 4}
@@ -1373,12 +1379,19 @@ def check_trade_offs() -> int:
         # that it could afford more lands and more ramp.
         ("a full hand is no room for more ramp with mana unused",
          trade_offs.roomiest(full_hand, benchmark) is None),
-        ("but it is with none",
-         room_for_ramp is not None and "ramp" in room_for_ramp.sign.afford),
+        # Five made-up decks in 180 could "afford more ramp", and had "more
+        # ramp than your deck can use".
+        ("but it is with none, for lands and not for ramp",
+         room_for_cards is not None
+         and "more lands" in room_for_cards.sign.afford
+         and "ramp" not in room_for_cards.sign.afford),
         (f"no sign asks for what another warns of: {helps}",
          helps["stuck_t4"] == "a land or two more"
          and helps["wasted_t1_t8"]
          == "more card draw, a few bigger spells, or less ramp"),
+        (f"nor for the opposite of the plan: {planned}",
+         planned["stuck_t4"] == health.SEE_PLAN
+         and planned["wasted_t1_t8"] == "a few bigger spells, or less ramp"),
         ("and a healthy one asks for nothing", helps["empty_t8"] == ""),
         ("no room at the edge of yellow",
          trade_offs.roomiest(tight, benchmark) is None),

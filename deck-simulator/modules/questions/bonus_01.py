@@ -21,7 +21,7 @@ from modules import (
     sim_tables,
     wording,
 )
-from modules.questions import your_deck
+from modules.questions import plan, your_deck
 
 # On time: cast by the turn its cost says in at least this share of games.
 ON_CURVE = 0.6
@@ -142,6 +142,7 @@ def _verdict(
             f" Lands that make more of your colors get {it} out sooner, and "
             "so does cheap ramp."
         )
+    fix += plan.cuts_ramp(rows)
     if late:
         return advice.finding(
             advice.LOOK,
@@ -167,6 +168,12 @@ def _verdict(
         else "Your commander usually comes down on time",
         text,
     )
+
+
+def comes_late(rows: sim_rows.Rows) -> bool:
+    """Says whether your commander is late, so that cheap ramp would help."""
+    verdict = QUESTION.verdict_in(rows)
+    return bool(verdict and verdict["status"] == advice.LOOK)
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:

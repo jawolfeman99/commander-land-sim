@@ -13,7 +13,6 @@ from typing import Any, TypedDict
 
 from modules import (
     advice,
-    cardsort,
     classify,
     deck_results,
     health,
@@ -24,7 +23,7 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import plan, your_deck
+from modules.questions import best_change, bonus_01, plan, your_deck
 
 
 class Details(TypedDict):
@@ -99,31 +98,17 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
 def _needs_more(rows: sim_rows.Rows) -> bool:
     """Tells whether the rest of the report asks for more ramp.
 
-    The plan does if it adds some, and so does a commander that comes down
-    late, unless the plan cuts ramp all the same.
+    The plan does if it adds some, and so do the best single swap and a
+    commander that comes down late, unless the plan cuts ramp all the same.
     """
-    best = plan.recommended(rows)
-    steps = best["steps"] if best else []
-    if any(step["add"] in cardsort.RAMP for step in steps):
-        return True
+    planned = plan.planned(rows)["ramp"]
+    if planned:
+        return planned > 0
     timing = your_deck.vital_signs(rows).get("cmdr_turn")
-    cuts_ramp = any(step["cut"]["what"] == "ramp" for step in steps)
-    return bool(timing and timing.off) and not cuts_ramp
-
-
-def _planned(rows: sim_rows.Rows) -> str:
-    """Says that the plan cuts ramp all the same, or ""."""
-    best = plan.recommended(rows)
-    cut = sum(
-        step["count"]
-        for step in (best["steps"] if best else [])
-        if step["cut"]["what"] == "ramp"
-    )
-    if not cut:
-        return ""
     return (
-        f" The plan still cuts {wording.plural(cut, 'ramp card')}, to help "
-        "another vital sign."
+        bool(timing and timing.off)
+        or bonus_01.comes_late(rows)
+        or best_change.advised(rows)["ramp"] > 0
     )
 
 
@@ -168,13 +153,15 @@ def _verdict(
     clear = advice.is_clear(gain, margin, advice.SMALL_MANA)
     if clear and gain > 0:
         return advice.finding(
-            advice.GOOD, "Your ramp pulls its weight", text + _planned(rows)
+            advice.GOOD,
+            "Your ramp pulls its weight",
+            text + plan.cuts_ramp(rows),
         )
     if not clear and sooner >= advice.SMALL_TURNS:
         return advice.finding(
             advice.GOOD,
             f"Your ramp gets your commander{'s' if pair else ''} out sooner",
-            text + _planned(rows),
+            text + plan.cuts_ramp(rows),
         )
     if _needs_more(rows):
         return advice.finding(

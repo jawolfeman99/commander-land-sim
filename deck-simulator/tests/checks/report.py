@@ -40,6 +40,7 @@ from modules.questions import (
     colors,
     land_sweep,
     plan,
+    ramp,
     trade_offs,
     your_deck,
 )
@@ -475,16 +476,28 @@ def colors_verdict(
     return f"{finding['status']}: {finding['text']}" if finding else ""
 
 
-def swap_words(gain: float) -> str:
-    """Returns what's said of a best single swap that gains this much mana."""
+def swap_words(gain: float, later: float = 0.3, *others: sim_rows.Row) -> str:
+    """Returns what's said of a best single swap: a land for a rock.
+
+    Args:
+        gain: The mana it gains by turn 8.
+        later: The mana it gains by turn 12.
+        *others: The other sims' rows.
+    """
     details = best_change.Details(
         yours=26.0,
         smallest_gain=best_change.SMALLEST_GAIN,
-        swaps=[{"swap": "cut a Forest for a 2-mana rock", "t8": gain,
-                "t12": gain}],
+        swaps=[{
+            "swap": "cut a Forest for a 2-mana rock",
+            "step": {"cut": {"what": "land"}, "add": "rock", "count": 1},
+            "t8": gain,
+            "t12": later,
+        }],
     )  # fmt: skip
     row = sim_row("best-change", details, 0.1)
-    finding = best_change.QUESTION.verdict_in({"best-change": row})
+    finding = best_change.QUESTION.verdict_in(
+        {each["folder"]: each for each in (row, *others)}
+    )
     return f"{finding['title']}. {finding['text']}" if finding else ""
 
 
@@ -595,6 +608,8 @@ def check_report() -> int:
     checks += _draw_words()
     checks += _land_count(played)
     checks += _land_clash()
+    checks += _swap_clash()
+    checks += _ramp_clash()
     checks += _out_of_cards(played)
     checks += _spare_lands()
     checks += _other_plans()
@@ -1830,6 +1845,92 @@ def _land_count(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     ]
 
 
+def _swap_clash() -> list[tuple[str, bool]]:
+    """Checks a best single swap that other advice goes against says so.
+
+    A made-up deck was told to cut a spell for a land, beside a plan that cut
+    two lands; another, beside "Try 29 lands instead of 31".
+    """
+    cuts_ramp = plan_row(0.3)
+    cuts_ramp["details"]["plans"][0]["steps"] = [
+        {"cut": {"what": "ramp", "kind": "rock"}, "add": "engine", "count": 2}
+    ]
+    by_lands = {
+        lands: support.game_stats(spent) for lands, spent in LANDS_SPEND.items()
+    }
+    more_lands = sim_row(
+        "land-sweep", {"lands": 34, "best": 37, "cost": 1, "by_lands": by_lands}
+    )
+    planned = swap_words(2.0, 0.3, cuts_ramp)
+    lands = swap_words(2.0, 0.3, more_lands)
+    return [
+        (
+            f"a plan that cuts what the swap adds is named: {planned}",
+            "The plan cuts ramp instead" in planned,
+        ),
+        (
+            f"so is a land count that adds what it cuts: {lands}",
+            "your land count adds lands instead" in lands,
+        ),
+        ("with neither, nothing is", "instead" not in swap_words(2.0)),
+        (
+            "less mana later isn't minus more",
+            "and 0.8 less by turn 12" in swap_words(2.0, -0.8),
+        ),
+    ]
+
+
+def _ramp_clash() -> list[tuple[str, bool]]:
+    """Checks a late commander and the ramp advice ask for the same.
+
+    A made-up deck was told that cheap ramp gets its commander out sooner, and
+    to look at its ramp first for room; another, beside a plan that cut four.
+    """
+    stats = support.game_stats(5.0)
+    timed = sim_row(
+        "bonus-01",
+        bonus_01.Details(
+            colors="",
+            commander=4,
+            costs=[4],
+            tapped=0,
+            turn=6.0,
+            perfect_turn=6.0,
+            by_turn={3: 0.0, 4: 0.2, 5: 0.4, 6: 0.6},
+        ),
+    )
+    halved = sim_row(
+        "ramp",
+        ramp.Details(
+            ramp=6,
+            half=3,
+            yours=stats,
+            with_half=stats,
+            sol_kept=True,
+            pair=False,
+        ),
+    )
+    cuts_ramp = plan_row(0.3)
+    cuts_ramp["details"]["plans"][0]["steps"] = [
+        {"cut": {"what": "ramp", "kind": "rock"}, "add": "engine", "count": 4}
+    ]
+    unplanned = {"bonus-01": timed, "ramp": halved}
+    found = ramp.QUESTION.verdict_in(unplanned)
+    late = bonus_01.QUESTION.verdict_in(unplanned | {"plan": cuts_ramp})
+    assert found is not None
+    assert late is not None
+    return [
+        (
+            f"a late commander asks for ramp: {found['title']}",
+            found["title"] == "Your deck could use more cheap ramp",
+        ),
+        (
+            f"a plan that cuts it is named: {late['text']}",
+            "The plan still cuts 4 ramp cards" in late["text"],
+        ),
+    ]
+
+
 def _land_clash() -> list[tuple[str, bool]]:
     """Checks land advice that goes against the plan says why.
 
@@ -1843,7 +1944,7 @@ def _land_clash() -> list[tuple[str, bool]]:
     for add, cut in (("draw2", "land"), ("lands", "spell")):
         planned = plan_row(0.3)
         planned["details"]["plans"][0]["steps"] = [
-            {"cut": {"what": cut}, "add": add, "count": 2}
+            {"cut": {"what": cut, "cost": 3}, "add": add, "count": 2}
         ]
         rows = [planned, sim_row("land-sweep", details)]
         said[cut] = questions.QUESTIONS["land-sweep"].verdict_in(

@@ -25,6 +25,7 @@ import concurrent.futures
 import contextlib
 import dataclasses
 import io
+import itertools
 import os
 import random
 import re
@@ -40,6 +41,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import analyze  # noqa: E402
 from modules import (  # noqa: E402
     advice,
+    card_changes,
     cardsort,
     commanders,
     console,
@@ -401,7 +403,7 @@ def land_advice(deck: Checked) -> list[str]:
     )
     if not best or not sweep:
         return []
-    change = plan.lands_changed(best["steps"])
+    change = plan.planned(rows)["lands"]
     if not tried:
         against = change < 0 or "room to swap" in sweep["text"]
         if change and against and "The plan" not in sweep["text"]:
@@ -415,7 +417,9 @@ def land_advice(deck: Checked) -> list[str]:
     if not details or not planned:
         return []
     listed = any(
-        plan.lands_changed(other["steps"]) * (int(tried[1]) - int(tried[2])) < 0
+        card_changes.moves(other["steps"])["lands"]
+        * (int(tried[1]) - int(tried[2]))
+        < 0
         for other in plan.as_good(planned, best)
     )
     if listed and "the plan" not in sweep["text"].lower():
@@ -429,6 +433,9 @@ def land_advice(deck: Checked) -> list[str]:
         for seen in signs
         if seen.readings[1].status == health.WORK
         and seen.readings[0].status != health.WORK
+        # A number can change color without getting worse, when luck can move
+        # it less.
+        and seen.readings[1].value > seen.readings[0].value
         and seen.sign.worse not in sweep["text"]
     ]
 
@@ -471,6 +478,122 @@ def health_advice(deck: Checked) -> list[str]:
         for other in fixes
         for asks, opposite in OPPOSITES
         if asks in one and opposite in other
+    ]
+
+
+# What a piece of advice can have you play more or less of, and the words that
+# ask for it. Every sentence of advice in the report is read with these, so a
+# new one is compared with all the rest from the day it's written.
+MORE, LESS = 1, -1
+ASKS: list[tuple[str, int, str]] = [
+    ("lands", MORE, r"\ba land or two more\b|\bcut [^.:]* for a land\b"),
+    (
+        "lands",
+        LESS,
+        r"\bcut a land\b|\bfewer lands(?! that)\b|\broom to swap a land\b"
+        r"|\ba land or two fewer\b",
+    ),
+    (
+        "ramp",
+        MORE,
+        r"\b(?:more )?cheap ramp\b|\bcut [^.:]* for a \d-mana "
+        r"(?:rock|mana creature)\b|\byou have no ramp\b|\bmore ramp(?! than)\b",
+    ),
+    (
+        "ramp",
+        LESS,
+        r"\bless ramp\b|\blook at your ramp first\b"
+        r"|\bmore ramp than your deck can use\b|\bcut a [^.:]*\brock\b",
+    ),
+    (
+        "card draw",
+        MORE,
+        r"\bmore card draw\b|\bcut [^.:]* for a draw[ -]",
+    ),
+    ("card draw", LESS, r"\bless card draw\b|\bcut a draw\b"),
+    ("big spells", MORE, r"\bbigger spells\b"),
+    ("big spells", LESS, r"\bcut your priciest\b"),
+    ("cheap spells", MORE, r"\bmore cheap spells\b|\bmore [12]-mana spells?\b"),
+    (
+        "cheap spells",
+        LESS,
+        r"\bcut (?:a|\d+ of your) [12]-(?:mana|drop)",
+    ),
+    ("tapped lands", LESS, r"\bfewer lands that enter tapped\b"),
+]
+TRY_LANDS = re.compile(r"\bTry (\d+) lands? instead of (\d+)")
+# What the plan's parts of the deck are called there, and which costs a spell
+# in "more cheap spells (1-2 mana)" has.
+PARTS: dict[health.Part, str] = {
+    "lands": "lands",
+    "ramp": "ramp",
+    "draw": "card draw",
+    "big": "big spells",
+}
+CHEAP = (1, 2)
+# Words that own up to going against the plan or a vital sign.
+SAYS_SO = re.compile(
+    r"\b(?:The plan (?:still |adds |cuts |swaps )|under the plan"
+    r"|one of your vital signs|your land count|if the plan finds one)"
+)
+
+
+def asks_for(words: str) -> set[tuple[str, int]]:
+    """Reads what some advice asks for: {("lands", MORE)}, or nothing."""
+    asked = {
+        (what, change)
+        for what, change, pattern in ASKS
+        if re.search(pattern, words, re.I)
+    }
+    if tried := TRY_LANDS.search(words):
+        asked.add(("lands", MORE if int(tried[1]) > int(tried[2]) else LESS))
+    return asked
+
+
+def _plan_asks(deck: Checked) -> set[tuple[str, int]]:
+    """Reads what the plan asks for, both what it adds and what it cuts."""
+    moved = plan.planned(deck.found.by_folder)
+    asked = {
+        (PARTS[part], MORE if moved[part] > 0 else LESS)
+        for part in PARTS
+        if moved[part]
+    }
+    cheap = sum(moved[cost] for cost in CHEAP)
+    if cheap:
+        asked.add(("cheap spells", MORE if cheap > 0 else LESS))
+    return asked
+
+
+def all_advice(deck: Checked) -> dict[str, tuple[str, set[tuple[str, int]]]]:
+    """Reads all a report's advice: each piece's words and what it asks for."""
+    rows = deck.found.by_folder
+    pieces = {}
+    for folder, each in questions.QUESTIONS.items():
+        verdict = each.verdict_in(rows)
+        if verdict:
+            words = f"{verdict['title']}. {verdict['text']}"
+            # What your deck is like isn't what it should be.
+            words = re.sub(r"\bIt has .*? to spend your mana on\.", "", words)
+            pieces[folder] = (words, asks_for(words))
+    for seen in your_deck.vital_signs(rows).values():
+        if seen.off:
+            pieces[seen.sign.name] = (seen.fix, asks_for(seen.fix))
+    pieces["the plan"] = ("", _plan_asks(deck))
+    return pieces
+
+
+def conflicting_advice(deck: Checked) -> list[str]:
+    """Finds two pieces of advice that ask for opposite things, unsaid."""
+    return [
+        f"{one!r} asks for {'more' if change == MORE else 'fewer or less'} "
+        f"{what}, and {other!r} the opposite"
+        for (one, (words, asked)), (other, (others, against)) in (
+            itertools.combinations(all_advice(deck).items(), 2)
+        )
+        for what, change in sorted(asked)
+        if (what, -change) in against
+        and not SAYS_SO.search(words)
+        and not SAYS_SO.search(others)
     ]
 
 
@@ -532,6 +655,7 @@ SLIPS = {
     r"(?:cards|lands|games|turns|spells|mulligans)\b",
     "a word twice": r"\b(but only|which|and|the|of|to|is) \1\b",
     "stray punctuation": r" [,;.](?:\s|$)|,,|(?<!\.)\.\.(?!\.)|;\.|,\.",
+    "less than nothing more": r"-\d+(?:\.\d+)? (?:more|less|fewer)\b",
     "a gap left open": r"\{\}|\(\)",
 }
 
@@ -561,6 +685,7 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     land_advice,
     cheap_lands,
     health_advice,
+    conflicting_advice,
     ramp_advice,
     tapped_advice,
     the_counts,
