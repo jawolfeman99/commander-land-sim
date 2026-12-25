@@ -1191,6 +1191,20 @@ def _one_answer(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 ("Nothing stands out to change" in page) == wanted,
             )
         )
+    # All five signs can be healthy in a deck that spends less mana.
+    for behind in (0.0, 2 * advice.SMALL_MANA):
+        rows = _with_off(played)
+        details = rows["your-deck"]["details"]
+        spent = details["typical"]["spent_t1_t8"] - behind
+        details["yours"]["spent_t1_t8"] = spent
+        sure = rows["your-deck"] | {"margin": 0.0}
+        page = build([sure, rows["card-draw"]])
+        checks.append(
+            (
+                f"{behind} mana behind, so it doesn't set up as well",
+                ("sets up about as well" in page) == (not behind),
+            )
+        )
     return checks
 
 

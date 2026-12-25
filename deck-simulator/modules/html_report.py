@@ -521,6 +521,31 @@ def _anchor(folder: str) -> str:
     return f"verdict-{folder}"
 
 
+def _nothing_to_change(rows: sim_rows.Rows) -> str:
+    """Says that no topic has a change to make, and what else to look at.
+
+    It never says a deck keeps up when its health check, or its games next to
+    the benchmark deck's, say that it doesn't.
+    """
+    if any(seen.off for seen in your_deck.vital_signs(rows).values()):
+        return (
+            "Nothing here stands out on its own: what's worth a look is in "
+            '<a href="#health">your deck\u2019s health</a>.'
+        )
+    whole = your_deck.QUESTION.verdict_in(rows)
+    if whole and whole["status"] == advice.LOOK:
+        title = whole["title"]
+        return (
+            "Nothing stands out to change, though "
+            f'<a href="#{_anchor(your_deck.QUESTION.folder)}">'
+            f"{html.escape(title[0].lower() + title[1:])}</a>."
+        )
+    return (
+        "Nothing stands out to change: your deck sets up about as well as "
+        "the benchmark deck or better."
+    )
+
+
 def _findings(rows: sim_rows.Rows) -> list[str]:
     """Returns the "Findings by topic" checklist.
 
@@ -558,14 +583,7 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
             )
         )
     if not act:
-        off = any(seen.off for seen in your_deck.vital_signs(rows).values())
-        parts.append(
-            "<p>Nothing here stands out on its own: what's worth a look is "
-            'in <a href="#health">your deck\u2019s health</a>.</p>'
-            if off
-            else "<p>Nothing stands out to change: your deck sets up about "
-            "as well as the benchmark deck or better.</p>"
-        )
+        parts.append(f"<p>{_nothing_to_change(rows)}</p>")
     for status in (advice.GOOD, advice.CLOSE):
         topics = [
             f'<a href="#{_anchor(asked.folder)}">{html.escape(asked.about)}</a>'
