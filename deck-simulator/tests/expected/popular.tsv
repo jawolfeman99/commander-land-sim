@@ -591,6 +591,7 @@ Evendo, Waking Haven	land tapped	land that makes more mana as the game goes on, 
 Everflowing Chalice	rock			
 Everglades	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Evolving Wilds	land tapped fetch			WUBRG
+Exalted Sunborn	spell	can be cast for 2 mana (warp), which the sims don't play, played as a plain spell		
 Exemplar of Light	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Exotic Orchard	land			WUBRG
 Expedite	cantrip			
@@ -1812,6 +1813,7 @@ Stalking Stones	land			C
 Star Compass	rock			
 Stardew Valley	land			C
 Starfield Mystic	spell	makes spells cheaper, played as a plain spell		
+Starfield Vocalist	spell	can be cast for 2 mana (warp), which the sims don't play, played as a plain spell		
 Starfleet Academy	land	land that makes more mana as the game goes on, played as 1 mana		WUBRG
 Stark Industries	land tapped			UR
 Starlit Sanctum	land			C
@@ -2236,6 +2238,7 @@ Wayfarer's Bauble	spell	finds lands in a way the sims don't play, played as a pl
 Wayward Swordtooth	spell	plays extra lands, which the sims don't, played as a plain spell		
 Weather Maker	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Weatherseed Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Weftstalker Ardent	spell	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell		
 Welcoming Vampire	engine				one or more other creatures you control with power 2 or less enter
 Westvale Abbey // Ormendahl, Profane Prince	land			C
 Whip of Erebos	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		

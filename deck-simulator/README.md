@@ -121,8 +121,9 @@ comes too late to count, so a card is sorted by what it does from the start (End
 report names the stage next to it: "but only at max speed". When a card's own words set a condition, the report quotes
 them: Temple of the False God makes 2 mana, "but only if you control five or more lands".
 
-The report points out cards that let you play other players' cards (Stolen Strategy), as there are no other players in
-the sims.
+A card with a second, lower price (warp, evoke, dash, miracle) is played at its full cost, and the report names the lower
+one: "can be cast for 1 mana (warp)". It also points out cards that let you play other players' cards (Stolen Strategy),
+as there are no other players in the sims.
 
 A card with Phyrexian mana in its cost is paid for with 2 life for each of those symbols, whatever kind it is, and so is
 your commander: Dismember ({1}{B/P}{B/P}) costs 1 mana, and K'rrik, Son of Yawgmoth 4, not 7. The report says how much

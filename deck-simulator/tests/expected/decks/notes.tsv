@@ -83,6 +83,7 @@ bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
 bumble_arena_about	Hadana's Climb	can turn into a land, which the sims don't play, played as a plain spell
 bumble_arena_about	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
+bumble_arena_about	Loading Zone	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell
 bumble_arena_about	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_arena_about	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
 bumble_moxfield_first_line	Alisaie Leveilleur	makes spells cheaper, played as a plain spell
@@ -93,6 +94,7 @@ bumble_moxfield_first_line	Fathom Mage	costs 4, played as a 3-mana card that dra
 bumble_moxfield_first_line	Gyre Sage	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Hadana's Climb / Winged Temple of Orazca	can turn into a land, which the sims don't play, played as a plain spell
 bumble_moxfield_first_line	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
+bumble_moxfield_first_line	Loading Zone	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell
 bumble_moxfield_first_line	Marcus, Mutant Mayor	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Twenty-Toed Toad	costs 4, played as a 3-mana card that draws an extra card every turn

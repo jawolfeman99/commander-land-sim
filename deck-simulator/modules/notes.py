@@ -199,20 +199,24 @@ def _with_catch(note: Note, kind: str, catch: str, played_as: str) -> Note:
 
 
 def _with_price(note: Note, card: Card, kind: str) -> Note:
-    """Adds what card draw costs, if that's more than the sims charge for it.
+    """Adds a card's price to a note on what else it does, if it matters.
 
-    What it does besides drawing still counts for more, so it stays with the
-    cards that make your deck faster. Not added to a discount, which says
-    already that the cost isn't the whole story.
+    That's a second, lower price (Anticausal Vestige), or what card draw costs
+    if the sims charge less. What a card does besides drawing still counts for
+    more, so it stays with the cards that make your deck faster. Not added to
+    a discount, which says already that the cost isn't the whole story.
 
     Args:
         note: What's said about the card already.
         card: The card.
         kind: The kind the sims play it as.
     """
-    if kind not in cardsort.DRAW or not left_out(card, kind):
+    if not left_out(card, kind):
         return note
-    price = _draw_note(card, kind)
+    if kind in cardsort.DRAW:
+        price = _draw_note(card, kind)
+    else:
+        price = Note(_second_price(card), note.played_as)
     if not price.does:
         return note
     return note._replace(
@@ -566,6 +570,34 @@ def keyword_discount(card: Card) -> str:
     )
 
 
+# A keyword that gives a card a second price, in its reminder text: "You may
+# cast this card from your hand for its warp cost". Not one for later, from
+# the graveyard (flashback).
+SECOND_PRICE = re.compile(
+    r"\([^)]*\bcast this\b(?![^.)]*\bgraveyard\b)[^.)]* for its (\w+) cost\b"
+)
+
+
+def _second_price(card: Card) -> str:
+    """Says for how little a keyword lets you cast a card, or "".
+
+    Returns:
+        Such as "can be cast for 1 mana (warp)", if that's less than its cost.
+    """
+    text = cardtext.front_face(card)["oracle_text"]
+    keyword = SECOND_PRICE.search(text)
+    price = keyword and re.search(
+        rf"^{keyword[1]} ((?:\{{[^}}]+\}})+)", text, re.M | re.I
+    )
+    # What {X} buys at that price depends on how much you put into it.
+    if not keyword or not price or "{X}" in price[1]:
+        return ""
+    mana = cardtext.mana_to_pay(price[1])
+    if mana >= cardtext.card_mana_value(card):
+        return ""
+    return f"can be cast for {mana} mana ({keyword[1]})"
+
+
 def own_discount(card: Card) -> str:
     """Says how a card can cost less than its mana value, or "".
 
@@ -573,7 +605,7 @@ def own_discount(card: Card) -> str:
         keyword_discount's words, or "can cost less than its mana value" for
         a card whose text says so (see LOWERS_ITS_COST).
     """
-    keyword = keyword_discount(card)
+    keyword = keyword_discount(card) or _second_price(card)
     if keyword:
         return keyword
     # A spell with {X} in its cost is played at X = 0, so it never costs less.

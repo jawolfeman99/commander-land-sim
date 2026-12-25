@@ -1245,6 +1245,58 @@ NOTE_CASES = [
         "player owns from exile onto the battlefield under your control.",
         "finds lands in a way the sims don't play",
     ),
+    # A second, lower price, whatever the keyword (Pinnacle Emissary's warp).
+    # Not a higher one, or one to cast it again from the graveyard.
+    (
+        "Emissary",
+        "Artifact Creature \u2014 Robot",
+        3,
+        "Flying\nWarp {U/R} (You may cast this card from your hand for its "
+        "warp cost. Exile this creature at the beginning of the next end "
+        "step.)",
+        "can be cast for 1 mana (warp), which the sims don't play",
+    ),
+    # Anticausal Vestige: what else it does, and its lower price.
+    (
+        "Vestige",
+        "Creature \u2014 Eldrazi",
+        6,
+        "When this creature leaves the battlefield, create a Treasure token.\n"
+        "Warp {4} (You may cast this card from your hand for its warp cost.)",
+        "makes Treasure, and can be cast for 4 mana (warp), played as a plain",
+    ),
+    (
+        "New Price",
+        "Creature \u2014 Elemental",
+        6,
+        "Hasten {1}{R} (You may cast this spell for its hasten cost.)",
+        "can be cast for 2 mana (hasten)",
+    ),
+    (
+        "Overloader",
+        "Instant",
+        2,
+        "Destroy target artifact.\nOverload {4}{R} (You may cast this spell "
+        "for its overload cost.)",
+        "",
+    ),
+    (
+        "Entreaty",
+        "Sorcery",
+        5,
+        "Destroy X target creatures.\nMiracle {X}{B}{B} (You may cast this "
+        "card for its miracle cost when you draw it.)",
+        "",
+    ),
+    (
+        "Harvest",
+        "Sorcery",
+        4,
+        "Create two 1/1 green Squirrel creature tokens.\nFlashback {1}{G} "
+        "(You may cast this card from your graveyard for its flashback "
+        "cost.)",
+        "",
+    ),
     # Card draw that does more, but costs more too: both are said (Great
     # Intelligence's Plan), the price after any condition (Emergency Powers).
     (

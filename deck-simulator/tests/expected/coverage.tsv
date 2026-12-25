@@ -93,6 +93,7 @@ Arcane Proxy	spell	can get cards into play for free, which the sims don't play, 
 Arcane Sanctum	land tapped			WUB
 Arcane Signet	rock			
 Archdruid's Charm	growth	costs 3, played as a 2-mana spell that finds a land		
+Archipelagore	spell	can be cast for 6 mana (mutate), which the sims don't play, played as a plain spell		
 Archmage of Runes	engine	makes spells cheaper, and costs 5, played as a 3-mana card that draws an extra card every turn			you cast an instant or sorcery spell
 Arctic Flats	land tapped			WG
 Arctic Wolves	value	costs 5, played as a 2-mana creature that draws a card		
@@ -456,6 +457,7 @@ Inga and Esika	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1	comm
 Ingenious Mastery	draw3	makes Treasure, and costs 6, played as a 4-mana spell that draws three		
 Innocuous Researcher	engine	makes mana by untapping lands, and costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Inquisitor Eisenhorn	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
+Insatiable Hemophage	spell	can be cast for 3 mana (mutate), which the sims don't play, played as a plain spell		
 Inspiring Refrain	draw2	costs 6, played as a 2-mana spell that draws two		
 Interdimensional Web Watch	draw2	makes mana in a way the sims don't play, and costs 4, played as a 2-mana spell that draws two		
 Interdisciplinary Mascot	value	costs 8, played as a 2-mana creature that draws a card		
@@ -571,7 +573,8 @@ Meticulous Archive	land tapped			WU
 Miara, Thorn of the Glade	engine		commander partner		Miara or another Elf you control dies; your creatures dying
 Michelangelo, the Heart	spell		commander partner group character select	
 Midgar, City of Mako // Reactor Raid	land tapped			B
-Migratory Greathorn	spell	finds lands in a way the sims don't play, played as a plain spell		
+Mightform Harmonizer	spell	can be cast for 3 mana (warp), which the sims don't play, played as a plain spell		
+Migratory Greathorn	spell	finds lands in a way the sims don't play, and can be cast for 3 mana (mutate), played as a plain spell		
 Mila, Crafty Companion // Lukka, Wayward Bonder	engine	brings cards back from the graveyard, which the sims don't play, played as card draw only	commander		your opponents
 Mishra, Lost to Phyrexia	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 Mister Negative	value	costs 7, played as a 2-mana creature that draws a card	commander	
@@ -634,7 +637,7 @@ Orochi Merge-Keeper	dork	costs 2 and adds 2, but only as long as this creature i
 Orzhov Basilica	land tapped	land that makes 2 or more mana, played as 1 mana		WB
 Orzhov Guildgate	land tapped			WB
 Oscorp Industries	land tapped			UBR
-Otrimi, the Ever-Playful	spell		commander	
+Otrimi, the Ever-Playful	spell	can be cast for 4 mana (mutate), which the sims don't play, played as a plain spell	commander	
 Overabundance	spell	makes mana in a way the sims don't play, played as a plain spell		
 Overgrown Battlement	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Overgrown Farmland	land			WG
