@@ -191,7 +191,10 @@ OPPONENTS = "your opponents"
 # earlier in a turn ("your second spell each turn").
 _UNSEEN = {
     "combat": re.compile(
-        r"\battack|\bblock|\bcombat damage\b|\bis dealt\b"
+        # Kindred Discovery draws when "a creature you control" enters too.
+        r"^(?!(?:an?|another|one or more) [^,]*\benters? or attacks?\b)"
+        r".*\battack"
+        r"|\bblock|\bcombat damage\b|\bis dealt\b"
         # "Deals 5 or more damage to a player" (Dragonborn Champion).
         r"|\bdeals? (?:\w+ or more )?damage\b"
     ),

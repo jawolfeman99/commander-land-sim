@@ -3870,6 +3870,13 @@ GUESS_CASES = [
         "your creatures dying",
     ),
     ("Whenever another creature you control enters or dies, draw a card.", ""),
+    # Each new creature draws; this one enters only once.
+    (
+        "Whenever a creature you control of the chosen type enters or "
+        "attacks, draw a card.",
+        "",
+    ),
+    ("Whenever this creature enters or attacks, draw a card.", "combat"),
     (
         "At the beginning of your end step, if a creature died under your "
         "control this turn, draw a card.",
