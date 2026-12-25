@@ -617,7 +617,8 @@ def pays_to_draw(text: str, often: str) -> str:
     """Says what a card's draws cost, or "" if any is free.
 
     Spectral Sailor's "{3}{U}: Draw a card" takes 4 mana a turn that the sims
-    spend on your other cards, and a Clue takes 2.
+    spend on your other cards, a Clue takes 2, and Floodhound's "{3}, {T}:
+    Investigate" 5.
 
     Args:
         text: The card's text, as cardtext.text_of gives it.
@@ -632,18 +633,24 @@ def pays_to_draw(text: str, often: str) -> str:
         symbols = "".join(MANA_SYMBOL.findall(cost)).upper()
         return cardtext.mana_to_pay(symbols)
 
+    def for_clue(does: str) -> int:
+        """Returns the mana a Clue takes, if that's the only draw here."""
+        without = does.replace(cardtext.CLUE, "")
+        if without == does or draw_cards.gets_you_cards(without):
+            return 0
+        return price(cardtext.CLUE)
+
     costs = []
     for ability in text.split("\n"):
         if not draw_cards.gets_you_cards(ability):
             continue
         paid = [
-            price(cost)
+            price(cost) + for_clue(effect)
             for cost, effect in _paid_abilities(ability)
             if draw_cards.gets_you_cards(effect)
         ]
-        unpaid = ability.replace(cardtext.CLUE, "")
-        if unpaid != ability and not draw_cards.gets_you_cards(unpaid):
-            paid.append(price(cardtext.CLUE))
+        if not paid and (clue := for_clue(ability)):
+            paid = [clue]
         if not paid:
             return ""
         costs += paid

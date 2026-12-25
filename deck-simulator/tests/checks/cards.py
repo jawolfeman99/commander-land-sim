@@ -1686,6 +1686,15 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    # Floodhound: 3 to make the Clue, and 2 to draw with it.
+    (
+        "Bloodhound",
+        "Creature — Elemental Dog",
+        1,
+        "{3}, {T}: Investigate.",
+        "draws only for 5 mana each time, played as a 3-mana card that draws "
+        "an extra card every turn",
+    ),
     (
         "Bright Ultimatum",
         "Sorcery",
