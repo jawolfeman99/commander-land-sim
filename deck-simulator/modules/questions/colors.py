@@ -294,9 +294,10 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         f"{wording.verb(details['every'], 'make')} {every} of your colors. "
         f"{html.escape(_no_colors(details, found.entries))}"
         "A color with many cards and few lands is the one to add lands for. "
-        "A fetch land counts for every color it can find in your deck. Lands "
-        "that enter tapped count as untapped here, since what that costs is "
-        "measured on its own.</p>",
+        "A fetch land counts for every color it can find in your deck, and a "
+        "land that has you choose a color (Thriving Isle) for every one you "
+        "could choose. Lands that enter tapped count as untapped here, since "
+        "what that costs is measured on its own.</p>",
         charts.number_table(_cost_table(details)),
     ]
 
