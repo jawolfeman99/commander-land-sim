@@ -697,7 +697,7 @@ Force of Vigor	spell	can cost less than its mana value, which the sims don't pla
 Force of Will	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Foreboding Landscape	land tapped fetch			UBG
 Foreboding Ruins	land			BR
-Forensic Gadgeteer	engine				you cast an artifact spell
+Forensic Gadgeteer	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn			you cast an artifact spell
 Forest	land			G
 Forge Anew	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Forge of Heroes	land			C
@@ -2120,7 +2120,7 @@ Timeless Lotus	spell	makes mana in a way the sims don't play, played as a plain 
 Tinder Farm	land tapped	land that makes 2 or more mana, played as 1 mana		WRG
 Tinder Wall	spell	makes mana in a way the sims don't play, played as a plain spell		
 Tireless Provisioner	spell	makes Treasure, played as a plain spell		
-Tireless Tracker	engine				a land you control enters
+Tireless Tracker	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn			a land you control enters
 Titan's Grave	land tapped			BG
 Titania, Protector of Argoth	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Tocasia's Dig Site	land			C

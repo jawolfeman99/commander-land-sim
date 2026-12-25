@@ -477,13 +477,15 @@ def _draw_note(card: Card, kind: str) -> Note:
     """
     text = cardtext.text_of(card)
     if kind == "engine":
-        when = _pays_to_draw(text)
+        when = _pays_to_draw(text, "each time")
     elif draw_cards.only_by_luck(text):
         when = "with luck"
     else:
-        when = _condition(card, lambda says: draw_cards.you_draw(says.lower()))
-    price = _price_note(cardtext.card_mana_value(card), kind)
-    return _only_when(price, kind, "draws", when)
+        when = _condition(
+            card, lambda says: draw_cards.you_draw(says.lower())
+        ) or _pays_to_draw(text, "more")
+    note = _price_note(cardtext.card_mana_value(card), kind)
+    return _only_when(note, kind, "draws", when)
 
 
 # "If it was a token, draw a card": what "it" is, the card says before that.
@@ -517,26 +519,42 @@ def _condition(card: Card, does: Callable[[str], bool]) -> str:
     return needs[0] if needs else ""
 
 
-def _pays_to_draw(text: str) -> str:
-    """Says what a card's draws cost each time, or "" if any is free.
+def _pays_to_draw(text: str, often: str) -> str:
+    """Says what a card's draws cost, or "" if any is free.
 
     Spectral Sailor's "{3}{U}: Draw a card" takes 4 mana a turn that the sims
-    spend on your other cards.
+    spend on your other cards, and a Clue takes 2.
+
+    Args:
+        text: The card's text, as cardtext.text_of gives it.
+        often: What to say after the price: "each time" or "more".
+
+    Returns:
+        Such as "for 4 mana each time".
     """
+
+    def price(cost: str) -> int:
+        """Returns the mana in an ability's cost."""
+        symbols = "".join(MANA_SYMBOL.findall(cost)).upper()
+        return cardtext.mana_to_pay(symbols)
+
     costs = []
     for ability in text.split("\n"):
         if not draw_cards.gets_you_cards(ability):
             continue
         paid = [
-            cardtext.mana_to_pay("".join(MANA_SYMBOL.findall(cost)).upper())
+            price(cost)
             for cost, effect in _paid_abilities(ability)
             if draw_cards.gets_you_cards(effect)
         ]
+        unpaid = ability.replace(cardtext.CLUE, "")
+        if unpaid != ability and not draw_cards.gets_you_cards(unpaid):
+            paid.append(price(cardtext.CLUE))
         if not paid:
             return ""
         costs += paid
     # An {X} alone counts as 0: you choose how much.
-    return f"for {min(costs) or 'X'} mana each time" if costs else ""
+    return f"for {min(costs) or 'X'} mana {often}" if costs else ""
 
 
 def _only_when(price: Note, kind: str, does: str, when: str) -> Note:

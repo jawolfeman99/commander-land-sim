@@ -389,6 +389,7 @@ mechanics_sweep	Search for Tomorrow	costs 3, played as a 2-mana spell that finds
 mechanics_sweep	Sowing Mycospawn	costs 4, played as a 2-mana spell that finds a land
 mechanics_sweep	The Enigma Jewel	makes mana in a way the sims don't play, played as a plain spell
 mechanics_sweep	The Weatherseed Treaty	costs 3, played as a 2-mana spell that finds a land
+mechanics_sweep	Tireless Tracker	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn
 mothman_sideboard	Biophagus	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 mothman_sideboard	Danny Pink	costs 4, played as a 3-mana card that draws an extra card every turn

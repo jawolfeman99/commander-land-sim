@@ -282,8 +282,9 @@ def text_of(card: Card) -> str:
 # Keyword actions whose card draw is only in their reminder text, which
 # text_of drops: say it out loud so the draw rules see it. A Clue (Tireless
 # Tracker's investigate) is a card for {2}; the monarch draws each end step.
+CLUE = "draw a card for {2}"
 SPELLED_OUT = [
-    (r"\binvestigates?\b", "draw a card"),
+    (r"\binvestigates?\b", CLUE),
     # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
     # Tank), mana that lives only in the reminder text.
     (

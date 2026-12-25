@@ -655,6 +655,30 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A Clue is a card for {2}, however you get it.
+    (
+        "Trail",
+        "Enchantment",
+        3,
+        "Whenever you cast an instant or sorcery spell, investigate. (Create "
+        "a Clue token. It's an artifact with \"{2}, Sacrifice this token: "
+        'Draw a card.")',
+        "draws only for 2 mana each time, played as a 3-mana card that draws",
+    ),
+    (
+        "Thraben Inspector",
+        "Creature \u2014 Human Soldier",
+        1,
+        "When this creature enters, investigate.",
+        "draws only for 2 mana more, played as",
+    ),
+    (
+        "Free Clue",
+        "Creature \u2014 Human Soldier",
+        1,
+        "When this creature enters, investigate and draw a card.",
+        "",
+    ),
     (
         "Sunpearl Kirin",
         "Creature \u2014 Kirin",
