@@ -1998,6 +1998,13 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # Weftwalking, which lets the others do it too.
+    (
+        "{4}{U}{U}",
+        "The first spell each player casts during each of their turns may be "
+        "cast without paying its mana cost.",
+        True,
+    ),
     # You're one of "each player" (Hypergenesis), but lands are ramp.
     (
         "{2}{U}",

@@ -1100,13 +1100,16 @@ FROM_GRAVEYARD = re.compile(
 # A card that plays others for you: Pantlaza's discover, cascade (Maelstrom
 # Wanderer's own, or The First Sliver's gift), Etali's "you may cast any number
 # of spells ... without paying their mana costs", or for something other than
-# mana (Rooftop Storm's {0}). Not one that watches for cascade (The First
-# Doctor) or that casts only itself (Once Upon a Time's "if this spell is the
-# first spell you've cast this game, you may cast it").
+# mana (Rooftop Storm's {0}). Weftwalking says it the other way round: your
+# first spell "may be cast without paying its mana cost". Not one that
+# watches for cascade (The First Doctor) or that casts only itself (Once Upon a
+# Time's "if this spell is the first spell you've cast this game, you may cast
+# it").
 FREE_SPELLS = re.compile(
     r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
     r"|(?<!\bthis game, )\byou may (?:cast|play) (?!this\b)[^.]*"
     r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
+    r"|\bspells? [^.]*\b(?:may|can) be cast without paying\b"
     r"|\byou may pay \{0\} rather than pay the mana cost for\b"
     # You're one of "each player" (Hypergenesis, Show and Tell).
     r"|\beach player (?:may )?puts? [^.]*\b(?:creature|permanent)\b[^.]*"
