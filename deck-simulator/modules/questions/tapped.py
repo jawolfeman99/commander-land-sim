@@ -17,6 +17,7 @@ from modules import (
     whole_deck,
     wording,
 )
+from modules.questions import plan
 
 
 class Details(TypedDict):
@@ -53,11 +54,26 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     )
 
 
+def _planned(rows: sim_rows.Rows) -> str:
+    """Says that the plan swaps tapped lands that cost little, or ""."""
+    best = plan.recommended(rows)
+    swapped = sum(
+        step["count"]
+        for step in (best["steps"] if best else [])
+        if step["cut"]["what"] == "tapped"
+    )
+    if not swapped:
+        return ""
+    return (
+        f" The plan still swaps {wording.count_word(swapped)} of them: it goes "
+        "by your vital signs, and this by the mana you spend."
+    )
+
+
 def _verdict(
     details: Details, margin: advice.Margin, rows: sim_rows.Rows
 ) -> advice.Finding:
     """What your tapped lands cost early on."""
-    del rows
     cost = (
         details["all_untapped"]["spent_t1_t6"]
         - details["with_tapped"]["spent_t1_t6"]
@@ -76,7 +92,9 @@ def _verdict(
             "Your tapped lands slow you down a little",
             text + " Swapping a few for lands that enter untapped helps.",
         )
-    return advice.finding(advice.GOOD, "Your tapped lands barely matter", text)
+    return advice.finding(
+        advice.GOOD, "Your tapped lands barely matter", text + _planned(rows)
+    )
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:

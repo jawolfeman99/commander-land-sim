@@ -456,6 +456,19 @@ def ramp_advice(deck: Checked) -> list[str]:
     return [f"can afford more ramp, but {ramp['title']!r}"] * too_much
 
 
+def tapped_advice(deck: Checked) -> list[str]:
+    """Finds tapped lands that barely matter in a plan that swaps some."""
+    rows = deck.found.by_folder
+    best = plan.recommended(rows)
+    tapped = questions.QUESTIONS["tapped"].verdict_in(rows)
+    if not best or not tapped or tapped["status"] != advice.GOOD:
+        return []
+    swaps = any(step["cut"]["what"] == "tapped" for step in best["steps"])
+    if swaps and "The plan" not in tapped["text"]:
+        return [f"{tapped['title']!r}, but the plan swaps some"]
+    return []
+
+
 def the_counts(deck: Checked) -> list[str]:
     """Checks the kinds of card add up to the deck."""
     counted = re.search(
@@ -508,6 +521,7 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     land_advice,
     cheap_lands,
     ramp_advice,
+    tapped_advice,
     the_counts,
     slips,
 ]

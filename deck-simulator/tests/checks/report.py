@@ -1282,6 +1282,19 @@ def _one_or_more(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         slow = rows["tapped"]["details"] | {"tapped": count}
         said = slowed(slow, rows["tapped"]["margin"], rows)["text"]
         checks.append((f"{count}: {said}", entering in said))
+    # A plan swapped two tapped lands that "barely matter", with no word on it.
+    free = rows["tapped"]["details"] | {
+        "with_tapped": rows["tapped"]["details"]["all_untapped"]
+    }
+    alone = {"tapped": rows["tapped"]}
+    for label, plans, wanted in (
+        ("a plan that swaps", {"plan": plan_row(0.5)}, True),
+        ("no plan", {}, False),
+    ):
+        said = slowed(free, rows["tapped"]["margin"], alone | plans)["text"]
+        checks.append(
+            (f"{label}: {said}", ("still swaps two of them" in said) == wanted)
+        )
     checks += [
         (f"1 and {count}: {verb}", wording.verb(count, "do") == verb)
         for count, verb in ((1, "does"), (0, "do"), (2, "do"))
