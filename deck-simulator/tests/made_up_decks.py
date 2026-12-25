@@ -442,6 +442,28 @@ def cheap_lands(deck: Checked) -> list[str]:
     return [f"{tried[1]} lands cost little, but: {each}" for each in worse]
 
 
+# What one part of the health section can ask for, and its opposite.
+OPPOSITES = (
+    ("land or two more", "fewer lands,"),
+    ("fewer lands,", "cheap ramp"),
+    ("cheap ramp", "less ramp"),
+    ("cheap spells", "bigger spells"),
+)
+
+
+def health_advice(deck: Checked) -> list[str]:
+    """Finds two vital signs that ask for opposite things."""
+    signs = your_deck.vital_signs(deck.found.by_folder).values()
+    fixes = [f"{seen.fix}," for seen in signs if seen.off]
+    return [
+        f"{one!r} and {other!r}"
+        for one in fixes
+        for other in fixes
+        for asks, opposite in OPPOSITES
+        if asks in one and opposite in other
+    ]
+
+
 def ramp_advice(deck: Checked) -> list[str]:
     """Finds a deck that can afford more ramp and has too much of it."""
     rows = deck.found.by_folder
@@ -520,6 +542,7 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     the_plan,
     land_advice,
     cheap_lands,
+    health_advice,
     ramp_advice,
     tapped_advice,
     the_counts,

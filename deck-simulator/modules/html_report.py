@@ -469,7 +469,7 @@ def _sign_words(seen: health.Comparison, pair: bool) -> str:
     if seen.yours.luck:
         text += f" That's {seen.yours.luck}."
     if seen.off:
-        text += f" What usually helps: {seen.sign.fix}."
+        text += f" What usually helps: {seen.fix}."
     return text
 
 

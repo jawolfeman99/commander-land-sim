@@ -1243,6 +1243,14 @@ def check_trade_offs() -> int:
     full_hand["empty_t8"] = benchmark["empty_t8"]
     room_for_ramp = trade_offs.roomiest(full_hand, benchmark)
     full_hand["wasted_t1_t8"] += health.sign_for("wasted_t1_t8").healthy
+    # Ezio's deck was told "a land or two more, or cheap ramp" and, for its
+    # unused mana, "fewer lands or ramp".
+    apart = benchmark.copy()
+    apart["stuck_t4"] += 1
+    apart["wasted_t1_t8"] += 10
+    helps = {
+        seen.sign.key: seen.fix for seen in health.compare([apart], benchmark)
+    }
     big: list[card_changes.Step] = [
         {"cut": {"what": "spell", "cost": 2}, "add": "big", "count": 4}
     ]
@@ -1272,6 +1280,11 @@ def check_trade_offs() -> int:
          trade_offs.roomiest(full_hand, benchmark) is None),
         ("but it is with none",
          room_for_ramp is not None and "ramp" in room_for_ramp.sign.afford),
+        (f"no sign asks for what another warns of: {helps}",
+         helps["stuck_t4"] == "a land or two more"
+         and helps["wasted_t1_t8"]
+         == "more card draw, a few bigger spells, or less ramp"),
+        ("and a healthy one asks for nothing", helps["empty_t8"] == ""),
         ("no room at the edge of yellow",
          trade_offs.roomiest(tight, benchmark) is None),
         ("a small share has a decimal",

@@ -64,6 +64,25 @@ SignKey = Literal[
 ]
 
 
+class Remedy(NamedTuple):
+    """Something that usually helps a vital sign that's off.
+
+    Attributes:
+        words: What to do: "more card draw".
+        against: The signs that ask for the opposite when they're off, so it
+            isn't said then: no "fewer lands" to a deck stuck on two.
+    """
+
+    words: str
+    against: tuple[SignKey, ...] = ()
+
+
+def _either(remedies: Sequence[Remedy]) -> str:
+    """Joins what helps: "A", "A, or B", "A, B, or C"."""
+    words = [remedy.words for remedy in remedies]
+    return ", ".join([*words[:-1], f"or {words[-1]}"] if words[1:] else words)
+
+
 @dataclasses.dataclass(frozen=True)
 class Sign:
     """One vital sign: a number from a game summary where lower is better.
@@ -84,7 +103,7 @@ class Sign:
             If it's off already, there's no room after all.
         better: What it means for the number to go down, in a few words.
         worse: What it means for the number to go up.
-        fix: What usually helps when it's off.
+        remedies: What usually helps when it's off.
     """
 
     key: SignKey
@@ -100,7 +119,12 @@ class Sign:
     worse: str
     percent: bool
     unit: str
-    fix: str
+    remedies: tuple[Remedy, ...]
+
+    @property
+    def fix(self) -> str:
+        """All that usually helps, whatever the deck's other signs say."""
+        return _either(self.remedies)
 
 
 # The margins come from what the sims show moves them: going from 6 to 14
@@ -123,7 +147,10 @@ SIGNS = [
         worse="more early turns with nothing cast",
         percent=True,
         unit="",
-        fix="more cheap spells (1-2 mana), or fewer lands that enter tapped",
+        remedies=(
+            Remedy("more cheap spells (1-2 mana)"),
+            Remedy("fewer lands that enter tapped"),
+        ),
     ),
     Sign(
         key="stuck_t4",
@@ -139,7 +166,10 @@ SIGNS = [
         worse="you're stuck on 2 lands more often",
         percent=True,
         unit="",
-        fix="a land or two more, or cheap ramp",
+        remedies=(
+            Remedy("a land or two more"),
+            Remedy("cheap ramp", against=("wasted_t1_t8",)),
+        ),
     ),
     Sign(
         key="cmdr_turn",
@@ -156,8 +186,12 @@ SIGNS = [
         worse="your commander comes down later",
         percent=False,
         unit="turn",
-        fix="more cheap ramp (Sol Ring, "
-        f"{sim_cards.CARDS['rock'].cost}-mana rocks)",
+        remedies=(
+            Remedy(
+                "more cheap ramp (Sol Ring, "
+                f"{sim_cards.CARDS['rock'].cost}-mana rocks)"
+            ),
+        ),
     ),
     Sign(
         key="empty_t8",
@@ -173,7 +207,13 @@ SIGNS = [
         worse="your hand runs out more often",
         percent=True,
         unit="",
-        fix="more card draw, or a few bigger spells in place of cheap ones",
+        remedies=(
+            Remedy("more card draw"),
+            Remedy(
+                "a few bigger spells in place of cheap ones",
+                against=("idle_t2_t4",),
+            ),
+        ),
     ),
     Sign(
         key="wasted_t1_t8",
@@ -192,7 +232,12 @@ SIGNS = [
         worse="more mana left unused",
         percent=False,
         unit="mana",
-        fix="more card draw, a few bigger spells, or fewer lands or ramp",
+        remedies=(
+            Remedy("more card draw"),
+            Remedy("a few bigger spells", against=("idle_t2_t4",)),
+            Remedy("fewer lands", against=("stuck_t4", "cmdr_turn")),
+            Remedy("less ramp", against=("cmdr_turn",)),
+        ),
     ),
 ]
 
@@ -292,6 +337,8 @@ class Comparison:
         green_to: The highest number that's still healthy.
         red_past: The highest number that only needs a look.
         extra: How many more decimals than usual its numbers have.
+        fix: What usually helps, if it's off: none that would make worse
+            another sign that's off too.
     """
 
     sign: Sign
@@ -300,6 +347,7 @@ class Comparison:
     green_to: float
     red_past: float
     extra: int
+    fix: str = ""
 
     @property
     def yours(self) -> Reading:
@@ -340,7 +388,23 @@ def compare(
         decks: How each deck plays, yours first.
         benchmark: How the benchmark deck plays.
     """
-    return [_compare(sign, decks, benchmark) for sign in SIGNS]
+    signs = [_compare(sign, decks, benchmark) for sign in SIGNS]
+    off = {seen.sign.key for seen in signs if seen.off}
+    return [
+        dataclasses.replace(
+            seen,
+            fix=_either(
+                [
+                    remedy
+                    for remedy in seen.sign.remedies
+                    if off.isdisjoint(remedy.against)
+                ]
+            ),
+        )
+        if seen.off
+        else seen
+        for seen in signs
+    ]
 
 
 def _compare(

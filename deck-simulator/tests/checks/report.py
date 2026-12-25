@@ -1695,11 +1695,14 @@ def _out_of_cards(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     rows = {row["folder"]: row for row in plan_rows(played, 0.3)}
     verdict = questions.QUESTIONS["card-draw"].verdict_in(rows)
     assert verdict is not None
-    helps = health.sign_for("empty_t8").fix
+    signs = your_deck.vital_signs(rows)
+    helps = signs["empty_t8"].fix
     return [
         (
             f"the health section's advice: {verdict['text']}",
-            helps in verdict["text"] and "ramp" not in verdict["text"],
+            helps != ""
+            and helps in verdict["text"]
+            and "ramp" not in verdict["text"],
         )
     ]
 
