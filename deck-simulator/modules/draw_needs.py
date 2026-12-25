@@ -214,8 +214,11 @@ _UNSEEN = {
     ),
     # Combustible Gearhulk's "target opponent may have you draw three cards".
     THEIR_CHOICE: re.compile(r"^may have you$"),
-    # Cosima, God of the Voyage's voyage counters.
-    "how many counters it has": re.compile(r"\bnumber of [\w+/-]+ counters\b"),
+    # Cosima, God of the Voyage's voyage counters. Gwen Stacy's other side
+    # uses them up: "Remove two counters from Ghost-Spider".
+    "how many counters you have": re.compile(
+        r"\bnumber of [\w+/-]+ counters\b|\bremove [^,\n]*\bcounters?\b"
+    ),
 }
 # The same for a draw that only luck gives you (draw_cards.only_by_luck).
 _LUCK = "luck"
@@ -234,7 +237,8 @@ _DEPENDS_ON = re.compile(
     # Someone else decides: "target opponent may have you draw a card".
     r"|\b(?:opponent|player) (may have you) draw\b"
     # "{2}, Sacrifice another creature: Draw a card."
-    r"|^([^:\n]*\bsacrifice\b[^:\n]*):"
+    # "Remove two counters from this creature: Draw a card."
+    r"|^([^:\n]*\b(?:sacrifice|remove)\b[^:\n]*):"
 )
 
 

@@ -3061,7 +3061,12 @@ GUESS_CASES = [
         "At the beginning of your upkeep, draw X cards, where X is the number "
         "of voyage counters on this creature. // Whenever a Vehicle you "
         "control deals combat damage to a player, you gain 2 life.",
-        "how many counters it has",
+        "how many counters you have",
+    ),
+    # Gwen Stacy's other side.
+    (
+        "Remove two counters from this creature: Draw a card.",
+        "how many counters you have",
     ),
     # What it does besides drawing doesn't count.
     (

@@ -416,7 +416,7 @@ Guardian Idol	rock
 Guild Artisan	spell	makes Treasure, but only if no opponent has more life than that player, played as a plain spell	background background	
 Guildless Commons	land tapped	land that makes 2 or more mana, played as 1 mana		C
 Gush	draw2	costs 5, played as a 2-mana spell that draws two		
-Gwen Stacy // Ghost-Spider	engine		commander	
+Gwen Stacy // Ghost-Spider	engine		commander		how many counters you have
 Gwenna, Eyes of Gaea	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1	commander	
 Gyre Sage	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Haldan, Avid Arcanist	spell		commander partner with Pako, Arcane Retriever	
@@ -706,7 +706,7 @@ Ravenous Cosmozoan	spell	can cost less than its mana value, which the sims don't
 Razor Golem	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell		
 Razorgrass Ambush // Razorgrass Field	land			W
 Realm of Koh	land			B
-Reconnaissance Partition	engine	finds lands in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn		
+Reconnaissance Partition	engine	finds lands in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn			how many counters you have
 Referee Squad	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Refurbished Familiar	value	can cost less than its mana value (affinity), which the sims don't play, played as card draw only		
 Regna, the Redeemer	spell		commander partner with Krav, the Unredeemed	
