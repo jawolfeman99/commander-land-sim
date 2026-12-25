@@ -399,6 +399,14 @@ CARD_CASES = [
         "one of them. You may play the exiled card this turn.",
         "draw2",
     ),
+    (
+        "Half Hydra",
+        "Creature \u2014 Jellyfish Hydra Beast",
+        5,
+        "When you cast this spell, you gain half X life and draw half X "
+        "cards. Round down each time.",
+        "value",
+    ),
     # Only what a spell always draws counts: Visions of Beyond is no Ancestral
     # Recall until late in the game.
     (

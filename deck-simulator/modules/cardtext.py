@@ -361,6 +361,8 @@ SPELLED_OUT = [
         r"you may play the exiled card this turn\b",
         r"put two of them into your hand, \1exile none",
     ),
+    # "Draw half X cards" (Hydroid Krasis): X is yours to choose.
+    (r"\bdraw half x cards\b", "draw x cards"),
     (r"\binvestigates?\b", CLUE),
     # The same in other words (Forecasting Fortune Teller). One made with a
     # Treasure is about the mana.
