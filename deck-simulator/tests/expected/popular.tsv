@@ -807,7 +807,7 @@ Golgari Keyrune	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Golgari Locket	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Golgari Rot Farm	land tapped	land that makes 2 or more mana, played as 1 mana		BG
 Golgari Signet	rock			
-Gond Gate	land			WUBRG
+Gond Gate	land	land that has others enter untapped, which the sims don't play, played as a plain land		WUBRG
 Gongaga, Reactor Town	land tapped			RG
 Goreclaw, Terror of Qal Sisma	spell	makes spells cheaper, played as a plain spell	commander	
 Grab the Prize	draw2			
@@ -1198,7 +1198,7 @@ Marsh Flats	land fetch			WB
 Marwyn, the Nurturer	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Mass of Mysteries	spell		commander	
 Maze of Shadows	land			C
-Maze's End	land tapped			C
+Maze's End	land tapped	land that finds another land for mana, played as a land that doesn't fetch		C
 Mazirek, Kraul Death Priest	spell		commander	
 Meandering River	land tapped			WU
 Mech Hangar	land			WUBRG

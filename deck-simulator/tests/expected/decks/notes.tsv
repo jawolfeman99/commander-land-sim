@@ -334,8 +334,10 @@ lands_arixmethes	Crop Rotation	finds lands in a way the sims don't play, played 
 lands_arixmethes	Crucible of Worlds	gets lands back from your graveyard, which the sims don't play, played as a plain spell
 lands_arixmethes	Demolition Field	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Exploration	plays extra lands, which the sims don't, played as a plain spell
+lands_arixmethes	Gond Gate	land that has others enter untapped, which the sims don't play, played as a plain land
 lands_arixmethes	Jolrael, Voice of Zhalfir	costs 4, played as a 3-mana card that draws an extra card every turn
 lands_arixmethes	Life from the Loam	gets lands back from your graveyard, which the sims don't play, played as a plain spell
+lands_arixmethes	Maze's End	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Myriad Landscape	land that finds another land for mana, played as a land that doesn't fetch
 lands_arixmethes	Ramunap Excavator	gets lands back from your graveyard, which the sims don't play, played as a plain spell
 lands_arixmethes	Reshape the Earth	finds lands in a way the sims don't play, played as a plain spell

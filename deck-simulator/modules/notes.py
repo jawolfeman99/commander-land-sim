@@ -642,14 +642,23 @@ COSTS_A_LAND = re.compile(
 )
 
 
+# Amulet of Vigor, Spelunking, Gond Gate. Lands that enter tapped cost their
+# mana that turn in the sims.
+UNTAPS_LANDS = re.compile(
+    r"\bwhenever a permanent you control enters tapped, untap it"
+    r"|\b(?:(?:lands|gates) you control|other permanents) enter untapped"
+)
+
+
 def _land_note(card: Card) -> Note:
     """Says how a land differs from the 1 untapped mana the sims give it.
 
     It makes more mana, or none until it has what it needs (Temple of the
     False God, Skycloud Expanse), takes back a land you have, plays a card
-    for free (Spinerock Knoll), or finds a land only for mana (Bant Panorama's
-    "{1}, {T}, Sacrifice this land: Search your library", Thawing Glaciers),
-    which free_land_search doesn't count as a fetch.
+    for free (Spinerock Knoll), has others enter untapped (Gond Gate), or
+    finds a land only for mana (Bant Panorama's "{1}, {T}, Sacrifice this
+    land: Search your library", Thawing Glaciers), which free_land_search
+    doesn't count as a fetch.
     """
     text = cardtext.text_of(card)
     mana = ramp_cards.tap_mana(text)
@@ -679,6 +688,10 @@ def _land_note(card: Card) -> Note:
         )
     if plays_free_cards(card):
         return Note(FREE_CARDS, "a plain land")
+    if UNTAPS_LANDS.search(text):
+        return Note(
+            f"land that has others enter untapped{UNPLAYED}", "a plain land"
+        )
     return Note()
 
 
@@ -1003,13 +1016,7 @@ def _land_mana(text: str) -> str:
     # Overlord of the Hauntwoods' Everywhere, Jyoti's Forest Dryads.
     if re.search(r"\bcreates? [^.\n]*\bland (?:creature )?tokens?\b", text):
         return "makes land tokens"
-    # Amulet of Vigor, Spelunking. Lands that enter tapped cost their mana that
-    # turn in the sims.
-    if re.search(
-        r"\bwhenever a permanent you control enters tapped, untap it"
-        r"|\b(?:lands you control|other permanents) enter untapped",
-        text,
-    ):
+    if UNTAPS_LANDS.search(text):
         return "untaps lands that enter tapped, which the sims don't"
     for sentence in cardtext.sentences(text):
         found = re.search(

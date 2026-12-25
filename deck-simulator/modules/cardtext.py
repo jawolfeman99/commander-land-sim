@@ -73,7 +73,7 @@ MANA_ABILITY = re.compile(
 
 LAND_SEARCH = re.compile(
     r"search your library for "
-    r"[^.]*\b(lands?|forest|plains|island|swamp|mountain)\b"
+    r"[^.]*\b(lands?|forest|plains|island|swamp|mountain|gate)\b"
 )
 
 

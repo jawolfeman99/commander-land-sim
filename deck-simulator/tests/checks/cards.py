@@ -1746,6 +1746,25 @@ NOTE_CASES = [
         "makes more mana as the game goes on, played as a 1-mana creature that "
         "adds 1",
     ),
+    # The same from a land (Gond Gate), and one that finds a Gate (Maze's End).
+    (
+        "Gate Gate",
+        "Land \u2014 Gate",
+        0,
+        "Gates you control enter untapped.\n{T}: Add {C}.",
+        "land that has others enter untapped, which the sims don't play, "
+        "played as a plain land",
+    ),
+    (
+        "Maze's Exit",
+        "Land",
+        0,
+        "This land enters tapped.\n{T}: Add {C}.\n{3}, {T}, Return this land "
+        "to its owner's hand: Search your library for a Gate card, put it "
+        "onto the battlefield, then shuffle.",
+        "land that finds another land for mana, played as a land that doesn't "
+        "fetch",
+    ),
     # Lands that enter tapped cost you no mana (Amulet of Vigor, Spelunking).
     (
         "Vigor",
