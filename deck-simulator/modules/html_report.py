@@ -676,6 +676,9 @@ def _legality(legal: legality.Result) -> list[str]:
         else "No Game Changers, so card choice alone doesn't push it above "
         "bracket 1-2 (how fast it wins still matters)."
     )
+    # Two Game Changers alone would fit Bracket 3, but not if one is Mox Amber.
+    if legal["fast_mana"] and legal["reasons"]:
+        text += f" {legal['reasons'][0]}"
     parts.append(
         page_shell.finding(
             {

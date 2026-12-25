@@ -584,6 +584,7 @@ def check_report() -> int:
     checks += _key_numbers()
     checks += _guesses(played)
     checks += _undersold(played)
+    checks += _bracket_reason(played)
     checks += _problem_boxes(played)
     checks += _other_pages(played)
     checks += _same_tables(played)
@@ -886,6 +887,27 @@ def _guesses(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             draw_needs.GUESS in now["report"]
             and draw_needs.GUESS in now["text"],
         ),
+    ]
+
+
+def _bracket_reason(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks the page says why fast mana puts a deck in a higher bracket."""
+
+    def page(names: list[str]) -> str:
+        """Returns the words of a report on a deck with these cards."""
+        found = found_with(plan_rows(played, 0.5))
+        lists = {"banned": [], "game_changers": names}
+        found.legal = legality.check(names, lists)
+        return Page(html_report.build(found)).text
+
+    fast, slow = page(["Cyclonic Rift", "Mox Amber"]), page(["Cyclonic Rift"])
+    return [
+        (
+            "fast mana is why it's a higher bracket",
+            "deck fits is 4. Not Bracket 3: Mox Amber is Permanent Fast Mana, "
+            "which it doesn't allow." in fast,
+        ),
+        ("without it, the count says why", "Not Bracket" not in slow),
     ]
 
 
