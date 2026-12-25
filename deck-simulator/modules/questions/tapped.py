@@ -141,6 +141,6 @@ QUESTION = question.Question(
     tables=_tables,
     verdict=_verdict,
     about="tapped lands",
-    heading="Ramp and card draw",
+    heading="Lands",
     title="Tapped lands",
 )

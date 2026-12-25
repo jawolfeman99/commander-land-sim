@@ -1940,6 +1940,13 @@ def _new_question(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             >= set(html_report.FINDINGS)
             and {each.heading for each in real} >= set(html_report.HEADINGS),
         ),
+        (
+            "what your lands cost you is in the section on lands",
+            all(
+                questions.QUESTIONS[folder].heading == "Lands"
+                for folder in ("tapped", "bonus-04")
+            ),
+        ),
     ]
 
 

@@ -91,7 +91,7 @@ QUESTION = question.Question(
     shape=Details,
     ask=_ask,
     tables=_tables,
-    heading="Ramp and card draw",
+    heading="Lands",
     title="Fetch lands",
     section=_section,
 )
