@@ -571,6 +571,7 @@ def check_report() -> int:
     checks += _draw_words()
     checks += _land_count(played)
     checks += _land_clash()
+    checks += _other_plans()
     checks += _enough_lands()
     checks += _commander_note(played)
     checks += _partner_words()
@@ -1467,6 +1468,27 @@ def _enough_lands() -> list[tuple[str, bool]]:
             "What you'd give up: your hand runs out more often (75% to 78%"
             in verdict["text"],
         ),
+    ]
+
+
+def _other_plans() -> list[tuple[str, bool]]:
+    """Checks a plan that's clearly worse isn't said to work about as well."""
+    row = plan_row(0.3)
+    best = row["details"]["plans"][0]
+    row["details"]["plans"] += [
+        best | {"shortfall": best["shortfall"] + more, "steps": [step]}
+        for more, step in zip((0.2, 0.4), best["steps"], strict=True)
+    ]
+    close, worse = (
+        card_changes.short_steps(each["steps"])
+        for each in row["details"]["plans"][1:]
+    )
+    said = Page(build([row])).text.partition("work about as well")[2]
+    return [
+        (
+            f"{close}, not {worse}: {said[:80]}",
+            close in said and worse not in said,
+        )
     ]
 
 

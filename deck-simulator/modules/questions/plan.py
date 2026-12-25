@@ -325,7 +325,12 @@ def section(found: deck_results.DeckResults) -> list[str]:
         ("Benchmark deck", benchmark),
     ]
     parts.append(page_shell.sim_table(sim_tables.signs(decks, benchmark)))
-    others = details["plans"][1:]
+    others = [
+        each
+        for each in details["plans"]
+        if each is not best
+        and each["shortfall"] - best["shortfall"] < details["worth"]
+    ]
     if others:
         parts += [
             '<p class="note">Other changes that work about as well: '
