@@ -465,6 +465,22 @@ FINDS_CARD = re.compile(
 )
 
 
+def in_short(does: str) -> str:
+    """Returns the first thing a card's note says it does, to count alike.
+
+    What it does comes first, then its price: "makes Treasure, and costs 4"
+    (Big Score). "Finds you an instant card" and "may find you a land card" are
+    both finding a card.
+
+    Args:
+        does: A Note's "does".
+    """
+    first, _, _ = does.partition(", and ")
+    if re.match(r"(?:may )?finds? you\b", first):
+        return f"finds you a card{UNPLAYED}"
+    return first
+
+
 def _finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":

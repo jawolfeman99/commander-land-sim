@@ -917,6 +917,13 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
 
     many = page([treasure, priced, ritual, dear] + [plain] * 6 + [forest] * 9)
     few = page([treasure] * 2 + [dear] * 3 + [plain] * 5)
+    # Every tutor names another card, and they're all finding one: a deck of
+    # them had "Most often: ... (1 of them)".
+    tutors = [
+        treasure | {"does": f"{finds}, which the sims don't play"}
+        for finds in ("finds you an instant card", "may find you a Gate card")
+    ]
+    finders = page([treasure, *tutors] + [plain] * 7)
     said = (
         "3 of your 10 spells do more than the sims count. Most often: "
         "\u201cmakes Treasure\u201d (2 of them)."
@@ -930,6 +937,11 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             and "This plan may be off for your deck" in many,
         ),
         ("a deck with few of them has no warning", "spells do" not in few),
+        (
+            "tutors count together",
+            "\u201cfinds you a card, which the sims don't play\u201d (2 of "
+            "them)" in finders,
+        ),
     ]
 
 
