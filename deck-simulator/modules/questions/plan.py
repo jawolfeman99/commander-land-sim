@@ -137,16 +137,28 @@ def combinations(possible: list[Move]) -> list[list[card_changes.Step]]:
     """Returns every plan to try: each move alone, and every two together."""
     plans = [[_step(move, size)] for move in possible for size in SIZES]
     for first, second in itertools.combinations(possible, 2):
-        # Cutting a land to add a land undoes itself, and so does cutting big
-        # spells to add big ones.
-        undoes = (
-            (first[1] == "lands" and second[0]["what"] == "land")
-            or (second[1] == "lands" and first[0]["what"] == "land")
-            or {first[1], second[1]} == {"spell", "big"}
-        )
-        if not undoes:
-            plans.append([_step(first, PAIR), _step(second, PAIR)])
+        together = _together(first, second)
+        if together and together not in plans:
+            plans.append(together)
     return plans
+
+
+def _together(first: Move, second: Move) -> list[card_changes.Step]:
+    """Returns two moves made at once, or [] if that makes no sense.
+
+    Two that meet are one: 8-mana spells for 2-mana ones, and 2-mana spells
+    for lands, is 8-mana spells for lands.
+    """
+    # Cutting big spells to add big ones.
+    if {first[1], second[1]} == {"spell", "big"}:
+        return []
+    for (cut, middle), (next_cut, add) in (first, second), (second, first):
+        if card_changes.adds_back(middle, next_cut):
+            # A tapped land can only be swapped for an untapped one.
+            if cut["what"] == "tapped" or card_changes.adds_back(add, cut):
+                return []
+            return [_step((cut, add), PAIR)]
+    return [_step(first, PAIR), _step(second, PAIR)]
 
 
 def _step(move: Move, count: int) -> card_changes.Step:

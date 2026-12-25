@@ -260,6 +260,18 @@ def changes(
     }
 
 
+def adds_back(add: AddKind, cut: Cut) -> bool:
+    """Tells whether what one step adds is what another cuts.
+
+    Lands for a cut land, say, or 2-mana spells for a cut 2-mana spell.
+    """
+    if cut["what"] == "land":
+        return add == "lands"
+    if cut["what"] == "ramp":
+        return add == cut["kind"]
+    return cut["what"] == "spell" and SPELL_COSTS.get(add) == cut["cost"]
+
+
 def steps_name(steps: list[Step]) -> str:
     """Names a plan in a sim's answer: "cut 2 rock for lands and ..."."""
     return " and ".join(

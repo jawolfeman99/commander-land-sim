@@ -1063,7 +1063,27 @@ def check_plan() -> int:
                     for steps in plan.combinations(moves)
                 ),
             ),
+            (
+                f"{colors}, {fetches} fetches: no plan cuts what it adds",
+                not any(
+                    card_changes.adds_back(step["add"], other["cut"])
+                    for steps in plan.combinations(moves)
+                    for step in steps
+                    for other in steps
+                ),
+            ),
         ]
+    # A Sonic deck was told to cut 8-mana spells for 2-mana ones, and then
+    # 2-mana spells for lands.
+    top: card_changes.Cut = {"what": "spell", "cost": 8}
+    two: card_changes.Cut = {"what": "spell", "cost": 2}
+    checks.append(
+        (
+            "two changes that meet are one",
+            plan.combinations([(top, "spell"), (two, "lands")])[-1]
+            == [{"cut": top, "add": "lands", "count": plan.PAIR}],
+        )
+    )
     entries: list[classify.Entry] = [
         {"name": "Forest", "kind": "land", "mv": 0},
         {"name": "Temple of Plenty", "kind": "land", "mv": 0, "tapped": True},
