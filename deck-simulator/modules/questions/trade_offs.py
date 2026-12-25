@@ -241,7 +241,8 @@ def roomiest(
 ) -> health.Comparison | None:
     """Returns the sign that can get the most worse and stay healthy.
 
-    None if every sign is near its margin, or past it.
+    None if every sign is near its margin, or past it, or if spending its
+    room would make worse a sign that's off already.
     """
 
     def room(seen: health.Comparison) -> float:
@@ -249,7 +250,15 @@ def roomiest(
         return (seen.green_to - seen.yours.value) / seen.sign.healthy
 
     signs = health.compare([yours], benchmark)
-    best = max((seen for seen in signs if seen.sign.afford), key=room)
+    off = {seen.sign.key for seen in signs if seen.off}
+    best = max(
+        (
+            seen
+            for seen in signs
+            if seen.sign.afford and seen.sign.strains not in off
+        ),
+        key=room,
+    )
     return best if room(best) >= ROOM else None
 
 

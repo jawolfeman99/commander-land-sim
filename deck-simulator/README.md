@@ -271,7 +271,8 @@ sims are sure. The report says so next to a number like that, and puts a star on
 
 These limits are a judgment, not a rule of Magic. A little yellow is fine if you like what you get for it: bigger spells cost
 you some fast starts but give you more to do late. "Room to play with" shows that trade for your own deck, and which
-sign has the most room before it turns yellow.
+sign has the most room before it turns yellow. If using that room would make worse something that needs a look already
+(more ramp, when you leave mana unused), it isn't counted.
 
 ### Fast or big?
 

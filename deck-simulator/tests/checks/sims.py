@@ -1239,6 +1239,10 @@ def check_trade_offs() -> int:
         tight[sign.key] += sign.healthy
     spare_mana = tight.copy()
     spare_mana["wasted_t1_t8"] = benchmark["wasted_t1_t8"]
+    full_hand = tight.copy()
+    full_hand["empty_t8"] = benchmark["empty_t8"]
+    room_for_ramp = trade_offs.roomiest(full_hand, benchmark)
+    full_hand["wasted_t1_t8"] += health.sign_for("wasted_t1_t8").healthy
     big: list[card_changes.Step] = [
         {"cut": {"what": "spell", "cost": 2}, "add": "big", "count": 4}
     ]
@@ -1262,6 +1266,12 @@ def check_trade_offs() -> int:
         # afford more ramp, and that it had too much.
         ("unused mana alone is no room for more ramp",
          trade_offs.roomiest(spare_mana, benchmark) is None),
+        # The Prismatic Bridge's deck left too much mana unused, and was told
+        # that it could afford more lands and more ramp.
+        ("a full hand is no room for more ramp with mana unused",
+         trade_offs.roomiest(full_hand, benchmark) is None),
+        ("but it is with none",
+         room_for_ramp is not None and "ramp" in room_for_ramp.sign.afford),
         ("no room at the edge of yellow",
          trade_offs.roomiest(tight, benchmark) is None),
         ("a small share has a decimal",

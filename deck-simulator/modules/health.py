@@ -80,6 +80,8 @@ class Sign:
         unit: What it counts, when it isn't a share of games.
         afford: What a deck with room to spare in it can afford, or "" where
             that room can't be spent on its own.
+        strains: The sign that gets worse when that room is spent, or None.
+            If it's off already, there's no room after all.
         better: What it means for the number to go down, in a few words.
         worse: What it means for the number to go up.
         fix: What usually helps when it's off.
@@ -93,6 +95,7 @@ class Sign:
     watch: float
     notice: float
     afford: str
+    strains: SignKey | None
     better: str
     worse: str
     percent: bool
@@ -115,6 +118,7 @@ SIGNS = [
         watch=0.05,
         notice=0.01,
         afford="a few bigger spells in place of cheap ones",
+        strains=None,
         better="fewer early turns with nothing cast",
         worse="more early turns with nothing cast",
         percent=True,
@@ -130,6 +134,7 @@ SIGNS = [
         watch=0.05,
         notice=0.01,
         afford="a land or two fewer",
+        strains=None,
         better="you're stuck on 2 lands less often",
         worse="you're stuck on 2 lands more often",
         percent=True,
@@ -146,6 +151,7 @@ SIGNS = [
         notice=0.1,
         # No trade changes it much.
         afford="",
+        strains=None,
         better="your commander comes down sooner",
         worse="your commander comes down later",
         percent=False,
@@ -162,6 +168,7 @@ SIGNS = [
         watch=0.15,
         notice=0.03,
         afford="cheaper spells, more lands or more ramp",
+        strains="wasted_t1_t8",
         better="your hand runs out less often",
         worse="your hand runs out more often",
         percent=True,
@@ -180,6 +187,7 @@ SIGNS = [
         # More lands or ramp empty your hand too, so "Cards to play" says if
         # you can afford them.
         afford="",
+        strains=None,
         better="less mana left unused",
         worse="more mana left unused",
         percent=False,
