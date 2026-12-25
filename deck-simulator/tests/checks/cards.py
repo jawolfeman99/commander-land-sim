@@ -1724,6 +1724,15 @@ NOTE_CASES = [
         "",
     ),
     (
+        "Way of the Strong",
+        "Enchantment",
+        3,
+        "When this enchantment enters, empower Jace 5.",
+        "makes a Jace that can draw cards, which",
+    ),
+    # Its Jace has too little loyalty to draw.
+    ("Academic Descent", "Instant", 2, "Empower Jace 2.", ""),
+    (
         "Run with the Ancestors",
         "Sorcery",
         5,

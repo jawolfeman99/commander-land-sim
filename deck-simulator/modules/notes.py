@@ -374,8 +374,20 @@ def _more_cards(text: str) -> str:
 MINUS_ABILITY = re.compile(r"^\u2212\w+: (.*)", re.M)
 
 
+# "Empower Jace 5" puts five loyalty on a Jace token, whose "−3: Draw a card"
+# takes three. "Empower Jace 2" is enough only for a card that repeats it.
+MAKES_JACE = re.compile(
+    r"\bempower jace (?:x|[3-9])\b|\bwhenever [^\n]*\bempower jace \d"
+)
+
+
 def _minus_draw(text: str) -> str:
-    """Says if a planeswalker draws with a minus ability, or ""."""
+    """Says if a planeswalker draws with a minus ability, or "".
+
+    It's the card itself, or the Jace token it makes.
+    """
+    if MAKES_JACE.search(text):
+        return f"makes a Jace that can draw cards{UNPLAYED}"
     if not any(map(draw_cards.you_draw, MINUS_ABILITY.findall(text))):
         return ""
     return f"draws with a minus ability{UNPLAYED}"
