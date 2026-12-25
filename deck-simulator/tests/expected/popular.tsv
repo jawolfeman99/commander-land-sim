@@ -2069,7 +2069,7 @@ The Last Agni Kai	spell	makes mana in a way the sims don't play, played as a pla
 The Locust God	spell		commander	
 The Lonely Mountain	land			R
 The Lord of Pain	spell		commander	
-The Mana Rig	spell	makes Powerstone tokens for mana, played as a plain spell		
+The Mana Rig	engine	makes Powerstone tokens for mana, and draws only for X mana each time, played as a 3-mana card that draws an extra card every turn		
 The Master, Transcendent	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 The Mind Stone	rock			

@@ -363,7 +363,7 @@ Flight of Fancy	draw2	costs 4, played as a 2-mana spell that draws two
 Flood Plain	land tapped fetch			WU
 Flooded Grove	land			UG
 Flooded Strand	land fetch			WU
-Flow State	draw2			
+Flow State	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Folk Hero	engine		background background	
 Font of Mythos	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Footsteps of the Goryo	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		

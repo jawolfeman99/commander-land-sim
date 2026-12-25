@@ -232,6 +232,47 @@ CARD_CASES = [
         "Target player gains 2 life and draws a card.",
         "cantrip",
     ),
+    # "Up to two of them" is two (Shadow Prophecy), but not the two a full
+    # graveyard gives "instead" (Flow State). A permanent keeps them as well
+    # (Polygraph Orb, The Mana Rig).
+    (
+        "Shady Prophecy",
+        "Instant",
+        3,
+        "Look at the top X cards of your library, where X is the number of "
+        "basic land types among lands you control. Put up to two of them into "
+        "your hand and the rest into your graveyard. You lose 2 life.",
+        "draw2",
+    ),
+    (
+        "Flowing State",
+        "Sorcery",
+        2,
+        "Look at the top three cards of your library. Put one of them into "
+        "your hand and the rest on the bottom of your library in any order. "
+        "If there is an instant card and a sorcery card in your graveyard, "
+        "instead put two of them into your hand and the rest on the bottom of "
+        "your library in any order.",
+        "cantrip",
+    ),
+    (
+        "Lie Detector",
+        "Artifact",
+        5,
+        "When this artifact enters, look at the top four cards of your "
+        "library. Put two of them into your hand and the rest into your "
+        "graveyard. You lose 2 life.",
+        "draw2",
+    ),
+    (
+        "The Thran Rig",
+        "Artifact",
+        3,
+        "{X}{X}{X}, {T}: Look at the top X cards of your library. Put up to "
+        "two of them into your hand and the rest on the bottom of your "
+        "library in a random order.",
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

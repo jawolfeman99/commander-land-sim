@@ -25,7 +25,8 @@ TOP_TO_HAND = re.compile(
     # Pillage the Bog's "look at the top X cards of your library, where X is
     # twice the number of lands you control", too.
     r"|top \w+ cards of your library(?:, where x is [^.]*)?\. "
-    r"put (?:one|a card) of them into your hand"
+    # Polygraph Orb puts two there, and The Mana Rig up to two.
+    rf"put (?:a card|(?:up to )?{cardtext.COUNT}) of them into your hand"
     # Coiling Oracle: "Reveal the top card of your library. If it's a land
     # card, put it onto the battlefield. Otherwise, put that card into your
     # hand." Either way you get a card.
@@ -93,13 +94,15 @@ def cards_kept(text: str) -> int:
 
     A pile put into your hand (Fact or Fiction) keeps PILE_KEPT, and a card
     chosen by each opponent one for each of them. Not the "put two of them
-    into your hand instead" you pay more for (Consult the Star Charts, kicked).
+    into your hand instead" you pay more for (Consult the Star Charts, kicked)
+    or that waits for a full graveyard ("instead put two", Flow State).
     """
     piles = [PILE_KEPT] if PILE.search(text) else []
     piles += [OPPONENTS] if ONE_FROM_EACH.search(text) else []
     return max(
         cardtext.counts(
-            rf"\bput ({cardtext.COUNT}) of them into your hand(?! instead)",
+            rf"(?<!\binstead )\bput (?:up to )?({cardtext.COUNT}) of them "
+            r"into your hand(?! instead)",
             text,
         )
         + piles,
@@ -553,7 +556,13 @@ def sort_draw(
             return dict(result, kind="value", why=f"creature that draws {when}")
         # A noncreature permanent that draws as it enters is a draw spell that
         # stays around (Demonic Lore, Greed's Gambit), and so is a Saga.
-        drawn = max((cards_drawn(ability) for ability in entering), default=0)
+        drawn = max(
+            (
+                max(cards_drawn(ability), cards_kept(ability))
+                for ability in entering
+            ),
+            default=0,
+        )
         when = "as it enters"
         if from_chapters:
             drawn, when = from_chapters, "in its chapters"
