@@ -151,6 +151,9 @@ def _needs(card: Card, kind: str, note: Note) -> str:
     """
     if " only " in note.does or "luck" in note.does:
         return ""
+    # What card draw costs, it always costs.
+    if kind in cardsort.DRAW and note.too_cheap:
+        return ""
     # On its own, so the text left out isn't read again from its faces.
     alone: Card = cardtext.playable_face(card) | {"faces": []}
     text = cardtext.without_reminders(str(alone["oracle_text"]))
@@ -472,11 +475,35 @@ def _draw_note(card: Card, kind: str) -> Note:
 
     A draw engine that needs luck is in a list of its own (draw_needs.guesses).
     """
+    text = cardtext.text_of(card)
+    if kind == "engine":
+        when = _pays_to_draw(text)
+    else:
+        when = "with luck" if draw_cards.only_by_luck(text) else ""
     price = _price_note(cardtext.card_mana_value(card), kind)
-    sure = kind == "engine" or not draw_cards.only_by_luck(
-        cardtext.text_of(card)
-    )
-    return _only_when(price, kind, "draws", "" if sure else "with luck")
+    return _only_when(price, kind, "draws", when)
+
+
+def _pays_to_draw(text: str) -> str:
+    """Says what a card's draws cost each time, or "" if any is free.
+
+    Spectral Sailor's "{3}{U}: Draw a card" takes 4 mana a turn that the sims
+    spend on your other cards.
+    """
+    costs = []
+    for ability in text.split("\n"):
+        if not draw_cards.gets_you_cards(ability):
+            continue
+        paid = [
+            cardtext.mana_to_pay("".join(MANA_SYMBOL.findall(cost)).upper())
+            for cost, effect in _paid_abilities(ability)
+            if draw_cards.gets_you_cards(effect)
+        ]
+        if not paid:
+            return ""
+        costs += paid
+    # An {X} alone counts as 0: you choose how much.
+    return f"for {min(costs) or 'X'} mana each time" if costs else ""
 
 
 def _only_when(price: Note, kind: str, does: str, when: str) -> Note:

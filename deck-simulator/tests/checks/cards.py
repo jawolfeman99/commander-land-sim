@@ -655,6 +655,21 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    (
+        "Spectral Sailor",
+        "Creature — Spirit Pirate",
+        1,
+        "Flash\nFlying\n{3}{U}: Draw a card.",
+        "draws only for 4 mana each time, played as a 3-mana card that draws",
+    ),
+    (
+        "Free Sailor",
+        "Creature — Spirit Pirate",
+        1,
+        "{3}{U}: Draw a card.\nWhenever this creature deals combat damage to "
+        "a player, draw a card.",
+        "",
+    ),
     # A list of types has commas in it, and Fabricate's doesn't.
     (
         "Jeskai Monument",

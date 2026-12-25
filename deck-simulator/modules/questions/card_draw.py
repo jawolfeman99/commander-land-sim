@@ -180,7 +180,8 @@ def _pricey_draw(entries: list[classify.Entry]) -> list[str]:
     return [
         f'<p class="note">{html.escape("; ".join(pricey))} '
         f"{'costs' if one else 'cost'} more than the sims charge for card "
-        "draw, so your real games draw a little less than this (see "
+        f"draw, or {'needs' if one else 'need'} something first, so your real "
+        "games draw a little less than this (see "
         '<a href="#checks">Card checks</a>).</p>'
     ]
 

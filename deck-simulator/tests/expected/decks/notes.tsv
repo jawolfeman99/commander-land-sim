@@ -34,7 +34,7 @@ banned_and_game_changers	Flash	can get cards into play for free, which the sims 
 banned_and_game_changers	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
 banned_and_game_changers	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Gamble	finds you a card, which the sims don't play, played as a plain spell
-banned_and_game_changers	Golos, Tireless Pilgrim	finds lands in a way the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn
+banned_and_game_changers	Golos, Tireless Pilgrim	finds lands in a way the sims don't play, and costs 5 and draws only for 7 mana each time, played as a 3-mana card that draws an extra card every turn
 banned_and_game_changers	Grand Arbiter Augustin IV	makes spells cheaper, played as a plain spell
 banned_and_game_changers	Grim Monolith	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Griselbrand	costs 8, played as a 3-mana card that draws an extra card every turn
@@ -143,6 +143,7 @@ card_layouts_more	Galvanic Giant	costs 4, played as a 2-mana spell that draws tw
 card_layouts_more	Invasion of Vryn	costs 4, played as a 2-mana spell that draws two
 card_layouts_more	Invasion of Zendikar	costs 4, played as a 3-mana spell that finds two lands
 card_layouts_more	Joraga Treespeaker	makes mana in a way the sims don't play, but only at level 1, played as a plain spell
+card_layouts_more	Jushi Apprentice	draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn
 card_layouts_more	Urza's Saga	can get cards into play for free, which the sims don't play, played as a plain land
 cedh_fast_mana	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 cedh_fast_mana	Ancient Tomb	land that makes 2 or more mana, played as 1 mana

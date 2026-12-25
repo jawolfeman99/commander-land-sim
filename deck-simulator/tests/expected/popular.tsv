@@ -322,7 +322,7 @@ Chocobo Camp	land			G
 Choked Estuary	land			UB
 Chord of Calling	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Chromatic Lantern	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Chromatic Orrery	engine	makes mana in a way the sims don't play, and costs 7, played as a 3-mana card that draws an extra card every turn		
+Chromatic Orrery	engine	makes mana in a way the sims don't play, and costs 7 and draws only for 5 mana each time, played as a 3-mana card that draws an extra card every turn		
 Chrome Mox	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
 Chronatog Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Chulane, Teller of Tales	engine	plays extra lands, which the sims don't, and costs 5, played as a 3-mana card that draws an extra card every turn	commander		you cast a creature spell
@@ -772,7 +772,7 @@ Glacial Fortress	land			WU
 Glasspool Mimic // Glasspool Shore	land tapped			U
 Glasswing Grace // Age-Graced Chapel	land tapped			WB
 Gleaming Bastion	land			WU
-Gleaming Splendor	engine	makes Treasure, played as card draw only		
+Gleaming Splendor	engine	makes Treasure, and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn		
 Glimmerpost	land			C
 Glimmervoid	land			WUBRG
 Glissa Sunslayer	engine		commander		combat
@@ -1042,7 +1042,7 @@ Keldon Megaliths	land tapped			R
 Keldon Necropolis	land			C
 Kellogg, Dangerous Mind	spell	makes Treasure, played as a plain spell	commander	
 Kenrith's Transformation	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Kenrith, the Returned King	engine	brings cards back from the graveyard, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Kenrith, the Returned King	engine	brings cards back from the graveyard, which the sims don't play, and costs 5 and draws only for 4 mana each time, played as a 3-mana card that draws an extra card every turn	commander	
 Kess, Dissident Mage	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Kessig Wolf Run	land			C
 Ketria Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1112,7 +1112,7 @@ Leyline of Mutation	spell	makes spells cheaper, played as a plain spell
 Library	land tapped			UR
 Liesa, Forgotten Archangel	spell		commander	
 Life from the Loam	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
-Lifecrafter's Bestiary	engine				you cast a creature spell
+Lifecrafter's Bestiary	engine	draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn			you cast a creature spell
 Light Up the Stage	draw2	costs 3, played as a 2-mana spell that draws two		
 Lightning, Army of One	spell		commander	
 Liliana the Faultless	spell		commander	
@@ -1148,7 +1148,7 @@ Lounge	land tapped			BG
 Luck Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Lumbering Falls	land tapped			UG
 Lumra, Bellow of the Woods	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
-Lunar Convocation	engine			
+Lunar Convocation	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn		
 Lupinflower Village	land			W
 Lurrus of the Dream-Den	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Lush Oasis	land tapped			UG
@@ -1202,7 +1202,7 @@ Memorial to Glory	land tapped			W
 Memorial to Unity	land tapped			G
 Memorial to War	land tapped			R
 Mental Misstep	spell	takes 2 life for part of its cost, played as if the life were free		
-Mentor of the Meek	engine				another creature you control with power 2 or less enters
+Mentor of the Meek	engine	draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn			another creature you control with power 2 or less enters
 Mercadian Bazaar	land tapped	land that makes more mana as the game goes on, played as 1 mana		R
 Meren of Clan Nel Toth	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Mesa Enchantress	engine				you cast an enchantment spell
@@ -1535,7 +1535,7 @@ Raucous Theater	land tapped			BR
 Raugrin Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Raugrin Triome	land tapped			WUR
 Ravaged Highlands	land tapped			WUBRG
-Ravenous Squirrel	engine				your creatures dying
+Ravenous Squirrel	engine	draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn			your creatures dying
 Razorgrass Ambush // Razorgrass Field	land			W
 Razortide Bridge	land tapped			WU
 Razortrap Gorge	land			BR
@@ -1628,7 +1628,7 @@ Rustic Clachan	land			W
 Rustvale Bridge	land tapped			WR
 Sacred Foundry	land			WR
 Sacred Peaks	land tapped			WR
-Sai, Master Thopterist	engine		commander	
+Sai, Master Thopterist	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander	
 Sakashima of a Thousand Faces	spell		commander partner	
 Sakura-Tribe Elder	growth			
 Salt Flats	land tapped			WB
@@ -1753,7 +1753,7 @@ Shivan Oasis	land tapped			RG
 Shivan Reef	land			UR
 Shizo, Death's Storehouse	land			B
 Shore Leave Planet	land tapped			U
-Shorikai, Genesis Engine	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Shorikai, Genesis Engine	engine	costs 4 and draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn	commander	
 Shrine of Boundless Growth	spell	makes mana in a way the sims don't play, played as a plain spell		
 Shrine of the Forsaken Gods	land	land that makes 2 or more mana, played as 1 mana		C
 Shuri's Fabricator	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
@@ -2103,7 +2103,7 @@ Thriving Grove	land tapped			WUBRG
 Thriving Heath	land tapped			WUBRG
 Thriving Isle	land tapped			WUBRG
 Thriving Moor	land tapped			WUBRG
-Throne of Eldraine	engine	makes mana in a way the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn		
+Throne of Eldraine	engine	makes mana in a way the sims don't play, and costs 5 and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn		
 Throne of Makindi	land	land that makes 2 or more mana, played as 1 mana		WUBRG
 Throne of the High City	land			C
 Thunder Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -2138,7 +2138,7 @@ Torbran, Thane of Red Fell	spell		commander
 Toski, Bearer of Secrets	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
 Tournament Grounds	land			WBR
 Tower of the Magistrate	land			C
-Toxrill, the Corrosive	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
+Toxrill, the Corrosive	engine	costs 7 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Training Center	land			UR
 Training Compound	land			RG
 Tramway Station	land tapped			BR
@@ -2160,7 +2160,7 @@ Trenzalore Clocktower	land			U
 Tresserhorn Sinks	land tapped			BR
 Treva's Ruins	land	land that takes one of your lands back as it enters, played as a land of its own		WUG
 Tribute to the World Tree	engine				a creature you control enters, if its power is 3 or greater
-Triskaidekaphile	engine			
+Triskaidekaphile	engine	draws only for 4 mana each time, played as a 3-mana card that draws an extra card every turn		
 Troll-Horn Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Tropical Island	land			UG
 Trouble in Pairs	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
@@ -2230,7 +2230,7 @@ Valakut Awakening // Valakut Stoneforge	land tapped			R
 Valakut, the Molten Pinnacle	land tapped			R
 Valgavoth's Lair	land tapped			WUBRG
 Valgavoth, Terror Eater	spell	can play other players' cards, which the sims don't play, played as a plain spell	commander	
-Vampiric Rites	engine				your creatures dying
+Vampiric Rites	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn			your creatures dying
 Vanquish the Horde	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Vanquisher's Banner	engine	costs 5, played as a 3-mana card that draws an extra card every turn			you cast a creature spell of the chosen type
 Vastwood Fortification // Vastwood Thicket	land tapped			G

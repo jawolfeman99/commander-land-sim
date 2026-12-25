@@ -184,6 +184,11 @@ def you_draw(text: str) -> bool:
     )
 
 
+def gets_you_cards(text: str) -> bool:
+    """Tells whether the text draws you cards, or puts top cards in hand."""
+    return you_draw(text) or bool(TOP_TO_HAND.search(text))
+
+
 # A card gotten without drawing it: put into your hand, or a land into play.
 GETS_CARD = re.compile(
     r"\bput [^.\n]*\b(?:into your hand|onto the battlefield)"
@@ -243,8 +248,7 @@ def sure_draw(ability: str) -> int:
     """
     sentences = re.split(r"(?<=[.\n])", re.sub(r'"[^"]*"', "", ability))
     sure = "".join(s for s in sentences if not ON_CONDITION.search(s))
-    draws = you_draw(sure) or TOP_TO_HAND.search(sure)
-    return max(cards_drawn(sure), 1) if draws else 0
+    return max(cards_drawn(sure), 1) if gets_you_cards(sure) else 0
 
 
 def chapters_draw(text: str) -> int:
