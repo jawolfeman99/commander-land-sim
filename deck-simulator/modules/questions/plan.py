@@ -102,7 +102,8 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
     cuts: dict[str, card_changes.Cut] = {}
     if card_changes.plain_lands(deck) > 0:
         cuts["land"] = {"what": "land"}
-    if deck["tapped"] >= PAIR:
+    # A commander that has them enter untapped does this swap's work.
+    if deck["tapped"] >= PAIR and "commander_untaps" not in deck:
         cuts["tapped"] = {"what": "tapped"}
     if ramp:
         kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))

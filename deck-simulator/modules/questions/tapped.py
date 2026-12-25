@@ -20,12 +20,26 @@ from modules import (
 from modules.questions import plan
 
 
-class Details(TypedDict):
-    """Your tapped lands (how many) next to all untapped."""
+class _Played(TypedDict):
+    """What every deck's details have (see Details)."""
 
     tapped: int
     with_tapped: sim_rows.GameStats
     all_untapped: sim_rows.GameStats
+
+
+class Details(_Played, total=False):
+    """Your tapped lands (how many) next to all untapped.
+
+    Attributes:
+        tapped: How many of your lands enter tapped.
+        with_tapped: How your deck plays.
+        all_untapped: How it plays with every land untapped.
+        untaps: Your commander, if it has them enter untapped (The Wandering
+            Minstrel). Only there if so.
+    """
+
+    untaps: str
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
@@ -38,17 +52,20 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     sim = run.load("curve", "curve")
     with_tapped = whole_deck.play(run, sim)
     all_untapped = whole_deck.play(run, sim, {"tapped": 0})
+    details = Details(
+        tapped=deck["tapped"],
+        with_tapped=with_tapped,
+        all_untapped=all_untapped,
+    )
+    if "commander_untaps" in deck:
+        details["untaps"] = deck["commander_untaps"]
     return question.Answer(
         f"mana spent T1-6 {with_tapped['spent_t1_t6']:.1f} vs "
         f"{all_untapped['spent_t1_t6']:.1f} all untapped; commander turn "
         f"{with_tapped['cmdr_turn']:.2f} vs {all_untapped['cmdr_turn']:.2f}",
         value=with_tapped["spent_t1_t6"] - all_untapped["spent_t1_t6"],
         value_label="mana spent T1-6, your lands minus all untapped",
-        details=Details(
-            tapped=deck["tapped"],
-            with_tapped=with_tapped,
-            all_untapped=all_untapped,
-        ),
+        details=details,
         question=f"What {wording.verb(deck['tapped'], 'do')} your "
         f"{wording.plural(deck['tapped'], 'tapped land')} cost?",
     )
@@ -86,6 +103,14 @@ def _verdict(
         f"{cost:.1f} mana over your first 6 turns, next to the same deck "
         "with all lands untapped."
     )
+    if "untaps" in details:
+        return advice.finding(
+            advice.GOOD,
+            "Your commander makes up for your tapped lands",
+            f"{text} That's without {details['untaps']}, which the sims don't "
+            "play that way: once it's out, your lands enter untapped, so they "
+            "cost you less than this.",
+        )
     if advice.is_clear(cost, margin, advice.SMALL_MANA):
         return advice.finding(
             advice.LOOK,

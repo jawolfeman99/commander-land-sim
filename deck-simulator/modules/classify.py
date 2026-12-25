@@ -140,6 +140,9 @@ class Profile(_Counts, total=False):
             any.
         commander_sink: Whether one has an ability to spend a lot of mana on
             (notes.mana_sink), which the sims never do. Only there if so.
+        commander_untaps: The commander whose lands enter untapped (The
+            Wandering Minstrel), by name, so tapped lands cost you less than
+            the sims show. Only there if one does.
         colors: Your colors, such as "GU": the commanders' color identity, and
             the colors of cards their own rules let in (Maular, the Next
             Evolution's big creatures).
@@ -169,6 +172,7 @@ class Profile(_Counts, total=False):
     commander_ability_notes: list[str]
     commander_missed: list[str]
     commander_sink: bool
+    commander_untaps: str
     colors: str
     limited_lands: int
     land_colors: dict[str, int]
@@ -500,6 +504,9 @@ def profile(
         deck["commander_missed"] = missed
     if any(notes.mana_sink(card) for card in commander_cards):
         deck["commander_sink"] = True
+    for card in commander_cards:
+        if notes.UNTAPS_LANDS.search(cardtext.text_of(card)):
+            deck["commander_untaps"] = card["name"]
     pairs = [
         (_played_as(one), _played_as(other))
         for one, other in partners.pairs(entries)

@@ -1356,6 +1356,16 @@ def _one_or_more(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         slow = rows["tapped"]["details"] | {"tapped": count}
         said = slowed(slow, rows["tapped"]["margin"], rows)["text"]
         checks.append((f"{count}: {said}", entering in said))
+    # The Wandering Minstrel's report said to swap its tapped lands.
+    helped = rows["tapped"]["details"] | {"untaps": "The Wandering Piper"}
+    said = slowed(helped, rows["tapped"]["margin"], rows)["text"]
+    checks.append(
+        (
+            f"a commander that untaps them: {said}",
+            "That's without The Wandering Piper" in said
+            and "Swapping" not in said,
+        )
+    )
     # A plan swapped two tapped lands that "barely matter", with no word on it.
     free = rows["tapped"]["details"] | {
         "with_tapped": rows["tapped"]["details"]["all_untapped"]

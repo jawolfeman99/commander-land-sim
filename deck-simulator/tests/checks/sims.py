@@ -1096,6 +1096,23 @@ def check_plan() -> int:
                 ),
             ),
         ]
+    # The Wandering Minstrel's lands enter untapped, and its plan was to swap
+    # four tapped ones.
+    for untaps, swaps in ((False, True), (True, False)):
+        deck = support.deck_profile(tapped=4)
+        if untaps:
+            deck["commander_untaps"] = "The Wandering Piper"
+        run = sim_run.new_run(deck, 100)
+        cuts = {
+            cut["what"]
+            for cut, _ in plan.moves(run, run.load("curve", "curve"))
+        }
+        checks.append(
+            (
+                f"commander untaps {untaps}: tapped lands swapped {swaps}",
+                ("tapped" in cuts) == swaps,
+            )
+        )
     # A Sonic deck was told to cut 8-mana spells for 2-mana ones, and then
     # 2-mana spells for lands.
     top: card_changes.Cut = {"what": "spell", "cost": 8}
