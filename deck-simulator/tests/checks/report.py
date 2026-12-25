@@ -34,7 +34,14 @@ from modules import (
     text_report,
     wording,
 )
-from modules.questions import best_change, bonus_01, colors, plan, trade_offs
+from modules.questions import (
+    best_change,
+    bonus_01,
+    colors,
+    land_sweep,
+    plan,
+    trade_offs,
+)
 from tests.checks import sims, support
 
 # When the made-up decks were checked, and the banned list's date.
@@ -564,6 +571,7 @@ def check_report() -> int:
     checks += _draw_words()
     checks += _land_count(played)
     checks += _land_clash()
+    checks += _enough_lands()
     checks += _commander_note(played)
     checks += _partner_words()
     checks += _one_or_more(played)
@@ -1391,6 +1399,44 @@ def _too_few_lands() -> list[tuple[str, bool]]:
         (
             f"one with more on both sides is: {verdict(34, 28.0)['text']}",
             "the sims tried" not in verdict(34, 28.0)["text"],
+        ),
+    ]
+
+
+def _enough_lands() -> list[tuple[str, bool]]:
+    """Checks the land count to try is the smallest change worth making.
+
+    Shadow the Hedgehog's 25 lands were told to be 36, for 0.4 more mana than
+    28 gave, and not that his hand would run out more often.
+    """
+    spent = {24: 21.6, 25: 21.8, 26: 22.0, 27: 22.2, 28: 22.4, 29: 22.6}
+    by_lands = {
+        lands: support.game_stats(0.2)
+        | {"spent_t1_t8": mana, "empty_t8": 0.5 + lands / 100}
+        for lands, mana in spent.items()
+    }
+    best = land_sweep.best_count(by_lands, 25)
+    fewer = land_sweep.best_count(by_lands, 29)
+    flat = land_sweep.best_count({24: by_lands[24], 25: by_lands[25]}, 24)
+    details = {"lands": 25, "best": best, "cost": 1, "by_lands": by_lands}
+    whole = {
+        "yours": by_lands[25],
+        "typical": support.game_stats(0.4),
+        "typical_deck": {},
+    }
+    rows = [sim_row("your-deck", whole), sim_row("land-sweep", details, 0.1)]
+    verdict = questions.QUESTIONS["land-sweep"].verdict_in(
+        {row["folder"]: row for row in rows}
+    )
+    assert verdict is not None
+    return [
+        (f"25 lands: {best} are enough", best == 28),
+        (f"29 lands spend the most already: {fewer}", fewer == 29),
+        (f"with no clear gain it's the most: {flat}", flat == 25),
+        (
+            f"what more lands cost is said: {verdict['text']}",
+            "What you'd give up: your hand runs out more often (75% to 78%"
+            in verdict["text"],
         ),
     ]
 

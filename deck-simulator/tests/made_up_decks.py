@@ -55,7 +55,7 @@ from modules import (  # noqa: E402
     scryfall,
     staging,
 )
-from modules.questions import plan, your_deck  # noqa: E402
+from modules.questions import land_sweep, plan, your_deck  # noqa: E402
 from tests.checks import report, support  # noqa: E402
 
 # Few, in enough batches to say what's luck.
@@ -383,7 +383,7 @@ def the_plan(deck: Checked) -> list[str]:
 
 
 def land_advice(deck: Checked) -> list[str]:
-    """Finds a report that says to add lands and to cut them, and not why."""
+    """Finds land advice that goes against the plan or a sign, unsaid."""
     rows = deck.found.by_folder
     best = plan.recommended(rows)
     sweep = questions.QUESTIONS["land-sweep"].verdict_in(rows)
@@ -396,7 +396,21 @@ def land_advice(deck: Checked) -> list[str]:
     clash = change * (int(tried[1]) - int(tried[2])) < 0
     if clash and "The plan" not in sweep["text"]:
         return [f"{tried[0]!r}, but the plan changes lands by {change:+}"]
-    return []
+    details = land_sweep.QUESTION.details_in(rows)
+    planned = plan.QUESTION.details_in(rows)
+    if not details or not planned:
+        return []
+    signs = health.compare(
+        [planned["yours"], details["by_lands"][details["best"]]],
+        planned["standard"],
+    )
+    return [
+        f"{tried[0]!r}, but not that it turns {seen.sign.name} red"
+        for seen in signs
+        if seen.readings[1].status == health.WORK
+        and seen.readings[0].status != health.WORK
+        and seen.sign.worse not in sweep["text"]
+    ]
 
 
 def the_counts(deck: Checked) -> list[str]:

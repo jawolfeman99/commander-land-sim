@@ -3,8 +3,10 @@
 Your deck plays with 3 fewer to 3 more lands, and if the benchmark deck's count
 is further off, with every count up to that one: a deck of 50 lands isn't told
 that 47 is best because nothing lower was tried. Each land is swapped for a
-spell of your most common cost (the cheapest, on a tie). The value is how much
-more mana the best land count spends by turn 8 than yours.
+spell of your most common cost (the cheapest, on a tie). The best count isn't
+the one that spends the most mana, since a few more lands always spend a little
+more: it's the smallest change that leaves nothing worth having (see
+best_count). The value is how much more mana it spends by turn 8 than yours.
 """
 
 import html
@@ -48,7 +50,7 @@ class Details(TypedDict):
 
     Attributes:
         lands: How many your deck has.
-        best: The count that spends the most mana by turn 8.
+        best: The count worth playing (see best_count).
         cost: The mana value of the spells swapped for lands.
         by_lands: {land count: how it plays}.
     """
@@ -92,14 +94,36 @@ def by_lands(
     return played
 
 
+def best_count(by_lands: dict[int, sim_rows.GameStats], lands: int) -> int:
+    """Returns the land count worth playing, going by mana spent by turn 8.
+
+    That's the one closest to yours that spends clearly more than yours, and
+    that no other count clearly beats. A deck of 25 lands was told to play 36
+    for 0.3 more mana than 29 gave it. If no count spends clearly more than
+    yours, it's the one that spends the most.
+
+    Args:
+        by_lands: {land count: how it plays}.
+        lands: Your land count.
+    """
+    spent = {count: played["spent_t1_t8"] for count, played in by_lands.items()}
+    most = max(spent, key=lambda count: spent[count])
+    worth_it = [
+        count
+        for count in spent
+        if (count > lands) == (most > lands)
+        and spent[count] - spent[lands] >= advice.SMALL_MANA
+        and spent[most] - spent[count] < advice.SMALL_MANA
+    ]
+    return min(worth_it, key=lambda count: abs(count - lands), default=most)
+
+
 def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     """Plays your deck with each land count."""
     deck = run.deck
     cost = card_changes.common_costs(deck["curve"])[0]
     by_land_count = by_lands(run, _changes(deck["lands"]))
-    best = max(
-        by_land_count, key=lambda lands: by_land_count[lands]["spent_t1_t8"]
-    )
+    best = best_count(by_land_count, deck["lands"])
     return question.Answer(
         "  ".join(
             f"{lands}{'*' if lands == deck['lands'] else ''} lands: spent "
@@ -109,7 +133,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             f"{result['missed_t1_t6']:.2f};"
             for lands, result in sorted(by_land_count.items())
         )
-        + f" (* your deck; most mana by turn 8: {best} lands)",
+        + f" (* your deck; the best count: {best} lands)",
         value=by_land_count[best]["spent_t1_t8"]
         - by_land_count[deck["lands"]]["spent_t1_t8"],
         value_label="mana spent T1-8, the best land count minus yours",
@@ -171,6 +195,7 @@ def _verdict(
         f"turn 8 ({advice.mana(by_lands[best]['spent_t1_t8'])} instead of "
         f"{advice.mana(by_lands[lands]['spent_t1_t8'])})."
         + _at_the_end(details)
+        + your_deck.gives_up(rows, by_lands[best])
         + plan.other_way(rows, best - lands),
     )
 

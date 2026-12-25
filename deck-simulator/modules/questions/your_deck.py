@@ -241,15 +241,39 @@ def vital_signs(
     so they can't say different things about it. The plan plays the same
     games, so its numbers do when it's asked on its own.
     """
-    whole = QUESTION.details_in(rows)
-    planned = plan.QUESTION.details_in(rows)
-    if whole:
-        yours, benchmark = whole["yours"], whole["typical"]
-    elif planned:
-        yours, benchmark = planned["yours"], planned["standard"]
-    else:
+    played = _played(rows)
+    if not played:
         return {}
+    yours, benchmark = played
     return {seen.sign.key: seen for seen in health.compare([yours], benchmark)}
+
+
+def _played(
+    rows: sim_rows.Rows,
+) -> tuple[sim_rows.GameStats, sim_rows.GameStats] | None:
+    """Returns how your deck and the benchmark deck play, if they did."""
+    whole = QUESTION.details_in(rows)
+    if whole:
+        return whole["yours"], whole["typical"]
+    planned = plan.QUESTION.details_in(rows)
+    if planned:
+        return planned["yours"], planned["standard"]
+    return None
+
+
+def gives_up(rows: sim_rows.Rows, changed: sim_rows.GameStats) -> str:
+    """Says what a change to your deck makes worse, or "".
+
+    Args:
+        rows: Each sim's row; nothing to say if your deck wasn't played whole.
+        changed: How the changed deck plays.
+    """
+    played = _played(rows)
+    if not played:
+        return ""
+    yours, benchmark = played
+    worse = trade_offs.trade_words(yours, changed, benchmark)[1]
+    return f" What you'd give up: {'; '.join(worse)}." if worse else ""
 
 
 def budget_section(found: deck_results.DeckResults) -> list[str]:
