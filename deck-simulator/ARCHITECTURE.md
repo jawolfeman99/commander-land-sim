@@ -170,7 +170,7 @@ run as you go (`python tests/check.py report`, say).
 | What a card does only later (max speed, a Class's levels) or on a condition its text states | `stages.py` | `cards coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
-| What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it | `draw_needs.py` | `unfed explain coverage decks report` |
+| What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |
 | What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `cards commanders pairs decks` |
 | What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |

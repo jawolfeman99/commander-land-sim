@@ -806,7 +806,7 @@ def check_draws(
     Miles "Tails" Prower draws once for each Vehicle you play, so he's a draw
     engine in a deck full of them and a plain creature in one with a single
     Vehicle. A card whose draw depends on what no sim plays stays as it is,
-    and gets that as its "waits_on".
+    and gets that as its "waits_on". Monarch cards share one draw.
 
     Args:
         entries: The deck's entries, as classify.build makes them; changed in
@@ -823,6 +823,59 @@ def check_draws(
             _check(entry, card, unfed(card, deck))
         else:
             entry["waits_on"] = depends_on(card, entry["kind"])
+    _share_the_crown(entries, cards, deck, overridden)
+
+
+def _crowns(ability: str) -> bool:
+    """Tells whether an ability makes you the monarch."""
+    return "you become the monarch" in cardtext.spell_out(ability.lower())
+
+
+def _without_the_crown(card: scryfall.Card) -> cardtext.Sorted | None:
+    """Returns what a card is if you're the monarch already.
+
+    None if it still draws every turn, or never made you the monarch.
+    """
+    if not any(map(_crowns, cardtext.abilities(card["oracle_text"]))):
+        return None
+    _, left = _sorted_without(card, _crowns)
+    return None if left["kind"] == "engine" else left
+
+
+def _share_the_crown(
+    entries: list[cardtext.Entry],
+    cards: dict[str, scryfall.Card],
+    deck: cardtext.DeckCards,
+    overridden: set[str],
+) -> None:
+    """Counts a deck's monarch cards as the one card a turn they draw.
+
+    There's one monarch, so a second card that makes you the monarch draws
+    nothing more. A deck keeps as many as it takes to see one in a game, the
+    cheapest first, and none if its commander is one.
+    """
+    crowns = [
+        (entry, left)
+        for entry in sorted(entries, key=lambda each: each["mv"])
+        if entry["kind"] == "engine"
+        and entry["listed_as"] not in overridden
+        and (left := _without_the_crown(cards[entry["listed_as"]]))
+    ]
+    leads = any(map(_without_the_crown, deck.commanders))
+    enough = 0 if leads else deck.size // CARDS_SEEN
+    for entry, left in crowns[enough:]:
+        entry.update(left)
+        entry["waits_on"] = ""
+        entry["why"] = (
+            "makes you the monarch, and "
+            + (
+                "your commander does that already"
+                if leads
+                else f"your deck has {len(crowns)} cards for that"
+            )
+            + ": there's one monarch, so more of them draw nothing more (not "
+            "counted as a draw engine)"
+        )
 
 
 def _check(

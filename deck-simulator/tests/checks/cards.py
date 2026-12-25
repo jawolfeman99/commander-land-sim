@@ -3793,8 +3793,50 @@ def check_unfed_engines() -> int:
                 == (wanted, int(wanted == "engine")),
             )
         )
-    checks += _fed_commanders() + _fed_by_anyone()
+    checks += _fed_commanders() + _fed_by_anyone() + _one_monarch()
     return support.tally("unfed engines", checks)
+
+
+def _one_monarch() -> list[tuple[str, bool]]:
+    """Checks a deck full of monarch cards draws one card a turn from them.
+
+    There's one monarch: 23 cards that make you the monarch were 23 draw
+    engines, and the hand never ran out.
+    """
+    crown = "When this creature enters, you become the monarch."
+    more = f"{crown}\nWhenever this creature attacks, draw a card."
+    checks = []
+    for label, text, leads, count, wanted in (
+        ("a few monarch cards all count", crown, "", 3, 3),
+        ("many count as enough to see one", crown, "", 20, 5),
+        ("none more with a monarch commander", crown, crown, 20, 0),
+        ("one that draws otherwise too still does", more, "", 20, 20),
+    ):
+        cards = {
+            f"Crown {number}": support.made_up_card(
+                f"Crown {number}", FOX[0], 3 + number % 3, text
+            )
+            for number in range(count)
+        }
+        listed = "".join(f"1 {name}\n" for name in cards)
+        cards["Leader"] = support.made_up_card("Leader", FOX[0], 3, leads)
+        cards["Plains"] = support.made_up_card(
+            "Plains", "Basic Land \u2014 Plains", 0, "({T}: Add {W}.)"
+        )
+        for card in cards.values():
+            card["color_identity"] = []
+        parsed = deckfile.parse(f"1 Leader\n{listed}{99 - count} Plains\n")
+        entries, deck = classify.build(parsed, cards, ["Leader"])
+        kept = [each["mv"] for each in entries if each["kind"] == "engine"]
+        others = [each["mv"] for each in entries if each["kind"] == "spell"]
+        checks.append(
+            (
+                f"{label}: {deck['engine']} of {count}",
+                deck["engine"] == wanted
+                and (not kept or not others or max(kept) <= min(others)),
+            )
+        )
+    return checks
 
 
 def _fed_by_anyone() -> list[tuple[str, bool]]:
