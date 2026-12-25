@@ -1333,6 +1333,17 @@ NOTE_CASES = [
         "battlefield, put it into your hand. Then shuffle.",
         "finds you a Plains card, which",
     ),
+    # Aang's Journey finds the second card only if it's kicked.
+    (
+        "Kicked Journey",
+        "Sorcery",
+        2,
+        "Kicker {2}\nSearch your library for a basic land card. If this spell "
+        "was kicked, instead search your library for a basic land card and a "
+        "Shrine card. Reveal those cards, put them into your hand, then "
+        "shuffle.",
+        "finds you a basic land card, which",
+    ),
     # Conflux shows its cards in a sentence of its own, and had no note.
     (
         "Confluence of Two",

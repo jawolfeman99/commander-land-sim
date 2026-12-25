@@ -466,7 +466,16 @@ THEY_PICK = re.compile(
 # for Glory). So can a name: "a card named Liliana, Death Wielder" (Liliana's
 # Influence). Conflux finds one of each color, and shows them in a sentence of
 # its own: "and a green card. Reveal those cards, put them into your hand".
-SHOWN_AFTER = re.compile(r"\. reveal those cards, (?=put them\b)", re.I)
+SHOWN_AFTER = re.compile(
+    r"\. reveal (?:those cards|that card), (?=put (?:them|it)\b)", re.I
+)
+# What else it finds on a condition: Aang's Journey finds a basic land card,
+# and a Shrine card only "if this spell was kicked".
+FINDS_INSTEAD = re.compile(
+    r"\. if [^.\n]*, instead search your library for [^.,\n]*"
+    r"(?=\. reveal (?:those cards|that card),)",
+    re.I,
+)
 FINDS_CARD = re.compile(
     r"\bsearch your library for (?![^.\n]*\b(?:same name|cards named)\b)"
     r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b"
@@ -517,7 +526,8 @@ def _finds_card(card: Card, kind: str) -> str:
     # a later stage, _at_a_stage reads (Cool but Rude).
     start, _ = stages.split(card["oracle_text"])
     text = SHOWN_AFTER.sub(
-        ", reveal those cards, ", cardtext.library_only(start)
+        ", reveal those cards, ",
+        FINDS_INSTEAD.sub("", cardtext.library_only(start)),
     )
     for sentence in cardtext.sentences(text):
         found = FINDS_CARD.search(sentence)
