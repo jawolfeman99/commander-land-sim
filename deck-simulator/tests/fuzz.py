@@ -49,6 +49,7 @@ from tests.checks import support  # noqa: E402
 
 # Longer than any line a real list has, so a slow regex shows.
 LONG = 20_000
+# Processor time, so a busy computer can't make an input look slow.
 MAX_SECONDS = 1.0
 # Pieces of real list syntax, so random lines hit the readers' branches.
 PIECES = [
@@ -190,7 +191,7 @@ def main() -> None:
     inputs = ADVERSARIAL + [random_text(rng) for _ in range(args.inputs)]
     failures, slowest = 0, (0.0, "")
     for number, text in enumerate(inputs):
-        start = time.perf_counter()
+        start = time.process_time()
         try:
             read_all(text)
         except Exception:  # any error is a failure to report
@@ -200,7 +201,7 @@ def main() -> None:
             )
             traceback.print_exc(limit=3)
             continue
-        seconds = time.perf_counter() - start
+        seconds = time.process_time() - start
         slowest = max(slowest, (seconds, text[:60]))
         if seconds > MAX_SECONDS:
             failures += 1
