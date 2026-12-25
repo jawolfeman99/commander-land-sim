@@ -431,12 +431,12 @@ MAY_FIND_CARD = re.compile(
 
 # "Search your library for an artifact card, reveal it, put it into your hand"
 # (Fabricate). Not on top of your library (Mystical Tutor): that card comes in
-# place of your next draw. Nor one "with the same name as that card": a
-# Commander deck has one of each.
+# place of your next draw. Nor one "with the same name as that card" or "cards
+# named Squadron Hawk": a Commander deck has one of each.
 FINDS_CARD = re.compile(
-    r"\bsearch your library for (?![^.\n]*\bsame name\b)"
-    r"(an? [^,.\n]*?\bcard\b[^,.\n]*?)(?:,| and)"
-    r"[^.\n]*?\bput (?:it|that card) into your hand\b",
+    r"\bsearch your library for (?![^.\n]*\b(?:same name|cards named)\b)"
+    r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b[^,.\n]*?)(?:,| and)"
+    r"[^.\n]*?\bput (?:it|them|that card|those cards) into your hand\b",
     re.I,
 )
 
@@ -447,8 +447,11 @@ def _finds_card(card: Card, kind: str) -> str:
         return ""
     # As it's printed, for its capitals: "an Equipment card".
     text = card["oracle_text"]
-    if found := FINDS_CARD.search(text):
-        return f"finds you {found[1]}{UNPLAYED}"
+    for sentence in cardtext.sentences(text):
+        found = FINDS_CARD.search(sentence)
+        # With no opponents, Land Tax finds nothing in the sims either.
+        if found and "opponent" not in stages.condition(sentence):
+            return f"finds you {found[1]}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text):
         return f"may find you {found[1]}{UNPLAYED}"
     return ""

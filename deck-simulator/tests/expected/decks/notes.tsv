@@ -371,6 +371,7 @@ maular_rulebreaker	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock t
 maular_rulebreaker	The Great Henge	makes mana in a way the sims don't play, and costs 9, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	The Skullspore Nexus	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	The Ur-Dragon	makes spells cheaper, but only as long as The Ur-Dragon is in the command zone or on the battlefield, and costs 9, played as a 3-mana card that draws an extra card every turn
+maular_rulebreaker	Tiamat	finds you up to five Dragon cards not named Tiamat that each have different names, but only if you cast it, which the sims don't play, played as a plain spell
 maular_rulebreaker	Tooth and Nail	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Turntimber Symbiosis	can get cards into play for free, which the sims don't play, played as a plain land
 maular_rulebreaker	Vaultborn Tyrant	costs 7, played as a 3-mana card that draws an extra card every turn

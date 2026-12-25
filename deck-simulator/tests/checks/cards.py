@@ -655,6 +655,24 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A list of types has commas in it, and Fabricate's doesn't.
+    (
+        "Jeskai Monument",
+        "Artifact",
+        2,
+        "When this artifact enters, search your library for a basic Island, "
+        "Mountain, or Plains card, reveal it, put it into your hand, then "
+        "shuffle.",
+        "finds you a basic Island, Mountain, or Plains card, which",
+    ),
+    (
+        "Three Dreams",
+        "Sorcery",
+        5,
+        "Search your library for up to three Aura cards with different names, "
+        "reveal them, put them into your hand, then shuffle.",
+        "finds you up to three Aura cards with different names, which",
+    ),
     # Spinerock Knoll.
     (
         "Knoll",

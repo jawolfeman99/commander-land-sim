@@ -72,7 +72,6 @@ Ark of Hunger	mentions playing cards from elsewhere
 Arlinn, the Pack's Hope // Arlinn, the Moon's Fury	tagged: ramp	
 Armageddon Clock	mentions card draw	
 Armed with Proof	mentions card draw	
-Armillary Sphere	mentions a land search	
 Arms Race	tagged: puts cards into play	
 Arni, Humble Scribe	mentions card draw; tagged: draws again and again	
 Arrester's Admonition	mentions card draw	
@@ -536,7 +535,6 @@ Fatestitcher	tagged: ramp
 Fathom Seer	mentions card draw	
 Fatigue	mentions card draw	
 Fblthp, Impossibly Lost	mentions card draw	
-Fblthp, Knows the Way	mentions a land search	
 Fear of Missing Out	mentions card draw	
 Feast of Succession	mentions card draw; tagged: draws again and again	
 Fecund Greenshell	counts as drawing every turn, not tagged	
@@ -804,7 +802,6 @@ Invasion of Kamigawa // Rooftop Saboteurs	tagged: draws again and again
 Invasion of New Phyrexia // Teferi Akosa of Zhalfir	tagged: draws again and again	
 Invasion of Segovia // Caetus, Sea Tyrant of Segovia	tagged: makes something cheaper	
 Invasion of Shandalar // Leyline Surge	tagged: ramp; tagged: puts cards into play	
-Invasion of Theros // Ephara, Ever-Sheltering	tagged: draws again and again	
 Inventive Iteration // Living Breakthrough	mentions card draw	
 Invoke Despair	mentions card draw	
 Ior Ruin Expedition	mentions card draw	
@@ -859,7 +856,6 @@ Joiner Adept	mentions mana
 Jolrael, Mwonvuli Recluse	mentions card draw	
 Jolt	mentions card draw	
 Joshua, Phoenix's Dominant // Phoenix, Warden of Fire	mentions card draw	
-Journey of Discovery	mentions a land search; mentions playing cards from elsewhere; tagged: ramp	
 June, Bounty Hunter	tagged: draws again and again	
 K'un-Lun Warrior	mentions card draw	
 Kaervek, the Punisher	mentions playing cards from elsewhere	
@@ -913,7 +909,6 @@ Krovikan Fetish	counts as drawing every turn, not tagged
 Krovikan Plague	counts as drawing every turn, not tagged	
 Krovikan Sorcerer	mentions card draw; tagged: draws again and again	
 Kruphix, God of Horizons	tagged: ramp	
-Kura, the Boundless Sky	mentions a land search	
 Kylox's Voltstrider	mentions playing cards from elsewhere	
 Kyren Archive	mentions exiling cards you may play	
 Laboratory Maniac	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -1095,7 +1090,6 @@ Moment of Defiance	mentions card draw
 Momir Vig, Simic Visionary	counts as card draw, not tagged	
 Monastery Raid	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Monastery Siege	mentions card draw; tagged: draws again and again	
-Monument to Perfection	mentions a land search	
 Moon-Circuit Hacker	mentions card draw; tagged: draws again and again; tagged: puts cards into play	
 Moonblade Shinobi	tagged: puts cards into play	
 Moonrager's Slash	mentions free or cheaper spells	
@@ -1182,7 +1176,6 @@ Nourishing Shoal	mentions free or cheaper spells
 Novice Occultist	mentions card draw	
 Null Group Biological Assets	mentions card draw; tagged: draws again and again	
 Nutrient Block	mentions card draw	
-Nylea's Intervention	mentions a land search	
 Nylea, Keen-Eyed	counts as drawing every turn, not tagged	
 Oath of Jace	mentions card draw	
 Oath of Lieges	mentions a land put into play; tagged: ramp	
@@ -1416,7 +1409,6 @@ Ring of Renewal	mentions card draw; tagged: draws again and again
 Riptide Crab	mentions card draw	
 Riptide Survivor	mentions card draw	
 Risen Reef	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
-Rites of Spring	mentions a land search	
 Ritual of Rejuvenation	mentions card draw	
 Ritual of Steel	counts as drawing every turn, not tagged	
 River Song	mentions card draw	
@@ -1507,7 +1499,6 @@ Seasoned Pyromancer	mentions card draw
 Seasoned Tactician	mentions exiling cards you may play	
 Second Thoughts	mentions card draw	
 Security Bypass	tagged: draws again and again	
-Seek the Horizon	mentions a land search	
 Seeker of Insight	mentions card draw; tagged: draws again and again	
 Seizan, Perverter of Truth	mentions card draw; tagged: draws again and again	
 Selhoff Entomber	mentions card draw; tagged: draws again and again	
@@ -1925,7 +1916,6 @@ Void Attendant	mentions mana; tagged: ramp
 Volatile Wanderglyph	mentions card draw; tagged: draws again and again	
 Voldaren Bloodcaster // Bloodbat Summoner	tagged: draws again and again	
 Volition Reins	tagged: ramp	
-Vorinclex // The Grand Evolution	tagged: ramp	
 Vraska, the Silencer	mentions mana; mentions Treasure; tagged: ramp	
 Vulcan Mind-Meld	tagged: casts other players' cards	
 Vulturous Aven	mentions card draw	
@@ -1956,7 +1946,6 @@ Whiskerquill Scribe	mentions card draw; tagged: draws again and again
 White Orchid Phantom	mentions a land put into play	
 Wickerfolk Thresher	counts as drawing every turn, not tagged	
 Wild Evocation	mentions a land put into play; mentions free or cheaper spells; tagged: ramp; tagged: puts cards into play	
-Wild-Field Scarecrow	mentions a land search	
 Wildsize	mentions card draw	
 Wilt in the Heat	mentions free or cheaper spells	
 Wilt-Leaf Liege	tagged: puts cards into play	
@@ -1986,12 +1975,10 @@ Wrench	mentions card draw
 Wretched Confluence	mentions card draw	
 Wretched Gryff	mentions card draw	
 Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	
-Yavimaya Elder	mentions card draw; mentions a land search	
 Yedora, Grave Gardener	tagged: ramp	
 Yes Man, Personal Securitron	mentions card draw	
 Yggdrasil, Rebirth Engine	mentions exiling cards you may play	
 You Find the Villains' Lair	mentions card draw	
-You Happen On a Glade	mentions a land search	
 Youthful Scholar	mentions card draw	
 Yue, the Moon Spirit	mentions free or cheaper spells; mentions playing cards from elsewhere	
 Yuffie, Materia Hunter	tagged: puts cards into play	
