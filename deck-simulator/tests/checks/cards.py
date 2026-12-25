@@ -3164,7 +3164,7 @@ NOTE_CASES = [
         3,
         "Whenever this creature deals combat damage to a player, choose target "
         "artifact card in your graveyard. You may cast that card this turn.",
-        "",
+        "can play cards from your graveyard, which",
     ),
     (
         "Potential",
@@ -3411,6 +3411,127 @@ NOTE_CASES = [
         "This spell costs {1} less to cast for each creature that attacked "
         "this turn.\nDraw three cards.",
         "costs up to 7, played as a 4-mana spell",
+    ),
+    # Cards found or played from elsewhere, in words with no note before:
+    # Final Parting, Signal the Clans, Demonic Bargain, Central Elevator,
+    # Durnan, Niv-Mizzet Reborn, Radiant Scrollwielder, Kaervek, Rona, Braids,
+    # Arbiter of the Ideal, Gate to the Aether and Galadriel.
+    (
+        "Parting",
+        "Sorcery",
+        5,
+        "Search your library for two cards. Put one into your hand and the "
+        "other into your graveyard. Then shuffle.",
+        "finds you one of two cards, which",
+    ),
+    (
+        "Clans",
+        "Instant",
+        2,
+        "Search your library for three creature cards and reveal them. If "
+        "you reveal three cards with different names, choose one of them "
+        "at random and put that card into your hand. Shuffle the rest into "
+        "your library.",
+        "finds you one of three creature cards, which",
+    ),
+    (
+        "Bargain",
+        "Sorcery",
+        3,
+        "Exile the top thirteen cards of your library, then search your "
+        "library for a card. Put that card into your hand, then shuffle.",
+        "finds you a card, which",
+    ),
+    (
+        "Elevator",
+        "Enchantment \u2014 Room",
+        4,
+        "When you unlock this door, search your library for a Room card "
+        "that doesn't have the same name as a Room you control, reveal it, "
+        "put it into your hand, then shuffle.",
+        "finds you a Room card",
+    ),
+    (
+        "Portal",
+        "Creature \u2014 Fox",
+        4,
+        "Whenever this creature attacks, look at the top four cards of "
+        "your library. You may exile a creature card from among them. Put "
+        "the rest on the bottom of your library in any order. For as long "
+        "as that card remains exiled, you may cast it.",
+        "may find you a creature card, which",
+    ),
+    (
+        "Pairs",
+        "Creature \u2014 Fox",
+        5,
+        "When this creature enters, reveal the top ten cards of your "
+        "library. For each color pair, choose a card that's exactly those "
+        "colors from among them. Put the chosen cards into your hand and "
+        "the rest on the bottom of your library in a random order.",
+        "may find you a card that's exactly those colors, which",
+    ),
+    (
+        "Scroll",
+        "Creature \u2014 Fox",
+        4,
+        "At the beginning of your upkeep, exile an instant or sorcery card "
+        "at random from your graveyard. You may cast it this turn.",
+        "can play cards from your graveyard, which",
+    ),
+    (
+        "Punisher",
+        "Creature \u2014 Fox",
+        3,
+        "Whenever you commit a crime, exile up to one target black card "
+        "from your graveyard and copy it. You may cast the copy.",
+        "can play cards from your graveyard, which",
+    ),
+    (
+        "Disciple",
+        "Creature \u2014 Fox",
+        3,
+        "You may cast spells from among cards exiled with this "
+        "creature.\n{4}, {T}: Exile the top card of your library.",
+        "can play cards it exiles from your library, which",
+    ),
+    (
+        "Adept",
+        "Creature \u2014 Fox",
+        4,
+        "At the beginning of each player's upkeep, that player may put an "
+        "artifact, creature, or land card from their hand onto the "
+        "battlefield.",
+        "can get cards into play for free",
+    ),
+    (
+        "Ideal",
+        "Creature \u2014 Fox",
+        6,
+        "Whenever this creature becomes untapped, reveal the top card of "
+        "your library. If it's an artifact, creature, or land card, you "
+        "may put it onto the battlefield with a manifestation counter on "
+        "it.",
+        "can get cards into play for free",
+    ),
+    (
+        "Gate",
+        "Artifact",
+        6,
+        "At the beginning of each player's upkeep, that player reveals the "
+        "top card of their library. If it's an artifact, creature, "
+        "enchantment, or land card, the player may put it onto the "
+        "battlefield.",
+        "can get cards into play for free",
+    ),
+    (
+        "Seer of Woods",
+        "Creature \u2014 Fox",
+        3,
+        "Whenever you scry, you may reveal the top card of your library. "
+        "If a land card is revealed this way, put it onto the battlefield "
+        "tapped.",
+        "sometimes (by luck) finds lands in a way the sims don't play",
     ),
     # Looking through some cards, in the other words cards use: Cache Grab,
     # Atraxa, Grand Unifier, Garruk's Harbinger, Rip, Spawn Hunter and Leyline

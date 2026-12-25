@@ -220,6 +220,7 @@ jasper_flint	Grim Hireling	makes Treasure, played as a plain spell
 jasper_flint	Hoarding Broodlord	makes spells cheaper, played as a plain spell
 jasper_flint	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Jeska's Will	one-shot mana (a ritual), played as card draw only
+jasper_flint	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
 jasper_flint	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_flint	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
 jasper_flint	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
@@ -257,6 +258,7 @@ jasper_no_commander	Grim Hireling	makes Treasure, played as a plain spell
 jasper_no_commander	Hoarding Broodlord	makes spells cheaper, played as a plain spell
 jasper_no_commander	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Jeska's Will	one-shot mana (a ritual), played as card draw only
+jasper_no_commander	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
 jasper_no_commander	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_no_commander	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
 jasper_no_commander	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
@@ -294,6 +296,7 @@ jasper_off_color	Grim Hireling	makes Treasure, played as a plain spell
 jasper_off_color	Hoarding Broodlord	makes spells cheaper, played as a plain spell
 jasper_off_color	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Jeska's Will	one-shot mana (a ritual), played as card draw only
+jasper_off_color	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
 jasper_off_color	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_off_color	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
 jasper_off_color	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell

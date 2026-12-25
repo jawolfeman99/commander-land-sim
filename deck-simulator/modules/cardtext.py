@@ -575,6 +575,12 @@ def spell_out(text: str) -> str:
     # additional card" (Howling Mine): "that player" is everyone, you included.
     # "May draw" too (Academy Loremaster), and "that player loses 2 life and
     # draws two cards" (Seizan, Perverter of Truth).
+    # So does putting a card into play (Braids, Conjurer Adept).
+    text = re.sub(
+        r"(each player's [^.]*?)\bthat player may put\b",
+        r"\1each player may put",
+        text,
+    )
     return re.sub(
         r"(each player's [^.]*?)\bthat player "
         r"(?:loses \d+ life and )?(?:draws|may draw)\b",

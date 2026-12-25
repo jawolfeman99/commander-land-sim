@@ -582,7 +582,7 @@ Emeritus of Woe // Demonic Tutor	spell	finds you a card, which the sims don't pl
 Emet-Selch of the Third Seat	spell	makes spells cheaper, played as a plain spell	commander	
 Emiel the Blessed	spell		commander	
 Empowered Autogenerator	spell	makes mana in a way the sims don't play, played as a plain spell		
-Emry, Lurker of the Loch	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell	commander	
+Emry, Lurker of the Loch	spell	can play cards from your graveyard, which the sims don't play, and can cost less than its mana value (affinity), played as a plain spell	commander	
 Enchantress's Presence	engine				you cast an enchantment spell
 Encroaching Wastes	land			C
 Endless Sands	land			C

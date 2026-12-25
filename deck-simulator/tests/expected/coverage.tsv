@@ -38,7 +38,7 @@ Adarkar Unicorn	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Adarkar Wastes	land			WU
 Admiral Brass, Unsinkable	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Adrestia	engine		commander		combat
-Advanced Reconstruction	spell	makes spells cheaper, but only at level 3, played as a plain spell		
+Advanced Reconstruction	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell		
 Aeon Chronicler	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Aerial Boost	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Aesi, Tyrant of Gyre Strait	engine	plays extra lands, which the sims don't, and costs 6, played as a 3-mana card that draws an extra card every turn	commander		a land you control enters
@@ -371,6 +371,7 @@ Footsteps of the Goryo	spell	brings cards back from the graveyard, which the sim
 Foreboding Landscape	land tapped fetch			UBG
 Foreboding Statue // Forsaken Thresher	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Foreshadow	cantrip	costs 2, played as a 1-mana spell that draws a card		
+Fork in the Road	spell	finds you one of two basic land cards, which the sims don't play, played as a plain spell		
 Fountain of Cho	land tapped	land that makes more mana as the game goes on, played as 1 mana		W
 Frodo, Adventurous Hobbit	engine		commander partner with Sam, Loyal Attendant		you gain life; combat
 Frogmyr Enforcer	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell		
@@ -484,7 +485,7 @@ Ishgard, the Holy See // Faith & Grief	land tapped			W
 Izzet Boilerworks	land tapped	land that makes 2 or more mana, played as 1 mana		UR
 J. Jonah Jameson	spell	makes Treasure, played as a plain spell	commander	
 Jace, Multiverse Architect	engine	can get cards into play for free, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
-Jacob Frye	spell		commander partner with Evie Frye	
+Jacob Frye	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander partner with Evie Frye	
 Jacob Hauken, Inspector // Hauken's Insight	spell		commander	
 Jaheira, Friend of the Forest	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander chooses background	
 Jamie McCrimmon	spell		commander doctor's companion	

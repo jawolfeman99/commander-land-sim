@@ -327,12 +327,22 @@ PLAYS_FROM = re.compile(
     # Grolnok, the Omnivore's milled cards, and Coram's in any graveyard.
     r"|\byou may (?:play|cast|play lands? and cast) [^.\n]*\bfrom among cards "
     r"(?:you own in exile|in graveyards)\b"
+    # One card there, named first: Radiant Scrollwielder's "exile an instant or
+    # sorcery card at random from your graveyard. You may cast it this turn",
+    # Kaervek's "exile up to one target black card from your graveyard and
+    # copy it. You may cast the copy". Not "this card", which casts only itself.
+    r"|(?<!\bthis )\bcards?\b[^.\n]*\b(?:from|in) (?:your|a) graveyard\b"
+    r"[^\n]*\byou may (?:play|cast) "
+    r"(?:it|(?:that|the exiled) card|(?:any number of )?the cop(?:y|ies))\b"
 )
 # One ability exiles cards from your library, and another lets you play "cards
 # exiled with this", some only if an opponent lost life (Theater of Horrors).
 PLAYS_EXILED = re.compile(
     r"\bexile [^.\n]*\bof your library\b(?s:.)*"
     r"\byou may (?:play|cast|look at)\b[^.\n]*\bexiled with this\b"
+    # Rona, Disciple of Gix says it the other way round.
+    r"|\byou may (?:play|cast)\b[^.\n]*\bexiled with this\b(?s:.)*"
+    r"\bexile [^.\n]*\bof your library\b"
 )
 # Each draw becomes two: "If you would draw a card except the first one you
 # draw in each of your draw steps, draw two cards instead" (Teferi's Ageless
@@ -488,8 +498,13 @@ _OF_THOSE = (
 )
 MAY_FIND_CARD = re.compile(
     rf"{_LOOKS_THROUGH}"
-    rf"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
-    r"[^\n]*?\binto your hand\b",
+    rf"\b(?:reveal|put|choose) (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
+    r"[^\n]*?\binto your hand\b"
+    # To cast instead: Durnan of the Yawning Portal's "exile a creature card
+    # from among them. ... you may cast it".
+    rf"|{_LOOKS_THROUGH}"
+    rf"\bexile (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
+    r"[^\n]*?\byou may (?:play|cast) (?:it|(?:that|the exiled) cards?)\b",
     re.I,
 )
 # The same for all of a kind, or as many as you like: Goblin Ringleader's "put
@@ -532,7 +547,10 @@ THEY_PICK = re.compile(
 # Influence). Conflux finds one of each color, and shows them in a sentence of
 # its own: "and a green card. Reveal those cards, put them into your hand".
 SHOWN_AFTER = re.compile(
-    r"\. reveal (?:those cards|that card), (?=put (?:them|it)\b)", re.I
+    r"\. reveal (?:those cards|that card), (?=put (?:them|it)\b)"
+    # Demonic Bargain: "search your library for a card. Put that card into".
+    r"|(?<=\bcard)\. (?=put that card into your hand\b)",
+    re.I,
 )
 # What else it finds on a condition: Aang's Journey finds a basic land card,
 # and a Shrine card only "if this spell was kicked", and Tithe a second Plains.
@@ -542,7 +560,10 @@ FINDS_INSTEAD = re.compile(
     re.I,
 )
 FINDS_CARD = re.compile(
-    r"\bsearch your library for (?![^.\n]*\b(?:same name|cards named)\b)"
+    # A Room "that doesn't have the same name as a Room you control" (Central
+    # Elevator) is any other one.
+    r"\bsearch your library for (?![^.\n]*"
+    r"(?:(?<!\bdoesn't have the )\bsame name|\bcards named)\b)"
     r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b"
     r"(?:[^,.\n]* named [^.\n]*?(?=(?:,| and) (?:reveal|put)\b)|[^,.\n]*?)"
     r"(?:(?:,(?: (?:and/or|and|or))?| and) an? [^,.\n]*?\bcards?\b)*)"
@@ -563,6 +584,16 @@ FINDS_FIRST = re.compile(
     r"(?:, exile (?:it|them)\b| and reveal (?:it|that card)\.)(?s:.)*?"
     r"\bput (?:it|the exiled card|a card [^.\n]*\bexiled with this[^.\n]*)"
     r" into (?:your|its owner's) hand\b",
+    re.I,
+)
+
+
+# "Search your library for two cards. Put one into your hand and the other into
+# your graveyard" (Final Parting), or one at random (Signal the Clans).
+FINDS_ONE_OF = re.compile(
+    r"\bsearch your library for (?:up to )?((?:two|three) [^.\n]*?\bcards)\b"
+    r"(?: and reveal them)?\.[^\n]*?"
+    r"\bput (?:one|that card) into your hand\b",
     re.I,
 )
 
@@ -601,12 +632,16 @@ def _finds_card(card: Card, kind: str) -> str:
             return f"finds you {found[1]}{UNPLAYED}"
     if THEY_PICK.search(text):
         return f"finds you cards an opponent picks from{UNPLAYED}"
+    if found := FINDS_ONE_OF.search(text):
+        return f"finds you one of {found[1]}{UNPLAYED}"
     if found := FINDS_FIRST.search(text) or FINDS_NAMED.search(text):
         return f"finds you {next(filter(None, found.groups()))}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text) or MAY_FIND_SOME.search(text):
         # "For each card type, you may put a card of that type" (Atraxa, Grand
         # Unifier).
-        cards = found[1].replace("of that type", "of each type")
+        cards = next(filter(None, found.groups())).replace(
+            "of that type", "of each type"
+        )
         return f"may find you {cards}{UNPLAYED}"
     return ""
 
@@ -1066,6 +1101,8 @@ LAND_THEN_PLAYED = re.compile(
     r"the battlefield"
     r"|\bif (?:it's|that card is) an? (?:basic )?land(?: card)?, "
     r"(?:you may )?put (?:it|that card) onto the battlefield"
+    # Galadriel of Lothl\u00f3rien.
+    r"|\bif a land card is revealed this way, put it onto the battlefield"
 )
 
 
@@ -1415,7 +1452,11 @@ FINDS_FOR_X = re.compile(
 LAND_CARD = re.compile(
     r"\b(?:land|plains|island|swamp|mountain|forest|gate|cave|desert) cards?\b"
 )
-OTHER_CARD = re.compile(r"\b(?:nonland|creature|permanent|artifact) cards?\b")
+OTHER_CARD = re.compile(
+    r"\b(?:nonland|creature|permanent|artifact) cards?\b"
+    # Braids, Conjurer Adept's "an artifact, creature, or land card".
+    r"|\b(?:artifact|creature)(?:, \w+)*,? (?:and/or|and|or) land cards?\b"
+)
 
 
 def _only_lands(text: str) -> bool:
