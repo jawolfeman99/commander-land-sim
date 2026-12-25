@@ -26,7 +26,10 @@ TOP_TO_HAND = re.compile(
     # twice the number of lands you control", too.
     # Court Hussar says it in one sentence: "of your library, then put one".
     # Browse has only a comma: "of your library, put one of them".
-    r"|top \w+ cards of your library(?:, where x is [^.]*)?(?:\. |, (?:then )?)"
+    # Symbiote Spider-Man: "look at that many cards from the top of your
+    # library. Put one of them into your hand".
+    r"|(?:top \w+ cards|that many cards from the top) of your library"
+    r"(?:, where x is [^.]*)?(?:\. |, (?:then )?)"
     # Polygraph Orb puts two there, The Mana Rig up to two, and Codecracker
     # Hound "one into your hand and the other into your graveyard".
     rf"put (?:a card|(?:up to )?{cardtext.COUNT})(?: of them)? into your hand"

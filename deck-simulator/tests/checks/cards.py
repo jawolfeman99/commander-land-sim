@@ -1391,6 +1391,47 @@ CARD_CASES = [
         "the end step, sacrifice this enchantment.",
         "cantrip",
     ),
+    # Symbiote Spider-Man, Phyrexian Portal, Leader, Super-Genius and Soulfire
+    # Eruption were plain spells.
+    (
+        "Symbiote",
+        "Creature \u2014 Fox",
+        3,
+        "Whenever this creature deals combat damage to a player, look at "
+        "that many cards from the top of your library. Put one of them "
+        "into your hand and the rest into your graveyard.",
+        "engine",
+    ),
+    (
+        "Portal Piles",
+        "Artifact",
+        3,
+        "{3}: If your library has ten or more cards in it, target opponent "
+        "looks at the top ten cards of your library and separates them "
+        "into two face-down piles. Exile one of those piles. Search the "
+        "other pile for a card, put it into your hand, then shuffle the "
+        "rest of that pile into your library.",
+        "engine",
+    ),
+    (
+        "Genius",
+        "Creature \u2014 Fox",
+        4,
+        "If a creature you control would connive, instead you draw a card, "
+        "then that creature connives.",
+        "engine",
+    ),
+    (
+        "Eruption",
+        "Sorcery",
+        9,
+        "Choose any number of target creatures, planeswalkers, and/or "
+        "players. For each of them, exile the top card of your library, "
+        "then Eruption deals damage equal to that card's mana value to "
+        "that permanent or player. You may play the exiled cards until the "
+        "end of your next turn.",
+        "draw3",
+    ),
     # A cheap permanent that draws as it enters is a cantrip (Kenrith's
     # Transformation, Spreading Seas).
     (
@@ -3631,6 +3672,103 @@ NOTE_CASES = [
         "If a land card is revealed this way, put it onto the battlefield "
         "tapped.",
         "sometimes (by luck) finds lands in a way the sims don't play",
+    ),
+    # Outrageous Robbery, Breeches, Havengul Lich, Hurl Through Hell, Kayla's
+    # Music Box, Sanar, Terra, Jace, Reality Sculptor, Ral Zarek, Bruna and
+    # Marshland Bloodcaster had none either.
+    (
+        "Robbery",
+        "Instant",
+        3,
+        "Target opponent exiles the top X cards of their library face "
+        "down. You may look at and play those cards for as long as they "
+        "remain exiled.",
+        "can play other players' cards, which",
+    ),
+    (
+        "Plunderer",
+        "Creature \u2014 Fox",
+        4,
+        "Whenever one or more Pirates you control deal damage to your "
+        "opponents, exile the top card of each of those opponents' "
+        "libraries. You may play those cards this turn.",
+        "can play other players' cards, which",
+    ),
+    (
+        "Lich",
+        "Creature \u2014 Fox",
+        5,
+        "{1}: You may cast target creature card in a graveyard this turn.",
+        "can play other players' cards, which",
+    ),
+    (
+        "Hurled",
+        "Instant",
+        4,
+        "Exile target creature. Until the end of your next turn, you may "
+        "cast that card and you may spend mana as though it were mana of "
+        "any color to cast that spell.",
+        "can play other players' cards, which",
+    ),
+    (
+        "Music Box",
+        "Artifact",
+        2,
+        "{W}, {T}: Look at the top card of your library, then exile it "
+        "face down.\n{T}: Until end of turn, you may play cards you own "
+        "exiled with this artifact.",
+        "can play cards it exiles from your library, which",
+    ),
+    (
+        "First-Year",
+        "Creature \u2014 Fox",
+        3,
+        "At the beginning of your first main phase, reveal cards from the "
+        "top of your library until you reveal X nonland cards, where X is "
+        "the number of colors among permanents you control. For each of "
+        "those colors, you may exile a card of that color from among the "
+        "revealed cards. Then shuffle. You may cast the exiled cards this "
+        "turn.",
+        "may find you a card of that color, which",
+    ),
+    (
+        "Magical Adept",
+        "Creature \u2014 Fox",
+        3,
+        "When this creature enters, mill five cards. Put up to one "
+        "enchantment card milled this way into your hand.",
+        "may find you up to one enchantment card, which",
+    ),
+    (
+        "Jace, Test Sculptor",
+        "Legendary Planeswalker \u2014 Jace",
+        5,
+        "+1: Empower Jace X, where X is the number of Islands you control.",
+        "makes a Jace that can draw cards",
+    ),
+    (
+        "Zarek",
+        "Legendary Planeswalker \u2014 Ral",
+        4,
+        "+1: Tap target permanent, then untap another target permanent.",
+        "makes mana by untapping lands",
+    ),
+    (
+        "Light",
+        "Creature \u2014 Fox",
+        6,
+        "Whenever this creature attacks or blocks, you may put onto the "
+        "battlefield attached to it any number of Aura cards that could "
+        "enchant it from your graveyard and/or hand.",
+        "brings cards back from the graveyard, which",
+    ),
+    (
+        "Bloodcaster",
+        "Creature \u2014 Fox",
+        5,
+        "{1}{B}, {T}: Rather than pay the mana cost of the next spell you "
+        "cast this turn, you may pay life equal to that spell's mana value.",
+        "can get cards into play for free",
     ),
     # Looking through some cards, in the other words cards use: Cache Grab,
     # Atraxa, Grand Unifier, Garruk's Harbinger, Rip, Spawn Hunter and Leyline

@@ -411,6 +411,19 @@ SPELLED_OUT = [
         r"your hand\b",
         "draw a card",
     ),
+    # Phyrexian Portal.
+    (
+        r"\btarget opponent looks at the top \w+ cards of your library and "
+        r"separates them into two face-down piles\.[^\n]*?"
+        r"\bfor a card, put it into your hand\b",
+        "draw a card",
+    ),
+    # Soulfire Eruption's targets are yours to choose too.
+    (
+        r"\bfor each of them, exile the top card of your library, then [^.\n]*"
+        r"\. you may play the exiled cards\b",
+        "draw x cards",
+    ),
     # Demonlord Belzenlok.
     (
         r"\bexile cards from the top of your library until you exile a "
@@ -455,11 +468,16 @@ SPELLED_OUT = [
         r"draw that many cards instead\b",
         r"whenever you \1, draw that many cards",
     ),
-    # Flameshape's "look at the top two cards of your library and exile them
-    # face down" is exiling them, for IMPULSE.
+    # Leader, Super-Genius draws each time a creature of yours connives.
     (
-        rf"\blook at (the top {COUNT} cards of your library)(?: and|, then) "
-        r"exile them face down",
+        r"\bif a creature you control would connive, instead you draw a card\b",
+        "whenever a creature you control connives, you draw a card",
+    ),
+    # Flameshape's "look at the top two cards of your library and exile them
+    # face down" is exiling them, for IMPULSE. Kayla's Music Box exiles one.
+    (
+        rf"\blook at (the top (?:card|{COUNT} cards) of your library)"
+        r"(?: and|, then) exile (?:it|them) face down",
         r"exile \1 face down",
     ),
     # Hex Magic draws a second hand, and you may still play the first.

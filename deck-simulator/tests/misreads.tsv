@@ -172,14 +172,12 @@ Brass Secretary	mentions card draw	It draws once, by giving itself up, not each 
 Break Down	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Breakthrough	mentions card draw	
 Breathstealer's Crypt	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
-Breeches, Brazen Plunderer	mentions exiling cards you may play; mentions playing cards from elsewhere; tagged: casts other players' cards	
 Briarbridge Tracker	counts as card draw, not tagged	
 Bright Reprisal	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Brigid, Clachan's Heart // Brigid, Doun's Mind	tagged: ramp	
 Broadside Barrage	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Browse	counts as drawing every turn, not tagged	
 Bruenor Battlehammer	mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
-Bruna, Light of Alabaster	tagged: puts cards into play	
 Brush Off	mentions free or cheaper spells	
 Budding Insurgent	mentions card draw	It draws once, by giving itself up, not each turn.
 Burlfist Oak	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -610,7 +608,6 @@ Gwafa Hazid, Profiteer	mentions card draw	Someone else draws the card, not you.
 Gwaihir the Windlord	mentions free or cheaper spells	
 Haldan, Avid Arcanist	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Hallway Heckler // Vicious Verse	mentions card draw; tagged: draws again and again	
-Halo Forager	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	
 Halt Order	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Hamlet Glutton	mentions free or cheaper spells	
 Hangar Scrounger	mentions card draw; tagged: draws again and again	
@@ -621,7 +618,6 @@ Hard Cover	mentions card draw; tagged: draws again and again
 Harmonized Trio // Brainstorm	mentions card draw; tagged: draws again and again	
 Harrier Strix	mentions card draw; tagged: draws again and again	
 Hatching Plans	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Havengul Lich	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Hawkeye's Shot	mentions free or cheaper spells	
 Hawkeye, Master Marksman	mentions card draw; tagged: draws again and again	
 Healing Hands	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -661,7 +657,6 @@ Humble Defector	mentions card draw; tagged: draws again and again
 Humble the Brute	mentions card draw	
 Hunter's Prowess	mentions card draw	
 Hunting Grounds	tagged: puts cards into play	
-Hurl Through Hell	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Hydrolash	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Hylda's Crown of Winter	mentions card draw	It draws once, by giving itself up, not each turn.
 Hypnotic Grifter	tagged: draws again and again	
@@ -734,12 +729,10 @@ Itazura, Lingering Wick	counts as drawing every turn, not tagged
 Ithilien Kingfisher	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Ivora, Insatiable Heir	tagged: draws again and again	
 Ivory Gargoyle	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
-Ixhel, Scion of Atraxa	tagged: casts other players' cards	
 Izzet Charm	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Jace's Erasure	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Jace's Projection	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Jace, Cunning Castaway	mentions card draw; tagged: draws again and again	
-Jace, Reality Sculptor	tagged: draws again and again	
 Jace, Vryn's Prodigy // Jace, Telepath Unbound	mentions card draw; tagged: draws again and again	
 Jace, the Mind Sculptor	counts as drawing every turn, not tagged	
 Jack-o'-Lantern	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
@@ -779,7 +772,6 @@ Kappa Tech-Wrecker	tagged: puts cards into play
 Karn, Scion of Urza	counts as drawing every turn, not tagged	
 Karn, the Great Creator	mentions a card put into your hand	
 Katara, Seeking Revenge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Kayla's Music Box	mentions playing cards from elsewhere	
 Kederekt Parasite	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Keen Buccaneer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Keen Duelist	counts as drawing every turn, not tagged	
@@ -831,7 +823,6 @@ Last Stand	mentions card draw	It draws, then discards or puts back about as many
 Lat-Nam Adept	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Lay Claim	tagged: ramp	
 Lead Pipe	mentions card draw	It draws once, by giving itself up, not each turn.
-Leader, Super-Genius	mentions card draw; tagged: draws again and again	
 Leadership Vacuum	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Learn from the Past	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Leave // Chance	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -908,7 +899,6 @@ Marker Beetles	mentions card draw	It draws once, by giving itself up, not each t
 Market Gnome	mentions card draw	
 Marketback Walker	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Markov Enforcer	tagged: draws again and again	
-Marshland Bloodcaster	mentions free or cheaper spells	
 Martyr's Cry	mentions card draw	Someone else draws the card, not you.
 Mask of the Schemer	tagged: draws again and again	
 Masked Bandits	mentions mana	
@@ -1097,7 +1087,6 @@ Out of Air	mentions free or cheaper spells
 Out of the Way	mentions card draw; mentions free or cheaper spells	
 Outlaw Medic	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Outlaws' Fury	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Outrageous Robbery	tagged: casts other players' cards	
 Over the Top	tagged: ramp	
 Overencumbered	mentions card draw	
 Overwhelmed Archivist // Archive Haunt	mentions card draw; tagged: draws again and again	
@@ -1128,7 +1117,7 @@ Phelddagrif	mentions card draw	Someone else draws the card, not you.
 Phyrexian Devourer	mentions exiling cards you may play	
 Phyrexian Furnace	mentions card draw	It draws once, by giving itself up, not each turn.
 Phyrexian Grimoire	mentions a card put into your hand	
-Phyrexian Portal	mentions a card put into your hand	
+Phyrexian Portal	counts as drawing every turn, not tagged	
 Phyrexian Tyranny	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Pilfering Hawk	mentions card draw; tagged: draws again and again	
 Pili-Pala	mentions mana	
@@ -1143,14 +1132,12 @@ Plargg, Dean of Chaos // Augusta, Dean of Order	mentions card draw; mentions fre
 Plasma Cascade	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Playable Delusionary Hydra	mentions card draw; tagged: draws again and again	
 Plundering Predator	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Plunge into Darkness	mentions a card put into your hand	
 Political Triumph	mentions card draw	
 Pompous Battlemage // Improvised Act	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Pop Quiz	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Possessed Portal	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Possibility Storm	mentions free or cheaper spells	
 Power Artifact	tagged: makes something cheaper	
-Predators' Hour	mentions exiling cards you may play; tagged: casts other players' cards	
 Preferred Selection	mentions a card put into your hand	
 Prehistoric Turtlesaurus	mentions free or cheaper spells	
 Price of Fame	mentions free or cheaper spells	
@@ -1195,12 +1182,10 @@ Quicksilver Amulet	tagged: puts cards into play
 Quicksilver Fisher	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Quicksmith Genius	mentions card draw; tagged: draws again and again	
 Quintorius, Loremaster	mentions free or cheaper spells; mentions playing cards from elsewhere	
-Quistis Trepe	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Rabid Attack	mentions card draw	
 Raffine, Scheming Seer	tagged: draws again and again	
 Rage into the Valley	mentions card draw	
 Rakish Revelers	mentions mana	
-Ral Zarek	tagged: ramp	
 Ral's Outburst	mentions a card put into your hand	
 Rally the Horde	mentions exiling cards you may play	
 Rally the Monastery	mentions free or cheaper spells	
@@ -1296,7 +1281,6 @@ Salt Vampire	mentions card draw
 Salvage Drone	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Salvaged Manaworker	mentions mana	
 Sam, Loyal Attendant	tagged: makes something cheaper	
-Sanar, Innovative First-Year	mentions playing cards from elsewhere	
 Sanctum Lurker	tagged: draws again and again	
 Sandworm	mentions a land put into play	
 Sanwell, Avenger Ace	mentions exiling cards you may play; mentions playing cards from elsewhere	
@@ -1432,7 +1416,6 @@ Sorin, Grim Nemesis	counts as drawing every turn, not tagged
 Soul Ransom	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Soul-Guide Lantern	mentions card draw	It draws once, by giving itself up, not each turn.
 Soulcipher Board // Cipherbound Spirit	tagged: draws again and again	
-Soulfire Eruption	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Soulfire Grand Master	mentions a card put into your hand	
 Spara's Adjudicators	mentions mana	
 Spark Rupture	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1521,7 +1504,7 @@ Sword-Point Diplomacy	mentions a card put into your hand
 Swordsman, Sharp Scoundrel	tagged: draws again and again	
 Sycorax Commander	mentions card draw	
 Sygg's Command	mentions card draw	
-Symbiote Spider-Man	mentions a card put into your hand	
+Symbiote Spider-Man	counts as drawing every turn, not tagged	
 Symbol of Unsummoning	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Synchronized Eviction	mentions free or cheaper spells	
 T'Pring, Never Parted	mentions card draw	
@@ -1556,7 +1539,6 @@ Temur Devotee	mentions mana
 Temur Tawnyback	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tenacious Underdog	tagged: draws again and again	
 Teo, Spirited Glider	mentions card draw; tagged: draws again and again	
-Terra, Magical Adept // Esper Terra	mentions a card put into your hand; tagged: ramp	
 Terrarion	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Terrific Team-Up	mentions free or cheaper spells	
 Territorial Kavu	mentions card draw; tagged: draws again and again	

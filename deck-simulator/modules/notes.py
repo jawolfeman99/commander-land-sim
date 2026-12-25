@@ -299,18 +299,23 @@ UNPLAYED = ", which the sims don't play"
 # and what lets you play them can be two abilities (Nightveil Specter).
 THEIR_CARDS = (
     r"\b(?:(?:opponent's|opponents'|player's|players'|their|owner's) "
-    r"(?:library|hand|graveyard)s?|each graveyard)\b"
+    r"(?:libraries|(?:library|hand|graveyard)s?)|each graveyard)\b"
 )
 STEALS = re.compile(
-    rf"{THEIR_CARDS}(?s:.)*\byou may (?:play|cast) (?!this\b|the copy\b)"
+    # "You may look at and play those cards" (Outrageous Robbery).
+    rf"{THEIR_CARDS}(?s:.)*\byou may (?:look at and )?(?:play|cast) "
+    r"(?!this\b|the copy\b)"
     r"(?![^.]*\bcards? you own\b)"
     r"[^.]*\b(?:exiled?|those|them|it|that|the chosen)\b"
-    rf"|\byou may (?:play|cast) [^.]*{THEIR_CARDS}"
+    # From "a graveyard" too (Havengul Lich).
+    rf"|\byou may (?:play|cast) [^.]*(?:{THEIR_CARDS}|\bin a graveyard\b"
+    r"|\bfrom a graveyard\b)"
     # Draugr Necromancer, and Hostage Taker, which takes one from play.
     r"|\byou may (?:play|cast) [^.]*\byour opponents own\b"
     r"|\bexile (?:all creatures|(?:another )?target (?:creature|artifact"
-    r"|nonland permanent))\b[^\n]*\byou may (?:play|cast) that card for as "
-    r"long as\b"
+    r"|nonland permanent))\b[^\n]*\byou may (?:play|cast) that card "
+    # Hurl Through Hell.
+    r"(?:for as long as|and you may spend mana)\b"
 )
 
 
@@ -409,7 +414,9 @@ MINUS_ABILITY = re.compile(r"^\u2212\w+: (.*)", re.M)
 # "Empower Jace 5" puts five loyalty on a Jace token, whose "−3: Draw a card"
 # takes three. "Empower Jace 2" is enough only for a card that repeats it.
 MAKES_JACE = re.compile(
-    r"\bempower jace (?:x|[3-9])\b|\bwhenever [^\n]*\bempower jace \d"
+    # "This" on a card that's a Jace too (Jace, Reality Sculptor).
+    r"\bempower (?:jace|this) (?:x|[3-9])\b"
+    r"|\bwhenever [^\n]*\bempower (?:jace|this) \d"
 )
 
 
@@ -488,7 +495,10 @@ def _new_hand(card: Card, kind: str) -> str:
 _LOOKS_THROUGH = (
     r"\b(?:(?:look at|reveal) the top [^.\n]*\bcards of your library"
     r"|(?:look at|reveal) that many cards from the top of your library"
-    r"|mill (?:a card|(?:\w+|that many) cards))\b[^\n]*?"
+    r"|mill (?:a card|(?:\w+|that many) cards)"
+    # Sanar, Innovative First-Year.
+    r"|reveal cards from the top of your library until you reveal x"
+    r")\b[^\n]*?"
 )
 # "From among them", "from among the milled cards", "from among the cards
 # milled this way" (Cache Grab), or just "milled this way" (Leyline Dowser).
@@ -498,7 +508,9 @@ _OF_THOSE = (
 )
 MAY_FIND_CARD = re.compile(
     rf"{_LOOKS_THROUGH}"
-    rf"\b(?:reveal|put|choose) (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
+    # Terra, Magical Adept takes "up to one enchantment card".
+    r"\b(?:reveal|put|choose) ((?:an?|up to one) [^.\n]*?\bcard\b[^.\n]*?) "
+    rf"{_OF_THOSE}\b"
     r"[^\n]*?\binto your hand\b"
     # To cast instead: Durnan of the Yawning Portal's "exile a creature card
     # from among them. ... you may cast it".
@@ -1151,7 +1163,8 @@ def _land_mana(text: str) -> str:
     # again. Not Twiddle or Captain of the Mists, which spend the mana they
     # make, nor what another player untaps (Curse of Inertia).
     if re.search(
-        r"(?:^[^:{\n]*\{t\}[^:{\n]*:|\bwhenever|\bat the )"
+        # Ral Zarek's "+1: Tap target permanent, then untap another", too.
+        r"(?:^[^:{\n]*\{t\}[^:{\n]*:|^\+\d+:|\bwhenever|\bat the )"
         r"(?:(?!\bplayer may\b)[^.\n])*\buntap (?:up to )?(?:"
         + cardtext.COUNT
         + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|nonland"
@@ -1201,6 +1214,9 @@ def _land_mana(text: str) -> str:
 CARD_BACK = re.compile(
     r"\b(?:puts?|returns?)\b[^.]*\bcards?\b[^.]*\b(?:from|in|of|put into)\b"
     r"[^.]*\bgraveyards?\b[^.]*\b(?:onto|to) the battlefield"
+    # Bruna, Light of Alabaster says it the other way round.
+    r"|\bput onto the battlefield [^.\n]*\bcards?\b[^.\n]*"
+    r"\bfrom your graveyard\b"
 )
 # The Auras that enchant a card in a graveyard (Animate Dead), and the spells
 # that name the cards first and put them into play after (Living Death,
@@ -1397,8 +1413,9 @@ FREE_SPELLS = re.compile(
     r"\b(?:without|rather than) paying (?:its|their) mana costs?\b"
     r"|\bspells? [^.]*\b(?:may|can) be cast without paying\b"
     r"|\byou may pay (?:\{0\}|\w+ \{e\}) rather than pay the mana cost for\b"
-    # Dream Halls has you discard a card instead.
-    r"|(?:^|\. )rather than pay the mana cost for a spell\b"
+    # Dream Halls has you discard a card instead, and Marshland Bloodcaster
+    # pay life.
+    r"|(?:^|[.:] )rather than pay the mana cost (?:for a|of the next) spell\b"
     # Told to, not allowed to: "cast the copies if able" (Spelltwine).
     r"|(?:^|[.:] )cast (?:the cop(?:y|ies)|any number of cards)\b[^.\n]*"
     r"\bwithout paying\b"
