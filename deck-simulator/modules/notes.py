@@ -318,7 +318,17 @@ STEALS = re.compile(
 # again.
 PLAYS_FROM = re.compile(
     r"\byou may (?:play|cast) (?:(?!this\b|it\b)[^.]*"
-    r"\bfrom (?:the top of )?|the top card of )your (library|graveyard)\b"
+    r"\bfrom (?:the top of |among cards in )?|the top card of )"
+    r"your (library|graveyard)\b"
+    # Grolnok, the Omnivore's milled cards, and Coram's in any graveyard.
+    r"|\byou may (?:play|cast|play lands? and cast) [^.\n]*\bfrom among cards "
+    r"(?:you own in exile|in graveyards)\b"
+)
+# One ability exiles cards from your library, and another lets you play "cards
+# exiled with this", some only if an opponent lost life (Theater of Horrors).
+PLAYS_EXILED = re.compile(
+    r"\bexile [^.\n]*\bof your library\b(?s:.)*"
+    r"\byou may (?:play|cast|look at)\b[^.\n]*\bexiled with this\b"
 )
 # Each draw becomes two: "If you would draw a card except the first one you
 # draw in each of your draw steps, draw two cards instead" (Teferi's Ageless
@@ -354,6 +364,7 @@ NEW_HAND = re.compile(
 )
 
 
+EXILED_CARDS = f"can play cards it exiles from your library{UNPLAYED}"
 LIBRARY_CARDS = f"can play cards from the top of your library{UNPLAYED}"
 GRAVEYARD_CARDS = f"can play cards from your graveyard{UNPLAYED}"
 
@@ -366,6 +377,8 @@ def _more_cards(text: str) -> str:
         return LIBRARY_CARDS if found[1] == "library" else GRAVEYARD_CARDS
     if CASTS_AGAIN.search(text):
         return GRAVEYARD_CARDS
+    if PLAYS_EXILED.search(text):
+        return EXILED_CARDS
     if DRAWS_DOUBLE.search(text):
         return f"draws more each time you draw{UNPLAYED}"
     # Whispering Madness's new hand has a note of its own.

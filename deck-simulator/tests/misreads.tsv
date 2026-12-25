@@ -91,7 +91,6 @@ Balor	mentions card draw	It draws, then discards or puts back about as many: no 
 Bane Alley Broker	mentions card draw; tagged: draws again and again	
 Bane's Contingency	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Banish from Edoras	mentions free or cheaper spells	
-Banon, the Returners' Leader	mentions card draw; mentions playing cards from elsewhere; tagged: draws again and again	
 Barbed Sextant	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Barbed Shocker	mentions card draw	
 Bard the Bowman	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -251,7 +250,6 @@ Cobbled Lancer	mentions card draw	It draws once, by giving itself up, not each t
 Code of Constraint	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Coiling Stalker	tagged: puts cards into play	
 Cold Case Cracker	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Colfenor's Plans	mentions card draw; mentions exiling cards you may play; mentions playing cards from elsewhere	
 Collective Defiance	mentions card draw	
 Colossus of the Blood Age	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Combat Courier	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -277,7 +275,6 @@ Convergence of Dominion	tagged: makes something cheaper
 Cool Fluffy Loxodon	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Copy Land	tagged: ramp	
 Copycrook	tagged: draws again and again	
-Coram, the Undertaker	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Corpse Augur	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Courageous Resolve	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Courier's Capsule	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -443,7 +440,6 @@ Expropriate	tagged: ramp
 Exsanguinator Cavalry	tagged: draws again and again	
 Extus, Oriq Overlord // Awaken the Blood Avatar	mentions free or cheaper spells	
 Exultant Cultist	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Eye of Duskmantle	mentions playing cards from elsewhere	
 Eyes of Gitaxias	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Facet Reader	mentions card draw; tagged: draws again and again	
 Faerie Dreamthief	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -588,7 +584,6 @@ Grimoire Thief	mentions exiling cards you may play
 Grisly Transformation	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Gristle Glutton	mentions card draw; tagged: draws again and again	
 Grixis Battlemage	mentions card draw; tagged: draws again and again	
-Grolnok, the Omnivore	mentions playing cards from elsewhere	
 Grothama, All-Devouring	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Grow Extra Arms	mentions free or cheaper spells	
 Guidance Failure	mentions free or cheaper spells	
@@ -1112,7 +1107,6 @@ Phelddagrif	mentions card draw	Someone else draws the card, not you.
 Phyrexian Devourer	mentions exiling cards you may play	
 Phyrexian Furnace	mentions card draw	It draws once, by giving itself up, not each turn.
 Phyrexian Tyranny	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Pick Up the Pace	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Pilfering Hawk	mentions card draw; tagged: draws again and again	
 Pili-Pala	mentions mana	
 Pin Collection	mentions free or cheaper spells	
@@ -1189,8 +1183,6 @@ Rally the Monastery	mentions free or cheaper spells
 Ranar the Ever-Watchful	tagged: makes something cheaper	
 Rankle, Master of Pranks	mentions card draw; tagged: draws again and again	Everyone draws, for combat damage, as one choice of three.
 Ransom Note	mentions card draw	
-Raphael, Most Attitude	mentions exiling cards you may play; mentions playing cards from elsewhere	
-Raul, Trouble Shooter	mentions playing cards from elsewhere	
 Ravenhill Flock	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Raze to the Ground	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Razorkin Needlehead	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1561,10 +1553,8 @@ The Ruinous Wrecking Crew	mentions card draw	It draws, then discards or puts bac
 The Spear of Leonidas	mentions card draw; tagged: draws again and again	
 The Stone Brain	mentions card draw	It draws once, by giving itself up, not each turn.
 The Tale of Tamiyo	mentions card draw; mentions playing cards from elsewhere	
-The Temporal Anchor	mentions playing cards from elsewhere	
 The Watcher in the Water	mentions card draw	It watches for cards drawn; it doesn't draw any.
 The Wrath of Khan	mentions card draw	
-Theater of Horrors	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Thick-Skinned Goblin	mentions free or cheaper spells	
 Thief of Existence	mentions card draw	Someone else draws the card, not you.
 Thing Swing	mentions free or cheaper spells	

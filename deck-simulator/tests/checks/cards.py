@@ -1748,6 +1748,35 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    # Theater of Horrors.
+    (
+        "Theater",
+        "Enchantment",
+        3,
+        "At the beginning of your upkeep, exile the top card of your library."
+        "\nDuring your turn, if an opponent lost life this turn, you may play "
+        "lands and cast spells from among cards exiled with this enchantment.",
+        "can play cards it exiles from your library, but only if an opponent",
+    ),
+    # Raul, Trouble Shooter, and Grolnok, the Omnivore.
+    (
+        "Trouble Maker",
+        "Creature — Human Rogue",
+        3,
+        "Once during each of your turns, you may cast a spell from among "
+        "cards in your graveyard that were milled this turn.",
+        "can play cards from your graveyard, which",
+    ),
+    (
+        "Croaker",
+        "Creature — Frog",
+        4,
+        "Whenever a permanent card is put into your graveyard from your "
+        "library, exile it with a croak counter on it.\nYou may play lands "
+        "and cast spells from among cards you own in exile with croak "
+        "counters on them.",
+        "can play cards from your graveyard, which",
+    ),
     # Mnemonic Betrayal, Hostage Taker and Draugr Necromancer.
     (
         "Betrayal",
