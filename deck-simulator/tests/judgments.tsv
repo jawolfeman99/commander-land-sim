@@ -17,7 +17,7 @@ Abandon Attachments	draw2	none	Like Thrill of Possibility: "You may discard a ca
 Wheel of Fortune	spell	throws away your hand to draw a new one	Wheels refill your hand after throwing it away, so they aren't counted as draw; the note says so. (2026-12-24)
 Windfall	spell	throws away your hand to draw a new one	Like Wheel of Fortune. (2026-12-24)
 Faithless Looting	spell	none	Looting draws, then discards as many or more: no cards ahead, so not draw. (2026-12-20)
-Atraxa, Grand Unifier	spell	none	Its one-time reveal of ten cards isn't counted: no kind the sims have fits a 7-mana creature that draws several cards once. (2026-12-20)
+Atraxa, Grand Unifier	spell	may find you a card of each type	Its one-time reveal of ten cards isn't counted: no kind the sims have fits a 7-mana creature that draws several cards once. The note says so. (2026-12-20)
 Land Tax	spell	none	It finds lands only while an opponent has more lands than you, and the sims play without opponents. (2026-12-20)
 Razorverge Thicket	land WG	none	Fast lands enter tapped only from your fourth land on, when one tapped land costs little: counted untapped. (2026-12-20)
 Turbulent Wilderness	land UG	none	Your opponents control eight lands by about turn 3 of a four-player game, so it's counted untapped. (2026-12-20)

@@ -37,6 +37,25 @@ STREAK = (
 # Made-up cards for counts written any way (no list of number words to keep
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
+    # Browse looks and takes in one sentence, as often as you pay for it.
+    (
+        "Browse Again",
+        "Enchantment",
+        4,
+        "{2}{U}{U}: Look at the top five cards of your library, put one of "
+        "them into your hand, and exile the rest.",
+        "engine",
+    ),
+    (
+        "Shared Memories",
+        "Sorcery",
+        4,
+        "Reveal the top five cards of your library. Put one of them into your "
+        "hand. Then choose an opponent. They put one on the bottom of your "
+        "library. Then you put one into your hand. Then they put one on the "
+        "bottom of your library. Put the other into your hand.",
+        "draw3",
+    ),
     ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
     # A deck has one copy, so it draws one (Frantic Inventory).
     (
@@ -3208,6 +3227,81 @@ NOTE_CASES = [
         "This spell costs {1} less to cast for each creature that attacked "
         "this turn.\nDraw three cards.",
         "costs up to 7, played as a 4-mana spell",
+    ),
+    # Looking through some cards, in the other words cards use: Cache Grab,
+    # Atraxa, Grand Unifier, Garruk's Harbinger, Rip, Spawn Hunter and Leyline
+    # Dowser.
+    (
+        "Grab",
+        "Instant",
+        2,
+        "Mill four cards. You may put a permanent card from among the cards "
+        "milled this way into your hand.",
+        "may find you a permanent card, which",
+    ),
+    (
+        "Unifier",
+        "Creature \u2014 Phyrexian Angel",
+        7,
+        "When this creature enters, reveal the top ten cards of your library. "
+        "For each card type, you may put a card of that type from among the "
+        "revealed cards into your hand. Put the rest on the bottom.",
+        "may find you a card of each type, which",
+    ),
+    (
+        "Harbinger",
+        "Creature \u2014 Beast",
+        3,
+        "Whenever this creature deals combat damage to a player, look at that "
+        "many cards from the top of your library. You may reveal a creature "
+        "card from among them and put it into your hand.",
+        "may find you a creature card, which",
+    ),
+    (
+        "Spawn Hunter",
+        "Creature \u2014 Human",
+        4,
+        "At the beginning of your second main phase, reveal the top X cards of "
+        "your library. Put any number of creature cards with different powers "
+        "from among them into your hand.",
+        "may find you creature cards, which",
+    ),
+    (
+        "Dowser",
+        "Artifact",
+        2,
+        "{1}, {T}: Mill a card. You may put an instant card milled this way "
+        "into your hand.",
+        "may find you an instant card, which",
+    ),
+    # A land that's sure to come (Hermit Druid), and Tithe's one Plains.
+    (
+        "Druid",
+        "Creature \u2014 Human Druid",
+        2,
+        "{G}, {T}: Reveal cards from the top of your library until you reveal "
+        "a basic land card. Put that card into your hand and all other cards "
+        "revealed this way into your graveyard.",
+        "finds you a basic land card, which",
+    ),
+    (
+        "Tenth",
+        "Instant",
+        1,
+        "Search your library for a Plains card. If target opponent controls "
+        "more lands than you, you may search your library for an additional "
+        "Plains card. Reveal those cards, put them into your hand, then "
+        "shuffle.",
+        "finds you a Plains card, which",
+    ),
+    # Dovin, Grand Arbiter: three cards, not in the word "draw".
+    (
+        "Arbiter",
+        "Planeswalker \u2014 Dovin",
+        3,
+        "\u22127: Look at the top ten cards of your library. Put three of them "
+        "into your hand and the rest on the bottom of your library.",
+        "draws with a minus ability",
     ),
     # Plotted for less than it costs (Railway Brawler), and cards plotted off
     # your library (Fblthp, Lost on the Range).

@@ -410,7 +410,7 @@ def _minus_draw(text: str) -> str:
     """
     if MAKES_JACE.search(text):
         return f"makes a Jace that can draw cards{UNPLAYED}"
-    if not any(map(draw_cards.you_draw, MINUS_ABILITY.findall(text))):
+    if not any(map(draw_cards.gets_you_cards, MINUS_ABILITY.findall(text))):
         return ""
     return f"draws with a minus ability{UNPLAYED}"
 
@@ -473,15 +473,22 @@ def _new_hand(card: Card, kind: str) -> str:
 # "Look at the top four cards of your library. You may reveal an artifact card
 # from among them and put it into your hand" (Casey Jones, Jury-Rig Justiciar):
 # not card draw, since there may be none.
-# "Mill five cards" looks through them too (Transwarp Hub).
+# "Mill five cards" looks through them too (Transwarp Hub), and so does looking
+# at "that many cards from the top" (Garruk's Harbinger).
 _LOOKS_THROUGH = (
     r"\b(?:(?:look at|reveal) the top [^.\n]*\bcards of your library"
-    r"|mill \w+ cards)\b[^\n]*?"
+    r"|(?:look at|reveal) that many cards from the top of your library"
+    r"|mill (?:a card|(?:\w+|that many) cards))\b[^\n]*?"
+)
+# "From among them", "from among the milled cards", "from among the cards
+# milled this way" (Cache Grab), or just "milled this way" (Leyline Dowser).
+_OF_THOSE = (
+    r"(?:from among (?:them|(?:the|those)(?: milled| revealed)? cards"
+    r"(?: (?:milled|revealed) this way)?)|(?:milled|revealed) this way)"
 )
 MAY_FIND_CARD = re.compile(
     rf"{_LOOKS_THROUGH}"
-    r"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) from among "
-    r"(?:them|the milled cards)\b"
+    rf"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
     r"[^\n]*?\binto your hand\b",
     re.I,
 )
@@ -491,8 +498,9 @@ MAY_FIND_CARD = re.compile(
 MAY_FIND_SOME = re.compile(
     rf"{_LOOKS_THROUGH}"
     r"\b(?:reveal|put) (?:all|any number of|up to \w+) "
-    r"([^.\n]*?\bcards)(?: of the chosen type)?"
-    r"(?: from among (?:them|the milled cards)| revealed this way)\b"
+    # Rip, Spawn Hunter's have to have "different powers".
+    r"([^.\n]*?\bcards)(?: of the chosen type| with different \w+)?"
+    rf" {_OF_THOSE}\b"
     r"[^\n]*?\binto your hand\b",
     re.I,
 )
@@ -500,7 +508,9 @@ MAY_FIND_SOME = re.compile(
 # reveal a card with the chosen name. Put that card into your hand" (Demonic
 # Consultation): the card you want, as from Demonic Tutor.
 FINDS_NAMED = re.compile(
-    r"\buntil you reveal (a card) with (?:the chosen|that) name\b"
+    # Or a land, which is sure to come too (Hermit Druid).
+    r"\buntil you reveal (?:(a (?:basic )?land card)"
+    r"|(a card) with (?:the chosen|that) name)\b"
     r"[^\n]*?\bput that card into your hand\b",
     re.I,
 )
@@ -525,9 +535,9 @@ SHOWN_AFTER = re.compile(
     r"\. reveal (?:those cards|that card), (?=put (?:them|it)\b)", re.I
 )
 # What else it finds on a condition: Aang's Journey finds a basic land card,
-# and a Shrine card only "if this spell was kicked".
+# and a Shrine card only "if this spell was kicked", and Tithe a second Plains.
 FINDS_INSTEAD = re.compile(
-    r"\. if [^.\n]*, instead search your library for [^.,\n]*"
+    r"\. if [^.\n]*, (?:instead|you may) search your library for [^.,\n]*"
     r"(?=\. reveal (?:those cards|that card),)",
     re.I,
 )
@@ -550,7 +560,7 @@ FINDS_CARD = re.compile(
 FINDS_FIRST = re.compile(
     r"\bsearch your library for "
     r"((?:an?|up to \w+|any number of) [^.,\n]*?\bcards?\b)"
-    r"(?:, exile (?:it|them)\b| and reveal it\.)(?s:.)*?"
+    r"(?:, exile (?:it|them)\b| and reveal (?:it|that card)\.)(?s:.)*?"
     r"\bput (?:it|the exiled card|a card [^.\n]*\bexiled with this[^.\n]*)"
     r" into (?:your|its owner's) hand\b",
     re.I,
@@ -592,9 +602,12 @@ def _finds_card(card: Card, kind: str) -> str:
     if THEY_PICK.search(text):
         return f"finds you cards an opponent picks from{UNPLAYED}"
     if found := FINDS_FIRST.search(text) or FINDS_NAMED.search(text):
-        return f"finds you {found[1]}{UNPLAYED}"
+        return f"finds you {next(filter(None, found.groups()))}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text) or MAY_FIND_SOME.search(text):
-        return f"may find you {found[1]}{UNPLAYED}"
+        # "For each card type, you may put a card of that type" (Atraxa, Grand
+        # Unifier).
+        cards = found[1].replace("of that type", "of each type")
+        return f"may find you {cards}{UNPLAYED}"
     return ""
 
 

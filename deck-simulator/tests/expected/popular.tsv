@@ -98,7 +98,7 @@ Astral Cornucopia	rock	makes more mana as the game goes on, played as a 2-mana r
 Astrolabe	spell	makes mana in a way the sims don't play, played as a plain spell		
 Atarka Monument	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Atarka, World Render	spell		commander	
-Atraxa, Grand Unifier	spell		commander	
+Atraxa, Grand Unifier	spell	may find you a card of each type, which the sims don't play, played as a plain spell	commander	
 Atraxa, Praetors' Voice	spell		commander	
 Atsushi, the Blazing Sky	spell	makes Treasure, played as a plain spell	commander	
 Augur of Autumn	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
@@ -1594,6 +1594,7 @@ Riftstone Portal	land			WG
 Rimewood Falls	land tapped			UG
 Ring of the Lucii	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Ringsight	spell	finds you a card that shares a color with a legendary creature you control, which the sims don't play, played as a plain spell		
+Ripples of Undeath	spell	may find you a card, which the sims don't play, played as a plain spell		
 Riptide Laboratory	land			C
 Risa	land tapped			WG
 Rise of the Dark Realms	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		

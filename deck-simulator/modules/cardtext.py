@@ -398,6 +398,13 @@ SPELLED_OUT = [
         r"the rest into your hand\b",
         "draw x cards",
     ),
+    # Memories Returning: you get three of five, one at a time.
+    (
+        r"\breveal the top five cards of your library\. put one of them into "
+        r"your hand\. then choose an opponent\.[^\n]*?\bthen you put one into "
+        r"your hand\.[^\n]*?\bput the other into your hand\b",
+        "draw three cards",
+    ),
     # Itazura, Lingering Wick, after an opponent casts one of three.
     (
         r"\byou put a card from among them that wasn't cast this way into "
