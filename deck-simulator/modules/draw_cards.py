@@ -52,6 +52,11 @@ ACTIVATED = re.compile(
 )
 
 
+# The same, given to what an Aura enchants: Underworld Connections' 'Enchanted
+# land has "{T}, Pay 1 life: Draw a card."'
+GIVES_ACTIVATED = re.compile(r'^enchanted (?:land|creature)\b[^"\n]*\bhas "')
+
+
 def cards_drawn(text: str) -> int:
     """The most cards one "draw N cards" in text draws (0 if none)."""
     return max(
@@ -510,7 +515,7 @@ def sort_draw(
             re.search(
                 r"\bwhenever\b|\bat the beginning of\b(?! your next)", ability
             )
-            or ACTIVATED.match(ability)
+            or ACTIVATED.match(GIVES_ACTIVATED.sub("", ability))
             for ability in draw_abilities
             if not CHAPTER.match(ability)
         ):

@@ -142,6 +142,21 @@ CARD_CASES = [
         "{T}: Target player draws two cards, then discards two cards.",
         "spell",
     ),
+    # An Aura that gives a land the ability to draw (Underworld Connections).
+    (
+        "Deep Connections",
+        "Enchantment \u2014 Aura",
+        3,
+        'Enchant land\nEnchanted land has "{T}, Pay 1 life: Draw a card."',
+        "engine",
+    ),
+    (
+        "Street Market",
+        "Enchantment \u2014 Aura",
+        3,
+        'Enchant land\nEnchanted land has "{T}, Discard a card: Draw a card."',
+        "spell",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
