@@ -1286,6 +1286,35 @@ NOTE_CASES = [
         "finds you a snow permanent card, a legendary card, or a Saga card, "
         "which",
     ),
+    # Beseech the Mirror exiles the card first, a Saga's come one by one, and
+    # Scholar of New Horizons may put its Plains into play.
+    (
+        "Beseech the Pool",
+        "Sorcery",
+        4,
+        "Search your library for a card, exile it face down, then shuffle. "
+        "Put the exiled card into your hand if it wasn't cast this way.",
+        "finds you a card, which",
+    ),
+    (
+        "Roads to Fame",
+        "Enchantment \u2014 Saga",
+        2,
+        "I \u2014 Search your library for up to two basic Plains cards, exile "
+        "them, then shuffle.\nII, III \u2014 Put a card exiled with this Saga "
+        "into its owner's hand.",
+        "finds you up to two basic Plains cards, which",
+    ),
+    (
+        "Scholar of Maps",
+        "Creature",
+        2,
+        "{T}: Search your library for a Plains card and reveal it. If an "
+        "opponent controls more lands than you, you may put that card onto "
+        "the battlefield tapped. If you don't put the card onto the "
+        "battlefield, put it into your hand. Then shuffle.",
+        "finds you a Plains card, which",
+    ),
     # Conflux shows its cards in a sentence of its own, and had no note.
     (
         "Confluence of Two",

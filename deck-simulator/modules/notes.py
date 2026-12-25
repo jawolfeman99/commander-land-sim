@@ -478,6 +478,21 @@ FINDS_CARD = re.compile(
 )
 
 
+# A card it sets aside first, or shows you: Beseech the Mirror's "for a card,
+# exile it face down ... Put the exiled card into your hand", a Saga's "put a
+# card exiled with this Saga into its owner's hand" (Roads Go Ever, Ever On)
+# and Scholar of New Horizons' "for a Plains card and reveal it. ... put it
+# into your hand".
+FINDS_FIRST = re.compile(
+    r"\bsearch your library for "
+    r"((?:an?|up to \w+|any number of) [^.,\n]*?\bcards?\b)"
+    r"(?:, exile (?:it|them)\b| and reveal it\.)(?s:.)*?"
+    r"\bput (?:it|the exiled card|a card [^.\n]*\bexiled with this[^.\n]*)"
+    r" into (?:your|its owner's) hand\b",
+    re.I,
+)
+
+
 def in_short(does: str) -> str:
     """Returns the first thing a card's note says it does, to count alike.
 
@@ -511,7 +526,7 @@ def _finds_card(card: Card, kind: str) -> str:
             return f"finds you {found[1]}{UNPLAYED}"
     if THEY_PICK.search(text):
         return f"finds you cards an opponent picks from{UNPLAYED}"
-    if found := FINDS_NAMED.search(text):
+    if found := FINDS_FIRST.search(text) or FINDS_NAMED.search(text):
         return f"finds you {found[1]}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text):
         return f"may find you {found[1]}{UNPLAYED}"
