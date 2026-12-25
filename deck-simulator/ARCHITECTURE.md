@@ -256,8 +256,8 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python tests/made_up_decks.py` | Reports that contradict themselves, on made-up decks: each is full of something in `THEMES` (Sagas, two commanders...). With `--every-card` they come from every card in the game | CI runs a few on every push, and more from every card every Monday; run more after a change to the questions or the pages |
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 
-On every push, CI (`.github/workflows/checks.yml`) runs the first three, and a few made-up decks, on Linux and Windows
-with Python 3.10 and 3.13, the style checks, and the web page's check.
+On every push, CI (`.github/workflows/checks.yml`) runs the first three, and a few made-up decks, on Linux, Windows
+and Mac with Python 3.10, 3.13 and 3.14, the style checks, and the web page's check.
 
 The tests need no internet: the Scryfall data of every card they sort is saved in `tests/`, and so is the banned list
 they go by. What the sorter made of those cards is in `tests/expected/`:

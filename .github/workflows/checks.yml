@@ -33,8 +33,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.10", "3.13"]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        # The oldest that works, the one check-decks installs, the newest.
+        python: ["3.10", "3.13", "3.14"]
     # No PYTHONIOENCODING here: the scripts set UTF-8 output themselves
     # (modules/console.py), and Windows runners should print as a Windows
     # machine does, so a card name that can't print fails here first.
