@@ -342,8 +342,9 @@ def card_ability(
         found.append(
             Note(
                 f"{name} has {sink}, which the sims never use: they count "
-                "mana you'd spend on it as unused, so a plan that cuts lands "
-                "or ramp, or adds bigger spells, may be wrong for your deck",
+                "mana you'd spend that way as unused, so a plan that cuts "
+                "lands or ramp, or adds bigger spells, may be wrong for your "
+                "deck",
                 missed=True,
             )
         )

@@ -285,8 +285,8 @@ def section(found: deck_results.DeckResults) -> list[str]:
         )
     if found.profile.get("commander_sink"):
         parts.append(
-            "<p>Your commander's own ability can use spare mana, which the "
-            "sims don't play, so you may want fewer bigger spells than this "
+            "<p>Your commander can use spare mana too, which the sims "
+            "don't play, so you may want fewer bigger spells than this "
             "suggests.</p>"
         )
     parts.append('<ul class="ways">')

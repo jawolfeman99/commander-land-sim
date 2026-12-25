@@ -553,6 +553,12 @@ def _check_sinks(results: support.Results) -> int:
             "Sink", "Legendary Creature \u2014 Elf", 4, text
         )
         got = notes.mana_sink(card)
+        # "Abilities that cost up to 5 mana ... mana you'd spend on it".
+        if sink and not any(
+            "mana you'd spend that way as unused" in note.text
+            for note in abilities.commander_ability([card])[1]
+        ):
+            results.fail(f"{text!r}: no note on the mana it uses")
         # Only what changes your mana or cards puts the plan off.
         missed = [
             note

@@ -57,11 +57,11 @@ cedh_fast_mana	commander_missed	["Kraum, Ludevic's Opus draws an extra card each
 cedh_fast_mana	commander_names	["Tymna the Weaver", "Kraum, Ludevic's Opus"]
 cedh_fast_mana	commander_pips	["UR", "WB"]
 commander_back_face	commander	["Westvale Abbey"]
-commander_back_face	commander_ability_notes	["Westvale Abbey // Ormendahl, Profane Prince has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+commander_back_face	commander_ability_notes	["Westvale Abbey // Ormendahl, Profane Prince has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 commander_back_face	commander_colors	["B"]
 commander_back_face	commander_costs	[0]
 commander_back_face	commander_known	true
-commander_back_face	commander_missed	["Westvale Abbey // Ormendahl, Profane Prince has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+commander_back_face	commander_missed	["Westvale Abbey // Ormendahl, Profane Prince has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 commander_back_face	commander_names	["Westvale Abbey // Ormendahl, Profane Prince"]
 commander_back_face	commander_pips	[""]
 commander_back_face	commander_problem	Westvale Abbey // Ormendahl, Profane Prince can't be a commander: its front face is a land, not a legendary creature (or a legendary Vehicle or Spacecraft with power and toughness)
@@ -82,11 +82,11 @@ commander_vehicle	commander_known	true
 commander_vehicle	commander_names	["Esika's Chariot"]
 commander_vehicle	commander_pips	["G"]
 companion_arena	commander	["Kenrith, the Returned King"]
-companion_arena	commander_ability_notes	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings cards back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+companion_arena	commander_ability_notes	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings cards back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 companion_arena	commander_colors	["WUBRG"]
 companion_arena	commander_costs	[5]
 companion_arena	commander_known	true
-companion_arena	commander_missed	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings cards back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+companion_arena	commander_missed	["Kenrith, the Returned King's draw costs mana each time, so it isn't counted", "Kenrith, the Returned King brings cards back from the graveyard, which the sims don't play (your deck is faster than they show)", "Kenrith, the Returned King has abilities that cost up to 5 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 companion_arena	commander_names	["Kenrith, the Returned King"]
 companion_arena	commander_pips	["W"]
 companion_arena	commander_sink	true
@@ -369,11 +369,11 @@ rulebreaker_valko	commander_names	["Valko Indorian"]
 rulebreaker_valko	commander_pips	["B"]
 rulebreaker_valko	deck_rules	["Valko Indorian: basic lands of any color are legal", "Valko Indorian: phyrexian cards of any color are legal"]
 rulebreaker_whtz_250	commander	["Whtz, the Bibliophile"]
-rulebreaker_whtz_250	commander_ability_notes	["Whtz, the Bibliophile's draw costs mana each time, so it isn't counted", "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+rulebreaker_whtz_250	commander_ability_notes	["Whtz, the Bibliophile's draw costs mana each time, so it isn't counted", "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 rulebreaker_whtz_250	commander_colors	["WU"]
 rulebreaker_whtz_250	commander_costs	[3]
 rulebreaker_whtz_250	commander_known	true
-rulebreaker_whtz_250	commander_missed	["Whtz, the Bibliophile's draw costs mana each time, so it isn't counted", "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+rulebreaker_whtz_250	commander_missed	["Whtz, the Bibliophile's draw costs mana each time, so it isn't counted", "Whtz, the Bibliophile has an ability that costs 3 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 rulebreaker_whtz_250	commander_names	["Whtz, the Bibliophile"]
 rulebreaker_whtz_250	commander_pips	["WU"]
 rulebreaker_whtz_250	commander_sink	true
@@ -388,11 +388,11 @@ selvala_parley	commander_missed	["Selvala, Explorer Returned makes mana in a way
 selvala_parley	commander_names	["Selvala, Explorer Returned"]
 selvala_parley	commander_pips	["GW"]
 sisko_moxfield	commander	["Captain Benjamin Sisko"]
-sisko_moxfield	commander_ability_notes	["Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+sisko_moxfield	commander_ability_notes	["Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 sisko_moxfield	commander_colors	["WUBRG"]
 sisko_moxfield	commander_costs	[2]
 sisko_moxfield	commander_known	true
-sisko_moxfield	commander_missed	["Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend on it as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
+sisko_moxfield	commander_missed	["Captain Benjamin Sisko has an ability that costs 7 mana, which the sims never use: they count mana you'd spend that way as unused, so a plan that cuts lands or ramp, or adds bigger spells, may be wrong for your deck"]
 sisko_moxfield	commander_names	["Captain Benjamin Sisko"]
 sisko_moxfield	commander_pips	["W"]
 sisko_moxfield	commander_sink	true

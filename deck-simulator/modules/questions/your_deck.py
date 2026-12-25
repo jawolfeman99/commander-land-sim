@@ -331,9 +331,9 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         )
     if found.profile.get("commander_sink"):
         parts.append(
-            "<p>Your commander's own ability can use mana your cards don't "
-            "need. The sims don't play that, so in real games you're better "
-            "off than this shows.</p>"
+            "<p>Your commander can use mana your cards don't need. "
+            "The sims don't play that, so in real games you're better off "
+            "than this shows.</p>"
         )
     trades = trade_offs.QUESTION.details_in(found.by_folder)
     decks = [
