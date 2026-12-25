@@ -1318,6 +1318,14 @@ NOTE_CASES = [
         "costs 0 and adds 1, but only if you control a Dragon, played as a "
         "2-mana rock",
     ),
+    # Sculptor of Winter, Arbor Elf for snow lands.
+    (
+        "Carver of Winter",
+        "Snow Creature \u2014 Elf",
+        2,
+        "{T}: Untap target snow land.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
     # Frantic Search, which gives back the mana it costs.
     (
         "Hurried Search",

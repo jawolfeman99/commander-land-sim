@@ -955,7 +955,7 @@ def _land_mana(text: str) -> str:
     if re.search(
         r"\buntap (?:up to )?(?:"
         + cardtext.COUNT
-        + r" )?target (?:basic )?(?:lands?|forests?|plains|"
+        + r" )?target (?:basic |snow )?(?:lands?|forests?|plains|"
         r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b"
         rf"|\buntap up to {cardtext.COUNT} lands?\b",
         text,
