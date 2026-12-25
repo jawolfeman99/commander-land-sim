@@ -7,6 +7,7 @@ all_cards_finds	Karametra's Acolyte	makes more mana as the game goes on, played 
 all_cards_finds	Planar Engineering	costs 4, played as a 3-mana spell that finds two lands
 all_cards_finds	Sakura-Tribe Scout	plays extra lands, which the sims don't, played as a plain spell
 all_cards_finds	Scapeshift	finds lands in a way the sims don't play, played as a plain spell
+atraxa_arena	Ajani, Mentor of Heroes	may find you an Aura, creature, or planeswalker card, which the sims don't play, played as a plain spell
 atraxa_arena	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 atraxa_arena	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
 atraxa_arena	Nissa, Who Shakes the World	makes mana in a way the sims don't play, played as a plain spell
@@ -52,6 +53,7 @@ banned_and_game_changers	Mox Opal	costs 0 and adds 1, but only if you control th
 banned_and_game_changers	Mox Pearl	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Ruby	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Sapphire	costs 0 and adds 1, played as a 2-mana rock that adds 1
+banned_and_game_changers	Narset, Parter of Veils	may find you a noncreature, nonland card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 banned_and_game_changers	Primeval Titan	finds lands in a way the sims don't play, played as a plain spell
@@ -513,6 +515,7 @@ tovolar_flavor_name	Blasphemous Act	can cost less than its mana value, which the
 tovolar_flavor_name	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
 tovolar_flavor_name	Cemetery Prowler	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, played as a plain spell
+tovolar_flavor_name	Duskwatch Recruiter	may find you a creature card, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Gruul Turf	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn

@@ -240,7 +240,8 @@ extra card every turn, and the report lists them as a guess. So is one that draw
 way (Professional Face-Breaker's Treasure), or from any player's spells if your deck has few of them (Niv-Mizzet,
 Parun). So is a card that draws for each of something (Shamanic Revelation's creatures, Duskana, the Rage Mother's
 2/2s): it counts as three cards, or as one if it's a creature. If one hardly ever draws in your games, check the deck
-again with `--as "Coastal Piracy=spell"`. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer,
+again with `--as "Coastal Piracy=spell"`. A card that may find you one of a type (Casey Jones, Jury-Rig Justiciar's
+artifact) counts as a plain spell, and the report says so. Treasure and other mana that takes luck is marked "sometimes (by luck)" (Setzer,
 Wandering Gambler).
 
 When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and

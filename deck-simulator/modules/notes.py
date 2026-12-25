@@ -243,9 +243,9 @@ def _on_time(card: Card, kind: str) -> Note:
     does = (
         left_out(card, kind) or _discount(card, kind) or _new_hand(card, kind)
     )
-    # A land that comes late, if at all, matters least.
+    # A land or a card that comes late, if at all, matters least.
     if not does and not price.does:
-        does = _becomes_land(card)
+        does = _becomes_land(card) or _finds_card(card, kind)
     if not does:
         return price
     return Note(does, "a plain spell" if kind == "spell" else "card draw only")
@@ -406,6 +406,26 @@ def _new_hand(card: Card, kind: str) -> str:
     ):
         return ""
     return f"throws away your hand to draw a new one{UNPLAYED}"
+
+
+# "Look at the top four cards of your library. You may reveal an artifact card
+# from among them and put it into your hand" (Casey Jones, Jury-Rig Justiciar):
+# not card draw, since there may be none.
+FINDS_CARD = re.compile(
+    r"\b(?:look at|reveal) the top [^.\n]*\bcards of your library\b[^\n]*?"
+    r"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) from among them\b"
+    r"[^\n]*?\binto your hand\b",
+    re.I,
+)
+
+
+def _finds_card(card: Card, kind: str) -> str:
+    """Says if a plain spell may find a card of some type, or ""."""
+    # As it's printed, for its capitals: "an Equipment card".
+    found = FINDS_CARD.search(card["oracle_text"])
+    if kind != "spell" or not found:
+        return ""
+    return f"may find you {found[1]}{UNPLAYED}"
 
 
 def _discount(card: Card, kind: str) -> str:

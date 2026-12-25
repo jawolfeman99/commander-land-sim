@@ -655,8 +655,18 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
-    # Minimus Containment turns what's usually an opponent's into a Treasure;
-    # Drain Power's mana is yours.
+    # Casey Jones, Jury-Rig Justiciar had no note. Minimus Containment turns
+    # what's usually an opponent's into a Treasure; Drain Power's mana is yours.
+    (
+        "Casey",
+        "Creature \u2014 Human",
+        2,
+        "When this creature enters, look at the top four cards of your "
+        "library. You may reveal an Equipment card from among them and put it "
+        "into your hand. Put the rest on the bottom of your library.",
+        "may find you an Equipment card, which the sims don't play, played as "
+        "a plain spell",
+    ),
     (
         "Containment",
         "Enchantment \u2014 Aura",

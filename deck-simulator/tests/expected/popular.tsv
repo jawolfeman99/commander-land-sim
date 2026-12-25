@@ -812,6 +812,7 @@ Grim Backwoods	land			C
 Grim Haruspex	engine				another nontoken creature you control dies; your creatures dying
 Grim Hireling	spell	makes Treasure, played as a plain spell		
 Grim Monolith	spell	makes mana in a way the sims don't play, played as a plain spell		
+Grisly Salvage	spell	may find you a creature or land card, which the sims don't play, played as a plain spell		
 Grist, the Hunger Tide	spell		commander	
 Grixis Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		UBR
 Grove of the Burnwillows	land			RG
@@ -1282,6 +1283,7 @@ Mystifying Maze	land			C
 Najeela, the Blade-Blossom	spell		commander	
 Nantuko Monastery	land			C
 Narci, Fable Singer	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		you sacrifice an enchantment
+Narset, Parter of Veils	spell	may find you a noncreature, nonland card, which the sims don't play, played as a plain spell		
 Natural Order	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Nature's Lore	growth			
 Naya Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		WRG
