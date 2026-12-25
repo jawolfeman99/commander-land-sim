@@ -8,7 +8,15 @@ isn't in it. Your commander pays its own colored cost (Sisay's one white, not
 one mana of each of your colors), and two are cast one at a time.
 """
 
-from modules import classify, deck_colors, hands, question, sim_run, sim_tables
+from modules import (
+    classify,
+    deck_colors,
+    hands,
+    question,
+    sim_run,
+    sim_tables,
+    wording,
+)
 
 # The hand: (lands of one color, other cards).
 HAND = (3, 4)
@@ -67,7 +75,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             colors_by_t4=(keep["colors_by_t4"], mulligan["colors_by_t4"]),
         ),
         question=f"Three {main} lands, no {missing} ({lands['duals']} of your "
-        "lands make every color): keep?",
+        f"lands {wording.verb(lands['duals'], 'make')} every color): keep?",
     )
 
 

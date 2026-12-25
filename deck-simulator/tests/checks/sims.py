@@ -963,7 +963,12 @@ def check_missing_color() -> int:
             {"cmdr_colors": "WUBR", "partner": None},
         ),
     }
+    asked = play(**five)["question"]
     checks = [
+        (
+            f"one land makes every color, not make: {asked}",
+            "(1 of your lands makes every color)" in asked,
+        ),
         (
             f"a 3-mana five-color commander comes down on time: {sisay}",
             sisay[0] < 6 and sisay[1] < 5,
