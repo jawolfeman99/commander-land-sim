@@ -655,6 +655,27 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Knight of the White Orchid finds a land only when you're behind; a kicked
+    # spell that finds one either way needs nothing.
+    (
+        "Orchid",
+        "Creature \u2014 Knight",
+        2,
+        "When this creature enters, if an opponent controls more lands than "
+        "you, you may search your library for a Plains card, put it onto the "
+        "battlefield, then shuffle.",
+        "puts a land into play only if an opponent controls more lands than "
+        "you, played as a 2-mana spell that finds a land",
+    ),
+    (
+        "Kicked",
+        "Sorcery",
+        2,
+        "Search your library for a basic land card, put it onto the "
+        "battlefield, then shuffle. If this spell was kicked, untap all lands "
+        "put onto the battlefield this way.",
+        "",
+    ),
     # An Offer You Can't Refuse gives its Treasure to an opponent; Generous
     # Plunderer gives one and keeps one.
     (

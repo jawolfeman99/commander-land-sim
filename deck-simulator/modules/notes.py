@@ -149,7 +149,7 @@ def _needs(card: Card, kind: str, note: Note) -> str:
         kind: The kind the sims play it as.
         note: What _on_time says about it.
     """
-    if "but only" in note.does or "luck" in note.does:
+    if " only " in note.does or "luck" in note.does:
         return ""
     # On its own, so the text left out isn't read again from its faces.
     alone: Card = cardtext.playable_face(card) | {"faces": []}
@@ -456,21 +456,22 @@ def _draw_note(card: Card, kind: str) -> Note:
     sure = kind == "engine" or not draw_cards.only_by_luck(
         cardtext.text_of(card)
     )
-    return _needs_luck(price, kind, "draws", sure)
+    return _only_when(price, kind, "draws", "" if sure else "with luck")
 
 
-def _needs_luck(price: Note, kind: str, does: str, sure: bool) -> Note:
-    """Adds to a card's price note that it works only with some luck.
+def _only_when(price: Note, kind: str, does: str, when: str) -> Note:
+    """Adds to a card's price note that it works only some of the time.
 
     Args:
         price: Its price note.
         kind: The kind the sims play it as.
-        does: What it does, if luck is with you.
-        sure: Whether it does that every time, so there's nothing to add.
+        does: What it does then.
+        when: When that is: "with luck", "if an opponent controls more lands
+            than you". "" if it does that every time.
     """
-    if sure:
+    if not when:
         return price
-    says = " and ".join(filter(None, [price.does, f"{does} only with luck"]))
+    says = " and ".join(filter(None, [price.does, f"{does} only {when}"]))
     return Note(says, sim_cards.CARDS[kind].played_as, too_cheap=True)
 
 
@@ -544,6 +545,20 @@ def _land_note(text: str) -> Note:
     return Note()
 
 
+def _land_condition(card: Card) -> str:
+    """Returns what a card needs before it puts a land into play, or "".
+
+    "If an opponent controls more lands than you" (Knight of the White
+    Orchid). Nothing if any part of it does that whatever happens.
+    """
+    needs = [
+        stages.condition(sentence)
+        for sentence in cardtext.sentences(card["oracle_text"])
+        if "onto the battlefield" in sentence
+    ]
+    return needs[0] if needs and all(needs) else ""
+
+
 def _ramp_note(card: Card, kind: str) -> Note:
     """Says how a ramp card differs from the sims' version.
 
@@ -559,11 +574,12 @@ def _ramp_note(card: Card, kind: str) -> Note:
         lands = [
             "onto the battlefield" in way.text for way in luck.outcomes(text)
         ]
-        return _needs_luck(
+        sure = all(lands) or not any(lands)
+        return _only_when(
             _price_note(_land_ramp_cost(card), kind),
             kind,
             "puts a land into play",
-            sure=all(lands) or not any(lands),
+            _land_condition(card) if sure else "with luck",
         )
     if "multikicker" in text:
         return Note()
