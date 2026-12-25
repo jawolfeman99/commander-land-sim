@@ -890,6 +890,7 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         "not_modeled": "one-shot mana, played as a plain spell",
         "does": "one-shot mana",
     }
+    priced = treasure | {"does": "makes Treasure, and costs 4"}
     dear = treasure | {"does": "costs 8", "too_cheap": True}
     plain = treasure | {"not_modeled": "", "does": ""}
     forest = plain | {"kind": "land", "makes": "G"}
@@ -900,7 +901,7 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         found = dataclasses.replace(found_with(rows), entries=entries)
         return Page(html_report.build(found)).text
 
-    many = page([treasure] * 2 + [ritual, dear] + [plain] * 6 + [forest] * 9)
+    many = page([treasure, priced, ritual, dear] + [plain] * 6 + [forest] * 9)
     few = page([treasure] * 2 + [dear] * 3 + [plain] * 5)
     said = (
         "3 of your 10 spells do more than the sims count. Most often: "

@@ -85,7 +85,10 @@ class DeckResults:
         does: collections.Counter[str] = collections.Counter()
         for entry in spells:
             if entry.get("does") and not entry.get("too_cheap"):
-                does[entry["does"]] += entry["qty"]
+                # What it does comes first, then its price: "makes Treasure,
+                # and costs 4" (Big Score).
+                main, _, _ = entry["does"].partition(", and ")
+                does[main] += entry["qty"]
         total = sum(entry["qty"] for entry in spells)
         if not does or does.total() < MANY * total:
             return ""
