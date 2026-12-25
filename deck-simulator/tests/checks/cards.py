@@ -3221,6 +3221,7 @@ PROTOTYPE_TEXT = (
 
 # What you pay for a card: (its cost, its mana value, its rules text, the
 # answer).
+ALSO_PAY = "As an additional cost to cast this spell,"
 COST_CASES = [
     ("{2}{G}", 3, "", 3),
     ("{X}{G}", 1, "", 4),
@@ -3256,6 +3257,11 @@ COST_CASES = [
     # {2/W} is paid with one white: Kin-Tree Severance and Reaper King.
     ("{2/W}{2/B}{2/G}", 6, "", 3),
     ("{2/W}{2/U}{2/B}{2/R}{2/G}", 10, "", 5),
+    # Water Whip's extra cost, with an X (Crashing Wave), and one you can pay
+    # another way (Bayou Groff).
+    ("{U}{U}", 2, f"{ALSO_PAY} waterbend {{5}}.\nDraw two cards.", 7),
+    ("{U}{U}", 2, f"{ALSO_PAY} waterbend {{X}}.\nTap X creatures.", 5),
+    ("{1}{G}", 2, f"{ALSO_PAY} sacrifice a creature or pay {{3}}.", 2),
 ]
 
 
@@ -3595,6 +3601,15 @@ def check_made_up_cards() -> int:
             results.fail(f"{mana_cost} {kind}: {said}, expected {note!r}")
         if cardtext.full_value(card) != mana_value:
             results.fail(f"{mana_cost}'s mana value is {mana_value}")
+    # Water Whip's extra cost isn't in its mana value, and it can cost less.
+    whip = support.made_up_card(
+        "Whip", "Sorcery", 2, f"{ALSO_PAY} waterbend {{5}}."
+    ) | {"mana_cost": "{U}{U}", "keywords": ["Waterbend"]}
+    if cardtext.full_value(whip) != 2:
+        results.fail(f"Water Whip's value: {cardtext.full_value(whip)}")
+    said = notes.not_modeled(whip, "spell")
+    if said.does != f"{notes.COSTS_LESS} (waterbend){notes.UNPLAYED}":
+        results.fail(f"Water Whip can cost less: {said.does!r}")
     card = support.made_up_card("Cost", "Artifact", 7, PROTOTYPE_TEXT)
     if cardtext.pips(card) != ["R"]:
         results.fail(f"Prototype needs its own colors: {cardtext.pips(card)}")

@@ -718,16 +718,41 @@ X_CAST = 3
 EXTRA_COST = re.compile(r"^\+ (\{[^\n\u2014]*\})[^\n]*", re.M)
 
 
+# "As an additional cost to cast this spell, waterbend {5}" (Water Whip): the
+# rest of what it costs. Not one you can pay another way ("sacrifice a creature
+# or pay {3}", Bayou Groff).
+FORCED_COST = re.compile(
+    r"^As an additional cost to cast this spell, (waterbend|pay) "
+    r"((?:\{[^}]+\})+)\.",
+    re.M,
+)
+
+
+def _added_cost(card: Card) -> int:
+    """Returns the mana a card's text adds to its cost, which you have to pay.
+
+    Spree makes you pay for at least one of the card's choices, so the cheapest
+    is added: Great Train Heist costs 2.
+    """
+    text = card["oracle_text"] or ""
+    choices = map(mana_to_pay, EXTRA_COST.findall(text))
+    forced = sum(
+        mana_to_pay(cost) + (X_CAST if "{X}" in cost else 0)
+        for _, cost in FORCED_COST.findall(text)
+    )
+    return min(choices, default=0) + forced
+
+
 def card_mana_value(card: Card) -> int:
     """Returns the mana you pay to cast a card.
 
     A split card (Fire // Ice) is cast one half at a time, but Scryfall adds
     both halves together (4): the cheaper half (2) is used. An X in the cost
     counts as X_CAST in all: Scryfall counts it as 0, and the sims would cast
-    a Hangarback Walker for free. Spree makes you pay for at least one of the
-    card's choices, so the cheapest is added: Great Train Heist costs 2. A
-    cost in the rules text (Prototype, Suspend) comes first. Phyrexian mana is
-    paid with life, and {2/W} with one white (see mana_to_pay).
+    a Hangarback Walker for free. What its text has you pay on top is added
+    (see _added_cost). A cost in the rules text (Prototype, Suspend) comes
+    first. Phyrexian mana is paid with life, and {2/W} with one white (see
+    mana_to_pay).
     """
     if in_text := _cost_in_text(card):
         return mana_to_pay(in_text)
@@ -739,8 +764,7 @@ def card_mana_value(card: Card) -> int:
         ]
         if halves:
             return min(halves)
-    choices = map(mana_to_pay, EXTRA_COST.findall(card["oracle_text"] or ""))
-    cost = least_mana(card) + min(choices, default=0)
+    cost = least_mana(card) + _added_cost(card)
     if "{X}" in (front_face(card)["mana_cost"] or ""):
         return cost + X_CAST
     return cost
@@ -749,9 +773,10 @@ def card_mana_value(card: Card) -> int:
 def full_value(card: Card) -> int:
     """Returns a card's mana value as rules text counts it, however it's paid.
 
-    Dismember is a spell with mana value 3, though you cast it for 1 mana.
+    Dismember is a spell with mana value 3, though you cast it for 1 mana, and
+    Water Whip one with mana value 2, though you cast it for 7.
     """
-    return card_mana_value(card) + _mana_saved(card)
+    return card_mana_value(card) + _mana_saved(card) - _added_cost(card)
 
 
 # Cards that turn into their back face during the game are played as the

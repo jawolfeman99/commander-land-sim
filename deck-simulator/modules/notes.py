@@ -944,6 +944,10 @@ def keyword_discount(card: Card) -> str:
         Such as "can cost less than its mana value (affinity)".
     """
     has = {word.lower() for word in card.get("keywords") or []}
+    # Waterbending mostly helps pay for abilities, and sometimes for the card.
+    extra = cardtext.FORCED_COST.search(card["oracle_text"] or "")
+    if extra and extra[1] in has:
+        return f"{COSTS_LESS} ({extra[1]})"
     return next(
         (
             f"{COSTS_LESS} ({word})"
