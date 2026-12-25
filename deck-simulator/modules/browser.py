@@ -5,6 +5,8 @@ would. On a computer where .html files belong to an editor, that's Notepad
 showing the page's code. So on Windows this looks up the program that opens
 web links and hands the file to that.
 
+The BROWSER setting, which names a browser for Python to use, still counts.
+
 Typical use:
 
     if not browser.open_page("results/Atraxa/report.html"):
@@ -12,6 +14,7 @@ Typical use:
 """
 
 import ctypes
+import os
 import pathlib
 import sys
 import webbrowser
@@ -45,7 +48,7 @@ def web_browser() -> str | None:
 def open_page(path: str) -> bool:
     """Opens a page in the web browser; False if nothing could open it."""
     address = pathlib.Path(path).resolve().as_uri()
-    program = web_browser()
+    program = None if os.environ.get("BROWSER") else web_browser()
     if program and webbrowser.BackgroundBrowser(program).open(address):
         return True
     return webbrowser.open(address)

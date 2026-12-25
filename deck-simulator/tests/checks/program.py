@@ -103,14 +103,17 @@ def check_browser() -> int:
     A computer whose .html files opened in Notepad showed the page's code.
     """
     results = support.Results("browser")
-    # The browser found, whether it starts, and what should open the page.
+    # The BROWSER setting, the browser found, whether it starts, and what
+    # should open the page.
     cases = (
-        ("browser.exe", True, ["browser.exe"]),
-        ("browser.exe", False, ["browser.exe", "the computer's choice"]),
-        (None, True, ["the computer's choice"]),
+        ("", "browser.exe", True, ["browser.exe"]),
+        ("", "browser.exe", False, ["browser.exe", "the computer's choice"]),
+        ("", None, True, ["the computer's choice"]),
+        # Python goes by the setting.
+        ("mine.exe", "browser.exe", True, ["the computer's choice"]),
     )
     address = pathlib.Path("report.html").resolve().as_uri()
-    for found, starts, expected in cases:
+    for setting, found, starts, expected in cases:
         opened: list[tuple[str, str]] = []
 
         def start(
@@ -127,6 +130,7 @@ def check_browser() -> int:
             return True
 
         with (
+            mock.patch.dict(os.environ, {"BROWSER": setting}),
             mock.patch.object(
                 browser, "web_browser", lambda found=found: found
             ),
