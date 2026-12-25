@@ -2100,6 +2100,16 @@ NOTE_CASES = [
         "makes spells cheaper, but only at level 2",
     ),
     (
+        "Cool Class",
+        "Enchantment \u2014 Class",
+        2,
+        "(Gain the next level as a sorcery to add its ability.)\nCreatures "
+        "you control have haste.\n{1}{R}: Level 2\nWhen this Class becomes "
+        "level 2, search your library for a card, put it into your hand, then "
+        "shuffle.",
+        "finds you a card, but only at level 2",
+    ),
+    (
         "Leveler",
         "Creature \u2014 Elf Druid",
         1,

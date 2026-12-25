@@ -485,8 +485,10 @@ def _finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":
         return ""
-    # As it's printed, for its capitals: "an Equipment card".
-    text = cardtext.library_only(card["oracle_text"])
+    # As it's printed, for its capitals: "an Equipment card". What it finds at
+    # a later stage, _at_a_stage reads (Cool but Rude).
+    start, _ = stages.split(card["oracle_text"])
+    text = cardtext.library_only(start)
     for sentence in cardtext.sentences(text):
         found = FINDS_CARD.search(sentence)
         # With no opponents, Land Tax finds nothing in the sims either.
