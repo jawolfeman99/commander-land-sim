@@ -366,8 +366,10 @@ def draw_text(text: str) -> str:
         r"\1 opponent",
         text,
     )
+    # Something may come between them: Pore Over the Pages' "draw three cards,
+    # untap up to two lands, then discard a card".
     text = re.sub(
-        rf"\bdraw ({cardtext.COUNT}) cards?, "
+        rf"\bdraw ({cardtext.COUNT}) cards?, (?:[^,.\n]*, )?"
         rf"then discard ({cardtext.COUNT}) cards?",
         lambda m: net_draw(
             m.group(0), cardtext.number(m.group(1)), cardtext.number(m.group(2))

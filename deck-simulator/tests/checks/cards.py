@@ -291,6 +291,13 @@ CARD_CASES = [
         "value",
     ),
     (
+        "Pages",
+        "Sorcery",
+        5,
+        "Draw three cards, untap up to two lands, then discard a card.",
+        "draw2",
+    ),
+    (
         "Ravings",
         "Instant",
         2,
