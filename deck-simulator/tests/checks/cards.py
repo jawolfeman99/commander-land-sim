@@ -1250,6 +1250,24 @@ NOTE_CASES = [
         "Reveal those cards, put them into your hand, then shuffle.",
         "finds you a white card, a blue card, and a black card, which",
     ),
+    # Niv-Mizzet, Supreme gives only two-color cards jump-start, and Wire
+    # Surgeons gives encore.
+    (
+        "Supreme Dragon",
+        "Legendary Creature",
+        5,
+        "Each instant and sorcery card in your graveyard that's exactly two "
+        "colors has jump-start.",
+        "can play cards from your graveyard",
+    ),
+    (
+        "Wire Doctors",
+        "Creature",
+        5,
+        "Each artifact creature card in your graveyard has encore. Its encore "
+        "cost is equal to its mana cost.",
+        "can play cards from your graveyard",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",

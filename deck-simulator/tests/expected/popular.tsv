@@ -1811,7 +1811,7 @@ Slagstone Refinery	spell	makes Powerstone tokens for mana, played as a plain spe
 Slagwoods Bridge	land tapped			RG
 Slayers' Stronghold	land			C
 Slippery Karst	land tapped			G
-Sliver Gravemother	spell		commander	
+Sliver Gravemother	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Sliver Hive	land			WUBRG
 Sliver Hivelord	spell		commander	
 Sliver Legion	spell		commander	

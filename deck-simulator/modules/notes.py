@@ -323,10 +323,13 @@ DRAWS_DOUBLE = re.compile(
 )
 # Lets you cast cards in your graveyard with a keyword: "each nonland card in
 # your graveyard has escape" (Underworld Breach), "target instant or sorcery
-# card in your graveyard gains flashback" (Snapcaster Mage).
+# card in your graveyard gains flashback" (Snapcaster Mage), "each instant and
+# sorcery card in your graveyard that's exactly two colors has jump-start"
+# (Niv-Mizzet, Supreme).
 CASTS_AGAIN = re.compile(
-    r"\bcards? in your graveyard (?:has|have|gains?) "
-    r"(?:flashback|escape|unearth|retrace|jump-start|disturb)\b"
+    r"\bcards? in your graveyard(?: that's [^.]*?)? (?:has|have|gains?) "
+    r"(?:flashback|escape|unearth|retrace|jump-start|disturb|encore|embalm"
+    r"|harmonize|mayhem)\b"
 )
 # "Each player discards their hand, then draws seven cards" (Wheel of
 # Fortune): not card draw, since the hand it throws away can be as big. Wheel
