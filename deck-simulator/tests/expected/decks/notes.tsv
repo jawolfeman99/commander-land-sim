@@ -26,12 +26,14 @@ banned_and_game_changers	Channel	one-shot mana (a ritual), played as a plain spe
 banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Contract from Below	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play, played as a plain spell
+banned_and_game_changers	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
 banned_and_game_changers	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 banned_and_game_changers	Flash	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
 banned_and_game_changers	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
+banned_and_game_changers	Gamble	finds you a card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Golos, Tireless Pilgrim	finds lands in a way the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn
 banned_and_game_changers	Grand Arbiter Augustin IV	makes spells cheaper, played as a plain spell
 banned_and_game_changers	Grim Monolith	makes mana in a way the sims don't play, played as a plain spell
@@ -62,6 +64,8 @@ banned_and_game_changers	Rofellos, Llanowar Emissary	makes more mana as the game
 banned_and_game_changers	Secrets of Paradise	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Serra's Sanctum	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Smothering Tithe	makes Treasure, played as a plain spell
+banned_and_game_changers	Summoner's Bond	finds you a creature card with the other chosen name, which the sims don't play, played as a plain spell
+banned_and_game_changers	Survival of the Fittest	finds you a creature card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Sylvan Primordial	finds lands in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Tainted Pact	costs 2, played as a 1-mana spell that draws a card
 banned_and_game_changers	Tergrid, God of Fright // Tergrid's Lantern	brings cards back from the graveyard, which the sims don't play, played as a plain spell
@@ -191,6 +195,8 @@ jasper_flint	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_flint	Deadly Dispute	makes Treasure, played as card draw only
 jasper_flint	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_flint	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+jasper_flint	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
+jasper_flint	Diabolic Intent	finds you a card, which the sims don't play, played as a plain spell
 jasper_flint	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_flint	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_flint	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
@@ -224,6 +230,8 @@ jasper_no_commander	Dark Ritual	one-shot mana (a ritual), played as a plain spel
 jasper_no_commander	Deadly Dispute	makes Treasure, played as card draw only
 jasper_no_commander	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_no_commander	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+jasper_no_commander	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
+jasper_no_commander	Diabolic Intent	finds you a card, which the sims don't play, played as a plain spell
 jasper_no_commander	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_no_commander	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_no_commander	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
@@ -257,6 +265,8 @@ jasper_off_color	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_off_color	Deadly Dispute	makes Treasure, played as card draw only
 jasper_off_color	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_off_color	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
+jasper_off_color	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
+jasper_off_color	Diabolic Intent	finds you a card, which the sims don't play, played as a plain spell
 jasper_off_color	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_off_color	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_off_color	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
@@ -405,6 +415,7 @@ planeswalkers	Tevesh Szat, Doom of Fools	costs 5, played as a 3-mana card that d
 planeswalkers	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
 rulebreaker_everforger	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
 rulebreaker_seluma	Tariel, Reckoner of Souls	can get cards into play for free, which the sims don't play, played as a plain spell
+rulebreaker_valko	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
 rulebreaker_valko	Gitaxian Probe	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_valko	Griselbrand	costs 8, played as a 3-mana card that draws an extra card every turn
 rulebreaker_valko	Jin-Gitaxias, Core Augur	costs 10, played as a 3-mana card that draws an extra card every turn
@@ -424,6 +435,8 @@ rulebreaker_whtz_250	Crucible of Worlds	gets lands back from your graveyard, whi
 rulebreaker_whtz_250	Decanter of Endless Water	costs 3 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Emerald Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Etherium Sculptor	makes spells cheaper, played as a plain spell
+rulebreaker_whtz_250	Expedition Map	finds you a land card, which the sims don't play, played as a plain spell
+rulebreaker_whtz_250	Fabricate	finds you an artifact card, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Flawless Maneuver	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Force of Negation	can cost less than its mana value, which the sims don't play, played as a plain spell
@@ -517,6 +530,7 @@ tovolar_flavor_name	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature
 tovolar_flavor_name	Cemetery Prowler	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, played as a plain spell
 tovolar_flavor_name	Duskwatch Recruiter	may find you a creature card, which the sims don't play, played as a plain spell
+tovolar_flavor_name	Fauna Shaman	finds you a creature card, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Gruul Turf	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn

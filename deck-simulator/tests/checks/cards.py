@@ -655,6 +655,24 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Fabricate had no note, and Casey Jones, who only may find one, did.
+    (
+        "Fabricate",
+        "Sorcery",
+        3,
+        "Search your library for an artifact card, reveal it, put it into "
+        "your hand, then shuffle.",
+        "finds you an artifact card, which the sims don't play, played as a "
+        "plain spell",
+    ),
+    (
+        "Mystic",
+        "Instant",
+        1,
+        "Search your library for an instant or sorcery card, reveal it, then "
+        "shuffle and put that card on top.",
+        "",
+    ),
     # Knight of the White Orchid finds a land only when you're behind; a kicked
     # spell that finds one either way needs nothing.
     (

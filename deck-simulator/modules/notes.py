@@ -420,7 +420,7 @@ def _new_hand(card: Card, kind: str) -> str:
 # "Look at the top four cards of your library. You may reveal an artifact card
 # from among them and put it into your hand" (Casey Jones, Jury-Rig Justiciar):
 # not card draw, since there may be none.
-FINDS_CARD = re.compile(
+MAY_FIND_CARD = re.compile(
     r"\b(?:look at|reveal) the top [^.\n]*\bcards of your library\b[^\n]*?"
     r"\b(?:reveal|put) (an? [^.\n]*?\bcard\b[^.\n]*?) from among them\b"
     r"[^\n]*?\binto your hand\b",
@@ -428,13 +428,29 @@ FINDS_CARD = re.compile(
 )
 
 
+# "Search your library for an artifact card, reveal it, put it into your hand"
+# (Fabricate). Not on top of your library (Mystical Tutor): that card comes in
+# place of your next draw. Nor one "with the same name as that card": a
+# Commander deck has one of each.
+FINDS_CARD = re.compile(
+    r"\bsearch your library for (?![^.\n]*\bsame name\b)"
+    r"(an? [^,.\n]*?\bcard\b[^,.\n]*?)(?:,| and)"
+    r"[^.\n]*?\bput (?:it|that card) into your hand\b",
+    re.I,
+)
+
+
 def _finds_card(card: Card, kind: str) -> str:
-    """Says if a plain spell may find a card of some type, or ""."""
-    # As it's printed, for its capitals: "an Equipment card".
-    found = FINDS_CARD.search(card["oracle_text"])
-    if kind != "spell" or not found:
+    """Says if a plain spell finds, or may find, another card, or ""."""
+    if kind != "spell":
         return ""
-    return f"may find you {found[1]}{UNPLAYED}"
+    # As it's printed, for its capitals: "an Equipment card".
+    text = card["oracle_text"]
+    if found := FINDS_CARD.search(text):
+        return f"finds you {found[1]}{UNPLAYED}"
+    if found := MAY_FIND_CARD.search(text):
+        return f"may find you {found[1]}{UNPLAYED}"
+    return ""
 
 
 def _discount(card: Card, kind: str) -> str:

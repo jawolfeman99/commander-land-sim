@@ -263,6 +263,7 @@ Buried Ruin	land			C
 Buried Treasure	spell	makes mana in a way the sims don't play, played as a plain spell		
 Burnished Hart	spell	finds lands in a way the sims don't play, played as a plain spell		
 Burnt Offering	spell	one-shot mana (a ritual), played as a plain spell		
+Bushwhack	spell	finds you a basic land card, which the sims don't play, played as a plain spell		
 Cabal Coffers	land	land that makes more mana as the game goes on, played as 1 mana		B
 Cabal Pit	land			B
 Cabal Ritual	spell	one-shot mana (a ritual), played as a plain spell		
@@ -342,7 +343,7 @@ Cliffgate	land tapped			WUBRG
 Clifftop Retreat	land			WR
 Clive's Hideaway	land			C
 Cloud Key	spell	makes spells cheaper, played as a plain spell		
-Cloud, Midgar Mercenary	spell		commander	
+Cloud, Midgar Mercenary	spell	finds you an Equipment card, which the sims don't play, played as a plain spell	commander	
 Cloudcrest Lake	land			WU
 Cloudpost	land tapped	land that makes more mana as the game goes on, played as 1 mana		C
 Coalition Relic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -455,6 +456,7 @@ Delighted Halfling	dork
 Delney, Streetwise Lookout	spell		commander	
 Demand Answers	draw2			
 Demolition Field	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
+Demonic Tutor	spell	finds you a card, which the sims don't play, played as a plain spell		
 Den of the Bugbear	land			R
 Dependable Quinjet	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Derevi, Empyrial Tactician	spell		commander	
@@ -472,6 +474,8 @@ Desolate Mire	land	land that makes mana, but only with mana from another card, p
 Desperate Ritual	spell	one-shot mana (a ritual), played as a plain spell		
 Detection Tower	land			C
 Devoted Druid	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
+Diabolic Intent	spell	finds you a card, which the sims don't play, played as a plain spell		
+Diabolic Tutor	spell	finds you a card, which the sims don't play, played as a plain spell		
 Diamond City	land			C
 Diamond Pick-Axe	spell	makes Treasure, played as a plain spell		
 Dig Through Time	draw2	can cost less than its mana value (delve), which the sims don't play, played as card draw only		
@@ -483,6 +487,7 @@ Dimir Guildgate	land tapped			UB
 Dimir Keyrune	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Dimir Locket	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Dimir Signet	rock			
+Dina's Guidance	spell	finds you a creature card, which the sims don't play, played as a plain spell		
 Dina, Soul Steeper	spell		commander	
 Dining Room	land tapped			RG
 Dire Mimic	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -543,6 +548,7 @@ Eerie Ultimatum	spell	brings cards back from the graveyard, which the sims don't
 Eidolon of Blossoms	engine	costs 4, played as a 3-mana card that draws an extra card every turn			this creature or another enchantment you control enters
 Eiganjo Castle	land			W
 Eiganjo, Seat of the Empire	land			W
+Eladamri's Call	spell	finds you a creature card, which the sims don't play, played as a plain spell		
 Elas il-Kor, Sadistic Pilgrim	spell		commander	
 Eldrazi Temple	land	land that makes 2 or more mana, played as 1 mana		C
 Eldritch Evolution	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
@@ -568,6 +574,7 @@ Emerald Medallion	spell	makes spells cheaper, played as a plain spell
 Emergence Zone	land			C
 Emeria's Call // Emeria, Shattered Skyclave	land			W
 Emeria, the Sky Ruin	land tapped			W
+Emeritus of Woe // Demonic Tutor	spell	finds you a card, which the sims don't play, played as a plain spell		
 Emet-Selch of the Third Seat	spell	makes spells cheaper, played as a plain spell	commander	
 Emiel the Blessed	spell		commander	
 Empowered Autogenerator	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -605,6 +612,7 @@ Exalted Sunborn	spell	can be cast for 2 mana (warp), which the sims don't play, 
 Exemplar of Light	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Exotic Orchard	land			WUBRG
 Expedite	cantrip			
+Expedition Map	spell	finds you a land card, which the sims don't play, played as a plain spell		
 Experimental Augury	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Exploding Barrel	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Exploration	spell	plays extra lands, which the sims don't, played as a plain spell		
@@ -617,6 +625,7 @@ Eye of Ramos	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Eye of Ugin	spell	makes spells cheaper, played as a plain spell		
 Ezuri, Stalker of Spheres	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
 Fabled Passage	land tapped fetch			WUBRG
+Fabricate	spell	finds you an artifact card, which the sims don't play, played as a plain spell		
 Fabrication Foundry	spell	makes mana in a way the sims don't play, played as a plain spell		
 Faceless Haven	land			C
 Fact or Fiction	draw2	costs 4, played as a 2-mana spell that draws two		
@@ -632,6 +641,7 @@ Farseek	growth
 Fatehold Annex	land			WU
 Fatehold Charm	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Fathom Mage	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Fauna Shaman	spell	finds you a creature card, which the sims don't play, played as a plain spell		
 Federation Outpost	land			W
 Felix Five-Boots	spell		commander	
 Fell the Profane // Fell Mire	land			B
@@ -651,6 +661,7 @@ Fieldmist Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 
 Fields of Strife	land tapped			WR
 Fierce Guardianship	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Fiery Islet	land			UR
+Fighter Class	spell	finds you an Equipment card, which the sims don't play, played as a plain spell		
 Finale of Revelation	draw3	costs 5, played as a 4-mana spell that draws three		
 Firdoch Core	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Fire Diamond	rock			
@@ -696,6 +707,7 @@ Forgotten Monument	land			WUBRG
 Foriysian Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Forlorn Flats	land tapped			WB
 Formidable Commons	land			BG
+Formidable Speaker	spell	finds you a creature card, which the sims don't play, played as a plain spell		
 Forsaken City	land			WUBRG
 Forsaken Sanctuary	land tapped			WB
 Fortified Beachhead	land			WU
@@ -719,6 +731,7 @@ Furycalm Snarl	land			WR
 Fyndhorn Elves	dork			
 Gaea's Cradle	land	land that makes more mana as the game goes on, played as 1 mana		G
 Gallifrey Council Chamber	land			WUBRG
+Gamble	spell	finds you a card, which the sims don't play, played as a plain spell		
 Game Trail	land			RG
 Gargoyle Castle	land			C
 Garruk's Uprising	engine				a creature you control with power 4 or greater enters
@@ -811,6 +824,7 @@ Grim Backwoods	land			C
 Grim Haruspex	engine				another nontoken creature you control dies; your creatures dying
 Grim Hireling	spell	makes Treasure, played as a plain spell		
 Grim Monolith	spell	makes mana in a way the sims don't play, played as a plain spell		
+Grim Tutor	spell	finds you a card, which the sims don't play, played as a plain spell		
 Grisly Salvage	spell	may find you a creature or land card, which the sims don't play, played as a plain spell		
 Grist, the Hunger Tide	spell		commander	
 Grixis Panorama	land	land that finds another land for mana, played as a land that doesn't fetch		UBR
@@ -922,11 +936,13 @@ Ichor Elixir	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1
 Idol of Oblivion	engine			
 Idyllic Beachfront	land tapped			WU
 Idyllic Grange	land			W
+Idyllic Tutor	spell	finds you an enchantment card, which the sims don't play, played as a plain spell		
 Ifnir Deadlands	land			B
 Ignoble Hierarch	dork			
 Illegitimate Business	land tapped			BG
 Immersturm Skullcairn	land tapped			B
 Imoti, Celebrant of Bounty	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
+Imperial Recruiter	spell	finds you a creature card with power 2 or less, which the sims don't play, played as a plain spell		
 Implements of Sacrifice	spell	makes mana in a way the sims don't play, played as a plain spell		
 Improvisation Capstone	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Incubation Druid	dork	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1		
@@ -1069,7 +1085,7 @@ Kyoshi Village	land tapped			WG
 Labyrinth of Skophos	land			C
 Lae'zel, Vlaakith's Champion	spell		commander chooses background	
 Laelia, the Blade Reforged	engine		commander		combat
-Lagomos, Hand of Hatred	spell		commander	
+Lagomos, Hand of Hatred	spell	finds you a card, but only if five or more creatures died this turn, which the sims don't play, played as a plain spell	commander	
 Lair of the Hydra	land			G
 Lake of the Dead	land	land that makes 2 or more mana, played as 1 mana		B
 Lake-town	land tapped			WU
@@ -1261,6 +1277,7 @@ Mox Diamond	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1
 Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as a 2-mana rock that adds 1		
 Mox Opal	rock	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1		
 Mox Tantalite	rock	costs 0 and adds 1, and comes 3 turns after you pay for it, played as a 2-mana rock that adds 1		
+Muddle the Mixture	spell	finds you a card with the same mana value as this card, which the sims don't play, played as a plain spell		
 Mudflat Village	land			B
 Muldrotha, the Gravetide	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
@@ -1354,6 +1371,7 @@ Omniscience	spell	can get cards into play for free, which the sims don't play, p
 Ondu Inversion // Ondu Skyruins	land tapped			W
 One, Borg Evolved	spell		commander	
 Opal Palace	land			WUBRG
+Open the Armory	spell	finds you an Aura or Equipment card, which the sims don't play, played as a plain spell		
 Opposition Agent	spell	can play other players' cards, which the sims don't play, played as a plain spell		
 Opt	cantrip			
 Opulent Palace	land tapped			UBG
@@ -1412,7 +1430,7 @@ Phyrexian Atlas	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Phyrexian Lens	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Phyrexian Metamorph	spell	takes 2 life for part of its cost, played as if the life were free		
 Phyrexian Tower	land	land that makes 2 or more mana, played as 1 mana		B
-Pia, Aether Ascetic	spell		commander	
+Pia, Aether Ascetic	spell	finds you an enchantment card, which the sims don't play, played as a plain spell	commander	
 Pictures of Spider-Man	spell	makes Treasure, played as a plain spell		
 Pillar of Origins	rock			
 Pillar of the Paruns	land			WUBRG
@@ -1507,6 +1525,7 @@ Ramos, Dragon Engine	spell	makes mana in a way the sims don't play, played as a 
 Rampant Growth	growth			
 Ramunap Excavator	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Ramunap Ruins	land			R
+Ranger-Captain of Eos	spell	finds you a creature card with mana value 1 or less, which the sims don't play, played as a plain spell		
 Rankle, Master of Pranks	spell		commander	
 Ratadrabik of Urborg	spell		commander	
 Rath's Edge	land			C
@@ -1526,6 +1545,7 @@ Realm of Koh	land			B
 Realmwalker	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Reanimate	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Reconnaissance Mission	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
+Recruiter of the Guard	spell	finds you a creature card with toughness 2 or less, which the sims don't play, played as a plain spell		
 Red Mana Battery	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Red XIII, Proud Warrior	spell		commander	
 Reef Roads	land			U
@@ -1558,6 +1578,7 @@ Rhystic Study	engine				your opponents
 Riftstone Portal	land			WG
 Rimewood Falls	land tapped			UG
 Ring of the Lucii	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
+Ringsight	spell	finds you a card that shares a color with a legendary creature you control, which the sims don't play, played as a plain spell		
 Riptide Laboratory	land			C
 Risa	land tapped			WG
 Rise of the Dark Realms	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
@@ -1599,6 +1620,7 @@ Ruins of Oran-Rief	land tapped			C
 Ruins of Trokair	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Rumble Arena	land			WUBRG
 Rumor Gatherer	engine				another creature you control enters; doing something twice in a turn
+Rune-Scarred Demon	spell	finds you a card, which the sims don't play, played as a plain spell		
 Rupture Spire	land tapped			WUBRG
 Rush of Inspiration // Crackling Falls	land tapped			UR
 Rushwood Grove	land tapped	land that makes more mana as the game goes on, played as 1 mana		G
@@ -1782,7 +1804,7 @@ Sliver Gravemother	spell		commander
 Sliver Hive	land			WUBRG
 Sliver Hivelord	spell		commander	
 Sliver Legion	spell		commander	
-Sliver Overlord	spell		commander	
+Sliver Overlord	spell	finds you a Sliver card, which the sims don't play, played as a plain spell	commander	
 Sliver Queen	spell		commander	
 Smaug the Magnificent	spell	makes Treasure, played as a plain spell	commander	
 Smaug, Wicked Worm	engine	makes Treasure, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
@@ -1814,6 +1836,7 @@ Solar Transformer	rock
 Soldevi Excavations	land	land that makes 2 or more mana, played as 1 mana		U
 Solemn Simulacrum	growth	costs 4, played as a 2-mana spell that finds a land		
 Solphim, Mayhem Dominus	spell		commander	
+Solve the Equation	spell	finds you an instant or sorcery card, which the sims don't play, played as a plain spell		
 Song of Creation	engine	plays extra lands, which the sims don't, and costs 4, played as a 3-mana card that draws an extra card every turn		
 Song-Mad Treachery // Song-Mad Ruins	land tapped			R
 Sonic Screwdriver	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1829,6 +1852,7 @@ Spectacle Summit	land tapped			UR
 Spectator Seating	land			WR
 Spectral Searchlight	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Spell Satchel	rock			
+Spellseeker	spell	finds you an instant or sorcery card with mana value 2 or less, which the sims don't play, played as a plain spell		
 Spelunking	spell	plays extra lands, which the sims don't, played as a plain spell		
 Sphere of the Suns	rock			
 Spider Manifestation	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
@@ -1860,6 +1884,7 @@ Starnheim Memento	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Starting Column	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Starting Town	land			WUBRG
 Steam Vents	land			UR
+Steelshaper's Gift	spell	finds you an Equipment card, which the sims don't play, played as a plain spell		
 Stensia Bloodhall	land			C
 Stingerquill Annex	land			BR
 Stirring Wildwood	land tapped			WG
@@ -1925,6 +1950,7 @@ Swiftwater Cliffs	land tapped			UR
 Sword of Feast and Famine	spell	makes mana by untapping lands, played as a plain spell		
 Sword of the Animist	spell	finds lands in a way the sims don't play, played as a plain spell		
 Sylvan Library	engine			
+Sylvan Scrying	spell	finds you a land card, which the sims don't play, played as a plain spell		
 Syphon Mind	draw3				how many it counts ("a card for each card discarded this way")
 Syr Konrad, the Grim	spell		commander	
 Sythis, Harvest's Hand	engine		commander		you cast an enchantment spell
@@ -2279,6 +2305,7 @@ Watery Grave	land			UB
 Wayfarer's Bauble	spell	finds lands in a way the sims don't play, played as a plain spell		
 Wayward Swordtooth	spell	plays extra lands, which the sims don't, played as a plain spell		
 Weather Maker	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
+Weathered Wayfarer	spell	finds you a land card, but only if an opponent controls more lands than you, which the sims don't play, played as a plain spell		
 Weatherseed Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Weftstalker Ardent	spell	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell		
 Welcoming Vampire	engine				one or more other creatures you control with power 2 or less enter
@@ -2307,6 +2334,7 @@ Windswept Heath	land fetch			WG
 Windurst, Federation Center	land tapped			WG
 Wintermoon Mesa	land tapped			C
 Wirewood Lodge	land			C
+Wishclaw Talisman	spell	finds you a card, which the sims don't play, played as a plain spell		
 Witch Enchanter // Witch-Blessed Meadow	land			W
 Witch's Clinic	land			C
 Witch's Cottage	land			B
