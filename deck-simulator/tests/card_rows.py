@@ -167,7 +167,11 @@ def changed(expected: dict[str, str], actual: dict[str, str]) -> list[str]:
 
 
 def compare(
-    expected: dict[str, str], actual: dict[str, str], label: str, total: int
+    expected: dict[str, str],
+    actual: dict[str, str],
+    label: str,
+    total: int,
+    most: int | None = SHOWN,
 ) -> list[str]:
     """Describes every card sorted differently from expected.
 
@@ -176,10 +180,11 @@ def compare(
         actual: {name: line} now.
         label: What was sorted, for the first line ("coverage").
         total: How many cards were sorted.
+        most: How many changed cards to list, or None for every one.
 
     Returns:
         No lines if nothing moved; else a summary line, then one line per
-        changed card (the first SHOWN of them).
+        changed card.
     """
     names = changed(expected, actual)
     if not names:
@@ -192,9 +197,10 @@ def compare(
         f"{label}: {len(names)} of {total} cards sorted differently: "
         + ", ".join(f"{move} {count}" for move, count in moves.most_common())
     ]
-    for name in names[:SHOWN]:
+    listed = names[:most]
+    for name in listed:
         was, now = expected.get(name, PLAIN), actual.get(name, PLAIN)
         lines.append(f"    {name}: {show(was)} -> {show(now)}")
-    if len(names) > SHOWN:
-        lines.append(f"    ... and {len(names) - SHOWN} more")
+    if len(names) > len(listed):
+        lines.append(f"    ... and {len(names) - len(listed)} more")
     return lines

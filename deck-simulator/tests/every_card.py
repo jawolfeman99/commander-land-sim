@@ -9,6 +9,7 @@ sorter (classify.SORTER), run this on every card in the game:
     python tests/every_card.py --baseline   # before the change
     (change the sorter)
     python tests/every_card.py              # what moved, card by card
+    python tests/every_card.py --all        # not only the first 40
 
 The first run downloads every Commander-legal card from Scryfall (about 190
 pages, a few minutes) into tests/every_card/, which git ignores;
@@ -575,11 +576,12 @@ def save_judged(cards: dict[str, scryfall.Card]) -> None:
     )
 
 
-def compare_with_baseline(rows: dict[str, str]) -> int:
+def compare_with_baseline(rows: dict[str, str], most: int | None) -> int:
     """Prints what moved since the baseline.
 
     Args:
         rows: {name: line} for every card, plain spells included.
+        most: How many moved cards to list, or None for every one.
 
     Returns:
         1 if any card that was in the baseline is sorted differently, else 0.
@@ -588,7 +590,7 @@ def compare_with_baseline(rows: dict[str, str]) -> int:
     new = sorted(set(rows) - set(baseline))
     gone = sorted(set(baseline) - set(rows))
     known = {name: rows[name] for name in rows if name in baseline}
-    lines = card_rows.compare(baseline, known, "every card", len(known))
+    lines = card_rows.compare(baseline, known, "every card", len(known), most)
     for line in lines:
         print(line)
     if not lines:
@@ -620,6 +622,11 @@ def main() -> None:
         "--baseline",
         action="store_true",
         help="save the current sorting to compare later runs with",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="list every card that moved, not only the first ones",
     )
     parser.add_argument(
         "--crash-check",
@@ -669,7 +676,8 @@ def main() -> None:
             "then run this again to see what moved."
         )
         return
-    sys.exit(compare_with_baseline(rows))
+    most = None if args.all else card_rows.SHOWN
+    sys.exit(compare_with_baseline(rows, most))
 
 
 if __name__ == "__main__":
