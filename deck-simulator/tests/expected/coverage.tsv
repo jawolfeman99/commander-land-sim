@@ -355,7 +355,7 @@ Fire-Lit Thicket	land			RG
 First Family	draw3				how many it counts ("X cards and gain X life, where X is the number of colors among permanents you control and spells you've cast this turn")
 Fisher's Talent	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Flagstones of Trokair	land	land that finds another land for mana, played as a land that doesn't fetch		W
-Flamewar, Brash Veteran // Flamewar, Streetwise Operative	spell		commander	
+Flamewar, Brash Veteran // Flamewar, Streetwise Operative	spell	can be cast for 2 mana (more than meets the eye), which the sims don't play, played as a plain spell	commander	
 Fleeting Distraction	cantrip			
 Flight of Equenauts	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Flight of Fancy	draw2	costs 4, played as a 2-mana spell that draws two		
@@ -574,7 +574,7 @@ Marsh Flats	land fetch			WB
 Martha Jones	value	costs 3 and draws only for 2 mana more, played as a 2-mana creature that draws a card	commander doctor's companion	
 Maverick Thopterist	spell	can cost less than its mana value (improvise), which the sims don't play, played as a plain spell		
 Meeting of Minds	draw2	can cost less than its mana value (convoke), which the sims don't play, played as card draw only		
-Megatron, Tyrant // Megatron, Destructive Force	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
+Megatron, Tyrant // Megatron, Destructive Force	spell	makes mana in a way the sims don't play, and can be cast for 4 mana (more than meets the eye), played as a plain spell	commander	
 Memnarch, the Warden	engine	costs 10, played as a 3-mana card that draws an extra card every turn	commander		combat
 Memorial to Folly	land tapped			B
 Merciless Harlequin	value	costs 3, played as a 2-mana creature that draws a card		

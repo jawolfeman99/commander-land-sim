@@ -1742,6 +1742,15 @@ NOTE_CASES = [
         "Lifelink\nEvoke\u2014Exile a white card from your hand.",
         "can be cast for no mana (evoke), which the sims don't play",
     ),
+    # Slicer, Hired Muscle.
+    (
+        "Hired Robot",
+        "Artifact Creature \u2014 Robot",
+        5,
+        "More Than Meets the Eye {2}{R} (You may cast this card converted for "
+        "{2}{R}.)\nHaste",
+        "can be cast for 3 mana (more than meets the eye), which",
+    ),
     (
         "Overlord",
         "Enchantment Creature \u2014 Avatar Horror",

@@ -789,7 +789,9 @@ SECOND_PRICE = re.compile(
 
 
 # Those keywords, for the cards that leave their reminder text out (Quantum
-# Riddler, Solitude). tests/check.py second-prices finds one that's missing.
+# Riddler, Solitude), or don't name it there ("You may cast this card converted
+# for {2}{R}", Slicer, Hired Muscle). tests/check.py second-prices finds one
+# that's missing.
 SECOND_PRICES = (
     "bestow",
     "blitz",
@@ -799,6 +801,7 @@ SECOND_PRICES = (
     "freerunning",
     "impending",
     "miracle",
+    "more than meets the eye",
     "mutate",
     "overload",
     "prowl",
