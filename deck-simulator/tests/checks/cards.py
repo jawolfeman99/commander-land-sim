@@ -992,6 +992,16 @@ NOTE_CASES = [
         "play, played as a plain spell",
     ),
     (
+        "Night Whale",
+        "Artifact \u2014 Vehicle",
+        4,
+        "As long as this Vehicle attacked this turn, you may play the top card "
+        "of your library.",
+        "can play cards from the top of your library, but only as long as this "
+        "Vehicle attacked this turn, which the sims don't play, played as a "
+        "plain spell",
+    ),
+    (
         "Dissident",
         "Creature — Human",
         4,

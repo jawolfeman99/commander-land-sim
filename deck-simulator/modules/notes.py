@@ -315,12 +315,13 @@ STEALS = re.compile(
 
 
 # "You may play lands and cast spells from the top of your library" (Bolas's
-# Citadel), "you may cast an instant or sorcery spell from your graveyard"
-# (Kess, Dissident Mage): cards you get without drawing them. Not a card that
-# casts only itself again.
+# Citadel), "you may play the top card of your library" (The Lunar Whale), "you
+# may cast an instant or sorcery spell from your graveyard" (Kess, Dissident
+# Mage): cards you get without drawing them. Not a card that casts only itself
+# again.
 PLAYS_FROM = re.compile(
-    r"\byou may (?:play|cast) (?!this\b|it\b)[^.]*"
-    r"\bfrom (?:the top of )?your (library|graveyard)\b"
+    r"\byou may (?:play|cast) (?:(?!this\b|it\b)[^.]*"
+    r"\bfrom (?:the top of )?|the top card of )your (library|graveyard)\b"
 )
 # Each draw becomes two: "If you would draw a card except the first one you
 # draw in each of your draw steps, draw two cards instead" (Teferi's Ageless
