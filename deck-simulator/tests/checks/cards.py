@@ -191,6 +191,30 @@ CARD_CASES = [
         "Whenever Bill & Tom enter or attack, draw a card.",
         "engine",
     ),
+    # A permanent that draws as you cast it, unlock it or sacrifice to it
+    # (Kozilek, Derelict Attic, Fell Stinger).
+    (
+        "Great Old One",
+        "Creature",
+        8,
+        "When you cast this spell, draw four cards.",
+        "value",
+    ),
+    (
+        "Dusty Attic",
+        "Enchantment \u2014 Room",
+        3,
+        "When you unlock this door, you draw two cards and you lose 2 life.",
+        "draw2",
+    ),
+    (
+        "Stinging Thing",
+        "Creature",
+        3,
+        "Exploit\nWhen this creature exploits a creature, target player draws "
+        "two cards and loses 2 life.",
+        "value",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

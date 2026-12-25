@@ -352,7 +352,6 @@ Deny Entry	mentions card draw
 Depopulate	mentions card draw	
 Depower	mentions card draw; mentions free or cheaper spells	
 Depth Defiler	mentions card draw	
-Derelict Attic // Widow's Walk	mentions card draw	
 Desert Warfare	tagged: ramp	
 Detective of the Month	mentions card draw	
 Detective's Satchel	mentions card draw	
@@ -498,7 +497,6 @@ Fblthp, Impossibly Lost	mentions card draw
 Fear of Missing Out	mentions card draw	
 Feast of Succession	mentions card draw; tagged: draws again and again	
 Fecund Greenshell	counts as drawing every turn, not tagged	
-Fell Stinger	mentions card draw	
 Felothar the Steadfast	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Feral Encounter	mentions playing cards from elsewhere	
 Feral Prowler	mentions card draw	
@@ -833,9 +831,6 @@ Knowledge Seeker	mentions card draw
 Knowledge Vault	mentions exiling cards you may play	
 Kobayashi Maru Scenario	mentions card draw	
 Kogla and Yidaro	mentions card draw	Discarding it to draw is cycling: one card for one card.
-Kozilek, Butcher of Truth	mentions card draw	
-Kozilek, the Broken Reality	mentions card draw	
-Kozilek, the Great Distortion	mentions card draw	
 Krang, the All-Powerful	mentions card draw	
 Krenko's Buzzcrusher	mentions a land put into play	
 Krovikan Fetish	counts as drawing every turn, not tagged	
@@ -952,7 +947,6 @@ Mathemagics	mentions card draw
 Matter Reshaper	tagged: ramp	
 Maze Skullbomb	mentions card draw	
 Mazzy, Truesword Paladin	mentions playing cards from elsewhere	
-Meat Locker // Drowned Diner	mentions card draw	
 Mechan Navigator	mentions card draw; tagged: draws again and again	
 Medomai's Prophecy	mentions card draw	
 Memnarch	tagged: ramp	
@@ -1145,7 +1139,6 @@ Overwhelmed Archivist // Archive Haunt	mentions card draw; tagged: draws again a
 Owl Familiar	mentions card draw	
 Pack Attack	mentions card draw	
 Pain Seer	counts as drawing every turn, not tagged	
-Painter's Studio // Defaced Gallery	mentions card draw	
 Palace Familiar	mentions card draw	
 Paleontologist's Pick-Axe // Dinosaur Headdress	mentions card draw; tagged: draws again and again	
 Panic Spellbomb	mentions card draw	
@@ -1322,7 +1315,6 @@ Rootgrapple	mentions card draw
 Rooting Moloch	mentions playing cards from elsewhere	
 Rootweaver Druid	tagged: ramp	
 Rope	mentions card draw	
-Rory Williams	mentions card draw	
 Rousing Read	mentions card draw	
 Rousing of Souls	mentions card draw	
 Royal Herbalist	mentions exiling cards you may play	
@@ -1519,7 +1511,6 @@ Steam Augury	counts as card draw, not tagged
 Steelgaze Griffin	mentions card draw	
 Stensia Banquet	mentions card draw	
 Stirge	mentions card draw	
-Stitched Assistant	mentions card draw	
 Stoic Rebuttal	mentions free or cheaper spells	
 Stone of Erech	mentions card draw	
 Stonework Packbeast	mentions mana	
@@ -1770,7 +1761,6 @@ Voldaren Bloodcaster // Bloodbat Summoner	tagged: draws again and again
 Volition Reins	tagged: ramp	
 Vraska, the Silencer	mentions mana; mentions Treasure; tagged: ramp	
 Vulcan Mind-Meld	tagged: casts other players' cards	
-Vulturous Aven	mentions card draw	
 Walker of Secret Ways	tagged: puts cards into play	
 Waltz of Rage	mentions card draw	
 Wandering Champion	mentions card draw; tagged: draws again and again	
@@ -1820,7 +1810,6 @@ Worf, Son of Mogh	mentions card draw
 Wrath of the Bloodmane	mentions free or cheaper spells	
 Wrench	mentions card draw	
 Wretched Confluence	mentions card draw	
-Wretched Gryff	mentions card draw	
 Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	
 Yedora, Grave Gardener	tagged: ramp	
 Yes Man, Personal Securitron	mentions card draw	

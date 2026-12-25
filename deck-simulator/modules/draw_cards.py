@@ -445,6 +445,16 @@ def draw_text(text: str) -> str:
     )
 
 
+# What a permanent does as it arrives: when it enters, when you cast it
+# (Kozilek, Butcher of Truth), when you unlock its door (Painter's Studio, a
+# Room, whose first one unlocks as you cast it) or when it exploits a creature,
+# which can be itself (Fell Stinger).
+ARRIVING = re.compile(
+    r"\bwhen (?:(?:this|it)(?: \w+)? enters|you cast this spell"
+    r"|you unlock this door|this \w+ exploits a creature)\b"
+)
+
+
 def sort_draw(
     text: str, front_type: str, mana_value: int, result: cardtext.Sorted
 ) -> cardtext.Sorted | None:
@@ -530,9 +540,7 @@ def sort_draw(
             return dict(result, kind="engine", why="draws more than once")
         from_chapters = chapters_draw(text)
         entering = [
-            ability
-            for ability in draw_abilities
-            if re.search(r"when (this|it)( \w+)? enters", ability)
+            ability for ability in draw_abilities if ARRIVING.search(ability)
         ]
         if is_creature and (entering or from_chapters == 1):
             when = "when it enters" if entering else "in its chapters"

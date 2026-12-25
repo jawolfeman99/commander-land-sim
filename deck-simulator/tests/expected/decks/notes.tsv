@@ -87,6 +87,7 @@ big_mana_eldrazi	Emrakul, the Promised End	can cost less than its mana value, wh
 big_mana_eldrazi	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
 big_mana_eldrazi	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 big_mana_eldrazi	Hedron Archive	costs 4 and adds 2, played as a 2-mana rock that adds 1
+big_mana_eldrazi	Kozilek, the Great Distortion	costs 10 and draws only if you have fewer than seven cards in hand, played as a 2-mana creature that draws a card
 big_mana_eldrazi	Nykthos, Shrine to Nyx	land that makes more mana as the game goes on, played as 1 mana
 big_mana_eldrazi	Pitiless Plunderer	makes Treasure, played as a plain spell
 big_mana_eldrazi	Shrine of the Forsaken Gods	land that makes 2 or more mana, played as 1 mana
