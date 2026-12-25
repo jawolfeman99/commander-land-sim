@@ -299,6 +299,32 @@ CARD_CASES = [
         "additional beginning phase after this phase.",
         "engine",
     ),
+    # Ark of Hunger and Exploratory Mission were plain spells.
+    (
+        "Ark of Thirst",
+        "Artifact",
+        4,
+        "{T}: Mill a card. You may play that card this turn.",
+        "engine",
+    ),
+    (
+        "Exploring",
+        "Enchantment",
+        4,
+        "Landfall \u2014 Whenever a land you control enters, exile cards from "
+        "the top of your library until you exile a nonland card. You may play "
+        "that card this turn.",
+        "engine",
+    ),
+    (
+        "Clawed",
+        "Creature",
+        3,
+        "Whenever this creature deals combat damage to a player, exile cards "
+        "from the top of your library until you exile a nonland card. You may "
+        "cast that card by discarding a card rather than paying its mana cost.",
+        "spell",
+    ),
     # Headliner Scarlett and Daredevil, Man Without Fear play the top card.
     (
         "Headliner",

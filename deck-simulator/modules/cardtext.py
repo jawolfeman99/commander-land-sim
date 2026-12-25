@@ -297,6 +297,15 @@ SPELLED_OUT = [
         r"\bthere is an additional beginning phase after this phase\b",
         "untap all lands you control and draw a card",
     ),
+    # Impulse draw (see IMPULSE) from your graveyard (Ark of Hunger), or that
+    # skips your lands (Exploratory Mission). Not one that costs you another
+    # card or energy (The Infamous Cruelclaw).
+    (
+        r"\b(?:mill a card|exile cards from the top of your library until you "
+        r"exile an? [^.\n]*\bcard)\. you may (?:play|cast) that card "
+        r"(?:this turn|for as long as|until)\b[^.\n]*",
+        "draw a card",
+    ),
     # A Junk token: "{T}, Sacrifice this token: Exile the top card of your
     # library. You may play that card this turn", impulse draw for later.
     (r"\bcreate (?:a|an|one) junk token\b", "draw a card"),
