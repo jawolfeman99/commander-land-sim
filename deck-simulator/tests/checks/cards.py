@@ -326,6 +326,15 @@ CARD_CASES = [
         "If you would gain life, draw that many cards instead.",
         "engine",
     ),
+    # A Background's ability is your commander's to use.
+    (
+        "Guild Crafter",
+        "Legendary Enchantment \u2014 Background",
+        2,
+        'Commander creatures you own have "{2}, Sacrifice an artifact: Draw a '
+        'card."',
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

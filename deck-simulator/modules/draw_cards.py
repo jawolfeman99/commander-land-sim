@@ -55,7 +55,10 @@ ACTIVATED = re.compile(
 
 # The same, given to what an Aura enchants: Underworld Connections' 'Enchanted
 # land has "{T}, Pay 1 life: Draw a card."'
-GIVES_ACTIVATED = re.compile(r'^enchanted (?:land|creature)\b[^"\n]*\bhas "')
+GIVES_ACTIVATED = re.compile(
+    r"^(?:enchanted (?:land|creature)\b[^\"\n]*\bhas"
+    r'|commander creatures you own have) "'
+)
 
 
 def cards_drawn(text: str) -> int:
