@@ -563,6 +563,15 @@ def check_ramp() -> int:
         assert ramp.QUESTION.verdict
         said = ramp.QUESTION.verdict(few, 0.1, {})["text"]
         checks.append((f"{count} ramp: {said}", said.startswith(words)))
+    # Q's deck has none, and "your ramp minus half of it" was "0.00, give or
+    # take 0.00".
+    none = support.deck_profile(ramp=0, sol=0, rocks=0, dorks=0, growth=0)
+    for deck in (none, support.deck_profile()):
+        (row,) = run_sims.run_all(deck, 200, ["ramp"], lambda _: None)
+        note = ramp.QUESTION.note_in({"ramp": row})
+        checks.append(
+            (f"{deck['ramp']} ramp: {note!r}", bool(note) == bool(deck["ramp"]))
+        )
     # Sonic the Hedgehog, who isn't green, was told to play Llanowar Elves.
     one_color = {
         name

@@ -71,7 +71,10 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         f"{yours['spent_t1_t10']:.1f}. Half the ramp: "
         f"{half['cmdr_turn']:.2f}, {half['spent_t1_t8']:.1f}, "
         f"{half['spent_t1_t10']:.1f}",
-        value=yours["spent_t1_t8"] - half["spent_t1_t8"],
+        # Half of none is none, so there's nothing to compare.
+        value=yours["spent_t1_t8"] - half["spent_t1_t8"]
+        if deck["ramp"]
+        else "",
         value_label="mana spent T1-8, your ramp minus half of it",
         details=Details(
             ramp=deck["ramp"],
@@ -184,9 +187,11 @@ def _tables(details: Details) -> list[sim_tables.Table]:
 
 
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
-    """Warns that this may be off, if the sims miss what a commander does."""
-    del details
-    if not found.missed:
+    """Warns that this may be off, if the sims miss what a commander does.
+
+    Having no ramp is a fact, whatever the commander does.
+    """
+    if not found.missed or not details["ramp"]:
         return []
     return [
         f'<p class="note">This may be off too: {deck_results.INEXACT} '
