@@ -355,10 +355,11 @@ def abilities(text: str) -> list[str]:
 
     A modal card's bullet choices stay with the line that offers them (Black
     Market Connections), and a die's table with the roll (Mathise). A
-    Spacecraft's "12+ | Flying" looks like a row, but nothing is rolled.
+    Spacecraft's "12+ | Flying" looks like a row, but nothing is rolled. The
+    two sides of a card, joined by " // ", have abilities of their own.
     """
     result: list[str] = []
-    for raw_line in text.split("\n"):
+    for raw_line in re.split(r"\n| // ", text):
         line = raw_line.strip()
         if not line:
             continue

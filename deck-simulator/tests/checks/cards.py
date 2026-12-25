@@ -2258,6 +2258,12 @@ GUESS_CASES = [
         "way, put a +1/+1 counter on this creature.",
         "luck",
     ),
+    # The other side of a card has nothing to do with it.
+    (
+        "At the beginning of your upkeep, draw a card. // Whenever a Vehicle "
+        "you control deals combat damage to a player, you gain 2 life.",
+        "",
+    ),
     # What it does besides drawing doesn't count.
     (
         "Whenever this creature attacks, you gain 1 life.\n"
