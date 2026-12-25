@@ -407,6 +407,15 @@ CARD_CASES = [
         "cards. Round down each time.",
         "value",
     ),
+    # It can draw each time it attacks (Watchful Naga, Anep).
+    (
+        "Wakeful Naga",
+        "Creature \u2014 Snake Wizard",
+        3,
+        "You may exert Wakeful Naga as it attacks. When you do, draw a card. "
+        "(An exerted creature won't untap during your next untap step.)",
+        "engine",
+    ),
     # Only what a spell always draws counts: Visions of Beyond is no Ancestral
     # Recall until late in the game.
     (

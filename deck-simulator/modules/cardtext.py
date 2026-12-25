@@ -363,6 +363,11 @@ SPELLED_OUT = [
     ),
     # "Draw half X cards" (Hydroid Krasis): X is yours to choose.
     (r"\bdraw half x cards\b", "draw x cards"),
+    # Exerting happens each time it attacks (Watchful Naga, Anep).
+    (
+        r"\byou may exert ([^.\n]+?) as it attacks\. when you do,",
+        r"whenever \1 attacks, you may exert it. if you do,",
+    ),
     (r"\binvestigates?\b", CLUE),
     # The same in other words (Forecasting Fortune Teller). One made with a
     # Treasure is about the mana.
