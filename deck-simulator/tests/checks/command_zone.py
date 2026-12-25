@@ -448,6 +448,9 @@ def check_commander_notes() -> int:
         got, found = abilities.commander_ability([card])
         if got != ability or not (found and found[-1].text.startswith(note)):
             results.fail(f"{name!r}: {got} {found}")
+        # What it plays from the graveyard has a note of its own.
+        if sum("your graveyard" in said.text for said in found) > 1:
+            results.fail(f"{name!r} says it twice: {found}")
     return results.finish(
         len(COMMANDER_CASES) + _check_sinks(results), "read right"
     )

@@ -654,6 +654,47 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Cards like Bolas's Citadel, and what must stay without a note.
+    (
+        "Top Citadel",
+        "Legendary Artifact",
+        6,
+        "You may play lands and cast spells from the top of your library.",
+        "can play cards from the top of your library, which the sims don't "
+        "play, played as a plain spell",
+    ),
+    (
+        "Dissident",
+        "Creature — Human",
+        4,
+        "Once during each of your turns, you may cast an instant or "
+        "sorcery spell from your graveyard.",
+        "can play cards from your graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Tide",
+        "Creature — Elemental",
+        6,
+        "During each of your turns, you may play a land and cast a "
+        "permanent spell of each permanent type from your graveyard.",
+        "can play cards from your graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Only Itself",
+        "Creature — Zombie",
+        2,
+        "You may cast this card from your graveyard.",
+        "",
+    ),
+    (
+        "Flash Giver",
+        "Creature — Faerie",
+        4,
+        "You may cast spells as though they had flash.",
+        "",
+    ),
     # A planeswalker's draw is said next to what else it does (Will Kenrith).
     (
         "Cheap Walker",

@@ -453,7 +453,8 @@ def _commander_note(card: Card, kind: str) -> str:
         )
     does = notes.left_out(card, kind)
     if does == notes.FREE_CARDS or (
-        does == notes.CARDS_BACK and notes.FROM_GRAVEYARD.search(text)
+        does in (notes.CARDS_BACK, notes.GRAVEYARD_CARDS)
+        and notes.FROM_GRAVEYARD.search(text)
     ):
         # card_ability says it already.
         return ""

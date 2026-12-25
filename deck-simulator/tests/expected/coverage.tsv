@@ -434,7 +434,7 @@ Hearth Elemental // Stoke Genius	spell	can cost less than its mana value, which 
 Hearthhull, the Worldseed	spell	plays extra lands, which the sims don't, but only with 2 or more charge counters, played as a plain spell	commander	
 Heed the Mists	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("cards equal to the milled card's mana value")
 Helga, Skittish Seer	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
-Helmut Zemo, Mastermind	spell		commander	
+Helmut Zemo, Mastermind	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Hengegate Pathway // Mistgate Pathway	land			WU
 Henrika Domnathi // Henrika, Infernal Seer	spell		commander	
 Herald's Horn	engine	makes spells cheaper, played as card draw only			luck
@@ -820,10 +820,10 @@ The Arkenstone // Seek the Heart	engine	costs 5, played as a 3-mana card that dr
 The Bloodsky Massacre	spell	makes mana in a way the sims don't play, played as a plain spell		
 The Brothers' War	spell	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell		
 The Cruelty of Gix	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
-The Eighth Doctor	spell		commander doctor	
+The Eighth Doctor	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander doctor	
 The Emperor of Palamecia // The Lord Master of Hell	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 The Everflowing Well // The Myriad Pools	draw2	costs 3, played as a 2-mana spell that draws two		
-The Fourth Doctor	spell		commander doctor	
+The Fourth Doctor	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell	commander doctor	
 The Fugitive Doctor	value	costs 5, played as a 2-mana creature that draws a card	commander doctor	
 The Inner Light	spell	makes Treasure, played as a plain spell		
 The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only			how many it counts ("X cards and you lose X life, where X is the greatest mana value among cards exiled this way")

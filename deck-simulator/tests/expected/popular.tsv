@@ -102,6 +102,7 @@ Atarka, World Render	spell		commander
 Atraxa, Grand Unifier	spell		commander	
 Atraxa, Praetors' Voice	spell		commander	
 Atsushi, the Blazing Sky	spell	makes Treasure, played as a plain spell	commander	
+Augur of Autumn	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Auntie's Hovel	land			BR
 Aurelia, the Law Above	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 Aurelia, the Warleader	spell		commander	
@@ -207,6 +208,7 @@ Bog Wreckage	land tapped			WUBRG
 Boggart Trawler // Boggart Bog	land			B
 Boiling Rock Prison	land tapped			BR
 Bojuka Bog	land tapped			B
+Bolas's Citadel	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Bolt Bend	spell	can cost less than its mana value, but only if you control a creature with power 4 or greater, which the sims don't play, played as a plain spell		
 Bonder's Ornament	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Bonders' Enclave	land			C
@@ -306,7 +308,7 @@ Cayth, Famed Mechanist	spell		commander
 Celestial Colonnade	land tapped			WU
 Centaur Garden	land			G
 Cephalid Coliseum	land			U
-Chainer, Nightmare Adept	spell		commander	
+Chainer, Nightmare Adept	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Chameleon, Master of Disguise	spell		commander	
 Chandra, Torch of Defiance	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn		
 Charcoal Diamond	rock			
@@ -378,6 +380,7 @@ Corrupted Crossroads	land			WUBRG
 Corrupted Grafstone	rock			
 Country Roads	land			W
 Courier's Briefcase	spell	makes mana in a way the sims don't play, played as a plain spell		
+Courser of Kruphix	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Coveted Jewel	draw3	makes mana in a way the sims don't play, and costs 6, played as a 4-mana spell that draws three		
 Cradle of the Accursed	land			C
 Cragcrown Pathway // Timbercrown Pathway	land			RG
@@ -883,7 +886,7 @@ Homeward Path	land			C
 Honest Rutstein	spell	makes spells cheaper, played as a plain spell	commander	
 Honor-Worn Shaku	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Honored Heirloom	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Horde of Notions	spell		commander	
+Horde of Notions	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Horizon Canopy	land			WG
 Horizon Explorer	spell	makes Lander tokens (a land later), played as a plain spell		
 Horizon of Progress	land			WUBRG
@@ -1008,7 +1011,7 @@ Keldon Necropolis	land			C
 Kellogg, Dangerous Mind	spell	makes Treasure, played as a plain spell	commander	
 Kenrith's Transformation	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Kenrith, the Returned King	engine	brings cards back from the graveyard, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
-Kess, Dissident Mage	spell		commander	
+Kess, Dissident Mage	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Kessig Wolf Run	land			C
 Ketria Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Ketria Triome	land tapped			URG
@@ -1114,7 +1117,7 @@ Lumbering Falls	land tapped			UG
 Lumra, Bellow of the Woods	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Lunar Convocation	engine			
 Lupinflower Village	land			W
-Lurrus of the Dream-Den	spell		commander	
+Lurrus of the Dream-Den	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Lush Oasis	land tapped			UG
 Lush Portico	land tapped			WG
 Luxury Suite	land			BR
@@ -1239,7 +1242,7 @@ Mox Jasper	rock	costs 0 and adds 1, but only if you control a dragon, played as 
 Mox Opal	rock	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1		
 Mox Tantalite	rock	costs 0 and adds 1, and comes 3 turns after you pay for it, played as a 2-mana rock that adds 1		
 Mudflat Village	land			B
-Muldrotha, the Gravetide	spell		commander	
+Muldrotha, the Gravetide	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
 Multiversal Passage	land			WUBRG
 Muraganda Raceway	land	land that makes 2 or more mana, but only at max speed, played as 1 mana		C
@@ -1250,6 +1253,7 @@ Mutant Town	land tapped			UG
 Mutavault	land			C
 Myr Reservoir	spell	makes mana in a way the sims don't play, played as a plain spell		
 Myriad Landscape	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
+Mystic Forge	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Mystic Gate	land			WU
 Mystic Monastery	land tapped			WUR
 Mystic Remora	engine				your opponents
@@ -1495,6 +1499,7 @@ Razortrap Gorge	land			BR
 Razorverge Thicket	land			WG
 Read the Bones	draw2	costs 3, played as a 2-mana spell that draws two		
 Realm of Koh	land			B
+Realmwalker	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Reanimate	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Reconnaissance Mission	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Red Mana Battery	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
@@ -1955,7 +1960,7 @@ Temporal Anomaly	land			WUBRG
 Tempt with Discovery	growth	costs 4, played as a 2-mana spell that finds a land		
 Temur Ascendancy	engine				a creature you control with power 4 or greater enters
 Temur Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Temur Battlecrier	spell	makes spells cheaper, but only during your turn, played as a plain spell		
+Temur Battlecrier	spell	makes spells cheaper, played as a plain spell		
 Tendo Ice Bridge	land			WUBRG
 Terminal Moraine	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Terrain Generator	land			C
@@ -2007,7 +2012,7 @@ The Monumental Facade	land			C
 The Mycosynth Gardens	land			WUBRG
 The One Ring	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 The Queen of Dale	spell		commander	
-The Reality Chip	spell		commander	
+The Reality Chip	spell	can play cards from the top of your library, but only as long as The Reality Chip is attached to a creature, which the sims don't play, played as a plain spell	commander	
 The Reaper, King No More	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 The Reaver Cleaver	spell	makes Treasure, played as a plain spell		
 The Scarab God	spell		commander	
@@ -2091,6 +2096,7 @@ Tranquil Landscape	land tapped fetch			WUG
 Tranquil Thicket	land tapped			G
 Transformative Commons	land			UG
 Transguild Promenade	land tapped			WUBRG
+Traveling Chocobo	spell	can play cards from the top of your library, which the sims don't play, played as a plain spell		
 Treasure Cruise	draw3	can cost less than its mana value (delve), which the sims don't play, played as card draw only		
 Treasure Vault	land			C
 Tree of Tales	land			G
@@ -2169,7 +2175,7 @@ Utopia Sprawl	dork
 Valakut Awakening // Valakut Stoneforge	land tapped			R
 Valakut, the Molten Pinnacle	land tapped			R
 Valgavoth's Lair	land tapped			WUBRG
-Valgavoth, Terror Eater	spell	can play other players' cards, but only during your turn, which the sims don't play, played as a plain spell	commander	
+Valgavoth, Terror Eater	spell	can play other players' cards, which the sims don't play, played as a plain spell	commander	
 Vampiric Rites	engine				your creatures dying
 Vanquish the Horde	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Vanquisher's Banner	engine	costs 5, played as a 3-mana card that draws an extra card every turn			you cast a creature spell of the chosen type

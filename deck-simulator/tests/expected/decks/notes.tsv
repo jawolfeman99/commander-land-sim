@@ -19,6 +19,7 @@ atraxa_arena	Tezzeret's Gambit	costs 3, and takes 2 life for part of its cost, p
 banned_and_game_changers	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 banned_and_game_changers	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 banned_and_game_changers	Black Lotus	makes mana in a way the sims don't play, played as a plain spell
+banned_and_game_changers	Bolas's Citadel	can play cards from the top of your library, which the sims don't play, played as a plain spell
 banned_and_game_changers	Brago's Favor	makes spells cheaper, played as a plain spell
 banned_and_game_changers	Channel	one-shot mana (a ritual), played as a plain spell
 banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
@@ -354,6 +355,7 @@ mothman_sideboard	Fathom Mage	costs 4, played as a 3-mana card that draws an ext
 mothman_sideboard	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 mothman_sideboard	Kodama of the West Tree	finds lands in a way the sims don't play, played as a plain spell
 mothman_sideboard	Life from the Loam	gets lands back from your graveyard, which the sims don't play, played as a plain spell
+mothman_sideboard	Muldrotha, the Gravetide	can play cards from your graveyard, which the sims don't play, played as a plain spell
 mothman_sideboard	Reanimate	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 mothman_sideboard	The Great Henge	makes mana in a way the sims don't play, and costs 9, played as a 3-mana card that draws an extra card every turn
 mothman_sideboard	The Water Crystal	makes spells cheaper, played as a plain spell
@@ -410,6 +412,7 @@ rulebreaker_whtz_250	Mana Vault	makes mana in a way the sims don't play, played 
 rulebreaker_whtz_250	Mental Misstep	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_whtz_250	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
+rulebreaker_whtz_250	Mystic Forge	can play cards from the top of your library, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Ornithopter of Paradise	costs 2 and adds 1, played as a 1-mana creature that adds 1
 rulebreaker_whtz_250	Patchwork Banner	costs 3 and adds 1, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Pearl Medallion	makes spells cheaper, played as a plain spell
@@ -487,6 +490,8 @@ tovolar_flavor_name	Gruul Turf	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
 tovolar_flavor_name	Howlpack Piper	can get cards into play for free, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell
+tovolar_flavor_name	Ranger Class	can play cards from the top of your library, but only at level 3, which the sims don't play, played as a plain spell
+tovolar_flavor_name	Realmwalker	can play cards from the top of your library, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Return of the Wildspeaker	costs 5, played as a 4-mana spell that draws three
 tovolar_flavor_name	Scorned Villager	costs 2 and adds 1, played as a 1-mana creature that adds 1
 tovolar_flavor_name	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock that adds 1

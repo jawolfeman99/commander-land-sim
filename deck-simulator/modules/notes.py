@@ -268,8 +268,8 @@ def left_out(card: Card, kind: str) -> str:
     # Card draw is counted already, and its land comes in place of a card the
     # sims count (Risen Reef).
     if kind != "spell":
-        return does or _steals(text)
-    does = does or _with_luck(text, _plays_found_land) or _steals(text)
+        return does or _more_cards(text)
+    does = does or _with_luck(text, _plays_found_land) or _more_cards(text)
     draws = _minus_draw(text)
     if does and draws:
         # Said once, for both.
@@ -297,11 +297,25 @@ STEALS = re.compile(
 )
 
 
-def _steals(text: str) -> str:
-    """Says if some rules text lets you play other players' cards, or ""."""
-    if not STEALS.search(text):
-        return ""
-    return f"can play other players' cards{UNPLAYED}"
+# "You may play lands and cast spells from the top of your library" (Bolas's
+# Citadel), "you may cast an instant or sorcery spell from your graveyard"
+# (Kess, Dissident Mage): cards you get without drawing them. Not a card that
+# casts only itself again.
+PLAYS_FROM = re.compile(
+    r"\byou may (?:play|cast) (?!this\b|it\b)[^.]*"
+    r"\bfrom (?:the top of )?your (library|graveyard)\b"
+)
+LIBRARY_CARDS = f"can play cards from the top of your library{UNPLAYED}"
+GRAVEYARD_CARDS = f"can play cards from your graveyard{UNPLAYED}"
+
+
+def _more_cards(text: str) -> str:
+    """Names the cards some rules text gets you without drawing them, or ""."""
+    if STEALS.search(text):
+        return f"can play other players' cards{UNPLAYED}"
+    if found := PLAYS_FROM.search(text):
+        return LIBRARY_CARDS if found[1] == "library" else GRAVEYARD_CARDS
+    return ""
 
 
 # A planeswalker's ability that takes loyalty: "\u22122: Target player draws two
