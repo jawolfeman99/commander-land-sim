@@ -118,7 +118,10 @@ def _verdict(
 
 
 def _why_less(details: Details) -> str:
-    """Says why a deck spends less mana early, and what helps.
+    """Says why a deck spends less mana early, and where help is looked for.
+
+    The results it points to may all say that nothing helps much, so it doesn't
+    promise that they will.
 
     A big deck waits for its mana; a fast one has less to spend it on, with
     its cheap spells or its many lands.
@@ -141,7 +144,7 @@ def _why_less(details: Details) -> str:
                 f"{advice.mana(theirs)}. "
             )
         return words + (
-            "The lands, ramp and swap results below show what speeds it up."
+            "The lands, ramp and swap results below test what speeds it up."
         )
     words = ""
     if details["causes"]:
@@ -152,10 +155,10 @@ def _why_less(details: Details) -> str:
     if mana_budget.runs_out_more(yours, typical):
         return (
             f"{words}{mana_budget.hand_words(yours, typical)} More card draw "
-            "helps, and the lands, ramp and swap results below show what else "
+            "helps, and the lands, ramp and swap results below test what else "
             "does."
         )
-    return f"{words}The lands, ramp and swap results below show what helps."
+    return f"{words}The lands, ramp and swap results below test what helps."
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:

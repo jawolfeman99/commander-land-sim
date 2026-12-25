@@ -1483,7 +1483,10 @@ def check_mana_budget() -> int:
             (
                 f"{had} mana for 40, less done early: {said}",
                 all(words in said for words in said_so)
-                and not any(words in said for words in not_said),
+                # The results it points to may all say nothing helps much.
+                and not any(
+                    words in said for words in [*not_said, "below show"]
+                ),
             )
         )
     pricey = support.deck_profile(avg=3.9, lands=34, ramp=4, draw=6)
