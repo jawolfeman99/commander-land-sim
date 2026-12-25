@@ -1723,6 +1723,16 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    (
+        "Borg Alcove",
+        "Enchantment",
+        8,
+        "At the beginning of your end step, assimilate target creature card "
+        "from a graveyard. (Put it onto the battlefield under your control "
+        "with a +1/+1 counter.)",
+        "brings cards back from the graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
     # The Great Henge seldom costs all 9.
     (
         "The Good Henge",

@@ -368,6 +368,12 @@ SPELLED_OUT = [
         r"\byou may exert ([^.\n]+?) as it attacks\. when you do,",
         r"whenever \1 attacks, you may exert it. if you do,",
     ),
+    # Death Is Irrelevant's "assimilate target creature card from a graveyard":
+    # not a creature someone controls, which you take over.
+    (
+        r"\bassimilate ([^.\n]*\bcard\b[^.\n]*)",
+        r"put \1 onto the battlefield under your control",
+    ),
     (r"\binvestigates?\b", CLUE),
     # The same in other words (Forecasting Fortune Teller). One made with a
     # Treasure is about the mana.
