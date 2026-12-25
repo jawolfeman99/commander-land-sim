@@ -502,7 +502,7 @@ Doran, the Siege Tower	spell		commander
 Dormant Volcano	land tapped	land that makes 2 or more mana, played as 1 mana		R
 Dragon's Hoard	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Dragon-Cursed Halls	land			C
-Dragonbroods' Relic	rock			
+Dragonbroods' Relic	rock	costs 2 and adds 1, but only if you tap an untapped creature you control, played as a 2-mana rock that adds 1		
 Dragonlord Dromoka	spell		commander	
 Dragonlord's Servant	spell	makes spells cheaper, played as a plain spell		
 Dragonskull Summit	land			BR
@@ -1258,7 +1258,7 @@ Mondrak, Glory Dominus	spell		commander
 Monologue Tax	spell	makes Treasure, played as a plain spell		
 Monumental Henge	land			W
 Moonring Island	land tapped			U
-Moonsnare Prototype	rock	costs 1 and adds 1, played as a 2-mana rock that adds 1		
+Moonsnare Prototype	rock	costs 1 and adds 1, but only if you tap an untapped artifact or creature you control, played as a 2-mana rock that adds 1		
 Moorland Haunt	land			C
 Moraug, Fury of Akoum	spell		commander	
 Morbid Opportunist	engine				your creatures dying
@@ -1867,7 +1867,7 @@ Spiteful Visions	engine	costs 4, played as a 3-mana card that draws an extra car
 Splendid Reclamation	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Springbloom Druid	growth	costs 3, played as a 2-mana spell that finds a land		
 Springjack Pasture	land	land that makes 2 or more mana, played as 1 mana		WUBRG
-Springleaf Drum	rock	costs 1 and adds 1, played as a 2-mana rock that adds 1		
+Springleaf Drum	rock	costs 1 and adds 1, but only if you tap an untapped creature you control, played as a 2-mana rock that adds 1		
 Springleaf Parade	spell	makes mana in a way the sims don't play, played as a plain spell		
 Spymaster's Vault	land			B
 Sram, Senior Edificer	engine		commander		you cast an Aura, Equipment, or Vehicle spell

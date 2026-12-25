@@ -475,7 +475,7 @@ rulebreaker_whtz_250	Ruby Medallion	makes spells cheaper, played as a plain spel
 rulebreaker_whtz_250	Sapphire Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Smothering Tithe	makes Treasure, played as a plain spell
 rulebreaker_whtz_250	Solemn Simulacrum	costs 4, played as a 2-mana spell that finds a land
-rulebreaker_whtz_250	Springleaf Drum	costs 1 and adds 1, played as a 2-mana rock that adds 1
+rulebreaker_whtz_250	Springleaf Drum	costs 1 and adds 1, but only if you tap an untapped creature you control, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Sword of Feast and Famine	makes mana by untapping lands, played as a plain spell
 rulebreaker_whtz_250	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Trouble in Pairs	costs 4, played as a 3-mana card that draws an extra card every turn

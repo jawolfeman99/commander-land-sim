@@ -264,6 +264,11 @@ def sort_ramp(
 NEEDS_FIRST = re.compile(r"^activate only |^as long as |, add .* instead$")
 
 
+# What a mana ability has you tap besides the card itself: Springleaf Drum's
+# "{T}, Tap an untapped creature you control: Add one mana of any color".
+TAPS_ANOTHER = re.compile(r"^[^:]*\{t\}[^:]*\b(tap [^,:]* you control)\b[^:]*:")
+
+
 def mana_needs(line: str) -> str:
     """Returns what a mana ability needs first, or "" if nothing.
 
@@ -273,6 +278,8 @@ def mana_needs(line: str) -> str:
     Returns:
         Such as "if you control three or more artifacts".
     """
+    if taps := TAPS_ANOTHER.search(line):
+        return "if you " + re.sub(r"\bx\b", "X", taps[1])
     needs = [
         stages.condition(sentence)
         for sentence in cardtext.sentences(line)

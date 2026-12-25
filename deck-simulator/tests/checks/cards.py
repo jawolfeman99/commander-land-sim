@@ -1054,6 +1054,15 @@ NOTE_CASES = [
         "brings cards back from the graveyard, which the sims don't play, and "
         "comes 2 turns after you pay for it, played as a plain spell",
     ),
+    # Springleaf Drum makes nothing until you have a creature to tap.
+    (
+        "Camp Drum",
+        "Artifact",
+        1,
+        "{T}, Tap an untapped creature you control: Add one mana of any color.",
+        "costs 1 and adds 1, but only if you tap an untapped creature you "
+        "control, played as a 2-mana rock",
+    ),
     # The land is named a sentence before it's put into play (The Regalia).
     (
         "Royal Car",
@@ -1931,6 +1940,13 @@ PRICE_CASES = [
         2,
         "{T}: Add one mana of any color. Activate only if this Vehicle is a "
         "creature.",
+        True,
+    ),
+    # Loam Dryad makes mana only with another creature to tap.
+    (
+        "dork",
+        2,
+        "{T}, Tap an untapped creature you control: Add one mana of any color.",
         True,
     ),
     # Mox Opal costs nothing, so it's no worse than the sims' 2-mana rock.

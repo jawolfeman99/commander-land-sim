@@ -225,7 +225,7 @@ spells names the others first, and says to keep these if there are enough others
 go the other way: the sims charge every card of a kind the same price (2 mana for any spell that finds a land, even
 Solemn Simulacrum, and 3 for any card that draws every turn, even Archon of Cruelty), so the report lists the ones that
 cost more. It also lists the mana rocks and creatures that need something before they make mana (Flywheel Racer has to
-be a creature first), and says what, and card draw you pay for (Spectral Sailor; a Clue's 2 mana) or that you only get
+be a creature first, and Springleaf Drum taps one of yours), and says what, and card draw you pay for (Spectral Sailor; a Clue's 2 mana) or that you only get
 sometimes (Sunpearl Kirin, if what it returned was a token). A card you can only suspend
 (Ancestral Vision) costs what its Suspend does, and is listed with how many turns later it comes.
 
