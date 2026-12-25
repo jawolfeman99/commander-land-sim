@@ -22,7 +22,9 @@ TOP_TO_HAND = re.compile(
     r"top card of your library[^.]*\.?[^.]*\binto your hand"
     # Teferi, Temporal Archmage: "Look at the top two cards of your
     # library. Put one of them into your hand and the other on the bottom"
-    r"|top \w+ cards of your library\. "
+    # Pillage the Bog's "look at the top X cards of your library, where X is
+    # twice the number of lands you control", too.
+    r"|top \w+ cards of your library(?:, where x is [^.]*)?\. "
     r"put (?:one|a card) of them into your hand"
     # Coiling Oracle: "Reveal the top card of your library. If it's a land
     # card, put it onto the battlefield. Otherwise, put that card into your
@@ -85,13 +87,15 @@ def cards_kept(text: str) -> int:
     """The most cards one "put N of them into your hand" keeps (0 if none).
 
     A pile put into your hand (Fact or Fiction) keeps PILE_KEPT, and a card
-    chosen by each opponent one for each of them.
+    chosen by each opponent one for each of them. Not the "put two of them
+    into your hand instead" you pay more for (Consult the Star Charts, kicked).
     """
     piles = [PILE_KEPT] if PILE.search(text) else []
     piles += [OPPONENTS] if ONE_FROM_EACH.search(text) else []
     return max(
         cardtext.counts(
-            rf"\bput ({cardtext.COUNT}) of them into your hand", text
+            rf"\bput ({cardtext.COUNT}) of them into your hand(?! instead)",
+            text,
         )
         + piles,
         default=0,

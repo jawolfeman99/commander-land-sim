@@ -334,6 +334,12 @@ SPELLED_OUT = [
         r"for ([^.\n]*\bland cards?\b[^.\n]*?), puts (it|them)\b",
         r"search your library for \1, put \2",
     ),
+    # Telling Time's "put one of those cards into your hand", said as Impulse
+    # says it.
+    (
+        rf"\bput ({COUNT}|a card) of those cards into your hand\b",
+        r"put \1 of them into your hand",
+    ),
     (r"\binvestigates?\b", CLUE),
     # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
     # Tank), mana that lives only in the reminder text.

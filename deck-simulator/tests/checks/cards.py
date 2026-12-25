@@ -46,6 +46,45 @@ CARD_CASES = [
         "Stock Take in your graveyard.",
         "cantrip",
     ),
+    # Looking at some and taking one or two, in any of the words cards use
+    # (Telling Time, Pillage the Bog, Scattered Thoughts).
+    (
+        "Tell the Time",
+        "Instant",
+        2,
+        "Look at the top three cards of your library. Put one of those cards "
+        "into your hand, one on top of your library, and one on the bottom of "
+        "your library.",
+        "cantrip",
+    ),
+    (
+        "Loot the Bog",
+        "Sorcery",
+        2,
+        "Look at the top X cards of your library, where X is twice the number "
+        "of lands you control. Put one of them into your hand and the rest on "
+        "the bottom of your library in a random order.",
+        "cantrip",
+    ),
+    (
+        "Strewn Thoughts",
+        "Instant",
+        4,
+        "Look at the top four cards of your library. Put two of those cards "
+        "into your hand and the rest into your graveyard.",
+        "draw2",
+    ),
+    # The second card costs more (Consult the Star Charts).
+    (
+        "Ask the Stars",
+        "Instant",
+        2,
+        "Kicker {1}{U}\nLook at the top four cards of your library. Put one of "
+        "those cards into your hand. If this spell was kicked, put two of "
+        "those cards into your hand instead. Put the rest on the bottom of "
+        "your library in a random order.",
+        "cantrip",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
