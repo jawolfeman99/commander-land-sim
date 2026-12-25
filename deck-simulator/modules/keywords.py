@@ -96,6 +96,7 @@ KEYWORDS = (
     Keyword("more than meets the eye", Does.SECOND_PRICE),
     Keyword("mutate", Does.SECOND_PRICE),
     Keyword("overload", Does.SECOND_PRICE),
+    Keyword("plot", Does.SECOND_PRICE),
     Keyword("prowl", Does.SECOND_PRICE),
     Keyword("spectacle", Does.SECOND_PRICE),
     Keyword("surge", Does.SECOND_PRICE),
@@ -104,7 +105,9 @@ KEYWORDS = (
     Keyword("warp", Does.SECOND_PRICE),
     Keyword("emerge", Does.LOWERS_OTHERS),
     Keyword("ninjutsu", Does.LOWERS_OTHERS),
+    Keyword("sneak", Does.LOWERS_OTHERS),
     Keyword("undaunted", Does.LOWERS_OTHERS),
+    Keyword("web-slinging", Does.LOWERS_OTHERS),
     Keyword("flashback", Does.FROM_GRAVEYARD),
     Keyword("escape", Does.FROM_GRAVEYARD),
     Keyword("unearth", Does.FROM_GRAVEYARD),
@@ -115,6 +118,7 @@ KEYWORDS = (
     Keyword("embalm", Does.FROM_GRAVEYARD),
     Keyword("harmonize", Does.FROM_GRAVEYARD),
     Keyword("mayhem", Does.FROM_GRAVEYARD),
+    Keyword("beam me up", Does.FROM_GRAVEYARD),
     # Next turn (Staggershock).
     Keyword("rebound", Does.CASTS_ITSELF),
     # Each time a creature of yours connects (Stolen Identity).
@@ -123,6 +127,7 @@ KEYWORDS = (
     Keyword("paradigm", Does.CASTS_ITSELF),
     # Spent once.
     Keyword("gold token", Does.MANA_TOKEN),
+    Keyword("black lotus token", Does.MANA_TOKEN),
     # Stays (Konstrari Improviser).
     Keyword("heartwood token", Does.MANA_TOKEN),
     # These two stay, but make mana only for artifacts (Vibranium Mining Mech).
@@ -149,6 +154,21 @@ KEYWORDS = (
         Does.READ_AS,
         pattern=r"\bcreates? a clue token\b(?![^.\n]*\btreasure\b)",
         meaning=CLUE,
+    ),
+    # A Clue that also scries (Niko Aris).
+    Keyword(
+        "shard token",
+        Does.READ_AS,
+        pattern=r"\bcreates? (?:an?|\w+) shard tokens?\b",
+        meaning=CLUE,
+    ),
+    # A land of its own (Mutable Explorer).
+    Keyword(
+        "mutavault token",
+        Does.READ_AS,
+        pattern=r"\bcreate a tapped mutavault token\b",
+        meaning="search your library for a land card, put it onto the "
+        "battlefield tapped",
     ),
     # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra Tank).
     Keyword(

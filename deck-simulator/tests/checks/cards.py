@@ -3209,6 +3209,61 @@ NOTE_CASES = [
         "this turn.\nDraw three cards.",
         "costs up to 7, played as a 4-mana spell",
     ),
+    # Plotted for less than it costs (Railway Brawler), and cards plotted off
+    # your library (Fblthp, Lost on the Range).
+    (
+        "Brawler",
+        "Creature \u2014 Rhino Warrior",
+        5,
+        "Reach, trample\nPlot {3}{G}",
+        "can be cast for 4 mana (plot)",
+    ),
+    (
+        "Lost",
+        "Creature \u2014 Homunculus",
+        3,
+        "You may plot nonland cards from the top of your library.",
+        "can play cards from the top of your library",
+    ),
+    # Scotty, Miracle Worker.
+    (
+        "Transporter Chief",
+        "Creature \u2014 Human",
+        3,
+        "Each card in your graveyard has beam me up.",
+        "can play cards from your graveyard",
+    ),
+    # Amazing Spider-Man.
+    (
+        "Webs for All",
+        "Creature \u2014 Spider Hero",
+        4,
+        "Each legendary spell you cast has web-slinging {G}{W}{U}.",
+        "makes spells cheaper",
+    ),
+    (
+        "Lotus Maker",
+        "Creature \u2014 Djinn",
+        5,
+        "When this creature enters, create a Black Lotus token.",
+        "makes Black Lotus tokens for mana",
+    ),
+    # Niko, Light of Hope's Shards are Clues that scry.
+    (
+        "Shard Maker",
+        "Creature \u2014 Human",
+        4,
+        "When this creature enters, create two Shard tokens.",
+        "costs 4 and draws only for 2 mana more",
+    ),
+    # Mutable Explorer.
+    (
+        "Vault Maker",
+        "Creature \u2014 Shapeshifter",
+        3,
+        "When this creature enters, create a tapped Mutavault token.",
+        "costs 3, played as a 2-mana spell that finds a land",
+    ),
 ]
 
 
