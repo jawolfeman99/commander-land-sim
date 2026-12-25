@@ -161,7 +161,7 @@ Beledros Witherbloom	spell	makes mana by untapping lands, played as a plain spel
 Belladonna Took	engine		commander		a token you control enters; doing something twice in a turn
 Bender's Waterskin	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Beseech the Mirror	spell	can get cards into play for free, but only if this spell was bargained, which the sims don't play, played as a plain spell		
-Betor, Kin to All	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Betor, Kin to All	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		whether creatures you control have total toughness 10 or greater
 Beyeen Veil // Beyeen Coast	land tapped			U
 Bident of Thassa	engine	costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Big Apple, 3 a.m.	land tapped			WUBRG
@@ -356,7 +356,7 @@ Codsworth, Handy Helper	spell	makes mana in a way the sims don't play, played as
 Coiling Oracle	value			
 Cold-Eyed Selkie	engine				combat
 Coldsteel Heart	rock			
-Colossal Majesty	engine			
+Colossal Majesty	engine				whether you control a creature with power 4 or greater
 Colossal Plow	spell	makes mana in a way the sims don't play, played as a plain spell		
 Combustible Gearhulk	value	costs 6, played as a 2-mana creature that draws a card			an opponent's choice
 Command Beacon	land			C
@@ -445,7 +445,7 @@ Deadly Dispute	draw2	makes Treasure, played as card draw only
 Deadly Rollick	spell	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell		
 Deadpool, Trading Card	spell		commander	
 Deathcap Glade	land			BG
-Deathreap Ritual	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Deathreap Ritual	engine	costs 4, played as a 3-mana card that draws an extra card every turn			your creatures dying
 Deathrite Shaman	spell	makes mana in a way the sims don't play, played as a plain spell		
 Decanter of Endless Water	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Deceptive Landscape	land tapped fetch			WBG
@@ -855,7 +855,7 @@ HELIOS One	land			C
 Hagra Mauling // Hagra Broodpit	land tapped			B
 Halana and Alena, Partners	spell		commander	
 Halimar Depths	land tapped			U
-Haliya, Guided by Light	engine		commander	
+Haliya, Guided by Light	engine		commander		whether you've gained 3 or more life this turn
 Hall	land tapped			WR
 Hall of Echoes	land			C
 Hall of Heliod's Generosity	land			C
@@ -1817,7 +1817,7 @@ Sliver Legion	spell		commander
 Sliver Overlord	spell	finds you a Sliver card, which the sims don't play, played as a plain spell	commander	
 Sliver Queen	spell		commander	
 Smaug the Magnificent	spell	makes Treasure, played as a plain spell	commander	
-Smaug, Wicked Worm	engine	makes Treasure, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+Smaug, Wicked Worm	engine	makes Treasure, and costs 5, played as a 3-mana card that draws an extra card every turn	commander		whether mana from a Treasure was spent to cast it
 Smoldering Crater	land tapped			R
 Smoldering Marsh	land			BR
 Smoldering Spires	land tapped			R

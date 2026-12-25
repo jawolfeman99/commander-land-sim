@@ -35,6 +35,7 @@ from modules import (
     draw_cards,
     notes,
     scryfall,
+    stages,
     wording,
 )
 
@@ -190,7 +191,9 @@ OPPONENTS = "your opponents"
 # earlier in a turn ("your second spell each turn").
 _UNSEEN = {
     "combat": re.compile(
-        r"\battack|\bblock|\bcombat damage\b|\bdeals? damage\b|\bis dealt\b"
+        r"\battack|\bblock|\bcombat damage\b|\bis dealt\b"
+        # "Deals 5 or more damage to a player" (Dragonborn Champion).
+        r"|\bdeals? (?:\w+ or more )?damage\b"
     ),
     OPPONENTS: re.compile(
         r"\bopponents?\b|\banother player\b|\benchanted player\b"
@@ -201,7 +204,8 @@ _UNSEEN = {
     ),
     "life totals": re.compile(r"\blife total\b|\bor (?:less|more) life$"),
     "your creatures dying": re.compile(
-        r"(?<!enters or )\bdies?\b|\bleaves? the battlefield\b"
+        # "If a creature died this turn" (Faramir, Field Commander).
+        r"(?<!enters or )\bdie[sd]?\b|\b(?:leaves?|left) the battlefield\b"
         r"|\bsacrifices? [^,]*\bcreatures?\b"
     ),
     "doing something twice in a turn": re.compile(
@@ -516,6 +520,31 @@ def _sorted_without(
     return left, cardsort.classify_card(left)
 
 
+def _whether(ability: str) -> list[str]:
+    """Quotes the condition an ability's draw needs, in a list, or nothing.
+
+    Betor, Kin to All draws "if creatures you control have total toughness 10
+    or greater", which no sim plays and _UNSEEN has no name for. What your
+    deck's cards answer ("if you gained life this turn") isn't one. Neither is
+    a condition for drawing more than the card counted ("draw two cards
+    instead", Zimone), or one that holds unless someone breaks it (Howling
+    Mine's "if this artifact is untapped").
+    """
+    if need_of(ability):
+        return []
+    for sentence in cardtext.sentences(ability):
+        stated = stages.condition(sentence)
+        does = sentence.replace(stated, "")
+        if (
+            re.match(r"(?:if|as long as)\b", stated)
+            and draw_cards.you_draw(does.lower())
+            and not re.search(r"\binstead\b", does)
+            and not stated.endswith(" is untapped")
+        ):
+            return [re.sub(r"^(?:if|as long as)", "whether", stated)]
+    return []
+
+
 def _unseen_in(ability: str) -> list[str]:
     """Names what an ability's draw depends on that no sim plays."""
     clauses = [
@@ -529,7 +558,8 @@ def _unseen_in(ability: str) -> list[str]:
         if any(words.search(clause) for clause in clauses)
     ]
     by_luck = draw_cards.only_by_luck(cardtext.spell_out(ability.lower()))
-    return found_in[:1] + [_LUCK] * by_luck
+    named = found_in[:1] + [_LUCK] * by_luck
+    return named or _whether(ability)
 
 
 # "Sacrifice a Treasure: Draw a card" (Professional Face-Breaker).
@@ -587,7 +617,14 @@ def unseen(card: scryfall.Card) -> str:
         for ability in cardtext.abilities(card["oracle_text"])
         for name in _waits_for(card, _draw_part(card, ability))
     ]
-    return " and ".join(name for name in (*_UNSEEN, _LUCK) if name in waits)
+    order = [*_UNSEEN, _LUCK]
+    # A condition quoted from the card comes last.
+    return " and ".join(
+        sorted(
+            dict.fromkeys(waits),
+            key=lambda name: order.index(name) if name in order else len(order),
+        )
+    )
 
 
 def depends_on(card: scryfall.Card, kind: str) -> str:

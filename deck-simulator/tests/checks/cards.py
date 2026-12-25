@@ -3324,6 +3324,39 @@ GUESS_CASES = [
         "your creatures dying",
     ),
     ("Whenever another creature you control enters or dies, draw a card.", ""),
+    (
+        "At the beginning of your end step, if a creature died under your "
+        "control this turn, draw a card.",
+        "your creatures dying",
+    ),
+    (
+        "Whenever a source you control deals 5 or more damage to a player, "
+        "draw a card.",
+        "combat",
+    ),
+    # Any other condition is quoted (Betor, Smaug). Not one for drawing more
+    # than it's counted for (Zimone), or that holds unless someone breaks it
+    # (Howling Mine).
+    (
+        "At the beginning of your end step, if creatures you control have "
+        "total toughness 10 or greater, draw a card.",
+        "whether creatures you control have total toughness 10 or greater",
+    ),
+    (
+        "Whenever you cast a spell, if mana from a Treasure was spent to "
+        "cast it, you draw a card and lose 1 life.",
+        "whether mana from a Treasure was spent to cast it",
+    ),
+    (
+        "{T}: Draw a card. If you control eight or more lands, draw two "
+        "cards instead.",
+        "",
+    ),
+    (
+        "At the beginning of your draw step, if this artifact is untapped, "
+        "you draw an additional card.",
+        "",
+    ),
     ("{2}, Sacrifice an artifact: Draw a card.", ""),
     (
         "Whenever you cast your second spell each turn, draw a card.",

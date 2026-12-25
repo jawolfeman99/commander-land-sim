@@ -275,7 +275,7 @@ Crumbling Necropolis	land tapped			UBR
 Crypt of Agadeem	land tapped	land that makes more mana as the game goes on, played as 1 mana		B
 Cryptolith Fragment // Aurora of Emrakul	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Cultivator Colossus	value	plays extra lands, which the sims don't, and costs 7, played as a 2-mana creature that draws a card		
-Damia, Sage of Stone	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander	
+Damia, Sage of Stone	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		whether you have fewer than seven cards in hand
 Dargo, the Shipwrecker	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander partner	
 Darigaaz's Caldera	land	land that takes one of your lands back as it enters, played as a land of its own		BRG
 Darkbore Pathway // Slitherbore Pathway	land			BG
@@ -454,7 +454,7 @@ Hugs, Grisly Guardian	value	plays extra lands, which the sims don't, and costs 7
 Hulldrifter	draw2	costs 5, played as a 2-mana spell that draws two		
 Hunter's Talent	spell	draws cards, but only at level 3, which the sims don't play, played as a plain spell		
 Hydroelectric Specimen // Hydroelectric Laboratory	land			U
-Imoen, Mystic Trickster	engine		commander chooses background	
+Imoen, Mystic Trickster	engine		commander chooses background		whether you have the initiative
 Impetuous Protege	spell		partner with Proud Mentor	
 Imskir Iron-Eater	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell	commander	
 Iname, Death Aspect	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell	commander	
