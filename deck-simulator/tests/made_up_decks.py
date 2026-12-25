@@ -465,12 +465,20 @@ def health_advice(deck: Checked) -> list[str]:
 
 
 def ramp_advice(deck: Checked) -> list[str]:
-    """Finds a deck that can afford more ramp and has too much of it."""
+    """Finds ramp advice that goes against the plan, or the deck's room."""
     rows = deck.found.by_folder
     ramp = questions.QUESTIONS["ramp"].verdict_in(rows)
     details = trade_offs.QUESTION.details_in(rows)
     if not ramp or not details:
         return []
+    best = plan.recommended(rows)
+    cuts = best and any(step["cut"]["what"] == "ramp" for step in best["steps"])
+    if (
+        cuts
+        and ramp["status"] == advice.GOOD
+        and "The plan" not in ramp["text"]
+    ):
+        return [f"{ramp['title']!r}, but the plan cuts some"]
     room = trade_offs.roomiest(details["yours"], details["standard"])
     if not room or "ramp" not in room.sign.afford:
         return []

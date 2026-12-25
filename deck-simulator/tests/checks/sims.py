@@ -506,6 +506,8 @@ def check_ramp() -> int:
         (0.0, 0.1, 1.0, None, more),
         (-2.0, 0.5, 1.0, (rock, "engine"), too_much),
         (2.0, 0.0, 1.0, (spell, "rock"), "Your ramp pulls its weight"),
+        # Sisay, Weatherlight Captain's looked good, and the plan cut four.
+        (2.0, 0.0, 0.0, (rock, "engine"), "Your ramp pulls its weight"),
     ):
         yours, less = support.game_stats(5.0), support.game_stats(5.0)
         yours["spent_t1_t8"] += mana
@@ -546,7 +548,9 @@ def check_ramp() -> int:
                 f"plan {plan_step}: {said}",
                 said.startswith(f"{wanted}. ")
                 and "half as many (3, Sol Ring included)" in said
-                and "0.0" not in said,
+                and "0.0" not in said
+                and ("The plan still cuts" in said)
+                == (mana > 0 and plan_step == (rock, "engine")),
             )
         )
     # A deck with one ramp card was told "half as many (0)".

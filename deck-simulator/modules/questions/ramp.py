@@ -107,6 +107,22 @@ def _needs_more(rows: sim_rows.Rows) -> bool:
     return bool(timing and timing.off) and not cuts_ramp
 
 
+def _planned(rows: sim_rows.Rows) -> str:
+    """Says that the plan cuts ramp all the same, or ""."""
+    best = plan.recommended(rows)
+    cut = sum(
+        step["count"]
+        for step in (best["steps"] if best else [])
+        if step["cut"]["what"] == "ramp"
+    )
+    if not cut:
+        return ""
+    return (
+        f" The plan still cuts {wording.plural(cut, 'ramp card')}, to help "
+        "another vital sign."
+    )
+
+
 def _verdict(
     details: Details, margin: advice.Margin, rows: sim_rows.Rows
 ) -> advice.Finding:
@@ -144,10 +160,14 @@ def _verdict(
     )
     clear = advice.is_clear(gain, margin, advice.SMALL_MANA)
     if clear and gain > 0:
-        return advice.finding(advice.GOOD, "Your ramp pulls its weight", text)
+        return advice.finding(
+            advice.GOOD, "Your ramp pulls its weight", text + _planned(rows)
+        )
     if not clear and sooner >= advice.SMALL_TURNS:
         return advice.finding(
-            advice.GOOD, "Your ramp gets your commander out sooner", text
+            advice.GOOD,
+            "Your ramp gets your commander out sooner",
+            text + _planned(rows),
         )
     if _needs_more(rows):
         return advice.finding(

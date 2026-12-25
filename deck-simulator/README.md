@@ -149,7 +149,8 @@ things to cast sooner than the videos' decks would.
 
 To see what your ramp is worth, the sims take half of it out. The half that's left keeps your Sol Ring, since nobody
 cuts that first. Ramp counts as pulling its weight if it means more mana spent, or a commander that's out sooner. The
-report won't tell you to cut ramp while the plan adds some, or while your commander comes down late. The plan is
+report won't tell you to cut ramp while the plan adds some, or while your commander comes down late, and says so when
+the plan cuts ramp that does its job. The plan is
 recommended only if it helps clearly, or if it leaves every vital sign healthy.
 
 Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
