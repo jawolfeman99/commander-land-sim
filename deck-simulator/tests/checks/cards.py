@@ -973,6 +973,25 @@ NOTE_CASES = [
         "throws away your hand to draw a new one, which the sims don't play, "
         "played as a plain spell",
     ),
+    # Sauron, the Dark Lord says it in two sentences.
+    (
+        "Wheel Lord",
+        "Creature",
+        6,
+        "Whenever the Ring tempts you, you may discard your hand. If you do, "
+        "draw four cards.",
+        "throws away your hand to draw a new one, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    # Carpet of Flowers: "once a turn" isn't something it needs.
+    (
+        "Carpet",
+        "Enchantment",
+        1,
+        "At the beginning of each of your main phases, if you haven't added "
+        "mana with this ability this turn, you may add {G}{G}.",
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
     (
         "Their Wheel",
         "Instant",

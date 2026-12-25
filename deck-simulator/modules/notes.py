@@ -411,11 +411,19 @@ def _becomes_land(card: Card) -> str:
     return "can turn into a land, which the sims don't play"
 
 
+# "You may discard your hand. If you do, draw four cards" (Sauron, the Dark
+# Lord) says it in two sentences.
+NEW_HAND_IN_TWO = re.compile(
+    r"(\bdiscard your hand)\. (?:if you do, )?(?=draw)"
+)
+
+
 def _new_hand(card: Card, kind: str) -> str:
     """Says if a plain spell trades your hand for a new one, or ""."""
+    text = NEW_HAND_IN_TWO.sub(r"\1, then ", cardtext.text_of(card))
     if kind != "spell" or not any(
         not cardtext.someone_else(sentence, found.start())
-        for sentence in cardtext.sentences(cardtext.text_of(card))
+        for sentence in cardtext.sentences(text)
         for found in NEW_HAND.finditer(sentence)
     ):
         return ""

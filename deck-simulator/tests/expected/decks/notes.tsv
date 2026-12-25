@@ -147,11 +147,12 @@ card_layouts_more	Invasion of Vryn	costs 4, played as a 2-mana spell that draws 
 card_layouts_more	Invasion of Zendikar	costs 4, played as a 3-mana spell that finds two lands
 card_layouts_more	Joraga Treespeaker	makes mana in a way the sims don't play, but only at level 1, played as a plain spell
 card_layouts_more	Jushi Apprentice	draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn
+card_layouts_more	Phyrexian Dragon Engine	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 card_layouts_more	Urza's Saga	can get cards into play for free, which the sims don't play, played as a plain land
 cedh_fast_mana	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 cedh_fast_mana	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Cabal Ritual	one-shot mana (a ritual), played as a plain spell
-cedh_fast_mana	Carpet of Flowers	makes mana in a way the sims don't play, but only if you haven't added mana with this ability this turn, played as a plain spell
+cedh_fast_mana	Carpet of Flowers	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	City of Traitors	land that makes 2 or more mana, played as 1 mana
 cedh_fast_mana	Dark Ritual	one-shot mana (a ritual), played as a plain spell
