@@ -107,7 +107,6 @@ bumble_moxfield_first_line	Marcus, Mutant Mayor	costs 5, played as a 3-mana card
 bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Twenty-Toed Toad	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
-bumbleflower	An Offer You Can't Refuse	makes Treasure, played as a plain spell
 bumbleflower	Faeburrow Elder	costs 3 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Gluntch, the Bestower	makes Treasure, played as card draw only
 bumbleflower	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
@@ -357,7 +356,6 @@ maular_rulebreaker	The Ur-Dragon	makes spells cheaper, but only as long as The U
 maular_rulebreaker	Tooth and Nail	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Vaultborn Tyrant	costs 7, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Zacama, Primal Calamity	makes mana by untapping lands, but only if you cast it, played as a plain spell
-mechanics_sweep	Cityscape Leveler	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
 mechanics_sweep	Crypt Ghast	makes mana in a way the sims don't play, played as a plain spell
 mechanics_sweep	King Macar, the Gold-Cursed	makes mana tokens (Gold, Powerstone, Vibranium), played as a plain spell
 mechanics_sweep	Lórien Revealed	can be cycled for a land, and costs 5, played as a 4-mana spell that draws three
@@ -408,7 +406,6 @@ rulebreaker_valko	Griselbrand	costs 8, played as a 3-mana card that draws an ext
 rulebreaker_valko	Jin-Gitaxias, Core Augur	costs 10, played as a 3-mana card that draws an extra card every turn
 rulebreaker_valko	Yawgmoth's Bargain	costs 6, played as a 3-mana card that draws an extra card every turn
 rulebreaker_whtz_250	Academy Manufactor	makes Treasure, played as a plain spell
-rulebreaker_whtz_250	An Offer You Can't Refuse	makes Treasure, played as a plain spell
 rulebreaker_whtz_250	Arcane Denial	costs 2, played as a 1-mana spell that draws a card
 rulebreaker_whtz_250	Archmage Emeritus	costs 4, played as a 3-mana card that draws an extra card every turn
 rulebreaker_whtz_250	Ashnod's Altar	makes mana in a way the sims don't play, played as a plain spell

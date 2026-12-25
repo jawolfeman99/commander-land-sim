@@ -50,6 +50,7 @@ Ambassador K'Ehleyr	mentions card draw; tagged: draws again and again
 Amber Gristle O'Maul	mentions card draw; tagged: draws again and again	
 Ambitious Assault	mentions card draw	
 Aminatou, the Fateshifter	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+An Offer You Can't Refuse	mentions Treasure	The Treasure goes to whoever cast the spell, usually an opponent.
 Analyze the Pollen	mentions a land search	
 Anep, Vizier of Hazoret	mentions card draw	
 Animist's Might	mentions free or cheaper spells	
@@ -216,6 +217,7 @@ Burning Inquiry	mentions card draw
 Burning-Tree Vandal	mentions card draw; tagged: draws again and again	
 Bury in Books	mentions free or cheaper spells	
 Bushwhack	mentions a land search	It puts one land in your hand, which replaces the card you spent: no mana or cards ahead.
+Buy Your Silence	mentions Treasure; tagged: ramp	The Treasure goes to whoever's permanent it was, seldom yours.
 Buzz Bots	mentions card draw	
 Byway Barterer	mentions card draw; tagged: draws again and again	
 Byway Courier	mentions card draw	
@@ -274,6 +276,7 @@ Chromatic Star	mentions card draw; mentions mana	It only turns mana into another
 Circling Vultures	mentions exiling cards you may play	
 Circu, Dimir Lobotomist	mentions exiling cards you may play	
 Circuit Mender	mentions card draw	
+Cityscape Leveler	tagged: ramp	The Powerstone goes to whoever's permanent it was, seldom yours.
 Civic Gardener	tagged: ramp	
 Civic Wayfinder	mentions a land search	
 Civilized Scholar // Homicidal Brute	mentions card draw; tagged: draws again and again	
@@ -511,6 +514,7 @@ Everything Pizza	mentions card draw; mentions a land search
 Evie Frye	mentions card draw; tagged: draws again and again	
 Evolution Charm	mentions a land search	
 Evolving Door	mentions playing cards from elsewhere	
+Excavation Technique	mentions Treasure; tagged: ramp	The Treasure goes to whoever's permanent it was, seldom yours.
 Exclude	mentions card draw	
 Execute	mentions card draw	
 Expedition Diviner	mentions card draw	
@@ -1999,6 +2003,7 @@ Walker of Secret Ways	tagged: puts cards into play
 Waltz of Rage	mentions card draw	
 Wanderer's Twig	mentions a land search	
 Wandering Champion	mentions card draw; tagged: draws again and again	
+Wanted Scoundrels	mentions Treasure	The Treasure goes to an opponent.
 Wargate	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
 Warhost's Frenzy	mentions card draw	
 Warp Core	mentions a land search	

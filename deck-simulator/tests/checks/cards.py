@@ -655,6 +655,24 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # An Offer You Can't Refuse gives its Treasure to an opponent; Generous
+    # Plunderer gives one and keeps one.
+    (
+        "Offer",
+        "Instant",
+        1,
+        "Counter target noncreature spell. Its controller creates two "
+        "Treasure tokens.",
+        "",
+    ),
+    (
+        "Plunderer",
+        "Creature \u2014 Human",
+        2,
+        "At the beginning of your upkeep, you may create a tapped Treasure "
+        "token. When you do, target opponent creates a tapped Treasure token.",
+        "makes Treasure, played as a plain spell",
+    ),
     # Casey Jones, Jury-Rig Justiciar had no note. Minimus Containment turns
     # what's usually an opponent's into a Treasure; Drain Power's mana is yours.
     (

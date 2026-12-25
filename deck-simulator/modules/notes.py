@@ -54,6 +54,15 @@ GIVES_DISCOUNT = re.compile(
 )
 
 
+# Tokens someone else gets: "Its controller creates two Treasure tokens" (An
+# Offer You Can't Refuse), "Target opponent creates". Not "that player", who
+# can be you.
+THEIR_TOKENS = re.compile(
+    r"\b(?:its controller|opponent) (?:may )?"
+    r"creates? [^.\n]*"
+)
+
+
 TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
 
 
@@ -579,6 +588,7 @@ def _one_shot_mana(text: str, front_type: str) -> str:
         word in front_type for word in ONE_SHOT_TYPES
     ) and cardtext.mana_made(text):
         return "one-shot mana (a ritual)"
+    text = THEIR_TOKENS.sub("", text)
     if TREASURE.search(text):
         return "makes Treasure"
     if MANA_TOKENS.search(text):
