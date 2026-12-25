@@ -1736,6 +1736,16 @@ NOTE_CASES = [
         "then shuffle. Put a creature token onto the battlefield.",
         "",
     ),
+    # One mana of each of your colors (Bloom Tender).
+    (
+        "Blossom Tender",
+        "Creature",
+        2,
+        "{T}: For each color among permanents you control, add one mana of "
+        "that color.",
+        "makes more mana as the game goes on, played as a 1-mana creature that "
+        "adds 1",
+    ),
     # Lands that enter tapped cost you no mana (Amulet of Vigor, Spelunking).
     (
         "Vigor",

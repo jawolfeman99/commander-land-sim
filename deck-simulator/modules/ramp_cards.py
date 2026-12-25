@@ -380,8 +380,13 @@ def tap_mana(text: str) -> TapMana:
         cost, colon, effect = line.partition(":")
         if not colon or "{t}" not in cost:
             continue
+        # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
+        # nets one mana, like any land. Not a Phyrexian one, paid with life.
+        is_filter = re.search(r"\{[0-9wubrgcsx](?:/[wubrg2])?\}", cost)
         # "For each" counts even with a cost: Cabal Coffers' {2} buys far
-        # more.
+        # more. "For each color among permanents you control, add one mana"
+        # only without one: Bloom Tender, not Tarnation Vista, whose {1} takes
+        # most of it back.
         # "For each", "equal to", "where X is": more mana as the board grows
         # (Gaea's Cradle, Nykthos, Selvala, Heart of the Wilds).
         grows = grows or bool(
@@ -389,9 +394,10 @@ def tap_mana(text: str) -> TapMana:
                 r"\badd [^.]*\b(?:for each|equal to|where x is)\b", effect
             )
         )
-        # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
-        # nets one mana, like any land. Not a Phyrexian one, paid with life.
-        if not re.search(r"\{[0-9wubrgcsx](?:/[wubrg2])?\}", cost):
+        if not is_filter:
+            grows = grows or bool(
+                re.search(r"\bfor each color among [^.]*, add\b", effect)
+            )
             made, first = cardtext.mana_made(effect), mana_needs(line)
             if made > most or (made == most and not first):
                 most, needs = made, first

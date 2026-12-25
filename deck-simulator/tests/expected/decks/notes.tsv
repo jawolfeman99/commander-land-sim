@@ -9,7 +9,7 @@ all_cards_finds	Planar Engineering	costs 4, played as a 3-mana spell that finds 
 all_cards_finds	Sakura-Tribe Scout	plays extra lands, which the sims don't, played as a plain spell
 all_cards_finds	Scapeshift	finds lands in a way the sims don't play, played as a plain spell
 atraxa_arena	Ajani, Mentor of Heroes	may find you an Aura, creature, or planeswalker card, which the sims don't play, played as a plain spell
-atraxa_arena	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
+atraxa_arena	Bloom Tender	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 atraxa_arena	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
 atraxa_arena	Nissa, Who Shakes the World	makes mana in a way the sims don't play, played as a plain spell
 atraxa_arena	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
@@ -120,7 +120,7 @@ bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-man
 bumble_moxfield_first_line	Twenty-Toed Toad	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Cloud of Faeries	makes mana by untapping lands, played as a plain spell
-bumbleflower	Faeburrow Elder	costs 3 and adds 1, played as a 2-mana rock that adds 1
+bumbleflower	Faeburrow Elder	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 bumbleflower	Frantic Search	makes mana by untapping lands, played as a plain spell
 bumbleflower	Gluntch, the Bestower	makes Treasure, played as card draw only
 bumbleflower	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
@@ -406,7 +406,7 @@ mechanics_sweep	The Enigma Jewel	makes mana in a way the sims don't play, played
 mechanics_sweep	The Weatherseed Treaty	costs 3, played as a 2-mana spell that finds a land
 mechanics_sweep	Tireless Tracker	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn
 mothman_sideboard	Biophagus	costs 2 and adds 1, played as a 1-mana creature that adds 1
-mothman_sideboard	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
+mothman_sideboard	Bloom Tender	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 mothman_sideboard	Danny Pink	costs 4, played as a 3-mana card that draws an extra card every turn
 mothman_sideboard	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 mothman_sideboard	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -552,7 +552,7 @@ top64_finds	Unexpected Assistance	costs 5, played as a 2-mana spell that draws t
 tovolar_flavor_name	Avengers Monitoring Station	makes spells cheaper, played as card draw only
 tovolar_flavor_name	Bear Umbra	makes mana by untapping lands, played as a plain spell
 tovolar_flavor_name	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
-tovolar_flavor_name	Bloom Tender	costs 2 and adds 1, played as a 1-mana creature that adds 1
+tovolar_flavor_name	Bloom Tender	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 tovolar_flavor_name	Cemetery Prowler	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, played as a plain spell
 tovolar_flavor_name	Duskwatch Recruiter	may find you a creature card, which the sims don't play, played as a plain spell

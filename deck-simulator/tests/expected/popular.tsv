@@ -203,7 +203,7 @@ Bloodline Bidding	spell	brings cards back from the graveyard, which the sims don
 Bloodsoaked Insight // Sanguine Morass	land tapped			BR
 Bloodstained Mire	land fetch			BR
 Bloodstone Cameo	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Bloom Tender	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
+Bloom Tender	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Blooming Marsh	land			BG
 Blossoming Sands	land tapped			WG
 Blue Mana Battery	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
@@ -633,7 +633,7 @@ Fabricate	spell	finds you an artifact card, which the sims don't play, played as
 Fabrication Foundry	spell	makes mana in a way the sims don't play, played as a plain spell		
 Faceless Haven	land			C
 Fact or Fiction	draw2	costs 4, played as a 2-mana spell that draws two		
-Faeburrow Elder	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Faeburrow Elder	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Faerie Conclave	land tapped			U
 Faerie Mastermind	engine				your opponents
 Fake Your Own Death	spell	makes Treasure, played as a plain spell		
