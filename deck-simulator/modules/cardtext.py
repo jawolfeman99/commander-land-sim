@@ -417,8 +417,24 @@ SPELLED_OUT = [
         r"nonland card, then put that card into your hand\b",
         "draw a card",
     ),
-    # "Draw half X cards" (Hydroid Krasis): X is yours to choose.
-    (r"\bdraw half x cards\b", "draw x cards"),
+    # "Draw half X cards" (Hydroid Krasis), or 2 to the power of X
+    # (Mathemagics): X is yours to choose.
+    (r"\bdraws? (?:half x|2\u02e3) cards\b", "draw x cards"),
+    # You're a player too: "Whenever a player casts a spell, that player may
+    # pay {2}. If the player does, they draw a card" (Unifying Theory).
+    (
+        r"(\bwhenever a player [^.\n]*?, )(?:that player|they) may pay "
+        r"((?:\{[^}]+\})+)\. if (?:the|that) player does, they draw\b",
+        r"\1you may pay \2. if you do, you draw",
+    ),
+    # Cards exiled face down are still yours to play, for IMPULSE (Three
+    # Wishes, Intet, the Dreamer).
+    (
+        r"\byou may look at (?:that card|those cards) for as long as "
+        r"(?:it remains|they remain) exiled\. (?=(?:until [^.,\n]*, )?you may "
+        r"play (?:that card|those cards)\b)",
+        "",
+    ),
     # Exerting happens each time it attacks (Watchful Naga, Anep).
     (
         r"\byou may exert ([^.\n]+?) as it attacks\. when you do,",
@@ -491,7 +507,9 @@ SPELLED_OUT = [
 # the top of your library"; Witch-king, Sky Scourge: "exile the top X cards of
 # your library, where X is their total power"), or something else it does first
 # (Daredevil, Man Without Fear: "If that card is a Hero card, Daredevil gets
-# +2/+1 until end of turn"). Not one you may play only if it's of a type
+# +2/+1 until end of turn"). Bruse Tarl's "otherwise, you may cast it" leaves
+# out only the lands, and Synth Eradicator's "if you don't, you may play that
+# card" is yours to choose. Not one you may play only if it's of a type
 # (Hidetsugu and Kairi).
 IMPULSE = re.compile(
     r"\bexile (?:the top (?:(?P<single>card)|(?P<count>that many|"
@@ -502,7 +520,9 @@ IMPULSE = re.compile(
     r"(?P<equal> equal to [^.]*))"
     r"(?: face down)?(?P<where>, where x is [^.]*)?\.\s*"
     r"(?P<choice>choose one(?: of them)?\.\s*)?"
-    r"(?:(?![^.]*\byou may\b)[^.]*\.\s*(?=you may\b|until\b))?"
+    r"(?:(?![^.]*\byou may\b)[^.]*\.\s*"
+    r"(?=you may\b|until\b|otherwise, you may\b)"
+    r"|you may [^.]*\.\s*(?=if you don't, you may\b))?"
     r"[^.]*?\byou may (?:look at and )?(?:play|cast) "
     r"(?:(?P<one>one of (?:them|those cards))|up to (?P<few>"
     + COUNT

@@ -182,7 +182,6 @@ Broadside Barrage	mentions card draw	It draws, then discards or puts back about 
 Browse	counts as drawing every turn, not tagged	
 Bruenor Battlehammer	mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Bruna, Light of Alabaster	tagged: puts cards into play	
-Bruse Tarl, Roving Rancher	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Brush Off	mentions free or cheaper spells	
 Budding Insurgent	mentions card draw	It draws once, by giving itself up, not each turn.
 Burlfist Oak	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -478,7 +477,6 @@ Fantastic Bounce	mentions card draw; mentions free or cheaper spells
 Farid, Enterprising Salvager	mentions card draw; tagged: draws again and again	
 Farm // Market	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Farrelite Priest	mentions mana	
-Fast // Furious	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Fasting	mentions card draw	
 Fate Unraveler	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Fate of the Sun-Cryst	mentions free or cheaper spells	
@@ -490,7 +488,6 @@ Fathom Seer	mentions card draw
 Fatigue	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Fblthp, Impossibly Lost	mentions card draw	
 Fear of Missing Out	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Feast of Succession	mentions card draw; tagged: draws again and again	
 Fecund Greenshell	counts as drawing every turn, not tagged	
 Felothar the Steadfast	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Feral Encounter	mentions playing cards from elsewhere	
@@ -538,7 +535,6 @@ Forget	mentions card draw
 Forgotten Creation	mentions card draw; tagged: draws again and again	
 Forgotten Lore	mentions a card put into your hand	
 Fork in the Road	mentions a card put into your hand; mentions a land search	
-Forth Eorlingas!	mentions card draw; tagged: draws again and again	It draws for one turn's combat damage, or once, like Hunter's Insight.
 Fortune's Favor	counts as card draw, not tagged	
 Foster	counts as drawing every turn, not tagged	
 Foulmire Knight // Profane Insight	mentions card draw	
@@ -561,7 +557,6 @@ Furtive Analyst	mentions card draw; tagged: draws again and again
 Furtive Courier	mentions card draw; tagged: draws again and again	
 Galadriel of Lothlórien	mentions a land put into play; tagged: ramp; tagged: puts cards into play	
 Galestrike	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Gallia of the Endless Dance	mentions card draw; tagged: draws again and again	
 Galvanic Relay	mentions card draw	
 Game Over	mentions free or cheaper spells	
 Gamma Grotesque	mentions card draw	
@@ -670,7 +665,6 @@ Honest Work	mentions mana; tagged: ramp	It takes over an opponent's creature, so
 Hoofprints of the Stag	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Horizon Chimera	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Horizon Stone	tagged: ramp	
-Horn of Plenty	mentions card draw; tagged: draws again and again	
 Hostile Investigator	mentions card draw; tagged: draws again and again	
 Howling Wolf	mentions a card put into your hand	
 Huddle Up	mentions card draw	
@@ -728,7 +722,6 @@ Insolent Neonate	mentions card draw	It draws once, by giving itself up, not each
 Inspired Sprite	mentions card draw; tagged: draws again and again	
 Inspired Tethermage	tagged: draws again and again	
 Instill Infection	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Intet, the Dreamer	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	
 Inti, Seneschal of the Sun	mentions card draw	
 Intimidation Campaign	mentions card draw; tagged: draws again and again	
 Into the Fire	mentions card draw	
@@ -738,7 +731,6 @@ Introduction to Prophecy	mentions card draw	Its one card only replaces itself; i
 Invasion of Amonkhet // Lazotep Convert	mentions card draw	
 Invasion of Dominaria // Serra Faithkeeper	mentions card draw	
 Invasion of Fiora // Marchesa, Resolute Monarch	tagged: draws again and again	
-Invasion of Kaldheim // Pyre of the World Tree	mentions card draw; mentions playing cards from elsewhere	
 Invasion of Kamigawa // Rooftop Saboteurs	tagged: draws again and again	
 Invasion of New Phyrexia // Teferi Akosa of Zhalfir	tagged: draws again and again	
 Invasion of Segovia // Caetus, Sea Tyrant of Segovia	tagged: makes something cheaper	
@@ -942,7 +934,6 @@ Master of the Feast	mentions card draw	Someone else draws the card, not you.
 Master the Way	mentions card draw	
 Master's Councillors	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Mathas, Fiend Seeker	mentions card draw; tagged: draws again and again	
-Mathemagics	mentions card draw	
 Matter Reshaper	mentions a card put into your hand; tagged: ramp	
 Maze Skullbomb	mentions card draw	
 Mazzy, Truesword Paladin	mentions playing cards from elsewhere	
@@ -1289,7 +1280,6 @@ Ribskiff	mentions card draw	Its one card only replaces itself; it's played for t
 Riddlesmith	mentions card draw; tagged: draws again and again	
 Rielle, the Everwise	mentions card draw; tagged: draws again and again	
 Ring of Ma'rûf	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
-Ring of Renewal	mentions card draw; tagged: draws again and again	
 Riptide Crab	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Riptide Survivor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Risen Reef	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
@@ -1303,7 +1293,6 @@ Roadside Blowout	mentions card draw; mentions free or cheaper spells
 Robber Fly	mentions card draw	
 Rod of Absorption	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	
 Roilmage's Trick	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Romantic Rendezvous	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Rona, Disciple of Gix	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Rona, Herald of Invasion // Rona, Tolarian Obliterator	mentions card draw; tagged: draws again and again; tagged: ramp; tagged: casts other players' cards	
 Rooftop Nuisance	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1328,7 +1317,6 @@ Rushing-Tide Zubera	mentions card draw	It draws only once it dies or leaves play
 Sacred Guide	mentions card draw	It draws once, by giving itself up, not each turn.
 Sage of the Falls	mentions card draw; tagged: draws again and again	
 Sage's Dousing	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Sage's Reverie	mentions card draw	
 Sakashima's Student	tagged: puts cards into play	
 Salt Vampire	mentions card draw	
 Salvage Drone	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1478,7 +1466,6 @@ Soulfire Eruption	mentions exiling cards you may play; mentions playing cards fr
 Soulfire Grand Master	mentions a card put into your hand	
 Spara's Adjudicators	mentions mana	
 Spark Rupture	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Spark of Creativity	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Spawnsire of Ulamog	mentions mana; mentions free or cheaper spells; tagged: ramp	
 Spell Queller	mentions free or cheaper spells	
 Spell Snuff	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1537,7 +1524,6 @@ Sultai Charm	mentions card draw	It draws two and discards one, as one choice of 
 Sultai Devotee	mentions mana	
 Summer Bloom	mentions playing cards from elsewhere; tagged: ramp	
 Summit Sentinel	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Summon: Kujata	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Summon: Leviathan	mentions card draw; tagged: draws again and again	
 Sun Titan	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Sunbeam Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -1562,14 +1548,12 @@ Swat Away	mentions free or cheaper spells
 Swift Warkite	tagged: puts cards into play	
 Swindler's Scheme	mentions free or cheaper spells	
 Sword-Point Diplomacy	mentions a card put into your hand	
-Swordsman's Steel	mentions card draw	
 Swordsman, Sharp Scoundrel	tagged: draws again and again	
 Sycorax Commander	mentions card draw	
 Sygg's Command	mentions card draw	
 Symbiote Spider-Man	mentions a card put into your hand	
 Symbol of Unsummoning	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Synchronized Eviction	mentions free or cheaper spells	
-Synth Eradicator	mentions exiling cards you may play; mentions playing cards from elsewhere	
 T'Pring, Never Parted	mentions card draw	
 Taigam, Sidisi's Hand	counts as drawing every turn, not tagged	
 Tainted Well	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1655,7 +1639,6 @@ Thousand-Faced Shadow	tagged: puts cards into play
 Thran Temporal Gateway	tagged: puts cards into play	
 Three Steps Ahead	mentions card draw	It draws two and discards one, as one choice of several: one card ahead at most, and not each time.
 Three Tree Mascot	mentions mana	
-Three Wishes	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Thrill-Kill Disciple	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Throat Slitter	tagged: puts cards into play	
 Thunderblade Charge	mentions free or cheaper spells; mentions playing cards from elsewhere	
@@ -1721,7 +1704,6 @@ Uneasy Partings	mentions free or cheaper spells
 Unesh, Criosphinx Sovereign	counts as drawing every turn, not tagged	
 Unfulfilled Desires	mentions card draw; tagged: draws again and again	
 Unhinge	mentions card draw	
-Unifying Theory	mentions card draw; tagged: draws again and again	
 Union of the Third Path	mentions card draw	
 Unite the Coalition	mentions card draw	The draw is one of its choices, and it's played for the others.
 Unlucky Witness	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.

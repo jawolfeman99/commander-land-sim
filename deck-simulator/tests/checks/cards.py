@@ -1200,6 +1200,98 @@ CARD_CASES = [
         "card. X can't be 0.",
         "spell",
     ),
+    # Card draw in words the sorter didn't know: Bruse Tarl, Synth Eradicator,
+    # Three Wishes, Unifying Theory, Ring of Renewal, Mathemagics, Feast of
+    # Succession and Swordsman's Steel were plain spells.
+    (
+        "Roving Fox",
+        "Creature \u2014 Fox",
+        4,
+        "Whenever this creature attacks, exile the top card of your "
+        "library. If it's a land card, create a 2/2 white Ox creature "
+        "token. Otherwise, you may cast it until the end of your next turn.",
+        "engine",
+    ),
+    (
+        "Synth",
+        "Creature \u2014 Fox",
+        3,
+        "Whenever this creature attacks, exile the top card of your "
+        "library. You may get {E}{E}. If you don't, you may play that card "
+        "this turn.",
+        "engine",
+    ),
+    (
+        "Wishes",
+        "Instant",
+        3,
+        "Exile the top three cards of your library face down. You may look "
+        "at those cards for as long as they remain exiled. Until your next "
+        "turn, you may play those cards.",
+        "draw3",
+    ),
+    (
+        "Theory",
+        "Enchantment",
+        2,
+        "Whenever a player casts a spell, that player may pay {2}. If the "
+        "player does, they draw a card.",
+        "engine",
+    ),
+    (
+        "Renewal",
+        "Artifact",
+        5,
+        "{5}, {T}: Discard a card at random, then draw two cards.",
+        "engine",
+    ),
+    (
+        "Swap",
+        "Artifact",
+        5,
+        "{5}, {T}: Discard a card at random, then draw a card.",
+        "spell",
+    ),
+    (
+        "Powers",
+        "Sorcery",
+        5,
+        "Target player draws 2\u02e3 cards.",
+        "draw3",
+    ),
+    (
+        "Crowning",
+        "Sorcery",
+        6,
+        "All creatures get -4/-4 until end of turn. You become the monarch.",
+        "engine",
+    ),
+    (
+        "Crowning Fight",
+        "Sorcery",
+        3,
+        "Target creature you control fights target creature an opponent "
+        "controls. When the creature an opponent controls dies this turn, "
+        "if you control your commander, you become the monarch.",
+        "spell",
+    ),
+    (
+        "Steel",
+        "Artifact \u2014 Equipment",
+        4,
+        "When this Equipment enters, draw a card for each Equipment you "
+        "control.\nEquip {3}",
+        "draw3",
+    ),
+    # Observed Stasis counts an opponent's creatures.
+    (
+        "Stasis",
+        "Enchantment \u2014 Aura",
+        4,
+        "When this Aura enters, draw a card for each tapped creature its "
+        "controller controls.",
+        "spell",
+    ),
     # A cheap permanent that draws as it enters is a cantrip (Kenrith's
     # Transformation, Spreading Seas).
     (

@@ -137,12 +137,13 @@ def net_draw(words: str, drawn: int | None, discarded: int | None) -> str:
 
 
 def paid_draw(words: str, drawn: int | None, discarded: int | None) -> str:
-    """Rewrites a discard you may make for more cards as the cards it draws.
+    """Rewrites a discard that gets you more cards as the cards it draws.
 
-    "Discard a card. If you do, draw two cards" (Bitter Reunion) becomes "draw
-    2 cards", as if the discard were part of the cost (Thrill of Possibility):
-    the sims have no card worth less than a draw. Trading one card for one is
-    returned as written.
+    "Discard a card. If you do, draw two cards" (Bitter Reunion) becomes
+    "draw 2 cards", and so does "discard a card at random, then draw two
+    cards" (Ring of Renewal), as if the discard were part of the cost (Thrill
+    of Possibility): the sims have no card worth less than a draw. Trading one
+    card for one is returned as written.
 
     Args:
         words: The matched text.
@@ -254,10 +255,12 @@ CHAPTER = re.compile(r"^([ivx]+(?:, [ivx]+)*) \u2014(?![^\n]*\bthe monarch\b)")
 ON_CONDITION = re.compile(r"\b(?:if|when|whenever)\b(?! you do\b)")
 
 
-# As many as you have of something, counted like "draw X cards".
+# As many as you have of something, counted like "draw X cards". Not as many as
+# the creature you've stopped has beside it (Observed Stasis): the sims play
+# without opponents.
 DRAWS_FOR_EACH = re.compile(
     r"\bdraws? (?:cards (?:and (?:loses?|gains?) life )?equal to"
-    r"|a card for each)"
+    r"|a card for each(?![^.\n]*\bits controller controls\b))"
 )
 # How many that counts as.
 MANY = 3
@@ -412,8 +415,8 @@ def draw_text(text: str) -> str:
     # A discard that pays for more cards. "Discard a card or sacrifice a land.
     # If you do, draw two cards" (Highway Robbery) is one too.
     text = re.sub(
-        rf"\bdiscard ({cardtext.COUNT}) cards?(?: or [^.\n]*)?\. "
-        rf"if you do, (?:you )?draw ({cardtext.COUNT}) cards?",
+        rf"\bdiscard ({cardtext.COUNT}) cards?(?: at random| or [^.\n]*)?"
+        rf"(?:\. if you do, (?:you )?|, then )draw ({cardtext.COUNT}) cards?",
         lambda m: paid_draw(
             m.group(0), cardtext.number(m.group(2)), cardtext.number(m.group(1))
         ),
@@ -489,6 +492,16 @@ def draw_text(text: str) -> str:
     )
 
 
+# A spell that makes you the monarch (Feast of Succession) draws every turn.
+# Not one that waits for "the creature an opponent controls" to die (Fight for
+# the Throne).
+CROWNS_YOU = re.compile(
+    r"(?:^|(?<=\. ))(?![^.\n]*\bopponent controls\b)[^.\n]*"
+    r"\byou become the monarch\. at the beginning of your end step, draw\b",
+    re.M,
+)
+
+
 # What a permanent does as it arrives: when it enters, when you cast it
 # (Kozilek, Butcher of Truth), when you unlock its door (Painter's Studio, a
 # Room, whose first one unlocks as you cast it) or when it exploits a creature,
@@ -542,6 +555,10 @@ def sort_draw(
         # A draw inside quotes is an ability the spell hands to a creature for
         # a turn (Unnatural Moonrise), not a draw from casting it.
         text = re.sub(r'"[^"]*"', "", text)
+        if CROWNS_YOU.search(text):
+            return dict(
+                result, kind="engine", why="makes you the monarch, who draws"
+            )
         # A draw that hangs on a flip or a roll counts as what it comes to on
         # average, in whole cards: Fiery Gambit's nine cards, one time in
         # eight, are about one.
@@ -619,7 +636,12 @@ def sort_draw(
         # stays around (Demonic Lore, Greed's Gambit), and so is a Saga.
         drawn = max(
             (
-                max(cards_drawn(ability), cards_kept(ability))
+                max(
+                    cards_drawn(ability),
+                    cards_kept(ability),
+                    # Swordsman's Steel, like Collective Unconscious.
+                    MANY if DRAWS_FOR_EACH.search(ability) else 0,
+                )
                 for ability in entering
             ),
             default=0,
