@@ -99,7 +99,6 @@ Aven Heartstabber	mentions card draw
 Avenge	mentions free or cheaper spells	
 Avengers Disassembled	mentions a land put into play	
 Avenging Druid	tagged: ramp	
-Awaken the Woods	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
 Awakening	tagged: ramp	
 Axiom Engraver	mentions card draw; tagged: draws again and again	
 Azra Bladeseeker	mentions card draw	
@@ -1459,7 +1458,6 @@ Sarinth Steelseeker	counts as card draw, not tagged
 Sarkhan the Mad	counts as drawing every turn, not tagged	
 Sasaya, Orochi Ascendant // Sasaya's Essence	tagged: ramp	
 Satoru Umezawa	counts as drawing every turn, not tagged	
-Saurian Explorer	mentions mana; tagged: ramp	
 Sauron, the Dark Lord	mentions card draw; tagged: draws again and again	
 Savage Gorilla	mentions card draw	
 Savage Stomp	mentions free or cheaper spells	
@@ -1621,7 +1619,6 @@ Spring-Leaf Avenger	tagged: puts cards into play
 Squall, SeeD Mercenary	tagged: ramp	
 Squee's Revenge	mentions card draw	
 Stadium Tidalmage	mentions card draw; tagged: draws again and again	
-Staff of Titania	tagged: ramp	
 Stall for Time	mentions card draw	
 Stalwarts of Osgiliath	mentions card draw	
 Standing Stones	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1884,7 +1881,6 @@ Vaultguard Trooper	mentions card draw; tagged: draws again and again
 Vendilion Clique	mentions card draw	
 Vengeful Possession	mentions card draw	
 Venom's Hunger	mentions free or cheaper spells	
-Verdant Kraken	tagged: ramp	It costs 7: a land then is too late to be ramp.
 Veronica, Dissident Scribe	mentions card draw; tagged: draws again and again	
 Vessel of Paramnesia	mentions card draw	
 Veteran Explorer	mentions a land put into play; tagged: ramp	

@@ -923,6 +923,9 @@ def _land_mana(text: str) -> str:
         return "plays extra lands, which the sims don't"
     if re.search(r"\bcreate (?:a|an|one|two|\w+) lander tokens?", text):
         return "makes Lander tokens (a land later)"
+    # Overlord of the Hauntwoods' Everywhere, Jyoti's Forest Dryads.
+    if re.search(r"\bcreates? [^.\n]*\bland (?:creature )?tokens?\b", text):
+        return "makes land tokens"
     # Amulet of Vigor, Spelunking. Lands that enter tapped cost their mana that
     # turn in the sims.
     if re.search(

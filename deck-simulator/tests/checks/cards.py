@@ -1667,6 +1667,16 @@ NOTE_CASES = [
         "cost, it enters with five time counters.)",
         "can be cast for 2 mana (impending), which the sims don't play",
     ),
+    # Overlord of the Hauntwoods, which is ramp too.
+    (
+        "Haunt",
+        "Enchantment Creature \u2014 Avatar Horror",
+        5,
+        "Impending 4\u2014{1}{G}{G}\nWhenever this permanent enters or "
+        "attacks, create a tapped colorless land token named Everywhere that "
+        "is every basic land type.",
+        "makes land tokens, and can be cast for 3 mana (impending), played",
+    ),
     # Anticausal Vestige: what else it does, and its lower price.
     (
         "Vestige",
