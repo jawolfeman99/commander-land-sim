@@ -366,6 +366,14 @@ def draw_text(text: str) -> str:
         ),
         text,
     )
+    # An Aura that draws for a creature's controller goes on your own (Super
+    # Intelligence, Righteous Authority).
+    text = re.sub(
+        r"\b(at the beginning of) the (upkeep|draw step) of enchanted "
+        r"\w+'s controller, that player draws\b",
+        r"\1 your \2, you draw",
+        text,
+    )
     # A Commander deck has one copy, so "draw cards equal to the number of
     # cards named Frantic Inventory in your graveyard" draws none.
     text = re.sub(

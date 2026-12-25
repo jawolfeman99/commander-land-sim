@@ -273,6 +273,15 @@ CARD_CASES = [
         "library in a random order.",
         "engine",
     ),
+    # An Aura that draws for its creature's controller goes on your own.
+    (
+        "Super Wits",
+        "Enchantment \u2014 Aura",
+        1,
+        "Enchant creature\nAt the beginning of the upkeep of enchanted "
+        "creature's controller, that player draws a card.",
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
