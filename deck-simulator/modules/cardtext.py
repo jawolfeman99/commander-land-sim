@@ -279,6 +279,23 @@ def text_of(card: Card) -> str:
     return spell_out(text.lower())
 
 
+def as_printed(words: str, card: Card) -> str:
+    """Returns words from a card's text with the capitals it has on the card.
+
+    text_of is in lowercase, but a note quotes "if you control a Dragon".
+
+    Args:
+        words: Some words of text_of.
+        card: The card.
+
+    Returns:
+        The same words if they aren't on the card as they stand.
+    """
+    text = playable_face(card)["oracle_text"]
+    found = re.search(re.escape(words), text, re.I)
+    return words[0] + found[0][1:] if words and found else words
+
+
 # Keyword actions whose card draw is only in their reminder text, which
 # text_of drops: say it out loud so the draw rules see it. A Clue (Tireless
 # Tracker's investigate) is a card for {2}; the monarch draws each end step.

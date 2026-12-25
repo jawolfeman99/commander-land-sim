@@ -655,7 +655,8 @@ def _land_note(card: Card) -> Note:
         return Note("land that makes more mana as the game goes on", "1 mana")
     if waits_for := ramp_cards.mana_waits_for(text):
         return Note(
-            f"land that makes mana, but only {waits_for}",
+            "land that makes mana, but only "
+            + cardtext.as_printed(waits_for, card),
             "1 mana from the start",
             too_cheap=True,
         )
@@ -714,7 +715,11 @@ def _ramp_note(card: Card, kind: str) -> Note:
         return Note()
     return Note(
         f"costs {cost} and adds {adds}"
-        + (f", but only {mana.needs}" if mana.needs else ""),
+        + (
+            f", but only {cardtext.as_printed(mana.needs, card)}"
+            if mana.needs
+            else ""
+        ),
         sim_card.played_as,
         too_cheap=cost >= sim_card.cost and adds <= sim_card.adds,
     )

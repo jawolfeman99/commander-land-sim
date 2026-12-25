@@ -277,6 +277,17 @@ def recommended(rows: sim_rows.Rows) -> Plan | None:
     return best if _worth_making(details, best) else None
 
 
+def as_good(details: Details, best: Plan) -> list[Plan]:
+    """Returns the other plans that work about as well as the best one."""
+    return [
+        each
+        for each in details["plans"]
+        if each is not best
+        and _worth_making(details, each)
+        and each["shortfall"] - best["shortfall"] < details["worth"]
+    ]
+
+
 def lands_changed(steps: list[card_changes.Step]) -> int:
     """Counts the lands a plan adds, or cuts (below 0)."""
     return sum(
@@ -287,15 +298,28 @@ def lands_changed(steps: list[card_changes.Step]) -> int:
 
 
 def other_way(rows: sim_rows.Rows, lands: int) -> str:
-    """Says why the plan moves your land count the other way, or "".
+    """Says why a plan moves your land count the other way, or "".
 
     Args:
         rows: Each sim's row; without the plan's, there's nothing to say.
         lands: How many lands another answer adds, or cuts (below 0).
     """
-    best = recommended(rows)
-    change = lands_changed(best["steps"]) if best else 0
+    best, details = recommended(rows), QUESTION.details_in(rows)
+    if not best or not details:
+        return ""
+    change = lands_changed(best["steps"])
     if change * lands >= 0:
+        # Tiamat's deck was told to try 41 lands instead of 38, and that a
+        # plan with two fewer works about as well.
+        if any(
+            lands_changed(other["steps"]) * lands < 0
+            for other in as_good(details, best)
+        ):
+            return (
+                " Some of the other changes listed under the plan "
+                f"{'cut' if lands > 0 else 'add'} lands instead: they go by "
+                "your vital signs, and this by the mana you spend."
+            )
         return ""
     return (
         f" The plan {'adds' if change > 0 else 'cuts'} lands instead: it goes "
@@ -348,14 +372,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
         ("Benchmark deck", benchmark),
     ]
     parts.append(page_shell.sim_table(sim_tables.signs(decks, benchmark)))
-    others = [
-        each
-        for each in details["plans"]
-        if each is not best
-        and _worth_making(details, each)
-        and each["shortfall"] - best["shortfall"] < details["worth"]
-    ]
-    if others:
+    if others := as_good(details, best):
         parts += [
             '<p class="note">Other changes that work about as well: '
             + "; ".join(

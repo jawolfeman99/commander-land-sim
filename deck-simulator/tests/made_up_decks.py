@@ -410,6 +410,12 @@ def land_advice(deck: Checked) -> list[str]:
     planned = plan.QUESTION.details_in(rows)
     if not details or not planned:
         return []
+    listed = any(
+        plan.lands_changed(other["steps"]) * (int(tried[1]) - int(tried[2])) < 0
+        for other in plan.as_good(planned, best)
+    )
+    if listed and "the plan" not in sweep["text"].lower():
+        return [f"{tried[0]!r}, but another plan listed does the opposite"]
     signs = health.compare(
         [planned["yours"], details["by_lands"][details["best"]]],
         planned["standard"],

@@ -1308,6 +1308,16 @@ NOTE_CASES = [
         "costs 0 and adds 1, but only if you control legendary creatures or "
         "planeswalkers, played as a 2-mana rock",
     ),
+    # Mox Jasper's note said "if you control a dragon".
+    (
+        "Mox Scale",
+        "Artifact",
+        0,
+        "{T}: Add one mana of any color. Activate only if you control a "
+        "Dragon.",
+        "costs 0 and adds 1, but only if you control a Dragon, played as a "
+        "2-mana rock",
+    ),
     # Frantic Search, which gives back the mana it costs.
     (
         "Hurried Search",
@@ -2490,7 +2500,7 @@ def check_made_up_cards() -> int:
         if (taps.most, taps.needs) != (most, needs):
             results.fail(f"makes {taps}, not {most} {needs!r}: {text!r}")
         said = notes.not_modeled(card, "rock")
-        if needs not in said.text:
+        if needs.lower() not in said.text.lower():
             results.fail(f"it needs {needs!r}, not said: {said.text!r}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
@@ -3795,7 +3805,25 @@ def check_explain() -> int:
         ]
         if missing:
             results.fail(f"{name!r}: no line starting {missing}")
-    return results.finish(len(EXPLAIN_CASES))
+    # Bloomvine Regent's Omen was called "its Adventure spell".
+    for layout, type_line, called in (
+        ("adventure", "Sorcery \u2014 Omen", "Omen"),
+        ("adventure", "Sorcery \u2014 Adventure", "Adventure"),
+        ("prepare", "Sorcery", "prepared"),
+    ):
+        halves = [
+            support.made_up_card(
+                "Regent", "Creature", 5, "This creature enters prepared."
+            ),
+            support.made_up_card("Claim", type_line, 3, "Draw two cards."),
+        ]
+        whole = support.made_up_card("Regent // Claim", "Creature", 5, "")
+        why = cardsort.classify_card(
+            whole | {"layout": layout, "faces": halves}
+        )["why"]
+        if not why.startswith(f"its {called} spell: "):
+            results.fail(f"a {called} spell: sorted as {why!r}")
+    return results.finish(len(EXPLAIN_CASES) + 3)
 
 
 def check_misreads() -> int:

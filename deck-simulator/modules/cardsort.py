@@ -63,7 +63,8 @@ def two_halves(card: Card) -> cardtext.Sorted:
     spell = classify_card(spell_half)
     if spell["kind"] == "spell":
         return creature
-    how = "Adventure" if card["layout"] == "adventure" else "prepared"
+    # "Sorcery \u2014 Adventure" or "\u2014 Omen"; a prepare card's has neither.
+    how = spell_half["type_line"].partition(" \u2014 ")[2] or "prepared"
     return dict(spell, why=f"its {how} spell: {spell['why']}")
 
 

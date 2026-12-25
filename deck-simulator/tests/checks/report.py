@@ -1778,6 +1778,17 @@ def _land_clash() -> list[tuple[str, bool]]:
         said[cut] = questions.QUESTIONS["land-sweep"].verdict_in(
             {row["folder"]: row for row in rows}
         )
+    # Tiamat's was told to try 41 instead of 38, and that a plan with two fewer
+    # works about as well.
+    first = planned["details"]["plans"][0]
+    fewer = first | {
+        "steps": [{"cut": {"what": "land"}, "add": "draw2", "count": 2}]
+    }
+    planned["details"]["plans"] = [first, fewer]
+    listed = questions.QUESTIONS["land-sweep"].verdict_in(
+        {row["folder"]: row for row in rows}
+    )
+    assert listed is not None
     # A deck of 37 lands was told "don't go lower", beside a plan that cut two.
     enough = details | {"best": 34}
     rows = [plan_row(0.3), sim_row("land-sweep", enough)]
@@ -1796,6 +1807,10 @@ def _land_clash() -> list[tuple[str, bool]]:
             said["land"] is not None
             and said["land"]["title"].startswith("Try 37 lands")
             and "The plan cuts lands instead" in said["land"]["text"],
+        ),
+        (
+            f"another plan listed that cuts some is too: {listed['text']}",
+            "other changes listed under the plan cut lands" in listed["text"],
         ),
         (
             "one that adds them too isn't",
