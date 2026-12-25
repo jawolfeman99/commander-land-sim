@@ -235,16 +235,39 @@ def _stuck(
     )
 
 
+def _planned(rows: sim_rows.Rows, cuts_only: bool = False) -> str:
+    """Says how the plan moves your land count for another sign, or "".
+
+    Args:
+        rows: Each sim's row; without the plan's, there's nothing to say.
+        cuts_only: Whether only a plan that cuts lands needs saying.
+    """
+    best = plan.recommended(rows)
+    change = plan.lands_changed(best["steps"]) if best else 0
+    if not best or not change or (cuts_only and change > 0):
+        return ""
+    stuck = health.sign_for("stuck_t4")
+    return (
+        f" The plan {'adds' if change > 0 else 'cuts'} "
+        f"{wording.plural(abs(change), 'land')} to help another vital sign: "
+        f"you'd then be stuck on 2 lands on turn 4 in "
+        f"{health.show(stuck, best['result'][stuck.key])} of games."
+    )
+
+
 def _room(details: Details, rows: sim_rows.Rows) -> str:
     """Says how many lands could go for something else, or why none can.
 
     A deck was told it could spare "a land or two" when one fewer got it stuck
-    on 2 lands more often than is healthy.
+    on 2 lands more often than is healthy. A plan that moves the land count was
+    played with what it adds, so what it does is said instead.
 
     Args:
         details: Your deck by land count.
         rows: Each sim's row.
     """
+    if planned := _planned(rows):
+        return planned
     lands = details["lands"]
     one_fewer, two_fewer = (
         _stuck(details, rows, lands - fewer) for fewer in (1, 2)
@@ -305,7 +328,8 @@ def _too_few(
         "You get stuck on 2 lands more than the benchmark deck",
         f"{stuck.says()} Benchmark deck: {stuck.show(stuck.benchmark)}. With "
         f"{wording.plural(enough - lands, 'more land')} ({enough}) it's "
-        f"{stuck.show(by_lands[enough]['stuck_t4'])}. {mana}{given_up}",
+        f"{stuck.show(by_lands[enough]['stuck_t4'])}. {mana}{given_up}"
+        + _planned(rows, cuts_only=True),
     )
 
 

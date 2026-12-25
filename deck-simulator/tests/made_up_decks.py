@@ -395,9 +395,14 @@ def land_advice(deck: Checked) -> list[str]:
     tried = sweep and re.match(
         r"Try (\d+) lands instead of (\d+)", sweep["title"]
     )
-    if not best or not sweep or not tried:
+    if not best or not sweep:
         return []
     change = plan.lands_changed(best["steps"])
+    if not tried:
+        against = change < 0 or "room to swap" in sweep["text"]
+        if change and against and "The plan" not in sweep["text"]:
+            return [f"{sweep['title']!r}, but the plan's lands: {change:+}"]
+        return []
     clash = change * (int(tried[1]) - int(tried[2])) < 0
     if clash and "The plan" not in sweep["text"]:
         return [f"{tried[0]!r}, but the plan changes lands by {change:+}"]

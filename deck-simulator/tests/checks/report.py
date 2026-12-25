@@ -1693,7 +1693,19 @@ def _land_clash() -> list[tuple[str, bool]]:
         said[cut] = questions.QUESTIONS["land-sweep"].verdict_in(
             {row["folder"]: row for row in rows}
         )
+    # A deck of 37 lands was told "don't go lower", beside a plan that cut two.
+    enough = details | {"best": 34}
+    rows = [plan_row(0.3), sim_row("land-sweep", enough)]
+    works = questions.QUESTIONS["land-sweep"].verdict_in(
+        {row["folder"]: row for row in rows}
+    )
+    assert works is not None
     return [
+        (
+            f"a plan that cuts lands is named: {works['text']}",
+            "The plan cuts 2 lands to help another" in works["text"]
+            and "Don't go lower" not in works["text"],
+        ),
         (
             "a plan that cuts lands is named beside advice to add some",
             said["land"] is not None
