@@ -954,10 +954,13 @@ FINDS_LANDS = "finds lands in a way the sims don't play"
 # A land named first and put into play after: "Reveal cards ... until you
 # reveal a land card. Put that card onto the battlefield tapped" (The
 # Regalia), "If it's a land card, you may put it onto the battlefield"
-# (Thrasios, Triton Hero).
+# (Thrasios, Triton Hero). "Puts all land cards revealed this way onto the
+# battlefield" (Clear the Land) is everyone, you included.
 LAND_THEN_PLAYED = re.compile(
     r"\b(?:reveal|exile)s? an? (?:basic )?land card\. "
-    r"(?:you may )?put (?:that card|it) onto the battlefield"
+    r"(?:if you do, )?(?:you may )?put (?:that card|it) onto the battlefield"
+    r"|\beach player reveals [^.]*\bputs all land cards revealed this way onto "
+    r"the battlefield"
     r"|\bif (?:it's|that card is) an? (?:basic )?land(?: card)?, "
     r"(?:you may )?put (?:it|that card) onto the battlefield"
 )
@@ -976,10 +979,12 @@ def _land_mana(text: str) -> str:
     # Lands found some other way: Sword of the Animist on each attack,
     # Knight of the White Orchid when behind. Land ramp the sims play already
     # (Rampant Growth) was sorted as such before this. Sword of Hearth and Home
-    # finds one, then says "Put both cards onto the battlefield".
+    # finds one, then says "Put both cards onto the battlefield"; Elemental
+    # Teachings has an opponent choose first.
     if re.search(
         rf"search your library for [^.\n]*{LAND_CARD.pattern}"
-        r"(?:[^.\n]*\. put\b)?[^.\n]*onto the battlefield",
+        r"(?:[^.\n]*\.(?: an opponent chooses [^.\n]*\.)? put\b)?"
+        r"[^.\n]*onto the battlefield",
         text,
     ):
         return FINDS_LANDS
@@ -1131,6 +1136,8 @@ def _other_mana(text: str) -> str:
         + r" )?(?:mana\b|\{)|an amount of|an additional"
         # Avatar Roku's "add six {R}"; Sakiko's "add that much {G}".
         r"|(?:twice )?that much (?:mana\b|\{))"
+        # Your creatures tap for mana too: Ashaya, Life and Limb.
+        r"|\bare (?:[^.\n]* )?forest lands in addition to\b"
         # Doubling Cube.
         r"|\bdouble the amount of [^.\n]*\bmana\b"
         # Nyxbloom Ancient: "it produces three times as much of that mana

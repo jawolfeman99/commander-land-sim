@@ -1822,6 +1822,47 @@ NOTE_CASES = [
         "land that finds another land for mana, played as a land that doesn't "
         "fetch",
     ),
+    # More ways to put lands from your library into play: "if you do" (Avenging
+    # Druid), everyone's top cards (Clear the Land), and an opponent choosing
+    # one first (Elemental Teachings).
+    (
+        "Angry Druid",
+        "Creature",
+        3,
+        "Whenever this creature deals damage to an opponent, you may reveal "
+        "cards from the top of your library until you reveal a land card. If "
+        "you do, put that card onto the battlefield and put all other cards "
+        "revealed this way into your graveyard.",
+        "finds lands in a way the sims don't play",
+    ),
+    (
+        "Clear the Field",
+        "Sorcery",
+        3,
+        "Each player reveals the top five cards of their library, puts all "
+        "land cards revealed this way onto the battlefield tapped, and exiles "
+        "the rest.",
+        "finds lands in a way the sims don't play",
+    ),
+    (
+        "Four Teachings",
+        "Instant",
+        5,
+        "Search your library for up to four land cards with different names "
+        "and reveal them. An opponent chooses two of those cards. Put the "
+        "chosen cards into your graveyard and the rest onto the battlefield "
+        "tapped, then shuffle.",
+        "finds lands in a way the sims don't play",
+    ),
+    # Creatures that are Forests tap for mana (Ashaya, Life and Limb).
+    (
+        "Soul of the Woods",
+        "Creature",
+        5,
+        "Nontoken creatures you control are Forest lands in addition to their "
+        "other types.",
+        "makes mana in a way the sims don't play",
+    ),
     # Lands that enter tapped cost you no mana (Amulet of Vigor, Spelunking).
     (
         "Vigor",
