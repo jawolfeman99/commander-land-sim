@@ -928,7 +928,6 @@ Illegitimate Business	land tapped			BG
 Immersturm Skullcairn	land tapped			B
 Imoti, Celebrant of Bounty	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 Implements of Sacrifice	spell	makes mana in a way the sims don't play, played as a plain spell		
-Imprisoned in the Moon	spell	makes mana in a way the sims don't play, played as a plain spell		
 Improvisation Capstone	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Incubation Druid	dork	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1		
 Indatha Crystal	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -2253,7 +2252,7 @@ Volrath's Stronghold	land			C
 Vorel of the Hull Clade	spell		commander	
 Vorinclex, Monstrous Raider	spell		commander	
 Vraska Joins Up	engine				combat
-Vraska, Betrayal's Sting	engine	makes mana in a way the sims don't play, and costs 5, and takes 2 life for part of its cost, played as a 3-mana card that draws an extra card every turn		
+Vraska, Betrayal's Sting	engine	costs 5, and takes 2 life for part of its cost, played as a 3-mana card that draws an extra card every turn		
 Vraska, Soul of Stone	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Vulcan	land tapped			WU
 Vulshok Factory	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		

@@ -655,6 +655,26 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Minimus Containment turns what's usually an opponent's into a Treasure;
+    # Drain Power's mana is yours.
+    (
+        "Containment",
+        "Enchantment \u2014 Aura",
+        3,
+        "Enchant nonland permanent\nEnchanted permanent is a Treasure "
+        'artifact with "{T}, Sacrifice this artifact: Add one mana of any '
+        'color," and it loses all other abilities.',
+        "",
+    ),
+    (
+        "Drain",
+        "Sorcery",
+        2,
+        "Target player activates a mana ability of each land they control. "
+        "Then that player loses all unspent mana and you add the mana lost "
+        "this way.",
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
     # Underworld Breach, Snapcaster Mage, Goblin Welder and Wheel of Fortune
     # had no note; Wheel and Deal's opponents throw away their hands, not you.
     (

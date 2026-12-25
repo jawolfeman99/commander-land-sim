@@ -750,6 +750,7 @@ Hold for Questioning	mentions card draw
 Hold for Ransom	mentions card draw	
 Hollowhead Sliver	mentions card draw; tagged: draws again and again	
 Homunculus Horde	mentions card draw	
+Honest Work	mentions mana; tagged: ramp	It takes over an opponent's creature, so the mana is theirs.
 Hoofprints of the Stag	mentions card draw	
 Horizon Chimera	mentions card draw	
 Horizon Seeker	mentions a land search	
@@ -799,6 +800,7 @@ Implement of Improvement	mentions card draw
 Implement of Malice	mentions card draw	
 Implode	mentions card draw	
 Impossible Inferno	mentions card draw	
+Imprisoned in the Moon	mentions mana; tagged: ramp	It's removal: the mana goes to whoever has the permanent, seldom you.
 Improbable Alliance	mentions card draw; tagged: draws again and again	
 In Bolas's Clutches	tagged: ramp	
 In Too Deep	mentions card draw	
@@ -1104,6 +1106,7 @@ Mindmoil	counts as drawing every turn, not tagged
 Mindreaver	mentions exiling cards you may play	
 Mindspring Merfolk	counts as drawing every turn, not tagged	
 Mindwrack Liege	tagged: puts cards into play	
+Minimus Containment	mentions mana; mentions Treasure	It's removal: the Treasure is whoever's permanent it was, seldom yours.
 Mirrodin Besieged	mentions card draw; tagged: draws again and again	
 Mirrorform	tagged: ramp	
 Mischievous Mystic	mentions card draw	

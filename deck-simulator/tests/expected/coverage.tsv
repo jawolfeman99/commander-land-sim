@@ -548,7 +548,7 @@ Lembas	cantrip	costs 2, played as a 1-mana spell that draws a card
 Ley Weaver	spell	makes mana by untapping lands, played as a plain spell	partner with Lore Weaver	
 Liliana's Contract	draw3	costs 5, played as a 4-mana spell that draws three		
 Lindblum, Industrial Regency // Mage Siege	land tapped			R
-Lithoform Blight	cantrip	makes mana in a way the sims don't play, and costs 2, played as a 1-mana spell that draws a card		
+Lithoform Blight	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Livaan, Cultist of Tiamat	spell		commander chooses background	
 Live Long and Prosper	draw3	costs 7, played as a 4-mana spell that draws three			how many it counts ("cards equal to the number of cards in your hand")
 Llanowar Tribe	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		

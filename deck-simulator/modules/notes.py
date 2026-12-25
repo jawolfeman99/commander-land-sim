@@ -834,8 +834,18 @@ def _graveyard(text: str) -> str:
     return ""
 
 
+# "Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all
+# other card types and abilities" (Imprisoned in the Moon): it's removal, and
+# the mana goes to whoever has the permanent, seldom you.
+TAKES_ABILITIES = re.compile(
+    r"^.*\b(?:enchanted|target) [^\n]*\bloses all\b[^.\n]*\babilities\b.*$",
+    re.M,
+)
+
+
 def _other_mana(text: str) -> str:
     """Names any other mana a card makes that the sims don't play."""
+    text = TAKES_ABILITIES.sub("", text)
     # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
     # Guide from your hand) or a trigger (Carpet of Flowers). Not a filter
     # or a land that taps for another color: no more mana than before.
