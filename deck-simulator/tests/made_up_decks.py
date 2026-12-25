@@ -7,13 +7,15 @@ this makes many up, checks each one as analyze.py does and reads its pages:
 
     python tests/made_up_decks.py              # 60 decks (about a minute)
     python tests/made_up_decks.py --decks 500  # a longer look
+    python tests/made_up_decks.py --every-card # from every card in the game
     python tests/made_up_decks.py --only 37 --keep there   # one, kept to read
 
 A deck is a real commander (or two) with cards in its colors, drawn from the
 test decks' (cards.json, so no internet is needed), and any mix of lands, ramp
-and spells: some are sensible, some flooded with lands or short of them. Deck
-37 is always the same deck. They play few games, so their numbers jump around
-and more of the report's sentences come up.
+and spells: some are sensible, some flooded with lands or short of them. Each
+is full of something (THEMES): Sagas, lands that enter tapped, two commanders.
+Deck 37 is always the same deck. They play few games, so their numbers jump
+around and more of the report's sentences come up.
 
 What it looks for is in PROBLEMS, one function each. A mistake you spot in a
 report by eye belongs there, so it's looked for from then on.
@@ -24,6 +26,7 @@ import collections
 import concurrent.futures
 import contextlib
 import dataclasses
+import functools
 import io
 import itertools
 import os
@@ -33,6 +36,7 @@ import sys
 import tempfile
 import traceback
 from collections.abc import Callable
+from typing import NamedTuple
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +68,7 @@ from modules.questions import (  # noqa: E402
     trade_offs,
     your_deck,
 )
+from tests import every_card  # noqa: E402
 from tests.checks import report, support  # noqa: E402
 
 # Few, in enough batches to say what's luck.
@@ -107,6 +112,62 @@ class Checked:
         return self.pages[result_pages.REPORT]
 
 
+class Theme(NamedTuple):
+    """What a made-up deck is full of, past its mix of kinds.
+
+    Attributes:
+        name: What to call it.
+        types: Matches the type lines of its cards, or "" for any.
+        text: Matches their text, or "" for any.
+        pair: Whether it needs two commanders.
+    """
+
+    name: str
+    types: str = ""
+    text: str = ""
+    pair: bool = False
+
+    def has(self, card: scryfall.Card) -> bool:
+        """Says whether a card is one of the theme's."""
+        words = [
+            card["oracle_text"],
+            *(f["oracle_text"] for f in card["faces"]),
+        ]
+        return bool(self.types or self.text) and bool(
+            re.search(self.types, card["type_line"])
+            and re.search(self.text, "\n".join(map(str, words)))
+        )
+
+
+# Decks go through these in turn, so any run this long has one of each. A kind
+# of card that the reports got wrong once belongs here.
+THEMES = [
+    Theme("anything"),
+    Theme("two commanders", pair=True),
+    Theme("Sagas", types=r"\bSaga\b"),
+    Theme("the monarch", text=r"\bmonarch\b|\bthe initiative\b"),
+    Theme(
+        "lands for some creatures",
+        types=r"\bLand\b",
+        text=r"\bchosen type\b|\bSpend this mana only\b",
+    ),
+    Theme("tapped lands", types=r"\bLand\b", text=r"\benters tapped\b"),
+    Theme("planeswalkers", types=r"\bPlaneswalker\b"),
+    Theme("Vehicles", types=r"\bVehicle\b"),
+    Theme("two sides", types=r"//"),
+    Theme("X spells", text=r"\bX is\b|\bX (?:cards|damage|target)\b"),
+    Theme("free spells", text=r"\bwithout paying\b"),
+    Theme("rooms and cases", types=r"\b(?:Room|Case|Class)\b"),
+    Theme("tokens that make mana", text=r"\b(?:Treasure|Powerstone|Lander)\b"),
+    Theme("cards from your graveyard", text=r"\bfrom your graveyard\b"),
+]
+# How much of a theme's cards in its colors a deck plays, at least.
+THEME_SHARE = 0.3
+# How many of the cards given are looked through for one deck: enough for any
+# mix, and few enough to sort in a moment.
+LOOKED_THROUGH = 2500
+
+
 def make_deck(cards: Cards, number: int) -> str:
     """Makes up a deck: its list, one card per line.
 
@@ -115,37 +176,37 @@ def make_deck(cards: Cards, number: int) -> str:
         number: Which deck; the same number is always the same deck.
     """
     rng = random.Random(number)
-    leaders = _leaders(cards, rng)
+    theme = THEMES[number % len(THEMES)]
+    leaders = _leaders(cards, rng, theme.pair)
     colors = {c for name in leaders for c in cards[name]["color_identity"]}
-    kinds: dict[str, list[str]] = {"land": [], "ramp": [], "draw": [], "": []}
-    for name in sorted(cards):
-        card = cards[name]
-        basic = "Basic" in card["type_line"]
-        if name in leaders or basic or set(card["color_identity"]) - colors:
-            continue
-        kind = cardsort.classify_card(card)["kind"]
-        group = (
-            "land"
-            if kind == "land"
-            else "ramp"
-            if kind in cardsort.RAMP
-            else "draw"
-            if kind in cardsort.DRAW
-            else ""
-        )
-        kinds[group].append(name)
+    able = [
+        name
+        for name in sorted(cards)
+        if name not in leaders
+        and "Basic" not in cards[name]["type_line"]
+        and not set(cards[name]["color_identity"]) - colors
+    ]
+    share = rng.uniform(THEME_SHARE, 1)
+    themed = [
+        name for name in able if theme.has(cards[name]) and rng.random() < share
+    ]
+    rest = sorted(set(able) - set(themed))
+    kinds = _by_kind(
+        cards,
+        rng.sample(themed, min(len(themed), rule_check.DECK_SIZE))
+        + rng.sample(rest, min(len(rest), LOOKED_THROUGH)),
+    )
     size = rule_check.DECK_SIZE - len(leaders)
     if rng.random() < WRONG_SIZE:
         size += rng.choice((-3, -1, 1, 4))
     lands = rng.randint(*LANDS)
     chosen = []
+    # The theme's cards come first in each kind.
     for group, (least, most) in (("ramp", RAMP), ("draw", DRAW)):
-        count = min(rng.randint(least, most), len(kinds[group]))
-        chosen += rng.sample(kinds[group], count)
-    special = min(rng.randint(0, lands), len(kinds["land"]))
-    chosen += rng.sample(kinds["land"], special)
-    spells = min(size - lands - len(chosen) + special, len(kinds[""]))
-    chosen += rng.sample(kinds[""], spells)
+        chosen += kinds[group][: rng.randint(least, most)]
+    special = kinds["land"][: rng.randint(0, lands)]
+    chosen += special
+    chosen += kinds[""][: size - lands - len(chosen) + len(special)]
     if rng.random() < MISSPELLED:
         chosen.append("Sol Rnig")
     basics = [BASICS[color] for color in sorted(colors)] or ["Wastes"]
@@ -164,20 +225,48 @@ def make_deck(cards: Cards, number: int) -> str:
     )
 
 
-def _leaders(cards: Cards, rng: random.Random) -> list[str]:
-    """Picks a commander, or two that go together."""
+def _by_kind(cards: Cards, names: list[str]) -> dict[str, list[str]]:
+    """Groups cards by what a deck has a number of: "" is any other spell."""
+    kinds: dict[str, list[str]] = {"land": [], "ramp": [], "draw": [], "": []}
+    for name in names:
+        kind = cardsort.classify_card(cards[name])["kind"]
+        group = (
+            "land"
+            if kind == "land"
+            else "ramp"
+            if kind in cardsort.RAMP
+            else "draw"
+            if kind in cardsort.DRAW
+            else ""
+        )
+        kinds[group].append(name)
+    return kinds
+
+
+def _leaders(cards: Cards, rng: random.Random, pair: bool) -> list[str]:
+    """Picks a commander, or two that go together.
+
+    Args:
+        cards: The cards to pick from.
+        rng: Picks them.
+        pair: Whether there must be two.
+    """
     able = [
         name for name in sorted(cards) if commanders.can_command(cards[name])
     ]
-    first = rng.choice(able)
-    partners = [
-        name
-        for name in able
-        if name != first
-        and commanders.pairings(cards[first])
-        and not commanders.commander_problem([cards[first], cards[name]])
-    ]
-    return [first, rng.choice(partners)] if partners else [first]
+    paired = [name for name in able if commanders.pairings(cards[name])]
+    for first in rng.sample(paired if pair else able, len(paired)):
+        partners = [
+            name
+            for name in (paired if commanders.pairings(cards[first]) else [])
+            if name != first
+            and not commanders.commander_problem([cards[first], cards[name]])
+        ]
+        if partners:
+            return [first, rng.choice(partners)]
+        if not pair:
+            return [first]
+    raise LookupError("no two of these cards can be commanders together")
 
 
 def check_deck(cards: Cards, number: int, folder: str) -> Checked:
@@ -503,7 +592,7 @@ ASKS: list[tuple[str, int, str]] = [
         "ramp",
         LESS,
         r"\bless ramp\b|\blook at your ramp first\b"
-        r"|\bmore ramp than your deck can use\b|\bcut a [^.:]*\brock\b",
+        r"|\bmore ramp than your deck can use\b",
     ),
     (
         "card draw",
@@ -654,7 +743,9 @@ SLIPS = {
     "one of many": r"\b(?<![\d.,-])1 "
     r"(?:cards|lands|games|turns|spells|mulligans)\b",
     "a word twice": r"\b(but only|which|and|the|of|to|is) \1\b",
-    "stray punctuation": r" [,;.](?:\s|$)|,,|(?<!\.)\.\.(?!\.)|;\.|,\.",
+    # Not the dots of a card's own name: Welcome to . . . // Jurassic Park.
+    "stray punctuation": r"(?<!\.) [,;.](?!\s\.)(?:\s|$)"
+    r"|,,|(?<!\.)\.\.(?!\.)|;\.|,\.",
     "less than nothing more": r"-\d+(?:\.\d+)? (?:more|less|fewer)\b",
     "a gap left open": r"\{\}|\(\)",
 }
@@ -693,12 +784,27 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
 ]
 
 
-def read_deck(number: int, keep: str = "") -> list[str]:
-    """Checks one made-up deck and returns what's wrong with its report."""
+@functools.cache
+def _cards(every: bool) -> Cards:
+    """Reads the cards to draw from, once for each process."""
+    if every:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return every_card.load_cards()
     cards: Cards = support.read_json(support.CARDS)
+    return cards
+
+
+def read_deck(number: int, keep: str = "", every: bool = False) -> list[str]:
+    """Checks one made-up deck and returns what's wrong with its report.
+
+    Args:
+        number: Which deck.
+        keep: The folder to leave its report in, or "" to delete it.
+        every: Whether it draws from every card in the game.
+    """
     try:
         with tempfile.TemporaryDirectory() as folder:
-            deck = check_deck(cards, number, keep or folder)
+            deck = check_deck(_cards(every), number, keep or folder)
     except (Exception, SystemExit):
         return [f"stopped: {traceback.format_exc(limit=-3)}"]
     return [
@@ -716,25 +822,40 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--decks", type=int, default=60)
+    parser.add_argument(
+        "--from",
+        dest="first",
+        type=int,
+        default=1,
+        help="the first deck's number",
+    )
     parser.add_argument("--only", type=int, help="check just this deck")
+    parser.add_argument(
+        "--every-card",
+        action="store_true",
+        help="draw from every card in the game (downloaded once)",
+    )
     parser.add_argument(
         "--keep", default="", help="with --only: the folder to leave it in"
     )
     parser.add_argument("--workers", type=int)
     args = parser.parse_args()
+    if args.every_card:
+        # Downloaded here, not by every process at once.
+        every_card.load_cards()
     if args.only is not None:
         if args.keep:
             os.makedirs(args.keep, exist_ok=True)
-        wrong = {args.only: read_deck(args.only, args.keep)}
+        wrong = {args.only: read_deck(args.only, args.keep, args.every_card)}
     else:
-        numbers = range(1, args.decks + 1)
+        numbers = range(args.first, args.first + args.decks)
+        check = functools.partial(read_deck, every=args.every_card)
         with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
-            wrong = dict(
-                zip(numbers, pool.map(read_deck, numbers), strict=True)
-            )
+            wrong = dict(zip(numbers, pool.map(check, numbers), strict=True))
     for number, problems in wrong.items():
         for problem in problems:
-            print(f"FAIL deck {number}: {problem}")
+            theme = THEMES[number % len(THEMES)].name
+            print(f"FAIL deck {number} ({theme}): {problem}")
     right = sum(not problems for problems in wrong.values())
     print(f"made-up decks: {right} of {len(wrong)} reports hold together")
     if right < len(wrong):

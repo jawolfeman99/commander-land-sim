@@ -7,7 +7,8 @@
 # or a pinned card is gone; the run's summary page lists them. It also lists
 # new cards that look misread (misreads.py), which never fails the run: most
 # turn out to be right. The same goes for new keywords and tokens the sorter
-# hasn't been taught (new_keywords.py).
+# hasn't been taught (new_keywords.py). Decks made up from every card
+# (made_up_decks.py) fail it if a report contradicts itself.
 name: every card
 
 on:
@@ -45,3 +46,10 @@ jobs:
         if: ${{ !cancelled() }}
         working-directory: deck-simulator
         run: python tests/new_keywords.py
+      - name: Reports of decks made up from every card don't contradict themselves
+        if: ${{ !cancelled() }}
+        working-directory: deck-simulator
+        # Each run's decks are its own: 100 from its number times 100.
+        run: >-
+          python tests/made_up_decks.py --every-card --decks 100
+          --from ${{ github.run_number }}00

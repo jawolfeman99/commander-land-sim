@@ -1917,12 +1917,22 @@ def _ramp_clash() -> list[tuple[str, bool]]:
     unplanned = {"bonus-01": timed, "ramp": halved}
     found = ramp.QUESTION.verdict_in(unplanned)
     late = bonus_01.QUESTION.verdict_in(unplanned | {"plan": cuts_ramp})
+    # Another was stuck on 2 lands, which cheap ramp helps.
+    stuck = stats.copy()
+    stuck["stuck_t4"] += 1
+    whole = sim_row("your-deck", {"yours": stuck, "typical": stats})
+    short = ramp.QUESTION.verdict_in({"ramp": halved, "your-deck": whole})
+    assert short is not None
     assert found is not None
     assert late is not None
     return [
         (
             f"a late commander asks for ramp: {found['title']}",
             found["title"] == "Your deck could use more cheap ramp",
+        ),
+        (
+            f"so does a deck short of lands: {short['title']}",
+            short["title"] == found["title"],
         ),
         (
             f"a plan that cuts it is named: {late['text']}",

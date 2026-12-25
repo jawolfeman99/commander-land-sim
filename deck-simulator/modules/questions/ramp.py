@@ -98,15 +98,20 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
 def _needs_more(rows: sim_rows.Rows) -> bool:
     """Tells whether the rest of the report asks for more ramp.
 
-    The plan does if it adds some, and so do the best single swap and a
-    commander that comes down late, unless the plan cuts ramp all the same.
+    The plan does if it adds some, and so do the best single swap, a commander
+    that comes down late and a vital sign that ramp helps, unless the plan cuts
+    ramp all the same.
     """
     planned = plan.planned(rows)["ramp"]
     if planned:
         return planned > 0
-    timing = your_deck.vital_signs(rows).get("cmdr_turn")
+    signs = your_deck.vital_signs(rows).values()
     return (
-        bool(timing and timing.off)
+        any(
+            remedy.undone_by({"ramp": -1})
+            for seen in signs
+            for remedy in seen.remedies
+        )
         or bonus_01.comes_late(rows)
         or best_change.advised(rows)["ramp"] > 0
     )
