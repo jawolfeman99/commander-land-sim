@@ -555,26 +555,26 @@ lutri_in_deck	sol	1
 lutri_in_deck	spell_colors	{"R": 3, "U": 6}
 maular_rulebreaker	avg	5.4
 maular_rulebreaker	cards	99
-maular_rulebreaker	colorless	{"draw": 0.25, "ramp": 0.0, "spell": 0.15789473684210525}
-maular_rulebreaker	colors	G
+maular_rulebreaker	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.05263157894736842}
+maular_rulebreaker	colors	WUBRG
 maular_rulebreaker	commander	7
 maular_rulebreaker	cult	4
 maular_rulebreaker	curve	{"2": 3, "3": 3, "4": 6, "5": 1, "6": 5, "7": 8, "8": 12}
 maular_rulebreaker	dorks	2
 maular_rulebreaker	draw	8
 maular_rulebreaker	draw3	1
-maular_rulebreaker	draw_colors	{"G": 6}
+maular_rulebreaker	draw_colors	{"B": 2, "G": 6, "R": 2, "U": 3, "W": 2}
 maular_rulebreaker	engine	7
 maular_rulebreaker	fetches	2
 maular_rulebreaker	growth	4
-maular_rulebreaker	land_colors	{"": 10, "G": 29}
+maular_rulebreaker	land_colors	{"B": 2, "G": 20, "R": 4, "U": 2, "W": 2, "WUBRG": 9}
 maular_rulebreaker	lands	39
 maular_rulebreaker	pips	2
 maular_rulebreaker	ramp	14
-maular_rulebreaker	ramp_colors	{"G": 13}
+maular_rulebreaker	ramp_colors	{"B": 0, "G": 13, "R": 0, "U": 0, "W": 0}
 maular_rulebreaker	rocks	3
 maular_rulebreaker	sol	1
-maular_rulebreaker	spell_colors	{"G": 51}
+maular_rulebreaker	spell_colors	{"B": 6, "G": 51, "R": 11, "U": 8, "W": 5}
 maular_rulebreaker	tapped	2
 maular_rulebreaker	untapped_fetches	1
 mechanics_sweep	avg	3.4285714285714284
@@ -782,17 +782,21 @@ reversible_partners	sol	1
 reversible_partners	spell_colors	{"R": 1, "U": 0}
 rulebreaker_everforger	avg	2.375
 rulebreaker_everforger	cards	35
-rulebreaker_everforger	colorless	{"draw": 1.0, "ramp": 1.0, "spell": 1.0}
+rulebreaker_everforger	colorless	{"draw": 0.5, "ramp": 1.0, "spell": 0.25}
+rulebreaker_everforger	colors	WUR
 rulebreaker_everforger	commander	6
 rulebreaker_everforger	curve	{"2": 2, "3": 1, "6": 1}
 rulebreaker_everforger	dorks	1
 rulebreaker_everforger	draw	2
+rulebreaker_everforger	draw_colors	{"R": 0, "U": 0, "W": 1}
 rulebreaker_everforger	engine	2
-rulebreaker_everforger	land_colors	{"": 27}
+rulebreaker_everforger	land_colors	{"": 15, "R": 6, "U": 6}
 rulebreaker_everforger	lands	27
 rulebreaker_everforger	pips	1
 rulebreaker_everforger	ramp	2
+rulebreaker_everforger	ramp_colors	{"R": 0, "U": 0, "W": 0}
 rulebreaker_everforger	sol	1
+rulebreaker_everforger	spell_colors	{"R": 1, "U": 2, "W": 2}
 rulebreaker_grizzlegom	avg	2.0
 rulebreaker_grizzlegom	cards	42
 rulebreaker_grizzlegom	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.5}
@@ -810,59 +814,59 @@ rulebreaker_grizzlegom	ramp_colors	{"G": 2, "R": 0}
 rulebreaker_grizzlegom	spell_colors	{"G": 2, "R": 1}
 rulebreaker_seluma	avg	4.0
 rulebreaker_seluma	cards	38
-rulebreaker_seluma	colorless	{"draw": 0.0, "ramp": 1.0, "spell": 0.0}
-rulebreaker_seluma	colors	W
+rulebreaker_seluma	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.0}
+rulebreaker_seluma	colors	WBRG
 rulebreaker_seluma	commander	5
 rulebreaker_seluma	curve	{"1": 1, "3": 1, "5": 2, "6": 1, "7": 1}
 rulebreaker_seluma	dorks	1
-rulebreaker_seluma	draw_colors	{"W": 0}
-rulebreaker_seluma	land_colors	{"": 11, "W": 20}
+rulebreaker_seluma	draw_colors	{"B": 0, "G": 0, "R": 0, "W": 0}
+rulebreaker_seluma	land_colors	{"B": 5, "BG": 1, "G": 5, "W": 20}
 rulebreaker_seluma	lands	31
 rulebreaker_seluma	pips	1
 rulebreaker_seluma	ramp	1
-rulebreaker_seluma	ramp_colors	{"W": 0}
-rulebreaker_seluma	spell_colors	{"W": 6}
+rulebreaker_seluma	ramp_colors	{"B": 0, "G": 1, "R": 0, "W": 0}
+rulebreaker_seluma	spell_colors	{"B": 1, "G": 2, "R": 2, "W": 6}
 rulebreaker_tolabow	avg	2.375
 rulebreaker_tolabow	cards	38
-rulebreaker_tolabow	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.625}
-rulebreaker_tolabow	colors	U
+rulebreaker_tolabow	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.125}
+rulebreaker_tolabow	colors	UR
 rulebreaker_tolabow	commander	4
 rulebreaker_tolabow	curve	{"1": 2, "2": 2, "3": 3, "4": 1}
-rulebreaker_tolabow	draw_colors	{"U": 0}
-rulebreaker_tolabow	land_colors	{"": 10, "U": 20}
+rulebreaker_tolabow	draw_colors	{"R": 0, "U": 0}
+rulebreaker_tolabow	land_colors	{"": 4, "R": 6, "U": 20}
 rulebreaker_tolabow	lands	30
 rulebreaker_tolabow	pips	2
-rulebreaker_tolabow	ramp_colors	{"U": 0}
-rulebreaker_tolabow	spell_colors	{"U": 3}
+rulebreaker_tolabow	ramp_colors	{"R": 0, "U": 0}
+rulebreaker_tolabow	spell_colors	{"R": 5, "U": 3}
 rulebreaker_unluckiest	avg	2.5714285714285716
 rulebreaker_unluckiest	cards	37
-rulebreaker_unluckiest	colorless	{"draw": 1.0, "ramp": 0.0, "spell": 0.8333333333333334}
-rulebreaker_unluckiest	colors	R
+rulebreaker_unluckiest	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.16666666666666666}
+rulebreaker_unluckiest	colors	WRG
 rulebreaker_unluckiest	commander	3
 rulebreaker_unluckiest	curve	{"1": 3, "2": 2, "8": 1}
 rulebreaker_unluckiest	draw	1
-rulebreaker_unluckiest	draw_colors	{"R": 0}
+rulebreaker_unluckiest	draw_colors	{"G": 1, "R": 0, "W": 0}
 rulebreaker_unluckiest	engine	1
-rulebreaker_unluckiest	land_colors	{"": 10, "R": 20}
+rulebreaker_unluckiest	land_colors	{"G": 5, "R": 20, "W": 5}
 rulebreaker_unluckiest	lands	30
 rulebreaker_unluckiest	pips	1
-rulebreaker_unluckiest	ramp_colors	{"R": 0}
-rulebreaker_unluckiest	spell_colors	{"R": 1}
+rulebreaker_unluckiest	ramp_colors	{"G": 0, "R": 0, "W": 0}
+rulebreaker_unluckiest	spell_colors	{"G": 2, "R": 1, "W": 3}
 rulebreaker_valko	avg	5.333333333333333
 rulebreaker_valko	cantrip	1
 rulebreaker_valko	cards	39
-rulebreaker_valko	colorless	{"draw": 0.5, "ramp": 0.0, "spell": 0.6}
-rulebreaker_valko	colors	B
+rulebreaker_valko	colorless	{"draw": 0.25, "ramp": 0.0, "spell": 0.0}
+rulebreaker_valko	colors	WUBRG
 rulebreaker_valko	commander	4
 rulebreaker_valko	curve	{"2": 1, "4": 1, "5": 1, "6": 1, "7": 1}
 rulebreaker_valko	draw	4
-rulebreaker_valko	draw_colors	{"B": 2}
+rulebreaker_valko	draw_colors	{"B": 2, "G": 0, "R": 0, "U": 1, "W": 0}
 rulebreaker_valko	engine	3
-rulebreaker_valko	land_colors	{"": 10, "B": 20}
+rulebreaker_valko	land_colors	{"B": 20, "U": 5, "W": 5}
 rulebreaker_valko	lands	30
 rulebreaker_valko	pips	1
-rulebreaker_valko	ramp_colors	{"B": 0}
-rulebreaker_valko	spell_colors	{"B": 4}
+rulebreaker_valko	ramp_colors	{"B": 0, "G": 0, "R": 0, "U": 0, "W": 0}
+rulebreaker_valko	spell_colors	{"B": 4, "G": 1, "R": 1, "U": 1, "W": 1}
 rulebreaker_whtz_250	avg	2.493333333333333
 rulebreaker_whtz_250	cantrip	3
 rulebreaker_whtz_250	cards	99

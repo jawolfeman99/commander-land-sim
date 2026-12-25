@@ -8,6 +8,7 @@ from modules import (
     classify,
     commanders,
     deckbuilding,
+    deckfile,
     notes,
     sim_loader,
 )
@@ -101,7 +102,53 @@ def check_rules() -> int:
     outside = _outside_chosen_color()
     if outside != ["Goblin"]:
         results.fail(f"chosen color: outside {outside}, expected ['Goblin']")
-    return results.finish(len(RULE_CASES) + 1, "read right")
+    let_in = _let_in()
+    for problem in let_in:
+        results.fail(problem)
+    return results.finish(len(RULE_CASES) + 2, "read right")
+
+
+def _let_in() -> list[str]:
+    """Says what's wrong with the colors a commander's rule lets in.
+
+    Maular, the Next Evolution's deck, with 7-mana creatures of every color,
+    was checked as if it needed only green mana.
+    """
+    maular = support.made_up_card(
+        "Maular",
+        "Legendary Creature \u2014 Dinosaur",
+        7,
+        "Rulebreaker \u2014 A deck with this commander can have Dragon cards "
+        "of any color identity and any basic land cards.",
+    )
+    maular["color_identity"] = ["G"]
+    cards = {"Maular": maular}
+    for name, line, color in (
+        ("Blue Dragon", "Creature \u2014 Dragon", "U"),
+        ("Red Goblin", "Creature \u2014 Goblin", "R"),
+        ("Command Tower", "Land", ""),
+    ):
+        cards[name] = support.made_up_card(name, line, 0, "")
+        cards[name]["color_identity"] = list(color)
+    cards["Command Tower"]["oracle_text"] = (
+        "{T}: Add one mana of any color in your commander's color identity."
+    )
+    cards["Command Tower"]["produced_mana"] = list("WUBRG")
+    entries, deck = classify.build(
+        deckfile.parse("".join(f"1 {name}\n" for name in cards)),
+        cards,
+        ["Maular"],
+    )
+    tower = next(entry for entry in entries if entry["kind"] == "land")
+    return [
+        f"colors a rule lets in: {what} {got!r}, expected {wanted!r}"
+        for what, got, wanted in (
+            ("the deck's colors", deck["colors"], "UG"),
+            ("cards to add", classify.new_card_colors(deck), "G"),
+            ("Command Tower makes", tower["makes"], "G"),
+        )
+        if got != wanted
+    ]
 
 
 def _outside_chosen_color() -> list[str]:

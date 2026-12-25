@@ -162,7 +162,7 @@ def fits_colors(add: AddKind, deck: classify.Profile) -> bool:
     by_color = EXAMPLES.get(add)
     if by_color is None or "" in by_color:
         return True
-    colors = deck.get("colors", "")
+    colors = classify.new_card_colors(deck)
     if not colors and not deck.get("commander_known"):
         # No commander was found, so its colors could be any: it's only sure
         # to have what every color has.

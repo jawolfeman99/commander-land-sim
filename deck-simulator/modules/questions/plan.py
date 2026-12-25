@@ -21,6 +21,7 @@ from typing import TypedDict
 from modules import (
     advice,
     card_changes,
+    classify,
     deck_results,
     health,
     page_shell,
@@ -452,7 +453,12 @@ def _step_words(
         return f"Swap {gone} for lands that come in untapped, like {like}."
     have = {str(entry["name"]).lower() for entry in found.entries}
     added = [
-        card_changes.add_words(step["add"], step["count"], colors, have)
+        card_changes.add_words(
+            step["add"],
+            step["count"],
+            classify.new_card_colors(found.profile),
+            have,
+        )
         for step in steps
     ]
     return (

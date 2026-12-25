@@ -29,8 +29,8 @@ Card = scryfall.Card
 DECK_SIZE = deckfile.STANDARD_DECK_SIZE
 # What to say when there's nothing wrong.
 PASSES = (
-    "Follows Commander's deck-building rules: {size} cards, all in your "
-    "commander's colors, no extra copies and none banned."
+    "Follows Commander's deck-building rules: {size} cards, all in "
+    "colors your commander allows, no extra copies and none banned."
 )
 
 

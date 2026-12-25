@@ -400,14 +400,58 @@ def outside_colors(
     Returns:
         What to call the cards outside the colors.
     """
-    allowed: set[str] = set()
-    for name in commander:
-        if name not in cards:
-            return []
-        allowed |= set(cards[name].get("color_identity", []))
+    if any(name not in cards for name in commander):
+        return []
     rules = rules or deck_rules([cards[name] for name in commander])
     if rules["unknown"]:
         return []
+    return [
+        cardtext.called(entry)
+        for entry in _outside(entries, cards, commander, rules)
+    ]
+
+
+def colors_let_in(
+    entries: list[cardtext.Entry],
+    cards: dict[str, Card],
+    commander: Iterable[str],
+) -> set[str]:
+    """Returns the colors of a deck's cards that only a commander's rule allows.
+
+    Maular, the Next Evolution is green, but its deck can have creatures of
+    any color that cost 7 or more, and needs the mana to cast them.
+
+    Args:
+        entries: The deck as build() sorted it.
+        cards: {name as listed: card}.
+        commander: The commander name(s) as listed.
+    """
+    leaders = [cards[name] for name in commander if name in cards]
+    rules = deck_rules(leaders)
+    if not (rules["any_color"] or rules["extra_color"]):
+        return set()
+    outside = _outside(entries, cards, commander, rules)
+    return {
+        color
+        for entry in entries
+        if entry["kind"] != "land" and entry not in outside
+        for color in entry["card_colors"]
+    }
+
+
+def _outside(
+    entries: list[cardtext.Entry],
+    cards: dict[str, Card],
+    commander: Iterable[str],
+    rules: dict[str, Any],
+) -> list[cardtext.Entry]:
+    """Finds the cards outside_colors names, by rules that could be read."""
+    allowed = {
+        color
+        for name in commander
+        if name in cards
+        for color in cards[name].get("color_identity", [])
+    }
 
     def exempt(entry: cardtext.Entry) -> bool:
         card = cards[entry["listed_as"]]
@@ -455,4 +499,4 @@ def outside_colors(
                 and set(entry["card_colors"]) <= allowed | chosen
             )
         ]
-    return [cardtext.called(entry) for entry in outside]
+    return outside

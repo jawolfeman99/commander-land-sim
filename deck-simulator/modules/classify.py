@@ -140,7 +140,9 @@ class Profile(_Counts, total=False):
             any.
         commander_sink: Whether one has an ability to spend a lot of mana on
             (notes.mana_sink), which the sims never do. Only there if so.
-        colors: Your colors (the commanders' color identity), such as "GU".
+        colors: Your colors, such as "GU": the commanders' color identity, and
+            the colors of cards their own rules let in (Maular, the Next
+            Evolution's big creatures).
         limited_lands: How many lands make their colors for too few of your
             cards to count (land_cards.limit_colors).
         land_colors: How many lands make which of them:
@@ -239,10 +241,15 @@ def build(
         entry["does"] = note.does
         entry["too_cheap"] = note.too_cheap
         if entry["kind"] == "land":
-            entry["makes"] = land_cards.land_colors(card)
+            entry["makes"] = land_cards.land_colors(card, leaders)
     land_cards.fetch_colors(entries, cards)
     land_cards.limit_colors(entries, cards, deck, overridden)
-    return entries, profile(entries, leaders, deck)
+    return entries, profile(
+        entries,
+        leaders,
+        deck,
+        deckbuilding.colors_let_in(entries, cards, commander),
+    )
 
 
 # Spells costing this or more share the curve's top bucket, as in the curve
@@ -278,6 +285,22 @@ def spell_curve(entries: list[Entry]) -> dict[int, int]:
             mana_value = curve_cost(entry)
             curve[mana_value] = curve.get(mana_value, 0) + entry["qty"]
     return curve
+
+
+def new_card_colors(deck: Profile) -> str:
+    """Returns the colors a card you add to a deck can be, such as "GU".
+
+    The commanders' own: a rule that lets in others (Maular, the Next
+    Evolution) does so only for some cards.
+    """
+    theirs = deck.get("commander_colors")
+    if theirs is None:
+        return deck.get("colors", "")
+    return "".join(
+        color
+        for color in land_cards.WUBRG
+        if any(color in one for one in theirs)
+    )
 
 
 def colors_made(land: Entry, colors: str) -> str:
@@ -361,6 +384,7 @@ def profile(
     entries: list[Entry],
     commander_cards: list[Card],
     cards: cardtext.DeckCards | None = None,
+    let_in: Collection[str] = (),
 ) -> Profile:
     """Counts the deck by kind: what run_sims.run_all reads.
 
@@ -368,6 +392,8 @@ def profile(
         entries: The deck as build() sorted it.
         commander_cards: The commander card(s).
         cards: The deck's cards, for what a commander draws from them.
+        let_in: Colors outside the commanders' that their own rules let in
+            (deckbuilding.colors_let_in).
 
     Returns:
         The profile.
@@ -386,11 +412,11 @@ def profile(
     commander_cost = max(
         map(cardtext.least_mana, commander_cards), default=None
     )
-    # The commanders' color identity.
     colors = "".join(
         color
         for color in land_cards.WUBRG
-        if any(color in card["color_identity"] for card in commander_cards)
+        if color in let_in
+        or any(color in card["color_identity"] for card in commander_cards)
     )
     land_colors = lands_by_color(lands, colors)
     spells = [entry for entry in entries if entry["kind"] != "land"]
