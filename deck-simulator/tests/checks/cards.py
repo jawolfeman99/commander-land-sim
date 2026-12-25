@@ -389,6 +389,16 @@ CARD_CASES = [
         'many cards" until end of turn.',
         "value",
     ),
+    # One card in hand, and one to play this turn (Expressive Iteration).
+    (
+        "Impressive Iteration",
+        "Sorcery",
+        2,
+        "Look at the top three cards of your library. Put one of them into "
+        "your hand, put one of them on the bottom of your library, and exile "
+        "one of them. You may play the exiled card this turn.",
+        "draw2",
+    ),
     # Only what a spell always draws counts: Visions of Beyond is no Ancestral
     # Recall until late in the game.
     (

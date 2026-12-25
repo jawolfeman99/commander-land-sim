@@ -355,6 +355,12 @@ SPELLED_OUT = [
         rf"\bput ({COUNT}|a card) of those cards into your hand\b",
         r"put \1 of them into your hand",
     ),
+    # Expressive Iteration gets you a second card, to play this turn.
+    (
+        r"\bput one of them into your hand, ([^.\n]*)\bexile one of them\. "
+        r"you may play the exiled card this turn\b",
+        r"put two of them into your hand, \1exile none",
+    ),
     (r"\binvestigates?\b", CLUE),
     # The same in other words (Forecasting Fortune Teller). One made with a
     # Treasure is about the mana.

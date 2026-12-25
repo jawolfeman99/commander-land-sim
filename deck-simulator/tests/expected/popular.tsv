@@ -625,7 +625,7 @@ Exploration	spell	plays extra lands, which the sims don't, played as a plain spe
 Exploration Broodship	spell	plays extra lands, which the sims don't, but only with 3 or more charge counters, played as a plain spell		
 Explore	cantrip	plays extra lands, which the sims don't, and costs 2, played as a 1-mana spell that draws a card		
 Explosive Vegetation	cultivate	costs 4, played as a 3-mana spell that finds two lands		
-Expressive Iteration	cantrip	costs 2, played as a 1-mana spell that draws a card		
+Expressive Iteration	draw2			
 Extraplanar Lens	spell	makes mana in a way the sims don't play, played as a plain spell		
 Eye of Ramos	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Eye of Ugin	spell	makes spells cheaper, played as a plain spell		
