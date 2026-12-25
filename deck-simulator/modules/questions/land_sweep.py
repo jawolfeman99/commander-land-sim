@@ -193,7 +193,7 @@ def _verdict(
         f"{advice.mana(by_lands[lands]['spent_t1_t8'])})."
         + _at_the_end(details)
         + your_deck.gives_up(rows, by_lands[best])
-        + plan.other_way(rows, best - lands),
+        + plan.other_way(rows, best - lands, cost),
     )
 
 

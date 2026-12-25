@@ -298,18 +298,38 @@ def lands_changed(steps: list[card_changes.Step]) -> int:
     )
 
 
-def other_way(rows: sim_rows.Rows, lands: int) -> str:
-    """Says why a plan moves your land count the other way, or "".
+def _spells_changed(steps: list[card_changes.Step], cost: int) -> int:
+    """Counts the spells of one cost a plan adds, or cuts (below 0)."""
+    return sum(
+        step["count"]
+        * (
+            (card_changes.SPELL_COSTS.get(step["add"]) == cost)
+            - (step["cut"].get("cost") == cost)
+        )
+        for step in steps
+    )
+
+
+def other_way(rows: sim_rows.Rows, lands: int, cost: int) -> str:
+    """Says why a plan goes against an answer about your land count, or "".
 
     Args:
         rows: Each sim's row; without the plan's, there's nothing to say.
-        lands: How many lands another answer adds, or cuts (below 0).
+        lands: How many lands the answer adds, or cuts (below 0).
+        cost: What the spells it swaps them for cost.
     """
     best, details = recommended(rows), QUESTION.details_in(rows)
     if not best or not details:
         return ""
-    change = lands_changed(best["steps"])
-    if change * lands >= 0:
+    change, moved = lands_changed(best["steps"]), "lands"
+    clashes = change * lands < 0
+    if not clashes:
+        # The Ur-Dragon's deck was told to add four 2-mana spells, and to cut
+        # two for lands.
+        change = _spells_changed(best["steps"], cost)
+        moved = card_changes.spells_of(cost)[1]
+        clashes = change * lands > 0
+    if not clashes:
         # Tiamat's deck was told to try 41 lands instead of 38, and that a
         # plan with two fewer works about as well.
         if any(
@@ -323,9 +343,9 @@ def other_way(rows: sim_rows.Rows, lands: int) -> str:
             )
         return ""
     return (
-        f" The plan {'adds' if change > 0 else 'cuts'} lands instead: it goes "
-        "by your vital signs, and this by the mana you spend. Make one change "
-        "or the other, then check the deck again."
+        f" The plan {'adds' if change > 0 else 'cuts'} {moved} instead: it "
+        "goes by your vital signs, and this by the mana you spend. Make "
+        "one change or the other, then check the deck again."
     )
 
 
