@@ -295,14 +295,19 @@ UNPLAYED = ", which the sims don't play"
 # cast spells from among those exiled cards" (Stolen Strategy). What takes them
 # and what lets you play them can be two abilities (Nightveil Specter).
 THEIR_CARDS = (
-    r"\b(?:opponent's|opponents'|player's|players'|their) "
-    r"(?:library|hand|graveyard)\b"
+    r"\b(?:(?:opponent's|opponents'|player's|players'|their|owner's) "
+    r"(?:library|hand|graveyard)s?|each graveyard)\b"
 )
 STEALS = re.compile(
     rf"{THEIR_CARDS}(?s:.)*\byou may (?:play|cast) (?!this\b|the copy\b)"
     r"(?![^.]*\bcards? you own\b)"
     r"[^.]*\b(?:exiled?|those|them|it|that|the chosen)\b"
     rf"|\byou may (?:play|cast) [^.]*{THEIR_CARDS}"
+    # Draugr Necromancer, and Hostage Taker, which takes one from play.
+    r"|\byou may (?:play|cast) [^.]*\byour opponents own\b"
+    r"|\bexile (?:all creatures|(?:another )?target (?:creature|artifact"
+    r"|nonland permanent))\b[^\n]*\byou may (?:play|cast) that card for as "
+    r"long as\b"
 )
 
 

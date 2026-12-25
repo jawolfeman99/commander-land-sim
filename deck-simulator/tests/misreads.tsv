@@ -6,7 +6,6 @@
 #
 # Columns, tab-separated: the card; what looks wrong; why it's right.
 Abomination of Gudul	mentions card draw; tagged: draws again and again	
-Abstruse Appropriation	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Abundance	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Abzan Devotee	mentions mana	
 Academy Elite	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -78,7 +77,6 @@ Audacious Swap	mentions a land put into play; mentions free or cheaper spells
 Audacity	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Augury Adept	counts as drawing every turn, not tagged	
 Auriok Steelshaper	tagged: makes something cheaper	
-Author of Shadows	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Aven Fisher	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Aven Heartstabber	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Avenge	mentions free or cheaper spells	
@@ -324,7 +322,6 @@ Data, Professor of Humanities	mentions card draw	It watches for cards drawn; it 
 Daughter of the Deep	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Dawnhand Dissident	mentions playing cards from elsewhere	
 Dazzling Beauty	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Dead Man's Chest	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Deadly Cover-Up	mentions card draw	
 Deadpool, Trading Card	mentions card draw	Someone else draws the card, not you.
 Deal Broker	mentions card draw; tagged: draws again and again	
@@ -380,7 +377,6 @@ Dragonborn Looter	mentions card draw; tagged: draws again and again
 Dragonfly Swarm	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Dragonkin Berserker	tagged: makes something cheaper	
 Dragonlord Ojutai	counts as drawing every turn, not tagged	
-Draugr Necromancer	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Dreadwing Scavenger	mentions card draw; tagged: draws again and again	
 Dream Fracture	mentions card draw	
 Dream Leash	tagged: ramp	
@@ -619,7 +615,6 @@ Hawkeye's Shot	mentions free or cheaper spells
 Hawkeye, Master Marksman	mentions card draw; tagged: draws again and again	
 Healing Hands	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Heart of Kiran	mentions free or cheaper spells	
-Heartless Conscription	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Heartstone	tagged: makes something cheaper	
 Heartwarming Redemption	mentions card draw	
 Heartwood Storyteller	mentions card draw; tagged: draws again and again	
@@ -647,7 +642,6 @@ Hoofprints of the Stag	mentions card draw	It watches for cards drawn; it doesn't
 Horizon Chimera	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Horizon Stone	tagged: ramp	
 Horn of Plenty	mentions card draw; tagged: draws again and again	
-Hostage Taker	mentions playing cards from elsewhere; tagged: casts other players' cards	It takes a card another player has in play, once: removal, not card draw.
 Hostile Investigator	mentions card draw; tagged: draws again and again	
 Huddle Up	mentions card draw	
 Hulk, Gamma Goliath	tagged: makes something cheaper	
@@ -793,7 +787,6 @@ Kianne, Corrupted Memory	mentions card draw	It watches for cards drawn; it doesn
 Kianne, Dean of Substance // Imbraham, Dean of Theory	counts as card draw, not tagged	
 Kid Loki	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Kinetic Augur	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-King Narfi's Betrayal	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Kingfisher	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Kiora Bests the Sea God	tagged: ramp	
 Kiora, the Rising Tide	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -962,7 +955,6 @@ Mistway Spy	counts as drawing every turn, not tagged
 Misty Knight, Hero for Hire	mentions card draw; tagged: draws again and again	
 Mitotic Manipulation	tagged: ramp	
 Mjölnir's Might	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Mnemonic Betrayal	mentions playing cards from elsewhere; tagged: casts other players' cards	It's one turn with opponents' graveyards, and the sims play without opponents.
 Mnemonic Sliver	mentions card draw; tagged: draws again and again	
 Mnemonic Sphere	mentions card draw	
 Mob Verdict	mentions card draw	
@@ -1343,7 +1335,6 @@ Shadow of the Goblin	mentions card draw; tagged: draws again and again
 Shadowblood Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Shah of Naar Isle	mentions card draw	Someone else draws the card, not you.
 Shake the Foundations	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Shaman's Trance	mentions playing cards from elsewhere; tagged: casts other players' cards	
 Shang-Chi and the Ten Rings	mentions card draw	
 Share the Spoils	mentions exiling cards you may play; tagged: casts other players' cards	
 Shared Fate	mentions card draw; tagged: casts other players' cards	

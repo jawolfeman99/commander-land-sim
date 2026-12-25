@@ -1748,6 +1748,32 @@ NOTE_CASES = [
         "You may cast this card from your graveyard.",
         "",
     ),
+    # Mnemonic Betrayal, Hostage Taker and Draugr Necromancer.
+    (
+        "Betrayal",
+        "Sorcery",
+        3,
+        "Exile all opponents' graveyards. You may cast spells from among "
+        "those cards this turn.",
+        "can play other players' cards, which",
+    ),
+    (
+        "Hostage Holder",
+        "Creature — Human Pirate",
+        4,
+        "When this creature enters, exile another target creature or artifact "
+        "until this creature leaves the battlefield. You may cast that card "
+        "for as long as it remains exiled.",
+        "can play other players' cards, which",
+    ),
+    (
+        "Ice Necromancer",
+        "Creature — Zombie Cleric",
+        4,
+        "You may cast spells from among cards in exile your opponents own "
+        "with ice counters on them.",
+        "can play other players' cards, which",
+    ),
     # Dream Halls, Spelltwine and Brain in a Jar, whose other ability is the
     # expensive one.
     (
