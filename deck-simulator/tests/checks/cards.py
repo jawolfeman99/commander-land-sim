@@ -1108,6 +1108,98 @@ CARD_CASES = [
         "card into your hand.",
         "value",
     ),
+    # Draws that happen once were read as one every turn (Carrier Pigeons,
+    # Bold Biochemist, Surge Engine, Dreamcatcher, Silent Gravestone, T'Pring),
+    # and so were Oft-Nabbed Goat's, Mindmoil's and Aladdin's Lamp's, which are
+    # no more cards. "Only once each turn" is still every turn.
+    (
+        "Late Pigeon",
+        "Creature \u2014 Fox",
+        4,
+        "When this creature enters, draw a card at the beginning of the "
+        "next turn's upkeep.",
+        "value",
+    ),
+    (
+        "Powered Up",
+        "Creature \u2014 Fox",
+        2,
+        "Power-up \u2014 {5}{U}: Put a +1/+1 counter on this creature and "
+        "draw two cards.",
+        "spell",
+    ),
+    (
+        "Exhausted",
+        "Creature \u2014 Fox",
+        2,
+        "Exhaust \u2014 {U}, {T}: Draw three cards.",
+        "spell",
+    ),
+    (
+        "One Time",
+        "Creature \u2014 Fox",
+        2,
+        "{4}{U}{U}: Draw three cards. Activate only if this creature is "
+        "blue and only once.",
+        "spell",
+    ),
+    (
+        "One a Turn",
+        "Creature \u2014 Fox",
+        2,
+        "{1}: Draw a card. Activate only once each turn.",
+        "engine",
+    ),
+    (
+        "Given Up",
+        "Creature \u2014 Fox",
+        1,
+        "Whenever you cast a Spirit spell, you may sacrifice this "
+        "creature. If you do, draw a card.",
+        "spell",
+    ),
+    (
+        "Swept Away",
+        "Artifact",
+        1,
+        "{4}, {T}: Exile this artifact and all cards from all graveyards. "
+        "Draw a card.",
+        "spell",
+    ),
+    (
+        "One Fight",
+        "Creature \u2014 Fox",
+        5,
+        "Rage \u2014 When this creature enters, choose target creature. "
+        "Whenever that creature dies this turn, you draw a card.",
+        "spell",
+    ),
+    (
+        "Their Goat",
+        "Creature \u2014 Fox",
+        2,
+        "{1}: Draw a card. Only your opponents may activate this ability "
+        "and only as a sorcery.",
+        "spell",
+    ),
+    (
+        "Same Hand",
+        "Enchantment",
+        5,
+        "Whenever you cast a spell, put the cards in your hand on the "
+        "bottom of your library in any order, then draw that many cards.",
+        "spell",
+    ),
+    (
+        "Better Draw",
+        "Artifact",
+        10,
+        "{X}, {T}: The next time you would draw a card this turn, instead "
+        "look at the top X cards of your library, put all but one of them "
+        "on the bottom of your library in a random order, then draw a "
+        "card. X can't be 0.",
+        "spell",
+    ),
     # A cheap permanent that draws as it enters is a cantrip (Kenrith's
     # Transformation, Spreading Seas).
     (

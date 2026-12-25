@@ -49,6 +49,8 @@ class Does(enum.Enum):
     FROM_GRAVEYARD = enum.auto()
     # The spell is cast again for nothing: "Rebound".
     CASTS_ITSELF = enum.auto()
+    # Its ability works once, however long the card stays: "Exhaust".
+    WORKS_ONCE = enum.auto()
     # A token that taps or is spent for mana.
     MANA_TOKEN = enum.auto()
     # Card draw, mana or anything else the sorter knows in other words.
@@ -127,6 +129,9 @@ KEYWORDS = (
     Keyword("cipher", Does.CASTS_ITSELF),
     # Every turn (Echocasting Symposium).
     Keyword("paradigm", Does.CASTS_ITSELF),
+    # A power-up says so only in its reminder text (Bold Biochemist).
+    Keyword("exhaust", Does.WORKS_ONCE),
+    Keyword("power-up", Does.WORKS_ONCE),
     # Spent once.
     Keyword("gold token", Does.MANA_TOKEN),
     Keyword("black lotus token", Does.MANA_TOKEN),

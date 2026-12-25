@@ -14,7 +14,7 @@ Typical use:
 
 import re
 
-from modules import cardtext, luck
+from modules import cardtext, keywords, luck
 
 # The top card of your library put into your hand: a draw in all but name
 # (Necropotence, Ad Nauseam, Dark Confidant).
@@ -302,7 +302,24 @@ DRAWS_ONCE = re.compile(
     # is part of it.
     r"^[^\n]*\b(?:sacrifice|exile|discard) (?:this|it)\b[^:\n]*:"
     r"(?!(?s:.)*\bthe monarch\b)(?s:.)*\b(?:draw|into your hand)"
-    r"|^[^\n:]*:[^\n]*\bsacrifice this(?: \w+)? and draw\b"
+    # Silent Gravestone's "exile this artifact and all cards from all
+    # graveyards. Draw a card" is one too.
+    r"|^[^\n:]*:[^\n]*\b(?:sacrifice this(?: \w+)? and draw\b"
+    r"|exile this(?: \w+)? and\b[^\n]*\bdraw)"
+    # So does "you may sacrifice this creature. If you do, draw a card"
+    # (Dreamcatcher), or "it" (Impaler Shrike).
+    r"|^[^\n]*\bsacrifice (?:it|this(?: \w+)?)\. "
+    r"if you do, [^.\n]*\bdraws?\b"
+    # It says it works once: "Exhaust \u2014", "Activate only once" (but not
+    # "only once each turn").
+    rf"|^{keywords.one_of(keywords.Does.WORKS_ONCE)} \u2014 "
+    r"|^(?=[^\n]*\bdraws?\b)[^\n]*\bactivate only (?:[^.\n]* )?once\."
+    # What it starts as it arrives is over that turn: T'Pring's "whenever a
+    # creature that fought this way dies this turn, you draw a card".
+    r"|^(?:[^.\n]* \u2014 )?when this\b[^\n]*(?:\buntil end of turn, whenever\b"
+    r"|\bwhenever [^,\n]*\bthis turn,)"
+    # You never draw with it: Oft-Nabbed Goat.
+    r"|^[^\n]*\bonly your opponents may activate this ability\b"
     # You give the card away: Humble Defector's "{T}: Draw two cards. Target
     # opponent gains control of this creature."
     r"|^(?=[^\n]*\bdraws?\b)[^\n]*\bgains control of this\b"
@@ -367,6 +384,21 @@ def draw_text(text: str) -> str:
         r"\b(at the beginning of) the (upkeep|draw step) of enchanted "
         r"\w+'s controller, that player draws\b",
         r"\1 your \2, you draw",
+        text,
+    )
+    # A hand for another of the same size is no more cards (Mindmoil).
+    text = re.sub(
+        r"\bput the cards in your hand on the bottom of your library in any "
+        r"order, then draw that many cards",
+        "look at cards",
+        text,
+    )
+    # The draw at the end of Aladdin's Lamp's "the next time you would draw a
+    # card this turn, instead look at the top X cards" is the one it replaces.
+    text = re.sub(
+        r"\bthe next time you would \[draw\] a card this turn, instead "
+        r"[^.\n]*",
+        "",
         text,
     )
     # A Commander deck has one copy, so "draw cards equal to the number of
@@ -566,7 +598,9 @@ def sort_draw(
         ]
         if any(
             re.search(
-                r"\bwhenever\b|\bat the beginning of\b(?! your next)",
+                # Not "draw a card at the beginning of the next turn's upkeep"
+                # (Carrier Pigeons), which is one card, a little later.
+                r"\bwhenever\b|\bat the beginning of\b(?! (?:your|the) next)",
                 FOR_ONE_TURN.sub("", ability),
             )
             or ACTIVATED.match(GIVES_ACTIVATED.sub("", ability))
