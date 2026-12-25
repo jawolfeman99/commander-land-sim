@@ -206,6 +206,10 @@ KEYWORDS = (
     Keyword("discover", Does.OWN_RULE, why="notes.ALWAYS_FREE"),
     Keyword("empower jace", Does.OWN_RULE, why="notes.MAKES_JACE"),
     Keyword("landcycling", Does.OWN_RULE, why="notes.LANDCYCLING"),
+    Keyword("plainscycling", Does.OWN_RULE, why="notes.LANDCYCLING"),
+    Keyword("swampcycling", Does.OWN_RULE, why="notes.LANDCYCLING"),
+    Keyword("mountaincycling", Does.OWN_RULE, why="notes.LANDCYCLING"),
+    Keyword("forestcycling", Does.OWN_RULE, why="notes.LANDCYCLING"),
     Keyword("lander token", Does.OWN_RULE, why="notes.LANDER"),
     Keyword("treasure", Does.OWN_RULE, why="notes.TREASURE"),
     Keyword("treasure token", Does.OWN_RULE, why="notes.TREASURE"),
@@ -233,6 +237,15 @@ KEYWORDS = (
         why="It swaps a card in your hand for another.",
     ),
     Keyword("cycling", Does.NOTHING, why="It swaps the card for another."),
+    Keyword(
+        "wizardcycling", Does.NOTHING, why="It swaps the card for another."
+    ),
+    Keyword("buyback", Does.NOTHING, why="You pay more to keep the same card."),
+    Keyword(
+        "explore",
+        Does.NOTHING,
+        why="It gets you a card only if the top one is a land.",
+    ),
     Keyword(
         "disguise",
         Does.NOTHING,
