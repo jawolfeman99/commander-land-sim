@@ -382,14 +382,16 @@ def _makes_one(ability: str, need: Need) -> bool:
 def _sacrifices(card: scryfall.Card, ability: str, need: Need) -> bool:
     """Tells whether an ability has you sacrifice what another waits for.
 
-    You sacrifice Treasure and the like to use them.
+    You sacrifice Treasure and the like to use them, and a Saga after its
+    last chapter: its reminder text says "Sacrifice after III", unless it
+    turns into something else.
     """
     to_use = _NAMED_TOKEN.search(ability) or "acrifice this token" in ability
     if to_use and _makes_one(ability, need):
         return True
     return any(
         _is_one(card, need)
-        if words.startswith(("this", "it"))
+        if words.startswith(("this", "it", "after"))
         else "permanent" in words or card_types.is_type(need.types, words, [])
         for words in re.findall(
             r"(?<!they )(?<!player may )(?<!opponent may )"

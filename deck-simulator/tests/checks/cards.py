@@ -3417,6 +3417,11 @@ DISCARD_DRAW = (
     "turn \u2014\n\u2022 Draw a card.\n\u2022 Each opponent loses 3 life."
 )
 SACRIFICE_DRAW = "Whenever you sacrifice a creature, draw a card."
+SAGA_DRAW = "Whenever you sacrifice an enchantment, draw a card."
+SAGA = (
+    "(As this Saga enters and after your draw step, add a lore counter.{})\n"
+    "I, II, III \u2014 You gain 1 life."
+)
 SHIP = "Legendary Artifact \u2014 Vehicle"
 FOX = ("Legendary Creature \u2014 Fox", "")
 UNFED_CASES = [
@@ -3427,6 +3432,16 @@ UNFED_CASES = [
     (
         "9 Vehicles and a commander that's one",
         VEHICLE_DRAW, SHIP, "", 9, (SHIP, ""), "", "engine",
+    ),
+    (
+        "Sagas are sacrificed (Narci, Fable Singer)",
+        SAGA_DRAW, "Enchantment \u2014 Saga",
+        SAGA.format(" Sacrifice after III."), 12, FOX, "", "engine",
+    ),
+    (
+        "ones that turn into creatures aren't",
+        SAGA_DRAW, "Enchantment \u2014 Saga", SAGA.format(""), 12, FOX, "",
+        "spell",
     ),
     (
         "a creature commander is one creature",
