@@ -588,6 +588,26 @@ CARD_CASES = [
         "Enchant creature\nWhen this Aura enters, draw a card.",
         "cantrip",
     ),
+    # Riddles in the Dark was a plain spell: an opponent picks your pile.
+    (
+        "Their Pick",
+        "Instant",
+        3,
+        "Look at the top four cards of your library and separate them into a "
+        "face-down pile and a face-up pile. An opponent chooses one of the "
+        "piles. Put that pile into your hand and the other into your "
+        "graveyard.",
+        "draw2",
+    ),
+    (
+        "Graveyard Piles",
+        "Sorcery",
+        3,
+        "Exile up to five target permanent cards from your graveyard and "
+        "separate them into two piles. An opponent chooses one of those piles. "
+        "Put that pile into your hand and the other into your graveyard.",
+        "spell",
+    ),
     # One pile of five cards is about two (Fact or Fiction).
     (
         "Piles",

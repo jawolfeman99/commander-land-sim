@@ -63,8 +63,12 @@ def cards_drawn(text: str) -> int:
 
 
 # Cards a split into piles keeps: Fact or Fiction's five cards in two piles
-# give you about two.
+# give you about two, whether you take one or an opponent gives you "that pile"
+# (Steam Augury). Not cards from your graveyard (Split the Spoils).
 PILE_KEPT = 2
+PILE = re.compile(
+    r"\bcards of your library\b[^\n]*\bput (?:one|that) pile into your hand\b"
+)
 
 
 # A card from each opponent: Manifold Insights' "each opponent chooses a
@@ -83,7 +87,7 @@ def cards_kept(text: str) -> int:
     A pile put into your hand (Fact or Fiction) keeps PILE_KEPT, and a card
     chosen by each opponent one for each of them.
     """
-    piles = [PILE_KEPT] if "put one pile into your hand" in text else []
+    piles = [PILE_KEPT] if PILE.search(text) else []
     piles += [OPPONENTS] if ONE_FROM_EACH.search(text) else []
     return max(
         cardtext.counts(
