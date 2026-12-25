@@ -62,6 +62,7 @@ banned_and_game_changers	Narset, Parter of Veils	may find you a noncreature, non
 banned_and_game_changers	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 banned_and_game_changers	Primeval Titan	finds lands in a way the sims don't play, played as a plain spell
+banned_and_game_changers	Prophet of Kruphix	makes mana by untapping lands, played as a plain spell
 banned_and_game_changers	Recurring Nightmare	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	Rofellos, Llanowar Emissary	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 banned_and_game_changers	Secrets of Paradise	makes mana in a way the sims don't play, played as a plain spell
@@ -500,6 +501,7 @@ rulebreaker_whtz_250	Wayfarer's Bauble	finds lands in a way the sims don't play,
 rulebreaker_whtz_250	Windfall	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 selvala_parley	Beast Whisperer	costs 4, played as a 3-mana card that draws an extra card every turn
+selvala_parley	Collective Voyage	finds lands in a way the sims don't play, played as a plain spell
 selvala_parley	Elvish Archdruid	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
 selvala_parley	Garruk, Primal Hunter	draws with a minus ability, which the sims don't play, played as a plain spell

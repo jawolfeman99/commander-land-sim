@@ -462,7 +462,7 @@ Demonic Consultation	spell	finds you a card, which the sims don't play, played a
 Demonic Tutor	spell	finds you a card, which the sims don't play, played as a plain spell		
 Den of the Bugbear	land			R
 Dependable Quinjet	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Derevi, Empyrial Tactician	spell		commander	
+Derevi, Empyrial Tactician	spell	makes mana by untapping lands, played as a plain spell	commander	
 Descent into Avernus	spell	makes Treasure, played as a plain spell		
 Desert	land			C
 Desert of the Fervent	land tapped			R
@@ -1063,6 +1063,7 @@ Kilo, Apogee Mind	spell		commander
 Kindred Discovery	engine	costs 5, played as a 3-mana card that draws an extra card every turn			combat
 King T'Challa // Black Panther, Hope Enduring	engine		commander		combat and doing something twice in a turn
 Kinnan, Bonder Prodigy	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
+Kiora's Follower	spell	makes mana by untapping lands, played as a plain spell		
 Kiora, Behemoth Beckoner	engine				a creature you control with power 4 or greater enters
 Kishla Village	land			G
 Kitchen	land tapped			UG
@@ -1565,7 +1566,7 @@ Remote Farm	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Remote Isle	land tapped			U
 Replicating Ring	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Reprieve	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Resonating Lute	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Resonating Lute	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn		
 Restless Anchorage	land tapped			WU
 Restless Bivouac	land tapped			WR
 Restless Cottage	land tapped			BG
@@ -2064,6 +2065,7 @@ The Grey Havens	land			WUBRG
 The Hunter Maze	land tapped			G
 The Irencrag	rock			
 The Jolly Balloon Man	spell		commander	
+The Last Agni Kai	spell	makes mana in a way the sims don't play, played as a plain spell		
 The Locust God	spell		commander	
 The Lonely Mountain	land			R
 The Lord of Pain	spell		commander	

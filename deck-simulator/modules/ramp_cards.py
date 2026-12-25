@@ -68,23 +68,34 @@ def is_filter(ability: str) -> bool:
     """Tells whether a mana ability only changes the mana's color.
 
     It spends as much as it makes ("{2}, {T}: Add one mana of any color":
-    Celestial Prism) or gives lands another color (Joiner Adept).
+    Celestial Prism) or gives lands another color (Joiner Adept). Not one that
+    makes more as the game goes on ("{2}, {T}: Add {B} for each Swamp you
+    control", Magus of the Coffers).
     """
     cost, _, effect = ability.partition(":")
     made = cardtext.mana_made(effect)
+    if re.search(r"\badd [^.]*\bfor each\b", effect):
+        return False
     return bool(made and mana_in(cost) >= made) or bool(
         re.search(r'\blands\b[^"]*\bhave "', ability)
     )
 
 
 def only_fixes_colors(text: str) -> bool:
-    """Tells whether every ability that adds mana is a filter."""
+    """Tells whether every ability that adds mana is a filter.
+
+    Not when it gives lands more than the one mana they make (Tectonic Split).
+    """
     adding = [
         ability
         for ability in cardtext.abilities(text)
         if re.search(r"\badd\b", ability)
     ]
-    return bool(adding) and all(is_filter(ability) for ability in adding)
+    return bool(adding) and all(
+        is_filter(ability)
+        and (cardtext.mana_made(ability) <= 1 or mana_in(ability.split(":")[0]))
+        for ability in adding
+    )
 
 
 def mana_waits_for(text: str) -> str:

@@ -952,6 +952,14 @@ def _land_mana(text: str) -> str:
         text,
     ):
         return FINDS_LANDS
+    # Everyone finds some, you too: New Frontiers, Veteran Explorer.
+    if re.search(
+        r"\b(?:each (?:player|friend)|target players)\b[^.\n]*"
+        rf"\bsearch(?:es)? their library for [^.\n]*{LAND_CARD.pattern}"
+        r"[^.\n]*\bonto the battlefield",
+        text,
+    ):
+        return FINDS_LANDS
     # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
     # Frantic Search's "Untap up to three lands" pays for itself.
     if re.search(
@@ -963,12 +971,30 @@ def _land_mana(text: str) -> str:
         text,
     ):
         return "makes mana by untapping lands"
+    # Kiora's Follower's "{T}: Untap another target permanent", again and
+    # again. Not Twiddle or Captain of the Mists, which spend the mana they
+    # make, nor what another player untaps (Curse of Inertia).
+    if re.search(
+        r"(?:^[^:{\n]*\{t\}[^:{\n]*:|\bwhenever|\bat the )"
+        r"(?:(?!\bplayer may\b)[^.\n])*\buntap (?:up to )?(?:"
+        + cardtext.COUNT
+        + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|nonland"
+        r"|snow|tapped)(?:, or |, | or | ))*"
+        r"(?:permanents?|lands?|forests?|plains|islands?|swamps?|mountains?"
+        r"|gates?)\b"
+        # Early Harvest, Llanowar Druid, Awakening.
+        r"|\buntaps? all (?:[a-z]+ (?:and )?)*?"
+        r"(?:lands|forests|plains|islands|swamps|mountains)\b",
+        text,
+        re.M,
+    ):
+        return "makes mana by untapping lands"
     # More land drops (Azusa, Burgeoning, Sakura-Tribe Scout) and Lander
     # tokens (a basic land later, for {2}).
     if re.search(
         r"\bplay an additional land"
         r"|\bplay (?:two|three|any number of) additional lands"
-        r"|put a land card from your hand onto the battlefield",
+        r"|put a (?:basic )?land card from your hand onto the battlefield",
         text,
     ):
         return "plays extra lands, which the sims don't"
@@ -1077,8 +1103,11 @@ def _other_mana(text: str) -> str:
         # one mana", Tangleroot's "that player adds {G}".
         r"\badds? (?:\{|(?:"
         + cardtext.COUNT
-        + r" )?mana\b|an amount of|an additional"
-        r"|one mana)"
+        + r" )?(?:mana\b|\{)|an amount of|an additional"
+        # Avatar Roku's "add six {R}"; Sakiko's "add that much {G}".
+        r"|(?:twice )?that much (?:mana\b|\{))"
+        # Doubling Cube.
+        r"|\bdouble the amount of [^.\n]*\bmana\b"
         # Nyxbloom Ancient: "it produces three times as much of that mana
         # instead".
         r"|\bproduces? (?:twice|\w+ times) as much\b",

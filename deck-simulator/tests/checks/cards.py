@@ -46,6 +46,24 @@ CARD_CASES = [
         "Stock Take in your graveyard.",
         "cantrip",
     ),
+    # Restorative Technique is Rampant Growth for a player you choose.
+    (
+        "Restoring",
+        "Sorcery",
+        3,
+        "Target player gains 2 life, then searches their library for a basic "
+        "land card, puts it onto the battlefield tapped, then shuffles.",
+        "growth",
+    ),
+    # Nexos's lands pay only for X.
+    (
+        "Coordinator",
+        "Creature",
+        2,
+        'Basic lands you control have "{T}: Add {C}{C}. Spend this mana only '
+        'on costs that contain {X}."',
+        "spell",
+    ),
     # Revealing until you find a card gets you one (Treasure Hunt, Abundant
     # Harvest, Fathom Trawl). A land is a land drop, and one in place of a
     # draw (Abundance) is no extra card.
@@ -1356,6 +1374,123 @@ NOTE_CASES = [
         3,
         "Draw two cards, then discard two cards. Untap up to three lands.",
         "makes mana by untapping lands, played as a plain spell",
+    ),
+    # Mana that isn't the card's own "{T}: Add {G}" (Kiora's Follower, Derevi,
+    # Early Harvest), and what only looks like it.
+    (
+        "Follower",
+        "Creature",
+        2,
+        "{T}: Untap another target permanent.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
+    (
+        "Tactician",
+        "Creature",
+        3,
+        "Whenever a creature you control deals combat damage to a player, you "
+        "may tap or untap target permanent.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
+    (
+        "Early Reaping",
+        "Instant",
+        3,
+        "Target player untaps all basic lands they control.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
+    (
+        "Mist Captain",
+        "Creature",
+        3,
+        "{1}{U}, {T}: You may tap or untap target permanent.",
+        "",
+    ),
+    (
+        "Curse of Rest",
+        "Enchantment",
+        3,
+        "Whenever a player attacks enchanted player with one or more "
+        "creatures, that attacking player may tap or untap target permanent "
+        "of their choice.",
+        "",
+    ),
+    # Magus of the Coffers, Avatar Roku, Sakiko, Doubling Cube, Tectonic Split.
+    (
+        "Coffer Mage",
+        "Creature",
+        5,
+        "{2}, {T}: Add {B} for each Swamp you control.",
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Fire Avatar",
+        "Creature",
+        5,
+        "Whenever a player attacks, add six {R}.",
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Summer Mother",
+        "Creature",
+        6,
+        "Whenever a creature you control deals combat damage to a player, add "
+        "that much {G}.",
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Twice Cube",
+        "Artifact",
+        2,
+        "{3}, {T}: Double the amount of each type of unspent mana you have.",
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Great Split",
+        "Enchantment",
+        6,
+        'Lands you control have "{T}: Add three mana of any one color."',
+        "makes mana in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Color Split",
+        "Enchantment",
+        3,
+        'Lands you control have "{T}: Add one mana of any color."',
+        "",
+    ),
+    (
+        "Great Feat",
+        "Sorcery",
+        4,
+        "Add seven {R}. You can cast only one more spell this turn.",
+        "one-shot mana (a ritual), played as a plain spell",
+    ),
+    # New Frontiers, Fertilid, Elvish Pioneer.
+    (
+        "Frontiers",
+        "Sorcery",
+        5,
+        "Each player may search their library for up to X basic land cards "
+        "and put them onto the battlefield tapped.",
+        "finds lands in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Fertile Beast",
+        "Creature",
+        4,
+        "{1}{G}, Remove a +1/+1 counter from this creature: Target player "
+        "searches their library for a basic land card, puts it onto the "
+        "battlefield tapped, then shuffles.",
+        "finds lands in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Pioneer",
+        "Creature",
+        1,
+        "When this creature enters, you may put a basic land card from your "
+        "hand onto the battlefield tapped.",
+        "plays extra lands, which the sims don't, played as a plain spell",
     ),
     # A token is called what it is: Curse of Opulence's was "(Gold, Powerstone,
     # Vibranium)".

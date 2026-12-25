@@ -212,14 +212,17 @@ def counts(pattern: str, text: str, yours: bool = False) -> list[int]:
 
 
 def mana_made(text: str) -> int:
-    """The most mana one "add ..." makes: {C}{C} is 2, "add three mana" is 3."""
+    """The most mana one "add ..." makes: {C}{C} is 2, "add three mana" is 3.
+
+    "Add seven {R}" (Irencrag Feat) is 7.
+    """
     most = 0
     for clause in re.findall(r"\badd ([^.]*)", text):
         leading = re.match(r"(?:\{[wubrgc]\})+", clause)
         symbols = (
             len(re.findall(r"\{[wubrgc]\}", leading.group(0))) if leading else 0
         )
-        amounts = counts(rf"^({COUNT}) mana\b", clause)
+        amounts = counts(rf"^({COUNT}) (?:mana\b|\{{[wubrgc]\}})", clause)
         most = max(most, symbols, *amounts)
     return most
 
@@ -325,6 +328,12 @@ REVEAL_UNTIL = (
     r"|all cards revealed this way) into your hand[^.\n]*"
 )
 SPELLED_OUT = [
+    # You're the player you choose (Fertilid, Restorative Technique).
+    (
+        r"\btarget player (?:gains \d+ life, then )?searches their library "
+        r"for ([^.\n]*\bland cards?\b[^.\n]*?), puts (it|them)\b",
+        r"search your library for \1, put \2",
+    ),
     (r"\binvestigates?\b", CLUE),
     # Firebending N: "Whenever this creature attacks, add N {R}" (Tundra
     # Tank), mana that lives only in the reminder text.
