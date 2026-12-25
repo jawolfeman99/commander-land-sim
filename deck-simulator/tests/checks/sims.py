@@ -1233,6 +1233,17 @@ def check_plan() -> int:
         ("a ramp cut of the whole kind says so",
          card_changes.cut_words({"what": "ramp", "kind": "rock"}, 2, entries)
          == "Arcane Signet and Chromatic Lantern (all your mana rocks)"),
+        # Palladium Myr, which makes two mana, was named as one to cut.
+        ("a ramp cut keeps a rock that makes more than the sims count",
+         card_changes.cut_words(
+             {"what": "ramp", "kind": "rock"}, 2,
+             [*entries, {"name": "Commander's Sphere", "kind": "rock",
+                         "mv": 3},
+              {"name": "Two-Mana Myr", "kind": "rock", "mv": 3,
+               "not_modeled": "costs 3 and adds 2, played as less"}])
+         == "two of your mana rocks, the priciest first: Chromatic Lantern, "
+            "Commander's Sphere, Arcane Signet; keep Two-Mana Myr if you "
+            "can, since it does more or costs less than the sims count"),
         # Kami of Whispered Hopes was one of "your priciest mana rocks".
         ("a mana creature isn't called a rock",
          card_changes.cut_words(

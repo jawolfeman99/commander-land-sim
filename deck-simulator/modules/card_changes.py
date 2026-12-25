@@ -316,6 +316,40 @@ def _choose(count: int, of: list[dict[str, Any]]) -> str:
     return f"{wording.count_word(count)} of {_names(of)}"
 
 
+def _apart(
+    entries: list[classify.Entry],
+) -> tuple[list[classify.Entry], list[classify.Entry]]:
+    """Splits cards into those the sims play as they are, and helpers.
+
+    Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands, Palladium
+    Myr's second mana and Animate Dead's or Howlpack Piper's 8-mana creature do
+    what the plan is after, though the sims don't count it. A note about what
+    a card costs you (Dismember's life) doesn't make it a helper.
+
+    Returns:
+        (the plain ones, the helpers).
+    """
+    helpers = [
+        entry
+        for entry in entries
+        if entry.get("not_modeled") and not entry.get("too_cheap")
+    ]
+    return [entry for entry in entries if entry not in helpers], helpers
+
+
+def _keep(helpers: list[classify.Entry]) -> str:
+    """Returns the end of a cut that says which cards to spare, or ""."""
+    if not helpers:
+        return ""
+    does = (
+        "they do more or cost" if len(helpers) > 1 else "it does more or costs"
+    )
+    return (
+        f"; keep {_names(helpers, None)} if you can, since {does} less than "
+        "the sims count"
+    )
+
+
 def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
     """Says which of the deck's cards a plan cuts.
 
@@ -377,14 +411,18 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
                 f"{wording.count_word(len(ramp))} {kind[1]}{besides}, the "
                 f"ones you like least ({_names(ramp)})"
             )
+        plain, helpers = _apart(ramp)
+        if len(plain) < count:
+            plain, helpers = ramp, []
         by_cost = sorted(
-            ramp, key=lambda e: (-int(e.get("mv") or 0), cardtext.called(e))
+            plain, key=lambda e: (-int(e.get("mv") or 0), cardtext.called(e))
         )
         return (
             f"{wording.count_word(count)} of your {kind[1]}, the priciest "
             "first: "
             + ", ".join(cardtext.called(e) for e in by_cost[:SHOWN_NAMES])
             + (" and more" if len(by_cost) > SHOWN_NAMES else "")
+            + _keep(helpers)
         )
     spells = [
         entry
@@ -398,16 +436,7 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
             f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
             f"cost{'' if count > 1 else 's'} {cost})"
         )
-    # Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands and Animate
-    # Dead's or Howlpack Piper's 8-mana creature do what the plan is after,
-    # though the sims play them as plain spells.
-    # Not a note about what the card costs you (Dismember's life).
-    helpers = [
-        entry
-        for entry in spells
-        if entry.get("not_modeled") and not entry.get("too_cheap")
-    ]
-    plain = [entry for entry in spells if entry not in helpers]
+    plain, helpers = _apart(spells)
     if not plain:
         plain, helpers = helpers, []
     some = (
@@ -422,14 +451,7 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
             f"{wording.count_word(short)} you'd miss least of the rest, which "
             f"do more or cost less than the sims count ({_names(helpers)})"
         )
-    many = len(helpers) > 1
-    keep = (
-        f"; keep {_names(helpers, None)} if you can, since "
-        f"{'they do more or cost' if many else 'it does more or costs'} less "
-        "than the sims count"
-        if helpers
-        else ""
-    )
+    keep = _keep(helpers)
     if not short:
         return f"{some}, {_names(plain)} first{keep}"
     return f"{some}, the ones you like least ({_names(plain)}){keep}"
