@@ -282,6 +282,24 @@ CARD_CASES = [
         "creature's controller, that player draws a card.",
         "engine",
     ),
+    # A land drop is the extra when you draw three (Lessons from Life), and
+    # the point when you draw one (Growth Spiral).
+    (
+        "Life Lessons",
+        "Sorcery",
+        4,
+        "Draw three cards. You may put a land card from your hand onto the "
+        "battlefield tapped.",
+        "draw3",
+    ),
+    (
+        "Spiral of Growth",
+        "Instant",
+        2,
+        "Draw a card. You may put a land card from your hand onto the "
+        "battlefield.",
+        "growth",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.

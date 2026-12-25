@@ -14,7 +14,7 @@ Typical use:
 import re
 from typing import NamedTuple
 
-from modules import card_types, cardtext, scryfall, stages
+from modules import card_types, cardtext, draw_cards, scryfall, stages
 
 
 def lands_sacrificed(text: str) -> int:
@@ -230,6 +230,8 @@ def sort_ramp(
         is_instant_or_sorcery
         and mana_value <= RAMP_COST
         and "put a land card from your hand onto the battlefield" in text
+        # Lessons from Life draws three: that's what you play it for.
+        and draw_cards.cards_drawn(text) < 2
     ):
         return dict(
             result,

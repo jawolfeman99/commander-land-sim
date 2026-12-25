@@ -608,7 +608,7 @@ Etched Cornfield	land			WG
 Ether	spell	makes mana in a way the sims don't play, played as a plain spell		
 Etherium Sculptor	spell	makes spells cheaper, played as a plain spell		
 Eumidian Hatchery	land			B
-Eureka Moment	growth	costs 4, played as a 2-mana spell that finds a land		
+Eureka Moment	draw2	plays extra lands, which the sims don't, and costs 4, played as a 2-mana spell that draws two		
 Evendo, Waking Haven	land tapped	land that makes more mana as the game goes on, but only with 12 or more charge counters, played as 1 mana		G
 Everflowing Chalice	rock			
 Everglades	land tapped	land that makes 2 or more mana, played as 1 mana		B
@@ -1113,7 +1113,7 @@ Lavaclaw Reaches	land tapped			BR
 Lazotep Quarry	land			WUBRG
 Leechridden Swamp	land tapped			B
 Legion Leadership // Legion Stronghold	land tapped			WR
-Lessons from Life	growth	costs 4, played as a 2-mana spell that finds a land		
+Lessons from Life	draw3	plays extra lands, which the sims don't, played as card draw only		
 Lethal Scheme	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Letter of Acceptance	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Leyline of Mutation	spell	makes spells cheaper, played as a plain spell		
