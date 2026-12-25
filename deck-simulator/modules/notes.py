@@ -307,6 +307,14 @@ PLAYS_FROM = re.compile(
     r"\byou may (?:play|cast) (?!this\b|it\b)[^.]*"
     r"\bfrom (?:the top of )?your (library|graveyard)\b"
 )
+# Each draw becomes two: "If you would draw a card except the first one you
+# draw in each of your draw steps, draw two cards instead" (Teferi's Ageless
+# Insight).
+DRAWS_DOUBLE = re.compile(
+    r"\bif you would draw [^.]*\bdraw (?:two|three|twice|that many)\b"
+)
+
+
 LIBRARY_CARDS = f"can play cards from the top of your library{UNPLAYED}"
 GRAVEYARD_CARDS = f"can play cards from your graveyard{UNPLAYED}"
 
@@ -317,6 +325,8 @@ def _more_cards(text: str) -> str:
         return f"can play other players' cards{UNPLAYED}"
     if found := PLAYS_FROM.search(text):
         return LIBRARY_CARDS if found[1] == "library" else GRAVEYARD_CARDS
+    if DRAWS_DOUBLE.search(text):
+        return f"draws more each time you draw{UNPLAYED}"
     return ""
 
 
@@ -353,8 +363,8 @@ def _gets_you(text: str, front_type: str) -> str:
     """Names the mana or cards some rules text gets you, or ""."""
     return (
         _one_shot_mana(text, front_type)
-        or _land_mana(text)
         or _other_mana(text)
+        or _land_mana(text)
         or _graveyard(text)
     )
 
@@ -689,7 +699,7 @@ def _land_mana(text: str) -> str:
     # (Rampant Growth) was sorted as such before this. Sword of Hearth and Home
     # finds one, then says "Put both cards onto the battlefield".
     if re.search(
-        r"search your library for [^.\n]*\bland cards?\b"
+        rf"search your library for [^.\n]*{LAND_CARD.pattern}"
         r"(?:[^.\n]*\. put\b)?[^.\n]*onto the battlefield",
         text,
     ):
@@ -803,7 +813,10 @@ def _other_mana(text: str) -> str:
         r"\badds? (?:\{|(?:"
         + cardtext.COUNT
         + r" )?mana\b|an amount of|an additional"
-        r"|one mana)",
+        r"|one mana)"
+        # Nyxbloom Ancient: "it produces three times as much of that mana
+        # instead".
+        r"|\bproduces? (?:twice|\w+ times) as much\b",
         text,
     ):
         return "makes mana in a way the sims don't play"

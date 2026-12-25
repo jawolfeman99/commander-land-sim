@@ -654,8 +654,8 @@ CARD_CASES = [
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
-    # Cards like Bolas's Citadel and Force of Will, and what must stay
-    # without a note.
+    # Cards like Bolas's Citadel, Force of Will and Nyxbloom Ancient, and what
+    # must stay without a note.
     (
         "Top Citadel",
         "Legendary Artifact",
@@ -697,6 +697,24 @@ NOTE_CASES = [
         "",
     ),
     (
+        "Ageless",
+        "Enchantment",
+        4,
+        "If you would draw a card except the first one you draw in each of "
+        "your draw steps, draw two cards instead.",
+        "draws more each time you draw, which the sims don't play, played "
+        "as a plain spell",
+    ),
+    (
+        "Lich",
+        "Creature — Zombie",
+        5,
+        "If you would draw a card, instead look at the top three cards of "
+        "your library, then put one into your hand and the rest into your "
+        "graveyard.",
+        "",
+    ),
+    (
         "Willful",
         "Instant",
         5,
@@ -721,6 +739,22 @@ NOTE_CASES = [
         "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for "
         "spells you cast.",
         "makes spells cheaper, played as a plain spell",
+    ),
+    (
+        "Old Binding",
+        "Enchantment — Saga",
+        4,
+        "II \u2014 Search your library for a Forest card, put it onto the "
+        "battlefield tapped, then shuffle.",
+        "finds lands in a way the sims don't play, played as a plain spell",
+    ),
+    (
+        "Bloom Ancient",
+        "Creature — Elemental",
+        7,
+        "If you tap a permanent for mana, it produces three times as much "
+        "of that mana instead.",
+        "makes mana in a way the sims don't play, played as a plain spell",
     ),
     # A planeswalker's draw is said next to what else it does (Will Kenrith).
     (

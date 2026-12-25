@@ -143,7 +143,7 @@ Bant Panorama	land	land that finds another land for mana, played as a land that 
 Barad-dûr	land			B
 Baral, Chief of Compliance	spell	makes spells cheaper, played as a plain spell	commander	
 Barbarian Ring	land			R
-Bard, King of Dale	spell		commander	
+Bard, King of Dale	spell	draws more each time you draw, which the sims don't play, played as a plain spell	commander	
 Barkchannel Pathway // Tidechannel Pathway	land			UG
 Baron, Airship Kingdom	land tapped			UR
 Barren Moor	land tapped			B
@@ -167,6 +167,7 @@ Bident of Thassa	engine	costs 4, played as a 3-mana card that draws an extra car
 Big Apple, 3 a.m.	land tapped			WUBRG
 Big Score	draw2	makes Treasure, and costs 4, played as a 2-mana spell that draws two		
 Billiard Room	land tapped			BR
+Binding the Old Gods	spell	finds lands in a way the sims don't play, played as a plain spell		
 Birds of Paradise	dork			
 Birgi, God of Storytelling // Harnfel, Horn of Bounty	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Birnin Zana Plaza	land tapped			WG
@@ -1019,6 +1020,7 @@ Kazandu Mammoth // Kazandu Valley	land tapped			G
 Kazandu Refuge	land tapped			RG
 Kazuul's Fury // Kazuul's Cliffs	land tapped			R
 Kediss, Emberclaw Familiar	spell		commander partner	
+Keeper of the Accord	spell	finds lands in a way the sims don't play, played as a plain spell		
 Kefka, Court Mage // Kefka, Ruler of Ruin	spell		commander	
 Keldon Megaliths	land tapped			R
 Keldon Necropolis	land			C
@@ -1321,6 +1323,7 @@ Noxious Revival	spell	takes 2 life for part of its cost, played as if the life w
 Nurturing Peatland	land			BG
 Nykthos, Shrine to Nyx	land	land that makes more mana as the game goes on, played as 1 mana		WUBRG
 Nyx Lotus	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
+Nyxbloom Ancient	spell	makes mana in a way the sims don't play, played as a plain spell		
 Oakhollow Village	land			G
 Ob Nixilis, the Ascended	spell		commander	
 Obelisk of Bant	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1959,6 +1962,7 @@ Tatyova, Benthic Druid	engine	costs 5, played as a 3-mana card that draws an ext
 Team Transmitter	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Tectonic Edge	land			C
 Teetering Peaks	land tapped			R
+Teferi's Ageless Insight	spell	draws more each time you draw, which the sims don't play, played as a plain spell		
 Teferi's Isle	land tapped	land that makes 2 or more mana, played as 1 mana		U
 Teferi, Time Raveler	spell	draws with a minus ability, which the sims don't play, played as a plain spell		
 Tekuthal, Inquiry Dominus	spell		commander	

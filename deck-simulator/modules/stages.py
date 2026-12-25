@@ -41,11 +41,12 @@ UNEXPLAINED = ("Max speed",)
 # sense ("if you do", "if it's a land card", "if you can't", "if the player
 # does", "if you paid life this way"), or that's about another choice ("if
 # able") or what happens in place of something ("if you would create a Clue").
-# Your own turn comes around every time ("during each of your turns").
+# Your own turn comes around every time ("during each of your turns"), and you
+# do tap things for mana ("if you tap a permanent for mana").
 _CONDITION = re.compile(
     r"(?:^|\u2014 |, |\bactivate only |\bto cast )"
     r"((?:if|as long as|during)"
-    r"(?! (?:able|you do|you don't|a player does|no one does)\b"
+    r"(?! (?:able|you do|you don't|you tap|a player does|no one does)\b"
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
     r"|(?<=\bduring) (?:each of )?your turns?\b(?! and\b))"
     r"(?![^,.\n]*\b(?:this way|can't|don't|would)\b)"
