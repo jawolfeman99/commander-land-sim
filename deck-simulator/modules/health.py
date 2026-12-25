@@ -165,8 +165,7 @@ SIGNS = [
         worse="your hand runs out more often",
         percent=True,
         unit="",
-        fix="more card draw, or a few bigger spells in place of cheap ones "
-        "or ramp",
+        fix="more card draw, or a few bigger spells in place of cheap ones",
     ),
     Sign(
         key="wasted_t1_t8",

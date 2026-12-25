@@ -571,6 +571,7 @@ def check_report() -> int:
     checks += _draw_words()
     checks += _land_count(played)
     checks += _land_clash()
+    checks += _out_of_cards(played)
     checks += _spare_lands()
     checks += _other_plans()
     checks += _enough_lands()
@@ -1524,6 +1525,24 @@ def _spare_lands() -> list[tuple[str, bool]]:
             (f"{shares}: {verdict['text']}", wanted in verdict["text"])
         )
     return checks
+
+
+def _out_of_cards(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks a deck that runs out of cards gets one piece of advice.
+
+    A Sonic deck with 1 ramp card was told to add some, and beside that to
+    play more spells "in place of lands or ramp".
+    """
+    rows = {row["folder"]: row for row in plan_rows(played, 0.3)}
+    verdict = questions.QUESTIONS["card-draw"].verdict_in(rows)
+    assert verdict is not None
+    helps = health.sign_for("empty_t8").fix
+    return [
+        (
+            f"the health section's advice: {verdict['text']}",
+            helps in verdict["text"] and "ramp" not in verdict["text"],
+        )
+    ]
 
 
 def _land_count(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:

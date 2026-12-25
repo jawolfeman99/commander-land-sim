@@ -110,8 +110,7 @@ def _verdict(
             return advice.finding(
                 advice.LOOK,
                 "You run out of cards more than the benchmark deck",
-                text + " More card draw, or a few more spells in place of "
-                "lands or ramp, keeps your hand full.",
+                f"{text} What usually helps: {empty.sign.fix}.",
             )
     return advice.finding(
         advice.GOOD,
