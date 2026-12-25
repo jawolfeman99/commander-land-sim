@@ -444,10 +444,13 @@ def _step_words(
     cut = steps[0]["cut"]
     count = sum(step["count"] for step in steps)
     gone = card_changes.cut_words(cut, count, found.entries)
-    if cut["what"] == "tapped":
-        return f"Swap {gone} for lands that come in untapped, like basic lands."
-    have = {str(entry["name"]).lower() for entry in found.entries}
     colors = found.profile.get("colors", "")
+    if cut["what"] == "tapped":
+        like = "basic lands"
+        if len(colors) > 1:
+            like = f"ones that make two or more of your colors, or {like}"
+        return f"Swap {gone} for lands that come in untapped, like {like}."
+    have = {str(entry["name"]).lower() for entry in found.entries}
     added = [
         card_changes.add_words(step["add"], step["count"], colors, have)
         for step in steps

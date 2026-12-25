@@ -948,6 +948,12 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("and is better off than its mana budget shows",
          better in build(rows, commander_sink=True)
          and better not in warned),
+        # The colors section asks for those too, so basics alone go against it.
+        ("a deck of two colors is offered untapped lands of both",
+         "untapped, like ones that make two or more of your colors, or basic "
+         "lands." in build(rows)),
+        ("a deck of one color is offered basic lands",
+         "untapped, like basic lands." in build(rows, colors="G")),
     ]  # fmt: skip
 
 
