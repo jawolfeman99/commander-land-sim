@@ -306,7 +306,7 @@ def _own_colors(card: Card) -> set[str]:
     return made | _type_colors(card["type_line"])
 
 
-def land_colors(card: Card) -> str:
+def land_colors(card: Card, leaders: Iterable[Card] = ()) -> str:
     """Returns the colors a land can make, in WUBRG order.
 
     From Scryfall's produced_mana (Command Tower makes all five), its basic
@@ -314,8 +314,16 @@ def land_colors(card: Card) -> str:
     fetches, what it names (Evolving Wilds: any basic, so every color). In a
     deck, that's what it can find there (see fetch_colors). "" if only
     colorless.
+
+    Args:
+        card: The land.
+        leaders: The deck's commanders: Command Tower makes only their colors,
+            whatever else a rule of theirs lets into the deck.
     """
     made = _own_colors(card)
+    identity = {color for one in leaders for color in one["color_identity"]}
+    if identity and "commander's color identity" in card["oracle_text"]:
+        made &= identity
     search = _SEARCH.search(cardtext.text_of(cardtext.playable_face(card)))
     if search:
         any_land = set(WUBRG) if "land" in search[1] else set()
@@ -470,8 +478,8 @@ def limit_colors(
         castable = _castable(limit.casts, spells) if limit else total
         if limit and castable * 2 < total:
             entry["makes"] = limit.otherwise
-            entry["limited"] = (
-                f"its colored mana casts only {castable} of your {total} "
-                "cards with a color"
+            entry["limited"] = f"{castable} of your {total} cards with a color"
+            entry["why"] += (
+                f"; its colored mana casts only {entry['limited']} (not "
+                "counted)"
             )
-            entry["why"] += f"; {entry['limited']} (not counted)"

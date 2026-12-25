@@ -186,7 +186,8 @@ your deck with your real lands, then with lands that all make every color, on th
 lands' colors cost you: how much less mana you spend by turn 8 and how much later your commander comes down. The
 report's "Your colors" section shows it, with how many lands make each color next to how many of your cards need it.
 Under half a mana is good enough; over a full mana, more lands like Command Tower or Breeding Pool are the thing to
-try. Lands that make none of your colors (Rogue's Passage) are the first to swap for them, then ones that make only one.
+try. Lands that make none of your colors (Rogue's Passage) are the first to swap for them, then ones that make only one. A
+land whose colors too few of your cards can use (Cavern of Souls) isn't counted as making them, and the report says so.
 It counts your cards' and your commander's own colored costs (a colorless artifact needs no color), and every land as
 untapped (tapped lands have their own question).
 

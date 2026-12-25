@@ -922,6 +922,7 @@ sisko_moxfield	fetches	3
 sisko_moxfield	growth	3
 sisko_moxfield	land_colors	{"": 1, "B": 1, "BG": 2, "BR": 2, "G": 2, "R": 1, "RG": 2, "U": 1, "UB": 1, "UG": 2, "UR": 1, "W": 2, "WB": 2, "WG": 2, "WR": 2, "WRG": 2, "WU": 2, "WUB": 1, "WUBRG": 5, "WUG": 2}
 sisko_moxfield	lands	36
+sisko_moxfield	limited_lands	1
 sisko_moxfield	pips	1
 sisko_moxfield	ramp	11
 sisko_moxfield	ramp_colors	{"B": 0, "G": 5, "R": 0, "U": 0, "W": 0}

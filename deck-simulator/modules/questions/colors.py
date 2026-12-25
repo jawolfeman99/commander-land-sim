@@ -40,6 +40,8 @@ class Details(TypedDict):
         lands: How many lands it plays.
         every: How many of them make every one of your colors.
         colorless: How many of them make none of your colors.
+        limited: How many of those do, but only for some of your cards
+            (land_cards.limit_colors). Missing from older results.
         lands_by_color: {color: the lands that make it}.
         cards_by_color: {color: the nonland cards that need it}.
         pair: Whether it has two commanders; the commander's turn is then
@@ -55,6 +57,7 @@ class Details(TypedDict):
     lands: int
     every: int
     colorless: int
+    limited: int
     lands_by_color: dict[str, int]
     cards_by_color: dict[str, int]
     pair: bool
@@ -100,6 +103,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             lands=deck["lands"],
             every=lands["duals"],
             colorless=lands["land_list"].count(""),
+            limited=deck.get("limited_lands", 0),
             lands_by_color=lands_by_color,
             cards_by_color={color: needs.get(color, 0) for color in colors},
             pair=pair,
@@ -123,14 +127,20 @@ def _needs_two_colors(deck: classify.Profile) -> str:
     return ""
 
 
+def _no_use(details: Details) -> int:
+    """Counts the lands that make none of your colors for any card."""
+    return max(0, details["colorless"] - details.get("limited", 0))
+
+
 def _lands_to_swap(details: Details) -> str:
     """Says which lands to swap for ones that fix your colors, worst first.
 
     A land that makes none of your colors holds them back the most. Swapping
     Sonic the Hedgehog's 2 worst for lands of two colors brought his commander
-    out twice as much sooner as swapping 2 that made one color.
+    out twice as much sooner as swapping 2 that made one color. Not Cavern of
+    Souls, which makes every color for The Ur-Dragon and its Dragons.
     """
-    count = details["colorless"]
+    count = _no_use(details)
     if not count:
         return "Swap out ones that make only one."
     one = count == 1
@@ -234,21 +244,38 @@ def _tables(details: Details) -> list[sim_tables.Table]:
 
 
 def _no_colors(details: Details, entries: list[classify.Entry]) -> str:
-    """Names the lands that make none of your colors, or returns ""."""
-    if not details["colorless"]:
-        return ""
-    names = [
-        cardtext.called(entry)
-        + (f": {entry['limited']}" if entry.get("limited") else "")
-        for entry in entries
-        if entry["kind"] == "land"
-        and not classify.colors_made(entry, details["colors"])
-    ]
-    return (
-        f"{details['colorless']} "
-        f"{wording.verb(details['colorless'], 'make')} none of them "
-        f"({'; '.join(names)}). "
-    )
+    """Names the lands that make none of your colors, or only for some cards.
+
+    Returns:
+        A sentence for each of the two, or "" if every land makes one.
+    """
+    # The lands' names, by what limits their colors ("" for no colors at all).
+    names: dict[str, list[str]] = {}
+    for entry in entries:
+        if entry["kind"] == "land" and not classify.colors_made(
+            entry, details["colors"]
+        ):
+            names.setdefault(entry.get("limited", ""), []).append(
+                cardtext.called(entry)
+            )
+    text = ""
+    if count := _no_use(details):
+        text += (
+            f"{count} {wording.verb(count, 'make')} none of them "
+            f"({wording.join_names(names.pop('', []))}). "
+        )
+    if count := details["colorless"] - count:
+        casts = "; ".join(
+            f"{wording.join_names(lands)}: {limit}"
+            for limit, lands in names.items()
+            if limit
+        )
+        text += (
+            f"{count} {wording.verb(count, 'make')} colors for only some of "
+            f"your cards, so {'it isn' if count == 1 else 'they aren'}'t "
+            f"counted as making them ({casts}). "
+        )
+    return text
 
 
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:

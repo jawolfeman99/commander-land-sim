@@ -443,7 +443,9 @@ def plan_rows(played: list[sim_rows.Row], worth: float) -> list[sim_rows.Row]:
     ]
 
 
-def colors_details(cost: float = 0.0, colorless: int = 0) -> colors.Details:
+def colors_details(
+    cost: float = 0.0, colorless: int = 0, limited: int = 0
+) -> colors.Details:
     """Returns a deck whose lands' colors cost this much mana."""
     yours, perfect = support.game_stats(20.0), support.game_stats(20.0)
     perfect["spent_t1_t8"] += cost
@@ -452,6 +454,7 @@ def colors_details(cost: float = 0.0, colorless: int = 0) -> colors.Details:
         lands=36,
         every=1,
         colorless=colorless,
+        limited=limited,
         lands_by_color={"G": 18, "U": 19},
         cards_by_color={"G": 30, "U": 30},
         pair=False,
@@ -462,9 +465,12 @@ def colors_details(cost: float = 0.0, colorless: int = 0) -> colors.Details:
     )
 
 
-def colors_verdict(cost: float, margin: float, colorless: int = 0) -> str:
+def colors_verdict(
+    cost: float, margin: float, colorless: int = 0, limited: int = 0
+) -> str:
     """Returns the verdict on lands whose colors cost this much mana."""
-    row = sim_row("colors", colors_details(cost, colorless), margin)
+    details = colors_details(cost, colorless, limited)
+    row = sim_row("colors", details, margin)
     finding = colors.QUESTION.verdict_in({"colors": row})
     return f"{finding['status']}: {finding['text']}" if finding else ""
 
@@ -492,7 +498,7 @@ ENTRIES: list[classify.Entry] = [
         "kind": "land",
         "mv": 0,
         "makes": "",
-        "limited": "its colored mana casts only 13 of your 50 cards",
+        "limited": "13 of your 50 cards with a color",
     },
 ]
 
@@ -635,10 +641,16 @@ def check_report() -> int:
              colors_verdict(cost, 0.1, 5) for cost in (0.7, 2.0))),
         ("with none of those, ones that make one color",
          "Swap out ones that make only one" in colors_verdict(0.7, 0.1)),
-        ("the colors section names them",
-         "5 make none of them (Rogue&#x27;s Passage; Mech Hangar: its colored "
-         "mana casts only 13 of your 50 cards). A color with"
-         in build([sim_row("colors", colors_details(colorless=5))])),
+        # The Ur-Dragon's deck was told to swap out Cavern of Souls first.
+        ("not lands that make them for some cards",
+         "Swap out ones that make only one" in
+             colors_verdict(2.0, 0.1, 4, 4)
+         and "Swap out the two that" in colors_verdict(2.0, 0.1, 6, 4)),
+        ("the colors section names both kinds",
+         "4 make none of them (Rogue&#x27;s Passage). 1 makes colors for only "
+         "some of your cards, so it isn&#x27;t counted as making them (Mech "
+         "Hangar: 13 of your 50 cards with a color). A color with"
+         in build([sim_row("colors", colors_details(colorless=5, limited=1))])),
         ("a cost inside its margin isn't one",
          colors_verdict(2.0, 2.5).startswith(advice.GOOD)),
         ("a clear swap is named", "2-mana rock" in swap_words(2.0)),

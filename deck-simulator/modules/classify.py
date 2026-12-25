@@ -141,6 +141,8 @@ class Profile(_Counts, total=False):
         commander_sink: Whether one has an ability to spend a lot of mana on
             (notes.mana_sink), which the sims never do. Only there if so.
         colors: Your colors (the commanders' color identity), such as "GU".
+        limited_lands: How many lands make their colors for too few of your
+            cards to count (land_cards.limit_colors).
         land_colors: How many lands make which of them:
             {"GU": 6, "G": 15, "U": 14, "": 1}.
         spell_colors: How many nonland cards need each of your colors:
@@ -166,6 +168,7 @@ class Profile(_Counts, total=False):
     commander_missed: list[str]
     commander_sink: bool
     colors: str
+    limited_lands: int
     land_colors: dict[str, int]
     spell_colors: dict[str, int]
     ramp_colors: dict[str, int]
@@ -440,6 +443,11 @@ def profile(
         "commander_ability_notes": [note.text for note in ability_notes],
         "colors": colors,
         "land_colors": land_colors,
+        "limited_lands": sum(
+            entry["qty"]
+            for entry in lands
+            if entry.get("limited") and not colors_made(entry, colors)
+        ),
         "spell_colors": spells_by_color(spells, colors, land_colors),
         "ramp_colors": spells_by_color(
             [entry for entry in spells if entry["kind"] in cardsort.RAMP],
