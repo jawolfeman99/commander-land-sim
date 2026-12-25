@@ -1235,6 +1235,16 @@ NOTE_CASES = [
         "this way until the end of your next turn.",
         "",
     ),
+    # Oblivion Sower.
+    (
+        "Sower",
+        "Creature \u2014 Eldrazi",
+        6,
+        "When you cast this spell, target opponent exiles the top four cards "
+        "of their library, then you may put any number of land cards that "
+        "player owns from exile onto the battlefield under your control.",
+        "finds lands in a way the sims don't play",
+    ),
     # Not when it does it anyway, or the words lean on what comes before them
     # or say what happens in place of something.
     (

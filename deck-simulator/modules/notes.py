@@ -642,7 +642,7 @@ def _land_mana(text: str) -> str:
         return "untaps lands that enter tapped, which the sims don't"
     for sentence in cardtext.sentences(text):
         found = re.search(
-            r"\bput (?:a|that|those|all|up to \w+|\w+) land cards?"
+            r"\bput (?:any number of|up to \w+|\w+) land cards?"
             r"[^.]* onto the battlefield",
             sentence,
         )
