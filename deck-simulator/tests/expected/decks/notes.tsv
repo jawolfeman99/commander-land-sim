@@ -49,6 +49,7 @@ banned_and_game_changers	Mox Pearl	costs 0 and adds 1, played as a 2-mana rock t
 banned_and_game_changers	Mox Ruby	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Mox Sapphire	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
+banned_and_game_changers	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 banned_and_game_changers	Primeval Titan	finds lands in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Recurring Nightmare	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	Rofellos, Llanowar Emissary	makes more mana as the game goes on, played as a 1-mana creature that adds 1
@@ -167,71 +168,89 @@ jasper_flint	Big Score	makes Treasure, played as card draw only
 jasper_flint	Birgi, God of Storytelling	makes mana in a way the sims don't play, played as a plain spell
 jasper_flint	Black Market Connections	makes Treasure, played as card draw only
 jasper_flint	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
+jasper_flint	Brainstealer Dragon	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
 jasper_flint	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_flint	Deadly Dispute	makes Treasure, played as card draw only
 jasper_flint	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_flint	Goldspan Dragon	makes Treasure, played as a plain spell
+jasper_flint	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Grim Hireling	makes Treasure, played as a plain spell
+jasper_flint	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Jeska's Will	one-shot mana (a ritual), played as card draw only
 jasper_flint	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_flint	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
+jasper_flint	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_flint	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_flint	Prosper, Tome-Bound	makes Treasure, played as card draw only
 jasper_flint	Rev, Tithe Extractor	makes Treasure, played as a plain spell
+jasper_flint	Stolen Strategy	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_flint	Vaan, Street Thief	makes Treasure, played as a plain spell
 jasper_flint	Widow-Making Infiltrator	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_flint	Wild-Magic Sorcerer	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_flint	Xorn	makes Treasure, played as a plain spell
+jasper_flint	You Find Some Prisoners	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Zidane Tribal	makes Treasure, played as a plain spell
 jasper_no_commander	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
 jasper_no_commander	Big Score	makes Treasure, played as card draw only
 jasper_no_commander	Birgi, God of Storytelling	makes mana in a way the sims don't play, played as a plain spell
 jasper_no_commander	Black Market Connections	makes Treasure, played as card draw only
 jasper_no_commander	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
+jasper_no_commander	Brainstealer Dragon	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
 jasper_no_commander	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_no_commander	Deadly Dispute	makes Treasure, played as card draw only
 jasper_no_commander	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_no_commander	Goldspan Dragon	makes Treasure, played as a plain spell
+jasper_no_commander	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Grim Hireling	makes Treasure, played as a plain spell
+jasper_no_commander	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Jeska's Will	one-shot mana (a ritual), played as card draw only
 jasper_no_commander	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_no_commander	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
+jasper_no_commander	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_no_commander	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_no_commander	Prosper, Tome-Bound	makes Treasure, played as card draw only
 jasper_no_commander	Rev, Tithe Extractor	makes Treasure, played as a plain spell
+jasper_no_commander	Stolen Strategy	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_no_commander	Vaan, Street Thief	makes Treasure, played as a plain spell
 jasper_no_commander	Widow-Making Infiltrator	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_no_commander	Wild-Magic Sorcerer	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_no_commander	Xorn	makes Treasure, played as a plain spell
+jasper_no_commander	You Find Some Prisoners	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Zidane Tribal	makes Treasure, played as a plain spell
 jasper_off_color	Bandit's Haul	costs 3 and adds 1, played as a 2-mana rock that adds 1
 jasper_off_color	Big Score	makes Treasure, played as card draw only
 jasper_off_color	Birgi, God of Storytelling	makes mana in a way the sims don't play, played as a plain spell
 jasper_off_color	Black Market Connections	makes Treasure, played as card draw only
 jasper_off_color	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
+jasper_off_color	Brainstealer Dragon	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
 jasper_off_color	Dark Ritual	one-shot mana (a ritual), played as a plain spell
 jasper_off_color	Deadly Dispute	makes Treasure, played as card draw only
 jasper_off_color	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 jasper_off_color	Goldspan Dragon	makes Treasure, played as a plain spell
+jasper_off_color	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Grim Hireling	makes Treasure, played as a plain spell
+jasper_off_color	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Jeska's Will	one-shot mana (a ritual), played as card draw only
 jasper_off_color	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_off_color	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
+jasper_off_color	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Plargg and Nassari	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_off_color	Professional Face-Breaker	makes Treasure, played as card draw only
 jasper_off_color	Rev, Tithe Extractor	makes Treasure, played as a plain spell
+jasper_off_color	Stolen Strategy	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 jasper_off_color	Vaan, Street Thief	makes Treasure, played as a plain spell
 jasper_off_color	Widow-Making Infiltrator	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_off_color	Wild-Magic Sorcerer	can get cards into play for free, which the sims don't play, played as a plain spell
 jasper_off_color	Xorn	makes Treasure, played as a plain spell
+jasper_off_color	You Find Some Prisoners	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Zidane Tribal	makes Treasure, played as a plain spell
 kratos_commander_tag	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
 kratos_commander_tag	Buster Sword	can get cards into play for free, which the sims don't play, played as card draw only

@@ -1179,6 +1179,62 @@ NOTE_CASES = [
         "can cost less than its mana value, but only if you control a "
         "creature with power 4 or greater, which the sims don't play",
     ),
+    # Cards you play that someone else owns: named and played in one ability
+    # (Stolen Strategy), in two (Nightveil Specter), straight from where they
+    # are (Tinybones, the Pickpocket), or only at a later stage (Rogue Class).
+    (
+        "Strategy",
+        "Enchantment",
+        5,
+        "At the beginning of your upkeep, exile the top card of each "
+        "opponent's library. Until end of turn, you may cast spells from "
+        "among those exiled cards.",
+        "can play other players' cards, which the sims don't play",
+    ),
+    (
+        "Specter",
+        "Creature \u2014 Specter",
+        3,
+        "Whenever this creature deals combat damage to a player, that player "
+        "exiles the top card of their library.\nYou may play lands and cast "
+        "spells from among cards exiled with this creature.",
+        "can play other players' cards",
+    ),
+    (
+        "Pickpocket",
+        "Creature \u2014 Skeleton Rogue",
+        1,
+        "Whenever this creature deals combat damage to a player, you may cast "
+        "target nonland permanent card from that player's graveyard.",
+        "can play other players' cards",
+    ),
+    (
+        "Thief Class",
+        "Enchantment \u2014 Class",
+        2,
+        "Whenever a creature you control deals combat damage to a player, "
+        "exile the top card of that player's library face down.\n{1}{U}{B}: "
+        "Level 2\nCreatures you control have menace.\n{2}{U}{B}: Level 3\n"
+        "You may play cards exiled with this Class.",
+        "can play other players' cards, but only at level 3",
+    ),
+    # Your own graveyard (Silas Renn), and your own hand (Wheel of Potential).
+    (
+        "Seeker",
+        "Creature \u2014 Human",
+        3,
+        "Whenever this creature deals combat damage to a player, choose target "
+        "artifact card in your graveyard. You may cast that card this turn.",
+        "",
+    ),
+    (
+        "Potential",
+        "Sorcery",
+        3,
+        "Each player may exile their hand. You may play cards you own exiled "
+        "this way until the end of your next turn.",
+        "",
+    ),
     # Not when it does it anyway, or the words lean on what comes before them
     # or say what happens in place of something.
     (

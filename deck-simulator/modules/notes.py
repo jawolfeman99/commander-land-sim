@@ -241,8 +241,8 @@ def left_out(card: Card, kind: str) -> str:
     # Card draw is counted already, and its land comes in place of a card the
     # sims count (Risen Reef).
     if kind != "spell":
-        return does
-    does = does or _with_luck(text, _plays_found_land)
+        return does or _steals(text)
+    does = does or _with_luck(text, _plays_found_land) or _steals(text)
     draws = _minus_draw(text)
     if does and draws:
         # Said once, for both.
@@ -252,6 +252,29 @@ def left_out(card: Card, kind: str) -> str:
 
 # Ends a note that would read as praise without it.
 UNPLAYED = ", which the sims don't play"
+
+
+# Cards you play that someone else owns, from their library, hand or graveyard:
+# "exile the top card of each opponent's library. Until end of turn, you may
+# cast spells from among those exiled cards" (Stolen Strategy). What takes them
+# and what lets you play them can be two abilities (Nightveil Specter).
+THEIR_CARDS = (
+    r"\b(?:opponent's|opponents'|player's|players'|their) "
+    r"(?:library|hand|graveyard)\b"
+)
+STEALS = re.compile(
+    rf"{THEIR_CARDS}(?s:.)*\byou may (?:play|cast) (?!this\b|the copy\b)"
+    r"(?![^.]*\bcards? you own\b)"
+    r"[^.]*\b(?:exiled?|those|them|it|that|the chosen)\b"
+    rf"|\byou may (?:play|cast) [^.]*{THEIR_CARDS}"
+)
+
+
+def _steals(text: str) -> str:
+    """Says if some rules text lets you play other players' cards, or ""."""
+    if not STEALS.search(text):
+        return ""
+    return f"can play other players' cards{UNPLAYED}"
 
 
 # A planeswalker's ability that takes loyalty: "\u22122: Target player draws two

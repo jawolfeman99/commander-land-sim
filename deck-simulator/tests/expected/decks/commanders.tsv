@@ -143,10 +143,11 @@ haldan_pako_partners	commander_known	true
 haldan_pako_partners	commander_names	["Haldan, Avid Arcanist", "Pako, Arcane Retriever"]
 haldan_pako_partners	commander_pips	["RG", "U"]
 jasper_flint	commander	["Laughing Jasper Flint"]
-jasper_flint	commander_ability_notes	["Laughing Jasper Flint's ability isn't played: once it's cast, it does nothing in the sims"]
+jasper_flint	commander_ability_notes	["Laughing Jasper Flint can play other players' cards, which the sims don't play (your deck is faster than they show)"]
 jasper_flint	commander_colors	["BR"]
 jasper_flint	commander_costs	[3]
 jasper_flint	commander_known	true
+jasper_flint	commander_missed	["Laughing Jasper Flint can play other players' cards, which the sims don't play (your deck is faster than they show)"]
 jasper_flint	commander_names	["Laughing Jasper Flint"]
 jasper_flint	commander_pips	["BR"]
 jasper_off_color	commander	["Prosper, Tome-Bound"]

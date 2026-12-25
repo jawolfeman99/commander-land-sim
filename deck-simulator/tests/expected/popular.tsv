@@ -1319,6 +1319,7 @@ Omniscience	spell	can get cards into play for free, which the sims don't play, p
 Ondu Inversion // Ondu Skyruins	land tapped			W
 One, Borg Evolved	spell		commander	
 Opal Palace	land			WUBRG
+Opposition Agent	spell	can play other players' cards, which the sims don't play, played as a plain spell		
 Opt	cantrip			
 Opulent Palace	land tapped			UBG
 Oracle of Mul Daya	spell	plays extra lands, which the sims don't, played as a plain spell		
@@ -2158,7 +2159,7 @@ Utopia Sprawl	dork
 Valakut Awakening // Valakut Stoneforge	land tapped			R
 Valakut, the Molten Pinnacle	land tapped			R
 Valgavoth's Lair	land tapped			WUBRG
-Valgavoth, Terror Eater	spell		commander	
+Valgavoth, Terror Eater	spell	can play other players' cards, but only during your turn, which the sims don't play, played as a plain spell	commander	
 Vampiric Rites	engine				your creatures dying
 Vanquish the Horde	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Vanquisher's Banner	engine	costs 5, played as a 3-mana card that draws an extra card every turn			you cast a creature spell of the chosen type
