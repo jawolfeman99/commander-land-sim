@@ -12,7 +12,6 @@ Abundance	mentions card draw
 Abzan Devotee	mentions mana	
 Academy Elite	mentions card draw	
 Academy Journeymage	mentions free or cheaper spells	
-Academy Loremaster	mentions card draw; tagged: draws again and again	
 Academy Raider	mentions card draw; tagged: draws again and again	
 Academy Wall	mentions card draw; tagged: draws again and again	
 Acolyte Hybrid	mentions card draw; tagged: draws again and again	
@@ -184,7 +183,6 @@ Break Down	mentions card draw
 Breakthrough	mentions card draw	
 Breathstealer's Crypt	mentions card draw	
 Breeches, Brazen Plunderer	mentions exiling cards you may play; mentions playing cards from elsewhere; tagged: casts other players' cards	
-Breena, the Demagogue	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
 Briarbridge Tracker	counts as card draw, not tagged	
 Bright Reprisal	mentions card draw	
 Brigid, Clachan's Heart // Brigid, Doun's Mind	tagged: ramp	
@@ -427,7 +425,6 @@ ED-E, Lonesome Eyebot	mentions card draw
 Ecstatic Awakener // Awoken Demon	counts as drawing every turn, not tagged	
 Ecstatic Electromancer	mentions card draw	
 Edge Rover	tagged: ramp	
-Edric, Spymaster of Trest	mentions card draw; tagged: draws again and again	
 Eidolon of Philosophy	mentions card draw	
 Eivor, Wolf-Kissed	mentions a land put into play; tagged: ramp	
 Eject	mentions card draw	
@@ -510,7 +507,6 @@ Fblthp, Impossibly Lost	mentions card draw
 Fear of Missing Out	mentions card draw	
 Feast of Succession	mentions card draw; tagged: draws again and again	
 Fecund Greenshell	counts as drawing every turn, not tagged	
-Fecundity	mentions card draw; tagged: draws again and again	
 Fell Stinger	mentions card draw	
 Felothar the Steadfast	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Feral Encounter	mentions playing cards from elsewhere	
@@ -605,7 +601,6 @@ Gixian Puppeteer	mentions card draw
 Glacial Dragonhunt	mentions card draw	
 Glacial Grasp	mentions card draw	
 Glacian, Powerstone Engineer	counts as drawing every turn, not tagged	
-Glademuse	mentions card draw; tagged: draws again and again	
 Glamorous Outlaw	mentions mana	
 Glass Asp	mentions card draw	
 Glass-Cast Heart	tagged: draws again and again	
@@ -685,7 +680,6 @@ Honest Work	mentions mana; tagged: ramp	It takes over an opponent's creature, so
 Hoofprints of the Stag	mentions card draw	
 Horizon Chimera	mentions card draw	
 Horizon Stone	tagged: ramp	
-Horn of Greed	mentions card draw; tagged: draws again and again	
 Horn of Plenty	mentions card draw; tagged: draws again and again	
 Hostage Taker	mentions playing cards from elsewhere; tagged: casts other players' cards	It takes a card another player has in play, once: removal, not card draw.
 Hostile Investigator	mentions card draw; tagged: draws again and again	
@@ -821,7 +815,6 @@ Kang Dynasty	mentions card draw
 Kang, Temporal Tyrant	mentions card draw; tagged: draws again and again	
 Kappa Tech-Wrecker	tagged: puts cards into play	
 Katara, Seeking Revenge	mentions card draw	
-Kavu Lair	mentions card draw; tagged: draws again and again	
 Kayla's Music Box	mentions playing cards from elsewhere	
 Kederekt Parasite	mentions card draw	
 Keen Buccaneer	mentions card draw	
@@ -917,7 +910,6 @@ Lore Broker	mentions card draw; tagged: draws again and again
 Lorescale Coatl	mentions card draw	
 Lost Isle Calling	mentions card draw	
 Lost Legacy	mentions card draw	
-Ludevic, Necro-Alchemist	mentions card draw; tagged: draws again and again	
 Lullmage's Domination	mentions free or cheaper spells	
 Lumengrid Augur	mentions card draw; tagged: draws again and again	
 Lyla, Holographic Assistant	mentions card draw	
@@ -1102,7 +1094,6 @@ No Witnesses	mentions card draw
 Noggle Ransacker	mentions card draw	
 Nomadic Elf	mentions mana	
 Norin, Swift Survivalist	mentions playing cards from elsewhere	
-Norn's Decree	mentions card draw; tagged: draws again and again	
 Nothic	mentions card draw	
 Notion Thief	mentions card draw; tagged: draws again and again	It draws only when opponents draw extra cards, and the sims play without opponents.
 Nourishing Shoal	mentions free or cheaper spells	
@@ -1180,7 +1171,6 @@ Parcelbeast	counts as drawing every turn, not tagged
 Parker Luck	counts as drawing every turn, not tagged	
 Path to Exile	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
 Pavel Chekov, First Posting	mentions card draw	
-Peace in Our Time	mentions card draw; tagged: draws again and again	
 Peema Trailblazer	counts as drawing every turn, not tagged	
 Pelakka Wurm	mentions card draw	
 Pendulum of Patterns	mentions card draw	
@@ -1598,7 +1588,6 @@ Swordsman, Sharp Scoundrel	tagged: draws again and again
 Sycorax Commander	mentions card draw	
 Sygg's Command	mentions card draw	
 Symbol of Unsummoning	mentions card draw	
-Synapse Sliver	mentions card draw; tagged: draws again and again	
 Synchronized Eviction	mentions free or cheaper spells	
 Synth Eradicator	mentions exiling cards you may play; mentions playing cards from elsewhere	
 T'Pring, Never Parted	counts as drawing every turn, not tagged	

@@ -428,15 +428,30 @@ def impulse_as_draw(match: re.Match[str]) -> str:
     return f"draw {count} cards{match['where'] or ''}"
 
 
+# Whoever does it draws, you included: "Whenever a creature deals combat damage
+# to one of your opponents, its controller may draw a card" (Edric, Spymaster of
+# Trest), "Whenever a player plays a land, that player draws a card" (Horn of
+# Greed). Not "whenever an opponent casts a spell" or "whenever one or more
+# creatures an opponent controls".
+ANYONE_DRAWS = re.compile(
+    r"(\bwhenever an? (?!opponent\b)"
+    r"(?:(?!\bopponents? controls?\b|\byou don't control\b)[^.\n])*?, )"
+    r"(?:(?:its|that creature's) controller"
+    r"|(?:that|the) (?:attacking )?player) ((?:may )?draw)s?\b"
+)
+
+
 def spell_out(text: str) -> str:
     """Spells out keyword actions and impulse draw as plain card draw."""
     for pattern, meaning in SPELLED_OUT:
         text = re.sub(pattern, meaning, text)
     text = IMPULSE.sub(impulse_as_draw, text)
+    text = ANYONE_DRAWS.sub(r"\1you \2", text)
     # "At the beginning of each player's draw step, that player draws an
     # additional card" (Howling Mine): "that player" is everyone, you included.
+    # "May draw" too (Academy Loremaster).
     return re.sub(
-        r"(each player's [^.]*?)\bthat player draws\b",
+        r"(each player's [^.]*?)\bthat player (?:draws|may draw)\b",
         r"\1each player draws",
         text,
     )

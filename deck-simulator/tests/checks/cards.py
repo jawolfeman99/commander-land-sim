@@ -85,6 +85,39 @@ CARD_CASES = [
         "your library in a random order.",
         "cantrip",
     ),
+    # Whoever does it draws, you included (Edric, Horn of Greed), unless it's
+    # what an opponent does.
+    (
+        "Spy Chief",
+        "Creature",
+        3,
+        "Whenever a creature deals combat damage to one of your opponents, "
+        "its controller may draw a card.",
+        "engine",
+    ),
+    (
+        "Horn of Want",
+        "Artifact",
+        3,
+        "Whenever a player plays a land, that player draws a card.",
+        "engine",
+    ),
+    (
+        "Gift Horse",
+        "Creature",
+        3,
+        "Whenever a creature an opponent controls dies, its controller draws "
+        "a card.",
+        "spell",
+    ),
+    (
+        "Lore Keeper",
+        "Creature",
+        3,
+        "At the beginning of each player's draw step, that player may draw an "
+        "additional card.",
+        "engine",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
@@ -3371,6 +3404,11 @@ GUESS_CASES = [
     (
         "Whenever a source you control deals 5 or more damage to a player, "
         "draw a card.",
+        "combat",
+    ),
+    (
+        "Whenever a creature deals combat damage to one of your opponents, "
+        "its controller may draw a card.",
         "combat",
     ),
     # Any other condition is quoted (Betor, Smaug). Not one for drawing more

@@ -197,7 +197,7 @@ _UNSEEN = {
     ),
     OPPONENTS: re.compile(
         r"\bopponents?\b|\banother player\b|\benchanted player\b"
-        r"|\byou don't control\b"
+        r"|\byou don't control\b|\bnot their turn\b"
         # "If you control the artifact with the greatest mana value" (Padeem):
         # of all artifacts, theirs too.
         r"|\bwith the greatest\b"
