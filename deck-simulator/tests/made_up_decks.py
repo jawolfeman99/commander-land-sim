@@ -442,6 +442,20 @@ def cheap_lands(deck: Checked) -> list[str]:
     return [f"{tried[1]} lands cost little, but: {each}" for each in worse]
 
 
+def ramp_advice(deck: Checked) -> list[str]:
+    """Finds a deck that can afford more ramp and has too much of it."""
+    rows = deck.found.by_folder
+    ramp = questions.QUESTIONS["ramp"].verdict_in(rows)
+    details = trade_offs.QUESTION.details_in(rows)
+    if not ramp or not details:
+        return []
+    room = trade_offs.roomiest(details["yours"], details["standard"])
+    if not room or "ramp" not in room.sign.afford:
+        return []
+    too_much = "more ramp than your deck can use" in ramp["title"]
+    return [f"can afford more ramp, but {ramp['title']!r}"] * too_much
+
+
 def the_counts(deck: Checked) -> list[str]:
     """Checks the kinds of card add up to the deck."""
     counted = re.search(
@@ -493,6 +507,7 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     the_plan,
     land_advice,
     cheap_lands,
+    ramp_advice,
     the_counts,
     slips,
 ]

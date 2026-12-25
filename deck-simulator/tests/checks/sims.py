@@ -1237,6 +1237,8 @@ def check_trade_offs() -> int:
     tight = benchmark.copy()
     for sign in health.SIGNS:
         tight[sign.key] += sign.healthy
+    spare_mana = tight.copy()
+    spare_mana["wasted_t1_t8"] = benchmark["wasted_t1_t8"]
     big: list[card_changes.Step] = [
         {"cut": {"what": "spell", "cost": 2}, "add": "big", "count": 4}
     ]
@@ -1256,6 +1258,10 @@ def check_trade_offs() -> int:
             "yellow)"]),
         ("the most room is in the sign furthest from yellow",
          room is not None and room.sign.key == "stuck_t4"),
+        # A deck with 7 mana unused and an empty hand was told that it could
+        # afford more ramp, and that it had too much.
+        ("unused mana alone is no room for more ramp",
+         trade_offs.roomiest(spare_mana, benchmark) is None),
         ("no room at the edge of yellow",
          trade_offs.roomiest(tight, benchmark) is None),
         ("a small share has a decimal",

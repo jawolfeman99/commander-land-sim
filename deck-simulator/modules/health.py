@@ -79,7 +79,7 @@ class Sign:
         percent: Whether it's a share of games (shown as a percentage).
         unit: What it counts, when it isn't a share of games.
         afford: What a deck with room to spare in it can afford, or "" where
-            no trade changes it much.
+            that room can't be spent on its own.
         better: What it means for the number to go down, in a few words.
         worse: What it means for the number to go up.
         fix: What usually helps when it's off.
@@ -144,6 +144,7 @@ SIGNS = [
         healthy=0.2,
         watch=0.5,
         notice=0.1,
+        # No trade changes it much.
         afford="",
         better="your commander comes down sooner",
         worse="your commander comes down later",
@@ -176,7 +177,9 @@ SIGNS = [
         healthy=1.0,
         watch=2.5,
         notice=0.3,
-        afford="more lands or ramp",
+        # More lands or ramp empty your hand too, so "Cards to play" says if
+        # you can afford them.
+        afford="",
         better="less mana left unused",
         worse="more mana left unused",
         percent=False,
