@@ -107,7 +107,10 @@ def cards_kept(text: str) -> int:
     )
 
 
-YOU_DRAW_WORDS = r"(?:\b(?:you|target player|each player) draws|\bdraw) "
+YOU_DRAW_WORDS = (
+    r"(?:\b(?:you|(?:target|each) player)(?: gains \d+ life and)? draws"
+    r"|\bdraw) "
+)
 
 
 YOU_DRAW_FIXED = re.compile(
@@ -254,7 +257,10 @@ ON_CONDITION = re.compile(r"\b(?:if|when|whenever)\b(?! you do\b)")
 
 
 # As many as you have of something, counted like "draw X cards".
-DRAWS_FOR_EACH = re.compile(r"\bdraws? (?:cards equal to|a card for each)")
+DRAWS_FOR_EACH = re.compile(
+    r"\bdraws? (?:cards (?:and (?:loses?|gains?) life )?equal to"
+    r"|a card for each)"
+)
 # How many that counts as.
 MANY = 3
 

@@ -215,6 +215,23 @@ CARD_CASES = [
         "two cards and loses 2 life.",
         "value",
     ),
+    # A draw told together with life (Eventide's Shadow, Cease).
+    (
+        "Evening Shadow",
+        "Sorcery",
+        5,
+        "Remove any number of counters from among permanents on the "
+        "battlefield. You draw cards and lose life equal to the number of "
+        "counters removed this way.",
+        "draw3",
+    ),
+    (
+        "Stop",
+        "Instant",
+        2,
+        "Target player gains 2 life and draws a card.",
+        "cantrip",
+    ),
     # Exiling cards you may play is drawing them, however it says how many
     # (Loot, the Key to Everything; Dream Pillager; Shadow Urchin). Another
     # player's library isn't yours to draw from.
