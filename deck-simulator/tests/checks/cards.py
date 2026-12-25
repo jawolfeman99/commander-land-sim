@@ -335,6 +335,34 @@ CARD_CASES = [
         'card."',
         "engine",
     ),
+    # Court Hussar and Codecracker Hound get you a card, as Sea Gate Oracle
+    # does. Underrealm Lich only changes the draws you have.
+    (
+        "Hallway Hussar",
+        "Creature \u2014 Vedalken Knight",
+        3,
+        "When this creature enters, look at the top three cards of your "
+        "library, then put one of them into your hand and the rest on the "
+        "bottom of your library in any order.",
+        "value",
+    ),
+    (
+        "Codebreaker Hound",
+        "Creature \u2014 Dog",
+        3,
+        "When this creature enters, look at the top two cards of your "
+        "library. Put one into your hand and the other into your graveyard.",
+        "value",
+    ),
+    (
+        "Overrealm Lich",
+        "Creature \u2014 Zombie Elf Shaman",
+        5,
+        "If you would draw a card, instead look at the top three cards of "
+        "your library, then put one into your hand and the rest into your "
+        "graveyard.",
+        "spell",
+    ),
     # Only what a spell always draws counts: Visions of Beyond is no Ancestral
     # Recall until late in the game.
     (

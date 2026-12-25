@@ -24,9 +24,11 @@ TOP_TO_HAND = re.compile(
     # library. Put one of them into your hand and the other on the bottom"
     # Pillage the Bog's "look at the top X cards of your library, where X is
     # twice the number of lands you control", too.
-    r"|top \w+ cards of your library(?:, where x is [^.]*)?\. "
-    # Polygraph Orb puts two there, and The Mana Rig up to two.
-    rf"put (?:a card|(?:up to )?{cardtext.COUNT}) of them into your hand"
+    # Court Hussar says it in one sentence: "of your library, then put one".
+    r"|top \w+ cards of your library(?:, where x is [^.]*)?(?:\. |, then )"
+    # Polygraph Orb puts two there, The Mana Rig up to two, and Codecracker
+    # Hound "one into your hand and the other into your graveyard".
+    rf"put (?:a card|(?:up to )?{cardtext.COUNT})(?: of them)? into your hand"
     # Coiling Oracle: "Reveal the top card of your library. If it's a land
     # card, put it onto the battlefield. Otherwise, put that card into your
     # hand." Either way you get a card.
