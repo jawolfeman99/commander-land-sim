@@ -252,6 +252,23 @@ def called(entry: Entry) -> str:
     return shown_name(name, entry.get("listed_as", name))
 
 
+# "Search your library and/or graveyard for a creature card" (Finale of
+# Devastation), "search your graveyard, hand, and/or library for".
+_MORE_PLACES = re.compile(
+    r"\b(search your )(?:(?:graveyard|hand),? (?:and/or )?)*library\b"
+    r"(?:,? (?:and/or |and )?(?:graveyard|hand|outside the game))*(?= for\b)",
+    re.I,
+)
+
+
+def library_only(text: str) -> str:
+    """Reads a search of your library and more places as one of your library.
+
+    What it finds is most often there, so the rules read only that wording.
+    """
+    return _MORE_PLACES.sub(r"\1library", text)
+
+
 def without_reminders(text: str) -> str:
     """Drops the reminder text in parentheses."""
     return re.sub(r"\s*\([^)]*\)", "", text)
@@ -265,7 +282,7 @@ def text_of(card: Card) -> str:
     (Dredge's "if you would draw a card" isn't card draw) and keyword actions
     spelled out (see spell_out).
     """
-    text = without_reminders(playable_face(card)["oracle_text"])
+    text = library_only(without_reminders(playable_face(card)["oracle_text"]))
     # Matched as written (capitalized, whole words) so a card named "Hundred"
     # keeps the "one hundred" in its text.
     for raw_part in [card["name"], *card["name"].split(" // ")]:

@@ -1326,6 +1326,29 @@ NOTE_CASES = [
         "{T}: Untap target snow land.",
         "makes mana by untapping lands, played as a plain spell",
     ),
+    # Liliana's Influence, whose card has a comma in its name, and looks in
+    # more places than your library.
+    (
+        "Influence",
+        "Sorcery",
+        6,
+        "You may search your library and/or graveyard for a card named Oko, "
+        "the Trickster, reveal it, and put it into your hand. If you search "
+        "your library this way, shuffle.",
+        "finds you a card named Oko, the Trickster, which the sims don't "
+        "play, played as a plain spell",
+    ),
+    # Boonweaver Giant looks in your hand too.
+    (
+        "Boon Giant",
+        "Creature \u2014 Giant",
+        7,
+        "When this creature enters, you may search your graveyard, hand, "
+        "and/or library for an Aura card and put it onto the battlefield "
+        "attached to this creature.",
+        "can get cards into play for free, which the sims don't play, played "
+        "as a plain spell",
+    ),
     # Frantic Search, which gives back the mana it costs.
     (
         "Hurried Search",

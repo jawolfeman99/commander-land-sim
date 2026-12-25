@@ -453,10 +453,12 @@ THEY_PICK = re.compile(
 # place of your next draw. Nor one "with the same name as that card" or "cards
 # named Squadron Hawk": a Commander deck has one of each. A list has commas of
 # its own: "a snow permanent card, a legendary card, or a Saga card" (Search
-# for Glory).
+# for Glory). So can a name: "a card named Liliana, Death Wielder" (Liliana's
+# Influence).
 FINDS_CARD = re.compile(
     r"\bsearch your library for (?![^.\n]*\b(?:same name|cards named)\b)"
-    r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b[^,.\n]*?"
+    r"((?:an?|up to \w+|two|three) [^.\n]*?\bcards?\b"
+    r"(?:[^,.\n]* named [^.\n]*?(?=(?:,| and) (?:reveal|put)\b)|[^,.\n]*?)"
     r"(?:,(?: (?:and/or|and|or))? an? [^,.\n]*?\bcards?\b)*)(?:,| and)"
     r"[^.\n]*?\bput (?:it|them|that card|those cards) into your hand\b",
     re.I,
@@ -468,7 +470,7 @@ def _finds_card(card: Card, kind: str) -> str:
     if kind != "spell":
         return ""
     # As it's printed, for its capitals: "an Equipment card".
-    text = card["oracle_text"]
+    text = cardtext.library_only(card["oracle_text"])
     for sentence in cardtext.sentences(text):
         found = FINDS_CARD.search(sentence)
         # With no opponents, Land Tax finds nothing in the sims either.
