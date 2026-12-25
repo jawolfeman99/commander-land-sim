@@ -2823,6 +2823,47 @@ def _mana_within_reach() -> list[tuple[str, bool]]:
     return checks
 
 
+# Lands that find others, in a black and red deck: (name, its text, the other
+# lands by type, the colors it makes there).
+MESA = (
+    "{T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain "
+    "or Plains card, put it onto the battlefield, then shuffle."
+)
+WILDS = (
+    "{T}, Sacrifice this land: Search your library for a basic land card, put "
+    "it onto the battlefield tapped, then shuffle."
+)
+DUAL = "Land \u2014 Swamp Mountain"
+FETCH_CASES = [
+    ("a dual's other color", MESA, [DUAL], "BR"),
+    ("only what it names", MESA, ["Basic Land \u2014 Swamp"], ""),
+    ("basics only", WILDS, [DUAL, "Basic Land \u2014 Mountain"], "R"),
+    ("no land on a spell's back", MESA, ["Sorcery"], ""),
+]
+
+
+def _found_colors() -> list[tuple[str, bool]]:
+    """Checks a land that fetches makes the colors of what it can find.
+
+    Shadow the Hedgehog's Arid Mesa counted as red only, next to a Badlands.
+    """
+    checks = []
+    for label, text, others, wanted in FETCH_CASES:
+        cards = {
+            name: support.made_up_card(name, line, 0, words)
+            for name, line, words in (
+                ("Fetch", "Land", text),
+                *((f"Other {n}", line, "") for n, line in enumerate(others)),
+            )
+        }
+        entries, _ = classify.build(
+            deckfile.parse("".join(f"1 {name}\n" for name in cards)), cards, []
+        )
+        made = entries[0]["makes"]
+        checks.append((f"{label}: {made!r}", made == wanted))
+    return checks
+
+
 def check_limited_colors() -> int:
     """Checks a land's colors count only if most of the deck can use them.
 
@@ -2860,7 +2901,9 @@ def check_limited_colors() -> int:
                 land["makes"] == wanted and says == (not wanted),
             )
         )
-    return support.tally("limited colors", checks + _mana_within_reach())
+    return support.tally(
+        "limited colors", checks + _mana_within_reach() + _found_colors()
+    )
 
 
 # Made-up cards and what analyze.py --explain must say about each:

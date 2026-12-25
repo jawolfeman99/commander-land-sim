@@ -129,7 +129,11 @@ def card_lines(card: scryfall.Card) -> list[str]:
     lines.append(f"  What the sims don't play: {note or 'nothing'}")
     if kind == "land":
         colors = land_cards.land_colors(card)
-        lines.append(f"  Colors it makes: {colors or 'colorless only'}")
+        finds = ", or what it finds in your deck"
+        lines.append(
+            f"  Colors it makes: {colors or 'colorless only'}"
+            + (finds if land_cards.land_flags(card)[1] else "")
+        )
         if limit := land_cards.limited_mana(card):
             lines.append(
                 f"  Only to cast {limit.casts}: if that's fewer than half of "

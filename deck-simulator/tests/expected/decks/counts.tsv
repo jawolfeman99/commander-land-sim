@@ -26,7 +26,7 @@ atraxa_arena	draw_colors	{"B": 3, "G": 3, "U": 6, "W": 1}
 atraxa_arena	engine	4
 atraxa_arena	fetches	7
 atraxa_arena	growth	2
-atraxa_arena	land_colors	{"": 2, "B": 1, "BG": 4, "G": 3, "U": 1, "UB": 5, "UBG": 1, "UG": 5, "W": 1, "WB": 3, "WBG": 1, "WG": 4, "WU": 4, "WUB": 1, "WUBG": 7, "WUG": 1}
+atraxa_arena	land_colors	{"": 2, "B": 1, "BG": 3, "G": 3, "U": 1, "UB": 4, "UBG": 1, "UG": 4, "W": 1, "WB": 3, "WBG": 1, "WG": 3, "WU": 3, "WUB": 1, "WUBG": 12, "WUG": 1}
 atraxa_arena	lands	44
 atraxa_arena	pips	4
 atraxa_arena	ramp	13
@@ -193,7 +193,7 @@ cedh_fast_mana	draw3	1
 cedh_fast_mana	draw_colors	{"B": 2, "R": 0, "U": 2, "W": 0}
 cedh_fast_mana	engine	3
 cedh_fast_mana	fetches	4
-cedh_fast_mana	land_colors	{"": 3, "B": 1, "BR": 1, "R": 1, "U": 4, "UB": 2, "UR": 2, "WU": 1, "WUBR": 3}
+cedh_fast_mana	land_colors	{"": 3, "B": 1, "BR": 1, "R": 1, "U": 3, "UB": 1, "UBR": 4, "UR": 1, "WUBR": 3}
 cedh_fast_mana	lands	18
 cedh_fast_mana	pips	2
 cedh_fast_mana	ramp	10
@@ -610,7 +610,7 @@ mothman_sideboard	draw_colors	{"B": 1, "G": 5, "U": 3}
 mothman_sideboard	engine	6
 mothman_sideboard	fetches	4
 mothman_sideboard	growth	3
-mothman_sideboard	land_colors	{"": 2, "B": 3, "BG": 6, "G": 5, "U": 4, "UB": 6, "UBG": 4, "UG": 6}
+mothman_sideboard	land_colors	{"": 2, "B": 3, "BG": 5, "G": 5, "U": 4, "UB": 5, "UBG": 7, "UG": 5}
 mothman_sideboard	lands	36
 mothman_sideboard	pips	3
 mothman_sideboard	ramp	10

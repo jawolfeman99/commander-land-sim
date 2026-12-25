@@ -3,8 +3,10 @@
 classify_card (cardsort) asks these rules first. A land the sims play taps
 for mana or fetches a land (Evolving Wilds); its flags say whether it
 enters tapped and whether it fetches. land_colors reads the colors a land
-can make, for the sims with real colors, and limit_colors takes back the ones
-that can't pay for most of the deck.
+can make, for the sims with real colors. What depends on the rest of the deck
+comes after: fetch_colors gives a fetch land the colors of the lands it can
+find there, and limit_colors takes back the ones that can't pay for most of
+the deck.
 
 Typical use:
 
@@ -12,6 +14,7 @@ Typical use:
 """
 
 import re
+from collections.abc import Iterable
 from typing import NamedTuple
 
 from modules import card_types, cardtext, scryfall
@@ -207,38 +210,105 @@ BASIC_TYPES = {
 }
 
 
+# Up to ", put": Krosan Verge finds "a forest card and a plains card".
+_SEARCH = re.compile(
+    r"search your library for ([^.]*?)\bcards?\b(?:(?!, put)[^.])*"
+)
+
+
+def _in_order(colors: set[str]) -> str:
+    """Writes some colors in WUBRG order."""
+    return "".join(color for color in WUBRG if color in colors)
+
+
+def _type_colors(text: str) -> set[str]:
+    """Returns the colors of the basic land types some text names."""
+    return {
+        color
+        for land_type, color in BASIC_TYPES.items()
+        if land_type in text.lower()
+    }
+
+
+def _colors_added(text: str, colors: Iterable[str]) -> set[str]:
+    """Returns which colors the mana abilities in some rules text add.
+
+    Args:
+        text: Rules text as printed.
+        colors: The colors to look for; "one mana of any color" is them all.
+    """
+    adds = " ".join(re.findall(r"\badd ([^.\n]*)", text, re.I))
+    return {
+        color for color in colors if "color" in adds or f"{{{color}}}" in adds
+    }
+
+
+def _own_colors(card: Card) -> set[str]:
+    """Returns the colors a land makes itself, without fetching another."""
+    card = cardtext.playable_face(card)
+    made = set(card.get("produced_mana") or []) & set(WUBRG)
+    if "choose a basic land type" in cardtext.text_of(card):
+        made |= set(WUBRG)  # Thran Portal: the type you pick
+    return made | _type_colors(card["type_line"])
+
+
 def land_colors(card: Card) -> str:
     """Returns the colors a land can make, in WUBRG order.
 
     From Scryfall's produced_mana (Command Tower makes all five), its basic
     land types (a Breeding Pool is a Forest Island), or for a land that
-    fetches, what it can find (Evolving Wilds: any basic, so every color).
-    "" if only colorless.
+    fetches, what it names (Evolving Wilds: any basic, so every color). In a
+    deck, that's what it can find there (see fetch_colors). "" if only
+    colorless.
     """
-    card = cardtext.playable_face(card)
-    made = set(card.get("produced_mana") or []) & set(WUBRG)
-    type_line = card["type_line"].lower()
-    made |= {
-        color
-        for land_type, color in BASIC_TYPES.items()
-        if land_type in type_line
-    }
-    if "choose a basic land type" in cardtext.text_of(card):
-        made |= set(WUBRG)  # Thran Portal: the type you pick
-    # Up to ", put": Krosan Verge finds "a forest card and a plains card".
-    search = re.search(
-        r"search your library for ([^.]*?)\bcards?\b(?:(?!, put)[^.])*",
-        cardtext.text_of(card),
-    )
+    made = _own_colors(card)
+    search = _SEARCH.search(cardtext.text_of(cardtext.playable_face(card)))
     if search:
-        found = search.group(0)
-        named = {
-            color
-            for land_type, color in BASIC_TYPES.items()
-            if land_type in found
-        }
-        made |= named or (set(WUBRG) if "land" in search.group(1) else set())
-    return "".join(color for color in WUBRG if color in made)
+        any_land = set(WUBRG) if "land" in search[1] else set()
+        made |= _type_colors(search[0]) or any_land
+    return _in_order(made)
+
+
+def _can_find(search: re.Match[str], card: Card) -> bool:
+    """Tells whether a search (_SEARCH's match) can find a card.
+
+    It goes by the card's front: a spell with a land on its back isn't a land
+    in your library.
+    """
+    type_line = cardtext.front_face(card)["type_line"].lower()
+    if "land" not in type_line:
+        return False
+    if "basic" in search[1] and "basic" not in type_line:
+        return False
+    named = [name for name in BASIC_TYPES if name in search[0]]
+    if named:
+        return any(name in type_line for name in named)
+    return "land" in search[1]
+
+
+def fetch_colors(entries: list[cardtext.Entry], cards: dict[str, Card]) -> None:
+    """Gives lands that fetch the colors of the lands they can find.
+
+    Arid Mesa finds "a Mountain or Plains card": in a black and red deck with
+    Badlands, a Swamp Mountain, that's black too. Evolving Wilds finds only
+    the basics the deck has.
+
+    Args:
+        entries: The deck's entries, with the colors its lands make; changed
+            in place.
+        cards: {name as listed: card}.
+    """
+    lands = [entry for entry in entries if entry["kind"] == "land"]
+    for entry in lands:
+        card = cards[entry["listed_as"]]
+        search = _SEARCH.search(cardtext.text_of(cardtext.playable_face(card)))
+        if not search:
+            continue
+        made = _own_colors(card)
+        for land in lands:
+            if _can_find(search, cards[land["listed_as"]]):
+                made |= _own_colors(cards[land["listed_as"]])
+        entry["makes"] = _in_order(made)
 
 
 # Mana that only some spells can use, as it's printed: "Add one mana of any
@@ -276,15 +346,8 @@ def limited_mana(card: Card) -> LimitedMana | None:
     limit = _ONLY_TO_CAST.search(text)
     if not limit or not (_CHOSEN in limit[2] or _SPELLS.search(limit[2])):
         return None
-    others = " ".join(
-        re.findall(r"\badd ([^.\n]*)", text.replace(limit[0], ""), re.I)
-    )
     colors = land_colors(card)
-    otherwise = "".join(
-        color
-        for color in colors
-        if "color" in others or f"{{{color}}}" in others
-    )
+    otherwise = _in_order(_colors_added(text.replace(limit[0], ""), colors))
     return LimitedMana(limit[2], otherwise) if otherwise != colors else None
 
 
