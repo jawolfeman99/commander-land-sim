@@ -1063,6 +1063,22 @@ NOTE_CASES = [
         "costs 1 and adds 1, but only if you tap an untapped creature you "
         "control, played as a 2-mana rock",
     ),
+    # Frantic Search, which gives back the mana it costs.
+    (
+        "Hurried Search",
+        "Instant",
+        3,
+        "Draw two cards, then discard two cards. Untap up to three lands.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
+    # Winter Orb gives you nothing.
+    (
+        "Cold Orb",
+        "Artifact",
+        2,
+        "Players can't untap more than one land during their untap steps.",
+        "",
+    ),
     # The land is named a sentence before it's put into play (The Regalia).
     (
         "Royal Car",

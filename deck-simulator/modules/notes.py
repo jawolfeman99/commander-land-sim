@@ -877,11 +877,13 @@ def _land_mana(text: str) -> str:
     ):
         return FINDS_LANDS
     # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
+    # Frantic Search's "Untap up to three lands" pays for itself.
     if re.search(
         r"\buntap (?:up to )?(?:"
         + cardtext.COUNT
         + r" )?target (?:basic )?(?:lands?|forests?|plains|"
-        r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b",
+        r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b"
+        rf"|\buntap up to {cardtext.COUNT} lands?\b",
         text,
     ):
         return "makes mana by untapping lands"

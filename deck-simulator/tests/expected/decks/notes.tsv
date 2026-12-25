@@ -114,7 +114,9 @@ bumble_moxfield_first_line	Sungrass Prairie	land that makes mana, but only with 
 bumble_moxfield_first_line	The Unagi of Kyoshi Island	costs 5, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Twenty-Toed Toad	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana rock that adds 1
+bumbleflower	Cloud of Faeries	makes mana by untapping lands, played as a plain spell
 bumbleflower	Faeburrow Elder	costs 3 and adds 1, played as a 2-mana rock that adds 1
+bumbleflower	Frantic Search	makes mana by untapping lands, played as a plain spell
 bumbleflower	Gluntch, the Bestower	makes Treasure, played as card draw only
 bumbleflower	Incubation Druid	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1
 bumbleflower	Isochron Scepter	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -126,6 +128,7 @@ bumbleflower	Quandrix, the Proof	can get cards into play for free, which the sim
 bumbleflower	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
 bumbleflower	Selvala, Explorer Returned	makes mana in a way the sims don't play, played as card draw only
 bumbleflower	Skycloud Expanse	land that makes mana, but only with mana from another card, played as 1 mana from the start
+bumbleflower	Snap	makes mana by untapping lands, played as a plain spell
 bumbleflower	Stock Up	costs 3, played as a 2-mana spell that draws two
 bumbleflower	Tataru Taru	makes Treasure, played as card draw only
 bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
@@ -417,7 +420,7 @@ planeswalkers	Commodore Guff	makes mana in a way the sims don't play, and draws 
 planeswalkers	Garruk Wildspeaker	makes mana by untapping lands, played as a plain spell
 planeswalkers	Jace, Multiverse Architect	can get cards into play for free, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Jace, the Mind Sculptor	costs 4, played as a 3-mana card that draws an extra card every turn
-planeswalkers	Teferi, Hero of Dominaria	costs 5, played as a 3-mana card that draws an extra card every turn
+planeswalkers	Teferi, Hero of Dominaria	makes mana by untapping lands, and costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Teferi, Temporal Archmage	costs 6, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Tevesh Szat, Doom of Fools	costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
@@ -450,6 +453,7 @@ rulebreaker_whtz_250	Flawless Maneuver	can cost less than its mana value, but on
 rulebreaker_whtz_250	Force of Negation	can cost less than its mana value, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Foundry Inspector	makes spells cheaper, played as a plain spell
+rulebreaker_whtz_250	Frantic Search	makes mana by untapping lands, played as a plain spell
 rulebreaker_whtz_250	Gilded Lotus	makes mana in a way the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Gitaxian Probe	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_whtz_250	Hedron Archive	costs 4 and adds 2, played as a 2-mana rock that adds 1
@@ -474,6 +478,7 @@ rulebreaker_whtz_250	Reprieve	costs 2, played as a 1-mana spell that draws a car
 rulebreaker_whtz_250	Ruby Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Sapphire Medallion	makes spells cheaper, played as a plain spell
 rulebreaker_whtz_250	Smothering Tithe	makes Treasure, played as a plain spell
+rulebreaker_whtz_250	Snap	makes mana by untapping lands, played as a plain spell
 rulebreaker_whtz_250	Solemn Simulacrum	costs 4, played as a 2-mana spell that finds a land
 rulebreaker_whtz_250	Springleaf Drum	costs 1 and adds 1, but only if you tap an untapped creature you control, played as a 2-mana rock that adds 1
 rulebreaker_whtz_250	Sword of Feast and Famine	makes mana by untapping lands, played as a plain spell
