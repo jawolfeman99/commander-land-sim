@@ -55,7 +55,12 @@ from modules import (  # noqa: E402
     scryfall,
     staging,
 )
-from modules.questions import land_sweep, plan, your_deck  # noqa: E402
+from modules.questions import (  # noqa: E402
+    land_sweep,
+    plan,
+    trade_offs,
+    your_deck,
+)
 from tests.checks import report, support  # noqa: E402
 
 # Few, in enough batches to say what's luck.
@@ -413,6 +418,25 @@ def land_advice(deck: Checked) -> list[str]:
     ]
 
 
+def cheap_lands(deck: Checked) -> list[str]:
+    """Finds more lands said to cost little that make a sign worse."""
+    rows = deck.found.by_folder
+    sweep = questions.QUESTIONS["land-sweep"].verdict_in(rows)
+    details = land_sweep.QUESTION.details_in(rows)
+    planned = plan.QUESTION.details_in(rows)
+    if not sweep or not details or not planned:
+        return []
+    tried = re.search(r"more lands? \((\d+)\)", sweep["text"])
+    if not tried or "cost you little" not in sweep["text"]:
+        return []
+    worse = trade_offs.trade_words(
+        planned["yours"],
+        details["by_lands"][int(tried[1])],
+        planned["standard"],
+    )[1]
+    return [f"{tried[1]} lands cost little, but: {each}" for each in worse]
+
+
 def the_counts(deck: Checked) -> list[str]:
     """Checks the kinds of card add up to the deck."""
     counted = re.search(
@@ -463,6 +487,7 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     one_number,
     the_plan,
     land_advice,
+    cheap_lands,
     the_counts,
     slips,
 ]

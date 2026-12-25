@@ -1116,7 +1116,16 @@ def _with_off(played: list[sim_rows.Row], *off: str) -> sim_rows.Rows:
     yours = details["yours"] | signs | {"by_batch": {}}
     typical = details["typical"] | {"by_batch": {}}
     played_whole = details | {"yours": yours, "typical": typical}
-    return rows | {"your-deck": rows["your-deck"] | {"details": played_whole}}
+    off_rows = {"your-deck": rows["your-deck"] | {"details": played_whole}}
+    # The same games by land count, which are compared with these.
+    if sweep := rows.get("land-sweep"):
+        by_lands = {
+            lands: stats | {"by_batch": {}}
+            for lands, stats in sweep["details"]["by_lands"].items()
+        }
+        swept = sweep["details"] | {"by_lands": by_lands}
+        off_rows["land-sweep"] = sweep | {"details": swept}
+    return rows | off_rows
 
 
 def _answer_box(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
@@ -1346,10 +1355,14 @@ def _too_few_lands() -> list[tuple[str, bool]]:
     stuck = {31: 0.055, 32: 0.047, 33: 0.040, 34: 0.034, 35: 0.029}
     benchmark = support.game_stats(0.016)
 
-    def verdict(best: int, spent: float) -> advice.Finding:
-        """Returns the verdict if this land count spends this much mana."""
+    def verdict(best: int, spent: float, unused: float = 0.0) -> advice.Finding:
+        """Returns the verdict if this land count spends this much mana.
+
+        Each land after the 32nd leaves this much more mana unused.
+        """
         by_lands = {
-            lands: support.game_stats(26.6) | {"stuck_t4": share}
+            lands: support.game_stats(26.6)
+            | {"stuck_t4": share, "wasted_t1_t8": unused * max(lands - 32, 0)}
             for lands, share in stuck.items()
         }
         by_lands[best]["spent_t1_t8"] = spent
@@ -1374,6 +1387,9 @@ def _too_few_lands() -> list[tuple[str, bool]]:
         assert found is not None
         return found
 
+    # Sonic's 35 lands: "more cost you little", next to a table where they
+    # left more mana unused and emptied the hand more often.
+    costly = verdict(35, 27.0, unused=1.0)["text"]
     near, fewer, more = verdict(35, 27.0), verdict(31, 28.0), verdict(35, 28.0)
     return [
         (
@@ -1382,6 +1398,13 @@ def _too_few_lands() -> list[tuple[str, bool]]:
             "3.4%."
             in near["text"]
             and near["status"] == advice.LOOK,
+        ),
+        (
+            f"it says what they cost, or that it's little: {costly}",
+            "What you'd give up: more mana left unused" in costly
+            and "cost you little" not in costly
+            and "so more cost you little." in near["text"]
+            and "give up" not in near["text"],
         ),
         (
             f"it never says to cut lands: {fewer['text']}",

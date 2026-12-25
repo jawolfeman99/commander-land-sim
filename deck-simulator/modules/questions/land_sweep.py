@@ -170,7 +170,7 @@ def _verdict(
     clear = best != lands and advice.is_clear(gain, margin, advice.SMALL_MANA)
     stuck = your_deck.vital_signs(rows).get("stuck_t4")
     if stuck and stuck.off and (best < lands or not clear):
-        return _too_few(details, stuck, fewer_spend_more=clear)
+        return _too_few(details, stuck, rows, fewer_spend_more=clear)
     if not clear:
         return advice.finding(
             advice.GOOD,
@@ -219,13 +219,17 @@ def _played_with(details: Details) -> str:
 
 
 def _too_few(
-    details: Details, stuck: health.Comparison, fewer_spend_more: bool
+    details: Details,
+    stuck: health.Comparison,
+    rows: sim_rows.Rows,
+    fewer_spend_more: bool,
 ) -> advice.Finding:
     """Says that more lands would get you stuck less, and what they'd cost.
 
     Args:
         details: Your deck by land count.
         stuck: How often it's stuck on 2 lands: more than is healthy.
+        rows: Each sim's row.
         fewer_spend_more: Whether fewer lands clearly spend more mana.
     """
     lands, best, by_lands = (
@@ -242,19 +246,21 @@ def _too_few(
         ),
         default=max(by_lands),
     )
+    given_up = your_deck.gives_up(rows, by_lands[enough])
     mana = (
         f"{best} lands would spend more mana, but get you stuck even more "
         "often."
         if fewer_spend_more
         else f"{_played_with(details)} barely changes how much you get to "
-        "cast in your first 8 turns, so more cost you little."
+        "cast in your first 8 turns"
+        + ("." if given_up else ", so more cost you little.")
     )
     return advice.finding(
         advice.LOOK,
         "You get stuck on 2 lands more than the benchmark deck",
         f"{stuck.says()} Benchmark deck: {stuck.show(stuck.benchmark)}. With "
         f"{wording.plural(enough - lands, 'more land')} ({enough}) it's "
-        f"{stuck.show(by_lands[enough]['stuck_t4'])}. {mana}",
+        f"{stuck.show(by_lands[enough]['stuck_t4'])}. {mana}{given_up}",
     )
 
 
