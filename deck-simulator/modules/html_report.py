@@ -727,6 +727,8 @@ def _question_section(
             parts.append(f'<p class="sure">{sure}</p>')
     if asked.section:
         parts += asked.section(asked.details_in(rows), found)
+    if counts := asked.counts_in(rows):
+        parts.append(f'<p class="note">{html.escape(counts)}</p>')
     return parts
 
 

@@ -108,6 +108,9 @@ class Question(Generic[D]):
         title: Its own title under a heading it shares ("Card draw").
         section: Draws what comes after its verdict there; None for the
             verdict alone.
+        counts: Says what its numbers count or leave out, where another
+            question's differ, so two that disagree are explained on every
+            page and in report.txt; "" when there's nothing to say.
         shows_value: Whether its value says something to a reader, so the
             tables end with it.
         percent: Whether its value is a chance, shown as a percentage.
@@ -131,6 +134,7 @@ class Question(Generic[D]):
     heading: str = ""
     title: str = ""
     section: Callable[[D, deck_results.DeckResults], list[str]] | None = None
+    counts: Callable[[D, sim_rows.Rows], str] | None = None
     shows_value: bool = True
     percent: bool = False
     hand: tuple[int, int] | None = None
@@ -174,6 +178,13 @@ class Question(Generic[D]):
         if details is None or self.verdict is None:
             return None
         return self.verdict(details, rows[self.folder]["margin"], rows)
+
+    def counts_in(self, rows: sim_rows.Rows) -> str:
+        """Says what its numbers count, or "" (see counts)."""
+        details = self.details_in(rows)
+        if details is None or self.counts is None:
+            return ""
+        return self.counts(details, rows)
 
     def tables_in(self, rows: sim_rows.Rows) -> list[sim_tables.Table]:
         """Returns its tables, or [] if it wasn't answered."""

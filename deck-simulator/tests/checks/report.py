@@ -1245,15 +1245,28 @@ def _commander_note(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     ):
         rows = {row["folder"]: row for row in played}
         details = rows["bonus-01"]["details"]
-        details = details | {"colors": "GU" if colored else ""}
-        section = bonus_01.QUESTION.section
-        assert section is not None
-        found = found_with([rows["your-deck"]], tapped=tapped)
-        note = section(details, found)[-1]
+        details = details | {
+            "colors": "GU" if colored else "",
+            "tapped": tapped,
+        }
+        timed = rows["bonus-01"] | {"details": details}
+        found = found_with([rows["your-deck"], timed], tapped=tapped)
+        note = bonus_01.QUESTION.counts_in(found.by_folder)
+        # Fortnite's knights had it in report.html alone: report.txt said
+        # turn 5.5 and turn 5.2, and not why.
+        everywhere = (
+            Page(html_report.build(found)).text,
+            Page(result_pages.sims_page(found)).text,
+            " ".join(
+                text_report.sim_text(bonus_01.QUESTION, found.by_folder).split()
+            ),
+        )
         checks.append(
             (
                 f"{tapped} tapped, colors {colored}: {note[:300]}",
-                says in note and not_says not in note,
+                says in note
+                and not_says not in note
+                and all(note in " ".join(page.split()) for page in everywhere),
             )
         )
     return checks

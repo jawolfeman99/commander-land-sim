@@ -296,10 +296,18 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
         "A color with many cards and few lands is the one to add lands for. "
         "A fetch land counts for every color it can find in your deck, and a "
         "land that has you choose a color (Thriving Isle) for every one you "
-        "could choose. Lands that enter tapped count as untapped here, since "
-        "what that costs is measured on its own.</p>",
+        "could choose.</p>",
         charts.number_table(_cost_table(details)),
     ]
+
+
+def _what_counts(details: Details, rows: sim_rows.Rows) -> str:
+    """Says that tapped lands aren't counted here (the tapped question has)."""
+    del details, rows
+    return (
+        "Lands that enter tapped count as untapped here, since what that "
+        "costs is measured on its own."
+    )
 
 
 QUESTION = question.Question(
@@ -313,5 +321,6 @@ QUESTION = question.Question(
     about="your colors",
     heading="Your colors",
     section=_section,
+    counts=_what_counts,
     needs=_needs_two_colors,
 )

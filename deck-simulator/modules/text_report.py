@@ -362,11 +362,12 @@ def sim_text(asked: question.Question[Any], rows: sim_rows.Rows) -> str:
         )
     for table in tables:
         lines += ["", *table_text(table)]
-    if note := asked.note_in(rows):
-        lines += [
-            "",
-            *textwrap.wrap(
-                note, WIDTH, initial_indent="  ", subsequent_indent="  "
-            ),
-        ]
+    for note in (asked.counts_in(rows), asked.note_in(rows)):
+        if note:
+            lines += [
+                "",
+                *textwrap.wrap(
+                    note, WIDTH, initial_indent="  ", subsequent_indent="  "
+                ),
+            ]
     return "\n".join(lines) + "\n"

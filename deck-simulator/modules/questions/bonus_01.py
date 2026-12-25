@@ -30,16 +30,20 @@ ON_CURVE = 0.6
 LATE_TURNS = 0.5
 
 
-class _Costs(TypedDict, total=False):
-    """What each of your commanders costs, cheapest first.
+class _KeptLater(TypedDict, total=False):
+    """What results saved before it was kept don't have.
 
-    Results saved before this was kept don't have it.
+    Attributes:
+        costs: What each of your commanders costs, cheapest first.
+        tapped: How many of your lands enter tapped, which this plays as
+            untapped.
     """
 
     costs: list[int]
+    tapped: int
 
 
-class Details(_Costs):
+class Details(_KeptLater):
     """When your commander comes down.
 
     Attributes:
@@ -83,6 +87,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             colors=deck.get("colors", ""),
             commander=deck["commander"],
             costs=deck.get("commander_costs") or [deck["commander"]],
+            tapped=deck["tapped"],
             turn=result["cmdr_turn"],
             perfect_turn=perfect["cmdr_turn"],
             by_turn={turn: result[f"cmdr_by_t{turn}"] for turn in (3, 4, 5, 6)},
@@ -177,14 +182,14 @@ def _tables(details: Details) -> list[sim_tables.Table]:
     ]
 
 
-def _what_counts(details: Details, found: deck_results.DeckResults) -> str:
+def _what_counts(details: Details, rows: sim_rows.Rows) -> str:
     """Says what this turn counts, and why the health check's is another.
 
     This one counts your lands' colors but not that some enter tapped; the
     health check's is the other way around. Either can be the later one.
     """
-    timing = your_deck.vital_signs(found.by_folder).get("cmdr_turn")
-    tapped = found.profile["tapped"]
+    timing = your_deck.vital_signs(rows).get("cmdr_turn")
+    tapped = details.get("tapped", 0)
     enter = wording.verb(tapped, "enter")
     if not timing or not details["colors"]:
         return (
@@ -209,9 +214,9 @@ def _what_counts(details: Details, found: deck_results.DeckResults) -> str:
 
 def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
     """When your commander comes down, by turn."""
+    del found
     by_turn = details["by_turn"]
     turns = sorted(by_turn)
-    counts = _what_counts(details, found)
     return [
         charts.bars(
             "Chance your commander has been cast, by turn",
@@ -221,7 +226,6 @@ def _section(details: Details, found: deck_results.DeckResults) -> list[str]:
             y_label="% of games, commander out",
             caption="Counting the colored mana it needs",
         ),
-        *([f'<p class="note">{counts}</p>'] if counts else []),
     ]
 
 
@@ -236,4 +240,5 @@ QUESTION = question.Question(
     about="commander timing",
     heading="Your commander",
     section=_section,
+    counts=_what_counts,
 )
