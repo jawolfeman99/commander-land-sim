@@ -135,7 +135,6 @@ Bitter Chill	mentions card draw
 Blade-Blizzard Kitsune	tagged: puts cards into play	
 Bladehold War-Whip	tagged: makes something cheaper	
 Blatant Thievery	tagged: ramp	
-Blazing Shoal	mentions free or cheaper spells	
 Blindblast	mentions card draw	
 Blinding Spray	mentions card draw	
 Blink	counts as card draw, not tagged	
@@ -364,7 +363,6 @@ Disinformation Campaign	mentions card draw; tagged: draws again and again
 Dismiss	mentions card draw	
 Dismissive Pyromancer	mentions card draw; tagged: draws again and again	
 Disorder in the Court	mentions card draw	
-Disrupting Shoal	mentions free or cheaper spells	
 Divine Intervention	mentions card draw	
 Diviner's Lockbox	mentions card draw	
 Divining Duelist	mentions card draw	
@@ -891,7 +889,6 @@ Lore Broker	mentions card draw; tagged: draws again and again
 Lorescale Coatl	mentions card draw	
 Lost Isle Calling	mentions card draw	
 Lost Legacy	mentions card draw	
-Lullmage's Domination	mentions free or cheaper spells	
 Lumengrid Augur	mentions card draw; tagged: draws again and again	
 Lyla, Holographic Assistant	mentions card draw	
 M'Baku, Jabari Chieftain	tagged: draws again and again	
@@ -922,10 +919,6 @@ Manhole Cover	mentions card draw
 Mantle of Tides	mentions card draw	
 Maralen of the Mornsong	mentions card draw	
 Marauding Looter	mentions card draw; tagged: draws again and again	
-March of Burgeoning Life	mentions free or cheaper spells	
-March of Otherworldly Light	mentions free or cheaper spells	
-March of Swirling Mist	mentions free or cheaper spells	
-March of Wretched Sorrow	mentions free or cheaper spells	
 Marchesa, Dealer of Death	counts as drawing every turn, not tagged	
 Mardu Devotee	mentions mana	
 Marker Beetles	mentions card draw	
@@ -1074,7 +1067,6 @@ Nomadic Elf	mentions mana
 Norin, Swift Survivalist	mentions playing cards from elsewhere	
 Nothic	mentions card draw	
 Notion Thief	mentions card draw; tagged: draws again and again	It draws only when opponents draw extra cards, and the sims play without opponents.
-Nourishing Shoal	mentions free or cheaper spells	
 Novice Occultist	mentions card draw	
 Null Group Biological Assets	mentions card draw; tagged: draws again and again	
 Nutrient Block	mentions card draw	
@@ -1399,7 +1391,6 @@ Sheoldred, the Apocalypse	mentions card draw	It watches for cards drawn; it does
 Shepherd of the Clouds	tagged: ramp	
 Shepherd of the Cosmos	tagged: ramp	
 Shielding Plax	mentions card draw	
-Shining Shoal	mentions free or cheaper spells	
 Shipwreck Looter	mentions card draw	
 Shipwreck Sifters	mentions card draw	
 Shire Scarecrow	mentions mana	
@@ -1408,7 +1399,6 @@ Shocker	mentions card draw
 Shore Keeper	mentions card draw	
 Shoulder to Shoulder	mentions card draw	
 Sibilant Spirit	mentions card draw	
-Sickening Shoal	mentions free or cheaper spells	
 Sidequest: Card Collection // Magicked Card	mentions card draw	
 Sidequest: Catch a Fish // Cooking Campsite	counts as drawing every turn, not tagged	
 Sidequest: Raise a Chocobo // Black Chocobo	tagged: ramp	
@@ -1470,7 +1460,6 @@ Spara's Adjudicators	mentions mana
 Spark Rupture	mentions card draw	
 Spark of Creativity	mentions exiling cards you may play; mentions playing cards from elsewhere	
 Spawnsire of Ulamog	mentions mana; mentions free or cheaper spells; tagged: ramp	
-Spectral Denial	mentions free or cheaper spells	
 Spell Queller	mentions free or cheaper spells	
 Spell Snuff	mentions card draw	
 Spellbook Seeker // Careful Study	mentions card draw	

@@ -930,9 +930,6 @@ def own_discount(card: Card) -> str:
     keyword = keyword_discount(card) or _second_price(card)
     if keyword:
         return keyword
-    # A spell with {X} in its cost is played at X = 0, so it never costs less.
-    if "{X}" in (card.get("mana_cost") or ""):
-        return ""
     # Extus's other side, Awaken the Blood Avatar, is another spell.
     front = cardtext.text_of(card).split(" // ")[0]
     if OTHER_COST.search(front):
