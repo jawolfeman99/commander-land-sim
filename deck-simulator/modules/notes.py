@@ -1532,6 +1532,8 @@ INTO_PLAY = re.compile(
 # another copy of a card, which a Commander deck can't have.
 NOT_INTO_PLAY = re.compile(
     r"\bgraveyards?\b|\bthis card\b|\bthe(?:y control|ir hand)\b"
+    # Boldwyr Heavyweights has your opponents find a creature.
+    r"|\bopponents? (?:may )?search(?:es)? their library\b"
     r"|\bunder (?:their|its|the)\b"
     # Guidelight Pathmaker: "if its mana value is 2 or less".
     r"|\b(?:mana value|power) (?:is )?[0-3] or less"

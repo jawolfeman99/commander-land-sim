@@ -4472,6 +4472,13 @@ FREE_CARD_CASES = [
         "permanent card. They put that card onto the battlefield.",
         False,
     ),
+    # Boldwyr Heavyweights' creatures go to your opponents.
+    (
+        "{2}{R}{R}",
+        "When this creature enters, each opponent may search their library "
+        "for a creature card and put it onto the battlefield.",
+        False,
+    ),
     # Thrumming Stone, in a deck with 30 of one card.
     ("{5}", "Spells you cast have ripple 4.", True),
     # Only small ones go into play (Guidelight Pathmaker).
