@@ -1294,7 +1294,7 @@ Mox Tantalite	rock	costs 0 and adds 1, and comes 3 turns after you pay for it, p
 Muddle the Mixture	spell	finds you a card with the same mana value as this card, which the sims don't play, played as a plain spell		
 Mudflat Village	land			B
 Muldrotha, the Gravetide	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
-Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
+Mulldrifter	value	costs 5 and draws two, played as a 2-mana creature that draws a card		
 Multiversal Passage	land			WUBRG
 Muraganda Raceway	land	land that makes 2 or more mana, but only at max speed, played as 1 mana		C
 Murky Sewer	land			UB

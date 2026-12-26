@@ -87,7 +87,6 @@ Avenge	mentions free or cheaper spells	Its discount is too small to say so (note
 Avengers Disassembled	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Axiom Engraver	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Azra Bladeseeker	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Azra Smokeshaper	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Back for Seconds	mentions a card put into your hand	It takes a card back from your graveyard, one you had already.
 Bag of Holding	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Bagel and Schmear	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -365,7 +364,6 @@ Doctor Doom, King of Latveria	tagged: draws again and again	Conniving draws a ca
 Dodecapod	tagged: puts cards into play	It depends on what an opponent does, and the sims play without opponents.
 Does Machines	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Dogged Detective	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Dokuchi Shadow-Walker	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Dokuchi Silencer	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Dominus of Fealty	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Domri Rade	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -951,7 +949,6 @@ Mishra's Research Desk	mentions card draw	It draws once, by giving itself up, no
 Mishra, Artificer Prodigy	tagged: puts cards into play	It finds other copies of a card, and a Commander deck has one of each.
 Miss Highwater	mentions card draw	Someone else draws the card, not you.
 Mist-Syndicate Naga	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
-Mistblade Shinobi	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Mistway Spy	mentions card draw	It draws only for what happens that one turn, not each turn.
 Misty Knight, Hero for Hire	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mitotic Manipulation	tagged: ramp	It finds other copies of a card, and a Commander deck has one of each.
@@ -967,12 +964,9 @@ Molten Psyche	mentions card draw	It draws, then discards or puts back about as m
 Moment of Defiance	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Momir Vig, Simic Visionary	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Monastery Siege	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Moon-Circuit Hacker	mentions card draw; tagged: draws again and again; tagged: puts cards into play	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Moonblade Shinobi	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Moonlit Lamenter	mentions card draw; tagged: draws again and again	Its ability works once, not each turn, so it's no draw engine.
 Moonrager's Slash	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Moonring Mirror	mentions card draw; mentions a card put into your hand; mentions exiling cards you may play	It changes which cards you draw or stops others drawing, and draws no more of them.
-Moonsnare Specialist	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Moonstone Eulogist	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Morbius the Living Vampire	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
 Moria Scavenger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -982,7 +976,6 @@ Mornsong Aria	mentions card draw	It changes which cards you draw or stops others
 Mortality Spear	mentions free or cheaper spells	It costs {2} less only if you gained life: too little to say so (notes.BIG_DISCOUNT).
 Mossfire Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Mouth // Feed	mentions card draw	Its second half is cast only from your graveyard (draw_cards.AFTERMATH).
-Mukotai Ambusher	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Multiple Choice	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Murder of Crows	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mutagen Man, Living Ooze	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
@@ -1023,7 +1016,6 @@ Nicol Bolas, the Ravager // Nicol Bolas, the Arisen	tagged: draws again and agai
 Nightmares and Daydreams	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Nihil Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Nin, the Pain Artist	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
-Ninja of the New Moon	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Ninja's Blades	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Nissa's Defeat	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Nissa, Resurgent Animist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -1056,7 +1048,6 @@ Of Herbs and Stewed Rabbit	mentions card draw	Its one card only replaces itself;
 Oft-Nabbed Goat	mentions card draw	Someone else draws the card, not you.
 Oildeep Gearhulk	mentions card draw	Someone else draws the card, not you.
 Ojutai's Command	mentions card draw	The draw is one of its choices, and it's played for the others.
-Okiba-Gang Shinobi	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Old Thrush	mentions a land search	The land goes on top of your library, in place of your next draw.
 Old-Growth Dryads	mentions a land put into play	The land goes to an opponent, not to you.
 Olivia's Attendants	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
@@ -1276,7 +1267,6 @@ Rushing-Tide Zubera	mentions card draw	It draws only once it dies or leaves play
 Sacred Guide	mentions card draw	It draws once, by giving itself up, not each turn.
 Sage of the Falls	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Sage's Dousing	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Sakashima's Student	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Salt Vampire	mentions card draw	Someone else draws the card, not you.
 Salvage Drone	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Salvaged Manaworker	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1378,7 +1368,6 @@ Sizzling Changeling	mentions card draw	It draws only once it dies or leaves play
 Skeleton Key	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Skull Raid	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
 Skullknocker Ogre	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Skullsnatcher	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Sky-Eel School	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Skyclave Aerialist // Skyclave Invader	tagged: ramp	Only its other side does it, and the sims play the side you cast.
 Skyclave Shade	mentions playing cards from elsewhere	It casts only itself again.
@@ -1440,7 +1429,6 @@ Splinter, Aging Champion	mentions card draw	It draws only once it dies or leaves
 Split the Spoils	mentions a card put into your hand	It takes a card back from your graveyard, one you had already.
 Spoils of the Hunt	mentions Treasure	It uses Treasure, or has counters named for it, but makes you none.
 Spore Crawler	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Spring-Leaf Avenger	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Squadron Hawk	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Squall, SeeD Mercenary	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Squee's Revenge	mentions card draw	You get its cards only by guessing right, or by playing a card with the same name.
@@ -1589,7 +1577,6 @@ Thran Temporal Gateway	tagged: puts cards into play	Its ability takes 3 mana or 
 Three Steps Ahead	mentions card draw	It draws two and discards one, as one choice of several: one card ahead at most, and not each time.
 Three Tree Mascot	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Thrill-Kill Disciple	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Throat Slitter	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Thunderblade Charge	mentions free or cheaper spells; mentions playing cards from elsewhere	It casts itself again for 5 mana, not another card.
 Thunderhead Gunner	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tibalt's Trickery	mentions free or cheaper spells	The player whose spell you counter gets the free one.
@@ -1629,6 +1616,7 @@ Treeshaker Chimera	mentions card draw	It draws only once it dies or leaves play,
 Trench Gorger	mentions a land search	It takes lands out of your library, and gets you none of them.
 Treva's Charm	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Triad of Fates	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
+Triarch Praetorian	mentions card draw	It draws only when it comes from your graveyard, and the sims cast it from your hand.
 Tribute to Horobi // Echo of Death's Wail	tagged: draws again and again	Only its other side draws, and the sims play the side you cast.
 Troi, Winging It	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Trove Tracker	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -1702,7 +1690,6 @@ Volition Reins	tagged: ramp	It takes over an opponent's permanent, or lets you u
 Vraska, the Silencer	mentions mana; mentions Treasure; tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
 Vulcan Mind-Meld	tagged: casts other players' cards	It depends on what an opponent does, and the sims play without opponents.
 Waker of Waves	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
-Walker of Secret Ways	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Waltz of Rage	mentions card draw	It draws only for what happens that one turn, not each turn.
 Wandering Champion	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Wanted Scoundrels	mentions Treasure	The Treasure goes to an opponent.
@@ -1757,7 +1744,6 @@ Yggdrasil, Rebirth Engine	mentions exiling cards you may play	It puts creatures 
 You Find the Villains' Lair	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Youthful Scholar	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Yue, the Moon Spirit	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
-Yuffie, Materia Hunter	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Yume, Chronicler of Valor	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Yuna's Whistle	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Yuriko, the Tiger's Shadow	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.

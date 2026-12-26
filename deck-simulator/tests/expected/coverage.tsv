@@ -521,7 +521,7 @@ Kellan, Inquisitive Prodigy // Tail the Suspect	engine	plays extra lands, which 
 Kessig Naturalist // Lord of the Ulvenwald	spell	makes mana in a way the sims don't play, played as a plain spell		
 Khalni Ambush // Khalni Territory	land tapped			G
 Khalni Gem	spell	makes mana in a way the sims don't play, played as a plain spell		
-Khan, Vengeful Heart	value	costs 4, played as a 2-mana creature that draws a card	commander	
+Khan, Vengeful Heart	value	costs 4 and draws two, played as a 2-mana creature that draws a card	commander	
 Khorvath Brightflame	spell		commander partner with Sylvia Brightspear	
 King Macar, the Gold-Cursed	spell	makes Gold tokens for mana, played as a plain spell	commander	
 Kirol, History Buff // Pack a Punch	spell		commander	
@@ -557,11 +557,11 @@ Livaan, Cultist of Tiamat	spell		commander chooses background
 Live Long and Prosper	draw3	costs 7, played as a 4-mana spell that draws three			how many it counts ("cards equal to the number of cards in your hand")
 Llanowar Tribe	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
 Loot, Exuberant Explorer	spell	plays extra lands, which the sims don't, played as a plain spell	commander	
-Lord of Change	value	costs 7, played as a 2-mana creature that draws a card		
+Lord of Change	value	costs 7 and draws three, played as a 2-mana creature that draws a card		
 Lore Weaver	engine	costs 4 and draws only for 7 mana each time, played as a 3-mana card that draws an extra card every turn	partner with Ley Weaver	
 Lorehold Campus	land tapped			WR
 Lotus Field	land tapped	land that makes 2 or more mana, played as 1 mana		WUBRG
-Lt. Arex, Ever-Adapting	value	finds lands in a way the sims don't play, and costs 7, played as a 2-mana creature that draws a card	commander	
+Lt. Arex, Ever-Adapting	value	finds lands in a way the sims don't play, and costs 7 and draws three, played as a 2-mana creature that draws a card	commander	
 Lórien Revealed	draw3	can be cycled for a land, and costs 5, played as a 4-mana spell that draws three		
 Madame Vastra	engine	costs 4 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander partner with Jenny Flint		your creatures dying
 Madblind Mountain	land tapped			R
@@ -605,7 +605,7 @@ Mosswood Dreadknight // Dread Whispers	cantrip	costs 2, played as a 1-mana spell
 Mountain Valley	land tapped fetch			RG
 Mox Jasper	rock	costs 0 and adds 1, but only if you control a Dragon, played as a 2-mana rock that adds 1		
 Muerra, Trash Tactician	engine	makes mana in a way the sims don't play, played as card draw only	commander	
-Mulldrifter	value	costs 5, played as a 2-mana creature that draws a card		
+Mulldrifter	value	costs 5 and draws two, played as a 2-mana creature that draws a card		
 Multiversal Passage	land			WUBRG
 Murmuring Bosk	land			WBG
 Mutalith Vortex Beast	value	costs 6 and draws only with luck, played as a 2-mana creature that draws a card		

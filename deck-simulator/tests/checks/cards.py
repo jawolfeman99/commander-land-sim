@@ -2559,6 +2559,40 @@ NOTE_CASES = [
         "finds you a land card, but only if {G}{G} was spent to cast it, "
         "which the sims don't play, and can be cast for 2 mana (evoke)",
     ),
+    # Mulldrifter's note says he draws two, for the sims' creature draws one.
+    (
+        "Drifter",
+        "Creature",
+        5,
+        "Flying\nWhen this creature enters, draw two cards.",
+        "costs 5 and draws two, played as a 2-mana creature that draws a card",
+    ),
+    # Fblthp, the Lost draws two only if he came from your library.
+    (
+        "Lost Test",
+        "Creature",
+        3,
+        "When this creature enters, draw a card. If it entered from your "
+        "library, draw two cards instead.",
+        "costs 3, played as a 2-mana creature that draws a card",
+    ),
+    # Casey Jones, Vigilante's three cards are gone again a turn later.
+    (
+        "Borrowing Test",
+        "Creature",
+        3,
+        "When this creature enters, draw three cards. At the beginning of "
+        "your next upkeep, discard three cards at random.",
+        "costs 3, played as a 2-mana creature that draws a card",
+    ),
+    # Triarch Praetorian draws nothing when you cast it.
+    (
+        "Risen Test",
+        "Creature",
+        2,
+        "When this creature enters from a graveyard, you draw two cards.",
+        "",
+    ),
     # Mox Amber makes nothing until you have one of these out.
     (
         "Mox Ember",

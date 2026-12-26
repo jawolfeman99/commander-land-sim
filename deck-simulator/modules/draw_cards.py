@@ -551,7 +551,8 @@ CROWNS_YOU = re.compile(
 # Room, whose first one unlocks as you cast it) or when it exploits a creature,
 # which can be itself (Fell Stinger).
 ARRIVING = re.compile(
-    r"\bwhen (?:(?:this|it)(?: \w+)? enters|you cast this spell"
+    r"\bwhen (?:(?:this|it)(?: \w+)? enters(?! from a graveyard)"
+    r"|you cast this spell"
     r"|you unlock this door|this \w+ exploits a creature)\b"
 )
 
@@ -574,6 +575,34 @@ MORE_IF = re.compile(
     r"|(?<=\n)[^.\n]*\bif [^.\n]*, (?:you )?draw [^.\n]* cards instead\b"
     r"[^.\n]*"
 )
+
+
+# "Draw X cards" (Gadwick, the Wizened), "for each" of something (Regal Force)
+# or "draw two cards instead" (Fblthp, the Lost). Nor when you lose cards for
+# them: Casey Jones, Vigilante discards three a turn later, and Herigast,
+# Erupting Nullkite exiles your hand. (net_draw has taken off a sure discard.)
+NO_SET_NUMBER = re.compile(
+    r"\b(?:x|equal to|for each|cards instead|discards?|exile your hand)\b"
+)
+
+
+def arrival_draw(text: str) -> int:
+    """Counts the cards a creature gets you as it arrives, if it's a set number.
+
+    Args:
+        text: The card's text as draw_text rewrote it.
+
+    Returns:
+        How many, or 0 if that depends, or if it takes cards from you too.
+    """
+    return max(
+        (
+            max(cards_drawn(ability), cards_kept(ability))
+            for ability in cardtext.abilities(text)
+            if ARRIVING.search(ability) and not NO_SET_NUMBER.search(ability)
+        ),
+        default=0,
+    )
 
 
 def sort_draw(

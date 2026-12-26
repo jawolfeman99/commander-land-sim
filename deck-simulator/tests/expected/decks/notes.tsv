@@ -11,7 +11,7 @@ all_cards_finds	Scapeshift	finds lands in a way the sims don't play, played as a
 atraxa_arena	Ajani, Mentor of Heroes	may find you an Aura, creature, or planeswalker card, which the sims don't play, played as a plain spell
 atraxa_arena	Bloom Tender	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 atraxa_arena	Hydroid Krasis	costs 5, played as a 2-mana creature that draws a card
-atraxa_arena	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
+atraxa_arena	Mulldrifter	costs 5 and draws two, played as a 2-mana creature that draws a card
 atraxa_arena	Nissa, Who Shakes the World	makes mana in a way the sims don't play, played as a plain spell
 atraxa_arena	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
 atraxa_arena	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
@@ -411,7 +411,7 @@ mechanics_sweep	King Macar, the Gold-Cursed	makes Gold tokens for mana, played a
 mechanics_sweep	Lórien Revealed	can be cycled for a land, and costs 5, played as a 4-mana spell that draws three
 mechanics_sweep	Migratory Route	can be cycled for a land, played as a plain spell
 mechanics_sweep	Monstrosity of the Lake	can be cycled for a land, played as a plain spell
-mechanics_sweep	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
+mechanics_sweep	Mulldrifter	costs 5 and draws two, played as a 2-mana creature that draws a card
 mechanics_sweep	Palace Jailer	costs 4, played as a 3-mana card that draws an extra card every turn
 mechanics_sweep	Queen Marchesa	costs 4, played as a 3-mana card that draws an extra card every turn
 mechanics_sweep	Search for Tomorrow	costs 3, played as a 2-mana spell that finds a land
@@ -493,7 +493,7 @@ rulebreaker_whtz_250	Mana Vault	makes mana in a way the sims don't play, played 
 rulebreaker_whtz_250	Mental Misstep	takes 2 life for part of its cost, played as if the life were free
 rulebreaker_whtz_250	Mindbreak Trap	can cost less than its mana value, but only if an opponent cast three or more spells this turn, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
-rulebreaker_whtz_250	Mulldrifter	costs 5, played as a 2-mana creature that draws a card
+rulebreaker_whtz_250	Mulldrifter	costs 5 and draws two, played as a 2-mana creature that draws a card
 rulebreaker_whtz_250	Mystic Forge	can play cards from the top of your library, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Ornithopter of Paradise	costs 2 and adds 1, played as a 1-mana creature that adds 1
 rulebreaker_whtz_250	Patchwork Banner	costs 3 and adds 1, played as a 2-mana rock that adds 1

@@ -715,7 +715,17 @@ def _draw_note(card: Card, kind: str) -> Note:
             lambda says: draw_cards.you_draw(cardtext.spell_out(says.lower())),
         ) or pays_to_draw(text, "more")
     note = _price_note(card, kind)
-    return _only_when(note, kind, "draws", when)
+    if when:
+        return _only_when(note, kind, "draws", when)
+    drawn = draw_cards.arrival_draw(draw_cards.draw_text(text))
+    if kind != "value" or drawn < 2:
+        return note
+    # The sims' creature draws one: Mulldrifter's two are worth more.
+    draws = f"draws {wording.count_word(drawn)}"
+    return note._replace(
+        does=f"{note.does} and {draws}" if note.does else draws,
+        played_as=sim_cards.CARDS[kind].played_as,
+    )
 
 
 # "If it was a token, draw a card": what "it" is, the card says before that.
