@@ -1548,7 +1548,10 @@ INTO_PLAY = re.compile(
 # opponent or back to its owner, something small, which saves little mana, or
 # another copy of a card, which a Commander deck can't have.
 NOT_INTO_PLAY = re.compile(
-    r"\bgraveyards?\b|\bthis card\b|\bthe(?:y control|ir hand)\b"
+    # Zara, Renegade Recruiter's creature is yours, "attacking that player or
+    # a planeswalker they control".
+    r"\bgraveyards?\b|\bthis card\b"
+    r"|(?<!\bplaneswalker )\bthey control\b|\btheir hand\b"
     # Boldwyr Heavyweights has your opponents find a creature.
     r"|\bopponents? (?:may )?search(?:es)? their library\b"
     r"|\bunder (?:their|its|the)\b"

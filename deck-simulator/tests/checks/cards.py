@@ -4492,6 +4492,15 @@ FREE_CARD_CASES = [
         "permanent card. They put that card onto the battlefield.",
         False,
     ),
+    # Zara, Renegade Recruiter's creature is yours for a turn.
+    (
+        "{3}{U}{R}",
+        "Whenever this creature attacks, look at defending player's hand. You "
+        "may put a creature card from it onto the battlefield under your "
+        "control tapped and attacking that player or a planeswalker they "
+        "control.",
+        True,
+    ),
     # Boldwyr Heavyweights' creatures go to your opponents.
     (
         "{2}{R}{R}",
