@@ -1839,6 +1839,16 @@ NOTE_CASES = [
         "You may play Desert lands from your graveyard.",
         "gets lands back from your graveyard",
     ),
+    # Scrap Mastery does with artifacts what Living Death does.
+    (
+        "Scrap",
+        "Sorcery",
+        5,
+        "Each player exiles all artifact cards from their graveyard, then "
+        "sacrifices all artifacts they control, then puts all cards they "
+        "exiled this way onto the battlefield.",
+        "brings cards back from the graveyard",
+    ),
     # A Good Day to Die and Desperate Measures draw only if it dies.
     (
         "Good Day",
@@ -4365,6 +4375,8 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # Thrumming Stone, in a deck with 30 of one card.
+    ("{5}", "Spells you cast have ripple 4.", True),
     # Only small ones go into play (Guidelight Pathmaker).
     (
         "{4}{W}{U}",

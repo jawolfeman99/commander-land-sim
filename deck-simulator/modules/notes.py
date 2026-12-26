@@ -1285,7 +1285,9 @@ CARD_BACK = re.compile(
 # Welder).
 CARD_BACK_LATER = re.compile(
     r"\benchant creature card in a graveyard"
-    r"|\bcreature (?:or planeswalker )?cards? (?:from|in) [^.]*\bgraveyards?\b"
+    # Scrap Mastery does it with artifacts.
+    r"|\b(?:creature (?:or planeswalker )?|artifact )cards? (?:from|in) "
+    r"[^.]*\bgraveyards?\b"
     r"(?s:.)*\bputs? (?:all|those|that) cards?\b[^.]* onto the battlefield"
     # Whatever it asks for in between: Victimize's "Sacrifice a creature. If
     # you do, return the chosen cards to the battlefield tapped".
@@ -1487,6 +1489,8 @@ FREE_SPELLS = re.compile(
     # Your spells are cast a second time (Cast Through Time, Narset
     # Transcendent).
     r"|\b(?:spells you [^.]*\bhave|(?:it|that spell) gains) rebound\b"
+    # A spell with ripple casts copies of itself for nothing (Thrumming Stone).
+    r"|\bspells you cast have ripple\b"
     # "If you cast a spell this way, you cast it without paying" (Brilliant
     # Ultimatum).
     r"|\byou cast it without paying its mana cost\b"
