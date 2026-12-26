@@ -5233,6 +5233,10 @@ FED_COMMANDER_CASES: list[
      "draws an extra card each turn after it's cast"),
     ("30 that don't fly", FLYING_DRAW, SHIP, "", 30, {}, "if it has flying"),
     ("30 that fly", FLYING_DRAW, SHIP, "Flying", 30, {"draws": 1}, ""),
+    # Kozilek, Butcher of Truth draws four.
+    ("several as it's cast",
+     "When you cast this spell, draw four cards.",
+     "Instant", "", 1, {"cast_draw": 4}, "draws four cards when it's cast"),
     # Duskana, the Rage Mother: none without a 2/2.
     ("one for each 2/2",
      "When this creature enters, draw a card for each creature you control "

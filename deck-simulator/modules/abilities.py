@@ -272,7 +272,7 @@ def card_ability(
         if counted.kind == "engine":
             ability["draws"] = 1
         elif counted.kind == "value":
-            ability["cast_draw"] = 1
+            ability["cast_draw"] = counted.cards
         found.append(Note(f"{name} {counted.why}", missed=counted.guess))
     elif kind in cardsort.MANA_RAMP and re.search(
         r'\bha(?:ve|s) "\{t\}: add',

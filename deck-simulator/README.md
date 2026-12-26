@@ -156,7 +156,7 @@ recommended only if it helps clearly, or if it leaves every vital sign healthy.
 
 Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
-enters draws once. One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
+enters draws that many cards once (Kozilek, Butcher of Truth four). One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
 single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three
 all game, not one a turn. One that draws from combat, your opponents or luck (Tovolar, Dire Overlord; Zndrsplt, Eye of
 Wisdom) counts as a card each turn, which is a guess, so the plan says it may be off. "Your commander in the sims" in

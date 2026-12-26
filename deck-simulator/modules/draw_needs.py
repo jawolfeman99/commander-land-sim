@@ -739,16 +739,18 @@ class Counted(NamedTuple):
     """How the sims count a commander that keeps drawing.
 
     Attributes:
-        kind: "engine" for a card each turn, "value" for one card when it's
+        kind: "engine" for a card each turn, "value" for cards once, when it's
             cast, "spell" for none.
         why: What it draws and how it's counted, to follow its name.
         guess: Whether that's a guess: what it draws depends on what no sim
             plays (see unseen).
+        cards: How many cards it draws when it's cast, for "value".
     """
 
     kind: str
     why: str
     guess: bool = False
+    cards: int = 1
 
 
 def as_commander(
@@ -765,7 +767,15 @@ def as_commander(
         deck: Its deck. With none, it's counted as if the deck feeds it.
     """
     if cardsort.classify_card(card)["kind"] == "value":
-        return _with_guess(card, "value", "draws a card when it's cast")
+        text = draw_cards.draw_text(cardtext.text_of(card))
+        # One for each of something (Regal Force) counts as one, a guess.
+        drawn = max(1, draw_cards.arrival_draw(text))
+        cards_drawn = (
+            "a card" if drawn == 1 else f"{wording.count_word(drawn)} cards"
+        )
+        return _with_guess(
+            card, "value", f"draws {cards_drawn} when it's cast"
+        )._replace(cards=drawn)
     each_turn = "draws an extra card each turn after it's cast"
     waits_for = needs(card)[0]
     if deck and waits_for:
