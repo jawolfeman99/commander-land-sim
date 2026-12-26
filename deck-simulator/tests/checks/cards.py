@@ -2854,6 +2854,15 @@ NOTE_CASES = [
         "costs 0 and adds 1, but only if you control a Dragon, played as a "
         "2-mana rock",
     ),
+    # Wakeroot Elemental pays more for the land than the land makes.
+    (
+        "Waker",
+        "Creature",
+        6,
+        "{G}{G}{G}{G}{G}: Untap target land you control. It becomes a 5/5 "
+        "Elemental creature with haste. It's still a land.",
+        "",
+    ),
     # Sculptor of Winter, Arbor Elf for snow lands.
     (
         "Carver of Winter",

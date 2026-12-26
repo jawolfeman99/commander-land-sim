@@ -1195,6 +1195,9 @@ def _plays_found_land(text: str) -> str:
     return ""
 
 
+UNTAPS_ONE_LAND = re.compile(r"\buntap target land\b")
+
+
 def _land_mana(text: str) -> str:
     """Names mana from lands the sims don't play: found, untapped, extra."""
     # Lands found some other way: Sword of the Animist on each attack,
@@ -1217,6 +1220,12 @@ def _land_mana(text: str) -> str:
         text,
     ):
         return FINDS_LANDS
+    # Wakeroot Elemental pays five mana to untap one land, and make it a 5/5.
+    text = "\n".join(
+        line
+        for line in text.split("\n")
+        if not (UNTAPS_ONE_LAND.search(line) and _sink(line))
+    )
     # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
     # Frantic Search's "Untap up to three lands" pays for itself.
     if re.search(
