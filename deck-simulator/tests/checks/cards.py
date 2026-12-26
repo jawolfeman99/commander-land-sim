@@ -2863,6 +2863,17 @@ NOTE_CASES = [
         "Elemental creature with haste. It's still a land.",
         "",
     ),
+    # Strongbox Raider's draw takes three sentences to say.
+    (
+        "Boxer",
+        "Creature",
+        4,
+        "Raid \u2014 When this creature enters, if you attacked this turn, "
+        "exile the top two cards of your library. Choose one of them. Until "
+        "the end of your next turn, you may play that card.",
+        "costs 4 and draws only if you attacked this turn, played as a "
+        "2-mana creature",
+    ),
     # Sculptor of Winter, Arbor Elf for snow lands.
     (
         "Carver of Winter",

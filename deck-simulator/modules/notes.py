@@ -760,8 +760,16 @@ def _condition(card: Card, does: Callable[[str], bool]) -> str:
         little without the rest of the card (Sunpearl Kirin). "" if any part
         of the card does that whatever happens.
     """
+    # What a card does over several sentences is one only once it's spelled out:
+    # Strongbox Raider's "if you attacked this turn, exile the top two cards of
+    # your library. Choose one of them. ... you may play that card."
+    printed = filter(does, cardtext.sentences(card["oracle_text"]))
+    spelled_out = (
+        cardtext.as_printed(sentence, card)
+        for sentence in filter(does, cardtext.sentences(cardtext.text_of(card)))
+    )
     needs = []
-    for sentence in filter(does, cardtext.sentences(card["oracle_text"])):
+    for sentence in list(printed) or spelled_out:
         if stated := stages.condition(sentence):
             needs.append(stated)
         elif found := THEN_ONLY.search(sentence):
