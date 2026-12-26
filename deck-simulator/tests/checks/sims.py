@@ -495,28 +495,42 @@ def check_ramp() -> int:
     too_much = "You may have more ramp than your deck can use"
     spell: card_changes.Cut = {"what": "spell", "cost": 4}
     rock: card_changes.Cut = {"what": "ramp", "kind": "rock"}
-    for mana, turns, late, plan_step, wanted in (
-        (2.0, 0.0, 0.0, None, "Your ramp pulls its weight"),
-        (-2.0, 0.5, 0.0, None, too_much),
-        (0.0, 0.3, 0.0, None, "Your ramp gets your commander out sooner"),
-        (0.0, 0.1, 0.0, None, "Your ramp makes little difference"),
-        (0.0, 0.1, 0.0, (spell, "engine"), "Your ramp makes little difference"),
-        (0.0, 0.1, 0.0, (spell, "rock"), more),
-        (-2.0, 0.5, 0.0, (spell, "rock"), more),
-        (0.0, 0.1, 1.0, None, more),
-        (-2.0, 0.5, 1.0, (rock, "engine"), too_much),
+    on_time: dict[health.SignKey, float] = {}
+    late: dict[health.SignKey, float] = {"cmdr_turn": 1.0}
+    stuck: dict[health.SignKey, float] = {"stuck_t4": 0.3}
+    for mana, turns, behind, plan_step, wanted in (
+        (2.0, 0.0, on_time, None, "Your ramp pulls its weight"),
+        (-2.0, 0.5, on_time, None, too_much),
+        (0.0, 0.3, on_time, None, "Your ramp gets your commander out sooner"),
+        (0.0, 0.1, on_time, None, "Your ramp makes little difference"),
+        (
+            0.0,
+            0.1,
+            on_time,
+            (spell, "engine"),
+            "Your ramp makes little difference",
+        ),
+        (0.0, 0.1, on_time, (spell, "rock"), more),
+        (-2.0, 0.5, on_time, (spell, "rock"), more),
+        (0.0, 0.1, late, None, more),
+        (-2.0, 0.5, late, (rock, "engine"), too_much),
         # Muldrotha's cheap deck, out of cards, was told to add ramp.
-        (-2.0, 0.5, 1.0, None, "Your ramp is there for your commander"),
-        (-2.0, 0.1, 1.0, None, "Ramp isn't what your deck is short of"),
-        (2.0, 0.0, 1.0, (spell, "rock"), "Your ramp pulls its weight"),
+        (-2.0, 0.5, late, None, "Your ramp is there for your commander"),
+        (-2.0, 0.1, late, None, "Ramp isn't what your deck is short of"),
+        # Codie's was short of lands, and more ramp made it slower.
+        (0.4, 0.1, stuck, None, "Ramp isn't what your deck is short of"),
+        (-0.4, 0.1, stuck, None, "Ramp isn't what your deck is short of"),
+        (-0.4, 0.1, stuck, (spell, "rock"), more),
+        (2.0, 0.0, late, (spell, "rock"), "Your ramp pulls its weight"),
         # Sisay, Weatherlight Captain's looked good, and the plan cut four.
-        (2.0, 0.0, 0.0, (rock, "engine"), "Your ramp pulls its weight"),
+        (2.0, 0.0, on_time, (rock, "engine"), "Your ramp pulls its weight"),
     ):
         yours, less = support.game_stats(5.0), support.game_stats(5.0)
         yours["spent_t1_t8"] += mana
         less["cmdr_turn"] += turns
         benchmark = support.game_stats(5.0)
-        benchmark["cmdr_turn"] -= late
+        for sign, worse in behind.items():
+            benchmark[sign] -= worse
         rows = {
             folder: sim_rows.Row(
                 folder=folder,
@@ -548,7 +562,7 @@ def check_ramp() -> int:
         said = f"{finding['title']}. {finding['text']}" if finding else ""
         checks.append(
             (
-                f"{mana} more mana, {turns} turns sooner, {late} late, "
+                f"{mana} more mana, {turns} turns sooner, behind {behind}, "
                 f"plan {plan_step}: {said}",
                 said.startswith(f"{wanted}. ")
                 and "half as many (3, Sol Ring included)" in said

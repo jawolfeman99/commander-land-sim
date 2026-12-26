@@ -152,8 +152,8 @@ To see what your ramp is worth, the sims take half of it out. The half that's le
 cuts that first. Ramp counts as pulling its weight if it means more mana spent, or a commander that's out sooner. The
 report won't tell you to cut ramp while the plan adds some, or while your commander comes down late, and says so when
 the plan cuts ramp that does its job. Nor does it ask for more when the games show your ramp leaves you with less to
-cast, unless the plan adds some. The plan is recommended only if it helps clearly, or if it leaves every vital sign
-healthy.
+cast, or when it makes little difference, your commander is on time and the plan passed ramp over. The plan is
+recommended only if it helps clearly, or if it leaves every vital sign healthy.
 
 Your commander keeps working once it's cast. A commander that draws (Selvala, Explorer Returned; Niv-Mizzet) draws an
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it

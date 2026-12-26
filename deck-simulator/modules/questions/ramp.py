@@ -102,6 +102,21 @@ TAKES_A_SPELL = (
 )
 
 
+def _wants_speed(rows: sim_rows.Rows) -> bool:
+    """Tells whether your commander is late, or one ramp card would help."""
+    signs = your_deck.vital_signs(rows)
+    return (
+        ("cmdr_turn" in signs and _calls_for_ramp(signs["cmdr_turn"]))
+        or bonus_01.comes_late(rows)
+        or best_change.advised(rows)["ramp"] > 0
+    )
+
+
+def _calls_for_ramp(seen: health.Comparison) -> bool:
+    """Tells whether more ramp would help a vital sign."""
+    return any(remedy.undone_by({"ramp": -1}) for remedy in seen.remedies)
+
+
 def _needs_more(rows: sim_rows.Rows) -> bool:
     """Tells whether the rest of the report asks for more ramp.
 
@@ -113,15 +128,7 @@ def _needs_more(rows: sim_rows.Rows) -> bool:
     if planned:
         return planned > 0
     signs = your_deck.vital_signs(rows).values()
-    return (
-        any(
-            remedy.undone_by({"ramp": -1})
-            for seen in signs
-            for remedy in seen.remedies
-        )
-        or bonus_01.comes_late(rows)
-        or best_change.advised(rows)["ramp"] > 0
-    )
+    return _wants_speed(rows) or any(map(_calls_for_ramp, signs))
 
 
 def _verdict(
@@ -132,7 +139,10 @@ def _verdict(
     It never says to cut ramp when the rest of the report asks for more. Nor
     does it ask for more when the games show it leaves you less to cast, unless
     the plan adds some: Muldrotha's deck of 1- and 2-mana cards ran out of them
-    in 84 games out of 100, and was told to add ramp.
+    in 84 games out of 100, and was told to add ramp. When ramp makes little
+    difference and the plan passed it over, only a late commander or a tested
+    swap asks for more: Codie's deck was short of lands, and each ramp card
+    tried left it with less mana spent.
     """
     count, yours, half = details["ramp"], details["yours"], details["with_half"]
     if not count:
@@ -179,7 +189,13 @@ def _verdict(
             text + plan.cuts_ramp(rows),
         )
     needs_more = _needs_more(rows)
-    if clear and needs_more and plan.planned(rows)["ramp"] <= 0:
+    # The plan is played with more ramp too, and picks what helps most.
+    passed_over = plan.QUESTION.folder in rows and not _wants_speed(rows)
+    if (
+        needs_more
+        and plan.planned(rows)["ramp"] <= 0
+        and (clear or passed_over)
+    ):
         if sooner >= advice.SMALL_TURNS:
             return advice.finding(
                 advice.LOOK,
