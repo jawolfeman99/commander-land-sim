@@ -974,6 +974,26 @@ CARD_CASES = [
         "turn.",
         "engine",
     ),
+    # Or its ability costs you a card, and the draw is in a later sentence
+    # (Jaxis, the Troublemaker). Two cards for one are still card draw.
+    (
+        "Troublemaker",
+        "Legendary Creature \u2014 Human Warrior",
+        4,
+        "{R}, {T}, Discard a card: Create a token that's a copy of another "
+        'target creature you control. It gains haste and "When this token '
+        'dies, draw a card." Sacrifice it at the beginning of the next end '
+        "step.",
+        "spell",
+    ),
+    (
+        "Trader",
+        "Legendary Creature \u2014 Human Warrior",
+        4,
+        "{R}, {T}, Discard a card: This creature gets +1/+0 until end of "
+        "turn. Draw two cards.",
+        "engine",
+    ),
     # A card that uses itself up draws once (Relic of Progenitus, the
     # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
     # every turn.

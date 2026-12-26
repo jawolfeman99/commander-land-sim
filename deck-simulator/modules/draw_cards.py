@@ -396,6 +396,10 @@ DISCARDS_TO_TAP = re.compile(
 DRAWS_TO_UNTAP = re.compile(
     r"^whenever this \w+ becomes untapped,[^\n]*\bdraw a card\b[^\n]*", re.M
 )
+# A discard as an ability's cost, for a card drawn later in what it does:
+# Jaxis, the Troublemaker's "{R}, {T}, Discard a card: Create a token ... with
+# 'When this token dies, draw a card'".
+COSTS_A_CARD = re.compile(r"^[^:\n\"]*\bdiscard a card\b[^:\n\"]*:")
 
 
 # Someone else's discard costs you nothing: Dimir Cutpurse's "that player
@@ -405,6 +409,15 @@ OTHERS_DISCARD = re.compile(
     r"\b(?:that player|(?:that|target|each|an) opponent|defending player"
     r"|each other player) discard(?:s|ed)\b"
 )
+
+
+def swaps_a_card(ability: str) -> bool:
+    """Tells whether an ability costs a card and draws you one: looting."""
+    return (
+        bool(COSTS_A_CARD.search(ability))
+        and cards_drawn(ability) == 1
+        and not DRAWS_FOR_EACH.search(ability)
+    )
 
 
 def draw_text(text: str) -> str:
@@ -533,7 +546,7 @@ def draw_text(text: str) -> str:
     text = "\n".join(
         ability
         for ability in cardtext.abilities(text)
-        if not draws_once(ability, text)
+        if not draws_once(ability, text) and not swaps_a_card(ability)
     )
     return "".join(
         sentence

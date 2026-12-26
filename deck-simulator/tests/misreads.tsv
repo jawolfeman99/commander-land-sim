@@ -1674,6 +1674,7 @@ Vexing Bauble	mentions card draw	It draws once, by giving itself up, not each tu
 Vexing Sphinx	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Viashino Racketeer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Vic Fontaine, One Night Only	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Vikya, Scorching Stalwart	mentions card draw; tagged: draws again and again	Its ability costs a card and draws one: no cards ahead, like Faithless Looting.
 Vile Redeemer	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
 Viridian Acolyte	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Visionary's Dance	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
