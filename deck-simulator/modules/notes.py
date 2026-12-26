@@ -1485,6 +1485,15 @@ NOT_INTO_PLAY = re.compile(
 )
 
 
+# Where the cards you don't put into play go: "put that card onto the
+# battlefield and put all other cards revealed this way into your graveyard"
+# (Gamekeeper).
+REST_TO_GRAVEYARD = re.compile(
+    r"\band (?:put )?(?:the rest|all other cards revealed this way) into your "
+    r"graveyard\b"
+)
+
+
 # Green Sun's Zenith isn't free: it finds a creature that costs the X you pay.
 FINDS_FOR_X = re.compile(
     r"\bsearch your library for [^.]*\bmana value x or less\b"
@@ -1513,6 +1522,7 @@ def _into_play(sentence: str) -> bool:
     Not what someone else puts there: the owner of a permanent hit by Chaos
     Warp ("they put it onto the battlefield").
     """
+    sentence = REST_TO_GRAVEYARD.sub("", sentence)
     found = INTO_PLAY.search(sentence)
     return (
         found is not None

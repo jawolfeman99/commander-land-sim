@@ -4270,6 +4270,22 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # Gamekeeper, and Animal Magnetism's "and the rest": only what you don't
+    # put into play goes to the graveyard.
+    (
+        "{3}{G}",
+        "When this creature dies, reveal cards from the top of your library "
+        "until you reveal a creature card. Put that card onto the battlefield "
+        "and put all other cards revealed this way into your graveyard.",
+        True,
+    ),
+    (
+        "{4}{G}",
+        "Reveal the top five cards of your library. An opponent chooses a "
+        "creature card from among them. Put that card onto the battlefield and "
+        "the rest into your graveyard.",
+        True,
+    ),
     # Weftwalking, which lets the others do it too.
     (
         "{4}{U}{U}",
