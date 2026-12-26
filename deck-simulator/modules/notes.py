@@ -1323,8 +1323,10 @@ CARD_BACK_LATER = re.compile(
     r"[^\n]*\breturns? (?:it|them|(?:that|the \w+) cards?|those cards)"
     r"(?: from your graveyard| and [^.\n]*)? to the battlefield"
     # Or a token that's a copy of one: The Scarab God, Feldon of the Third
-    # Path. Back from the Brink has you pay for the card.
-    r"|(?<!\bthis )\bcards? from (?:your|a) graveyard\b(?! and pay)[^\n]*"
+    # Path; Foggy Swamp Visions takes them from any graveyards. Back from the
+    # Brink has you pay for the card.
+    r"|(?<!\bthis )\bcards? from (?:(?:your|a) graveyard|graveyards)\b"
+    r"(?! and pay)[^\n]*"
     r"\btoken that's a copy of (?:it\b|(?:that|the exiled) card\b)"
     r"|\btoken that's a copy of [^.\n]*\bcard in (?:your|a) graveyard\b"
 )

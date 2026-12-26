@@ -1885,6 +1885,15 @@ NOTE_CASES = [
         "your graveyard. It gains haste.",
         "brings cards back from the graveyard",
     ),
+    # Foggy Swamp Visions copies cards from any graveyards.
+    (
+        "Visions",
+        "Sorcery",
+        3,
+        "Exile X target creature cards from graveyards. For each creature "
+        "card exiled this way, create a token that's a copy of it.",
+        "brings cards back from the graveyard",
+    ),
     # Back from the Brink makes you pay for it.
     (
         "Brink",
