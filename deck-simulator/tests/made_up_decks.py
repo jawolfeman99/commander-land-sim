@@ -693,10 +693,9 @@ def ramp_advice(deck: Checked) -> list[str]:
     details = trade_offs.QUESTION.details_in(rows)
     if not ramp or not details:
         return []
-    best = plan.recommended(rows)
-    cuts = best and any(step["cut"]["what"] == "ramp" for step in best["steps"])
+    # On balance: a plan can swap some ramp for cheaper ramp.
     if (
-        cuts
+        plan.planned(rows)["ramp"] < 0
         and ramp["status"] == advice.GOOD
         and "The plan" not in ramp["text"]
     ):
