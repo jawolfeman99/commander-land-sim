@@ -1108,6 +1108,29 @@ CARD_CASES = [
         "card into your hand.",
         "value",
     ),
+    # So does any other way to use it at once (Rashmi, Eternities Crafter),
+    # unless you can lose it (Sin Prodder).
+    (
+        "Crafter",
+        "Legendary Creature \u2014 Elf Druid",
+        4,
+        "Whenever you cast your first spell each turn, reveal the top card of "
+        "your library. You may cast it without paying its mana cost if it's a "
+        "spell with lesser mana value. If you don't cast it, put it into your "
+        "hand.",
+        "engine",
+    ),
+    (
+        "Prodder",
+        "Creature \u2014 Devil",
+        3,
+        "At the beginning of your upkeep, reveal the top card of your "
+        "library. Any opponent may have you put that card into your "
+        "graveyard. If a player does, this creature deals damage to that "
+        "player equal to that card's mana value. Otherwise, put that card "
+        "into your hand.",
+        "spell",
+    ),
     # Draws that happen once were read as one every turn (Carrier Pigeons,
     # Bold Biochemist, Surge Engine, Dreamcatcher, Silent Gravestone, T'Pring),
     # and so were Oft-Nabbed Goat's, Mindmoil's and Aladdin's Lamp's, which are

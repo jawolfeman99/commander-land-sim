@@ -609,6 +609,7 @@ Hallway Heckler // Vicious Verse	mentions card draw; tagged: draws again and aga
 Halt Order	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Hamlet Glutton	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Hangar Scrounger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Hans Eriksson	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
 Hapless Researcher	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Happily Ever After	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Harbor Guardian	mentions card draw	Someone else draws the card, not you.
@@ -987,6 +988,7 @@ Mystic Skull // Mystic Monstrosity	mentions mana	It only turns mana into another
 Mystic Skyfish	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Mystical Dispute	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Mythos of Illuna	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
+N'Yami-Class Mother Ship	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
 Nadir Kraken	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Nafs Asp	mentions card draw	It only mentions the draw step, and draws nothing.
 Nahiri's Lithoforming	mentions card draw; mentions playing cards from elsewhere; tagged: ramp	It draws a card for each land or counter you give up for it.
@@ -1053,6 +1055,7 @@ Old-Growth Dryads	mentions a land put into play	The land goes to an opponent, no
 Olivia's Attendants	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Ominous Harvest	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ominous Seas	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Omnath, Locus of All	counts as drawing every turn, not tagged	Its card goes into your hand either way, one each turn.
 Omnath, Locus of Mana	tagged: ramp	It saves your mana for later, and makes none.
 Omnispell Adept	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 On the Job	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1183,6 +1186,7 @@ Rally the Monastery	mentions free or cheaper spells	Its discount is too small to
 Ranar the Ever-Watchful	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Rankle, Master of Pranks	mentions card draw; tagged: draws again and again	Everyone draws, for combat damage, as one choice of three.
 Ransom Note	mentions card draw	The draw is one of its choices, and it's played for the others.
+Rashmi, Eternities Crafter	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
 Ravenhill Flock	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Raze to the Ground	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Razorkin Needlehead	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1753,6 +1757,7 @@ Zenith Chronicler	mentions card draw; tagged: draws again and again	Someone else
 Zephyr Boots	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Zephyr Scribe	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Zethi, Arcane Blademaster	mentions playing cards from elsewhere	It plays only cards it has exiled first, which come from your own discards, deaths or graveyard.
+Ziatora's Envoy	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
 Zirda, the Dawnwaker	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Zombie Cheese Magician	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
 Zombie Scavengers	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.

@@ -38,6 +38,14 @@ TOP_TO_HAND = re.compile(
     # hand." Either way you get a card.
     r"|top card of your library\. if it's a land card,[^.]*\. [^.]*"
     r"\binto your hand"
+    # So does any other way to use it at once, if it's your hand otherwise:
+    # Rashmi, Eternities Crafter's "You may cast it ... If you don't cast it,
+    # put it into your hand". Not when it can be lost: Sin Prodder's "any
+    # opponent may have you put that card into your graveyard".
+    r"|top card of your library\."
+    r"(?: (?![^.\n]*\b(?:(?:opponent|player) may|graveyard)\b)[^.\n]*\.){1,3}"
+    r" (?:otherwise|if you don't[^,.\n]*), "
+    r"put (?:it|that card|the card) into your hand"
     # Keen Duelist: "You and target opponent each reveal the top card of your
     # library. ... You each put the card you revealed into your hand." Not a
     # card you get only if it's a land, or the one you named.
