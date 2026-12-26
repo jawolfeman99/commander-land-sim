@@ -818,7 +818,7 @@ Suppression Ray // Orderly Plaza	land tapped			WU
 Susan Foreman	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1	commander doctor's companion	
 Svyelunite Temple	land tapped	land that makes 2 or more mana, played as 1 mana		U
 Swamp	land			B
-Sway of the Stars	draw3	costs 10, played as a 4-mana spell that draws three		
+Sway of the Stars	spell	throws away your hand to draw a new one, which the sims don't play, played as a plain spell		
 Sylvia Brightspear	spell		commander partner with Khorvath Brightflame	
 Tainted Wood	land			BG
 Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander		combat

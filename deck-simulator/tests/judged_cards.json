@@ -59,6 +59,25 @@
   "produced_mana": [],
   "type_line": "Sorcery"
  },
+ "Timetwister": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{2}{U}",
+    "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "keywords": [],
+  "layout": "normal",
+  "mana_cost": "{2}{U}",
+  "name": "Timetwister",
+  "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
+ },
  "Trash the Town": {
   "cmc": 1.0,
   "faces": [

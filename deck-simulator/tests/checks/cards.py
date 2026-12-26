@@ -2129,6 +2129,37 @@ NOTE_CASES = [
         "throws away your hand to draw a new one, which the sims don't play, "
         "played as a plain spell",
     ),
+    # A hand shuffled away is as gone (Timetwister), however many sentences come
+    # before the draw (Diminishing Returns) and whatever else goes with it (Sway
+    # of the Stars): all three counted as drawing three.
+    (
+        "Twister",
+        "Sorcery",
+        3,
+        "Each player shuffles their hand and graveyard into their library, "
+        "then draws seven cards.",
+        "throws away your hand to draw a new one, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Returns",
+        "Sorcery",
+        4,
+        "Each player shuffles their hand and graveyard into their library. You "
+        "exile the top ten cards of your library. Then each player draws up to "
+        "seven cards.",
+        "throws away your hand to draw a new one, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Sway",
+        "Sorcery",
+        10,
+        "Each player shuffles their hand, graveyard, and all permanents they "
+        "own into their library, then draws seven cards.",
+        "throws away your hand to draw a new one, which the sims don't play, "
+        "played as a plain spell",
+    ),
     # Sauron, the Dark Lord says it in two sentences.
     (
         "Wheel Lord",

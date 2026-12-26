@@ -420,6 +420,32 @@ def swaps_a_card(ability: str) -> bool:
     )
 
 
+# "Each player discards their hand, then draws seven cards" (Wheel of
+# Fortune): not card draw, since the hand it throws away can be as big. Nor is
+# a hand shuffled away (Timetwister), said in one sentence or more: Diminishing
+# Returns exiles ten cards before you draw. Wheel and Deal's is your opponents'
+# hands.
+NEW_HAND = re.compile(
+    r"(?<!\bopponents each )\b(?:discards? (?:their|your) hands?\b"
+    r"(?:: |[^.:\n]*\b)"
+    # "You may discard your hand. If you do, draw four cards" (Sauron, the
+    # Dark Lord) says it in two sentences.
+    r"|discard your hand\. (?:if you do, )?"
+    # Sway of the Stars shuffles in all your permanents too.
+    r"|shuffles? (?:their|your) hands?\b[^.\n]* into (?:their|your) library\b"
+    r"[^\n]*?\b)draws?\b"
+)
+
+
+def trades_hand(text: str) -> bool:
+    """Tells whether rules text trades your hand for a new one."""
+    text = INSTEAD_OF_LOSING.sub("", text)
+    return any(
+        not cardtext.someone_else(text, found.start())
+        for found in NEW_HAND.finditer(text)
+    )
+
+
 def draw_text(text: str) -> str:
     """Rewrites a card's text so the draw rules see only real card draw.
 
@@ -427,6 +453,7 @@ def draw_text(text: str) -> str:
         The text with looting, conditions and put-backs netted out.
     """
     text = INSTEAD_OF_LOSING.sub("", AFTERMATH.sub("", text))
+    text = NEW_HAND.sub("", text)
     if DISCARDS_TO_TAP.search(text):
         # One card for one, so it's looting.
         text = DRAWS_TO_UNTAP.sub("", text)

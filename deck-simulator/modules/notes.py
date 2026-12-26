@@ -404,14 +404,6 @@ CASTS_AGAIN = re.compile(
 CASTS_ITSELF = re.compile(
     rf"^{keywords.one_of(keywords.Does.CASTS_ITSELF)}$", re.M
 )
-# "Each player discards their hand, then draws seven cards" (Wheel of
-# Fortune): not card draw, since the hand it throws away can be as big. Wheel
-# and Deal's is your opponents' hands.
-NEW_HAND = re.compile(
-    r"(?<!\bopponents each )\b(?:discards? (?:their|your) hands?"
-    r"|shuffles? (?:their|your) hands?(?: and graveyards?)? into)\b"
-    r"(?:: |[^.:]*\b)draws?\b"
-)
 
 
 EXILED_CARDS = f"can play cards it exiles from your library{UNPLAYED}"
@@ -432,7 +424,7 @@ def _more_cards(text: str) -> str:
     if DRAWS_DOUBLE.search(text):
         return f"draws more each time you draw{UNPLAYED}"
     # Whispering Madness's new hand has a note of its own.
-    if CASTS_ITSELF.search(text) and not NEW_HAND.search(text):
+    if CASTS_ITSELF.search(text) and not draw_cards.trades_hand(text):
         return f"can be cast again for free{UNPLAYED}"
     return ""
 
@@ -499,21 +491,9 @@ def _becomes_land(card: Card) -> str:
     return "can turn into a land, which the sims don't play"
 
 
-# "You may discard your hand. If you do, draw four cards" (Sauron, the Dark
-# Lord) says it in two sentences.
-NEW_HAND_IN_TWO = re.compile(
-    r"(\bdiscard your hand)\. (?:if you do, )?(?=draw)"
-)
-
-
 def _new_hand(card: Card, kind: str) -> str:
     """Says if a plain spell trades your hand for a new one, or ""."""
-    text = NEW_HAND_IN_TWO.sub(r"\1, then ", cardtext.text_of(card))
-    if kind != "spell" or not any(
-        not cardtext.someone_else(sentence, found.start())
-        for sentence in cardtext.sentences(text)
-        for found in NEW_HAND.finditer(sentence)
-    ):
+    if kind != "spell" or not draw_cards.trades_hand(cardtext.text_of(card)):
         return ""
     return f"throws away your hand to draw a new one{UNPLAYED}"
 
