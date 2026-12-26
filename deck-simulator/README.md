@@ -184,15 +184,15 @@ at least half of your cards with a color. Your commander needs the colored mana 
 Weatherlight Captain, though her deck has all five colors. Two commanders are cast one at a time here too, each paying
 its own cost (Pako red and green, Haldan blue).
 
-And it asks the lands-in-2-to-5-colors video's question: does your mana base fix your colors well enough? It plays
-your deck with your real lands, then with lands that all make every color, on the same shuffles. The gap is what your
-lands' colors cost you: how much less mana you spend by turn 8 and how much later your commander comes down. The
-report's "Your colors" section shows it, with how many lands make each color next to how many of your cards need it.
-Under half a mana is good enough; over a full mana, more lands like Command Tower or Breeding Pool are the thing to
-try. Lands that make none of your colors (Rogue's Passage) are the first to swap for them, then ones that make only one. A
-land whose colors too few of your cards can use (Cavern of Souls) isn't counted as making them, and the report says so.
-It counts your cards' and your commander's own colored costs (a colorless artifact needs no color), and every land as
-untapped (tapped lands have their own question).
+And it asks the lands-in-2-to-5-colors video's question: does your mana base fix your colors well enough? It plays your
+deck with your real lands, then with lands that all make every color, on the same shuffles. The gap is what your lands'
+colors cost you, with as many cards of two or more colors as you have: how much less mana you spend by turn 8 and how
+much later your commander comes down. The report's "Your colors" section shows it, with how many lands make each color
+next to how many of your cards need it. Under half a mana is good enough; over a full mana, more lands like Command
+Tower or Breeding Pool are the thing to try. Lands that make none of your colors (Rogue's Passage) are the first to swap
+for them, then ones that make only one. A land whose colors too few of your cards can use (Cavern of Souls) isn't
+counted as making them, and the report says so. It counts your cards' and your commander's own colored costs (a
+colorless artifact needs no color), and every land as untapped (tapped lands have their own question).
 
 "Your commander" plays those same games, so its turn counts the colors your lands really make, but not that some enter
 tapped. The health check's "Commander on time" is the other way around, for your deck and the benchmark deck alike, so

@@ -717,6 +717,20 @@ def check_fixing() -> int:
         )["details"]["yours"]["spent_t1_t12"]
         for color in "RU"
     )
+    # Plargg, Dean of Chaos's deck has 35 Mountains and 1 white card.
+    one_gold, all_gold = (
+        cost(
+            {"R": 35, "WR": 1},
+            spell_needs=needs,
+            commander_pips=["R"],
+            draw_colors={"R": 1},
+            ramp_colors={"R": 1},
+        )
+        for needs in ({"R": 52, "WR": 1}, {"WR": 53})
+    )
+    three = support.deck_profile(
+        colors="WUB", land_colors={"WUB": 36}, spell_needs={"W": 2, "WU": 2}
+    )
     five = dict.fromkeys("WUBRG", 7) | {"WUBRG": 1}
     cheap = play(
         colors="WUBRG", commander_pips=["W"], land_colors=five, commander=3
@@ -793,6 +807,31 @@ def check_fixing() -> int:
             "both commanders out turn" in pair["answer"],
         ),
         ("one color: skipped", "skipped" in play(colors="G")["answer"]),
+        (
+            f"one gold card in a red deck costs little: {one_gold:.2f}, "
+            f"{all_gold:.2f}",
+            one_gold < 0.3 < all_gold,
+        ),
+        (
+            "cards counted by all the colors they need",
+            classify.spell_needs(
+                [
+                    {"kind": "spell", "qty": 2, "pips": ["G", "W"]},
+                    {"kind": "spell", "qty": 1, "pips": ["WU", "G"]},
+                    {"kind": "spell", "qty": 4, "pips": []},
+                ],
+                "WUG",
+                {"WG": 9, "U": 8},
+            )
+            == {"WG": 3},
+        ),
+        (
+            "a card of two colors out of three is gold where a pair is",
+            deck_colors.spell_colors(three, 2)
+            == {"split": [2, 0, 0], "gold": 0.5}
+            and deck_colors.spell_colors(three, 3)
+            == {"split": [4, 2, 0], "gold": 0.0},
+        ),
         (
             "a hybrid symbol is paid by the color more lands make",
             classify.pay_with(["WU", "G"], "WUG", {"WG": 9, "U": 8}) == "WG",

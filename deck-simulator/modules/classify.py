@@ -154,6 +154,8 @@ class Profile(_Counts, total=False):
             {"GU": 6, "G": 15, "U": 14, "": 1}.
         spell_colors: How many nonland cards need each of your colors:
             {"G": 30, "U": 21}. A gold card counts for each of its colors.
+        spell_needs: How many of its other spells need each set of colors:
+            {"G": 20, "GU": 3}. One that needs none isn't in it.
         ramp_colors: The same for its ramp alone, and draw_colors for its
             card draw.
         colorless: The share that needs none of your colors (Solemn
@@ -179,6 +181,7 @@ class Profile(_Counts, total=False):
     limited_lands: int
     land_colors: dict[str, int]
     spell_colors: dict[str, int]
+    spell_needs: dict[str, int]
     ramp_colors: dict[str, int]
     draw_colors: dict[str, int]
     colorless: dict[str, float]
@@ -367,6 +370,25 @@ def spells_by_color(
     return counts
 
 
+def spell_needs(
+    spells: list[Entry], colors: str, land_colors: dict[str, int]
+) -> dict[str, int]:
+    """Counts cards by all the colors they need: {"R": 55, "RW": 1}.
+
+    Args:
+        spells: The cards to count. Those that need no color are left out.
+        colors: The deck's colors.
+        land_colors: Its lands by the colors they make (see pay_with).
+    """
+    counts: dict[str, int] = {}
+    for entry in spells:
+        paid = pay_with(entry.get("pips", []), colors, land_colors)
+        needs = "".join(color for color in colors if color in paid)
+        if needs:
+            counts[needs] = counts.get(needs, 0) + entry["qty"]
+    return counts
+
+
 def colorless_share(
     entries: list[Entry], kinds: Collection[str], colors: str
 ) -> float:
@@ -481,6 +503,11 @@ def profile(
             if entry.get("limited") and not colors_made(entry, colors)
         ),
         "spell_colors": spells_by_color(spells, colors, land_colors),
+        "spell_needs": spell_needs(
+            [entry for entry in spells if entry["kind"] == "spell"],
+            colors,
+            land_colors,
+        ),
         "ramp_colors": spells_by_color(
             [entry for entry in spells if entry["kind"] in cardsort.RAMP],
             colors,

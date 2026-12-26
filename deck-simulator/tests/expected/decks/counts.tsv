@@ -34,6 +34,7 @@ atraxa_arena	ramp_colors	{"B": 0, "G": 9, "U": 0, "W": 0}
 atraxa_arena	rocks	4
 atraxa_arena	sol	1
 atraxa_arena	spell_colors	{"B": 5, "G": 28, "U": 14, "W": 8}
+atraxa_arena	spell_needs	{"B": 1, "BG": 1, "G": 12, "U": 6, "UG": 1, "W": 6, "WG": 1}
 atraxa_arena	tapped	8
 atraxa_arena	untapped_fetches	5
 atraxa_arena	value	3
@@ -122,6 +123,7 @@ bumble_moxfield_first_line	ramp_colors	{"G": 7, "U": 1, "W": 1}
 bumble_moxfield_first_line	rocks	2
 bumble_moxfield_first_line	sol	1
 bumble_moxfield_first_line	spell_colors	{"G": 26, "U": 26, "W": 15}
+bumble_moxfield_first_line	spell_needs	{"G": 12, "U": 12, "UG": 3, "W": 13}
 bumble_moxfield_first_line	tapped	8
 bumbleflower	avg	2.6
 bumbleflower	cantrip	1
@@ -145,6 +147,7 @@ bumbleflower	ramp_colors	{"G": 7, "U": 1, "W": 1}
 bumbleflower	rocks	6
 bumbleflower	sol	1
 bumbleflower	spell_colors	{"G": 25, "U": 24, "W": 17}
+bumbleflower	spell_needs	{"G": 14, "U": 14, "UG": 1, "W": 7, "WUG": 1}
 bumbleflower	tapped	4
 bumbleflower	value	1
 card_layouts	avg	2.5833333333333335
@@ -166,6 +169,7 @@ card_layouts	ramp_colors	{"B": 0, "G": 1, "R": 0, "U": 0, "W": 0}
 card_layouts	rocks	2
 card_layouts	sol	2
 card_layouts	spell_colors	{"B": 0, "G": 4, "R": 3, "U": 3, "W": 0}
+card_layouts	spell_needs	{"G": 3, "R": 1, "U": 3}
 card_layouts	tapped	3
 card_layouts_more	avg	3.3333333333333335
 card_layouts_more	cards	33
@@ -203,6 +207,7 @@ cedh_fast_mana	ramp_colors	{"B": 0, "R": 0, "U": 0, "W": 0}
 cedh_fast_mana	rocks	7
 cedh_fast_mana	sol	2
 cedh_fast_mana	spell_colors	{"B": 5, "R": 4, "U": 6, "W": 1}
+cedh_fast_mana	spell_needs	{"B": 3, "R": 4, "U": 4, "W": 1}
 cedh_fast_mana	untapped_fetches	4
 commander_back_face	avg	2.3333333333333335
 commander_back_face	cards	33
@@ -259,6 +264,7 @@ companion_arena	ramp_colors	{"B": 0, "G": 2, "R": 0, "U": 0, "W": 0}
 companion_arena	rocks	1
 companion_arena	sol	1
 companion_arena	spell_colors	{"B": 1, "G": 2, "R": 0, "U": 0, "W": 1}
+companion_arena	spell_needs	{"W": 1}
 companion_last_block	avg	1.4
 companion_last_block	cards	37
 companion_last_block	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.5}
@@ -276,6 +282,7 @@ companion_last_block	ramp_colors	{"B": 0, "W": 0}
 companion_last_block	rocks	1
 companion_last_block	sol	1
 companion_last_block	spell_colors	{"B": 1, "W": 1}
+companion_last_block	spell_needs	{"W": 1}
 edge_copies	avg	2.7169811320754715
 edge_copies	cards	99
 edge_copies	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.0}
@@ -292,6 +299,7 @@ edge_copies	ramp_colors	{"B": 0, "R": 0}
 edge_copies	rocks	3
 edge_copies	sol	2
 edge_copies	spell_colors	{"B": 40, "R": 8}
+edge_copies	spell_needs	{"B": 40, "R": 8}
 format_archidekt	avg	2.3333333333333335
 format_archidekt	cantrip	1
 format_archidekt	cards	34
@@ -312,6 +320,7 @@ format_archidekt	ramp_colors	{"B": 0, "G": 2, "U": 0, "W": 0}
 format_archidekt	rocks	2
 format_archidekt	sol	1
 format_archidekt	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_archidekt	spell_needs	{"G": 1, "U": 2, "W": 1}
 format_mtgo	avg	2.3333333333333335
 format_mtgo	cantrip	1
 format_mtgo	cards	34
@@ -332,6 +341,7 @@ format_mtgo	ramp_colors	{"B": 0, "G": 2, "U": 0, "W": 0}
 format_mtgo	rocks	2
 format_mtgo	sol	1
 format_mtgo	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_mtgo	spell_needs	{"G": 1, "U": 2, "W": 1}
 format_mtgo_dek	avg	2.3333333333333335
 format_mtgo_dek	cantrip	1
 format_mtgo_dek	cards	34
@@ -352,6 +362,7 @@ format_mtgo_dek	ramp_colors	{"B": 0, "G": 2, "U": 0, "W": 0}
 format_mtgo_dek	rocks	2
 format_mtgo_dek	sol	1
 format_mtgo_dek	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_mtgo_dek	spell_needs	{"G": 1, "U": 2, "W": 1}
 format_tappedout	avg	2.3333333333333335
 format_tappedout	cantrip	1
 format_tappedout	cards	34
@@ -372,6 +383,7 @@ format_tappedout	ramp_colors	{"B": 0, "G": 2, "U": 0, "W": 0}
 format_tappedout	rocks	2
 format_tappedout	sol	1
 format_tappedout	spell_colors	{"B": 1, "G": 3, "U": 4, "W": 1}
+format_tappedout	spell_needs	{"G": 1, "U": 2, "W": 1}
 haldan_pako_partners	avg	2.4761904761904763
 haldan_pako_partners	cantrip	3
 haldan_pako_partners	cards	98
@@ -391,6 +403,7 @@ haldan_pako_partners	ramp	3
 haldan_pako_partners	ramp_colors	{"G": 2, "R": 0, "U": 0}
 haldan_pako_partners	sol	1
 haldan_pako_partners	spell_colors	{"G": 25, "R": 18, "U": 22}
+haldan_pako_partners	spell_needs	{"G": 15, "R": 16, "RG": 2, "U": 16, "UG": 3}
 haldan_pako_partners	tapped	1
 jasper_flint	avg	3.238095238095238
 jasper_flint	cards	99
@@ -411,6 +424,7 @@ jasper_flint	ramp_colors	{"B": 0, "R": 0}
 jasper_flint	rocks	6
 jasper_flint	sol	1
 jasper_flint	spell_colors	{"B": 27, "R": 29}
+jasper_flint	spell_needs	{"B": 19, "BR": 3, "R": 22}
 jasper_flint	tapped	2
 jasper_no_commander	avg	3.21875
 jasper_no_commander	cards	100
@@ -447,6 +461,7 @@ jasper_off_color	ramp_colors	{"B": 0, "R": 0}
 jasper_off_color	rocks	6
 jasper_off_color	sol	1
 jasper_off_color	spell_colors	{"B": 26, "R": 28}
+jasper_off_color	spell_needs	{"B": 19, "BR": 3, "R": 22}
 jasper_off_color	tapped	2
 kratos_commander_tag	avg	3.4603174603174605
 kratos_commander_tag	cards	99
@@ -465,6 +480,7 @@ kratos_commander_tag	ramp_colors	{"R": 1}
 kratos_commander_tag	rocks	3
 kratos_commander_tag	sol	1
 kratos_commander_tag	spell_colors	{"R": 45}
+kratos_commander_tag	spell_needs	{"R": 42}
 kratos_commander_tag	tapped	1
 lands_arixmethes	avg	3.0
 lands_arixmethes	cards	99
@@ -484,6 +500,7 @@ lands_arixmethes	ramp	2
 lands_arixmethes	ramp_colors	{"G": 1, "U": 0}
 lands_arixmethes	sol	1
 lands_arixmethes	spell_colors	{"G": 13, "U": 3}
+lands_arixmethes	spell_needs	{"G": 9}
 lands_arixmethes	tapped	18
 lands_arixmethes	untapped_fetches	2
 lutri_commander	avg	1.8333333333333333
@@ -504,6 +521,7 @@ lutri_commander	ramp_colors	{"R": 0, "U": 0}
 lutri_commander	rocks	2
 lutri_commander	sol	1
 lutri_commander	spell_colors	{"R": 4, "U": 6}
+lutri_commander	spell_needs	{"R": 3, "U": 1}
 lutri_companion_arena	avg	1.4545454545454546
 lutri_companion_arena	cantrip	4
 lutri_companion_arena	cards	42
@@ -521,6 +539,7 @@ lutri_companion_arena	ramp_colors	{"R": 0, "U": 0}
 lutri_companion_arena	rocks	2
 lutri_companion_arena	sol	1
 lutri_companion_arena	spell_colors	{"R": 3, "U": 5}
+lutri_companion_arena	spell_needs	{"R": 3, "U": 1}
 lutri_companion_block	avg	1.4545454545454546
 lutri_companion_block	cantrip	4
 lutri_companion_block	cards	42
@@ -538,6 +557,7 @@ lutri_companion_block	ramp_colors	{"R": 0, "U": 0}
 lutri_companion_block	rocks	2
 lutri_companion_block	sol	1
 lutri_companion_block	spell_colors	{"R": 3, "U": 5}
+lutri_companion_block	spell_needs	{"R": 3, "U": 1}
 lutri_in_deck	avg	1.5833333333333333
 lutri_in_deck	cantrip	4
 lutri_in_deck	cards	43
@@ -555,6 +575,7 @@ lutri_in_deck	ramp_colors	{"R": 0, "U": 0}
 lutri_in_deck	rocks	2
 lutri_in_deck	sol	1
 lutri_in_deck	spell_colors	{"R": 3, "U": 6}
+lutri_in_deck	spell_needs	{"R": 3, "U": 2}
 maular_rulebreaker	avg	5.4
 maular_rulebreaker	cards	99
 maular_rulebreaker	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.05263157894736842}
@@ -577,6 +598,7 @@ maular_rulebreaker	ramp_colors	{"B": 0, "G": 13, "R": 0, "U": 0, "W": 0}
 maular_rulebreaker	rocks	3
 maular_rulebreaker	sol	1
 maular_rulebreaker	spell_colors	{"B": 6, "G": 51, "R": 11, "U": 8, "W": 5}
+maular_rulebreaker	spell_needs	{"BR": 1, "G": 26, "R": 2, "RG": 1, "UBR": 1, "URG": 2, "WRG": 1, "WUBG": 1, "WUBRG": 1}
 maular_rulebreaker	tapped	2
 maular_rulebreaker	untapped_fetches	1
 mechanics_sweep	avg	3.4285714285714284
@@ -598,6 +620,7 @@ mechanics_sweep	ramp	5
 mechanics_sweep	ramp_colors	{"B": 0, "G": 4, "R": 0, "U": 0, "W": 0}
 mechanics_sweep	sol	1
 mechanics_sweep	spell_colors	{"B": 3, "G": 5, "R": 1, "U": 9, "W": 4}
+mechanics_sweep	spell_needs	{"B": 2, "U": 5, "WU": 1}
 mechanics_sweep	value	2
 mothman_sideboard	avg	2.888888888888889
 mothman_sideboard	cards	99
@@ -620,6 +643,7 @@ mothman_sideboard	ramp_colors	{"B": 0, "G": 8, "U": 0}
 mothman_sideboard	rocks	1
 mothman_sideboard	sol	1
 mothman_sideboard	spell_colors	{"B": 13, "G": 32, "U": 20}
+mothman_sideboard	spell_needs	{"B": 8, "BG": 2, "G": 15, "U": 14, "UB": 1, "UBG": 1, "UG": 1}
 mothman_sideboard	tapped	7
 mothman_sideboard	untapped_fetches	3
 not_legal_cards	avg	3.5
@@ -658,6 +682,7 @@ pairing_background	ramp_colors	{"B": 0, "G": 4}
 pairing_background	rocks	2
 pairing_background	sol	1
 pairing_background	spell_colors	{"B": 3, "G": 8}
+pairing_background	spell_needs	{"BG": 1, "G": 3}
 pairing_background	tapped	1
 pairing_doctor	avg	1.7777777777777777
 pairing_doctor	cantrip	1
@@ -680,6 +705,7 @@ pairing_doctor	ramp_colors	{"G": 3, "U": 0}
 pairing_doctor	rocks	1
 pairing_doctor	sol	1
 pairing_doctor	spell_colors	{"G": 3, "U": 4}
+pairing_doctor	spell_needs	{"U": 1}
 pairing_friends_forever	avg	2.4
 pairing_friends_forever	cantrip	2
 pairing_friends_forever	cards	45
@@ -699,6 +725,7 @@ pairing_friends_forever	ramp_colors	{"B": 0, "R": 0, "U": 0}
 pairing_friends_forever	rocks	2
 pairing_friends_forever	sol	1
 pairing_friends_forever	spell_colors	{"B": 1, "R": 2, "U": 4}
+pairing_friends_forever	spell_needs	{"B": 1, "R": 1}
 pairing_friends_forever	tapped	1
 pairing_invalid	avg	1.5
 pairing_invalid	cards	45
@@ -732,6 +759,7 @@ pairing_partner_variant	ramp_colors	{"R": 0, "U": 0}
 pairing_partner_variant	rocks	3
 pairing_partner_variant	sol	1
 pairing_partner_variant	spell_colors	{"R": 3, "U": 2}
+pairing_partner_variant	spell_needs	{"R": 1}
 pairing_partner_with	avg	1.5
 pairing_partner_with	cards	33
 pairing_partner_with	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.0}
@@ -770,6 +798,7 @@ planeswalkers	engine	6
 planeswalkers	pips	2
 planeswalkers	ramp_colors	{"B": 0, "G": 0}
 planeswalkers	spell_colors	{"B": 3, "G": 2}
+planeswalkers	spell_needs	{"B": 1, "G": 2}
 reversible_partners	avg	3.0
 reversible_partners	cards	3
 reversible_partners	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.5}
@@ -782,6 +811,7 @@ reversible_partners	ramp	1
 reversible_partners	ramp_colors	{"R": 0, "U": 0}
 reversible_partners	sol	1
 reversible_partners	spell_colors	{"R": 1, "U": 0}
+reversible_partners	spell_needs	{"R": 1}
 rulebreaker_everforger	avg	2.375
 rulebreaker_everforger	cards	35
 rulebreaker_everforger	colorless	{"draw": 0.5, "ramp": 1.0, "spell": 0.25}
@@ -799,6 +829,7 @@ rulebreaker_everforger	ramp	2
 rulebreaker_everforger	ramp_colors	{"R": 0, "U": 0, "W": 0}
 rulebreaker_everforger	sol	1
 rulebreaker_everforger	spell_colors	{"R": 1, "U": 2, "W": 2}
+rulebreaker_everforger	spell_needs	{"R": 1, "U": 1, "WU": 1}
 rulebreaker_grizzlegom	avg	2.0
 rulebreaker_grizzlegom	cards	42
 rulebreaker_grizzlegom	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.5}
@@ -814,6 +845,7 @@ rulebreaker_grizzlegom	pips	2
 rulebreaker_grizzlegom	ramp	2
 rulebreaker_grizzlegom	ramp_colors	{"G": 2, "R": 0}
 rulebreaker_grizzlegom	spell_colors	{"G": 2, "R": 1}
+rulebreaker_grizzlegom	spell_needs	{"R": 1}
 rulebreaker_seluma	avg	4.0
 rulebreaker_seluma	cards	38
 rulebreaker_seluma	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.0}
@@ -828,6 +860,7 @@ rulebreaker_seluma	pips	1
 rulebreaker_seluma	ramp	1
 rulebreaker_seluma	ramp_colors	{"B": 0, "G": 1, "R": 0, "W": 0}
 rulebreaker_seluma	spell_colors	{"B": 1, "G": 2, "R": 2, "W": 6}
+rulebreaker_seluma	spell_needs	{"W": 3, "WBR": 1, "WG": 1, "WR": 1}
 rulebreaker_tolabow	avg	2.375
 rulebreaker_tolabow	cards	38
 rulebreaker_tolabow	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.125}
@@ -840,6 +873,7 @@ rulebreaker_tolabow	lands	30
 rulebreaker_tolabow	pips	2
 rulebreaker_tolabow	ramp_colors	{"R": 0, "U": 0}
 rulebreaker_tolabow	spell_colors	{"R": 5, "U": 3}
+rulebreaker_tolabow	spell_needs	{"R": 4, "U": 2, "UR": 1}
 rulebreaker_unluckiest	avg	2.5714285714285716
 rulebreaker_unluckiest	cards	37
 rulebreaker_unluckiest	colorless	{"draw": 0.0, "ramp": 0.0, "spell": 0.16666666666666666}
@@ -854,6 +888,7 @@ rulebreaker_unluckiest	lands	30
 rulebreaker_unluckiest	pips	1
 rulebreaker_unluckiest	ramp_colors	{"G": 0, "R": 0, "W": 0}
 rulebreaker_unluckiest	spell_colors	{"G": 2, "R": 1, "W": 3}
+rulebreaker_unluckiest	spell_needs	{"G": 1, "R": 1, "W": 3}
 rulebreaker_valko	avg	5.333333333333333
 rulebreaker_valko	cantrip	1
 rulebreaker_valko	cards	39
@@ -869,6 +904,7 @@ rulebreaker_valko	lands	30
 rulebreaker_valko	pips	1
 rulebreaker_valko	ramp_colors	{"B": 0, "G": 0, "R": 0, "U": 0, "W": 0}
 rulebreaker_valko	spell_colors	{"B": 4, "G": 1, "R": 1, "U": 1, "W": 1}
+rulebreaker_valko	spell_needs	{"B": 2, "G": 1, "R": 1, "W": 1}
 rulebreaker_whtz_250	avg	2.493333333333333
 rulebreaker_whtz_250	cantrip	3
 rulebreaker_whtz_250	cards	99
@@ -889,6 +925,7 @@ rulebreaker_whtz_250	ramp_colors	{"U": 0, "W": 0}
 rulebreaker_whtz_250	rocks	8
 rulebreaker_whtz_250	sol	1
 rulebreaker_whtz_250	spell_colors	{"U": 43, "W": 39}
+rulebreaker_whtz_250	spell_needs	{"U": 28, "W": 33, "WU": 2}
 selvala_parley	avg	3.693548387096774
 selvala_parley	cards	99
 selvala_parley	colorless	{"draw": 0.2, "ramp": 0.0, "spell": 0.0}
@@ -910,6 +947,7 @@ selvala_parley	ramp_colors	{"G": 19, "W": 1}
 selvala_parley	rocks	6
 selvala_parley	sol	1
 selvala_parley	spell_colors	{"G": 51, "W": 8}
+selvala_parley	spell_needs	{"G": 23, "W": 6, "WG": 1}
 selvala_parley	tapped	3
 selvala_parley	value	1
 sisko_moxfield	avg	2.7936507936507935
@@ -935,6 +973,7 @@ sisko_moxfield	ramp_colors	{"B": 0, "G": 5, "R": 0, "U": 0, "W": 0}
 sisko_moxfield	rocks	4
 sisko_moxfield	sol	1
 sisko_moxfield	spell_colors	{"B": 7, "G": 16, "R": 13, "U": 9, "W": 20}
+sisko_moxfield	spell_needs	{"B": 3, "G": 9, "R": 8, "U": 6, "UR": 1, "W": 15, "WR": 1, "WRG": 1}
 sisko_moxfield	tapped	7
 top64_finds	avg	2.85
 top64_finds	cards	20
@@ -950,6 +989,7 @@ top64_finds	engine	6
 top64_finds	pips	3
 top64_finds	ramp_colors	{"B": 0, "U": 0, "W": 0}
 top64_finds	spell_colors	{"B": 5, "U": 7, "W": 1}
+top64_finds	spell_needs	{"U": 3, "W": 1}
 tovolar_flavor_name	avg	3.3333333333333335
 tovolar_flavor_name	cards	99
 tovolar_flavor_name	colorless	{"draw": 0.2, "ramp": 0.0, "spell": 0.02040816326530612}
@@ -971,4 +1011,5 @@ tovolar_flavor_name	ramp_colors	{"G": 7, "R": 0}
 tovolar_flavor_name	rocks	2
 tovolar_flavor_name	sol	1
 tovolar_flavor_name	spell_colors	{"G": 48, "R": 19}
+tovolar_flavor_name	spell_needs	{"G": 29, "R": 11, "RG": 8}
 tovolar_flavor_name	tapped	4

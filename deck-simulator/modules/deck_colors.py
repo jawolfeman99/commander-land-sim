@@ -93,6 +93,57 @@ class CommanderCost(TypedDict):
     partner: tuple[int, str] | None
 
 
+class SpellColors(TypedDict, total=False):
+    """The colors your other spells need, as a sim with real colors takes them.
+
+    Attributes:
+        split: Each color's share of the spells that aren't gold, in the order
+            of the deck's colors.
+        gold: The share that are. Left out, it's the videos' 1 in 10.
+    """
+
+    split: list[float]
+    gold: float
+
+
+def spell_colors(deck: classify.Profile, gold_colors: int) -> SpellColors:
+    """Counts your gold cards and the colors of the rest.
+
+    Plargg, Dean of Chaos's 56 red spells had 1 gold card, and the videos' 1 in
+    10 held them back for a color they don't need.
+
+    Args:
+        deck: The deck's profile. One with no spells counted by color has them
+            split as its lands are.
+        gold_colors: How many colors the sim gives a gold card. One of your
+            cards that needs fewer counts for each color it needs.
+    """
+    lands = colored_lands(deck)
+    needs = deck.get("spell_needs")
+    if not needs:
+        return {"split": lands["split"]}
+    gold = sum(
+        count for colors, count in needs.items() if len(colors) >= gold_colors
+    )
+    split: list[float] = [
+        sum(
+            count
+            for colors, count in needs.items()
+            if color in colors and len(colors) < gold_colors
+        )
+        for color in lands["colors"]
+    ]
+    return {
+        "split": split if any(split) else lands["split"],
+        "gold": gold / sum(needs.values()),
+    }
+
+
+# How many colors the color fixing sim's gold cards need, a random pair of
+# yours (../colors/fixing.py). The missing color sim's need all of them.
+PAIR = 2
+
+
 def _all_one_color(land_list: list[str]) -> list[str]:
     """Turns a deck's lands into ones that all make every color.
 
@@ -163,16 +214,12 @@ def play(run: sim_run.SimRun, perfect: bool = False) -> dict[str, Any]:
         )
     lands = colored_lands(deck)
     colors = lands["colors"]
-    needs = deck.get("spell_colors") or {}
-    split: list[float] = [needs.get(color, 0) for color in colors]
-    if not any(split):
-        split = lands["split"]
-    main = _main_color(needs, lands["main"])
+    main = _main_color(deck.get("spell_colors") or {}, lands["main"])
     return dict(
         sim.deck_test(
             colors=colors,
             land_list=lands["land_list"],
-            split=split,
+            **spell_colors(deck, PAIR),
             ramp_color=_main_color(deck.get("ramp_colors") or {}, main),
             draw_color=_main_color(deck.get("draw_colors") or {}, main),
             **cost,

@@ -52,7 +52,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         lands=(main,) * HAND[0],
         colors=colors,
         duals=0,
-        split=lands["split"],
+        **deck_colors.spell_colors(deck, len(colors)),
         land_list=lands["land_list"],
         colorless=deck.get("colorless"),
         **settings,
