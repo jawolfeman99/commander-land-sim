@@ -200,20 +200,21 @@ def deck_rules(commander_cards: Iterable[Card]) -> dict[str, Any]:
             ability_word = ABILITY_WORD.match(sentence)
             if ability_word and ability_word.group(1) == "companion":
                 continue
-            _read_rule(card["name"], sentence, rules)
+            _read_rule(card, sentence, rules)
     return rules
 
 
-def _read_rule(name: str, sentence: str, rules: dict[str, Any]) -> None:
+def _read_rule(card: Card, sentence: str, rules: dict[str, Any]) -> None:
     """Adds what one deck-building sentence allows to rules (see deck_rules).
 
     Each part read is cut from the sentence; words left over that aren't
     FILLER make the sentence unknown.
     """
+    name = card["name"]
     rest = ABILITY_WORD.sub(" ", sentence)
     rest = _read_land_rules(name, rest, rules)
-    rest = _read_any_color(name, rest, rules)
-    rest = _read_extra_color(name, rest, rules)
+    rest = _read_any_color(card, rest, rules)
+    rest = _read_extra_color(card, rest, rules)
     if CHOSEN_COLOR.search(rest):
         # Every card fits the empty group of kinds (see fits).
         rules["extra_color"].append(([[]], 1))
@@ -246,7 +247,19 @@ def _read_land_rules(name: str, rest: str, rules: dict[str, Any]) -> str:
     return rest
 
 
-def _read_any_color(name: str, rest: str, rules: dict[str, Any]) -> str:
+def _printed_kinds(match: re.Match[str], card: Card) -> str:
+    """Returns the card types a rule names, with the card's own capitals.
+
+    Args:
+        match: Where the rule was found. Its first group is the types.
+        card: The commander, whose text the rule is in.
+    """
+    start = match.start(1) - match.start()
+    printed = cardtext.as_printed(match[0], card)
+    return printed[start : start + len(match[1])].strip()
+
+
+def _read_any_color(card: Card, rest: str, rules: dict[str, Any]) -> str:
     """Reads cards of any color identity; returns the rest."""
     for match in ANY_COLOR_CARDS.finditer(rest):
         kinds = card_kinds(match.group(1))
@@ -259,13 +272,13 @@ def _read_any_color(name: str, rest: str, rules: dict[str, Any]) -> str:
             else ""
         )
         rules["said"].append(
-            f"{name}: {match.group(1).strip()} cards{limit} "
+            f"{card['name']}: {_printed_kinds(match, card)} cards{limit} "
             f"of any color are legal"
         )
     return ANY_COLOR_CARDS.sub(" ", rest)
 
 
-def _read_extra_color(name: str, rest: str, rules: dict[str, Any]) -> str:
+def _read_extra_color(card: Card, rest: str, rules: dict[str, Any]) -> str:
     """Reads extra colors of your choice; returns the rest.
 
     A count this code can't read is left in, so the sentence is unknown.
@@ -277,7 +290,7 @@ def _read_extra_color(name: str, rest: str, rules: dict[str, Any]) -> str:
         rules["extra_color"].append((card_kinds(match.group(1)), how_many))
         more = f"{match.group(2)} more color" + ("s" if how_many > 1 else "")
         rules["said"].append(
-            f"{name}: {match.group(1).strip()} cards may have "
+            f"{card['name']}: {_printed_kinds(match, card)} cards may have "
             f"{more} of your choice"
         )
     return EXTRA_COLOR.sub(
