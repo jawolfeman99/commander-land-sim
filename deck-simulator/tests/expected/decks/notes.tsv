@@ -24,7 +24,7 @@ banned_and_game_changers	Ancient Tomb	land that makes 2 or more mana, played as 
 banned_and_game_changers	Black Lotus	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Bolas's Citadel	can play cards from the top of your library, which the sims don't play, played as a plain spell
 banned_and_game_changers	Brago's Favor	makes spells cheaper, played as a plain spell
-banned_and_game_changers	Channel	one-shot mana (a ritual), played as a plain spell
+banned_and_game_changers	Channel	makes one-shot mana (a ritual), played as a plain spell
 banned_and_game_changers	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 banned_and_game_changers	Contract from Below	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play, played as a plain spell
@@ -45,7 +45,7 @@ banned_and_game_changers	Griselbrand	costs 8, played as a 3-mana card that draws
 banned_and_game_changers	Hullbreacher	makes Treasure, played as a plain spell
 banned_and_game_changers	Hymn of the Wilds	makes spells cheaper, played as a plain spell
 banned_and_game_changers	Intuition	finds you cards an opponent picks from, which the sims don't play, played as a plain spell
-banned_and_game_changers	Jeska's Will	one-shot mana (a ritual), played as card draw only
+banned_and_game_changers	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 banned_and_game_changers	Jeweled Lotus	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Lion's Eye Diamond	makes mana in a way the sims don't play, played as a plain spell
 banned_and_game_changers	Mana Crypt	costs 0 and adds 2, played as Sol Ring
@@ -160,11 +160,11 @@ card_layouts_more	Phyrexian Dragon Engine	throws away your hand to draw a new on
 card_layouts_more	Urza's Saga	can get cards into play for free, which the sims don't play, played as a plain land
 cedh_fast_mana	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 cedh_fast_mana	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
-cedh_fast_mana	Cabal Ritual	one-shot mana (a ritual), played as a plain spell
+cedh_fast_mana	Cabal Ritual	makes one-shot mana (a ritual), played as a plain spell
 cedh_fast_mana	Carpet of Flowers	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Chrome Mox	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	City of Traitors	land that makes 2 or more mana, played as 1 mana
-cedh_fast_mana	Dark Ritual	one-shot mana (a ritual), played as a plain spell
+cedh_fast_mana	Dark Ritual	makes one-shot mana (a ritual), played as a plain spell
 cedh_fast_mana	Demonic Consultation	finds you a card, which the sims don't play, played as a plain spell
 cedh_fast_mana	Dockside Extortionist	makes Treasure, played as a plain spell
 cedh_fast_mana	Elvish Spirit Guide	makes mana in a way the sims don't play, played as a plain spell
@@ -180,7 +180,7 @@ cedh_fast_mana	Mishra's Workshop	land that makes 2 or more mana, played as 1 man
 cedh_fast_mana	Mox Amber	costs 0 and adds 1, but only if you control legendary creatures or planeswalkers, played as a 2-mana rock that adds 1
 cedh_fast_mana	Mox Diamond	costs 0 and adds 1, played as a 2-mana rock that adds 1
 cedh_fast_mana	Mox Opal	costs 0 and adds 1, but only if you control three or more artifacts, played as a 2-mana rock that adds 1
-cedh_fast_mana	Rite of Flame	one-shot mana (a ritual), played as a plain spell
+cedh_fast_mana	Rite of Flame	makes one-shot mana (a ritual), played as a plain spell
 cedh_fast_mana	Simian Spirit Guide	makes mana in a way the sims don't play, played as a plain spell
 cedh_fast_mana	Smothering Tithe	makes Treasure, played as a plain spell
 cedh_fast_mana	Underworld Breach	can play cards from your graveyard, which the sims don't play, played as a plain spell
@@ -209,7 +209,7 @@ jasper_flint	Black Market Connections	makes Treasure, played as card draw only
 jasper_flint	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
 jasper_flint	Brainstealer Dragon	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
-jasper_flint	Dark Ritual	one-shot mana (a ritual), played as a plain spell
+jasper_flint	Dark Ritual	makes one-shot mana (a ritual), played as a plain spell
 jasper_flint	Deadly Dispute	makes Treasure, played as card draw only
 jasper_flint	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_flint	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
@@ -221,7 +221,7 @@ jasper_flint	Grenzo, Havoc Raiser	can play other players' cards, which the sims 
 jasper_flint	Grim Hireling	makes Treasure, played as a plain spell
 jasper_flint	Hoarding Broodlord	makes spells cheaper, played as a plain spell
 jasper_flint	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
-jasper_flint	Jeska's Will	one-shot mana (a ritual), played as card draw only
+jasper_flint	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 jasper_flint	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
 jasper_flint	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_flint	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -247,7 +247,7 @@ jasper_no_commander	Black Market Connections	makes Treasure, played as card draw
 jasper_no_commander	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
 jasper_no_commander	Brainstealer Dragon	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
-jasper_no_commander	Dark Ritual	one-shot mana (a ritual), played as a plain spell
+jasper_no_commander	Dark Ritual	makes one-shot mana (a ritual), played as a plain spell
 jasper_no_commander	Deadly Dispute	makes Treasure, played as card draw only
 jasper_no_commander	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_no_commander	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
@@ -259,7 +259,7 @@ jasper_no_commander	Grenzo, Havoc Raiser	can play other players' cards, which th
 jasper_no_commander	Grim Hireling	makes Treasure, played as a plain spell
 jasper_no_commander	Hoarding Broodlord	makes spells cheaper, played as a plain spell
 jasper_no_commander	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
-jasper_no_commander	Jeska's Will	one-shot mana (a ritual), played as card draw only
+jasper_no_commander	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 jasper_no_commander	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
 jasper_no_commander	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_no_commander	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -285,7 +285,7 @@ jasper_off_color	Black Market Connections	makes Treasure, played as card draw on
 jasper_off_color	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
 jasper_off_color	Brainstealer Dragon	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Cabal Coffers	land that makes more mana as the game goes on, played as 1 mana
-jasper_off_color	Dark Ritual	one-shot mana (a ritual), played as a plain spell
+jasper_off_color	Dark Ritual	makes one-shot mana (a ritual), played as a plain spell
 jasper_off_color	Deadly Dispute	makes Treasure, played as card draw only
 jasper_off_color	Deadly Rollick	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 jasper_off_color	Deflecting Swat	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
@@ -297,7 +297,7 @@ jasper_off_color	Grenzo, Havoc Raiser	can play other players' cards, which the s
 jasper_off_color	Grim Hireling	makes Treasure, played as a plain spell
 jasper_off_color	Hoarding Broodlord	makes spells cheaper, played as a plain spell
 jasper_off_color	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
-jasper_off_color	Jeska's Will	one-shot mana (a ritual), played as card draw only
+jasper_off_color	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 jasper_off_color	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
 jasper_off_color	Mari, the Killing Quill	makes Treasure, played as card draw only
 jasper_off_color	Massacre Girl, Known Killer	costs 4, played as a 3-mana card that draws an extra card every turn
@@ -434,10 +434,10 @@ mothman_sideboard	The Great Henge	makes mana in a way the sims don't play, and c
 mothman_sideboard	The Water Crystal	makes spells cheaper, played as a plain spell
 not_legal_cards	Ring of Unity	makes mana in a way the sims don't play, played as a plain spell
 pairing_background	Golgari Rot Farm	land that makes 2 or more mana, played as 1 mana
-pairing_friends_forever	Dark Ritual	one-shot mana (a ritual), played as a plain spell
+pairing_friends_forever	Dark Ritual	makes one-shot mana (a ritual), played as a plain spell
 pairing_friends_forever	Fact or Fiction	costs 4, played as a 2-mana spell that draws two
-pairing_friends_forever	Jeska's Will	one-shot mana (a ritual), played as card draw only
-pairing_friends_forever	Rite of Flame	one-shot mana (a ritual), played as a plain spell
+pairing_friends_forever	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
+pairing_friends_forever	Rite of Flame	makes one-shot mana (a ritual), played as a plain spell
 pairing_friends_forever	Treasure Cruise	costs 8, played as a 4-mana spell that draws three
 pairing_partner_variant	Big Score	makes Treasure, and costs 4, played as a 2-mana spell that draws two
 pairing_partner_variant	Unexpected Windfall	makes Treasure, and costs 4, played as a 2-mana spell that draws two
@@ -548,7 +548,7 @@ sisko_moxfield	Commander's Sphere	costs 3 and adds 1, played as a 2-mana rock th
 sisko_moxfield	Cryptolith Rite	makes mana in a way the sims don't play, played as a plain spell
 sisko_moxfield	Curse of Opulence	makes Gold tokens for mana, played as a plain spell
 sisko_moxfield	Gala Greeters	makes Treasure, played as a plain spell
-sisko_moxfield	Jeska's Will	one-shot mana (a ritual), played as card draw only
+sisko_moxfield	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 sisko_moxfield	Ornithopter of Paradise	costs 2 and adds 1, played as a 1-mana creature that adds 1
 sisko_moxfield	Pip-Boy 3000	makes mana by untapping lands, played as a plain spell
 sisko_moxfield	Seven of Nine	costs 4, played as a 3-mana card that draws an extra card every turn

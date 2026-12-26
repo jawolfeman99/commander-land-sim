@@ -3051,7 +3051,7 @@ NOTE_CASES = [
         "Sorcery",
         4,
         "Add seven {R}. You can cast only one more spell this turn.",
-        "one-shot mana (a ritual), played as a plain spell",
+        "makes one-shot mana (a ritual), played as a plain spell",
     ),
     # New Frontiers, Fertilid, Elvish Pioneer.
     (
@@ -3164,7 +3164,7 @@ NOTE_CASES = [
         4,
         "Counter target spell. Clash with an opponent. If you win, at the "
         "beginning of your next main phase, you may add {C}{C}.",
-        "sometimes (by luck) one-shot mana",
+        "sometimes (by luck) makes one-shot mana",
     ),
     (
         "Lucky Familiar",

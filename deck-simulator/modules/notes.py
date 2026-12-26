@@ -1000,7 +1000,7 @@ def _one_shot_mana(text: str, front_type: str) -> str:
     if any(
         word in front_type for word in ONE_SHOT_TYPES
     ) and cardtext.mana_made(text):
-        return "one-shot mana (a ritual)"
+        return "makes one-shot mana (a ritual)"
     text = THEIR_TOKENS.sub("", text)
     if TREASURE.search(text):
         return "makes Treasure"

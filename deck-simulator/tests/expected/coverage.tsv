@@ -17,7 +17,7 @@ Aberrant Return	spell	brings cards back from the graveyard, which the sims don't
 Abigale, Poet Laureate // Heroic Stanza	spell		commander	
 Abraded Bluffs	land tapped			WR
 Abstergo Entertainment	land			WUBRG
-Abstruse Interference	spell	one-shot mana (a ritual), played as a plain spell		
+Abstruse Interference	spell	makes one-shot mana (a ritual), played as a plain spell		
 Abundant Growth	cantrip	makes mana in a way the sims don't play, played as card draw only		
 Abzan Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Abzan Beastmaster	engine				your opponents
@@ -301,7 +301,7 @@ Disturbing Mirth	draw2
 Donatello, Turtle Techie	value	costs 4 and draws only if you control an artifact, played as a 2-mana creature that draws a card	commander	
 Donatello, the Brains	spell		commander partner group character select	
 Dormant Volcano	land tapped	land that makes 2 or more mana, played as 1 mana		R
-Dragon's Desire	spell	one-shot mana (a ritual), played as a plain spell		
+Dragon's Desire	spell	makes one-shot mana (a ritual), played as a plain spell		
 Dreamtail Heron	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Dregs of Sorrow	draw3	costs 8, played as a 4-mana spell that draws three		
 Dromar's Cavern	land	land that takes one of your lands back as it enters, played as a land of its own		WUB
@@ -397,7 +397,7 @@ Glamdring, Foe-hammer // Gleam of Death	spell	makes spells cheaper, played as a 
 Glasswing Grace // Age-Graced Chapel	land tapped			WB
 Gleam of Resistance	spell	can be cycled for a land, played as a plain spell		
 Glimmerburst	draw2	costs 4, played as a 2-mana spell that draws two		
-Glimpse the Impossible	draw3	one-shot mana (a ritual), played as card draw only		
+Glimpse the Impossible	draw3	makes one-shot mana (a ritual), played as card draw only		
 Glittering Frost	dork	costs 3 and adds 1, played as a 1-mana creature that adds 1		
 Glittermonger	spell	makes Treasure, played as a plain spell		
 Glóin the Mighty // Easy Pickings	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
@@ -493,7 +493,7 @@ Jasmine Boreal of the Seven	rock	costs 3 and adds 2, played as a 2-mana rock tha
 Jefferies Tube	engine	plays extra lands, which the sims don't, and draws only for 4 mana each time, played as a 3-mana card that draws an extra card every turn		
 Jegantha, the Wellspring	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Jenny Flint	spell		commander partner with Madame Vastra	
-Jeska's Will	draw3	one-shot mana (a ritual), played as card draw only		
+Jeska's Will	draw3	makes one-shot mana (a ritual), played as card draw only		
 Jeskai Revelation	draw2	costs 7, played as a 2-mana spell that draws two		
 Jetmir's Garden	land tapped			WRG
 Jett Reno, Problem Solver	engine		commander	
@@ -570,7 +570,7 @@ Maestros Theater	land tapped fetch			UBR
 Mage-Ring Network	land	land that makes more mana as the game goes on, played as 1 mana		C
 Malakir Rebirth // Malakir Mire	land tapped			B
 Malcolm, Keen-Eyed Navigator	spell	makes Treasure, played as a plain spell	commander partner	
-Manamorphose	cantrip	one-shot mana (a ritual), and costs 2, played as a 1-mana spell that draws a card		
+Manamorphose	cantrip	makes one-shot mana (a ritual), and costs 2, played as a 1-mana spell that draws a card		
 Map the Frontier	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Marang River Regent // Coil and Catch	draw2	costs 4, played as a 2-mana spell that draws two		
 Mari, the Killing Quill	engine	makes Treasure, played as card draw only	commander		combat
@@ -664,7 +664,7 @@ Pako, Arcane Retriever	spell		commander partner with Haldan, Avid Arcanist
 Palladium Myr	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Paradise Plume	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Parcelbeast	engine	costs 4 and draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn		
-Path of the Pyromancer	spell	one-shot mana (a ritual), played as a plain spell		
+Path of the Pyromancer	spell	makes one-shot mana (a ritual), played as a plain spell		
 Path to the Festival	growth	costs 3, played as a 2-mana spell that finds a land		
 Perennial Behemoth	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Perilous Landscape	land tapped fetch			WUR

@@ -263,11 +263,11 @@ Buried Alive	spell	puts cards you choose into your graveyard, which the sims don
 Buried Ruin	land			C
 Buried Treasure	spell	makes mana in a way the sims don't play, played as a plain spell		
 Burnished Hart	spell	finds lands in a way the sims don't play, played as a plain spell		
-Burnt Offering	spell	one-shot mana (a ritual), played as a plain spell		
+Burnt Offering	spell	makes one-shot mana (a ritual), played as a plain spell		
 Bushwhack	spell	finds you a basic land card, which the sims don't play, played as a plain spell		
 Cabal Coffers	land	land that makes more mana as the game goes on, played as 1 mana		B
 Cabal Pit	land			B
-Cabal Ritual	spell	one-shot mana (a ritual), played as a plain spell		
+Cabal Ritual	spell	makes one-shot mana (a ritual), played as a plain spell		
 Cabal Stronghold	land	land that makes more mana as the game goes on, played as 1 mana		B
 Cabaretti Courtyard	land tapped fetch			WRG
 Cactus Preserve	land tapped			WUBRG
@@ -414,8 +414,8 @@ Crystal Quarry	land			WUBRG
 Crystal Skull, Isu Spyglass	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Crystal Vein	land	land that makes 2 or more mana, played as 1 mana		C
 Crystal, Inhuman Princess	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
-Culling Ritual	spell	one-shot mana (a ritual), played as a plain spell		
-Culling the Weak	spell	one-shot mana (a ritual), played as a plain spell		
+Culling Ritual	spell	makes one-shot mana (a ritual), played as a plain spell		
+Culling the Weak	spell	makes one-shot mana (a ritual), played as a plain spell		
 Cultivate	cultivate			
 Cultivator Colossus	value	plays extra lands, which the sims don't, and costs 7, played as a 2-mana creature that draws a card		
 Cultivator's Caravan	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -432,7 +432,7 @@ Danitha Capashen, Paragon	spell	makes spells cheaper, played as a plain spell	co
 Darigaaz's Caldera	land	land that takes one of your lands back as it enters, played as a land of its own		BRG
 Dark Confidant	engine			
 Dark Fortress	land			BR
-Dark Ritual	spell	one-shot mana (a ritual), played as a plain spell		
+Dark Ritual	spell	makes one-shot mana (a ritual), played as a plain spell		
 Darkbore Pathway // Slitherbore Pathway	land			BG
 Darkmoss Bridge	land tapped			BG
 Darkslick Shores	land			UB
@@ -475,7 +475,7 @@ Deserted Beach	land			WU
 Deserted Temple	land			C
 Desolate Lighthouse	land			C
 Desolate Mire	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		WB
-Desperate Ritual	spell	one-shot mana (a ritual), played as a plain spell		
+Desperate Ritual	spell	makes one-shot mana (a ritual), played as a plain spell		
 Detection Tower	land			C
 Devoted Druid	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Diabolic Intent	spell	finds you a card, which the sims don't play, played as a plain spell		
@@ -1005,7 +1005,7 @@ Jarad, Golgari Lich Lord	spell		commander
 Jasmine Dragon Tea Shop	land			WUBRG
 Jegantha, the Wellspring	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Jennifer Walters // The Sensational She-Hulk	spell		commander	
-Jeska's Will	draw3	one-shot mana (a ritual), played as card draw only		
+Jeska's Will	draw3	makes one-shot mana (a ritual), played as card draw only		
 Jeskai Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Jet Medallion	spell	makes spells cheaper, played as a plain spell		
 Jetmir's Garden	land tapped			WRG
@@ -1186,12 +1186,12 @@ Malakir Rebirth // Malakir Mire	land tapped			B
 Mana Confluence	land			WUBRG
 Mana Drain	spell	makes mana in a way the sims don't play, played as a plain spell		
 Mana Geode	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Mana Geyser	spell	one-shot mana (a ritual), played as a plain spell		
+Mana Geyser	spell	makes one-shot mana (a ritual), played as a plain spell		
 Mana Prism	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Mana Sculpt	spell	makes mana in a way the sims don't play, but only if you control a Wizard, played as a plain spell		
 Mana Vault	spell	makes mana in a way the sims don't play, played as a plain spell		
 Manalith	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Manamorphose	cantrip	one-shot mana (a ritual), and costs 2, played as a 1-mana spell that draws a card		
+Manamorphose	cantrip	makes one-shot mana (a ritual), and costs 2, played as a 1-mana spell that draws a card		
 Mangara, the Diplomat	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat and your opponents
 Manor Gate	land tapped			WUBRG
 Mantle of the Ancients	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
@@ -1505,7 +1505,7 @@ Puresteel Paladin	engine				an Equipment you control enters
 Purphoros, God of the Forge	spell		commander	
 Pym Technologies	land tapped			UG
 Pyramid of the Pantheon	rock	costs 1 and adds 3, but only if there are three or more brick counters on this artifact, played as a 2-mana rock that adds 1		
-Pyretic Ritual	spell	one-shot mana (a ritual), played as a plain spell		
+Pyretic Ritual	spell	makes one-shot mana (a ritual), played as a plain spell		
 Pyromancer's Goggles	spell	makes mana in a way the sims don't play, played as a plain spell		
 Q Continuum	land			G
 Qo'noS	land tapped			BR
@@ -1604,7 +1604,7 @@ Risen Reef	engine				this creature or another Elemental you control enters
 Rishadan Port	land			C
 Rishkar's Expertise	draw3	can get cards into play for free, which the sims don't play, and costs 6, played as a 4-mana spell that draws three			how many it counts ("cards equal to the greatest power among creatures you control")
 Rishkar, Peema Renegade	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
-Rite of Flame	spell	one-shot mana (a ritual), played as a plain spell		
+Rite of Flame	spell	makes one-shot mana (a ritual), played as a plain spell		
 Rites of Flourishing	engine	plays extra lands, which the sims don't, played as card draw only		
 Rith's Grove	land	land that takes one of your lands back as it enters, played as a land of its own		WRG
 Rith, Liberated Primeval	spell		commander	
@@ -1714,7 +1714,7 @@ Secret Rendezvous	draw3
 Secret Tunnel	land			C
 Seer's Lantern	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Seething Landscape	land tapped fetch			UBR
-Seething Song	spell	one-shot mana (a ritual), played as a plain spell		
+Seething Song	spell	makes one-shot mana (a ritual), played as a plain spell		
 Seize the Spoils	draw2	makes Treasure, and costs 3, played as a 2-mana spell that draws two		
 Sejiri Refuge	land tapped			WU
 Sejiri Shelter // Sejiri Glacier	land tapped			W
