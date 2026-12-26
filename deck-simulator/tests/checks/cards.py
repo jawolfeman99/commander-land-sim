@@ -57,6 +57,14 @@ CARD_CASES = [
         "draw3",
     ),
     ("Big Draw", "Sorcery", 4, "Draw 67 cards.", "draw3"),
+    # The Warring Triad: the player you choose is you.
+    (
+        "Triad",
+        "Artifact Creature \u2014 God",
+        3,
+        "{T}, Mill a card: Target player adds one mana of any color.",
+        "rock",
+    ),
     # A deck has one copy, so it draws one (Frantic Inventory).
     (
         "Stock Take",

@@ -67,7 +67,7 @@ PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
 # player. That player adds one mana".
 MANA_ABILITY = re.compile(
     r"\{t\}(?:, [^:\n]*)?:(?: choose a (?:color|player)[^.\n]*\.)?[^\n.]*"
-    r"\b(?:add|(?:a player of your choice|that player) adds)\b"
+    r"\b(?:add|(?:a player of your choice|(?:that|target) player) adds)\b"
 )
 
 
