@@ -221,7 +221,7 @@ def _with_price(note: Note, card: Card, kind: str) -> Note:
         card: The card.
         kind: The kind the sims play it as.
     """
-    if not _gets_cards(card, kind):
+    if not gets_cards(card, kind):
         return note
     if kind in cardsort.DRAW:
         price = _draw_note(card, kind)
@@ -255,7 +255,7 @@ def _on_time(card: Card, kind: str) -> Note:
             _played_as(kind),
         )
     price = _draw_note(card, kind) if kind in cardsort.DRAW else Note()
-    does = _gets_cards(card, kind) or _discount(card, kind)
+    does = gets_cards(card, kind) or _discount(card, kind)
     # A land that comes late, if at all, matters least.
     if not does and not price.does:
         does = _becomes_land(card)
@@ -264,7 +264,7 @@ def _on_time(card: Card, kind: str) -> Note:
     return Note(does, "a plain spell" if kind == "spell" else "card draw only")
 
 
-def _gets_cards(card: Card, kind: str) -> str:
+def gets_cards(card: Card, kind: str) -> str:
     """Names what a card gets you that the sims don't, or ""."""
     return (
         left_out(card, kind)

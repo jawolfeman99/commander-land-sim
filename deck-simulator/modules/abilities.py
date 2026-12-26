@@ -452,7 +452,7 @@ def _commander_note(card: Card, kind: str) -> str:
             "makes your spells cheaper, which the sims don't play (your deck "
             "is faster than they show)"
         )
-    does = notes.left_out(card, kind)
+    does = notes.gets_cards(card, kind)
     if does == notes.FREE_CARDS or (
         does in (notes.CARDS_BACK, notes.GRAVEYARD_CARDS)
         and notes.FROM_GRAVEYARD.search(text)

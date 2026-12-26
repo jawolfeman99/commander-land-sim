@@ -471,6 +471,23 @@ COMMANDER_CASES = [
         {},
         "Type Checker's ability isn't played",
     ),
+    # A card it finds (Captain Sisay) or may find (Terra, Magical Adept).
+    (
+        "Sure Finder",
+        "{T}: Search your library for a legendary card, reveal that card, "
+        "put it into your hand, then shuffle.",
+        [],
+        {},
+        "Sure Finder finds you a legendary card, which the sims don't play",
+    ),
+    (
+        "Lucky Finder",
+        "When this creature enters, mill five cards. Put up to one "
+        "enchantment card milled this way into your hand.",
+        [],
+        {},
+        "Lucky Finder may find you up to one enchantment card",
+    ),
     # Tokens change no mana or cards (Krenko, Mob Boss).
     (
         "Token Maker",
