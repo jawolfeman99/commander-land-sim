@@ -234,7 +234,7 @@ def _with_price(note: Note, card: Card, kind: str) -> Note:
     if kind in cardsort.DRAW:
         price = _draw_note(card, kind)
     else:
-        price = Note(own_discount(card), note.played_as)
+        price = Note(_for_less(card), note.played_as)
     if not price.does:
         return note
     return note._replace(
@@ -724,7 +724,7 @@ def _discount(card: Card, kind: str) -> str:
     They pay a plain spell's full cost. Card draw has one low price whatever
     it costs, so only a keyword takes off more than that.
     """
-    discount = own_discount(card) if kind == "spell" else keyword_discount(card)
+    discount = _for_less(card) if kind == "spell" else keyword_discount(card)
     return f"{discount}, which the sims don't play" if discount else ""
 
 
@@ -1219,6 +1219,25 @@ def _second_price(card: Card) -> str:
     word = price[1].lower()
     comes = "put into play" if word == NOT_CAST else "cast"
     return f"can be {comes} for {mana or 'no'} mana ({word})"
+
+
+# The Leylines, and Quicksilver, Brash Blur's "begin the game with him".
+STARTS_IN_PLAY = re.compile(
+    r"\bin your opening hand, you may begin the game with \w+ on the "
+    r"battlefield\b"
+)
+
+
+def _for_less(card: Card) -> str:
+    """Says how a card from your deck can cost less, or nothing, or "".
+
+    A commander is never in your opening hand, so own_discount leaves that out.
+    """
+    if STARTS_IN_PLAY.search(cardtext.text_of(card)):
+        return (
+            "can start in play for free, but only if it's in your opening hand"
+        )
+    return own_discount(card)
 
 
 def own_discount(card: Card) -> str:

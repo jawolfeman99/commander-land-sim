@@ -1121,7 +1121,9 @@ Legion Leadership // Legion Stronghold	land tapped			WR
 Lessons from Life	draw3	plays extra lands, which the sims don't, played as card draw only		
 Lethal Scheme	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Letter of Acceptance	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Leyline of Mutation	spell	makes spells cheaper, played as a plain spell		
+Leyline of Anticipation	spell	can start in play for free, but only if it's in your opening hand, which the sims don't play, played as a plain spell		
+Leyline of Mutation	spell	makes spells cheaper, and can start in play for free, but only if it's in your opening hand, played as a plain spell		
+Leyline of the Guildpact	spell	can start in play for free, but only if it's in your opening hand, which the sims don't play, played as a plain spell		
 Library	land tapped			UR
 Liesa, Forgotten Archangel	spell		commander	
 Life from the Loam	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		

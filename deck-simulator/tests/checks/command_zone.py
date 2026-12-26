@@ -496,6 +496,15 @@ COMMANDER_CASES = [
         {},
         "Type Checker's ability isn't played",
     ),
+    # A commander is never in your opening hand (Quicksilver, Brash Blur).
+    (
+        "Quicksilver",
+        "If this creature is in your opening hand, you may begin the game "
+        "with him on the battlefield.",
+        [],
+        {},
+        "Quicksilver's ability isn't played",
+    ),
     # A card it finds (Captain Sisay) or may find (Terra, Magical Adept).
     (
         "Sure Finder",

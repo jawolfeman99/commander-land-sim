@@ -226,7 +226,8 @@ the graveyard are named too, and so are the ones that set that up (Entomb) and t
 free (Sneak Attack, Lurking Predators, Hypergenesis, anything with cascade): the sims pay full price for every card. A
 planeswalker that draws with a minus ability (Will Kenrith) is named as well. So are lands
 found in ways the sims don't play, such as on each attack (The Regalia).
-Spells that can cost less than they say (Ghalta, Primal Hunger; Blasphemous Act) are named as well. A plan that cuts
+Spells that can cost less than they say (Ghalta, Primal Hunger; Blasphemous Act) are named as well, and so are those that
+can start in play (Leyline of the Void). A plan that cuts
 spells names the others first, and says to keep these if there are enough others. Land ramp and card draw
 go the other way: the sims charge every card of a kind the same price (2 mana for any spell that finds a land, even
 Solemn Simulacrum, and 3 for any card that draws every turn, even Archon of Cruelty), so the report lists the ones that

@@ -2197,6 +2197,16 @@ NOTE_CASES = [
         "do, draw a card.",
         "",
     ),
+    # A deck of Leylines was told nothing of the ones that start in play.
+    (
+        "Leyline",
+        "Enchantment",
+        4,
+        "If this card is in your opening hand, you may begin the game with it "
+        "on the battlefield.\nYou have hexproof.",
+        "can start in play for free, but only if it's in your opening hand, "
+        "which the sims don't play, played as a plain spell",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",
