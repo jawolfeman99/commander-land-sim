@@ -258,7 +258,8 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python -m ruff format . && python -m ruff check . && python -m mypy` | Style and types (Google style, strict mypy) | Before every commit |
 
 On every push, CI (`.github/workflows/checks.yml`) runs the first four, and a few made-up decks, on Linux and
-Windows with Python 3.10, 3.13 and 3.14 and on a Mac with 3.14, the style checks, and the web page's check.
+Windows with Python 3.10, 3.13 and 3.14, the style checks, and the web page's check. The same tests on a Mac
+(`mac.yml`) are a run of their own: GitHub often has no Mac free, and fails the run when that happens.
 
 The tests need no internet: the Scryfall data of every card they sort is saved in `tests/`, and so is the banned list
 they go by. What the sorter made of those cards is in `tests/expected/`:

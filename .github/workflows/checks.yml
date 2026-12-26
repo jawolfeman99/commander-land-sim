@@ -1,6 +1,7 @@
 # Runs every check on each push and pull request: the deck simulator's style
 # and types, its decklist reader and card sorter, the episode engines' exact numbers, the
-# fuzz test, and the web page's sim against the Python one.
+# fuzz test, and the web page's sim against the Python one. The same tests on a
+# Mac are a run of their own (mac.yml).
 name: checks
 
 on:
@@ -36,41 +37,10 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         # The oldest that works, the one check-decks installs, the newest.
         python: ["3.10", "3.13", "3.14"]
-        # One Mac, with the newest. GitHub has few Macs to lend, and marks the
-        # whole run as failed when none is free for 15 minutes. The ones it's
-        # short of have Apple's own chips (macos-latest), so this asks for an
-        # Intel one.
-        include:
-          - os: macos-15-intel
-            python: "3.14"
-    # No PYTHONIOENCODING here: the scripts set UTF-8 output themselves
-    # (modules/console.py), and Windows runners should print as a Windows
-    # machine does, so a card name that can't print fails here first.
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        working-directory: deck-simulator
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - name: Decklist reader and card sorter
-        run: python tests/check.py
-      - name: Episode engines play the same games
-        run: python tests/engines.py
-      - name: Junk decklists never crash or hang
-        run: python tests/fuzz.py --inputs 1000
-      - name: Reports of made-up decks don't contradict themselves
-        run: python tests/made_up_decks.py --decks 16
-      - name: Installs and runs as a command
-        run: |
-          python -m pip install -e .
-          commander-sim --help
-      # The double-click launchers find this Python and start analyze.py.
-      # GitHub sets CI, so the Windows one doesn't wait for a key press.
-      - name: The launcher works, from its menu to an open report
-        run: python tests/launcher.py
+    uses: ./.github/workflows/tests.yml
+    with:
+      os: ${{ matrix.os }}
+      python: ${{ matrix.python }}
 
   web:
     runs-on: ubuntu-latest

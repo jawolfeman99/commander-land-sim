@@ -1,0 +1,24 @@
+# Runs the deck simulator's tests on a Mac, on each push and pull request. It's
+# apart from checks.yml because GitHub has few Macs to lend, and marks the whole
+# run as failed when none is free for 15 minutes. If this fails without having
+# started ("The job was not acquired by Runner"), that's why: run it again later.
+name: mac
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Read-only: the tests change nothing in the repository.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+    with:
+      # An Intel Mac: GitHub is shorter of the ones with Apple's own chips
+      # (macos-latest).
+      os: macos-15-intel
+      # The newest that checks.yml tests.
+      python: "3.14"

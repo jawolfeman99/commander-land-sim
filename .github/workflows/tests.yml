@@ -1,0 +1,49 @@
+# The deck simulator's tests on one kind of computer with one Python. It doesn't
+# run by itself: checks.yml and mac.yml call it, so both run the same steps.
+name: tests
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        description: The GitHub runner to test on, such as ubuntu-latest.
+        required: true
+        type: string
+      python:
+        description: The Python version to test with, such as "3.14".
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # No PYTHONIOENCODING here: the scripts set UTF-8 output themselves
+    # (modules/console.py), and Windows runners should print as a Windows
+    # machine does, so a card name that can't print fails here first.
+    runs-on: ${{ inputs.os }}
+    defaults:
+      run:
+        working-directory: deck-simulator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python }}
+      - name: Decklist reader and card sorter
+        run: python tests/check.py
+      - name: Episode engines play the same games
+        run: python tests/engines.py
+      - name: Junk decklists never crash or hang
+        run: python tests/fuzz.py --inputs 1000
+      - name: Reports of made-up decks don't contradict themselves
+        run: python tests/made_up_decks.py --decks 16
+      - name: Installs and runs as a command
+        run: |
+          python -m pip install -e .
+          commander-sim --help
+      # The double-click launchers find this Python and start analyze.py.
+      # GitHub sets CI, so the Windows one doesn't wait for a key press.
+      - name: The launcher works, from its menu to an open report
+        run: python tests/launcher.py
