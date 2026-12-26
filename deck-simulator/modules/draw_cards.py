@@ -594,6 +594,11 @@ CROWNS_YOU = re.compile(
 )
 
 
+def crowns_you(ability: str) -> bool:
+    """Tells whether an ability, as text_of gives it, makes you the monarch."""
+    return "you become the monarch" in ability
+
+
 # What a permanent does as it arrives: when it enters, when you cast it
 # (Kozilek, Butcher of Truth), when you unlock its door (Painter's Studio, a
 # Room, whose first one unlocks as you cast it) or when it exploits a creature,

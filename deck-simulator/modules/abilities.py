@@ -25,6 +25,7 @@ from modules import (
     cardsort,
     cardtext,
     commanders,
+    draw_cards,
     draw_needs,
     notes,
     partners,
@@ -261,9 +262,15 @@ def card_ability(
     ):
         # Kenrith's "{4}{U}: Target player draws a card": the sims would
         # have to spend mana on it, so it isn't a free card a turn.
+        # Denethor, Stone Seer pays once to be the monarch.
+        costs = (
+            "comes only after you pay mana"
+            if all(map(draw_cards.crowns_you, draw_lines))
+            else "costs mana each time"
+        )
         found.append(
             Note(
-                f"{name}'s draw costs mana each time, so it isn't counted",
+                f"{name}'s draw {costs}, so it isn't counted",
                 missed=True,
             )
         )

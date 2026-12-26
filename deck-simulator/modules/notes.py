@@ -768,14 +768,15 @@ def pays_to_draw(text: str, often: str) -> str:
 
     Spectral Sailor's "{3}{U}: Draw a card" takes 4 mana a turn that the sims
     spend on your other cards, a Clue takes 2, and Floodhound's "{3}, {T}:
-    Investigate" 5.
+    Investigate" 5. Denethor, Stone Seer's 4 make you the monarch, who draws
+    every turn after that for nothing.
 
     Args:
         text: The card's text, as cardtext.text_of gives it.
         often: What to say after the price: "each time" or "more".
 
     Returns:
-        Such as "for 4 mana each time".
+        Such as "for 4 mana each time" or "after you pay 4 mana".
     """
 
     def price(cost: str) -> int:
@@ -795,17 +796,22 @@ def pays_to_draw(text: str, often: str) -> str:
         if not draw_cards.gets_you_cards(ability):
             continue
         paid = [
-            price(cost) + for_clue(effect)
+            (price(cost) + for_clue(effect), draw_cards.crowns_you(effect))
             for cost, effect in _paid_abilities(ability)
             if draw_cards.gets_you_cards(effect)
         ]
         if not paid and (clue := for_clue(ability)):
-            paid = [clue]
+            paid = [(clue, False)]
         if not paid:
             return ""
         costs += paid
     # An {X} alone counts as 0: you choose how much.
-    return f"for {min(costs) or 'X'} mana {often}" if costs else ""
+    if not costs:
+        return ""
+    least, lasts = min(costs)
+    if lasts:
+        return f"after you pay {least or 'X'} mana"
+    return f"for {least or 'X'} mana {often}"
 
 
 def _only_when(price: Note, kind: str, does: str, when: str) -> Note:

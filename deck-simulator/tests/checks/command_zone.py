@@ -294,6 +294,14 @@ def check_pairings() -> int:
 # Made-up commanders: (name, rules text, keywords, the ability read, how the
 # last note starts).
 COMMANDER_CASES = [
+    # It pays once to be the monarch, not each time it draws.
+    (
+        "Denethor",
+        "{1}{R}, {T}, Sacrifice this creature: You become the monarch.",
+        [],
+        {},
+        "Denethor's draw comes only after you pay mana, so it isn't counted",
+    ),
     # Mana as big as its power starts at 1 (Helga, Skittish Seer).
     (
         "Growing Mana",

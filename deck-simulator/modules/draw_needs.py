@@ -847,7 +847,7 @@ def check_draws(
 
 def _crowns(ability: str) -> bool:
     """Tells whether an ability makes you the monarch."""
-    return "you become the monarch" in cardtext.spell_out(ability.lower())
+    return draw_cards.crowns_you(cardtext.spell_out(ability.lower()))
 
 
 def _without_the_crown(card: scryfall.Card) -> cardtext.Sorted | None:

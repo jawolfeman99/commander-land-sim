@@ -1807,6 +1807,14 @@ NOTE_CASES = [
         "Draw a card. If you control a Fish, draw a card.",
         "",
     ),
+    # Denethor, Stone Seer pays once, and the monarch draws every turn.
+    (
+        "Steward",
+        "Creature",
+        2,
+        "{3}{R}, {T}, Sacrifice this creature: You become the monarch.",
+        "draws only after you pay 4 mana, played as a 3-mana card that draws",
+    ),
     (
         "Spectral Sailor",
         "Creature — Spirit Pirate",
