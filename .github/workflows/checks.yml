@@ -36,11 +36,12 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         # The oldest that works, the one check-decks installs, the newest.
         python: ["3.10", "3.13", "3.14"]
-        # One Mac, with the newest. GitHub has few Macs to lend: asked for
-        # three at once it often lent one, and cancelled the other two after
-        # 15 minutes, which marked the whole run as failed.
+        # One Mac, with the newest. GitHub has few Macs to lend, and marks the
+        # whole run as failed when none is free for 15 minutes. The ones it's
+        # short of have Apple's own chips (macos-latest), so this asks for an
+        # Intel one.
         include:
-          - os: macos-latest
+          - os: macos-15-intel
             python: "3.14"
     # No PYTHONIOENCODING here: the scripts set UTF-8 output themselves
     # (modules/console.py), and Windows runners should print as a Windows
