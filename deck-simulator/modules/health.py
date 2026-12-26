@@ -28,6 +28,7 @@ Typical use:
 """
 
 import dataclasses
+import itertools
 from collections.abc import Mapping, Sequence
 from typing import Literal, NamedTuple
 
@@ -423,6 +424,18 @@ class Comparison:
     def show(self, value: float) -> str:
         """Formats another number to go beside these, such as a limit."""
         return show(self.sign, value, self.extra)
+
+    def told_apart(self) -> list[str]:
+        """Writes every deck's number with the decimals that tell them apart.
+
+        For words about two numbers of different colors: "11% to 11%, yellow
+        to red" is 10.8% to 11.4%. Tables keep the usual decimals, so the same
+        number reads the same in all of them.
+        """
+        values = [reading.value for reading in self.readings]
+        apart = _extra_decimals(self.sign, list(itertools.pairwise(values)))
+        extra = max(self.extra, apart)
+        return [show(self.sign, value, extra) for value in values]
 
     def says(self, pair: bool = False) -> str:
         """Says your deck's number as a sentence.

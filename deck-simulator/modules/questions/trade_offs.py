@@ -212,13 +212,14 @@ def trade_words(
     for seen in health.compare([before, after], benchmark):
         sign = seen.sign
         old, new = seen.readings
-        if old.text == new.text:
-            continue
         turned = old.status != new.status
+        said = seen.told_apart() if turned else [old.text, new.text]
+        if said[0] == said[1]:
+            continue
         if turned or abs(new.value - old.value) >= sign.notice:
             # The unit once: "5.2 to 4.6 mana", "turn 6.0 to 5.7".
-            words = old.text.removesuffix(f" {sign.unit}")
-            words += f" to {new.text.removeprefix(f'{sign.unit} ')}"
+            words = said[0].removesuffix(f" {sign.unit}")
+            words += f" to {said[1].removeprefix(f'{sign.unit} ')}"
             if turned:
                 words += f", {old.label.color} to {new.label.color}"
             if new.value < old.value:

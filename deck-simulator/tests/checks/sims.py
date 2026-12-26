@@ -1328,6 +1328,14 @@ def check_trade_offs() -> int:
     before["cmdr_turn"], after["cmdr_turn"] = 0.0, 0.05
     before["spent_t1_t12"], after["spent_t1_t12"] = 40.0, 42.0
     better, worse = trade_offs.trade_words(before, after, benchmark)
+    # An Ur-Dragon deck's advice turned a sign red and didn't say so: it read
+    # 11% before, past yellow's limit by no more than luck, and 11% after.
+    near, over, level = benchmark.copy(), benchmark.copy(), benchmark.copy()
+    near["idle_t2_t4"], over["idle_t2_t4"] = 0.158, 0.164
+    near["by_batch"] = {"idle_t2_t4": [0.1565, 0.1595]}
+    over["by_batch"] = {"idle_t2_t4": [0.164, 0.164]}
+    level["by_batch"] = {"idle_t2_t4": [0.1, 0.1]}
+    rounded = trade_offs.trade_words(near, over, level)[1]
     room = trade_offs.roomiest(before, benchmark)
     tight = benchmark.copy()
     for sign in health.SIGNS:
@@ -1369,6 +1377,10 @@ def check_trade_offs() -> int:
         (f"what's worse, with its color: {worse}", worse == [
             "more early turns with nothing cast (11% to 13%, green to "
             "yellow)"]),
+        (f"a new color is told, though both round to 16%: {rounded}",
+         rounded == [
+            "more early turns with nothing cast (15.8% to 16.4%, yellow to "
+            "red)"]),
         ("the most room is in the sign furthest from yellow",
          room is not None and room.sign.key == "stuck_t4"),
         # A deck with 7 mana unused and an empty hand was told that it could
