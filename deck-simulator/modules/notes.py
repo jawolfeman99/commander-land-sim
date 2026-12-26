@@ -355,10 +355,12 @@ STEALS = re.compile(
 # Citadel), "you may play the top card of your library" (The Lunar Whale), "you
 # may cast an instant or sorcery spell from your graveyard" (Kess, Dissident
 # Mage): cards you get without drawing them. Not a card that casts only itself
-# again.
+# again, or a second copy of a spell, which a Commander deck can't have
+# (Harness the Storm).
 PLAYS_FROM = re.compile(
     # Fblthp, Lost on the Range plots them, to cast later for nothing.
-    r"\byou may (?:play|cast|plot) (?:(?!this\b|it\b)[^.]*"
+    r"\byou may (?:play|cast|plot) "
+    r"(?:(?!this\b|it\b|[^.\n]*\bwith the same name as that spell\b)[^.]*"
     r"\bfrom (?:the top of |among cards in )?|the top card of )"
     r"your (library|graveyard)\b"
     # Grolnok, the Omnivore's milled cards, and Coram's in any graveyard.

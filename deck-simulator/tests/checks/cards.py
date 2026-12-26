@@ -2863,6 +2863,16 @@ NOTE_CASES = [
         "Elemental creature with haste. It's still a land.",
         "",
     ),
+    # Harness the Storm needs a second copy of a spell.
+    (
+        "Harness",
+        "Enchantment",
+        3,
+        "Whenever you cast an instant or sorcery spell from your hand, you "
+        "may cast target card with the same name as that spell from your "
+        "graveyard.",
+        "",
+    ),
     # Strongbox Raider's draw takes three sentences to say.
     (
         "Boxer",
