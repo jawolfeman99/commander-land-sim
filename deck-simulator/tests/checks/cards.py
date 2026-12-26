@@ -65,6 +65,15 @@ CARD_CASES = [
         "{T}, Mill a card: Target player adds one mana of any color.",
         "rock",
     ),
+    # Gix, Yawgmoth Praetor: the creature that hits is yours.
+    (
+        "Praetor",
+        "Creature",
+        3,
+        "Whenever a creature deals combat damage to one of your opponents, "
+        "its controller may pay 1 life. If they do, they draw a card.",
+        "engine",
+    ),
     # A deck has one copy, so it draws one (Frantic Inventory).
     (
         "Stock Take",

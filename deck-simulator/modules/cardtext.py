@@ -375,6 +375,13 @@ REVEAL_UNTIL = (
     r"|all cards revealed this way) into your hand[^.\n]*"
 )
 SPELLED_OUT = [
+    # The creatures that hit your opponents are mostly yours (Gix, Yawgmoth
+    # Praetor; Edric's text just says "you").
+    (
+        r"(\bto one of your opponents, )its controller may ([^.\n]*)\. "
+        r"if they do, they draw\b",
+        r"\1you may \2. if you do, you draw",
+    ),
     # You're the player you choose (Fertilid, Restorative Technique).
     (
         r"\btarget player (?:gains \d+ life, then )?searches their library "
