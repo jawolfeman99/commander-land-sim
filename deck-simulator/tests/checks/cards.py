@@ -1807,6 +1807,23 @@ NOTE_CASES = [
         "Draw a card. If you control a Fish, draw a card.",
         "",
     ),
+    # A Good Day to Die and Desperate Measures draw only if it dies.
+    (
+        "Good Day",
+        "Instant",
+        1,
+        "Target creature gets +2/+0 until end of turn. When that creature dies "
+        "this turn, you draw a card.",
+        "draws only sometimes (when that creature dies this turn)",
+    ),
+    (
+        "Measures",
+        "Instant",
+        1,
+        "Target creature gets +1/-1 until end of turn. When it dies under your "
+        "control this turn, draw two cards.",
+        "draws only sometimes (when it dies under your control this turn)",
+    ),
     # Denethor, Stone Seer pays once, and the monarch draws every turn.
     (
         "Steward",

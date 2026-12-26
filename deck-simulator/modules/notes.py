@@ -734,8 +734,12 @@ def _draw_note(card: Card, kind: str) -> Note:
 
 # "If it was a token, draw a card": what "it" is, the card says before that.
 # Not "if you do", which is up to you.
+# Nor does the creature a spell is cast on always die: "When that creature dies
+# this turn, you draw a card" (A Good Day to Die).
 THEN_ONLY = re.compile(
-    rf"(?:^|, )(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST})", re.I
+    rf"(?:^|, )(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST}"
+    r"|when (?:that creature|it) dies (?:[^,.\n]* )?this turn)",
+    re.I,
 )
 
 
