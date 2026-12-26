@@ -302,6 +302,23 @@ COMMANDER_CASES = [
         {},
         "Denethor's draw comes only after you pay mana, so it isn't counted",
     ),
+    # The Clues of Alquist Proft, Master Sleuth and Wernog, Rider's Chaplain
+    # take 2 mana each.
+    (
+        "Alquist",
+        "At the beginning of your upkeep, investigate.",
+        [],
+        {"draws": 1},
+        "Alquist draws an extra card each turn after it's cast, but really "
+        "only for 2 mana each time, which the sims don't take",
+    ),
+    (
+        "Wernog",
+        "When this creature enters, investigate.",
+        [],
+        {"cast_draw": 1},
+        "Wernog draws a card when it's cast, but really only for 2 mana more",
+    ),
     # Mana as big as its power starts at 1 (Helga, Skittish Seer).
     (
         "Growing Mana",

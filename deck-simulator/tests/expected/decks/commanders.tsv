@@ -251,10 +251,11 @@ pairing_background	commander_names	["Jaheira, Friend of the Forest", "Agent of t
 pairing_background	commander_pips	["G", "B"]
 pairing_doctor	commander	["The Thirteenth Doctor", "Martha Jones"]
 pairing_doctor	commander_ability	{"partner": {"cast_draw": 1, "cost": 3}}
-pairing_doctor	commander_ability_notes	["Martha Jones draws a card when it's cast", "The Thirteenth Doctor and Martha Jones are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out", "The Thirteenth Doctor's ability isn't played: once it's cast, it does nothing in the sims"]
+pairing_doctor	commander_ability_notes	["Martha Jones draws a card when it's cast, but really only for 2 mana more, which the sims don't take", "The Thirteenth Doctor and Martha Jones are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out", "The Thirteenth Doctor's ability isn't played: once it's cast, it does nothing in the sims"]
 pairing_doctor	commander_colors	["UG", "U"]
 pairing_doctor	commander_costs	[3, 3]
 pairing_doctor	commander_known	true
+pairing_doctor	commander_missed	["Martha Jones draws a card when it's cast, but really only for 2 mana more, which the sims don't take"]
 pairing_doctor	commander_names	["The Thirteenth Doctor", "Martha Jones"]
 pairing_doctor	commander_pips	["GU", "U"]
 pairing_friends_forever	commander	["Bjorna, Nightfall Alchemist", "Cecily, Haunted Mage"]

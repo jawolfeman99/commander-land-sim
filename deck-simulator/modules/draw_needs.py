@@ -743,7 +743,7 @@ class Counted(NamedTuple):
             cast, "spell" for none.
         why: What it draws and how it's counted, to follow its name.
         guess: Whether that's a guess: what it draws depends on what no sim
-            plays (see unseen).
+            plays (see unseen), or it costs mana they don't take.
         cards: How many cards it draws when it's cast, for "value".
     """
 
@@ -766,6 +766,25 @@ def as_commander(
             creature that draws when it enters.
         deck: Its deck. With none, it's counted as if the deck feeds it.
     """
+    counted = _counted(card, deck)
+    if counted.kind == "spell":
+        return counted
+    price = notes.pays_to_draw(
+        cardtext.text_of(card),
+        "each time" if counted.kind == "engine" else "more",
+    )
+    if not price:
+        return counted
+    # The Clues of Alquist Proft, Master Sleuth take 2 mana each.
+    return counted._replace(
+        why=f"{counted.why}, but really only {price}, which the sims don't "
+        "take",
+        guess=True,
+    )
+
+
+def _counted(card: scryfall.Card, deck: cardtext.DeckCards | None) -> Counted:
+    """Counts a commander's draw, as if it were free (see as_commander)."""
     if cardsort.classify_card(card)["kind"] == "value":
         text = draw_cards.draw_text(cardtext.text_of(card))
         # One for each of something (Regal Force) counts as one, a guess.

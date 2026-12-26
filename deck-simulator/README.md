@@ -161,7 +161,8 @@ single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards
 all game, not one a turn. One that draws from combat, your opponents or luck (Tovolar, Dire Overlord; Zndrsplt, Eye of
 Wisdom) counts as a card each turn, which is a guess, so the plan says it may be off. "Your commander in the sims" in
 the report says what it counted. In the videos the commander did nothing once cast; `--no-commander-ability` plays it
-that way. A draw that costs mana every time (Kenrith) isn't counted.
+that way. A draw that costs mana every time (Kenrith) isn't counted. A Clue is (Alquist Proft, Master Sleuth), and the
+report says that it takes 2 mana the sims don't.
 
 The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot
 of mana, like Captain Benjamin Sisko's 7: the sims never use it, so they see mana with nothing to spend it on and may
