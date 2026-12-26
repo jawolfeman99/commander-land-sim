@@ -1849,6 +1849,33 @@ NOTE_CASES = [
         "exiled this way onto the battlefield.",
         "brings cards back from the graveyard",
     ),
+    # God-Pharaoh's Gift and Feldon of the Third Path bring back a copy.
+    (
+        "Pharaoh",
+        "Artifact",
+        7,
+        "At the beginning of combat on your turn, you may exile a creature "
+        "card from your graveyard. If you do, create a token that's a copy of "
+        "that card, except it's a 4/4 black Zombie.",
+        "brings cards back from the graveyard",
+    ),
+    (
+        "Feldon",
+        "Creature",
+        3,
+        "{2}{R}, {T}: Create a token that's a copy of target creature card in "
+        "your graveyard. It gains haste.",
+        "brings cards back from the graveyard",
+    ),
+    # Back from the Brink makes you pay for it.
+    (
+        "Brink",
+        "Enchantment",
+        6,
+        "Exile a creature card from your graveyard and pay its mana cost: "
+        "Create a token that's a copy of that card.",
+        "",
+    ),
     # A Good Day to Die and Desperate Measures draw only if it dies.
     (
         "Good Day",

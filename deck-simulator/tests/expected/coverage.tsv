@@ -559,6 +559,7 @@ Llanowar Tribe	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1
 Loot, Exuberant Explorer	spell	plays extra lands, which the sims don't, played as a plain spell	commander	
 Lord of Change	value	costs 7 and draws three, played as a 2-mana creature that draws a card		
 Lore Weaver	engine	costs 4 and draws only for 7 mana each time, played as a 3-mana card that draws an extra card every turn	partner with Ley Weaver	
+Lorehold Archivist // Restore Relic	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Lorehold Campus	land tapped			WR
 Lotus Field	land tapped	land that makes 2 or more mana, played as 1 mana		WUBRG
 Lt. Arex, Ever-Adapting	value	finds lands in a way the sims don't play, and costs 7 and draws three, played as a 2-mana creature that draws a card	commander	
