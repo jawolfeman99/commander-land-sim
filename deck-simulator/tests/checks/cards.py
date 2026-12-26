@@ -1687,6 +1687,30 @@ CARD_CASES = [
         "beginning of the next turn's upkeep.",
         "cantrip",
     ),
+    # A legend's text calls it by its first name, or by its title and last
+    # name.
+    (
+        "Oona Moss",
+        "Legendary Creature \u2014 Faerie",
+        3,
+        "When Oona enters, draw a card.",
+        "value",
+    ),
+    (
+        "Captain Oona R. Moss",
+        "Legendary Creature \u2014 Faerie",
+        3,
+        "When Captain Moss enters, draw a card.",
+        "value",
+    ),
+    # But not by its type.
+    (
+        "Faerie Queen",
+        "Legendary Creature \u2014 Faerie",
+        3,
+        "When Faerie enters, draw a card.",
+        "spell",
+    ),
     # A land search that returns one of your lands is a swap, not ramp (no
     # real instant or sorcery says this yet).
     (

@@ -285,6 +285,46 @@ SEVERAL_DO = re.compile(
 )
 
 
+# A name this short isn't read as the card's: it may be a word.
+MIN_SHORT_NAME = 3
+
+
+def _own_names(card: Card) -> list[str]:
+    """Returns the names a card's text calls it by, the longest first.
+
+    A name before its comma ("Kaya" for "Kaya, Geist Hunter"), and what a legend
+    is called without its title (see _names_of_legend).
+    """
+    names = []
+    for name in card["name"].split(" // "):
+        names.append(name.strip())
+        short_name = name.strip().split(",")[0]
+        if len(short_name) > MIN_SHORT_NAME:
+            names.append(short_name)
+    return names + _names_of_legend(card)
+
+
+def _names_of_legend(card: Card) -> list[str]:
+    """Returns the shorter names in the text of a legend with no comma.
+
+    "Zur" for "Zur the Enchanter", "General Kudro" for "General Kudro of
+    Drannith" and "Captain Kirk" for "Captain James T. Kirk". Not a first word
+    that's also its type: "Sliver" in Sliver Queen's text means every Sliver.
+    """
+    face = playable_face(card)
+    words = card["name"].split(" // ")[0].split()
+    kinds = face["type_line"].split()
+    if (
+        "Legendary" not in kinds
+        or not {"Creature", "Planeswalker"} & set(kinds)
+        or "," in card["name"].split(" // ")[0]
+        or words[0] in {"The", *kinds}
+    ):
+        return []
+    shorter = [" ".join(words[:end]) for end in range(len(words) - 1, 1, -1)]
+    return [*shorter, f"{words[0]} {words[-1]}", words[0]]
+
+
 def text_of(card: Card) -> str:
     """Returns a card's rules text as the sorting rules read it.
 
@@ -296,14 +336,8 @@ def text_of(card: Card) -> str:
     text = library_only(without_reminders(playable_face(card)["oracle_text"]))
     # Matched as written (capitalized, whole words) so a card named "Hundred"
     # keeps the "one hundred" in its text.
-    for raw_part in [card["name"], *card["name"].split(" // ")]:
-        name_part = raw_part.strip()
-        if name_part:
-            text = re.sub(rf"\b{re.escape(name_part)}\b", "this", text)
-            # "Kaya" for "Kaya, Geist Hunter".
-            short_name = name_part.split(",")[0]
-            if len(short_name) > 3:
-                text = re.sub(rf"\b{re.escape(short_name)}\b", "this", text)
+    for name in _own_names(card):
+        text = re.sub(rf"\b{re.escape(name)}\b", "this", text)
     one = SEVERAL_DO.sub(
         lambda says: (
             f"{says[1]} {says[2]}s"

@@ -459,7 +459,7 @@ Hunter's Talent	spell	draws cards, but only at level 3, which the sims don't pla
 Hydroelectric Specimen // Hydroelectric Laboratory	land			U
 Imoen, Mystic Trickster	engine		commander chooses background		whether you have the initiative
 Impetuous Protege	spell		partner with Proud Mentor	
-Imskir Iron-Eater	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell	commander	
+Imskir Iron-Eater	value	can cost less than its mana value (affinity), which the sims don't play, played as card draw only	commander		how many it counts ("X cards and you lose X life, where X is half the number of artifacts you control")
 Iname, Death Aspect	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell	commander	
 Incubation Druid	dork	costs 2 and adds 3, but only if this creature has a +1/+1 counter on it, played as a 1-mana creature that adds 1		
 Indatha Triome	land tapped			WBG
