@@ -1916,6 +1916,15 @@ NOTE_CASES = [
         "a player, draw a card.",
         "",
     ),
+    # Arcane Investigator pays for the roll, whatever the die says.
+    (
+        "Investigator",
+        "Creature",
+        2,
+        "{5}{U}: Roll a d20.\n1\u20149 | Draw a card.\n10\u201420 | Look at "
+        "the top three cards of your library. Put one of them into your hand.",
+        "draws only for 6 mana each time, played as a 3-mana card that draws",
+    ),
     # A list of types has commas in it, and Fabricate's doesn't.
     (
         "Jeskai Monument",
@@ -2200,6 +2209,15 @@ NOTE_CASES = [
         "Enchantment",
         2,
         "Each nonland card in your graveyard has escape.",
+        "can play cards from your graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    (
+        "Locker",
+        "Artifact",
+        4,
+        "{T}: Until end of turn, each creature card in your graveyard gains "
+        '"Escape\u2014{3}{B}, Exile four other cards from your graveyard."',
         "can play cards from your graveyard, which the sims don't play, "
         "played as a plain spell",
     ),

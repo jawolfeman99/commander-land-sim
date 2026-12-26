@@ -398,6 +398,8 @@ DRAWS_DOUBLE = re.compile(
 # (Niv-Mizzet, Supreme).
 CASTS_AGAIN = re.compile(
     r"\bcards? in your graveyard(?: that's [^.]*?)? (?:has|have|gains?) "
+    # In quotes when it has a cost of its own (The Grim Captain's Locker).
+    r'"?'
     rf"{keywords.one_of(keywords.Does.FROM_GRAVEYARD)}\b"
 )
 # Casts itself again for nothing. The rest is in reminder text, so the keyword
@@ -796,6 +798,9 @@ def pays_to_draw(text: str, often: str) -> str:
         return price(keywords.CLUE)
 
     costs = []
+    # What a die's table does is what the roll above it pays for (Arcane
+    # Investigator).
+    text = re.sub(rf"\n(?={cardtext.TABLE_ROW})", " ", text, flags=re.M)
     for ability in text.split("\n"):
         if not draw_cards.gets_you_cards(ability):
             continue
