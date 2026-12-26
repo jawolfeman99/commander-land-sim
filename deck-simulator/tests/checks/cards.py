@@ -4402,6 +4402,22 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # Polymorph turns your token into your best creature; Wild Magic Surge is
+    # removal.
+    (
+        "{3}{U}",
+        "Destroy target creature. Its controller reveals cards from the top "
+        "of their library until they reveal a creature card. The player puts "
+        "that card onto the battlefield.",
+        True,
+    ),
+    (
+        "{1}{R}",
+        "Destroy target permanent an opponent controls. Its controller "
+        "reveals cards from the top of their library until they reveal a "
+        "permanent card. They put that card onto the battlefield.",
+        False,
+    ),
     # Thrumming Stone, in a deck with 30 of one card.
     ("{5}", "Spells you cast have ripple 4.", True),
     # Only small ones go into play (Guidelight Pathmaker).

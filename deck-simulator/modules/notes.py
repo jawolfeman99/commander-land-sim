@@ -1585,6 +1585,12 @@ ALWAYS_FREE = re.compile(
     r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
     r"|\b(?:nonland card|card from your hand|exile (?:that card|the spell you "
     r"cast) with)\b[^\n]*\bgains? suspend\b"
+    # Polymorph and Indomitable Creativity, on a small creature of your own.
+    r"|\btarget (?:artifact|creature|permanent)s?\b"
+    r"(?! an opponent| controlled by)[^\n]*"
+    r"\breveals cards from the top of their library until "
+    r"(?!they reveal a land)[^\n]*"
+    r"\bonto the battlefield\b"
 )
 
 
