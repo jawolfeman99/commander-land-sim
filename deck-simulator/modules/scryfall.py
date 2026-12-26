@@ -27,7 +27,7 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
 import modules
-from modules import safe_write
+from modules import safe_write, wording
 
 # One card's data as slim() keeps it: name, mana_cost, cmc, type_line,
 # oracle_text, faces, layout, power, colors, produced_mana and so on.
@@ -351,9 +351,10 @@ def _lookup(
         still_missing = [name for name in missing if name not in cache]
         new = len(to_fetch) - len(still_missing) - saved_before
         if new or not saved_before:
-            log(f"Fetched {new} cards from Scryfall.")
+            log(f"Fetched {wording.plural(new, 'card')} from Scryfall.")
         if saved_before:
-            log(f"Checked {saved_before} saved cards for new wording.")
+            checked = wording.plural(saved_before, "saved card")
+            log(f"Checked {checked} for new wording.")
     return {name: cache[name] for name in names if name in cache}
 
 

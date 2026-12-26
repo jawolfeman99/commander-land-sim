@@ -154,6 +154,15 @@ def check_card_cache() -> int:
             checks.append(
                 ("and then kept", look_up("Old Card") == ("New wording.", 0))
             )
+            known.add("New Card")
+            look_up("Old Card", "New Card")
+            checks.append(
+                (
+                    f"one card is a card, not 1 cards: {lines}",
+                    "Checked 1 saved card for new wording." in lines
+                    and "Fetched 1 card from Scryfall." in lines,
+                )
+            )
         finally:
             scryfall.CACHE, scryfall.get_json = saved
     return support.tally("card cache", checks + _shared_names())
