@@ -2160,6 +2160,17 @@ NOTE_CASES = [
         "throws away your hand to draw a new one, which the sims don't play, "
         "played as a plain spell",
     ),
+    # Faith's Reward and Moira, Urborg Haunt had no note: where it goes comes
+    # first.
+    (
+        "Reward",
+        "Instant",
+        4,
+        "Return to the battlefield all permanent cards in your graveyard that "
+        "were put there from the battlefield this turn.",
+        "brings cards back from the graveyard, which the sims don't play, "
+        "played as a plain spell",
+    ),
     # Sauron, the Dark Lord says it in two sentences.
     (
         "Wheel Lord",
