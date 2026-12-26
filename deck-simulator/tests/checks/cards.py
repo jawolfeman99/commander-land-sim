@@ -4300,6 +4300,14 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # Only small ones go into play (Guidelight Pathmaker).
+    (
+        "{4}{W}{U}",
+        "When this Vehicle enters, you may search your library for an artifact "
+        "card and reveal it. Put it onto the battlefield if its mana value is "
+        "2 or less. Otherwise, put it into your hand.",
+        False,
+    ),
     # A Commander deck has no second copy to find (Doubling Chant).
     (
         "{5}{G}",

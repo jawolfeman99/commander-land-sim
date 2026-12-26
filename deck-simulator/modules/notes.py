@@ -1504,7 +1504,8 @@ INTO_PLAY = re.compile(
 NOT_INTO_PLAY = re.compile(
     r"\bgraveyards?\b|\bthis card\b|\bthe(?:y control|ir hand)\b"
     r"|\bunder (?:their|its|the)\b"
-    r"|\b(?:mana value|power) [0-3] or less"
+    # Guidelight Pathmaker: "if its mana value is 2 or less".
+    r"|\b(?:mana value|power) (?:is )?[0-3] or less"
     r"|\bcards? named this\b|\b(?:with|has) the same name\b"
 )
 
