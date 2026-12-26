@@ -33,9 +33,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         # The oldest that works, the one check-decks installs, the newest.
         python: ["3.10", "3.13", "3.14"]
+        # One Mac, with the newest. GitHub has few Macs to lend: asked for
+        # three at once it often lent one, and cancelled the other two after
+        # 15 minutes, which marked the whole run as failed.
+        include:
+          - os: macos-latest
+            python: "3.14"
     # No PYTHONIOENCODING here: the scripts set UTF-8 output themselves
     # (modules/console.py), and Windows runners should print as a Windows
     # machine does, so a card name that can't print fails here first.
