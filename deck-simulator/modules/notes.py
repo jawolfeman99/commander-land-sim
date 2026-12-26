@@ -21,6 +21,7 @@ from typing import NamedTuple
 from modules import (
     cardsort,
     cardtext,
+    deckbuilding,
     draw_cards,
     keywords,
     land_cards,
@@ -637,6 +638,25 @@ def in_short(does: str) -> str:
     return first
 
 
+# Finds a creature card like one of yours, which a Commander deck can't have
+# two of (Doubling Chant). Clarion Ultimatum's "that permanent" can be a basic
+# land.
+FINDS_SAME_CREATURE = re.compile(
+    r"\bsearch your library for a creature card with the same name as\b"
+)
+
+
+def _finds_itself(card: Card, found: str) -> bool:
+    """Tells whether a card finds only copies of itself your deck can't have.
+
+    Not Tiamat's "Dragon cards not named Tiamat".
+    """
+    return (
+        f"card named {card['name']}" in found
+        and deckbuilding.copies_allowed(card) == 1
+    )
+
+
 def _finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":
@@ -651,7 +671,11 @@ def _finds_card(card: Card, kind: str) -> str:
     for sentence in cardtext.sentences(text):
         found = FINDS_CARD.search(sentence)
         # With no opponents, Land Tax finds nothing in the sims either.
-        if found and "opponent" not in stages.condition(sentence):
+        if (
+            found
+            and "opponent" not in stages.condition(sentence)
+            and not _finds_itself(card, found[1])
+        ):
             return f"finds you {found[1]}{UNPLAYED}"
     if THEY_PICK.search(text):
         return f"finds you cards an opponent picks from{UNPLAYED}"
@@ -1566,6 +1590,7 @@ def plays_free_cards(card: Card) -> bool:
             or _only_lands(line)
             or _only_lands(text)
             or (pays_x and FINDS_FOR_X.search(line))
+            or FINDS_SAME_CREATURE.search(line)
         ):
             continue
         if any(map(_into_play, cardtext.sentences(line))):

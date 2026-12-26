@@ -2706,6 +2706,36 @@ NOTE_CASES = [
         "{T}: Untap target snow land.",
         "makes mana by untapping lands, played as a plain spell",
     ),
+    # Daru Cavalier finds another Daru Cavalier, and a Commander deck has only
+    # one. It can have as many as you like of Tempest Hawk.
+    (
+        "Lone Cavalier",
+        "Creature",
+        4,
+        "When this creature enters, you may search your library for a card "
+        "named Lone Cavalier, reveal it, put it into your hand, then shuffle.",
+        "",
+    ),
+    (
+        "Mother",
+        "Creature",
+        7,
+        "When this creature enters, search your library for up to five Dragon "
+        "cards not named Mother that each have different names, reveal them, "
+        "put them into your hand, then shuffle.",
+        "finds you up to five Dragon cards not named Mother that each have "
+        "different names",
+    ),
+    (
+        "Flock Hawk",
+        "Creature",
+        3,
+        "When this creature enters, you may search your library for a card "
+        "named Flock Hawk, reveal it, put it into your hand, then shuffle."
+        "\nA deck can have any number of cards named Flock Hawk.",
+        "finds you a card named Flock Hawk, which the sims don't play, played "
+        "as a plain spell",
+    ),
     # Liliana's Influence, whose card has a comma in its name, and looks in
     # more places than your library.
     (
@@ -4270,6 +4300,14 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # A Commander deck has no second copy to find (Doubling Chant).
+    (
+        "{5}{G}",
+        "For each creature you control, you may search your library for a "
+        "creature card with the same name as that creature. Put those cards "
+        "onto the battlefield, then shuffle.",
+        False,
+    ),
     # Gamekeeper, and Animal Magnetism's "and the rest": only what you don't
     # put into play goes to the graveyard.
     (

@@ -81,6 +81,7 @@ Audacious Swap	mentions a land put into play; mentions free or cheaper spells	Th
 Audacity	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Augury Adept	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Auriok Steelshaper	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
+Avarax	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Aven Fisher	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Aven Heartstabber	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Avenge	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
@@ -319,6 +320,7 @@ Dark Intimations	mentions card draw	It draws, then discards or puts back about a
 Dark Tutelage	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Darkslick Drake	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Darkwater Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
+Daru Cavalier	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Data, New Life	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Data, Professor of Humanities	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Daughter of the Deep	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -412,6 +414,7 @@ Ellyn Harbreeze, Busybody	counts as drawing every turn, not tagged	It does get y
 Elspeth Resplendent	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Embalmer's Tools	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Ember Shot	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Embermage Goblin	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Emergency Eject	tagged: ramp	The Lander token goes to the owner of what you removed, not to you.
 Emet-Selch, Unsundered // Hades, Sorcerer of Eld	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Enduring Renewal	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -597,6 +600,7 @@ Gristle Glutton	mentions card draw; tagged: draws again and again	It draws, then
 Grixis Battlemage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Grothama, All-Devouring	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Grow Extra Arms	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Growth-Chamber Guardian	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Guidance Failure	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Guided Passage	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Guildsworn Prowler	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -693,6 +697,7 @@ Incendiary Command	mentions card draw	It draws, then discards or puts back about
 Incinerating Blast	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Indentured Djinn	mentions card draw	Someone else draws the card, not you.
 Induced Amnesia	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
+Infectious Bloodlust	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Infernal Scarring	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Information Booth	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
 Infuse	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1299,6 +1304,7 @@ Scorpion, Seething Striker	tagged: draws again and again	Conniving draws a card 
 Scouting Trek	mentions a land search	The land goes on top of your library, in place of your next draw.
 Scrabbling Claws	mentions card draw	It draws once, by giving itself up, not each turn.
 Scrapwork Mutt	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Screaming Seahawk	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Screeching Drake	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Scrib Nibblers	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Scroll Rack	mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -1626,6 +1632,7 @@ Trove Tracker	mentions card draw	It draws only once it dies or leaves play, and 
 Trove Warden	tagged: ramp	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Truck Toss	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 True Love's Kiss	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Trustworthy Scout	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Truth or Tale	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
 Turf War	tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
 Turf Wound	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1706,6 +1713,7 @@ Wave of Terror	mentions card draw	It only mentions the draw step, and draws noth
 Wave of Vitriol	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Way of the Necromancer	tagged: draws again and again	Its Jace has too little loyalty to draw a card (notes.MAKES_JACE).
 Welcome the Dead	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Welkin Hawk	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Wellspring	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Wesley Crusher, Starfleet Cadet	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Wharf Infiltrator	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1741,6 +1749,7 @@ Worf, Son of Mogh	mentions card draw	It watches for cards drawn; it doesn't draw
 Wrath of the Bloodmane	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Wrench	mentions card draw	It draws once, by giving itself up, not each turn.
 Wretched Confluence	mentions card draw	The draw is one of its choices, and it's played for the others.
+Wretched Throng	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
 Yedora, Grave Gardener	tagged: ramp	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Yes Man, Personal Securitron	mentions card draw	It draws once, by giving itself up, not each turn.
