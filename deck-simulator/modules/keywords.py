@@ -41,9 +41,6 @@ class Does(enum.Enum):
     LOWERS_COST = enum.auto()
     # The card can be cast for another price: "Warp {1}{U}".
     SECOND_PRICE = enum.auto()
-    # No price of the card's own, but cheaper for the cards given it: "Ninja
-    # cards in your hand have ninjutsu {2}{B}".
-    LOWERS_OTHERS = enum.auto()
     # You cast the card, or get it back, from your graveyard: "Flashback". For
     # the cards that give it to others.
     FROM_GRAVEYARD = enum.auto()
@@ -89,6 +86,10 @@ KEYWORDS = (
     Keyword("convoke", Does.LOWERS_COST),
     Keyword("improvise", Does.LOWERS_COST),
     Keyword("delve", Does.LOWERS_COST),
+    # Less a creature's mana value, sacrificed for it (Elder Deep-Fiend).
+    Keyword("emerge", Does.LOWERS_COST),
+    Keyword("offering", Does.LOWERS_COST),
+    Keyword("undaunted", Does.LOWERS_COST),
     Keyword("bestow", Does.SECOND_PRICE),
     Keyword("blitz", Does.SECOND_PRICE),
     Keyword("cleave", Does.SECOND_PRICE),
@@ -99,19 +100,18 @@ KEYWORDS = (
     Keyword("miracle", Does.SECOND_PRICE),
     Keyword("more than meets the eye", Does.SECOND_PRICE),
     Keyword("mutate", Does.SECOND_PRICE),
+    # Not cast, but in play for that price all the same.
+    Keyword("ninjutsu", Does.SECOND_PRICE),
     Keyword("overload", Does.SECOND_PRICE),
     Keyword("plot", Does.SECOND_PRICE),
     Keyword("prowl", Does.SECOND_PRICE),
+    Keyword("sneak", Does.SECOND_PRICE),
     Keyword("spectacle", Does.SECOND_PRICE),
     Keyword("surge", Does.SECOND_PRICE),
     # For a card with no mana cost, cardtext.SUSPEND makes it the only price.
     Keyword("suspend", Does.SECOND_PRICE),
     Keyword("warp", Does.SECOND_PRICE),
-    Keyword("emerge", Does.LOWERS_OTHERS),
-    Keyword("ninjutsu", Does.LOWERS_OTHERS),
-    Keyword("sneak", Does.LOWERS_OTHERS),
-    Keyword("undaunted", Does.LOWERS_OTHERS),
-    Keyword("web-slinging", Does.LOWERS_OTHERS),
+    Keyword("web-slinging", Does.SECOND_PRICE),
     Keyword("flashback", Does.FROM_GRAVEYARD),
     Keyword("escape", Does.FROM_GRAVEYARD),
     Keyword("unearth", Does.FROM_GRAVEYARD),

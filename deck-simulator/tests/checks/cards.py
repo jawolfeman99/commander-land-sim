@@ -2514,6 +2514,51 @@ NOTE_CASES = [
         "costs 4 and adds 1, and can draw cards too, which the sims don't "
         "play, played as a 2-mana rock",
     ),
+    # Keywords that get a card out for less, each at a price of its own.
+    (
+        "Webbed Girl",
+        "Creature",
+        5,
+        "Web-slinging {2}{W}\nFlying, vigilance",
+        "can be cast for 3 mana (web-slinging), which the sims don't play",
+    ),
+    (
+        "Quiet Ninja",
+        "Creature",
+        4,
+        "Ninjutsu {1}{B}\nMenace",
+        "can be put into play for 2 mana (ninjutsu), which the sims don't",
+    ),
+    # Thousand-Faced Shadow's costs more, for coming in attacking.
+    (
+        "Loud Ninja",
+        "Creature",
+        1,
+        "Ninjutsu {2}{U}{U}\nFlying",
+        "",
+    ),
+    # Higure, the Still Wind's note says what he finds and what he costs.
+    (
+        "Still Ninja",
+        "Creature",
+        5,
+        "Ninjutsu {2}{U}{U}\nWhenever this creature deals combat damage to a "
+        "player, you may search your library for a Ninja card, reveal it, put "
+        "it into your hand, then shuffle.",
+        "finds you a Ninja card, which the sims don't play, and can be put "
+        "into play for 4 mana (ninjutsu), played as a plain spell",
+    ),
+    # Vibrance's condition is for the land, not for its price.
+    (
+        "Vibrant Test",
+        "Creature",
+        5,
+        "When this creature enters, if {G}{G} was spent to cast it, search "
+        "your library for a land card, reveal it, put it into your hand, then "
+        "shuffle.\nEvoke {R/G}{R/G}",
+        "finds you a land card, but only if {G}{G} was spent to cast it, "
+        "which the sims don't play, and can be cast for 2 mana (evoke)",
+    ),
     # Mox Amber makes nothing until you have one of these out.
     (
         "Mox Ember",

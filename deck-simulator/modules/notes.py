@@ -221,7 +221,7 @@ def _with_price(note: Note, card: Card, kind: str) -> Note:
         card: The card.
         kind: The kind the sims play it as.
     """
-    if not left_out(card, kind):
+    if not _gets_cards(card, kind):
         return note
     if kind in cardsort.DRAW:
         price = _draw_note(card, kind)
@@ -255,15 +255,23 @@ def _on_time(card: Card, kind: str) -> Note:
             _played_as(kind),
         )
     price = _draw_note(card, kind) if kind in cardsort.DRAW else Note()
-    does = (
-        left_out(card, kind) or _discount(card, kind) or _new_hand(card, kind)
-    )
-    # A land or a card that comes late, if at all, matters least.
+    does = _gets_cards(card, kind) or _discount(card, kind)
+    # A land that comes late, if at all, matters least.
     if not does and not price.does:
-        does = _becomes_land(card) or _finds_card(card, kind)
+        does = _becomes_land(card)
     if not does:
         return price
     return Note(does, "a plain spell" if kind == "spell" else "card draw only")
+
+
+def _gets_cards(card: Card, kind: str) -> str:
+    """Names what a card gets you that the sims don't, or ""."""
+    return (
+        left_out(card, kind)
+        or _new_hand(card, kind)
+        or (_becomes_land(card) if kind == "spell" else "")
+        or _finds_card(card, kind)
+    )
 
 
 def left_out(card: Card, kind: str) -> str:
@@ -969,7 +977,6 @@ def _one_shot_mana(text: str, front_type: str) -> str:
 CHEAPER = (
     keywords.Does.LOWERS_COST,
     keywords.Does.SECOND_PRICE,
-    keywords.Does.LOWERS_OTHERS,
 )
 GIVES_DISCOUNT = re.compile(
     r"\b(?:spells? you cast\b[^.\n]*|cards? in your hand) (?:has|have|gains?) "
@@ -1053,6 +1060,10 @@ SECOND_PRICE = re.compile(
 )
 
 
+# The one that puts a card into play without casting it.
+NOT_CAST = "ninjutsu"
+
+
 def _second_price(card: Card) -> str:
     """Says for how little a keyword lets you cast a card, or "".
 
@@ -1082,7 +1093,9 @@ def _second_price(card: Card) -> str:
     mana = cardtext.mana_to_pay(price[2])
     if mana >= cardtext.card_mana_value(card):
         return ""
-    return f"can be cast for {mana or 'no'} mana ({price[1].lower()})"
+    word = price[1].lower()
+    comes = "put into play" if word == NOT_CAST else "cast"
+    return f"can be {comes} for {mana or 'no'} mana ({word})"
 
 
 def own_discount(card: Card) -> str:

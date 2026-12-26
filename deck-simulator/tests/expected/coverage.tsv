@@ -435,7 +435,7 @@ Havenwood Battleground	land tapped	land that makes 2 or more mana, played as 1 m
 Hazel of the Rootbloom	rock	costs 4 and adds 3, but only if you tap X untapped tokens you control, played as a 2-mana rock that adds 1	commander	
 Hazoret's Monument	spell	makes spells cheaper, played as a plain spell		
 Heart of Yavimaya	land	land that takes one of your lands back as it enters, played as a land of its own		G
-Hearth Elemental // Stoke Genius	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
+Hearth Elemental // Stoke Genius	spell	throws away your hand to draw a new one, which the sims don't play, and can cost less than its mana value, played as a plain spell		
 Hearthhull, the Worldseed	spell	plays extra lands, which the sims don't, but only with 2 or more charge counters, played as a plain spell	commander	
 Heed the Mists	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("cards equal to the milled card's mana value")
 Helga, Skittish Seer	rock	makes more mana as the game goes on, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1	commander	
