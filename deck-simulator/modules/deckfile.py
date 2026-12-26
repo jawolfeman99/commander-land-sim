@@ -102,6 +102,7 @@ HEADERS = {
     "attractions": "deck",
     "contraptions": "deck",
     "stickers": "deck",
+    "sticker sheets": "deck",
     "planes": "deck",
     "schemes": "deck",
     "sideboard": "skip",

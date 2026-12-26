@@ -88,6 +88,15 @@ DECK_CASES: list[tuple[str, int, int, list[str], list[str]]] = [
         [],
     ),
     ("Commander\n1 Boss\n\nDeck\n99 Forest\n1 Big Wheel", 100, 0, [], []),
+    # Moxfield's page heads its pile of stickers this way. Read as a card, it
+    # made a legal deck one card too many.
+    (
+        "Commander\n1 Boss\n\nDeck\n99 Forest\n\nSticker Sheets\n1 Big Wheel",
+        100,
+        0,
+        [],
+        [],
+    ),
     # A misspelled card still counts, so the size is right.
     (
         "Commander\n1 Boss\n\nDeck\n98 Forest\n1 Tpyo",
