@@ -736,10 +736,12 @@ def _draw_note(card: Card, kind: str) -> Note:
 
 # "If it was a token, draw a card": what "it" is, the card says before that.
 # Not "if you do", which is up to you.
+# Or last: "Draw a card if that creature has a +1/+1 counter on it".
 # Nor does the creature a spell is cast on always die: "When that creature dies
 # this turn, you draw a card" (A Good Day to Die).
 THEN_ONLY = re.compile(
-    rf"(?:^|, )(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST}"
+    r"(?:^|, |\bdraw (?:a card|\w+ cards) )"
+    rf"(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST}"
     r"|when (?:that creature|it) dies (?:[^,.\n]* )?this turn)",
     re.I,
 )
@@ -801,7 +803,8 @@ def pays_to_draw(text: str, often: str) -> str:
     # What a die's table does is what the roll above it pays for (Arcane
     # Investigator).
     text = re.sub(rf"\n(?={cardtext.TABLE_ROW})", " ", text, flags=re.M)
-    for ability in text.split("\n"):
+    # A card's other half has a cost of its own (Stormshriek Feral).
+    for ability in re.split(r"\n| // ", text):
         if not draw_cards.gets_you_cards(ability):
             continue
         paid = [

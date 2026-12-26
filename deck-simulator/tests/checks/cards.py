@@ -1876,6 +1876,24 @@ NOTE_CASES = [
         "Create a token that's a copy of that card.",
         "",
     ),
+    # Oblivion's Hunger says when it draws last.
+    (
+        "Hunger",
+        "Instant",
+        1,
+        "Target creature you control gains indestructible until end of turn. "
+        "Draw a card if that creature has a +1/+1 counter on it.",
+        "draws only sometimes (if that creature has a +1/+1 counter on it)",
+    ),
+    # Stormshriek Feral's ability isn't what its other half's draw costs.
+    (
+        "Feral",
+        "Sorcery",
+        2,
+        "{1}{R}: This creature gets +1/+0 until end of turn. // Discard a "
+        "card. If you do, draw two cards.",
+        "",
+    ),
     # A Good Day to Die and Desperate Measures draw only if it dies.
     (
         "Good Day",
