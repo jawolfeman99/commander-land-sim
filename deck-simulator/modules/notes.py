@@ -1283,9 +1283,10 @@ def _land_mana(text: str) -> str:
 CARD_BACK = re.compile(
     r"\b(?:puts?|returns?)\b[^.]*\bcards?\b[^.]*\b(?:from|in|of|put into)\b"
     r"[^.]*\bgraveyards?\b[^.]*\b(?:onto|to) the battlefield"
-    # Bruna, Light of Alabaster and Faith's Reward say it the other way round.
+    # Bruna, Light of Alabaster and Faith's Reward say it the other way round,
+    # and so does Thrilling Encore about everyone's graveyards.
     r"|\b(?:put on|return )to the battlefield [^.\n]*\bcards?\b[^.\n]*"
-    r"\b(?:from|in) your graveyard\b"
+    r"\b(?:from|in) (?:your|all|your opponents') graveyards?\b"
 )
 # The Auras that enchant a card in a graveyard (Animate Dead), and the spells
 # that name the cards first and put them into play after (Living Death,

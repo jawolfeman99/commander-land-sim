@@ -1848,6 +1848,15 @@ NOTE_CASES = [
         "You may play Desert lands from your graveyard.",
         "gets lands back from your graveyard",
     ),
+    # Thrilling Encore names the battlefield before the graveyards.
+    (
+        "Encore",
+        "Instant",
+        5,
+        "Put onto the battlefield under your control all creature cards in "
+        "all graveyards that were put there from the battlefield this turn.",
+        "brings cards back from the graveyard",
+    ),
     # Scrap Mastery does with artifacts what Living Death does.
     (
         "Scrap",
