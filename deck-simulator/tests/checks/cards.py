@@ -1807,6 +1807,14 @@ NOTE_CASES = [
         "Draw a card. If you control a Fish, draw a card.",
         "",
     ),
+    # Hazezon, Shaper of Sand gets back lands, not any card.
+    (
+        "Shaper",
+        "Creature",
+        3,
+        "You may play Desert lands from your graveyard.",
+        "gets lands back from your graveyard",
+    ),
     # A Good Day to Die and Desperate Measures draw only if it dies.
     (
         "Good Day",

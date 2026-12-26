@@ -1153,7 +1153,8 @@ def own_discount(card: Card) -> str:
 # to your hand (Life from the Loam) or played from there (Crucible of Worlds).
 LANDS_BACK = re.compile(
     r"\breturns? [^.]*\bland cards?\b[^.]*\bfrom (?:your|their) graveyard"
-    r"|\bplay (?:a land|lands)(?: cards?)? from your graveyard"
+    # Hazezon, Shaper of Sand plays only "Desert lands".
+    r"|\bplay (?:a land|(?:\w+ )?lands)(?: cards?)? from your graveyard"
 )
 
 
