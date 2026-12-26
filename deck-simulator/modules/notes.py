@@ -153,6 +153,13 @@ def _needs(card: Card, kind: str, note: Note) -> str:
     # On its own, so the text left out isn't read again from its faces.
     alone: Card = cardtext.playable_face(card) | {"faces": []}
     text = cardtext.without_reminders(str(alone["oracle_text"]))
+    # What it finds is said first, and the condition is for the rest.
+    rest = gets_besides(card, kind)
+
+    def does(card: Card) -> str:
+        """Returns what the condition would be for."""
+        return gets_besides(card, kind) if rest else _on_time(card, kind).does
+
     parts = _SENTENCE_END.split(text)
     sure = [part for part in parts if not stages.condition(part)]
     for part in ["", *parts]:
@@ -160,7 +167,7 @@ def _needs(card: Card, kind: str, note: Note) -> str:
         if part and not needs:
             continue
         with_it = alone | {"oracle_text": "\n".join([*sure, part])}
-        if _on_time(with_it, kind).does == note.does:
+        if does(with_it) == (rest or note.does):
             return needs
     return ""
 
@@ -266,12 +273,26 @@ def _on_time(card: Card, kind: str) -> Note:
 
 
 def gets_cards(card: Card, kind: str) -> str:
-    """Names what a card gets you that the sims don't, or ""."""
+    """Names what a card gets you that the sims don't, or "".
+
+    What it finds you comes first, so a condition said at the end is only for
+    the rest: "finds you a card, and can get cards into play for free, but
+    only if this spell was bargained" (Beseech the Mirror).
+    """
+    found = finds_card(card, kind)
+    more = gets_besides(card, kind)
+    # These say already that it's a land it finds.
+    if not found or more in (LANDCYCLES, FINDS_LANDS):
+        return more
+    return f"{found.removesuffix(UNPLAYED)}, and {more}" if more else found
+
+
+def gets_besides(card: Card, kind: str) -> str:
+    """Names what a card gets you other than a card it finds, or ""."""
     return (
         left_out(card, kind)
         or _new_hand(card, kind)
         or (_becomes_land(card) if kind == "spell" else "")
-        or _finds_card(card, kind)
     )
 
 
@@ -661,7 +682,7 @@ def _finds_itself(card: Card, found: str) -> bool:
     )
 
 
-def _finds_card(card: Card, kind: str) -> str:
+def finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":
         return ""
@@ -995,6 +1016,9 @@ def _ramp_note(card: Card, kind: str) -> Note:
     )
 
 
+LANDCYCLES = "can be cycled for a land"
+
+
 def _one_shot_mana(text: str, front_type: str) -> str:
     """Names mana the sims can't spend: rituals, Treasure, cost reducers."""
     if any(
@@ -1007,7 +1031,7 @@ def _one_shot_mana(text: str, front_type: str) -> str:
     if token := MANA_TOKENS.search(text):
         return f"makes {token[1].title()} tokens for mana"
     if LANDCYCLING.search(text):
-        return "can be cycled for a land"
+        return LANDCYCLES
     if makes_cheaper(text):
         return "makes spells cheaper"
     return ""

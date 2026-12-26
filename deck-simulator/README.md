@@ -249,7 +249,8 @@ by using up tokens you only get that way (Professional Face-Breaker's Treasure),
 deck has few of them (Niv-Mizzet, Parun). So is a card that draws for each of something (Shamanic Revelation's creatures, Duskana, the Rage Mother's
 2/2s): it counts as three cards, or as one if it's a creature. If one hardly ever draws in your games, check the deck
 again with `--as "Coastal Piracy=spell"`. A card that finds you another (Fabricate), or may
-(Casey Jones, Jury-Rig Justiciar), counts as a plain spell, and the report says so. Treasure and other mana that takes
+(Casey Jones, Jury-Rig Justiciar), counts as a plain spell, and the report says so, along with what else it does
+(Stoneforge Mystic). Treasure and other mana that takes
 luck is marked "sometimes (by luck)" (Setzer, Wandering Gambler).
 
 When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and

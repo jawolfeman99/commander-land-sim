@@ -338,7 +338,7 @@ Experimental Synthesizer	cantrip
 Explore	cantrip	plays extra lands, which the sims don't, and costs 2, played as a 1-mana spell that draws a card		
 Explosive Singularity	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
 Eye of Ojer Taq // Apex Observatory	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Eye of Ugin	spell	makes spells cheaper, played as a plain spell		
+Eye of Ugin	spell	finds you a colorless creature card, and makes spells cheaper, played as a plain spell		
 Fable of the Mirror-Breaker // Reflection of Kiki-Jiki	spell	makes Treasure, played as a plain spell		
 Fabled Passage	land tapped fetch			WUBRG
 Fabrication Foundry	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -393,7 +393,7 @@ Geothermal Crevice	land tapped	land that makes 2 or more mana, played as 1 mana	
 Ghost Quarter	land			C
 Gilanra, Caller of Wirewood	rock	costs 3 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1	commander partner	
 Gisela, the Broken Blade	spell		commander	
-Glamdring, Foe-hammer // Gleam of Death	spell	makes spells cheaper, played as a plain spell		
+Glamdring, Foe-hammer // Gleam of Death	spell	may find you instant and sorcery cards, and makes spells cheaper, played as a plain spell		
 Glasswing Grace // Age-Graced Chapel	land tapped			WB
 Gleam of Resistance	spell	can be cycled for a land, played as a plain spell		
 Glimmerburst	draw2	costs 4, played as a 2-mana spell that draws two		
@@ -756,7 +756,7 @@ Sakura-Tribe Elder	growth
 Salt Road Packbeast	value	can cost less than its mana value (affinity), which the sims don't play, played as card draw only		
 Sam, Loyal Attendant	spell		commander partner with Frodo, Adventurous Hobbit	
 Samut, the Driving Force	spell	makes spells cheaper, played as a plain spell	commander	
-Sanar, Unfinished Genius // Wild Idea	spell	makes Treasure, but only if you've cast an instant or sorcery spell this turn, played as a plain spell	commander	
+Sanar, Unfinished Genius // Wild Idea	spell	finds you an instant or sorcery card, and makes Treasure, but only if you've cast an instant or sorcery spell this turn, played as a plain spell	commander	
 Sanctuary Warden	engine	costs 6, played as a 3-mana card that draws an extra card every turn			combat
 Sand Silos	land tapped	land that makes more mana as the game goes on, played as 1 mana		U
 Saprazzan Cove	land tapped	land that makes more mana as the game goes on, played as 1 mana		U
@@ -828,7 +828,7 @@ Terminal Moraine	land	land that finds another land for mana, played as a land th
 The Arkenstone // Seek the Heart	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 The Bloodsky Massacre	spell	makes mana in a way the sims don't play, played as a plain spell		
 The Brothers' War	spell	makes Powerstone tokens for mana, played as a plain spell		
-The Cruelty of Gix	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
+The Cruelty of Gix	spell	finds you a card, and brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 The Eighth Doctor	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander doctor	
 The Emperor of Palamecia // The Lord Master of Hell	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 The Everflowing Well // The Myriad Pools	draw2	costs 3, played as a 2-mana spell that draws two		

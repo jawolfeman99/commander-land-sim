@@ -459,13 +459,15 @@ def _commander_note(card: Card, kind: str) -> str:
             "makes your spells cheaper, which the sims don't play (your deck "
             "is faster than they show)"
         )
-    does = notes.gets_cards(card, kind)
+    does = notes.gets_besides(card, kind)
     if does == notes.FREE_CARDS or (
         does in (notes.CARDS_BACK, notes.GRAVEYARD_CARDS)
         and notes.FROM_GRAVEYARD.search(text)
     ):
-        # card_ability says it already.
-        return ""
+        # card_ability says that already, but not what it finds.
+        does = notes.finds_card(card, kind)
+    else:
+        does = notes.gets_cards(card, kind)
     if not does:
         return ""
     # Some of the words say already that it's the sims that don't play it.

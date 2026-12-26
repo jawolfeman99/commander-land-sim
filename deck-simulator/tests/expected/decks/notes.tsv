@@ -144,7 +144,7 @@ bumbleflower	Wilderness Reclamation	makes mana by untapping lands, played as a p
 card_layouts	Commit // Memory	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 card_layouts	Fire // Ice	costs 2, played as a 1-mana spell that draws a card
 card_layouts	Fire/Ice	costs 2, played as a 1-mana spell that draws a card
-card_layouts	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
+card_layouts	Growing Rites of Itlimoc	may find you a creature card, and can turn into a land, which the sims don't play, played as a plain spell
 card_layouts_more	All Good Things...	costs 5, played as a 4-mana spell that draws three
 card_layouts_more	Beanstalk Giant	costs 3, played as a 2-mana spell that finds a land
 card_layouts_more	Case of the Locked Hothouse	plays extra lands, which the sims don't, played as a plain spell
@@ -395,13 +395,13 @@ maular_rulebreaker	Selvala's Stampede	can get cards into play for free, which th
 maular_rulebreaker	Selvala, Heart of the Wilds	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 maular_rulebreaker	Sledge-Class Seedship	can get cards into play for free, but only with 7 or more charge counters, which the sims don't play, played as a plain spell
 maular_rulebreaker	Smaug the Impenetrable	makes Treasure, played as a plain spell
-maular_rulebreaker	Smuggler's Surprise	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Smuggler's Surprise	may find you creature and/or land cards, and can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Somberwald Sage	costs 3 and adds 3, played as a 2-mana rock that adds 1
 maular_rulebreaker	The Great Henge	makes mana in a way the sims don't play, and costs up to 9, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	The Skullspore Nexus	can cost less than its mana value, which the sims don't play, played as a plain spell
 maular_rulebreaker	The Ur-Dragon	makes spells cheaper, but only as long as The Ur-Dragon is in the command zone or on the battlefield, and costs 9, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Tiamat	finds you up to five Dragon cards not named Tiamat that each have different names, but only if you cast it, which the sims don't play, played as a plain spell
-maular_rulebreaker	Tooth and Nail	can get cards into play for free, which the sims don't play, played as a plain spell
+maular_rulebreaker	Tooth and Nail	finds you up to two creature cards, and can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Turntimber Symbiosis	can get cards into play for free, which the sims don't play, played as a plain land
 maular_rulebreaker	Vaultborn Tyrant	costs 7, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	World War Hulk	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -523,7 +523,7 @@ selvala_parley	Gaea's Cradle	land that makes more mana as the game goes on, play
 selvala_parley	Garruk, Primal Hunter	draws with a minus ability, which the sims don't play, played as a plain spell
 selvala_parley	Ghalta, Primal Hunger	can cost less than its mana value, which the sims don't play, played as a plain spell
 selvala_parley	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
-selvala_parley	Itlimoc, Cradle of the Sun	can turn into a land, which the sims don't play, played as a plain spell
+selvala_parley	Itlimoc, Cradle of the Sun	may find you a creature card, and can turn into a land, which the sims don't play, played as a plain spell
 selvala_parley	Kami of Whispered Hopes	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Mirari's Wake	makes mana in a way the sims don't play, played as a plain spell
 selvala_parley	Natural Order	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -555,7 +555,7 @@ sisko_moxfield	Seven of Nine	costs 4, played as a 3-mana card that draws an extr
 sisko_moxfield	Springleaf Parade	makes mana in a way the sims don't play, played as a plain spell
 sisko_moxfield	Stable Wormhole	makes mana in a way the sims don't play, played as a plain spell
 sisko_moxfield	The Caretaker	can get cards into play for free, which the sims don't play, played as a plain spell
-sisko_moxfield	Warp Speed	untaps lands that enter tapped, which the sims don't, played as a plain spell
+sisko_moxfield	Warp Speed	finds you a basic land card or Planet card, and untaps lands that enter tapped, which the sims don't, played as a plain spell
 sisko_moxfield	Xenobotanist	costs 2 and adds 1, played as a 1-mana creature that adds 1
 top64_finds	Artist's Talent	makes spells cheaper, but only at level 2, played as a plain spell
 top64_finds	Focus the Mind	costs 5, played as a 2-mana spell that draws two
@@ -572,10 +572,10 @@ tovolar_flavor_name	Cemetery Prowler	makes spells cheaper, played as a plain spe
 tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, played as a plain spell
 tovolar_flavor_name	Duskwatch Recruiter	may find you a creature card, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Fauna Shaman	finds you a creature card, which the sims don't play, played as a plain spell
-tovolar_flavor_name	Growing Rites of Itlimoc	can turn into a land, which the sims don't play, played as a plain spell
+tovolar_flavor_name	Growing Rites of Itlimoc	may find you a creature card, and can turn into a land, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Gruul Turf	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Guardian Project	costs 4, played as a 3-mana card that draws an extra card every turn
-tovolar_flavor_name	Howlpack Piper	can get cards into play for free, which the sims don't play, played as a plain spell
+tovolar_flavor_name	Howlpack Piper	may find you a creature card, and can get cards into play for free, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Mosswort Bridge	can get cards into play for free, which the sims don't play, played as a plain land
 tovolar_flavor_name	Radagast of Rhosgobel	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Ranger Class	can play cards from the top of your library, but only at level 3, which the sims don't play, played as a plain spell

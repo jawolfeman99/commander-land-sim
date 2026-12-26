@@ -2170,6 +2170,40 @@ NOTE_CASES = [
         "finds you an artifact card, which the sims don't play, played as a "
         "plain spell",
     ),
+    # A card that finds one and does more had only the rest in its note:
+    # Instrument of the Bards, Beseech the Mirror, Thunderous Debut.
+    (
+        "Bard's Instrument",
+        "Artifact",
+        1,
+        "{3}{G}, {T}: Search your library for a creature card, reveal it, and "
+        "put it into your hand. If that card is legendary, create a Treasure "
+        "token. Then shuffle.",
+        "finds you a creature card, and makes Treasure, played as a plain "
+        "spell",
+    ),
+    (
+        "Mirror",
+        "Sorcery",
+        4,
+        "Bargain\nSearch your library for a card, exile it face down, then "
+        "shuffle. If this spell was bargained, you may cast the exiled card "
+        "without paying its mana cost if that spell's mana value is 4 or "
+        "less. Put the exiled card into your hand if it wasn't cast this way.",
+        "finds you a card, and can get cards into play for free, but only if "
+        "this spell was bargained, which the sims don't play",
+    ),
+    (
+        "Debut",
+        "Sorcery",
+        8,
+        "Bargain\nLook at the top twenty cards of your library. You may "
+        "reveal up to two creature cards from among them. If this spell was "
+        "bargained, put the revealed cards onto the battlefield. Otherwise, "
+        "put the revealed cards into your hand. Then shuffle.",
+        "may find you creature cards, and can get cards into play for free, "
+        "but only if this spell was bargained, which the sims don't play",
+    ),
     (
         "Mystic",
         "Instant",

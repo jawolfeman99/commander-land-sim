@@ -548,9 +548,37 @@ def check_commander_notes() -> int:
         # What it plays from the graveyard has a note of its own.
         if sum("your graveyard" in said.text for said in found) > 1:
             results.fail(f"{name!r} says it twice: {found}")
-    return results.finish(
-        len(COMMANDER_CASES) + _check_sinks(results), "read right"
+    checks = len(COMMANDER_CASES) + _check_sinks(results)
+    return results.finish(checks + _check_two_gains(results), "read right")
+
+
+def _check_two_gains(results: support.Results) -> int:
+    """Checks a commander that finds a card and plays one free says both once.
+
+    Tony Stark's report left out the artifact card he may find.
+
+    Returns:
+        How many cases it checked.
+    """
+    card = support.made_up_card(
+        "Tony",
+        "Legendary Creature \u2014 Human Hero",
+        4,
+        "{1}, {T}: Look at the top four cards of your library. You may reveal "
+        "an artifact card from among them and put it into your hand. Put the "
+        "rest on the bottom of your library in a random order.\nWhenever this "
+        "creature attacks, you may put an artifact card from your hand onto "
+        "the battlefield.",
     )
+    said = " ".join(
+        note.text for note in abilities.commander_ability([card])[1]
+    )
+    if (
+        said.count("Tony may find you an artifact card") != 1
+        or said.count("get cards into play for free") != 1
+    ):
+        results.fail(f"finds a card and plays one free: {said!r}")
+    return 1
 
 
 # Made-up commanders' rules text, and the ability that uses up their deck's
