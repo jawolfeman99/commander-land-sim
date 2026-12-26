@@ -618,7 +618,7 @@ Happily Ever After	mentions card draw	Its one card only replaces itself; it's pl
 Harbor Guardian	mentions card draw	Someone else draws the card, not you.
 Hard Cover	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Harmonized Trio // Brainstorm	mentions card draw; tagged: draws again and again	It becomes prepared only once something else happens, so its spell isn't counted (cardsort.classify_card).
-Harness the Storm	mentions playing cards from elsewhere	
+Harness the Storm	mentions playing cards from elsewhere	It needs a second copy of the spell, which a Commander deck can't have.
 Harrier Strix	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Hatching Plans	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Hawkeye's Shot	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
