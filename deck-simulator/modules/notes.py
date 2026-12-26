@@ -735,7 +735,7 @@ def _draw_note(card: Card, kind: str) -> Note:
     """
     text = cardtext.text_of(card)
     if kind == "engine":
-        when = pays_to_draw(text, "each time")
+        when = pays_to_draw(text, "each time") or _counts_up_to_draw(text)
     elif draw_cards.only_by_luck(text):
         when = "with luck"
     else:
@@ -802,6 +802,60 @@ def _condition(card: Card, does: Callable[[str], bool]) -> str:
     return needs[0] if needs else ""
 
 
+# "Then if it has four or more quest counters on it, draw a card" (Waterbender
+# Ascension). One counter is there from the start (Ingenious Prodigy).
+COUNTERS_FIRST = re.compile(
+    rf"\bif (?:it|this) has ((?!one\b){cardtext.COUNT}) or more "
+    r"((?:[\w+/-]+ )?counters) on it\b"
+)
+
+
+def _counts_up_to_draw(text: str) -> str:
+    """Says how many counters a card needs before it draws at all, or "".
+
+    Args:
+        text: The card's text, as cardtext.text_of gives it.
+
+    Returns:
+        Such as "once it has four quest counters".
+    """
+    needs = [
+        COUNTERS_FIRST.search(sentence)
+        for sentence in cardtext.sentences(text)
+        if draw_cards.gets_you_cards(sentence)
+    ]
+    if not needs or not needs[0] or not all(needs):
+        return ""
+    return f"once it has {needs[0][1]} {needs[0][2]}"
+
+
+# "{T}, Pay {E}{E}{E}: Draw a card" (Dr. Madison Li), "Pay fifty {E}"
+# (Aetherflux Conduit).
+PAYS_ENERGY = re.compile(
+    rf"\bpay (?:((?:\{{e\}})+)|({cardtext.COUNT}) \{{e\}})"
+)
+
+
+def _energy_to_draw(text: str) -> int:
+    """Returns the energy a card's cheapest draw takes, 0 if one takes none."""
+    costs = [
+        PAYS_ENERGY.search(ability)
+        for ability in text.split("\n")
+        if draw_cards.gets_you_cards(ability)
+    ]
+    # An {X} is up to you.
+    return min(
+        (
+            (cost[1] or "").count("{e}")
+            or (0 if cost[2] == "x" else cardtext.number(cost[2]) or 0)
+            if cost
+            else 0
+            for cost in costs
+        ),
+        default=0,
+    )
+
+
 def pays_to_draw(text: str, often: str) -> str:
     """Says what a card's draws cost, or "" if any is free.
 
@@ -815,8 +869,11 @@ def pays_to_draw(text: str, often: str) -> str:
         often: What to say after the price: "each time" or "more".
 
     Returns:
-        Such as "for 4 mana each time" or "after you pay 4 mana".
+        Such as "for 4 mana each time", "after you pay 4 mana" or "for 3
+        energy each time".
     """
+    if energy := _energy_to_draw(text):
+        return f"for {energy} energy {often}"
 
     def price(cost: str) -> int:
         """Returns the mana in an ability's cost."""

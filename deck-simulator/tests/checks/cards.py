@@ -2160,6 +2160,43 @@ NOTE_CASES = [
         "tapped.",
         "brings cards back from the graveyard",
     ),
+    # Draw that's saved up for had no note: Aetherflux Conduit's energy, in
+    # words or in symbols (Dr. Madison Li), and Waterbender Ascension's
+    # counters. One counter it comes with is no wait (Ingenious Prodigy).
+    (
+        "Conduit",
+        "Artifact",
+        6,
+        "Whenever you cast a spell, you get {E}.\n{T}, Pay fifty {E}: Draw "
+        "seven cards.",
+        "costs 6 and draws only for 50 energy each time, played as",
+    ),
+    (
+        "Madison",
+        "Creature",
+        3,
+        "Whenever you cast an artifact spell, you get {E}.\n{T}, Pay "
+        "{E}{E}{E}: Draw a card.",
+        "draws only for 3 energy each time, played as",
+    ),
+    (
+        "Ascension",
+        "Enchantment",
+        2,
+        "Whenever a creature you control deals combat damage to a player, put "
+        "a quest counter on this enchantment. Then if it has four or more "
+        "quest counters on it, draw a card.",
+        "draws only once it has four quest counters, played as",
+    ),
+    (
+        "Prodigy",
+        "Creature",
+        3,
+        "At the beginning of your upkeep, if this creature has one or more "
+        "+1/+1 counters on it, you may remove a +1/+1 counter from it. If you "
+        "do, draw a card.",
+        "",
+    ),
     # Fabricate had no note, and Casey Jones, who only may find one, did.
     (
         "Fabricate",
