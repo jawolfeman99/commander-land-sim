@@ -95,6 +95,13 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
     )
 
 
+# Why ramp can make a deck spend less mana.
+TAKES_A_SPELL = (
+    " Each ramp card takes the place of a spell, and the extra mana only helps "
+    "if you have spells to spend it on."
+)
+
+
 def _needs_more(rows: sim_rows.Rows) -> bool:
     """Tells whether the rest of the report asks for more ramp.
 
@@ -122,7 +129,10 @@ def _verdict(
 ) -> advice.Finding:
     """What your ramp is worth, next to half as much.
 
-    It never says to cut ramp when the rest of the report asks for more.
+    It never says to cut ramp when the rest of the report asks for more. Nor
+    does it ask for more when the games show it leaves you less to cast, unless
+    the plan adds some: Muldrotha's deck of 1- and 2-mana cards ran out of them
+    in 84 games out of 100, and was told to add ramp.
     """
     count, yours, half = details["ramp"], details["yours"], details["with_half"]
     if not count:
@@ -168,7 +178,22 @@ def _verdict(
             f"Your ramp gets your commander{'s' if pair else ''} out sooner",
             text + plan.cuts_ramp(rows),
         )
-    if _needs_more(rows):
+    needs_more = _needs_more(rows)
+    if clear and needs_more and plan.planned(rows)["ramp"] <= 0:
+        if sooner >= advice.SMALL_TURNS:
+            return advice.finding(
+                advice.LOOK,
+                f"Your ramp is there for your commander{'s' if pair else ''}",
+                f"{text}{TAKES_A_SPELL} So keep what you have, and look "
+                "elsewhere for what slows you down.",
+            )
+        return advice.finding(
+            advice.LOOK,
+            "Ramp isn't what your deck is short of",
+            f"{text}{TAKES_A_SPELL} Your deck gets going slowly for another "
+            "reason.",
+        )
+    if needs_more:
         return advice.finding(
             advice.LOOK,
             "Your deck could use more cheap ramp",
@@ -180,10 +205,8 @@ def _verdict(
         return advice.finding(
             advice.LOOK,
             "You may have more ramp than your deck can use",
-            text + " Each ramp card takes the place of a spell, and the "
-            "extra mana only helps if you have spells to spend it on. "
-            "Playing card draw or spells instead of some of it may help, more "
-            "so with a cheap commander.",
+            f"{text}{TAKES_A_SPELL} Playing card draw or spells instead of "
+            "some of it may help, more so with a cheap commander.",
         )
     return advice.finding(
         advice.LOOK,

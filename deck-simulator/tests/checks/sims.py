@@ -505,6 +505,9 @@ def check_ramp() -> int:
         (-2.0, 0.5, 0.0, (spell, "rock"), more),
         (0.0, 0.1, 1.0, None, more),
         (-2.0, 0.5, 1.0, (rock, "engine"), too_much),
+        # Muldrotha's cheap deck, out of cards, was told to add ramp.
+        (-2.0, 0.5, 1.0, None, "Your ramp is there for your commander"),
+        (-2.0, 0.1, 1.0, None, "Ramp isn't what your deck is short of"),
         (2.0, 0.0, 1.0, (spell, "rock"), "Your ramp pulls its weight"),
         # Sisay, Weatherlight Captain's looked good, and the plan cut four.
         (2.0, 0.0, 0.0, (rock, "engine"), "Your ramp pulls its weight"),
