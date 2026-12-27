@@ -278,11 +278,27 @@ def mulligan(deck, rng):
 
 # ---------------------------------------------------------------- one game
 
+def best_first(fits, mana):
+    """The most expensive card that is part of a combination using as much of
+    your mana as possible. fits: cards you can afford, most expensive first."""
+    def sums(cards):
+        # Bit n is set if some of these cards cost exactly n mana together.
+        bits = 1
+        for c in cards:
+            bits |= bits << c[1]
+        return bits
+    top = (sums(fits) & ((2 << mana) - 1)).bit_length() - 1
+    for i, c in enumerate(fits):
+        if sums(fits[i + 1:]) >> (top - c[1]) & 1:
+            return c
+    return fits[0]
+
+
 def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
          cmdr_pips=2, tap_policy="smart", ramp_thins=True, search_rng=None,
          cmdr_ability=None, mdfc_land_until=99, mdfc_smart=True,
          exact_lookahead=False, chrome_until=4, diamond_spare=1,
-         ritual_policy="commander", cmdr_removed=False):
+         ritual_policy="commander", cmdr_removed=False, fit="biggest"):
     """One goldfish game. colors=True (added for the Sol Ring episode) adds a
     simple color rule: Sol Ring makes colorless mana, everything else makes
     colored mana. Your commander needs cmdr_pips colored mana, every other
@@ -353,6 +369,13 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
     cmdr_removed (also bonus video 2): an opponent removes your commander once,
     right after the turn you first cast it. It costs 2 more the second time.
     cmdr_turn is still the first cast, cmdr_back_turn is the second.
+
+    fit (added for episode 12) picks which spell to cast next:
+      biggest  the most expensive one you can afford (all earlier videos)
+      best     look at every combination of spells in your hand and go for the
+               one that uses the most mana this turn. With 6 mana and a 5, a
+               4 and a 2 in hand that's the 4 and the 2. If there's a tie it
+               casts the most expensive card first.
 
     Not modeled together, so asking for both is an error: cmdr_removed with
     cmdr_ability, and two commanders with Moxes or rituals."""
@@ -692,7 +715,10 @@ def play(hand, lib, commander=4, turns=TURNS, engine_early=True, colors=False,
         fits = castable_spells()
         if not fits:
             return False
-        c = max(fits, key=lambda c: (c[1], c[0] == VALUE or len(c) > 2))
+        fits.sort(key=lambda c: (c[1], c[0] == VALUE or len(c) > 2), reverse=True)
+        c = fits[0]
+        if fit == "best" and len(fits) > 1 and c[1] < st["avail"]:
+            c = best_first(fits, st["avail"])
         pay(c)
         st["spent"] += c[1]
         st["cast"] += 1

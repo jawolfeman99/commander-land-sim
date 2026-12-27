@@ -137,6 +137,16 @@ cd colors
 python3 fixing.py deck --colors GUR --duals 12
 ```
 
+## New: what's the best curve shape?
+
+The [`curve-shape/`](curve-shape/) folder has the code behind our curve shape video. Tell it how many spells you play
+at each mana cost, 1 to 8 or more, and it plays the deck:
+
+```
+cd curve-shape
+python3 shape.py deck --curve 6 9 6 0 9 8 7 0
+```
+
 ## Bonus: can you cast a 5-drop commander on turn 3?
 
 Our "You asked, we answered" videos take a deck question from the comments and simulate it. The

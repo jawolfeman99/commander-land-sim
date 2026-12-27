@@ -13,7 +13,7 @@ lives in `deck-simulator/`, and the videos' sims it plays are in the project fol
 |---|---|
 | `../landsim.py`, `../two-land-hand/`, `../ramp/`, `../card-draw/` | The first videos. Each folder is self-contained, with its own copy of the deck, mulligan and play rules. |
 | `../curve/curve.py` | The shared engine every later video uses: build a 99-card library, mulligan, play a goldfish game, count what happened. |
-| `../slow-hand/`, `../solring/`, `../tapped/`, `../five-lands/`, `../missing-color/`, `../colors/`, `../bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) from the folders beside it, so the folders must stay side by side. |
+| `../slow-hand/`, `../solring/`, `../tapped/`, `../five-lands/`, `../missing-color/`, `../colors/`, `../curve-shape/`, `../bonus-*/` | Later videos. Each imports `curve.py` (and sometimes another folder's sim) from the folders beside it, so the folders must stay side by side. |
 | `analyze.py` and `modules/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
 | `decks/`, `results/`, `cache/` | Your decklists, their reports, and the saved card data (`cache/card_cache.json`) and banned list. Git ignores all three. |
 | `tests/` | The tests, with their decks and expected results. |

@@ -65,6 +65,10 @@ RUNS = {
         "colors",
         ["fixing.py", "deck", "--colors", "WUBRG", "--duals", "9"],
     ),
+    "curve_shape": (
+        "curve-shape",
+        ["shape.py", "deck", "--curve", *"69609870"],
+    ),
     "sisko": (os.path.join(HERE, "sisko"), ["sisko.py", "deck"]),
 }
 # The same commands with --random-search (land searches take a random land):
