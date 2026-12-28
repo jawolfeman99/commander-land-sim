@@ -90,6 +90,7 @@ companion_arena	commander_missed	["Kenrith, the Returned King's draw costs mana 
 companion_arena	commander_names	["Kenrith, the Returned King"]
 companion_arena	commander_pips	["W"]
 companion_arena	commander_sink	5
+companion_arena	commander_sink_draws	true
 companion_arena	companion	["Lurrus of the Dream-Den"]
 companion_last_block	commander	["Teysa Karlov"]
 companion_last_block	commander_ability_notes	["Teysa Karlov's ability isn't played: once it's cast, it does nothing in the sims"]
@@ -379,6 +380,7 @@ rulebreaker_whtz_250	commander_missed	["Whtz, the Bibliophile's draw costs mana 
 rulebreaker_whtz_250	commander_names	["Whtz, the Bibliophile"]
 rulebreaker_whtz_250	commander_pips	["WU"]
 rulebreaker_whtz_250	commander_sink	3
+rulebreaker_whtz_250	commander_sink_draws	true
 rulebreaker_whtz_250	deck_rules	["Whtz, the Bibliophile: no maximum deck size"]
 selvala_parley	commander	["Selvala, Explorer Returned"]
 selvala_parley	commander_ability	{"draws": 1}
@@ -398,6 +400,7 @@ sisko_moxfield	commander_missed	["Captain Benjamin Sisko has an ability that cos
 sisko_moxfield	commander_names	["Captain Benjamin Sisko"]
 sisko_moxfield	commander_pips	["W"]
 sisko_moxfield	commander_sink	7
+sisko_moxfield	commander_sink_draws	true
 top64_finds	commander	["Zur, Eternal Schemer"]
 top64_finds	commander_ability_notes	["Zur, Eternal Schemer's ability isn't played: once it's cast, it does nothing in the sims"]
 top64_finds	commander_colors	["WUB"]

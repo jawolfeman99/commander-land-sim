@@ -181,6 +181,9 @@ numbers, so the report warns you before its advice. It warns you too about a com
 (The Ur-Dragon), makes mana the sims can't play (Kinnan), finds you cards (Captain Sisay), or gets cards into play for
 free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons).
 
+If that ability also gets you cards, as Sisko's does, the report says so beside "Cards to play": your hand runs out less
+often than the sims show.
+
 Two commanders (partners, a commander and its Background, a Doctor and companion) are cast one at a time, each when
 you can pay for it, and "commander on time" is the turn both are out. Each keeps its own ability, and what they do
 only together counts once both are out: a Background's gift to your commander (Candlekeep Sage's card, Folk Hero's

@@ -1570,29 +1570,60 @@ def mana_sink(card: Card) -> str:
     return _sink(cardtext.text_of(card))
 
 
+# Cards an ability finds in your library, and one it has you keep.
+FROM_LIBRARY = re.compile(r"\byour library\b|(?:^|[.,] )mill\b")
+TO_HAND = re.compile(r"\bput [^.]*\binto your hand\b")
+
+
+def sink_gets_cards(card: Card) -> bool:
+    """Tells whether such an ability also gets you cards to play.
+
+    It draws them, or takes or plays them from your library or graveyard:
+    Captain Benjamin Sisko casts spells from among the top five cards. Not
+    one that trades a card for a card (The Locust God).
+    """
+    return any(
+        draw_cards.gets_you_cards(draw_cards.draw_text(effect))
+        or FROM_GRAVEYARD.search(effect)
+        or (
+            FROM_LIBRARY.search(effect)
+            and (
+                FREE_SPELLS.search(effect)
+                or TO_HAND.search(effect)
+                or any(map(_into_play, cardtext.sentences(effect)))
+            )
+        )
+        for _, effect in _sinks(cardtext.text_of(card))
+    )
+
+
 def _sink_costs(text: str) -> list[int]:
     """Returns what the abilities that use up a lot of mana cost."""
     return [
         max(cardtext.cost_value(symbols), SINK_COST)
-        for symbols in _sink_symbols(text)
+        for symbols, _ in _sinks(text)
+    ]
+
+
+def _sinks(text: str) -> list[tuple[str, str]]:
+    """Returns the abilities that use up a lot of mana: (symbols, effect)."""
+    found = [
+        ("".join(MANA_SYMBOL.findall(cost)).upper(), effect)
+        for cost, effect in _paid_abilities(text)
+        # One that makes mana doesn't spend it for good.
+        if not MAKES_MANA.search(effect)
+        and not ELSEWHERE.search(f"{cost}: {effect}")
+    ]
+    return [
+        (symbols, effect)
+        for symbols, effect in found
         if "{X}" in symbols or cardtext.cost_value(symbols) >= SINK_COST
     ]
 
 
-def _sink_symbols(text: str) -> list[str]:
-    """Returns the mana each ability asks for that spends it for good."""
-    costs = [
-        cost
-        for cost, effect in _paid_abilities(text)
-        if not MAKES_MANA.search(effect)
-        and not ELSEWHERE.search(f"{cost}: {effect}")
-    ]
-    return ["".join(MANA_SYMBOL.findall(cost)).upper() for cost in costs]
-
-
 def _sink(text: str) -> str:
     """Says the same for the abilities in some rules text (see mana_sink)."""
-    if any("{X}" in symbols for symbols in _sink_symbols(text)):
+    if any("{X}" in symbols for symbols, _ in _sinks(text)):
         return "an ability that costs as much mana as you like"
     big = _sink_costs(text)
     if not big:

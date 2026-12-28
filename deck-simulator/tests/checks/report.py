@@ -760,6 +760,7 @@ def check_report() -> int:
     checks += _ramp_clash()
     checks += _out_of_cards(played)
     checks += _spare_lands()
+    checks += _refilled_hand(played)
     checks += _other_plans()
     checks += _small_shortfall()
     checks += _within_luck()
@@ -1865,6 +1866,44 @@ def _small_shortfall() -> list[tuple[str, bool]]:
             )
         )
     return checks
+
+
+def _refilled_hand(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
+    """Checks a commander that can refill an empty hand is said to.
+
+    Captain Benjamin Sisko's report said that his deck runs out of cards, and
+    not that his ability plays more of them.
+    """
+    said = "Your commander has an ability that gets you more cards"
+
+    def page(empty: float, spare: bool, **changes: Any) -> str:
+        """Returns the words of a report with this many empty hands."""
+        rows = {row["folder"]: row for row in played}
+        folder = your_deck.QUESTION.folder
+        details = rows[folder]["details"]
+        yours = details["yours"] | {"empty_t8": empty}
+        if spare:
+            yours["spare"] = {
+                "mana": 7, "by_turn": [turn / 100 for turn in range(1, 13)],
+            }  # fmt: skip
+        details = details | {"yours": yours}
+        rows[folder] = rows[folder] | {"details": details}
+        return Page(build([*rows.values()], **changes)).text
+
+    refills = {"commander_sink": 7, "commander_sink_draws": True}
+    often = "You've had 7 mana to spare for it by turn 8 in "
+    return [
+        ("a commander that refills your hand is said to, and how often",
+         said in page(0.9, True, **refills)
+         and often in page(0.9, True, **refills)),
+        ("without how often in results from before it was counted",
+         said in page(0.9, False, **refills)
+         and often not in page(0.9, False, **refills)),
+        ("not if your hand isn't empty too often",
+         said not in page(0.0, True, **refills)),
+        ("nor for one whose ability gets no cards",
+         said not in page(0.9, True, commander_sink=7)),
+    ]  # fmt: skip
 
 
 def _spare_lands() -> list[tuple[str, bool]]:

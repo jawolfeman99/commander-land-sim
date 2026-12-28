@@ -235,7 +235,8 @@ topic with something to try. It's the only advice the top of the report gives.
 **A commander that wants spare mana.** `sink_mana` in `notes.py` reads what its ability costs, and `commander_sink` in the
 profile holds it. The engine then counts the turns with that much unused (`spare` in `curve.py`'s `deck_test`, off for
 the videos), `health.compare` calls unused mana "on purpose", and `card_changes.needs_mana` keeps lands and ramp out of
-the cuts.
+the cuts. If the ability also gets you cards (`sink_gets_cards` in `notes.py`), `front_page.py` says so beside "Cards to
+play".
 
 **How a vital sign is judged or written.** `health.compare`, and nowhere else: it gives each deck's number its text,
 status and color together, and the limits beside it. The meters, the plan and the trade-offs only print what it says.

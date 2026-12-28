@@ -217,9 +217,36 @@ def _sign_words(
     )
     if seen.yours.luck:
         text += f" That's {seen.yours.luck}."
+    if (
+        seen.off
+        and seen.sign.key == "empty_t8"
+        and found.profile.get("commander_sink_draws")
+    ):
+        text += _refill_words(found)
     if seen.off and not plan.recommended(found.by_folder):
         text += f" What usually helps: {seen.fix}."
     return text
+
+
+def _refill_words(found: deck_results.DeckResults) -> str:
+    """Says that a commander's big ability refills your hand, and how often.
+
+    Captain Benjamin Sisko's plays cards from the top of your library, so a
+    deck with him runs out less often than the sims show.
+    """
+    text = (
+        " Your commander has an ability that gets you more cards, which the "
+        "sims don't play, so you run out less often than this."
+    )
+    details = your_deck.QUESTION.details_in(found.by_folder)
+    if not details or "spare" not in details["yours"]:
+        return text
+    yours = details["yours"]
+    return text + (
+        f" You've had {yours['spare']['mana']} mana to spare for it by turn "
+        f"{health.SPARE_TURN} in {health.spare_chance(yours):.0%} of games, "
+        f"and by turn {LATER} in {health.spare_chance(yours, LATER):.0%}."
+    )
 
 
 def _spare_words(found: deck_results.DeckResults) -> str:

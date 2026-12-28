@@ -629,6 +629,27 @@ SINK_CASES = {
 }
 
 
+# Whether such an ability also gets you cards to play.
+SINK_CARD_CASES = {
+    # Captain Benjamin Sisko, whose report said that he runs out of cards.
+    "{2}{W}{U}{B}{R}{G}, {T}: Exile the top five cards of your library. You "
+    "may cast any number of spells with mana value less than or equal to the "
+    "number of Officers you control from among those cards without paying "
+    "their mana costs.": True,
+    "{3}: Draw a card.": True,
+    "{3}: Search your library for a Sliver card, reveal that card, put it "
+    "into your hand, then shuffle.": True,
+    "{4}{B}: Return target creature card from your graveyard to the "
+    "battlefield.": True,
+    "{2}{U}{R}: Draw a card, then discard a card.": False,
+    "{4}: Return target creature you control to its owner's hand.": False,
+    "{4}: Exile the top card of each opponent's library. You may play one of "
+    "those cards without paying its mana cost.": False,
+    # Too cheap to need spare mana, so it isn't what the sims leave out here.
+    "{1}: Draw a card.\n{5}: You gain 5 life.": False,
+}
+
+
 def _check_sinks(results: support.Results) -> int:
     """Checks which abilities count as somewhere to spend mana.
 
@@ -666,7 +687,13 @@ def _check_sinks(results: support.Results) -> int:
         )
         if (got_mana := notes.sink_mana(card)) != mana:
             results.fail(f"{text!r}: {got_mana} mana to have, not {mana}")
-    return len(SINK_CASES)
+    for text, gets_cards in SINK_CARD_CASES.items():
+        card = support.made_up_card(
+            "Sink", "Legendary Creature \u2014 Elf", 4, text
+        )
+        if notes.sink_gets_cards(card) != gets_cards:
+            results.fail(f"{text!r}: gets you cards should be {gets_cards}")
+    return len(SINK_CASES) + len(SINK_CARD_CASES)
 
 
 # Made-up commander pairs and what they do: (first, second, the ability
