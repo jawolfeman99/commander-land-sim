@@ -113,7 +113,7 @@ EXAMPLES: dict[AddKind, dict[str, list[str]]] = {
 }
 
 
-def _spell_part(cost: int) -> health.Part:
+def spell_part(cost: int) -> health.Part:
     """Returns which part of the deck a spell of this cost is."""
     return "big" if cost >= PRICEY else cost
 
@@ -126,8 +126,8 @@ ADD_PARTS: dict[AddKind, health.Part] = {
     "growth": "ramp",
     "draw2": "draw",
     "engine": "draw",
-    "spell": _spell_part(SPELL_COSTS["spell"]),
-    "big": _spell_part(SPELL_COSTS["big"]),
+    "spell": spell_part(SPELL_COSTS["spell"]),
+    "big": spell_part(SPELL_COSTS["big"]),
 }
 
 
@@ -140,7 +140,7 @@ def moves(steps: list[Step]) -> collections.Counter[health.Part]:
         if cut["what"] == "ramp":
             gone = "ramp"
         elif cut["what"] == "spell":
-            gone = _spell_part(cut["cost"])
+            gone = spell_part(cut["cost"])
         moved[gone] -= step["count"]
         moved[ADD_PARTS[step["add"]]] += step["count"]
     return moved

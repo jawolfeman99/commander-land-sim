@@ -304,12 +304,19 @@ def cuts_ramp(rows: sim_rows.Rows) -> str:
     )
 
 
-def other_way(rows: sim_rows.Rows, asked: health.Moves) -> str:
+# What most advice outside the plan goes by.
+BY_MANA = "the mana you spend"
+
+
+def other_way(
+    rows: sim_rows.Rows, asked: health.Moves, goes_by: str = BY_MANA
+) -> str:
     """Says why the plan or a vital sign goes against some advice, or "".
 
     Args:
         rows: Each sim's row; without the plan's, there's nothing to say.
-        asked: What the advice, which goes by the mana you spend, changes.
+        asked: What the advice changes.
+        goes_by: What the advice goes by, in words.
     """
     details = QUESTION.details_in(rows)
     if not details:
@@ -320,8 +327,8 @@ def other_way(rows: sim_rows.Rows, asked: health.Moves) -> str:
         # two for lands.
         return (
             f" The plan {change} instead: it goes by your vital signs, and "
-            "this by the mana you spend. Make one change or the other, then "
-            "check the deck again."
+            f"this by {goes_by}. Make one change or the other, then check the "
+            "deck again."
         )
     best = recommended(rows)
     # Tiamat's deck was told to try 41 lands instead of 38, and that a plan
@@ -333,8 +340,8 @@ def other_way(rows: sim_rows.Rows, asked: health.Moves) -> str:
         if change:
             return (
                 f" Some of the other changes listed under the plan {change} "
-                "instead: they go by your vital signs, and this by the mana "
-                "you spend."
+                "instead: they go by your vital signs, and this by "
+                f"{goes_by}."
             )
     signs = health.compare(
         [details["yours"]], details["standard"], planned(rows)
@@ -344,8 +351,8 @@ def other_way(rows: sim_rows.Rows, asked: health.Moves) -> str:
             if remedy.undone_by(asked):
                 return (
                     f" {seen.sign.name}, one of your vital signs, usually "
-                    f"asks for {remedy.words} instead: this goes by the mana "
-                    "you spend. Make one change, then check the deck again."
+                    f"asks for {remedy.words} instead: this goes by "
+                    f"{goes_by}. Make one change, then check the deck again."
                 )
     return ""
 

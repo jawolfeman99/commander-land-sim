@@ -263,6 +263,16 @@ def roomiest(
     return best if room(best) >= ROOM else None
 
 
+def spare_mana_note(found: deck_results.DeckResults) -> list[str]:
+    """Warns that a commander with a use for spare mana needs less to cast."""
+    if not found.profile.get("commander_sink"):
+        return []
+    return [
+        "<p>Your commander can use spare mana too, which the sims don't play, "
+        "so you may want fewer bigger spells than this suggests.</p>"
+    ]
+
+
 def section(found: deck_results.DeckResults) -> list[str]:
     """Returns "Room to play with": what each way to push the deck costs."""
     details = QUESTION.details_in(found.by_folder)
@@ -284,12 +294,7 @@ def section(found: deck_results.DeckResults) -> list[str]:
             f"That stays green up to {room.show(room.green_to)}, so you can "
             f"afford {room.sign.afford}.</p>"
         )
-    if found.profile.get("commander_sink"):
-        parts.append(
-            "<p>Your commander can use spare mana too, which the sims "
-            "don't play, so you may want fewer bigger spells than this "
-            "suggests.</p>"
-        )
+    parts += spare_mana_note(found)
     parts.append('<ul class="ways">')
     for trade in details["ways"]:
         better, worse = trade_words(yours, trade["result"], benchmark)
