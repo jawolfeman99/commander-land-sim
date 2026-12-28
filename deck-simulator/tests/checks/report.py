@@ -276,6 +276,10 @@ def _chart_marks() -> list[tuple[str, bool]]:
         Page(charts.meter("Sign", zones, yours, 0.5, one_place))
         for yours in (0.5, 2.5, 99.0, -99.0)
     ]
+    # Turns 1.94 and 1.92 both read 1.9 (Captain Benjamin Sisko's commander).
+    level = Page(charts.meter("Sign", zones, 1.94, 1.92, one_place))
+    [dot] = [v["cx"] for tag, v in level.tags if tag == "circle"]
+    ticks = [v["x1"] for tag, v in level.tags if tag == "line"]
     dots = [
         float(values["cx"])
         for meter in meters
@@ -311,6 +315,7 @@ def _chart_marks() -> list[tuple[str, bool]]:
         )
     )
     return [
+        (f"numbers that read the same are level: {dot}, {ticks}", dot in ticks),
         (
             "bars: only your deck's is highlighted",
             (bars.count("path", "s1"), bars.count("path", "muted")) == (1, 2),

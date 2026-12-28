@@ -472,6 +472,9 @@ def meter(
         ),
     ]
     bench_x, your_x = x_of(benchmark), x_of(yours)
+    # Turns 1.94 and 1.92 both read 1.9, so they're in the same place.
+    if fmt(yours) == fmt(benchmark):
+        your_x = bench_x
     parts.append(
         f'<line class="axis" x1="{bench_x:.1f}" x2="{bench_x:.1f}" '
         f'y1="{track_y - 4}" y2="{track_y + track_h + 4}">'
