@@ -874,7 +874,7 @@ def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     return [
         (f"problem boxes: {over.problems}", not over.problems),
         ("an illegal deck is said first",
-         -1 < over.text.find(red) < over.text.find("vital signs are")),
+         -1 < over.text.find(red) < over.text.find("Next step")),
         ("with what's wrong and the fix",
          f"101 cards {ODD} Cut 1 card." in over.text),
         ("a list to check has its own box",
@@ -884,7 +884,7 @@ def _problem_boxes(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
          and "1 not found" in over.text),
         ("the plan starts with the cut",
          "First, cut 1 card" in over.text
-         and "The changes below swap" in over.text),
+         and "The change below swaps" in over.text),
         ("or with what to add", "First, add 3 cards" in short.text),
         ("a legal deck has neither box, and says it's legal",
          red not in fine.text and amber not in fine.text
@@ -1113,13 +1113,17 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         "3 of your 10 spells do more than the sims count. Most often: "
         "\u201cmakes Treasure\u201d (2 of them)."
     )
-    first = many.index("Your deck\u2019s health")
     return [
-        ("it's in the short answer", said in many[:first]),
         (
-            f"and by the plan and the mana budget: {many.count(said)} in all",
-            many.count(said) == 3
-            and "This plan may be off for your deck" in many,
+            "it's said before the advice",
+            -1
+            < many.find("The sims can't play all your deck does")
+            < many.find(said)
+            < many.find("What to do next"),
+        ),
+        (
+            f"and by the mana budget: {many.count(said)} in all",
+            many.count(said) == 2,
         ),
         ("a deck with few of them has no warning", "spells do" not in few),
         (
@@ -1131,29 +1135,24 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
 
 
 def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
-    """Checks the plan's warning about what the sims miss of a commander."""
+    """Checks the warning about what the sims miss of a commander."""
     rows = plan_rows(played, 0.5)
     note = f"{ODD} Name has an ability that costs 7 mana"
     warned = build(
         rows, commander_missed=[note], commander_ability_notes=[note]
     )
     page = Page(warned)
-    title = "This plan may be off for your commander"
+    title = "The sims can't play all your commander does"
     big = "you may want fewer bigger spells"
     better = "you're better off than this shows"
-    no_plan = plan_rows(played, 100.0)
     return [
         ("no warning for a commander the sims play", title not in build(rows)),
         (f"a warning when they miss some of it: {page.problems}",
          title in page.text and not page.problems),
         ("it says why", note in page.text and note not in warned),
         ("it comes before the plan's steps",
-         warned.index(title) < warned.index('<ol class="plan">')),
-        ("the short answer and the ramp section say it too",
-         "It may be off, though" in page.text
-         and "This may be off too" in page.text),
-        ("no warning without a plan",
-         title not in build(no_plan, commander_missed=[note])),
+         page.text.index(title) < page.text.index("You gain:")),
+        ("the ramp section says it too", "This may be off too" in page.text),
         ("a commander that uses spare mana wants fewer big spells",
          big in build(rows, commander_sink=7) and big not in warned),
         ("and is better off than its mana budget shows",
@@ -1304,7 +1303,7 @@ def _same_tables(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         )
         for row in played
     }
-    [plan] = tables(report.split('id="plan"')[1].split("<h2")[0])
+    [plan] = tables(report.split('<h2 id="plan"')[1].split("<h2")[0])
     return [
         *(
             (
@@ -1374,25 +1373,24 @@ def _answer_box(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     """
     keys = [sign.key for sign in health.SIGNS]
     checks = []
-    for off, css, says in (
-        (0, "good", "all 5 vital signs are healthy"),
-        (1, "look", "4 of 5 vital signs are healthy"),
-        (2, "look", "3 of 5 vital signs are healthy"),
-        (3, "work", "2 of 5 vital signs are healthy"),
-        (4, "work", "1 of 5 vital signs is healthy"),
-        (5, "work", "0 of 5 vital signs are healthy"),
-    ):
+    for off, css in enumerate(("good", "look", "look", "work", "work", "work")):
+        bad = [sign.bad for sign in health.SIGNS[:off]]
+        says = (
+            f"Your deck {health.SIGNS[off].good}, but "
+            if 0 < off < len(keys)
+            else "Your deck "
+        ) + (wording.join_words(bad) or "runs smoothly")
         page = build([_with_off(played, *keys[:off])["your-deck"]])
         box = page.partition('<div class="answer ')[2].partition("</div>")[0]
         checks.append(
             (
                 f"{off} need work: {box[:80]}",
-                box.startswith(f'{css}"') and says in box,
+                box.startswith(f'{css}"') and f"{html.escape(says)}." in box,
             )
         )
     # The vital signs leave colors out: Karn, Gilded Guardian's report said
     # what's left is a matter of taste, and then to change the lands.
-    for off, says in ((0, "healthy,</strong> but"), (1, "need work too")):
+    for off, says in ((0, "runs smoothly"), (1, health.SIGNS[0].bad)):
         rows = _with_off(played, *keys[:off])
         rows["colors"] = _short_of_colors(rows["colors"])
         page = build([rows["your-deck"], rows["colors"]])
@@ -1402,7 +1400,8 @@ def _answer_box(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
                 f"{off} off and colors to fix: {box[:120]}",
                 box.startswith('look"')
                 and says in box
-                and "play more lands that make two" in box,
+                and "Its lands don't make your colors well enough." in box
+                and "Play more lands that make two" in box,
             )
         )
     return checks
@@ -2200,7 +2199,7 @@ def _new_question(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
     return [
         (
             "a new question has a section, with its verdict and chart",
-            "<h2>A new heading</h2>" in report
+            "<h2>A new heading</h2></summary>" in report
             and 'id="verdict-new-one"' in report
             and "<p>A new chart</p>" in report,
         ),
@@ -2224,8 +2223,7 @@ def _new_question(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             "the pages' own orders only name questions there are",
             questions.QUESTIONS.keys() >= set(result_pages.SHOWN_FIRST)
             and {each.folder for each in real if each.about}
-            >= set(html_report.FINDINGS)
-            and {each.heading for each in real} >= set(html_report.HEADINGS),
+            >= set(html_report.FINDINGS),
         ),
         (
             "what your lands cost you is in the section on lands",
@@ -2262,6 +2260,17 @@ def _played_page(
         )
     ] + [
         (f"a meter for each vital sign: {meters}", meters == len(health.SIGNS)),
+        (
+            "the page goes from the answer to why, what to do and the details",
+            re.findall("<h2[^>]*>([^<]*)</h2>\n", source)
+            == ["Why", "What to do next", "The details"],
+        ),
+        (
+            "every detail is folded up",
+            page.count("details", "topic")
+            == source.count("<summary><h2>")
+            == source.count("<h2") - 3,
+        ),
         (
             "each vital sign says what its number counts",
             all(

@@ -141,6 +141,11 @@ class Question(Generic[D]):
     hand_name: Callable[[D], str] | None = None
     needs: Callable[[classify.Profile], str] | None = None
 
+    @property
+    def anchor(self) -> str:
+        """The id of its verdict's box in the report, to link to."""
+        return f"verdict-{self.folder}"
+
     def cannot_run(self, deck: classify.Profile) -> str:
         """Says why this question can't be asked of a deck, or ""."""
         lands, spells = deck["lands"], deck["cards"] - deck["lands"]

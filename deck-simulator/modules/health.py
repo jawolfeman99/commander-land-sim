@@ -104,7 +104,7 @@ class Remedy(NamedTuple):
 
 
 # What helps a sign when the plan does the opposite of all that usually does.
-SEE_PLAN = "the change under What to change, which the sims played"
+SEE_PLAN = "the change under What to do next, which the sims played"
 
 
 def _either(remedies: Sequence[Remedy]) -> str:
@@ -133,6 +133,8 @@ class Sign:
             If it's off already, there's no room after all.
         better: What it means for the number to go down, in a few words.
         worse: What it means for the number to go up.
+        good: What a deck that's healthy here does: "has enough lands".
+        bad: What one that isn't does: "gets stuck on two lands".
         remedies: What usually helps when it's off.
     """
 
@@ -147,6 +149,8 @@ class Sign:
     strains: SignKey | None
     better: str
     worse: str
+    good: str
+    bad: str
     percent: bool
     unit: str
     remedies: tuple[Remedy, ...]
@@ -175,6 +179,8 @@ SIGNS = [
         strains=None,
         better="fewer early turns with nothing cast",
         worse="more early turns with nothing cast",
+        good="starts on time",
+        bad="starts slowly",
         percent=True,
         unit="",
         remedies=(
@@ -194,6 +200,8 @@ SIGNS = [
         strains=None,
         better="you're stuck on 2 lands less often",
         worse="you're stuck on 2 lands more often",
+        good="has enough lands",
+        bad="gets stuck on 2 lands",
         percent=True,
         unit="",
         remedies=(
@@ -214,6 +222,8 @@ SIGNS = [
         strains=None,
         better="your commander comes down sooner",
         worse="your commander comes down later",
+        good="casts your commander on time",
+        bad="casts your commander late",
         percent=False,
         unit="turn",
         remedies=(
@@ -238,6 +248,8 @@ SIGNS = [
         strains="wasted_t1_t8",
         better="your hand runs out less often",
         worse="your hand runs out more often",
+        good="keeps cards in your hand",
+        bad="runs out of cards",
         percent=True,
         unit="",
         remedies=(
@@ -263,6 +275,8 @@ SIGNS = [
         strains=None,
         better="less mana left unused",
         worse="more mana left unused",
+        good="puts its mana to use",
+        bad="leaves mana unused",
         percent=False,
         unit="mana",
         remedies=(
@@ -427,6 +441,11 @@ class Comparison:
     def off(self) -> bool:
         """Whether your deck isn't healthy here."""
         return self.yours.status in (WATCH, WORK)
+
+    @property
+    def healthy(self) -> bool:
+        """Whether your deck is healthy here (not just off on purpose)."""
+        return self.yours.status == HEALTHY
 
     def show(self, value: float) -> str:
         """Formats another number to go beside these, such as a limit."""

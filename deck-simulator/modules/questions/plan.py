@@ -21,7 +21,6 @@ import itertools
 from typing import TypedDict
 
 from modules import (
-    advice,
     card_changes,
     classify,
     deck_results,
@@ -35,7 +34,7 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import colors
+from modules.questions import colors, trade_offs
 
 # Each change is tried with this many cards, and two changes of PAIR cards
 # each together. The answer lists this many plans, and calls one worth making
@@ -361,69 +360,75 @@ def other_way(
 
 
 def section(found: deck_results.DeckResults) -> list[str]:
-    """Returns "What to change": the tested plan, step by step."""
+    """Returns the tested plan, step by step, or why there isn't one."""
     details = QUESTION.details_in(found.by_folder)
     if not details:
         return []
-    yours, benchmark = details["yours"], details["standard"]
     best = recommended(found.by_folder)
-    parts = [
-        '<h2 id="plan">What to change</h2>',
-        *_size_first(found.checked, best is not None),
-    ]
     if not details["tried"]:
         return [
-            *parts,
             "<p>The sims couldn't try any changes on this deck, so there's "
-            "no plan. The health section above says what usually helps each "
-            "vital sign.</p>",
+            "no plan. The bars above say what usually helps.</p>"
         ]
     if best is None:
-        return [*parts, _no_plan(details, found)]
-    parts += [
-        "<p>The sims tried "
-        f"{details['tried']} small changes to your deck (up to "
-        f"{details['most_cards']} cards each) and played every one. This one "
-        "brought your vital signs closest to healthy:</p>",
-        *_warning(found),
+        return [_no_plan(details, found)]
+    yours, benchmark = details["yours"], details["standard"]
+    better, worse = trade_offs.trade_words(yours, best["result"], benchmark)
+    gains, costs = (
+        html.escape("; ".join(words) or "nothing much")
+        for words in (better, worse)
+    )
+    return [
         '<ol class="plan">',
         *(
             f"<li>{html.escape(_step_words(steps, found))}</li>"
             for steps in _merged(best["steps"])
         ),
         "</ol>",
+        f"<p><strong>You gain:</strong> {gains}.<br>"
+        f"<strong>You give up:</strong> {costs}.</p>",
         '<p class="note">The sims see a card\u2019s cost and kind, not what '
         "it does in your games, so pick the cards to cut yourself: keep "
-        "the ones your deck is built around. Make the change, then check "
-        "the deck again.</p>",
-        "<h3>What the plan does</h3>",
+        "the ones your deck is built around.</p>",
+        *_numbers(details, best),
     ]
+
+
+def _numbers(details: Details, best: Plan) -> list[str]:
+    """Returns the plan's numbers, and the plans about as good, folded up."""
     decks = [
-        ("Your deck now", yours),
+        ("Your deck now", details["yours"]),
         ("With the plan", best["result"]),
-        ("Benchmark deck", benchmark),
+        ("Benchmark deck", details["standard"]),
     ]
-    parts.append(page_shell.sim_table(sim_tables.signs(decks, benchmark)))
+    parts = [
+        '<details class="numbers"><summary>Show the numbers, and other '
+        "changes that work</summary>",
+        f"<p>The sims tried {details['tried']} small changes to your deck (up "
+        f"to {details['most_cards']} cards each) and played every one. This "
+        "one brought your vital signs closest to healthy.</p>",
+        page_shell.sim_table(sim_tables.signs(decks, details["standard"])),
+    ]
     if others := as_good(details, best):
-        parts += [
-            '<p class="note">Other changes that work about as well: '
+        parts.append(
+            "<p>Other changes that work about as well: "
             + "; ".join(
                 html.escape(card_changes.short_steps(p["steps"]))
                 for p in others
             )
             + ".</p>"
-        ]
-    return parts
+        )
+    return [*parts, "</details>"]
 
 
-def _size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
+def size_first(checked: rule_check.RuleCheck, has_plan: bool) -> list[str]:
     """Returns the step before the plan: get the deck to 100 cards."""
     if not checked.extra:
         return []
     cards = wording.plural(abs(checked.extra), "card")
     step = f"cut {cards}" if checked.extra > 0 else f"add {cards}"
     swaps = (
-        " The changes below swap one card for another, so they won't fix that."
+        " The change below swaps one card for another, so they won't fix that."
         if has_plan
         else ""
     )
@@ -439,7 +444,7 @@ def _no_plan(details: Details, found: deck_results.DeckResults) -> str:
     if not any(seen.off for seen in signs):
         nothing = "Nothing else" if found.checked.extra else "Nothing"
         if colors.to_fix(found.by_folder):
-            nothing += " but your colors (see Your colors below)"
+            nothing += " but your colors (see Your colors, under The details)"
         return (
             f"<p>{nothing}: every vital sign is healthy. Of "
             f"{details['tried']} small changes the sims tried, none "
@@ -450,29 +455,8 @@ def _no_plan(details: Details, found: deck_results.DeckResults) -> str:
         f"{details['most_cards']} cards, and none helped enough to "
         "recommend. What's off may come from cards the sims can't see "
         '(see <a href="#checks">Card checks</a>), or need a bigger '
-        "rebuild. The health section above says what usually helps "
-        "each vital sign.</p>"
+        "rebuild. The bars above say what usually helps.</p>"
     )
-
-
-def _warning(found: deck_results.DeckResults) -> list[str]:
-    """Returns the box saying the plan may be off, and why, or nothing."""
-    why = [f"{missed}." for missed in found.missed]
-    if found.undersold:
-        why.append(found.undersold)
-    if not why:
-        return []
-    whose = "deck" if found.undersold else "commander"
-    return [
-        page_shell.finding(
-            {
-                "status": advice.LOOK,
-                "title": f"This plan may be off for your {whose}",
-                "text": " ".join(why) + " Weigh the plan against how your "
-                "games really go.",
-            }
-        )
-    ]
 
 
 def _merged(steps: list[card_changes.Step]) -> list[list[card_changes.Step]]:

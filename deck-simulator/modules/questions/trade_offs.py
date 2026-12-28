@@ -287,7 +287,6 @@ def section(found: deck_results.DeckResults) -> list[str]:
         return []
     yours, benchmark = details["yours"], details["standard"]
     parts = [
-        '<h2 id="room">Room to play with</h2>',
         "<p>Yellow isn't wrong if you choose it: your deck gives up a little "
         "there, and you may like what it gets. To show the trade, the sims "
         "swapped a few of your cards each way and played every version on "
@@ -316,13 +315,13 @@ def section(found: deck_results.DeckResults) -> list[str]:
             f"<strong>Better:</strong> {gains}.<br>"
             f"<strong>Worse:</strong> {costs}.</li>"
         )
-    return [
-        *parts,
+    parts += [
         "</ul>",
         page_shell.sim_table(_signs_table(details)),
         '<p class="note">The sims can\'t tell how strong a card is, only what '
         "it costs, so which cards to swap is up to you.</p>",
     ]
+    return [page_shell.topic("Room to play with", parts, "room")]
 
 
 QUESTION = question.Question(

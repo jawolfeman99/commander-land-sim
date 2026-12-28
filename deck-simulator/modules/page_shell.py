@@ -111,6 +111,16 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   td.num { white-space: normal; }
 }
 details { margin: 0.8rem 0; }
+.step { border-left: 4px solid var(--try); font-size: 1.1rem;
+  font-weight: 650; padding: 0.2rem 0.9rem; }
+.group { color: var(--text-2); font-weight: 600; margin: 1.6rem 0 0; }
+details.topic { border-bottom: 1px solid var(--line); margin: 0;
+  padding: 0.5rem 0; }
+details.topic > div { scroll-margin-top: 4rem; }
+details.topic > summary h2 { border: 0; display: inline; font-size: 1.05rem;
+  margin: 0; padding: 0; }
+details.topic[open] > summary { margin-bottom: 0.8rem; }
+details.topic[open] > summary h2 { font-size: 1.35rem; }
 details.numbers { font-size: 0.9rem; margin-top: 0; }
 summary { cursor: pointer; font-weight: 600; }
 details.numbers summary { color: var(--text-2); font-weight: 500; }
@@ -182,6 +192,23 @@ def box(css: str, badge: str, title: str, body: str, anchor: str = "") -> str:
     return (
         f'<div class="finding {css}"{id_}>'
         f'<span class="badge">{badge}</span>{name}{body}</div>'
+    )
+
+
+def topic(title: str, body: Iterable[str], anchor: str = "") -> str:
+    """Returns a part of a page that's folded up under its heading.
+
+    Args:
+        title: The heading.
+        body: What's under it, as HTML.
+        anchor: Its id, to link to it, or "".
+    """
+    # A link opens a folded part only if it leads to something inside it.
+    id_ = f' id="{anchor}"' if anchor else ""
+    lines = "\n".join(body)
+    return (
+        f'<details class="topic"><summary><h2>{html.escape(title)}</h2>'
+        f"</summary>\n<div{id_}>\n{lines}\n</div>\n</details>"
     )
 
 

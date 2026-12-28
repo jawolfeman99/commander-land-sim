@@ -1,18 +1,17 @@
 """Writes analyze.py's report as one web page, to open in any browser.
 
-The page is written for someone new to Commander. It opens with a short
-answer, the deck's five vital signs (modules/health.py) next to the
-benchmark deck, and a plan of card changes the sims tested; then what the
-sims can't judge, a one-line finding per topic, each question the sims
-answer with a chart and a verdict in plain words, and a glossary. It links
-to the rest of the folder: the decklist and every sim's numbers
-(modules/result_pages.py). It's a single file with no scripts and nothing
-fetched from the web, so it opens offline and can be sent to a friend; the
-charts (modules/charts.py) are drawn into it.
+The page is written for someone new to Commander. It opens with the answer
+(modules/front_page.py): how the deck is, why, and the one thing to do next.
+Everything behind that is folded up under "The details": what's in the deck,
+each question the sims answer with a chart and a verdict in plain words, what
+the sims can't judge, and a glossary. It links to the rest of the folder: the
+decklist and every sim's numbers (modules/result_pages.py). It's a single file
+with no scripts and nothing fetched from the web, so it opens offline and can
+be sent to a friend; the charts (modules/charts.py) are drawn into it.
 
 A question's own part of the page is drawn in its file (questions/). This
-module puts the parts together: the top of the page by hand, then a section
-for every question with a heading.
+module puts the parts together, with a section for every question that has a
+heading.
 
 Typical use:
 
@@ -31,8 +30,8 @@ from modules import (
     deck_results,
     deckfile,
     draw_needs,
+    front_page,
     hands,
-    health,
     legality,
     page_shell,
     partners,
@@ -45,19 +44,10 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import colors, plan, trade_offs, your_deck
+from modules.questions import plan, trade_offs, your_deck
 
-# The page's own order for its sections and for "Findings by topic". A new
-# question's heading and finding come after these, in the order the sims run.
-HEADINGS = [
-    "How your games go",
-    "Lands",
-    "Your colors",
-    "Your commander",
-    "One-card swaps",
-    "Your curve",
-    "Ramp and card draw",
-]
+# The page's own order for "Findings by topic". A new question's finding comes
+# after these, in the order the sims run.
 FINDINGS = [
     "land-sweep",
     "colors",
@@ -68,13 +58,6 @@ FINDINGS = [
     "bonus-01",
     "tapped",
 ]
-# A vital sign's status, as the page's CSS class for its color.
-SIGN_CLASS = {
-    health.HEALTHY: "good",
-    health.WATCH: "look",
-    health.WORK: "work",
-    health.ON_PURPOSE: "try",
-}
 GLOSSARY = [
     (
         "Goldfish game",
@@ -182,7 +165,6 @@ def build(found: deck_results.DeckResults) -> str:
     Returns:
         The whole page as HTML.
     """
-    rows = found.by_folder
     commander = " and ".join(found.profile.get("commander_names", []))
     parts = [
         f"<h1>Deck check{': ' + html.escape(commander) if commander else ''}"
@@ -194,25 +176,8 @@ def build(found: deck_results.DeckResults) -> str:
         ),
         *_deck_line(found),
         *_problem_boxes(found.checked),
-        *_short_answer(found),
-        *_intro(rows),
-    ]
-    if rows:
-        parts += [
-            *_health_section(found),
-            *plan.section(found),
-            *trade_offs.section(found),
-            *your_deck.budget_section(found),
-            *_limits_box(),
-            *your_deck.benchmark_box(found),
-            *_findings(rows),
-        ]
-    parts += [
-        *_card_checks(found),
-        *_deck_section(found),
-        *_question_sections(found),
-        *hands.section(questions.QUESTIONS.values(), rows),
-        *_glossary(),
+        *(front_page.sections(found) or _not_played(found)),
+        *_details(found),
     ]
     return page_shell.page(
         f"Deck check: {commander or found.short_name}", parts
@@ -310,212 +275,25 @@ def _deck_line(found: deck_results.DeckResults) -> list[str]:
     ]
 
 
-def _intro(rows: sim_rows.Rows) -> list[str]:
-    """Returns the "How to read this report" box, for the sections there are."""
-    glossary = (
-        "<p>Words you might not know are in the "
-        '<a href="#glossary">glossary</a> at the end.</p></div>'
-    )
-    if not any(row["details"] for row in rows.values()):
-        return [
-            '<div class="intro"><p><strong>How to read this report.</strong> '
-            "No sims were played for this deck, so there are no charts: just "
-            "what's in it, and how each card was sorted.</p>" + glossary
-        ]
-    contents = []
-    if your_deck.vital_signs(rows):
-        contents.append(
-            '<li><a href="#health">Your deck\u2019s health</a>: five vital '
-            "signs, each checked against a plain, balanced deck.</li>"
-        )
-    if plan.QUESTION.details_in(rows):
-        contents.append(
-            '<li><a href="#plan">What to change</a>: the few card changes '
-            "that improve them most, tested by playing the changed deck.</li>"
-        )
-    if trade_offs.QUESTION.details_in(rows):
-        contents.append(
-            '<li><a href="#room">Room to play with</a>: what you\'d gain and '
-            "give up with bigger spells, cheaper ones or more lands.</li>"
-        )
-    if your_deck.QUESTION.details_in(rows):
-        contents.append(
-            '<li><a href="#budget">Fast or big?</a>: whether your deck runs '
-            "out of cards or out of mana, and why.</li>"
-        )
-    contents.append(
-        "<li>Everything after that is the detail behind them, topic by "
-        "topic, with charts.</li>"
-        if contents
-        else "<li>What each sim found, topic by topic.</li>"
-    )
-    games = next((row["games"] for row in rows.values() if row["games"]), None)
-    played = f"{games:,} times" if isinstance(games, int) else "many times"
-    return [
-        '<div class="intro"><p><strong>How to read this report.</strong> '
-        f"The sims played your deck {played} on its own, with no opponents "
-        "(a goldfish game), shuffled fresh each time. That can't tell "
-        "whether your deck wins, but it can tell whether it runs smoothly: "
-        "whether you have lands, spells and cards to play when you need "
-        "them. Read it top down:</p><ul>"
-        + "".join(contents)
-        + "</ul>"
-        + glossary
-    ]
-
-
-def _short_answer(found: deck_results.DeckResults) -> list[str]:
-    """Returns the one-paragraph answer at the top of the page."""
-    signs = your_deck.vital_signs(found.by_folder).values()
-    if not signs:
-        return []
-    work, look = (
-        [seen.sign.name.lower() for seen in signs if seen.yours.status == off]
-        for off in (health.WORK, health.WATCH)
-    )
-    healthy = len(signs) - len(work) - len(look)
-    fix_colors = colors.to_fix(found.by_folder)
-    if not work and not look and fix_colors:
-        css = "look"
+def _not_played(found: deck_results.DeckResults) -> list[str]:
+    """Says what the page has instead, for a deck that wasn't played whole."""
+    if any(row["details"] for row in found.by_folder.values()):
         text = (
-            f"<strong>All {len(signs)} vital signs are healthy,</strong> but "
-            f"they leave out your colors, which need work: {fix_colors}."
-        )
-    elif not work and not look:
-        css = "good"
-        text = (
-            f"<strong>Your deck runs smoothly:</strong> all {len(signs)} "
-            "vital signs are healthy. From here, changes are about your own "
-            "taste and plan for the game, which these sims can't judge."
+            "Your whole deck wasn't played, so there's no overall answer: "
+            "just what each sim you picked found."
         )
     else:
-        # One sign that needs work doesn't make a healthy deck a bad one: its
-        # own meter is red, and the box says which it is.
-        css = "work" if len(work) >= max(healthy, 1) else "look"
         text = (
-            f"<strong>{healthy} of {len(signs)} vital signs "
-            f"{'is' if healthy == 1 else 'are'} healthy.</strong>"
+            "No sims were played for this deck, so there are no charts: just "
+            "what's in it, and how each card was sorted."
         )
-        if work:
-            text += (
-                f" {wording.join_words(work).capitalize()} "
-                f"{'needs' if len(work) == 1 else 'need'} work."
-            )
-        if look:
-            text += f" {wording.join_words(look).capitalize()} could be better."
-        best = plan.recommended(found.by_folder)
-        if best:
-            text += (
-                f" The plan below changes {best['cards']} cards, and we "
-                "played it to check that it helps."
-            )
-            if found.missed:
-                text += f" It may be off, though: {deck_results.INEXACT}."
-        if fix_colors:
-            text += (
-                " The vital signs leave out your colors, which need work "
-                f"too: {fix_colors}."
-            )
-    if found.undersold:
-        text += (
-            "<p><strong>Your deck is faster than this report "
-            f"shows.</strong> {html.escape(found.undersold)} "
-            '<a href="#checks">Card checks</a> lists them.</p>'
-        )
-    return [f'<div class="answer {css}">{text}</div>']
+    return [f'<div class="intro"><p>{text}</p></div>']
 
 
-def _health_section(found: deck_results.DeckResults) -> list[str]:
-    """Returns "Your deck's health": each vital sign with its meter."""
-    rows = found.by_folder
-    signs = your_deck.vital_signs(rows).values()
-    if not signs:
-        return []
-    whole = your_deck.QUESTION.details_in(rows)
-    # For two commanders, its commander's turn is the turn both are out.
-    pair = classify.is_pair(found.profile)
-    # The box that says what the benchmark deck is needs your-deck's row.
-    deck = (
-        '<a href="#benchmark">benchmark deck</a>' if whole else "benchmark deck"
-    )
+def _limits_section() -> list[str]:
+    """Returns the part on what these sims can't judge."""
     parts = [
-        '<h2 id="health">Your deck\u2019s health</h2>',
-        '<p class="note">Five things that go wrong in real games. Each '
-        f"meter shows your deck (the dot) next to the {deck} (the tick) with "
-        "your "
-        "commander, on the same shuffles. Lower is better on every one. "
-        "Green is healthy, yellow worth a look, red needs work.</p>",
-        '<p class="note">Where the colors change is set by how much worse '
-        "than the benchmark deck you are, and by how far a few card changes "
-        "move each number. That's a judgment, not a rule of the game: a "
-        "little yellow is fine if you like what you get for it"
-        + (
-            ' (see <a href="#room">Room to play with</a>)'
-            if trade_offs.QUESTION.details_in(rows)
-            else ""
-        )
-        + ".</p>",
-    ]
-    for seen in signs:
-        text = _sign_words(seen, pair)
-        if seen.sign.key == "empty_t8" and whole:
-            text += ' <a href="#budget">Why?</a>'
-        label = seen.yours.label
-        parts.append(
-            page_shell.box(
-                f"sign {SIGN_CLASS[seen.yours.status]}",
-                f"{label.icon} {label.word}",
-                seen.sign.name,
-                f"<p>{text}</p>\n{_sign_meter(seen)}\n",
-            )
-        )
-    return parts
-
-
-def _sign_words(seen: health.Comparison, pair: bool) -> str:
-    """Says how your deck does on a vital sign, and what helps if it's off."""
-    text = (
-        f"<strong>{html.escape(seen.says(pair))}</strong> "
-        f"Benchmark deck: {seen.show(seen.benchmark)}."
-        # The bar's own words are too small to read on a phone.
-        f'<span class="phone"> Green up to {seen.show(seen.green_to)}'
-        f", red past {seen.show(seen.red_past)}.</span>"
-    )
-    if seen.yours.luck:
-        text += f" That's {seen.yours.luck}."
-    if seen.off:
-        text += f" What usually helps: {seen.fix}."
-    return text
-
-
-def _sign_meter(seen: health.Comparison) -> str:
-    """Draws a vital sign's meter: green, yellow and red, and your deck."""
-    sign, yours, benchmark = seen.sign, seen.yours, seen.benchmark
-    # The track starts at zero (or near the benchmark for the commander's
-    # turn) and runs past both values.
-    start = 0.0 if sign.percent else max(0.0, benchmark - 2 * sign.watch)
-    end = max(yours.value, seen.red_past) + (seen.red_past - start) * 0.35
-    if sign.percent:
-        end = min(end, 1.0)
-    return charts.meter(
-        f"{sign.name}: your deck {yours.text}, "
-        f"benchmark deck {seen.show(benchmark)}",
-        [
-            (start, seen.green_to, "z-good"),
-            (seen.green_to, seen.red_past, "z-look"),
-            (seen.red_past, max(end, seen.red_past + 0.01), "z-work"),
-        ],
-        yours.value,
-        benchmark,
-        seen.show,
-    )
-
-
-def _limits_box() -> list[str]:
-    """Returns the box on what these sims can't judge."""
-    return [
-        '<div class="intro"><p><strong>What this report can\u2019t tell '
-        "you.</strong> The sims play every card by its cost and kind (a "
+        "<p>The sims play every card by its cost and kind (a "
         "land, ramp, card draw or another spell), alone, with no "
         "opponents. So they can't judge:</p><ul>"
         "<li>whether your deck <em>wins</em>: its threats, removal, "
@@ -527,13 +305,9 @@ def _limits_box() -> list[str]:
         "<p>A healthy deck here is one that sets up smoothly, which every "
         "good deck needs. Whether it does the right things once it's set "
         "up is for you, your playgroup, or a guide like EDHREC to judge."
-        "</p></div>"
+        "</p>"
     ]
-
-
-def _anchor(folder: str) -> str:
-    """Returns the id of a question's verdict box in its section."""
-    return f"verdict-{folder}"
+    return [page_shell.topic("What this report can\u2019t tell you", parts)]
 
 
 def _nothing_to_change(rows: sim_rows.Rows) -> str:
@@ -552,7 +326,7 @@ def _nothing_to_change(rows: sim_rows.Rows) -> str:
         title = whole["title"]
         return (
             "Nothing stands out to change, though "
-            f'<a href="#{_anchor(your_deck.QUESTION.folder)}">'
+            f'<a href="#{your_deck.QUESTION.anchor}">'
             f"{html.escape(title[0].lower() + title[1:])}</a>."
         )
     return (
@@ -583,7 +357,6 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
     ]
     act.sort(key=lambda item: advice.STATUS_ORDER.index(item[1]["status"]))
     parts = [
-        "<h2>Findings by topic</h2>",
         '<p class="note">What each sim found, in one line. Each links to '
         "its section, which explains it with a chart.</p>",
     ]
@@ -593,7 +366,7 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
                 f"item {finding['status']}",
                 " ".join(advice.STATUS_LABELS[finding["status"]]),
                 finding["title"],
-                f'<a class="more" href="#{_anchor(asked.folder)}">'
+                f'<a class="more" href="#{asked.anchor}">'
                 f"{html.escape(asked.heading)} \u2193</a>",
             )
         )
@@ -601,7 +374,7 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
         parts.append(f"<p>{_nothing_to_change(rows)}</p>")
     for status in (advice.GOOD, advice.CLOSE):
         topics = [
-            f'<a href="#{_anchor(asked.folder)}">{html.escape(asked.about)}</a>'
+            f'<a href="#{asked.anchor}">{html.escape(asked.about)}</a>'
             for asked, finding in found
             if finding["status"] == status
         ]
@@ -610,7 +383,7 @@ def _findings(rows: sim_rows.Rows) -> list[str]:
             parts.append(
                 page_shell.box(f"item {status}", badge, "", ", ".join(topics))
             )
-    return parts
+    return [page_shell.topic("Findings by topic", parts)]
 
 
 def _note_items(cards: dict[str, list[str]]) -> list[str]:
@@ -675,7 +448,7 @@ def _card_checks(found: deck_results.DeckResults) -> list[str]:
             *_note_items(guesses),
             "</ul>",
         ]
-    return ['<h2 id="checks">Card checks</h2>', *parts] if parts else []
+    return [page_shell.topic("Card checks", parts, "checks")] if parts else []
 
 
 def _legality(legal: legality.Result) -> list[str]:
@@ -708,21 +481,73 @@ def _legality(legal: legality.Result) -> list[str]:
     return parts
 
 
-def _question_sections(found: deck_results.DeckResults) -> list[str]:
-    """Returns every question's own section, under the headings they share."""
+def _question_sections(found: deck_results.DeckResults) -> dict[str, str]:
+    """Returns every question's own section, by the heading they share."""
     rows = found.by_folder
-    under: dict[str, list[question.Question[Any]]] = {
-        heading: [] for heading in HEADINGS
-    }
+    under: dict[str, list[str]] = {}
     for asked in questions.QUESTIONS.values():
         if asked.heading and asked.details_in(rows) is not None:
-            under.setdefault(asked.heading, []).append(asked)
-    parts = []
-    for heading, answered in under.items():
-        if answered:
-            parts.append(f"<h2>{html.escape(heading)}</h2>")
-        for asked in answered:
-            parts += _question_section(asked, found)
+            under.setdefault(asked.heading, []).extend(
+                _question_section(asked, found)
+            )
+    return {
+        heading: page_shell.topic(heading, parts)
+        for heading, parts in under.items()
+    }
+
+
+def _details(found: deck_results.DeckResults) -> list[str]:
+    """Returns "The details": every other part of the page, folded up.
+
+    They're in groups by what you'd look for. A new question's heading comes
+    in the last one.
+    """
+    rows = found.by_folder
+    under = _question_sections(found)
+
+    def of(*headings: str) -> list[str]:
+        """Takes the questions' sections with these headings."""
+        return [under.pop(each) for each in headings if each in under]
+
+    groups = [
+        ("What's in your deck", [*_deck_section(found), *_card_checks(found)]),
+        ("Your mana", of("Lands", "Your colors", "Ramp and card draw")),
+        (
+            "How it plays",
+            [
+                *of("How your games go", "Your commander"),
+                *your_deck.budget_section(found),
+                *hands.section(questions.QUESTIONS.values(), rows),
+            ],
+        ),
+        (
+            "Other changes the sims tried",
+            [
+                *_findings(rows),
+                *trade_offs.section(found),
+                *of("One-card swaps", "Your curve", *under),
+            ],
+        ),
+        (
+            "About this report",
+            [
+                *(_limits_section() if rows else []),
+                *your_deck.benchmark_section(found),
+                *_glossary(),
+            ],
+        ),
+    ]
+    parts = ["<h2>The details</h2>"]
+    if plan.QUESTION.details_in(rows):
+        parts.append(
+            '<p class="note">Every test behind the answer above; open the '
+            "ones you want. Each looks at one thing alone, so one may point "
+            'another way. <a href="#plan">What to do next</a> weighs your '
+            "vital signs together, so go by that first.</p>"
+        )
+    for name, sections in groups:
+        if sections:
+            parts += [f'<p class="group">{html.escape(name)}</p>', *sections]
     return parts
 
 
@@ -739,7 +564,7 @@ def _question_section(
     parts = [f"<h3>{html.escape(asked.title)}</h3>"] if asked.title else []
     finding = asked.verdict_in(rows)
     if finding:
-        parts.append(page_shell.finding(finding, _anchor(asked.folder)))
+        parts.append(page_shell.finding(finding, asked.anchor))
         if key := asked.key_number_in(rows):
             sure = html.escape(key.how_sure())
             parts.append(f'<p class="sure">{sure}</p>')
@@ -761,7 +586,7 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
         profile["draw"],
         classify.other_spells(profile),
     ]
-    parts = ["<h2>Your deck</h2>", '<div class="charts2">', "<div>"]
+    parts = ['<div class="charts2">', "<div>"]
     parts.append("<h3>What it's made of</h3>")
     if whole:
         typical_counts = whole_deck.card_counts(whole["typical_deck"])
@@ -836,15 +661,15 @@ def _deck_section(found: deck_results.DeckResults) -> list[str]:
         f"non-land cards average {profile['avg']:.2f} mana; most Commander "
         "decks average 3 to 3.5.</p>"
     )
-    return parts
+    return [page_shell.topic("Your deck", parts)]
 
 
 def _glossary() -> list[str]:
     """Returns the glossary of every term the page uses."""
-    parts = ['<h2 id="glossary">Glossary</h2>', '<dl class="glossary">']
+    parts = ['<dl class="glossary">']
     for term, meaning in GLOSSARY:
         parts.append(
             f"<dt>{html.escape(term)}</dt><dd>{html.escape(meaning)}</dd>"
         )
     parts.append("</dl>")
-    return parts
+    return [page_shell.topic("Glossary", parts, "glossary")]

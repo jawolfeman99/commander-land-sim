@@ -4,9 +4,8 @@ Your deck plays as it is, and the videos' typical deck (the report's benchmark
 deck) plays the same shuffles with your commander. The value is how much more
 mana yours spends by turn 8.
 
-The report draws three parts from these numbers: "How your games go", and near
-the top "Fast or big?" (your mana budget, from mana_budget.py) and the box on
-what the benchmark deck is.
+The report draws three parts from these numbers: "How your games go", "Fast or
+big?" (your mana budget, from mana_budget.py) and what the benchmark deck is.
 """
 
 import html
@@ -19,6 +18,7 @@ from modules import (
     deck_results,
     health,
     mana_budget,
+    page_shell,
     question,
     sim_rows,
     sim_run,
@@ -155,7 +155,7 @@ def _why_less(details: Details) -> str:
                 f"{advice.mana(theirs)}. "
             )
         return words + (
-            "The lands, ramp and swap results below test what speeds it up."
+            "The lands, ramp and swap results test what speeds it up."
         )
     words = ""
     if details["causes"]:
@@ -166,10 +166,10 @@ def _why_less(details: Details) -> str:
     if mana_budget.runs_out_more(yours, typical):
         return (
             f"{words}{mana_budget.hand_words(yours, typical)} More card draw "
-            "helps, and the lands, ramp and swap results below test what else "
+            "helps, and the lands, ramp and swap results test what else "
             "does."
         )
-    return f"{words}The lands, ramp and swap results below test what helps."
+    return f"{words}The lands, ramp and swap results test what helps."
 
 
 def _tables(details: Details) -> list[sim_tables.Table]:
@@ -307,7 +307,6 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
     side = mana_budget.lean(yours, benchmark)
     leaders = "commanders" if classify.is_pair(found.profile) else "commander"
     parts = [
-        '<h2 id="budget">Fast or big?</h2>',
         "<p>A deck slows down in one of two ways: it runs out of cards, or "
         "it runs out of mana. Your <strong>mana budget</strong> shows which. "
         f"It adds up what every card you've drawn costs, plus your {leaders}, "
@@ -389,7 +388,7 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         "(Treasure, Dark Ritual) doesn't, since the sims don't play it.</p>",
         charts.number_table(mana_budget.table(yours, benchmark)),
     ]
-    return parts
+    return [page_shell.topic("Fast or big?", parts, "budget")]
 
 
 def _catch_up_words(yours: sim_rows.GameStats) -> str:
@@ -406,15 +405,14 @@ def _catch_up_words(yours: sim_rows.GameStats) -> str:
     )
 
 
-def benchmark_box(found: deck_results.DeckResults) -> list[str]:
-    """Returns the box that says what the benchmark deck is and why."""
+def benchmark_section(found: deck_results.DeckResults) -> list[str]:
+    """Returns the part that says what the benchmark deck is and why."""
     details = QUESTION.details_in(found.by_folder)
     if not details:
         return []
     deck = details["typical_deck"]
-    return [
-        '<div class="intro" id="benchmark"><p><strong>What is the '
-        "benchmark deck?</strong> A number like \u201c28 mana spent by turn "
+    parts = [
+        "<p>A number like \u201c28 mana spent by turn "
         "8\u201d means little on its own: is that good? To tell, the sims "
         "play a second deck right next to yours and compare. That second "
         "deck is the benchmark deck:</p><ul>"
@@ -432,11 +430,12 @@ def benchmark_box(found: deck_results.DeckResults) -> list[str]:
         "your cards, so it's a fixed yardstick. It isn't the best possible "
         "deck, or an average of real decks.</li></ul>"
         "<p>Beating the benchmark means your deck gets more done in the "
-        "first turns; falling behind is a hint to look at the advice "
-        "below. Some decks fall behind on purpose (a deck of cheap spells "
+        "first turns; falling behind is a hint to look at the advice. "
+        "Some decks fall behind on purpose (a deck of cheap spells "
         "spends less mana but casts as many), so read the verdicts, not "
-        "just the numbers.</p></div>"
+        "just the numbers.</p>"
     ]
+    return [page_shell.topic("What is the benchmark deck?", parts, "benchmark")]
 
 
 QUESTION = question.Question(

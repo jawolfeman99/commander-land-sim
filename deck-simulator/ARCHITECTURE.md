@@ -82,7 +82,7 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    four more spells of each mana cost. The rest each ask a video's question (all but bonus 3's, on double-faced lands). A question the deck can't feed (no
    lands, say) is skipped with a reason, and one that fails says so on its row while the others go on.
 7. **Writing the report** (`results.py`). It saves everything the check found in the folder's `data/` and draws the
-   pages from that: `report.html` (`html_report.py`), and `decklist.html` and `sims.html` (`result_pages.py`). Each is
+   pages from that: `report.html` (`html_report.py`, its top by `front_page.py`), and `decklist.html` and `sims.html` (`result_pages.py`). Each is
    one file with no scripts, sharing a look (`page_shell.py`) and charts drawn as inline SVG (`charts.py`). The pages
    put the questions' own verdicts, tables and sections together. A question lays each table out once, so the report,
    `sims.html` and `report.txt` show the same numbers. A verdict (Try this / Worth a look / Looks good / Too close to
@@ -153,7 +153,8 @@ run as you go (`python tests/check.py report`, say).
 |---|---|---|
 | A question: what it plays, its numbers, verdict, table, chart or words | its file in `questions/` | `rows report` |
 | What questions share: playing your deck, playing it with its lands' real colors, swapping cards, keep or mulligan | `whole_deck.py`, `deck_colors.py`, `card_changes.py`, `hands.py` | `rows fixing timing plan trade-offs report` |
-| The top of the report, the order of its sections, the glossary | `html_report.py` | `report` |
+| The top of the report: the answer, why, and what to do next | `front_page.py` | `report`, then `tests/made_up_decks.py` |
+| The report's details: which there are, their order, the glossary | `html_report.py` | `report` |
 | The vital signs, "Fast or big?" | `health.py`, `mana_budget.py` | `plan trade-offs budget report` |
 | `decklist.html` and `sims.html` | `result_pages.py` | `report` |
 | What a number is called in the questions' tables, its decimals, and how sure it is | `sim_tables.py` | `report` |
@@ -186,7 +187,8 @@ run as you go (`python tests/check.py report`, say).
 short one; an opening hand's is shorter still, like `five_lands.py`), name it after the question's folder, and add its
 `QUESTION` to the list in `questions/__init__.py`. The top of `question.py` shows the least a file needs. The screen,
 `report.txt`, `data/` and the sims page then have it. Give it a `heading` and a `verdict` and it's in the report too,
-and with an `about` in "Findings by topic".
+and with an `about` in "Findings by topic". Its section is folded up under "The details", and if nothing comes before
+it, something to try becomes the page's next step.
 
 **A new fact on the pages.** A number the games give goes in its question's `Details`, and a count of the deck's cards
 in `classify.Profile`: both are saved in `data/` and read back with no other change. Anything else goes in
@@ -226,6 +228,9 @@ bug it's for. Then `check.py --save-cards` (looks its cards up) and `check.py --
 
 **A vital sign's limits.** `SIGNS` in `health.py`, and the README's table of them (`check.py trade-offs` fails if the
 two differ).
+
+**What the next step is.** `next_step` in `front_page.py`: the plan if there is one, then your colors, then the first
+topic with something to try. It's the only advice the top of the report gives.
 
 **A commander that wants spare mana.** `sink_mana` in `notes.py` reads what its ability costs, and `commander_sink` in the
 profile holds it. The engine then counts the turns with that much unused (`spare` in `curve.py`'s `deck_test`, off for

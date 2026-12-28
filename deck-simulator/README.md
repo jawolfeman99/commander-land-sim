@@ -77,14 +77,22 @@ its commander's. If there's a folder by that name already, the new one ends in `
 Folder names use only letters, digits and underscores, so they work in any path or command: a space or punctuation
 becomes one underscore, and two underscores set the deck's name apart from the date.
 
-Start with `report.html`, which opens in your browser. It opens with a one-line answer and
-your deck's health: five vital signs (a fast start, enough lands, the commander on time, cards to play, mana put to
-use), each marked Healthy, Worth a look or Needs work next to the benchmark deck. Then comes "What to change", the
-tested plan with the real cards to cut and examples to add, "Room to play with", what your deck would gain and give up
-with bigger spells, cheaper ones or more lands, "Fast or big?", whether your deck runs out of cards or out of mana, and what
-the sims can't judge (whether the deck wins).
-After those: a one-line finding per topic, then charts for your mana curve, your games turn by turn, your land count, your colors, your commander, the best one-card swaps, which mana costs you'd gain from most
-and which opening hands to keep, with a glossary at the end. Links at the top lead to the rest of the folder:
+Start with `report.html`, which opens in your browser. It reads from the top down, and you can stop when you've had
+enough:
+
+1. **The answer.** How your deck does in a sentence ("Your deck starts on time, but runs out of cards"), and the next
+   step.
+2. **Why.** Your deck's five vital signs (a fast start, enough lands, the commander on time, cards to play, mana put to
+   use) next to the benchmark deck: what needs work first, then what works. If the sims can't play something your
+   commander does, it says so here, before any advice.
+3. **What to do next.** One change: the real cards to cut, examples to add, and what you'd gain and give up. Make it,
+   check the deck again, and see what comes next.
+4. **The details.** Everything behind those, folded up; click one to open it. There's what's in your deck, your lands,
+   colors, ramp and draw, your games turn by turn, which opening hands to keep, the other changes the sims tried, what
+   they can't judge (whether the deck wins), and a glossary. Each looks at one thing alone, so one may point another way
+   than "What to do next". Go by that, since it was played whole.
+
+Links at the top lead to the rest of the folder:
 
 | File | What's in it |
 |---|---|
@@ -161,16 +169,17 @@ extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it 
 enters draws that many cards once (Kozilek, Butcher of Truth four). One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
 single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three
 all game, not one a turn. One that draws from combat, your opponents or luck (Tovolar, Dire Overlord; Zndrsplt, Eye of
-Wisdom) counts as a card each turn, which is a guess, so the plan says it may be off. "Your commander in the sims" in
+Wisdom) counts as a card each turn, which is a guess, and the report says so. "Your commander in the sims" in
 the report says what it counted. In the videos the commander did nothing once cast; `--no-commander-ability` plays it
 that way. A draw that costs mana every time (Kenrith) isn't counted. A Clue is (Alquist Proft, Master Sleuth), and the
 report says that it takes 2 mana the sims don't.
 
-The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot
-of mana, like Captain Benjamin Sisko's 7: the sims never use it, but they count how often you'd have the mana for it, and
-never tell you to cut lands or ramp (see "On purpose" below). What the ability does for you isn't in the numbers, so the
-report warns you before its advice. It warns you too about a commander that makes your spells cheaper (The Ur-Dragon), makes mana the sims can't play (Kinnan), finds
-you cards (Captain Sisay), or gets cards into play for free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons).
+The report also says what your commander does that the sims don't play. That matters most for an ability that costs a
+lot of mana, like Captain Benjamin Sisko's 7: the sims never use it, but they count how often you'd have the mana for
+it, and never tell you to cut lands or ramp (see "On purpose" below). What the ability does for you isn't in the
+numbers, so the report warns you before its advice. It warns you too about a commander that makes your spells cheaper
+(The Ur-Dragon), makes mana the sims can't play (Kinnan), finds you cards (Captain Sisay), or gets cards into play for
+free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons).
 
 Two commanders (partners, a commander and its Background, a Doctor and companion) are cast one at a time, each when
 you can pay for it, and "commander on time" is the turn both are out. Each keeps its own ability, and what they do
@@ -256,13 +265,13 @@ again with `--as "Coastal Piracy=spell"`. A card that finds you another (Fabrica
 (Stoneforge Mystic). Treasure and other mana that takes
 luck is marked "sometimes (by luck)" (Setzer, Wandering Gambler).
 
-When a quarter of your spells or more do something the sims don't play, the report says so at the top, by the plan and
+When a quarter of your spells or more do something the sims don't play, the report says so before its advice and
 in "Fast or big?": "41 of your 67 spells do more than the sims count. Most often: “makes Treasure” (38 of them)."
 
 ### What green, yellow and red mean
 
-The box at the top is green when every vital sign is healthy, and red when at least as many need work as are healthy.
-Anything between is yellow: 4 of 5 healthy isn't a bad deck, and the box says which one needs work. The vital signs
+The box at the top is green when no vital sign is off, and red when at least as many need work as are healthy.
+Anything between is yellow: 4 of 5 healthy isn't a bad deck, and the box says what's off. The vital signs
 leave your colors out, so the box also says when those need work, and is yellow even if all five signs are healthy.
 
 Each vital sign is compared with the benchmark deck, which has your commander and gets the same shuffles. Green means about as good as

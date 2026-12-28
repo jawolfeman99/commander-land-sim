@@ -348,9 +348,7 @@ def sims_that_failed(deck: Checked) -> list[str]:
 # off on purpose.
 FINE = ("good", "try")
 # The top box, and each vital sign's: its color, and its words or its name.
-ANSWER = re.compile(
-    r'<div class="answer (\w+)"><strong>([^<]*)</strong>([^<]*)'
-)
+ANSWER = re.compile(r'<div class="answer (\w+)"><strong>([^<]*)</strong>')
 SIGN = re.compile(
     r'<div class="finding sign (\w+)"><span class="badge">[^<]*</span>'
     r'<span class="title">([^<]*)'
@@ -363,25 +361,24 @@ def answer_and_signs(deck: Checked) -> list[str]:
     answer = ANSWER.search(deck.report)
     if not answer or len(signs) != len(health.SIGNS):
         return [f"no answer box, or {len(signs)} vital signs"]
-    color, title, rest = answer.groups()
-    good = sum(css in FINE for css, _ in signs)
+    color, title = answer.groups()
+    fine = sum(css in FINE for css, _ in signs)
+    good = sum(css == "good" for css, _ in signs)
     red = [name for css, name in signs if css == "work"]
-    said = re.match(r"(\d+) of (\d+)", title)
     found = []
     fix_colors = colors.to_fix(deck.found.by_folder)
-    if (good == len(signs) and not fix_colors) != (color == "good"):
+    if (fine == len(signs) and not fix_colors) != (color == "good"):
         found.append(
-            f"a {color} box over {good} healthy signs; colors: {fix_colors!r}"
+            f"a {color} box over {fine} fine signs; colors: {fix_colors!r}"
         )
     if color == "work" and good > len(red):
         found.append(f"a red box over {good} healthy signs, {len(red)} red")
-    if said and int(said[1]) != good:
-        found.append(f"says {title!r} over {good} healthy signs")
-    found += [
-        f"doesn't name {name}, which is {css}"
-        for css, name in signs
-        if css not in FINE and name not in rest.lower()
-    ]
+    if deck.report.count("Next step: ") != 1:
+        found.append("not one next step")
+    for css, name in signs:
+        [sign] = [each for each in health.SIGNS if each.name.lower() == name]
+        if (css not in FINE) != (sign.bad in title):
+            found.append(f"{title!r}, but {name} is {css}")
     return found
 
 

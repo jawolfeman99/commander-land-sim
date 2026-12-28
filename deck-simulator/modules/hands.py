@@ -203,8 +203,7 @@ def section(
                 f"{hand['mulligan']:.1f}",
             ]
         )
-    return [
-        f"<h2>{HEADING}</h2>",
+    parts = [
         "<p>Some starting hands look risky. For each, your deck played it "
         "out both ways: keeping it, and taking a mulligan (a new 7, then "
         "a card to the bottom). Keep the hand when keeping spends more "
@@ -239,3 +238,4 @@ def section(
         '<p class="note">Your first mulligan is free (you still keep 7 '
         "cards), which is why many shaky hands are worth sending back.</p>",
     ]
+    return [page_shell.topic(HEADING, parts)]
