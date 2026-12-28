@@ -53,6 +53,7 @@ from modules import (  # noqa: E402
     health,
     html_report,
     legality,
+    notes,
     options,
     questions,
     result_pages,
@@ -63,6 +64,7 @@ from modules import (  # noqa: E402
 )
 from modules.questions import (  # noqa: E402
     colors,
+    curve_shape,
     land_sweep,
     plan,
     trade_offs,
@@ -120,12 +122,15 @@ class Theme(NamedTuple):
         types: Matches the type lines of its cards, or "" for any.
         text: Matches their text, or "" for any.
         pair: Whether it needs two commanders.
+        wants_mana: Whether its commander has an ability that uses up a lot
+            of mana, as Captain Benjamin Sisko's does.
     """
 
     name: str
     types: str = ""
     text: str = ""
     pair: bool = False
+    wants_mana: bool = False
 
     def has(self, card: scryfall.Card) -> bool:
         """Says whether a card is one of the theme's."""
@@ -160,6 +165,7 @@ THEMES = [
     Theme("rooms and cases", types=r"\b(?:Room|Case|Class)\b"),
     Theme("tokens that make mana", text=r"\b(?:Treasure|Powerstone|Lander)\b"),
     Theme("cards from your graveyard", text=r"\bfrom your graveyard\b"),
+    Theme("a commander that wants mana", wants_mana=True),
 ]
 # How much of a theme's cards in its colors a deck plays, at least.
 THEME_SHARE = 0.3
@@ -177,7 +183,7 @@ def make_deck(cards: Cards, number: int) -> str:
     """
     rng = random.Random(number)
     theme = THEMES[number % len(THEMES)]
-    leaders = _leaders(cards, rng, theme.pair)
+    leaders = _leaders(cards, rng, theme)
     colors = {c for name in leaders for c in cards[name]["color_identity"]}
     able = [
         name
@@ -243,19 +249,23 @@ def _by_kind(cards: Cards, names: list[str]) -> dict[str, list[str]]:
     return kinds
 
 
-def _leaders(cards: Cards, rng: random.Random, pair: bool) -> list[str]:
+def _leaders(cards: Cards, rng: random.Random, theme: Theme) -> list[str]:
     """Picks a commander, or two that go together.
 
     Args:
         cards: The cards to pick from.
         rng: Picks them.
-        pair: Whether there must be two.
+        theme: Whether there must be two, or one that wants mana.
     """
     able = [
-        name for name in sorted(cards) if commanders.can_command(cards[name])
+        name
+        for name in sorted(cards)
+        if commanders.can_command(cards[name])
+        and (not theme.wants_mana or notes.sink_mana(cards[name]))
     ]
     paired = [name for name in able if commanders.pairings(cards[name])]
-    for first in rng.sample(paired if pair else able, len(paired)):
+    pool = paired if theme.pair else able
+    for first in rng.sample(pool, max(len(paired), 1)):
         partners = [
             name
             for name in (paired if commanders.pairings(cards[first]) else [])
@@ -264,7 +274,7 @@ def _leaders(cards: Cards, rng: random.Random, pair: bool) -> list[str]:
         ]
         if partners:
             return [first, rng.choice(partners)]
-        if not pair:
+        if not theme.pair:
             return [first]
     raise LookupError("no two of these cards can be commanders together")
 
@@ -469,7 +479,7 @@ def the_plan(deck: Checked) -> list[str]:
     details = plan.QUESTION.details_in(rows)
     if not best or not details:
         return []
-    order = [health.HEALTHY, health.WATCH, health.WORK]
+    order = curve_shape.STATUSES
     signs = health.compare(
         [details["yours"], best["result"]], details["standard"]
     )
@@ -626,7 +636,8 @@ PARTS: dict[health.Part, str] = {
 CHEAP = (1, 2)
 # Words that own up to going against the plan or a vital sign.
 SAYS_SO = re.compile(
-    r"\b(?:The plan (?:still |adds |cuts |swaps )|under the plan"
+    r"\b(?:The plan (?:still |adds |cuts |swaps |makes other changes)"
+    r"|under the plan"
     r"|one of your vital signs|your land count|the best single swap"
     r"|if the plan finds one)",
     re.I,
@@ -824,13 +835,14 @@ def read_deck(number: int, keep: str = "", every: bool = False) -> list[str]:
     try:
         with tempfile.TemporaryDirectory() as folder:
             deck = check_deck(_cards(every), number, keep or folder)
+        return [
+            f"{find.__name__}: {problem}"
+            for find in PROBLEMS
+            for problem in find(deck)
+        ]
+    # A check that stops counts against its deck: the others still run.
     except (Exception, SystemExit):
         return [f"stopped: {traceback.format_exc(limit=-3)}"]
-    return [
-        f"{find.__name__}: {problem}"
-        for find in PROBLEMS
-        for problem in find(deck)
-    ]
 
 
 def main() -> None:
