@@ -10,6 +10,7 @@ from modules import (
     deckbuilding,
     deckfile,
     notes,
+    scryfall,
     sim_loader,
 )
 from tests.checks import support
@@ -558,7 +559,61 @@ def check_commander_notes() -> int:
         if sum("your graveyard" in said.text for said in found) > 1:
             results.fail(f"{name!r} says it twice: {found}")
     checks = len(COMMANDER_CASES) + _check_sinks(results)
+    checks += _check_wants(results)
     return results.finish(checks + _check_two_gains(results), "read right")
+
+
+# A commander's text, and which of some cards it works with: an Officer, a
+# card that makes one, an Elf, an artifact and a creature that makes a Clue.
+WANTS_CASES = {
+    "You may cast spells with mana value less than or equal to the number of "
+    "Officers you control.": ["Officer", "Recruiter"],
+    "Other Elves you control get +1/+1.": ["Elf"],
+    "Target Elf gains trample until end of turn.": [],
+    "Whenever an opponent casts an Elf spell, draw a card.": [],
+    "Whenever you cast an artifact spell, you gain 1 life.": ["Rock"],
+    # A Clue is an artifact you control, though not one you cast.
+    "Artifacts you control have ward {1}.": ["Rock", "Sleuth"],
+    # Nearly every deck is full of these.
+    "Creatures you control have haste.": [],
+    "Each nontoken creature you control has haste.": [],
+    # What a reminder says is no part of it.
+    "Convoke (Tap Elves you control.)": [],
+}
+
+
+def _check_wants(results: support.Results) -> int:
+    """Checks which cards a commander's text works with.
+
+    Captain Benjamin Sisko's plan said to cut two of his six Officers.
+
+    Returns:
+        How many cases it checked.
+    """
+    cards = {
+        name: support.made_up_card(name, type_line, 3, text)
+        for name, type_line, text in (
+            ("Officer", "Creature \u2014 Human Officer", ""),
+            ("Recruiter", "Sorcery", "Create a 1/1 red Officer creature "
+             "token."),
+            ("Elf", "Creature \u2014 Elf Druid", ""),
+            ("Rock", "Artifact", ""),
+            ("Sleuth", "Creature \u2014 Human", "When this enters, "
+             "investigate."),
+        )
+    }  # fmt: skip
+    listed = deckfile.parse("".join(f"1 {name}\n" for name in cards))
+    for text, wanted in WANTS_CASES.items():
+        leader: scryfall.Card = support.made_up_card(
+            "Leader", "Legendary Creature \u2014 Human", 4, text
+        ) | {"color_identity": []}
+        entries, _ = classify.build(
+            listed, cards | {"Leader": leader}, ["Leader"], {}
+        )
+        got = [entry["name"] for entry in entries if entry.get("wanted")]
+        if sorted(got) != sorted(wanted):
+            results.fail(f"{text!r} works with {got}, not {wanted}")
+    return len(WANTS_CASES)
 
 
 def _check_two_gains(results: support.Results) -> int:

@@ -34,8 +34,9 @@ Sorted = dict[str, Any]
 # "card_colors", "pips" (see pips), "not_modeled", "does" and "too_cheap" (a
 # notes.Note's text, does and too_cheap), for lands "makes" (land_colors) and
 # "limited" (why limit_colors took some back), for card draw "waits_on"
-# (draw_needs.depends_on), and for one of a pair of partners "partner" (see
-# partners.py).
+# (draw_needs.depends_on), for one of a pair of partners "partner" (see
+# partners.py), and for one your commander's text works with "wanted" (see
+# commander_wants.py).
 Entry = dict[str, Any]
 
 

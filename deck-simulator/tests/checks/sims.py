@@ -1267,8 +1267,18 @@ def check_plan() -> int:
              {"what": "spell", "cost": 4}, 2,
              [spells[0], spells[0] | {"name": "Raptor B"}, spells[1]])
          == "two of your three spells that cost 4: Notion Thief first, then "
-            "the one you'd miss least of the rest, which do more or cost "
-            "less than the sims count (Hulking Raptor and Raptor B)"),
+            "the one you'd miss least of the rest, which are worth more here "
+            "than the sims count (Hulking Raptor and Raptor B)"),
+        # Captain Benjamin Sisko's plan named two of his Officers.
+        ("a cut keeps the cards your commander works with, and says why",
+         card_changes.cut_words(
+             {"what": "spell", "cost": 4}, 1,
+             [*spells, {"name": "Captain Kirk", "kind": "spell", "mv": 4,
+                        "wanted": "Sisko, whose text names Officers"}])
+         == "one of your four spells that cost 4, the ones you like least "
+            "(Notion Thief and Wonder); keep Captain Kirk for Sisko, whose "
+            "text names Officers; keep Hulking Raptor too, if you can, since "
+            "it does more or costs less than the sims count"),
         ("a spell cut with just enough plain ones keeps the others",
          card_changes.cut_words({"what": "spell", "cost": 4}, 2, spells)
          == "two of your three spells that cost 4, Notion Thief and Wonder "

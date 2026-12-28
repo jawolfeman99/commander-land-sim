@@ -175,6 +175,7 @@ run as you go (`python tests/check.py report`, say).
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
+| Which cards your commander's text works with ("Officers you control") | `commander_wants.py` | `commanders plan` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |
 | What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `cards commanders pairs decks` |
 | What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |
@@ -237,6 +238,9 @@ profile holds it. The engine then counts the turns with that much unused (`spare
 the videos), `health.compare` calls unused mana "on purpose", and `card_changes.needs_mana` keeps lands and ramp out of
 the cuts. If the ability also gets you cards (`sink_gets_cards` in `notes.py`), `front_page.py` says so beside "Cards to
 play".
+
+**What your commander works with.** `commander_wants.py` reads the types its text names ("Officers you control") and
+marks the deck's cards that fit as `wanted`. `_keep` in `card_changes.py` tells you to keep those when a plan cuts.
 
 **How a vital sign is judged or written.** `health.compare`, and nowhere else: it gives each deck's number its text,
 status and color together, and the limits beside it. The meters, the plan and the trade-offs only print what it says.

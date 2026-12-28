@@ -388,35 +388,47 @@ def _choose(count: int, of: list[dict[str, Any]]) -> str:
 def _apart(
     entries: list[classify.Entry],
 ) -> tuple[list[classify.Entry], list[classify.Entry]]:
-    """Splits cards into those the sims play as they are, and helpers.
+    """Splits cards into those to cut first, and ones to spare if you can.
 
     Kheru Goldkeeper's Treasure, Icetill Explorer's extra lands, Palladium
     Myr's second mana and Animate Dead's or Howlpack Piper's 8-mana creature do
     what the plan is after, though the sims don't count it. A note about what
-    a card costs you (Dismember's life) doesn't make it a helper.
+    a card costs you (Dismember's life) doesn't make it one to spare. Neither
+    do the sims count what your commander does with a card (commander_wants).
 
     Returns:
-        (the plain ones, the helpers).
+        (the plain ones, the ones to spare).
     """
     helpers = [
         entry
         for entry in entries
-        if entry.get("not_modeled") and not entry.get("too_cheap")
+        if entry.get("wanted")
+        or (entry.get("not_modeled") and not entry.get("too_cheap"))
     ]
     return [entry for entry in entries if entry not in helpers], helpers
 
 
 def _keep(helpers: list[classify.Entry]) -> str:
     """Returns the end of a cut that says which cards to spare, or ""."""
-    if not helpers:
-        return ""
-    does = (
-        "they do more or cost" if len(helpers) > 1 else "it does more or costs"
+    wanted: dict[str, list[classify.Entry]] = {}
+    others = []
+    for entry in helpers:
+        if why := entry.get("wanted"):
+            wanted.setdefault(why, []).append(entry)
+        else:
+            others.append(entry)
+    words = "".join(
+        f"; keep {_names(cards)} for {why}" for why, cards in wanted.items()
     )
-    return (
-        f"; keep {_names(helpers, None)} if you can, since {does} less than "
-        "the sims count"
-    )
+    if others:
+        does = "they do more or cost"
+        if len(others) == 1:
+            does = "it does more or costs"
+        words += (
+            f"; keep {_names(others, None)} {'too, ' if wanted else ''}if you "
+            f"can, since {does} less than the sims count"
+        )
+    return words
 
 
 def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
@@ -524,7 +536,7 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         return (
             f"{some}: {_names(plain)} first, then the "
             f"{wording.count_word(short)} you'd miss least of the rest, which "
-            f"do more or cost less than the sims count ({_names(helpers)})"
+            f"are worth more here than the sims count ({_names(helpers)})"
         )
     keep = _keep(helpers)
     if not short:

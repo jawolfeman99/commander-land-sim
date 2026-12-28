@@ -25,6 +25,11 @@ _BETWEEN = r"(?:, (?:or )?| or | and/or )(?:an? )?"
 TYPES = rf"{_TYPE}(?: {_TYPE})*(?:{_BETWEEN}{_TYPE}(?: {_TYPE})*)*"
 
 
+def each_of(types: str) -> list[str]:
+    """Splits types into the ones it lists: "Aura", "Equipment", "Vehicle"."""
+    return re.split(_BETWEEN, types)
+
+
 def _is_word(word: str, type_line: str, colors: list[str]) -> bool:
     """Tells whether a card is one word of a type: "Elves", "nonland"."""
     word = word.lower()
@@ -40,7 +45,14 @@ def _is_word(word: str, type_line: str, colors: list[str]) -> bool:
     if word == "historic":
         return bool({"legendary", "artifact", "saga"} & set(types))
     return any(
-        word in (kind, f"{kind}s", f"{kind[:-1]}ies", f"{kind[:-1]}ves")
+        word
+        in (
+            kind,
+            f"{kind}s",
+            f"{kind}es",
+            f"{kind[:-1]}ies",
+            f"{kind[:-1]}ves",
+        )
         for kind in types
     )
 
@@ -49,5 +61,5 @@ def is_type(types: str, type_line: str, colors: list[str]) -> bool:
     """Tells whether a card is one of the types: "Elf or artifact creature"."""
     return not types or any(
         all(_is_word(word, type_line, colors) for word in each.split())
-        for each in re.split(_BETWEEN, types)
+        for each in each_of(types)
     )

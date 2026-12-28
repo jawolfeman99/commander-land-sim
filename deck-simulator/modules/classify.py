@@ -32,6 +32,7 @@ from modules import (
     card_types,
     cardsort,
     cardtext,
+    commander_wants,
     commanders,
     deckbuilding,
     deckfile,
@@ -258,6 +259,7 @@ def build(
             entry["makes"] = land_cards.land_colors(card, leaders)
     land_cards.fetch_colors(entries, cards)
     land_cards.limit_colors(entries, cards, deck, overridden)
+    commander_wants.mark(entries, cards, leaders)
     return entries, profile(
         entries,
         leaders,
