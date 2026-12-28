@@ -212,6 +212,8 @@ def trade_words(
     for seen in health.compare([before, after], benchmark):
         sign = seen.sign
         old, new = seen.readings
+        if old.status == health.ON_PURPOSE:
+            continue
         turned = old.status != new.status
         said = seen.told_apart() if turned else [old.text, new.text]
         if said[0] == said[1]:
@@ -234,6 +236,11 @@ def trade_words(
                 better.append(f"more {words}")
             else:
                 worse.append(f"less {words}")
+    spare, words = health.spare_change(before, after)
+    if spare > 0:
+        better.append(f"you more often have {words}")
+    elif spare < 0:
+        worse.append(f"you less often have {words}")
     return better, worse
 
 

@@ -1155,9 +1155,9 @@ def _plan_warnings(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("no warning without a plan",
          title not in build(no_plan, commander_missed=[note])),
         ("a commander that uses spare mana wants fewer big spells",
-         big in build(rows, commander_sink=True) and big not in warned),
+         big in build(rows, commander_sink=7) and big not in warned),
         ("and is better off than its mana budget shows",
-         better in build(rows, commander_sink=True)
+         better in build(rows, commander_sink=7)
          and better not in warned),
         # The colors section asks for those too, so basics alone go against it.
         ("a deck of two colors is offered untapped lands of both",

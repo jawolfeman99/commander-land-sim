@@ -73,6 +73,7 @@ SIGN_CLASS = {
     health.HEALTHY: "good",
     health.WATCH: "look",
     health.WORK: "work",
+    health.ON_PURPOSE: "try",
 }
 GLOSSARY = [
     (

@@ -79,13 +79,13 @@ class Details(TypedDict):
 def cuts(run: sim_run.SimRun) -> list[tuple[str, card_changes.Cut]]:
     """Returns the cards that may go, each with what the answer calls it.
 
-    A basic land (if the deck has one that isn't tapped or a fetch), the
-    priciest spell, and a spell of the most common cost (the cheapest, on a
-    tie) if that's a different cost.
+    A basic land (if the deck has one that isn't tapped or a fetch, and its
+    commander doesn't need the mana), the priciest spell, and a spell of the
+    most common cost (the cheapest, on a tie) if that's a different cost.
     """
     deck = run.deck
     found: list[tuple[str, card_changes.Cut]] = []
-    if card_changes.plain_lands(deck) > 0:
+    if card_changes.plain_lands(deck) > 0 and not card_changes.needs_mana(deck):
         found.append(("a land", {"what": "land"}))
     costs = card_changes.common_costs(deck["curve"])
     if costs:

@@ -188,6 +188,13 @@ def _verdict(
             f"Your ramp gets your commander{'s' if pair else ''} out sooner",
             text + plan.cuts_ramp(rows),
         )
+    extra, words = health.spare_change(half, yours)
+    if extra > 0:
+        return advice.finding(
+            advice.GOOD,
+            "Your ramp pays for your commander's ability",
+            f"{text} It more often gives you {words}.",
+        )
     needs_more = _needs_more(rows)
     # The plan is played with more ramp too, and picks what helps most.
     passed_over = plan.QUESTION.folder in rows and not _wants_speed(rows)

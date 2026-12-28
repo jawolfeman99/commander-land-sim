@@ -642,7 +642,7 @@ def _check_sinks(results: support.Results) -> int:
         got = notes.mana_sink(card)
         # "Abilities that cost up to 5 mana ... mana you'd spend on it".
         if sink and not any(
-            "mana you'd spend that way as unused" in note.text
+            "which the sims never use" in note.text
             for note in abilities.commander_ability([card])[1]
         ):
             results.fail(f"{text!r}: no note on the mana it uses")
@@ -654,6 +654,18 @@ def _check_sinks(results: support.Results) -> int:
         ]
         if got != sink or bool(missed) != bool(sink):
             results.fail(f"{text!r}: {got!r}, {missed}")
+    # The priciest ability is the one to have the mana for.
+    for text, mana in (
+        ("{2}{W}{U}{B}{R}{G}, {T}: Exile the top five cards of your library.",
+         7),
+        ("{2}{W}: Gain 5 life.\n{4}{B}: Return target creature.", 5),
+        ("{B}: This creature gets +1/+0 until end of turn.", 0),
+    ):  # fmt: skip
+        card = support.made_up_card(
+            "Sink", "Legendary Creature \u2014 Elf", 4, text
+        )
+        if (got_mana := notes.sink_mana(card)) != mana:
+            results.fail(f"{text!r}: {got_mana} mana to have, not {mana}")
     return len(SINK_CASES)
 
 

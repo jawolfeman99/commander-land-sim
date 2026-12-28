@@ -41,6 +41,19 @@ TURNS = 12
 TURN_LABELS = [str(turn) for turn in range(1, TURNS + 1)]
 
 
+class SpareMana(TypedDict):
+    """How often you can pay for your commander's own ability.
+
+    Attributes:
+        mana: What the ability costs.
+        by_turn: The chance you've had a turn with that much mana left unused,
+            your commander already out, by turn 1, 2, 3 and so on.
+    """
+
+    mana: int
+    by_turn: list[float]
+
+
 class GameStats(TypedDict, total=False):
     """A deck's averages over every game, as the report reads them.
 
@@ -65,6 +78,8 @@ class GameStats(TypedDict, total=False):
         need_by_turn: What your commander and the cards you've drawn cost, by
             turn 1, 2, 3 and so on.
         had_by_turn: All the mana you've had by then, spent or not.
+        spare: How often there's mana for your commander's ability. Only if
+            it has one that uses a lot (classify's commander_sink).
         by_batch: Each batch's own average, for the numbers above that are
             one number: how much they differ shows how far luck moves it.
             Only from the whole-deck sims, and only if there were batches.
@@ -86,11 +101,18 @@ class GameStats(TypedDict, total=False):
     empty_by_turn: list[float]
     need_by_turn: list[float]
     had_by_turn: list[float]
+    spare: SpareMana
     by_batch: dict[StatKey, list[float]]
 
 
-def game_stats(result: Mapping[str, Any]) -> GameStats:
-    """Reads an engine's game summary (a sim's deck_test) into GameStats."""
+def game_stats(result: Mapping[str, Any], sink: int = 0) -> GameStats:
+    """Reads an engine's game summary (a sim's deck_test) into GameStats.
+
+    Args:
+        result: The summary.
+        sink: The mana your commander's ability costs, if spare mana was
+            counted for it.
+    """
     stats: GameStats = {}
     for key in STAT_KEYS:
         if key in result:
@@ -103,6 +125,9 @@ def game_stats(result: Mapping[str, Any]) -> GameStats:
     if all(f"need_t{turn}" in result for turn in turns):
         stats["need_by_turn"] = [result[f"need_t{turn}"] for turn in turns]
         stats["had_by_turn"] = [result[f"had_t{turn}"] for turn in turns]
+    if sink:
+        chances = [result[f"spare_t{turn}"] for turn in turns]
+        stats["spare"] = {"mana": sink, "by_turn": chances}
     return stats
 
 

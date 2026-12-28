@@ -140,8 +140,9 @@ class Profile(_Counts, total=False):
         commander_missed: The notes about mana or cards the sims miss or
             guess at, which can put their plan off. Only there if there are
             any.
-        commander_sink: Whether one has an ability to spend a lot of mana on
-            (notes.mana_sink), which the sims never do. Only there if so.
+        commander_sink: What an ability of theirs that uses up a lot of mana
+            costs (notes.sink_mana). The sims never pay for it, but count how
+            often you could. Only there if one has such an ability.
         commander_untaps: The commander whose lands enter untapped (The
             Wandering Minstrel), by name, so tapped lands cost you less than
             the sims show. Only there if one does.
@@ -175,7 +176,7 @@ class Profile(_Counts, total=False):
     commander_ability: abilities.CommanderAbility
     commander_ability_notes: list[str]
     commander_missed: list[str]
-    commander_sink: bool
+    commander_sink: int
     commander_untaps: str
     colors: str
     limited_lands: int
@@ -531,8 +532,8 @@ def profile(
     missed = [note.text for note in ability_notes if note.missed]
     if missed:
         deck["commander_missed"] = missed
-    if any(notes.mana_sink(card) for card in commander_cards):
-        deck["commander_sink"] = True
+    if sink := max(map(notes.sink_mana, commander_cards), default=0):
+        deck["commander_sink"] = sink
     for card in commander_cards:
         if notes.UNTAPS_LANDS.search(cardtext.text_of(card)):
             deck["commander_untaps"] = card["name"]

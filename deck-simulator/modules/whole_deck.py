@@ -98,11 +98,18 @@ def play(
         "mana_budget": True,
         "partners": deck.get("partners", []),
     }
-    settings.update(changes or {})
-    return _stats(sim.deck_test(**settings))
+    return _play(run, sim, settings | (changes or {}))
 
 
-def _stats(result: dict[str, Any]) -> sim_rows.GameStats:
+def _play(
+    run: sim_run.SimRun, sim: sim_run.SimModule, settings: dict[str, Any]
+) -> sim_rows.GameStats:
+    """Plays a deck, counting the mana your commander's ability could use."""
+    sink = run.deck.get("commander_sink", 0)
+    return _stats(sim.deck_test(**settings, spare=sink), sink)
+
+
+def _stats(result: dict[str, Any], sink: int) -> sim_rows.GameStats:
     """Reads a game summary, each batch's too, and adds up idle_t2_t4.
 
     That's the share of turns 2-4 in which nothing is cast. Ramp, card draw
@@ -111,9 +118,11 @@ def _stats(result: dict[str, Any]) -> sim_rows.GameStats:
     """
     turns = [result[f"idle_t{turn}"] for turn in (2, 3, 4)]
     stats = sim_rows.game_stats(
-        {**result, "idle_t2_t4": sum(turns) / len(turns)}
+        {**result, "idle_t2_t4": sum(turns) / len(turns)}, sink
     )
-    batches = [_stats(batch) for batch in result.get(batch_math.BATCHES, [])]
+    batches = [
+        _stats(batch, sink) for batch in result.get(batch_math.BATCHES, [])
+    ]
     if batches:
         stats["by_batch"] = {
             key: [batch[key] for batch in batches] for key in sim_rows.STAT_KEYS
@@ -133,4 +142,4 @@ def play_typical(
         "curve": None,
         "mana_budget": True,
     }
-    return _stats(sim.deck_test(**settings))
+    return _play(run, sim, settings)

@@ -37,7 +37,7 @@ AS_GOOD = 0.1
 # The vital sign that a cheaper curve helps.
 FAST_START: health.SignKey = "idle_t2_t4"
 # A vital sign's statuses, best first.
-STATUSES = (health.HEALTHY, health.WATCH, health.WORK)
+STATUSES = (health.ON_PURPOSE, health.HEALTHY, health.WATCH, health.WORK)
 
 
 class Details(TypedDict):

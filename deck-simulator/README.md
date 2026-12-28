@@ -167,9 +167,9 @@ that way. A draw that costs mana every time (Kenrith) isn't counted. A Clue is (
 report says that it takes 2 mana the sims don't.
 
 The report also says what your commander does that the sims don't play. That matters most for an ability that costs a lot
-of mana, like Captain Benjamin Sisko's 7: the sims never use it, so they see mana with nothing to spend it on and may
-tell you to cut mana rocks you need. Then the plan comes with a warning that it may be off for your commander. The same
-goes for a commander that makes your spells cheaper (The Ur-Dragon), makes mana the sims can't play (Kinnan), finds
+of mana, like Captain Benjamin Sisko's 7: the sims never use it, but they count how often you'd have the mana for it, and
+never tell you to cut lands or ramp (see "On purpose" below). What the ability does for you isn't in the numbers, so the
+report warns you before its advice. It warns you too about a commander that makes your spells cheaper (The Ur-Dragon), makes mana the sims can't play (Kinnan), finds
 you cards (Captain Sisay), or gets cards into play for free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons).
 
 Two commanders (partners, a commander and its Background, a Doctor and companion) are cast one at a time, each when
@@ -284,6 +284,11 @@ These limits are a judgment, not a rule of Magic. A little yellow is fine if you
 you some fast starts but give you more to do late. "Room to play with" shows that trade for your own deck, and which
 sign has the most room before it turns yellow. If using that room would make worse something that needs a look already
 (more ramp, when you leave mana unused), it isn't counted.
+
+**On purpose** (blue) is for a commander with an ability that costs a lot of mana, like Captain Benjamin Sisko's 7. Mana
+you don't spend on cards can go there, so leaving some isn't held against you. The report says how often you'd have had
+the mana for it by turn 8, no plan or swap cuts your lands or ramp, and a change that leaves you with less spare mana
+says so.
 
 ### Your curve
 

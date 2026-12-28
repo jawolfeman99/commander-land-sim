@@ -36,6 +36,9 @@ from modules import batch_math, sim_cards, sim_rows
 
 # A vital sign's status.
 HEALTHY, WATCH, WORK = "healthy", "watch", "work"
+# The status of unused mana in a deck whose commander has an ability to spend
+# it on: it's there on purpose, so it isn't judged.
+ON_PURPOSE = "on purpose"
 
 
 class Label(NamedTuple):
@@ -56,7 +59,12 @@ LABELS = {
     HEALTHY: Label("\u2713", "Healthy", "green"),
     WATCH: Label("!", "Worth a look", "yellow"),
     WORK: Label("\u2715", "Needs work", "red"),
+    ON_PURPOSE: Label("\u2022", "On purpose", "blue"),
 }
+# The turn by which you'd want the mana for your commander's ability, and the
+# least change in that chance worth naming.
+SPARE_TURN = 8
+SPARE_NOTICE = 0.03
 
 
 # The numbers a vital sign can be.
@@ -245,8 +253,7 @@ SIGNS = [
         key="wasted_t1_t8",
         name="Mana put to use",
         measure="Mana left unused, turns 1-8",
-        says="You leave {} unused in your first 8 turns, with nothing to "
-        "spend it on.",
+        says="You leave {} unused in your first 8 turns.",
         healthy=1.0,
         watch=2.5,
         notice=0.3,
@@ -419,7 +426,7 @@ class Comparison:
     @property
     def off(self) -> bool:
         """Whether your deck isn't healthy here."""
-        return self.yours.status != HEALTHY
+        return self.yours.status in (WATCH, WORK)
 
     def show(self, value: float) -> str:
         """Formats another number to go beside these, such as a limit."""
@@ -490,6 +497,7 @@ def _compare(
 ) -> Comparison:
     """Judges one vital sign of some decks (see compare)."""
     typical = benchmark[sign.key]
+    on_purpose = sign.key == "wasted_t1_t8" and "spare" in benchmark
     limits = (typical + sign.healthy, typical + sign.watch)
     # Each deck's number, and how many of the limits it's clearly past.
     judged = []
@@ -507,8 +515,11 @@ def _compare(
                 value,
                 text=show(sign, value, extra),
                 number=_number(sign, value, extra),
-                status=(HEALTHY, WATCH, WORK)[past],
-                close=any(value > limit for limit in limits[past:]),
+                status=ON_PURPOSE
+                if on_purpose
+                else (HEALTHY, WATCH, WORK)[past],
+                close=not on_purpose
+                and any(value > limit for limit in limits[past:]),
             )
             for value, past in judged
         ),
@@ -516,6 +527,37 @@ def _compare(
         green_to=limits[0],
         red_past=limits[1],
         extra=extra,
+    )
+
+
+def spare_chance(played: sim_rows.GameStats, turn: int = SPARE_TURN) -> float:
+    """Returns how often you've had the mana for your commander's ability.
+
+    Args:
+        played: How the deck plays. Only for one that counts it ("spare").
+        turn: By which turn.
+    """
+    return played["spare"]["by_turn"][turn - 1]
+
+
+def spare_change(
+    before: sim_rows.GameStats, after: sim_rows.GameStats
+) -> tuple[float, str]:
+    """Says how a change moves the mana for your commander's ability.
+
+    Returns:
+        How much more often you have it, and the words: "7 mana to spare on
+        some turn by turn 8 (34% to 27%)". (0.0, "") if it wasn't counted, or
+        hardly changes.
+    """
+    if "spare" not in before or "spare" not in after:
+        return 0.0, ""
+    was, now = spare_chance(before), spare_chance(after)
+    if abs(now - was) < SPARE_NOTICE:
+        return 0.0, ""
+    return now - was, (
+        f"{before['spare']['mana']} mana to spare on some turn by turn "
+        f"{SPARE_TURN} ({was:.0%} to {now:.0%})"
     )
 
 

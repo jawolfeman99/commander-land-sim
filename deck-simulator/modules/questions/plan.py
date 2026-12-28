@@ -8,7 +8,8 @@ best-change, picking the best of many adds a little luck to it.
 
 A plan that adds big spells must also spend at least as much mana by turn 8 as
 your deck does: a hand that's never empty because you can't cast what's in it
-isn't an improvement.
+isn't an improvement. If your commander has an ability that needs a lot of
+mana, no plan cuts lands or ramp.
 
 A question's calls mustn't depend on their results (see sim_run), so it plays
 every plan and picks at the end.
@@ -98,12 +99,13 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
     ramp = {kind: n for kind, n in run.ramp_counts(sim).items() if n}
     ramp.pop(sim.SOL, None)
     cuts: dict[str, card_changes.Cut] = {}
-    if card_changes.plain_lands(deck) > 0:
+    needs_mana = card_changes.needs_mana(deck)
+    if card_changes.plain_lands(deck) > 0 and not needs_mana:
         cuts["land"] = {"what": "land"}
     # A commander that has them enter untapped does this swap's work.
     if deck["tapped"] >= PAIR and "commander_untaps" not in deck:
         cuts["tapped"] = {"what": "tapped"}
-    if ramp:
+    if ramp and not needs_mana:
         kind = max(ramp, key=lambda kind: (sim.COST[kind], ramp[kind]))
         cuts["ramp"] = {"what": "ramp", "kind": kind}
     for name, costs in (
@@ -114,7 +116,8 @@ def moves(run: sim_run.SimRun, sim: sim_run.SimModule) -> list[Move]:
         if costs:
             cuts[name] = {"what": "spell", "cost": costs[0]}
     pairs: list[tuple[str, card_changes.AddKind]] = [
-        ("land", "draw2"),
+        # Card draw goes in for spells where lands have to stay.
+        ("land" if "land" in cuts else "common", "draw2"),
         ("land", "engine"),
         ("ramp", "engine"),
         ("common", "engine"),

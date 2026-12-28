@@ -193,6 +193,16 @@ def plain_lands(deck: classify.Profile) -> int:
     return deck["lands"] - deck["tapped"] - deck["untapped_fetches"]
 
 
+def needs_mana(deck: classify.Profile) -> bool:
+    """Tells whether a deck needs its lands and ramp, even if its spells don't.
+
+    Its commander has an ability to spend mana on. Captain Benjamin Sisko's
+    deck was told to cut four lands because the mana for his ability counted
+    as wasted.
+    """
+    return "commander_sink" in deck
+
+
 def fits_colors(add: AddKind, deck: classify.Profile) -> bool:
     """Tells whether a deck's colors have cards of a kind to add.
 
@@ -431,6 +441,12 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
                 if count == 1
                 else f"{wording.count_word(count)} basic lands"
             )
+            # Four basics is a lot from a deck with seven.
+            have = sum(int(e.get("qty") or 1) for e in basics)
+            if have > count > 1:
+                lands_cut = (
+                    f"{wording.count_word(count)} of your {have} basic lands"
+                )
             return f"{lands_cut} ({_names(basics)})"
         untapped = [
             e for e in lands if not e.get("tapped") and not e.get("fetch")

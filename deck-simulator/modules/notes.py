@@ -1546,6 +1546,15 @@ def _paid_abilities(text: str) -> list[tuple[str, str]]:
     ]
 
 
+def sink_mana(card: Card) -> int:
+    """Returns what a commander's priciest such ability costs, or 0.
+
+    One you can put any amount into (Marath's {X}) counts as SINK_COST, the
+    least that's worth calling one.
+    """
+    return max(_sink_costs(cardtext.text_of(card)), default=0)
+
+
 def mana_sink(card: Card) -> str:
     """Names a commander's abilities that use up a lot of mana, or "".
 
@@ -1561,22 +1570,31 @@ def mana_sink(card: Card) -> str:
     return _sink(cardtext.text_of(card))
 
 
-def _sink(text: str) -> str:
-    """Says the same for the abilities in some rules text (see mana_sink)."""
+def _sink_costs(text: str) -> list[int]:
+    """Returns what the abilities that use up a lot of mana cost."""
+    return [
+        max(cardtext.cost_value(symbols), SINK_COST)
+        for symbols in _sink_symbols(text)
+        if "{X}" in symbols or cardtext.cost_value(symbols) >= SINK_COST
+    ]
+
+
+def _sink_symbols(text: str) -> list[str]:
+    """Returns the mana each ability asks for that spends it for good."""
     costs = [
         cost
         for cost, effect in _paid_abilities(text)
         if not MAKES_MANA.search(effect)
         and not ELSEWHERE.search(f"{cost}: {effect}")
     ]
-    symbols = ["".join(MANA_SYMBOL.findall(cost)).upper() for cost in costs]
-    if any("{X}" in cost for cost in symbols):
+    return ["".join(MANA_SYMBOL.findall(cost)).upper() for cost in costs]
+
+
+def _sink(text: str) -> str:
+    """Says the same for the abilities in some rules text (see mana_sink)."""
+    if any("{X}" in symbols for symbols in _sink_symbols(text)):
         return "an ability that costs as much mana as you like"
-    big = [
-        value
-        for value in map(cardtext.cost_value, symbols)
-        if value >= SINK_COST
-    ]
+    big = _sink_costs(text)
     if not big:
         return ""
     if len(big) == 1:

@@ -891,6 +891,16 @@ class Tally:
             self.add(f"need_t{t + 1}", r["need"][t])
             self.add(f"had_t{t + 1}", r["had"][t])
 
+    def spare(self, r, mana):
+        """Adds whether this much mana has gone unused on one turn, by each
+        turn, with your commander out since an earlier one (deck_test's
+        spare)."""
+        had = False
+        for t in range(self.turns):
+            unused = r["wasted"][t] - (r["wasted"][t - 1] if t else 0)
+            had = had or (r["cmdr_turn"] <= t and unused >= mana)
+            self.add(f"spare_t{t + 1}", had)
+
     def result(self):
         n = float(self.n)
         return {"games": self.n, **{k: v / n for k, v in self.s.items()}}
@@ -904,7 +914,7 @@ HAND_FILTERS = {
 def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
               seed=1, turns=TURNS, engine_early=True, hand=None, avg=None,
               curve=None, random_search=False, cmdr_ability=None, tapped=0,
-              fetches=0, mana_budget=False, partners=()):
+              fetches=0, mana_budget=False, partners=(), spare=0):
     """Whole games with the mulligan rule. avg: target nonland average mana
     value (builds the spell curve). curve: give the spell curve yourself
     instead. engine_early=False holds draw engines until your other spells
@@ -917,7 +927,11 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
     mana_budget (added for analyze.py): also count, by each turn, what your
     commander and the cards you've drawn cost (need_t1, ...) and all the mana
     you've had, spent or not (had_t1, ...). The games don't change.
-    partners: pairs of cards that find each other (see build_deck)."""
+    partners: pairs of cards that find each other (see build_deck).
+    spare (added for analyze.py): also count, by each turn, the chance you've
+    had a turn with this much mana unused and your commander already out
+    (spare_t1, ...), for one with an ability to spend it on. The games don't
+    change."""
     rng = random.Random(seed)
     srng = random.Random(seed + 1_000_003) if random_search else None
     if avg is not None:
@@ -935,6 +949,8 @@ def deck_test(lands=36, ramp=None, draw=None, commander=4, games=20000,
         t.game(r, m)
         if mana_budget:
             t.budget(r)
+        if spare:
+            t.spare(r, spare)
     r = t.result()
     r.update({"lands": lands, "commander": commander, "turns": turns,
               "avg": round(avg_mv(deck), 3), "target": avg})

@@ -112,7 +112,8 @@ def check_rows() -> int:
             # No number, with its unit, is this long ("turn 3.5").
             if any(len(cell) > 16 for line in table.lines for cell in line[1:])
         ]
-    wanted = sim_rows.GameStats.__annotations__.keys()
+    # Only a commander with a use for spare mana has "spare" (_check_sink).
+    wanted = sim_rows.GameStats.__annotations__.keys() - {"spare"}
     yours = rows["your-deck"]["details"]["yours"]
     missing = wanted - yours.keys()
     checks.append((f"every stat is saved: no {sorted(missing)}", not missing))
@@ -1331,7 +1332,76 @@ def check_plan() -> int:
          "Arcane Signet" not in card_changes.add_words(
              "rock", 2, "G", {"arcane signet"})),
     ]  # fmt: skip
-    return support.tally("plan", checks + _examples())
+    return support.tally("plan", checks + _examples() + _spare_mana())
+
+
+def _spare_mana() -> list[tuple[str, bool]]:
+    """Checks a commander that wants spare mana isn't told to have less.
+
+    Captain Benjamin Sisko has a 7-mana ability, and its report cut four of
+    its seven basic lands because it left mana unused.
+    """
+    plain = support.deck_profile(cards=99)
+    wants = support.deck_profile(cards=99, commander_sink=7)
+    without, details = (
+        run_sims.run_all(
+            deck, 200, ["your-deck"], lambda _: None, batches=2, workers=1
+        )[0]["details"]
+        for deck in (plain, wants)
+    )
+    yours = details["yours"]
+    by_turn = yours["spare"]["by_turn"]
+    wasteful = yours | {"wasted_t1_t8": yours["wasted_t1_t8"] + 9.0}
+    judged, plainly = (
+        next(
+            seen
+            for seen in health.compare([stats], benchmark)
+            if seen.sign.key == "wasted_t1_t8"
+        )
+        for stats, benchmark in (
+            (wasteful, details["typical"]),
+            (without["yours"] | {"wasted_t1_t8": 99.0}, without["typical"]),
+        )
+    )
+    more = yours | {
+        "spare": {
+            "mana": 7,
+            "by_turn": [1.0] * len(by_turn),
+        }
+    }
+    gains, _ = trade_offs.trade_words(yours, more, details["typical"])
+    _, losses = trade_offs.trade_words(more, yours, details["typical"])
+
+    def cut(deck: classify.Profile) -> set[str]:
+        """Returns what a plan or a swap may cut from a deck."""
+        run = sim_run.new_run(deck, 100)
+        possible = [
+            *(each for each, _ in plan.moves(run, run.load("curve", "curve"))),
+            *(each for _, each in best_change.cuts(run)),
+        ]
+        return {each["what"] for each in possible}
+
+    return [
+        ("counting spare mana changes no game",
+         {k: v for k, v in yours.items() if k != "spare"} == without["yours"]),
+        (f"the chance of it only rises: {by_turn}",
+         by_turn == sorted(by_turn) and 0 < by_turn[-1] <= 1),
+        ("unused mana is on purpose, not off",
+         judged.yours.status == health.ON_PURPOSE and not judged.off),
+        ("and for other commanders it still needs work",
+         plainly.yours.status == health.WORK),
+        (f"no lands or ramp are cut: {cut(wants)}",
+         not cut(wants) & {"land", "ramp"} and {"land", "ramp"} <= cut(plain)),
+        (f"more spare mana is a gain: {gains}",
+         any("more often" in words for words in gains)),
+        (f"and less of it a loss: {losses}",
+         any("less often" in words for words in losses)),
+        ("a cut says how many basics there are",
+         card_changes.cut_words(
+             {"what": "land"}, 4,
+             [{"name": "Forest", "kind": "land", "mv": 0, "qty": 7}])
+         == "four of your 7 basic lands (Forest)"),
+    ]  # fmt: skip
 
 
 def check_trade_offs() -> int:

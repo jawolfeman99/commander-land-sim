@@ -178,6 +178,15 @@ def _verdict(
             f"Your land count ({lands}) works",
             _none_better(details) + _room(details, rows),
         )
+    if best < lands and "spare" in by_lands[lands]:
+        less = health.spare_change(by_lands[lands], by_lands[best])[1]
+        return advice.finding(
+            advice.GOOD,
+            f"Your land count ({lands}) works",
+            f"With {best} you'd spend {gain:.1f} more mana on spells by turn "
+            "8, but your commander has an ability to spend mana on too"
+            + (f", and you'd less often have {less}." if less else "."),
+        )
     count = abs(best - lands)
     one, many = card_changes.spells_of(cost)
     swap = (
@@ -291,6 +300,11 @@ def _room(details: Details, rows: sim_rows.Rows) -> str:
     if planned := _planned(rows):
         return planned
     lands = details["lands"]
+    if "spare" in details["by_lands"][lands]:
+        return (
+            " Your commander has an ability to spend mana on, so extra lands "
+            "aren't wasted."
+        )
     one_fewer, two_fewer = (
         _stuck(details, rows, lands - fewer) for fewer in (1, 2)
     )

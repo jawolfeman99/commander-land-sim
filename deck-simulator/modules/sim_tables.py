@@ -146,13 +146,26 @@ def signs(
         ]
         for seen in compared
     ]
+    if all("spare" in deck for deck in played):
+        mana = played[0]["spare"]["mana"]
+        lines.append(
+            [
+                f"{mana} mana to spare on some turn by turn "
+                f"{health.SPARE_TURN} (higher is better)",
+                *(f"{health.spare_chance(deck):.0%}" for deck in played),
+            ]
+        )
     spent = compare([], played, ("spent_t1_t8", "spent_t1_t12"))
     lines += [
         [f"{name} (higher is better)", *numbers]
         for name, *numbers in spent.lines
     ]
+    used = {reading.status for seen in compared for reading in seen.readings}
     marks = (
-        f"{label.icon} {label.word.lower()}" for label in health.LABELS.values()
+        f"{label.icon} {label.word.lower()}"
+        for status, label in health.LABELS.items()
+        # Only a few commanders have mana to spare on purpose.
+        if status != health.ON_PURPOSE or status in used
     )
     stars = {
         reading.luck: f" * {reading.luck[0].upper()}{reading.luck[1:]}."

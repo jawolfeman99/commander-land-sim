@@ -344,6 +344,9 @@ def sims_that_failed(deck: Checked) -> list[str]:
     ]
 
 
+# A vital sign's color when it isn't held against the deck: it's healthy, or
+# off on purpose.
+FINE = ("good", "try")
 # The top box, and each vital sign's: its color, and its words or its name.
 ANSWER = re.compile(
     r'<div class="answer (\w+)"><strong>([^<]*)</strong>([^<]*)'
@@ -361,7 +364,7 @@ def answer_and_signs(deck: Checked) -> list[str]:
     if not answer or len(signs) != len(health.SIGNS):
         return [f"no answer box, or {len(signs)} vital signs"]
     color, title, rest = answer.groups()
-    good = sum(css == "good" for css, _ in signs)
+    good = sum(css in FINE for css, _ in signs)
     red = [name for css, name in signs if css == "work"]
     said = re.match(r"(\d+) of (\d+)", title)
     found = []
@@ -377,7 +380,7 @@ def answer_and_signs(deck: Checked) -> list[str]:
     found += [
         f"doesn't name {name}, which is {css}"
         for css, name in signs
-        if css != "good" and name not in rest.lower()
+        if css not in FINE and name not in rest.lower()
     ]
     return found
 

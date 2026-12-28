@@ -348,10 +348,10 @@ def card_ability(
     if sink:
         found.append(
             Note(
-                f"{name} has {sink}, which the sims never use: they count "
-                "mana you'd spend that way as unused, so a plan that cuts "
-                "lands or ramp, or adds bigger spells, may be wrong for your "
-                "deck",
+                f"{name} has {sink}, which the sims never use. They count "
+                "how often you'd have that much mana, and the plan never cuts "
+                "lands or ramp, but what you'd get for it isn't in the "
+                "numbers",
                 missed=True,
             )
         )
