@@ -600,7 +600,11 @@ ASKS: list[tuple[str, int, str]] = [
         r"\bmore card draw\b|\bcut [^.:]* for a draw[ -]",
     ),
     ("card draw", LESS, r"\bless card draw\b|\bcut a draw\b"),
-    ("big spells", MORE, r"\bbigger spells\b"),
+    (
+        "big spells",
+        MORE,
+        r"\bbigger spells\b|\bmore (?:[5-7]-mana spells|spells that cost 8)\b",
+    ),
     ("big spells", LESS, r"\bcut your priciest\b"),
     ("cheap spells", MORE, r"\bmore cheap spells\b|\bmore [12]-mana spells?\b"),
     (
@@ -623,7 +627,9 @@ CHEAP = (1, 2)
 # Words that own up to going against the plan or a vital sign.
 SAYS_SO = re.compile(
     r"\b(?:The plan (?:still |adds |cuts |swaps )|under the plan"
-    r"|one of your vital signs|your land count|if the plan finds one)"
+    r"|one of your vital signs|your land count|the best single swap"
+    r"|if the plan finds one)",
+    re.I,
 )
 
 

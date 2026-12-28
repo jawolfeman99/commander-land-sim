@@ -76,10 +76,10 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    guessed. A deck of another size is scaled to 99 cards; one under 60 is sorted, but not played.
 6. **Running the sims** (`run_sims.py`). It asks every question in the list in `questions/__init__.py` and makes a row
    of each answer. A question is one file in `questions/`, with all there is to it: how it turns the deck's counts into
-   its sim's settings, the numbers it saves, its verdict, its tables and its part of the report. The first five play the
+   its sim's settings, the numbers it saves, its verdict, its tables and its part of the report. The first six play the
    deck itself (`whole_deck.py`): next to the benchmark deck, with more or fewer lands, with every one-card swap,
-   with 50 to 70 plans of up to 4 card changes, and with four cards swapped for bigger ones, cheaper ones or lands. The
-   rest each ask a video's question (all but bonus 3's, on double-faced lands). A question the deck can't feed (no
+   with 50 to 70 plans of up to 4 card changes, with four cards swapped for bigger ones, cheaper ones or lands, and with
+   four more spells of each mana cost. The rest each ask a video's question (all but bonus 3's, on double-faced lands). A question the deck can't feed (no
    lands, say) is skipped with a reason, and one that fails says so on its row while the others go on.
 7. **Writing the report** (`results.py`). It saves everything the check found in the folder's `data/` and draws the
    pages from that: `report.html` (`html_report.py`), and `decklist.html` and `sims.html` (`result_pages.py`). Each is

@@ -55,12 +55,14 @@ HEADINGS = [
     "Your colors",
     "Your commander",
     "One-card swaps",
+    "Your curve",
     "Ramp and card draw",
 ]
 FINDINGS = [
     "land-sweep",
     "colors",
     "best-change",
+    "curve-shape",
     "ramp",
     "card-draw",
     "bonus-01",

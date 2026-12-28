@@ -65,7 +65,8 @@ land, a rock, a draw-two or a draw engine, or in a green deck a mana creature or
 the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50 to 70 small plans of up to 4
 card changes (2 lands for draw spells, 2 mana rocks for bigger spells, 2 tapped lands for untapped ones, and so on,
 alone or two together) and keeps the one that brings your deck's five vital signs closest to healthy. Next it swaps four
-cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up. Then it runs the list
+cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up, and adds four spells
+of each mana cost in turn, in place of four others, to see which cost your deck would gain from most. Then it runs the list
 through every sim in the project folder above this one, each asking the question from its video.
 
 Each check's results go in a folder of their own, in `results/` for decks from the `decks` folder, links and pastes, or
@@ -82,7 +83,7 @@ use), each marked Healthy, Worth a look or Needs work next to the benchmark deck
 tested plan with the real cards to cut and examples to add, "Room to play with", what your deck would gain and give up
 with bigger spells, cheaper ones or more lands, "Fast or big?", whether your deck runs out of cards or out of mana, and what
 the sims can't judge (whether the deck wins).
-After those: a one-line finding per topic, then charts for your mana curve, your games turn by turn, your land count, your colors, your commander, the best one-card swaps
+After those: a one-line finding per topic, then charts for your mana curve, your games turn by turn, your land count, your colors, your commander, the best one-card swaps, which mana costs you'd gain from most
 and which opening hands to keep, with a glossary at the end. Links at the top lead to the rest of the folder:
 
 | File | What's in it |
@@ -283,6 +284,13 @@ These limits are a judgment, not a rule of Magic. A little yellow is fine if you
 you some fast starts but give you more to do late. "Room to play with" shows that trade for your own deck, and which
 sign has the most room before it turns yellow. If using that room would make worse something that needs a look already
 (more ramp, when you leave mana unused), it isn't counted.
+
+### Your curve
+
+"Your curve" in the report shows what four more spells of each mana cost would do for your deck. If your fast start is yellow or
+red, it names the cost that helps that most (often 2-mana spells). If not, it names the one that puts the most extra mana to
+use, if that's at least half a mana by turn 8 and makes no vital sign worse. Often no cost stands out, and your curve is fine as
+it is. The sims count mana, not how strong a card is, so it never says which cheap cards to cut.
 
 ### Fast or big?
 

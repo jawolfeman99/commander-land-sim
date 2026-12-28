@@ -38,6 +38,7 @@ from modules.questions import (
     best_change,
     bonus_01,
     colors,
+    curve_shape,
     land_sweep,
     plan,
     ramp,
@@ -499,6 +500,148 @@ def swap_words(gain: float, later: float = 0.3, *others: sim_rows.Row) -> str:
         {each["folder"]: each for each in (row, *others)}
     )
     return f"{finding['title']}. {finding['text']}" if finding else ""
+
+
+def shape_words(
+    gains: dict[int, float],
+    slow: float = 0.0,
+    faster: dict[int, float] | None = None,
+    emptier: dict[int, float] | None = None,
+    plan_steps: list[card_changes.Step] | None = None,
+) -> str:
+    """Returns what curve-shape says of a made-up deck.
+
+    Args:
+        gains: The mana more spells of each cost gain by turn 8.
+        slow: How many more early turns with nothing cast than the benchmark
+            deck your deck has.
+        faster: How many of those more spells of a cost take away.
+        emptier: How much more often they leave your hand empty.
+        plan_steps: The plan's changes, or none for no plan.
+    """
+    benchmark = support.game_stats(0.2)
+    yours = benchmark | {"idle_t2_t4": 0.2 + slow, "spent_t1_t8": 20.0}
+    details = curve_shape.Details(
+        standard=benchmark,
+        yours=yours,
+        more=curve_shape.MORE,
+        by_cost={
+            cost: yours
+            | {
+                "spent_t1_t8": 20.0 + gain,
+                "idle_t2_t4": yours["idle_t2_t4"] - (faster or {}).get(cost, 0),
+                "empty_t8": 0.2 + (emptier or {}).get(cost, 0),
+            }
+            for cost, gain in gains.items()
+        },
+    )
+    rows = [sim_row("curve-shape", details, 0.1)]
+    if plan_steps:
+        planned = plan.Details(
+            standard=benchmark,
+            yours=yours,
+            shortfall=2.0,
+            worth=0.3,
+            most_cards=4,
+            tried=1,
+            plans=[
+                {
+                    "steps": plan_steps,
+                    "cards": 4,
+                    "shortfall": 0.0,
+                    "result": benchmark,
+                }
+            ],
+        )
+        rows.append(sim_row("plan", planned))
+    said = curve_shape.QUESTION.verdict_in({row["folder"]: row for row in rows})
+    return f"{said['status']}: {said['title']}. {said['text']}" if said else ""
+
+
+def check_curve_shape() -> int:
+    """Checks the curves curve-shape plays, and which cost it picks.
+
+    Four spells of a cost go in and four others come out, each cost giving up
+    its share. A slow deck is told what speeds it up, another what spends more
+    mana, and neither if that makes a vital sign worse.
+    """
+    usual = {1: 7, 2: 22, 3: 11, 4: 7, 5: 2, 6: 2, 7: 1, 8: 1}
+    curves = {cost: curve_shape.with_more(usual, cost) for cost in range(1, 9)}
+    steps: dict[str, list[card_changes.Step]] = {
+        "cuts big": [{"cut": {"what": "spell", "cost": 7}, "add": "spell",
+                      "count": 4}],
+        "adds big": [{"cut": {"what": "land"}, "add": "big", "count": 4}],
+        "adds draw": [{"cut": {"what": "land"}, "add": "draw2", "count": 4}],
+        "cuts 2s": [{"cut": {"what": "spell", "cost": 2}, "add": "lands",
+                     "count": 4}],
+    }  # fmt: skip
+    big = {2: 0.0, 5: 0.84, 6: 0.9, 7: 0.7}
+    cases = [
+        ("the best cost, and one about as good", shape_words(big),
+         ["look: More 6-mana spells would put more mana to use",
+          "(20.0 to 20.9)", "Four more 5-mana spells would do"], ["7-mana"]),
+        ("a small gain isn't one", shape_words({2: 0.0, 6: 0.4}),
+         ["good: No mana cost stands out"], []),
+        ("nor is a cost that empties your hand",
+         shape_words({4: 0.6, 6: 0.9}, emptier={6: 0.2}),
+         ["look: More 4-mana spells"], ["6-mana"]),
+        ("a slow start comes first",
+         shape_words(big, slow=0.04, faster={2: 0.025}),
+         ["look: More 2-mana spells would speed up your start",
+          "fewer early turns with nothing cast"], ["6-mana"]),
+        ("a slow deck isn't slowed down more",
+         shape_words({6: 0.9}, slow=0.04, faster={6: -0.015}),
+         ["good: No mana cost stands out"], []),
+        ("a plan the other way", shape_words(big, plan_steps=steps["cuts big"]),
+         ["The plan cuts big spells instead", "by the mana you spend"], []),
+        ("a plan the other way, for a faster start",
+         shape_words({2: 0.0}, 0.04, {2: 0.025}, plan_steps=steps["cuts 2s"]),
+         ["The plan cuts 2-mana spells instead", "by how fast you start"],
+         ["the mana you spend"]),
+        ("a plan that agrees", shape_words(big, plan_steps=steps["adds big"]),
+         ["The plan adds big spells too."], []),
+        ("a plan that does something else",
+         shape_words(big, plan_steps=steps["adds draw"]),
+         ["The plan makes other changes"], []),
+        ("nothing stands out, but the plan adds some",
+         shape_words({6: 0.1}, plan_steps=steps["adds big"]),
+         ["The plan still adds big spells"], []),
+    ]  # fmt: skip
+    checks = [
+        (
+            f"{cost}: four more of it, four fewer others, none below 0",
+            changed is not None
+            and changed[cost] == usual[cost] + curve_shape.MORE
+            and sum(changed.values()) == sum(usual.values())
+            and min(changed.values()) >= 0,
+        )
+        for cost, changed in curves.items()
+    ]
+    checks += [
+        (
+            f"each cost gives up its share: {curves[6]}",
+            curves[6] == {1: 6, 2: 20, 3: 10, 4: 7, 5: 2, 7: 1, 8: 1, 6: 6},
+        ),
+        (
+            "a deck of one cost can add any other",
+            curve_shape.with_more({3: 9}, 3) is None
+            and curve_shape.with_more({3: 9}, 5) == {3: 5, 5: 4},
+        ),
+        (
+            "too few spells to swap: skipped",
+            curve_shape.QUESTION.cannot_run(support.deck_profile(curve={3: 3}))
+            != "",
+        ),
+    ]
+    checks += [
+        (
+            f"{label}: {said}",
+            all(words in said for words in wanted)
+            and not any(words in said for words in unwanted),
+        )
+        for label, said, wanted, unwanted in cases
+    ]
+    return support.tally("curve shape", checks)
 
 
 # A deck's cards for the made-up reports, one with a name to escape.
@@ -1165,6 +1308,7 @@ def _same_tables(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
             )
             for folder in (
                 "your-deck", "land-sweep", "best-change", "trade-offs",
+                "curve-shape",
                 "colors", "landsim",
             )
         ),
@@ -2108,6 +2252,7 @@ def _played_page(
             "Your colors",
             "Your commander",
             "One-card swaps",
+            "Your curve",
             "Ramp and card draw",
         )
     ] + [
