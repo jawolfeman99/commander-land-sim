@@ -431,6 +431,22 @@ def _keep(helpers: list[classify.Entry]) -> str:
     return words
 
 
+def _all_go(cards: list[classify.Entry]) -> str:
+    """Returns the end of a cut that leaves you no choice, or "".
+
+    Scion of the Ur-Dragon's plan cut Animate Dead with no word of what it
+    does for that deck.
+    """
+    _, helpers = _apart(cards)
+    if not helpers:
+        return ""
+    be, them = ("is", "it") if len(helpers) == 1 else ("are", "them")
+    return (
+        f"; {_names(helpers, None)} {be} worth more here than the sims count, "
+        f"so losing {them} costs you more than the numbers show"
+    )
+
+
 def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
     """Says which of the deck's cards a plan cuts.
 
@@ -487,11 +503,16 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
             f" besides {_names(kept)}" if kept and cut["kind"] == "rock" else ""
         )
         if len(ramp) <= count:
-            return f"{_names(ramp)} (all your {kind[1]}{besides})"
+            return f"{_names(ramp)} (all your {kind[1]}{besides})" + _all_go(
+                ramp
+            )
         top = max(int(e.get("mv") or 0) for e in ramp)
         priciest = [e for e in ramp if int(e.get("mv") or 0) == top]
         if len(priciest) == count:
-            return f"{_names(priciest)} (your priciest {kind[count > 1]})"
+            return (
+                f"{_names(priciest)} (your priciest {kind[count > 1]})"
+                + _all_go(priciest)
+            )
         if all(int(e.get("mv") or 0) == top for e in ramp):
             return (
                 f"{wording.count_word(count)} of your "
@@ -522,14 +543,17 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
         return (
             f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
             f"cost{'' if count > 1 else 's'} {cost})"
-        )
+        ) + _all_go(spells)
     plain, helpers = _apart(spells)
-    if not plain:
-        plain, helpers = helpers, []
     some = (
         f"{wording.count_word(count)} of your "
         f"{wording.count_word(len(spells))} spells that cost {cost}"
     )
+    if not plain:
+        return (
+            f"{some}, the ones you'd miss least, since all of them are worth "
+            f"more here than the sims count ({_names(helpers)})"
+        )
     short = count - len(plain)
     if short > 0:
         # Not enough of the others: some of the helpers have to go too.

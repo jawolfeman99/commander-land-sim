@@ -1289,11 +1289,21 @@ def check_plan() -> int:
              {"what": "spell", "cost": 4}, 2,
              [spells[1], spells[2] | {"name": "Sidisi, Brood Tyrant"}])
          == "Notion Thief and Sidisi, Brood Tyrant (your spells that cost 4)"),
-        ("a spell cut with only such cards still names them",
+        # Ashling, the Limitless: nine 2-mana spells that make mana or cost
+        # less, and the plan cut four with no word of that.
+        ("a spell cut with only such cards names them, and says so",
          card_changes.cut_words({"what": "spell", "cost": 4}, 1,
                           [spells[0], spells[0] | {"name": "Raptor B"}])
-         == "one of your two spells that cost 4, the ones you like least "
+         == "one of your two spells that cost 4, the ones you'd miss least, "
+            "since all of them are worth more here than the sims count "
             "(Hulking Raptor and Raptor B)"),
+        # Scion of the Ur-Dragon's plan cut Animate Dead from a deck full of
+        # Dragons to bring back, and said nothing of it.
+        ("a cut of every card at a cost says which are worth more",
+         card_changes.cut_words({"what": "spell", "cost": 4}, 2, spells[:2])
+         == "Hulking Raptor and Notion Thief (your spells that cost 4); "
+            "Hulking Raptor is worth more here than the sims count, so losing "
+            "it costs you more than the numbers show"),
         ("a cut of the priciest counts 8 or more",
          card_changes.cut_words({"what": "spell", "cost": 8}, 2, spells)
          == "Archfiend and Omniscience (your spells that cost 8 or more)"),
