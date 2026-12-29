@@ -1406,6 +1406,10 @@ CARD_BACK = re.compile(
     # and so does Thrilling Encore about everyone's graveyards.
     r"|\b(?:put on|return )to the battlefield [^.\n]*\bcards?\b[^.\n]*"
     r"\b(?:from|in) (?:your|all|your opponents') graveyards?\b"
+    # So does a card that plays what you mill: Colossal Grave-Reaver, Disa the
+    # Restless. Not one that watches only for itself (Narcomoeba).
+    r"|(?<!\bthis )\bcards? (?:is|are) put into your graveyard from [^.,\n]*, "
+    r"(?:you may )?put (?:it|them|one of them) onto the battlefield"
 )
 # The Auras that enchant a card in a graveyard (Animate Dead), and the spells
 # that name the cards first and put them into play after (Living Death,

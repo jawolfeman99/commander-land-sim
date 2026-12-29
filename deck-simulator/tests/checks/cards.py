@@ -1848,6 +1848,24 @@ NOTE_CASES = [
         "You may play Desert lands from your graveyard.",
         "gets lands back from your graveyard",
     ),
+    # Colossal Grave-Reaver plays a creature you mill; Hedge Shredder's lands
+    # are ramp, and Narcomoeba plays only itself.
+    (
+        "Reaver",
+        "Creature",
+        8,
+        "Whenever one or more creature cards are put into your graveyard from "
+        "your library, put one of them onto the battlefield.",
+        "brings cards back from the graveyard",
+    ),
+    (
+        "Milled",
+        "Creature",
+        2,
+        "When this card is put into your graveyard from your library, you may "
+        "put it onto the battlefield.",
+        "",
+    ),
     # Thrilling Encore names the battlefield before the graveyards.
     (
         "Encore",
