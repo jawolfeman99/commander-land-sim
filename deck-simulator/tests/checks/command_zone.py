@@ -560,7 +560,7 @@ def check_commander_notes() -> int:
         if sum("your graveyard" in said.text for said in found) > 1:
             results.fail(f"{name!r} says it twice: {found}")
     checks = len(COMMANDER_CASES) + _check_sinks(results)
-    checks += _check_wants(results)
+    checks += _check_wants(results) + _check_notes(results)
     return results.finish(checks + _check_two_gains(results), "read right")
 
 
@@ -704,6 +704,42 @@ SINK_CASES = {
     "Whenever you attack, you may pay {3}. If you do, return this card from "
     "your graveyard to your hand.": "",
 }
+
+
+# What the notes say of a commander, by its rules text, and nothing if "".
+NOTE_CASES = {
+    # Codie, Vociferous Codex: his plan added mana creatures, with no word that
+    # he stops you from casting them.
+    "You can't cast permanent spells.\nVigilance": (
+        "stops you from casting permanent spells"
+    ),
+    "You can't cast this spell unless an opponent lost life this turn.": "",
+    # General Tazri: a card in hand doesn't make a deck faster.
+    "When this creature enters, you may search your library for an Ally "
+    "creature card, reveal it, put it into your hand, then shuffle.": (
+        "(you'll run out of cards less often than they show)"
+    ),
+}
+
+
+def _check_notes(results: support.Results) -> int:
+    """Checks what the notes say of made-up commanders.
+
+    Returns:
+        How many cases it checked.
+    """
+    for text, wanted in NOTE_CASES.items():
+        card = support.made_up_card("Leader", "Legendary Creature", 4, text)
+        missed = [
+            note.text
+            for note in abilities.commander_ability([card])[1]
+            if note.missed
+        ]
+        if (
+            not any(wanted in said for said in missed) if wanted else missed
+        ) or any("faster" in said for said in missed):
+            results.fail(f"{text!r}: the notes say {missed}, not {wanted!r}")
+    return len(NOTE_CASES)
 
 
 # Whether such an ability also gets you cards to play.

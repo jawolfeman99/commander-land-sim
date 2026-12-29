@@ -344,6 +344,16 @@ def card_ability(
                 missed=True,
             )
         )
+    stopped = STOPS_YOU.search(text)
+    if stopped:
+        found.append(
+            Note(
+                f"{name} stops you from casting {stopped[1]}, but the sims "
+                "still cast them (your deck gets less done than they show, "
+                "and cards like that help only before your commander is out)",
+                missed=True,
+            )
+        )
     sink = notes.mana_sink(card)
     if sink:
         found.append(
@@ -373,6 +383,11 @@ def card_ability(
 GRANTED = re.compile(
     r"\bcommander creatures you own (?:get|have)\b[^\n]*", re.I
 )
+
+
+# Codie, Vociferous Codex and Nikya of the Old Ways, but not a spell's own "you
+# can't cast this spell unless".
+STOPS_YOU = re.compile(r"^you can't cast (\w+ spells)\.", re.M)
 
 
 # One partner exiles cards that the other lets you play (Pako, Arcane
@@ -459,17 +474,24 @@ def _commander_note(card: Card, kind: str) -> str:
             "makes your spells cheaper, which the sims don't play (your deck "
             "is faster than they show)"
         )
+    finds = notes.finds_card(card, kind)
     does = notes.gets_besides(card, kind)
     if does == notes.FREE_CARDS or (
         does in (notes.CARDS_BACK, notes.GRAVEYARD_CARDS)
         and notes.FROM_GRAVEYARD.search(text)
     ):
         # card_ability says that already, but not what it finds.
-        does = notes.finds_card(card, kind)
+        does = finds
     else:
         does = notes.gets_cards(card, kind)
     if not does:
         return ""
     # Some of the words say already that it's the sims that don't play it.
     who = "" if "the sims" in does else ", which the sims don't play"
-    return f"{does}{who} (your deck is faster than they show)"
+    # A card in hand (General Tazri's Ally) is no mana.
+    shows = (
+        "you'll run out of cards less often than they show"
+        if finds
+        else "your deck is faster than they show"
+    )
+    return f"{does}{who} ({shows})"
