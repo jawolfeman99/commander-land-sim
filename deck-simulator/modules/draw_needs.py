@@ -219,6 +219,13 @@ _UNSEEN = {
     "putting counters on your cards": re.compile(
         r"\bcounters? (?:is|are) put on\b|\byou put [^,]*\bcounters? on\b"
     ),
+    # Stormchaser Drake and Season of Growth: a card's kind doesn't say what
+    # you point it at. Danitha, Sword of Hope draws for Equipment too, and
+    # "a spell an opponent controls" is up to them.
+    "what your spells target": re.compile(
+        r"^(?!.*\bopponents?\b).*"
+        r"\b(?:cast a spell (?:that|with)\b.*\btargets?|becomes? the target)\b"
+    ),
     # Satoru, the Infiltrator: every creature the sims play is cast.
     "getting creatures into play without casting them": re.compile(
         r"\b(?:none of them were|wasn't|weren't) cast\b"

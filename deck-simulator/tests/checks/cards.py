@@ -5396,6 +5396,23 @@ COUNT_CASES = [
 ]
 # What a draw engine says, and what the report says its draw depends on.
 GUESS_CASES = [
+    # Season of Growth and Stormchaser Drake were counted as a card a turn,
+    # with no word that it depends on what you target.
+    (
+        "Whenever you cast a spell that targets a creature you control, draw "
+        "a card.",
+        "what your spells target",
+    ),
+    (
+        "Whenever this creature becomes the target of a spell you control, "
+        "draw a card.",
+        "what your spells target",
+    ),
+    (
+        "Whenever this creature becomes the target of a spell or ability an "
+        "opponent controls, draw a card.",
+        "your opponents",
+    ),
     # Professional Face-Breaker's Treasure comes from combat; one that also
     # makes them without it doesn't depend on it.
     (
