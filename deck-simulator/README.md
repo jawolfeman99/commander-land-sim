@@ -298,10 +298,10 @@ you some fast starts but give you more to do late. "Room to play with" shows tha
 sign has the most room before it turns yellow. If using that room would make worse something that needs a look already
 (more ramp, when you leave mana unused), it isn't counted.
 
-**On purpose** (blue) is for a commander with an ability that costs a lot of mana, like Captain Benjamin Sisko's 7. Mana
-you don't spend on cards can go there, so leaving some isn't held against you. The report says how often you'd have had
-the mana for it by turn 8, no plan or swap cuts your lands or ramp, and a change that leaves you with less spare mana
-says so.
+**On purpose** (blue) is for a commander with an ability that costs a lot of mana, like Captain Benjamin Sisko's 7, or a
+cheap one you can use again and again, like Sliver Queen's (3 mana counts as enough for one of those). Mana you don't
+spend on cards can go there, so leaving some isn't held against you. The report says how often you'd have had the mana
+for it by turn 8, no plan or swap cuts your lands or ramp, and a change that leaves you with less spare mana says so.
 
 ### Your curve
 

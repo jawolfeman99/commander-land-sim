@@ -359,8 +359,8 @@ def card_ability(
         found.append(
             Note(
                 f"{name} has {sink}, which the sims never use. They count "
-                "how often you'd have that much mana, and the plan never cuts "
-                "lands or ramp, but what you'd get for it isn't in the "
+                "how often you'd have the mana for that, and the plan never "
+                "cuts lands or ramp, but what you'd get for it isn't in the "
                 "numbers",
                 missed=True,
             )

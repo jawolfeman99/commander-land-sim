@@ -693,6 +693,21 @@ SINK_CASES = {
     "{2/W}{G/U}{B/P}, {E}{E}: Untap this creature.": (
         "an ability that costs 4 mana"
     ),
+    # Cheap, but one you can use as often as you have mana: Scion of the
+    # Ur-Dragon's 29 ramp cards were called mana wasted, and cut.
+    "{2}: Create a 1/1 colorless Sliver creature token.": (
+        "an ability you can use again and again"
+    ),
+    "{2}: Search your library for a Dragon card, put it into your graveyard, "
+    "then shuffle.": "an ability you can use again and again",
+    # Not one that's soon over, asks for more than mana, has its own time, or
+    # is paid as something happens.
+    "{1}{B}: Regenerate this creature.": "",
+    "{2}, {T}: Create a 1/1 colorless Sliver creature token.": "",
+    "{1}: Create a 1/1 colorless Sliver creature token. Activate only during "
+    "your upkeep.": "",
+    "Whenever you attack, you may pay {1}. If you do, create a 1/1 colorless "
+    "Sliver creature token.": "",
     # Too cheap to matter, no mana at all, or mana for mana.
     "{B}: This creature gets +1/+0 until end of turn.": "",
     "{T}, Discard a card: Draw a card.": "",
@@ -794,6 +809,8 @@ def _check_sinks(results: support.Results) -> int:
          7),
         ("{2}{W}: Gain 5 life.\n{4}{B}: Return target creature.", 5),
         ("{B}: This creature gets +1/+0 until end of turn.", 0),
+        ("{2}: Create a 1/1 colorless Sliver creature token.",
+         notes.SINK_COST),
     ):  # fmt: skip
         card = support.made_up_card(
             "Sink", "Legendary Creature \u2014 Elf", 4, text

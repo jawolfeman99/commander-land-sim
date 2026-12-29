@@ -1541,6 +1541,30 @@ MAKES_MANA = re.compile(
 SINK_COST = 3
 
 
+# A cheaper one counts too if mana is all it asks for, so you can use it again
+# and again, and what it does lasts: a token, a counter, damage, or a card out
+# of your library or a graveyard (Sliver Queen, Scion of the Ur-Dragon). Not
+# "regenerate this", which you seldom need twice, nor one with its own time to
+# use it (Hakim, Loreweaver).
+ONLY_MANA = re.compile(rf"(?:{MANA_SYMBOL.pattern}|\s)+")
+LASTS = re.compile(
+    r"\bcreates?\b|\bputs? [^.]*\bcounters? [^.]*\bon\b"
+    r"|\bdeals? \S+ damage\b|\byour library\b|\bmills?\b|\bgraveyards?\b"
+)
+AT_ITS_TIME = re.compile(
+    r"\bactivate (?:this ability )?only (?!as a sorcery\b)|\bonly once\b"
+)
+
+
+def _again_and_again(cost: str, effect: str) -> bool:
+    """Tells whether an ability is worth using as often as you have mana."""
+    return bool(
+        ONLY_MANA.fullmatch(cost)
+        and LASTS.search(effect)
+        and not AT_ITS_TIME.search(effect)
+    )
+
+
 def _paid_abilities(text: str) -> list[tuple[str, str]]:
     """Returns the abilities a text lets you pay mana for: (cost, effect)."""
     return [
@@ -1553,8 +1577,8 @@ def _paid_abilities(text: str) -> list[tuple[str, str]]:
 def sink_mana(card: Card) -> int:
     """Returns what a commander's priciest such ability costs, or 0.
 
-    One you can put any amount into (Marath's {X}) counts as SINK_COST, the
-    least that's worth calling one.
+    One you can put any amount into (Marath's {X}, or Sliver Queen's {2} again
+    and again) counts as SINK_COST, the least that's worth calling one.
     """
     return max(_sink_costs(cardtext.text_of(card)), default=0)
 
@@ -1569,7 +1593,8 @@ def mana_sink(card: Card) -> str:
     Returns:
         Words such as "an ability that costs 7 mana", "abilities that cost up
         to 5 mana" (Kenrith) or, with {X} in the cost, "an ability that costs
-        as much mana as you like".
+        as much mana as you like". Sliver Queen has "an ability you can use
+        again and again".
     """
     return _sink(cardtext.text_of(card))
 
@@ -1611,27 +1636,34 @@ def _sink_costs(text: str) -> list[int]:
 
 def _sinks(text: str) -> list[tuple[str, str]]:
     """Returns the abilities that use up a lot of mana: (symbols, effect)."""
-    found = [
-        ("".join(MANA_SYMBOL.findall(cost)).upper(), effect)
-        for cost, effect in _paid_abilities(text)
+    found = []
+    # What you may pay as something happens (Inalla, Archmage Ritualist) you
+    # pay once each time.
+    any_time = PAID_ABILITY.findall(text)
+    for cost, effect in _paid_abilities(text):
         # One that makes mana doesn't spend it for good.
-        if not MAKES_MANA.search(effect)
-        and not ELSEWHERE.search(f"{cost}: {effect}")
-    ]
-    return [
-        (symbols, effect)
-        for symbols, effect in found
-        if "{X}" in symbols or cardtext.cost_value(symbols) >= SINK_COST
-    ]
+        if MAKES_MANA.search(effect) or ELSEWHERE.search(f"{cost}: {effect}"):
+            continue
+        symbols = "".join(MANA_SYMBOL.findall(cost)).upper()
+        if (
+            "{X}" in symbols
+            or cardtext.cost_value(symbols) >= SINK_COST
+            or ((cost, effect) in any_time and _again_and_again(cost, effect))
+        ):
+            found.append((symbols, effect))
+    return found
 
 
 def _sink(text: str) -> str:
     """Says the same for the abilities in some rules text (see mana_sink)."""
-    if any("{X}" in symbols for symbols, _ in _sinks(text)):
+    symbols = [symbols for symbols, _ in _sinks(text)]
+    if any("{X}" in cost for cost in symbols):
         return "an ability that costs as much mana as you like"
-    big = _sink_costs(text)
-    if not big:
+    if not symbols:
         return ""
+    if all(cardtext.cost_value(cost) < SINK_COST for cost in symbols):
+        return "an ability you can use again and again"
+    big = _sink_costs(text)
     if len(big) == 1:
         return f"an ability that costs {big[0]} mana"
     return f"abilities that cost up to {max(big)} mana"
