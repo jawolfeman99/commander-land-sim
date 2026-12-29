@@ -54,22 +54,35 @@ def needs(card: scryfall.Card) -> list[draw_needs.Need]:
     Returns:
         Each as a need: "enters" for one you control, which a token can be,
         and "cast" for a spell or a card, which has to be the card itself.
+        Its words are the type as the text first names it, so "planeswalker"
+        and "planeswalkers" are one thing to say.
     """
     text = cardtext.without_reminders(
         cardtext.playable_face(card)["oracle_text"]
     )
-    found = []
+    found: list[draw_needs.Need] = []
     for sentence in cardtext.sentences(text):
         said = _STARTS.sub(lambda word: word[0].lower(), sentence)
         named = [("enters", types) for types in _CONTROLS.findall(said)]
         if _YOURS.search(said) and not _THEIRS.search(said):
             named += [("cast", types) for types in _PLAYS.findall(said)]
-        found += [
-            draw_needs.Need(_uncapped(types), how, _uncapped(types))
-            for how, types in named
-            if _narrow(types)
-        ]
+        for how, types in named:
+            if _narrow(types):
+                small = _uncapped(types)
+                alike = [
+                    need.words
+                    for need in found
+                    if _same_type(need.words, small)
+                ]
+                found.append(draw_needs.Need([*alike, small][0], how, small))
     return [*dict.fromkeys(found)]
+
+
+def _same_type(one: str, other: str) -> bool:
+    """Says whether two types differ only as "Elf" and "Elves" do."""
+    return len(one.split()) == len(other.split()) and (
+        card_types.is_type(one, other, []) or card_types.is_type(other, one, [])
+    )
 
 
 def _uncapped(words: str) -> str:
@@ -108,6 +121,6 @@ def mark(
         for need, name in wants:
             if draw_needs.feeds(card, need):
                 entry["wanted"] = (
-                    f"{name}, whose text names \u201c{need.types}\u201d"
+                    f"{name}, whose text names \u201c{need.words}\u201d"
                 )
                 break

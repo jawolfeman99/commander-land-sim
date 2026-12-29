@@ -6,6 +6,7 @@ import types
 from modules import (
     abilities,
     classify,
+    commander_wants,
     commanders,
     deckbuilding,
     deckfile,
@@ -582,6 +583,18 @@ WANTS_CASES = {
 }
 
 
+# How a commander's types are said: Tam, the Possibility's plan had cards to
+# keep for its "planeswalker" and others for its "planeswalkers".
+WANTS_WORDS = {
+    "Whenever you cast a planeswalker spell, draw a card.\nPlaneswalkers you "
+    "control have ward {1}.": {"planeswalker"},
+    "Elves you control get +1/+1.\nWhenever you cast an Elf spell, you gain 1 "
+    "life.": {"Elves"},
+    "Whenever you cast an artifact spell, draw a card.\nArtifact creatures "
+    "you control have haste.": {"artifact", "artifact creatures"},
+}
+
+
 def _check_wants(results: support.Results) -> int:
     """Checks which cards a commander's text works with.
 
@@ -613,7 +626,16 @@ def _check_wants(results: support.Results) -> int:
         got = [entry["name"] for entry in entries if entry.get("wanted")]
         if sorted(got) != sorted(wanted):
             results.fail(f"{text!r} works with {got}, not {wanted}")
-    return len(WANTS_CASES)
+    for text, words in WANTS_WORDS.items():
+        said = {
+            need.words
+            for need in commander_wants.needs(
+                support.made_up_card("Leader", "Legendary Creature", 4, text)
+            )
+        }
+        if said != words:
+            results.fail(f"{text!r} names {said}, not {words}")
+    return len(WANTS_CASES) + len(WANTS_WORDS)
 
 
 def _check_two_gains(results: support.Results) -> int:
