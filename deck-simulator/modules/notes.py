@@ -546,7 +546,8 @@ _OF_THOSE = (
 MAY_FIND_CARD = re.compile(
     rf"{_LOOKS_THROUGH}"
     # Terra, Magical Adept takes "up to one enchantment card".
-    r"\b(?:reveal|put|choose) ((?:an?|up to one) [^.\n]*?\bcard\b[^.\n]*?) "
+    r"\b(?:reveal|put|choose) (?:up to )?"
+    r"((?:an?|one) [^.\n]*?\bcard\b[^.\n]*?) "
     rf"{_OF_THOSE}\b"
     r"[^\n]*?\binto your hand\b"
     # To cast instead: Durnan of the Yawning Portal's "exile a creature card
@@ -682,6 +683,23 @@ def _finds_itself(card: Card, found: str) -> bool:
     )
 
 
+# "For each card type, you may put a card of that type" (Atraxa, Grand Unifier),
+# "For each color pair, choose a card that's exactly those colors" (Niv-Mizzet
+# Reborn), "For each of those colors, ... a card of that color" (Sanar).
+_FOR_EACH = re.compile(
+    # "Among other spells you've cast this turn": Hurkyl, Master Wizard.
+    r"\bfor each (?:card |of those )?(type|color pair|color)s?\b[^,.\n]*,",
+    re.I,
+)
+_OF_THAT = re.compile(r"\b(?:of that|that's exactly those) (?:type|color)s?$")
+
+
+def _of_each(cards: str, text: str) -> str:
+    """Says what "a card of that type" means, away from the rest of its text."""
+    each = _FOR_EACH.search(text)
+    return _OF_THAT.sub(f"of each {each[1]}", cards) if each else cards
+
+
 def finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":
@@ -689,6 +707,9 @@ def finds_card(card: Card, kind: str) -> str:
     # As it's printed, for its capitals: "an Equipment card". What it finds at
     # a later stage, _at_a_stage reads (Cool but Rude).
     start, _ = stages.split(card["oracle_text"])
+    # Cleave's brackets are only for its other cost: "a [basic land] card" (Dig
+    # Up).
+    start = re.sub(r"[\[\]]", "", start)
     text = SHOWN_AFTER.sub(
         ", reveal those cards, ",
         FINDS_INSTEAD.sub("", cardtext.library_only(start)),
@@ -709,11 +730,7 @@ def finds_card(card: Card, kind: str) -> str:
     if found := FINDS_FIRST.search(text) or FINDS_NAMED.search(text):
         return f"finds you {next(filter(None, found.groups()))}{UNPLAYED}"
     if found := MAY_FIND_CARD.search(text) or MAY_FIND_SOME.search(text):
-        # "For each card type, you may put a card of that type" (Atraxa, Grand
-        # Unifier).
-        cards = next(filter(None, found.groups())).replace(
-            "of that type", "of each type"
-        )
+        cards = _of_each(next(filter(None, found.groups())), text)
         return f"may find you {cards}{UNPLAYED}"
     return ""
 

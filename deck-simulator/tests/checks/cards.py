@@ -4117,7 +4117,7 @@ NOTE_CASES = [
         "library. For each color pair, choose a card that's exactly those "
         "colors from among them. Put the chosen cards into your hand and "
         "the rest on the bottom of your library in a random order.",
-        "may find you a card that's exactly those colors, which",
+        "may find you a card of each color pair, which",
     ),
     (
         "Scroll",
@@ -4237,7 +4237,7 @@ NOTE_CASES = [
         "those colors, you may exile a card of that color from among the "
         "revealed cards. Then shuffle. You may cast the exiled cards this "
         "turn.",
-        "may find you a card of that color, which",
+        "may find you a card of each color, which",
     ),
     (
         "Magical Adept",
@@ -4245,7 +4245,7 @@ NOTE_CASES = [
         3,
         "When this creature enters, mill five cards. Put up to one "
         "enchantment card milled this way into your hand.",
-        "may find you up to one enchantment card, which",
+        "may find you one enchantment card, which",
     ),
     (
         "Jace, Test Sculptor",
@@ -4297,6 +4297,26 @@ NOTE_CASES = [
         "For each card type, you may put a card of that type from among the "
         "revealed cards into your hand. Put the rest on the bottom.",
         "may find you a card of each type, which",
+    ),
+    # Hurkyl, Master Wizard.
+    (
+        "Master Wizard",
+        "Creature \u2014 Human Wizard",
+        3,
+        "At the beginning of your end step, reveal the top five cards of your "
+        "library. For each card type among noncreature spells you've cast "
+        "this turn, you may put a card of that type from among the revealed "
+        "cards into your hand.",
+        "may find you a card of each type, which",
+    ),
+    # Dig Up was said to find "a [basic land] card".
+    (
+        "Digger",
+        "Sorcery",
+        1,
+        "Cleave {1}{B}{B}{G}\nSearch your library for a [basic land] card, "
+        "[reveal it,] put it into your hand, then shuffle.",
+        "finds you a basic land card, which",
     ),
     (
         "Harbinger",

@@ -522,7 +522,7 @@ COMMANDER_CASES = [
         "enchantment card milled this way into your hand.",
         [],
         {},
-        "Lucky Finder may find you up to one enchantment card",
+        "Lucky Finder may find you one enchantment card",
     ),
     # Tokens change no mana or cards (Krenko, Mob Boss).
     (
