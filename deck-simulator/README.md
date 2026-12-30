@@ -168,9 +168,9 @@ Your commander keeps working once it's cast. A commander that draws (Selvala, Ex
 extra card each turn, one that makes mana (Selvala, Heart of the Wilds) adds it each turn, and one that draws when it
 enters draws that many cards once (Kozilek, Butcher of Truth four). One that draws from what your cards do needs at least 1 in 4 of them to do it, or it counts as a
 single card: Miles "Tails" Prower draws for each flying Vehicle, so with 9 cards that make one he'd draw two or three
-all game, not one a turn. One that draws from combat, your opponents or luck (Tovolar, Dire Overlord; Zndrsplt, Eye of
-Wisdom) counts as a card each turn, which is a guess, and the report says so. "Your commander in the sims" in
-the report says what it counted. In the videos the commander did nothing once cast; `--no-commander-ability` plays it
+all game, not one a turn. One that draws from combat, your opponents, luck or what you sacrifice (Tovolar, Dire
+Overlord; Zndrsplt, Eye of Wisdom; Wilhelt, the Rotcleaver) counts as a card each turn, which is a guess, and the
+report says so. "Your commander in the sims" in the report says what it counted. In the videos the commander did nothing once cast; `--no-commander-ability` plays it
 that way. A draw that costs mana every time (Kenrith) isn't counted. A Clue is (Alquist Proft, Master Sleuth), and the
 report says that it takes 2 mana the sims don't.
 

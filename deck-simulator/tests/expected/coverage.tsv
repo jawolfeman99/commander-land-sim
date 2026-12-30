@@ -48,7 +48,7 @@ Aftermath Analyst	spell	gets lands back from your graveyard, which the sims don'
 Agadeem's Awakening // Agadeem, the Undercrypt	land			B
 Agent of Treachery	engine	costs 7, played as a 3-mana card that draws an extra card every turn		
 Agent of the Iron Throne	spell		background background	
-Aggressive Mining	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Aggressive Mining	engine	costs 4, played as a 3-mana card that draws an extra card every turn			what you sacrifice
 Agna Qel'a	land			U
 Airship Engine Room	land tapped			UR
 Ajani's Response	spell	can cost less than its mana value, which the sims don't play, played as a plain spell		
@@ -406,7 +406,7 @@ Goblin Glasswright // Craft with Pride	spell	makes Treasure, played as a plain s
 Golgari Rot Farm	land tapped	land that makes 2 or more mana, played as 1 mana		BG
 Goliath Hatchery	engine	costs 6, played as a 3-mana card that draws an extra card every turn			your opponents
 Gorm the Great	spell		commander partner with Virtus the Veiled	
-Grabby Giant // That's Mine	engine	makes Treasure, and costs 4 and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn		
+Grabby Giant // That's Mine	engine	makes Treasure, and costs 4 and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn			what you sacrifice
 Grasslands	land tapped fetch			WG
 Grave Researcher // Reanimate	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Griselbrand	engine	costs 8, played as a 3-mana card that draws an extra card every turn	commander	
@@ -766,7 +766,7 @@ Sauron's Ransom	draw2	costs 3, played as a 2-mana spell that draws two
 Savage Lands	land tapped			BRG
 Savannah	land			WG
 Scalding Tarn	land fetch			UR
-Scarecrone	engine	brings cards back from the graveyard, which the sims don't play, and draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn		
+Scarecrone	engine	brings cards back from the graveyard, which the sims don't play, and draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn			what you sacrifice
 Sceptre of Eternal Glory	rock	costs 4 and adds 3, but only if you control three or more lands with the same name, played as a 2-mana rock that adds 1		
 Scorched Ruins	land	land that makes 2 or more mana, played as 1 mana		C
 Scorned Villager // Moonscarred Werewolf	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
@@ -775,7 +775,7 @@ Sea Scryer	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1
 Sea-Dasher Octopus	engine				combat
 Seaside Citadel	land tapped			WUG
 Secluded Glen	land			UB
-Seismic Monstrosaur	engine	can be cycled for a land, and costs 6 and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn		
+Seismic Monstrosaur	engine	can be cycled for a land, and costs 6 and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn			what you sacrifice
 Selesnya Sanctuary	land tapped	land that makes 2 or more mana, played as 1 mana		WG
 Serra's Sanctum	land	land that makes more mana as the game goes on, played as 1 mana		W
 Shabraz, the Skyshark	spell		commander partner with Brallin, Skyshark Rider	

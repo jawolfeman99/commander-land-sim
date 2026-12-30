@@ -6,7 +6,8 @@ turn. Many only draw when something happens:
     a type of card       "Whenever a Vehicle you control enters, draw a card"
     a thing you do       "Whenever you gain life", "Whenever you face a dilemma"
     what no sim plays    combat, your opponents, life totals, your creatures
-                         dying, doing something twice in a turn, luck
+                         dying, what you sacrifice, doing something twice
+                         in a turn, luck
 
 A draw spell can depend on something too: how many it counts ("draw a card for
 each creature you control").
@@ -204,6 +205,12 @@ _UNSEEN = {
         # "If you control the artifact with the greatest mana value" (Padeem):
         # of all artifacts, theirs too.
         r"|\bwith the greatest\b"
+    ),
+    # Taii Wakeen: to a creature, by as much as its toughness.
+    "dealing noncombat damage": re.compile(r"\bdeals? noncombat damage\b"),
+    # Keranos, God of Storms draws again only for a land.
+    "which card you reveal": re.compile(
+        r"\byou reveal an? [^,]*\bcard this way\b"
     ),
     "life totals": re.compile(r"\blife total\b|\bor (?:less|more) life$"),
     "your creatures dying": re.compile(
@@ -443,6 +450,11 @@ def _effects(ability: str) -> str:
     )
 
 
+def _with_clues(text: str) -> str:
+    """Spells out "investigate": it makes a Clue, as its reminder says."""
+    return re.sub(r"\b[Ii]nvestigate\b", "create a Clue token", text)
+
+
 def feeds(card: scryfall.Card, need: Need) -> int:
     """Says how well a card feeds an ability.
 
@@ -455,10 +467,7 @@ def feeds(card: scryfall.Card, need: Need) -> int:
     """
     best = int(need.how in ("enters", "cast") and _is_one(card, need))
     for face in card.get("faces") or [card]:
-        # "Investigate" makes a Clue, which only its reminder says.
-        text = re.sub(
-            r"\b[Ii]nvestigate\b", "create a Clue token", face["oracle_text"]
-        )
+        text = _with_clues(face["oracle_text"])
         for ability in cardtext.abilities(text):
             does = _effects(ability)
             if need.how == "enters":
@@ -583,30 +592,40 @@ _USES_UP = re.compile(
     rf"^[^:\n]*\b[Ss]acrifice (?:{cardtext.COUNT}|another) ([\w'-]+?)s?\b"
     r"[^:\n]*:"
 )
+# The same for anything else you give up: "Sacrifice another artifact: Draw a
+# card" (Technodrome), "You may sacrifice another permanent. If you do, ... draw
+# a card" (Vraska, Golgari Queen). A card's own sacrifice happens once.
+_GIVES_UP = re.compile(
+    r"^[^:\n]*\bsacrifice (?!this\b)[^:\n]*:"
+    r"|\byou may sacrifice (?!this\b)[^.\n]*\. if you do\b",
+    re.I,
+)
+_GIVEN_UP = "what you sacrifice"
 
 
 def _waits_for(card: scryfall.Card, draws: str) -> list[str]:
     """Names what a card's draw depends on that no sim plays.
 
     A draw that uses up tokens the card makes depends on what they do:
-    Professional Face-Breaker's Treasure comes from combat damage.
+    Professional Face-Breaker's Treasure comes from combat damage. One that uses
+    up anything else depends on what you have to spare.
 
     Args:
         card: The card.
         draws: The part of one of its abilities that draws (_draw_part).
     """
     waits = _unseen_in(draws)
-    used = _USES_UP.search(draws)
-    if waits or not used:
+    if waits or not _GIVES_UP.search(draws):
         return waits
-    makes = re.compile(rf"\bcreate [^.\n]*\b{used[1]} [^.\n]*\btoken", re.I)
+    used = _USES_UP.search(draws)
     made_by = [
         _unseen_in(_unnamed(card, ability))
-        for ability in cardtext.abilities(card["oracle_text"])
-        if makes.search(ability)
+        for ability in cardtext.abilities(_with_clues(card["oracle_text"]))
+        if used
+        and re.search(rf"\bcreate [^.\n]*\b{used[1]}s?\b", ability, re.I)
     ]
     # One that makes them whatever happens is enough.
-    return made_by[0] if made_by and all(made_by) else []
+    return min(made_by, key=len, default=[_GIVEN_UP])
 
 
 def unseen(card: scryfall.Card) -> str:

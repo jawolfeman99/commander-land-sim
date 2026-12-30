@@ -235,7 +235,7 @@ Bountiful Landscape	land tapped fetch			URG
 Bountiful Promenade	land			WG
 Bounty Board	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Brago, King Eternal	spell		commander	
-Braids, Arisen Nightmare	engine		commander	
+Braids, Arisen Nightmare	engine		commander		what you sacrifice
 Brainstorm	cantrip			
 Brainsurge	draw2	costs 3, played as a 2-mana spell that draws two		
 Branch of Vitu-Ghazi	land			WUBRG
@@ -1434,7 +1434,7 @@ Pelakka Predation // Pelakka Caverns	land tapped			B
 Pendelhaven	land			G
 Pentad Prism	spell	makes mana in a way the sims don't play, played as a plain spell		
 Perception Bobblehead	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Peregrin Took	engine		commander	
+Peregrin Took	engine		commander		what you sacrifice
 Peregrine Drake	spell	makes mana by untapping lands, played as a plain spell		
 Perilous Landscape	land tapped fetch			WUR
 Persist	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		

@@ -5425,6 +5425,39 @@ COUNT_CASES = [
 ]
 # What a draw engine says, and what the report says its draw depends on.
 GUESS_CASES = [
+    # Technodrome and Vraska, Golgari Queen use up a card for each they draw,
+    # which nothing said. A Clue the card makes itself isn't one.
+    (
+        "{T}, Sacrifice another artifact: Draw a card.",
+        "what you sacrifice",
+    ),
+    (
+        "+2: You may sacrifice another permanent. If you do, you gain 1 life "
+        "and draw a card.",
+        "what you sacrifice",
+    ),
+    (
+        "At the beginning of your upkeep, investigate.\nSacrifice a Clue: "
+        "Draw a card.",
+        "",
+    ),
+    # Rat King, Pale Piper.
+    (
+        "Whenever another creature you control dies, create a 1/1 black Rat "
+        "creature token.\nSacrifice a token: Draw a card.",
+        "your creatures dying",
+    ),
+    # Taii Wakeen and Keranos, God of Storms.
+    (
+        "Whenever a source you control deals noncombat damage to a creature "
+        "equal to that creature's toughness, draw a card.",
+        "dealing noncombat damage",
+    ),
+    (
+        "Reveal the first card you draw on each of your turns. Whenever you "
+        "reveal a land card this way, draw a card.",
+        "which card you reveal",
+    ),
     # Season of Growth and Stormchaser Drake were counted as a card a turn,
     # with no word that it depends on what you target.
     (
@@ -5572,7 +5605,7 @@ GUESS_CASES = [
         "you draw an additional card.",
         "",
     ),
-    ("{2}, Sacrifice an artifact: Draw a card.", ""),
+    ("{2}, Sacrifice an artifact: Draw a card.", "what you sacrifice"),
     (
         "Whenever you cast your second spell each turn, draw a card.",
         "doing something twice in a turn",
