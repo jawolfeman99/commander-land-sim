@@ -136,6 +136,12 @@ _THINGS = {
             r"^(?!as this )(?:.*\W)?choose\b.*\n\u2022|^spree\b|^tiered\b"
         ),
     ),
+    # A spell's modes come first on their line; a trigger's come after what it
+    # waits for (Riku of Many Paths).
+    "you cast a modal spell": _Thing(
+        re.compile(r"\bwhenever you cast a modal spell\b"),
+        re.compile(r"^choose\b.*\n\u2022|^spree\b|^tiered\b"),
+    ),
     "you discard a card": _Thing(
         re.compile(r"\bwhenever you discard\b"),
         re.compile(

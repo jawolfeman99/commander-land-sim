@@ -5129,6 +5129,8 @@ CREATED_DRAW = (
     "{T}: Draw a card. Activate only if you created a token this turn."
 )
 DILEMMA_DRAW = "Whenever you face a dilemma, draw a card."
+# Riku of Many Paths.
+MODAL_DRAW = "Whenever you cast a modal spell, draw a card."
 # The choices go with the ability that offers them.
 DISCARD_DRAW = (
     "Whenever you discard a card, choose one that hasn't been chosen this "
@@ -5330,6 +5332,19 @@ UNFED_CASES = [
         DILEMMA_DRAW, "Instant",
         "Choose one \u2014\n\u2022 Scry 1.\n\u2022 Destroy target land.",
         12, FOX, "", "engine",
+    ),
+    (
+        "modal spells",
+        MODAL_DRAW, "Instant",
+        "Choose one \u2014\n\u2022 Scry 1.\n\u2022 Destroy target land.",
+        12, FOX, "", "engine",
+    ),
+    (
+        "a creature's modes don't make its spell modal",
+        MODAL_DRAW, "Creature \u2014 Fox",
+        "When this creature enters, choose one \u2014\n\u2022 Scry 1.\n\u2022 "
+        "You gain 2 life.",
+        12, FOX, "", "spell",
     ),
     (
         "a choice of targets isn't a dilemma",
