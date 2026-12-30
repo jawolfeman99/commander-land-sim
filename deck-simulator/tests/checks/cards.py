@@ -3142,6 +3142,31 @@ NOTE_CASES = [
         "{3}, {T}: Double the amount of each type of unspent mana you have.",
         "makes mana in a way the sims don't play, played as a plain spell",
     ),
+    # Omnath, Locus of Mana and Kruphix, God of Horizons had no note. The Last
+    # Agni Kai keeps mana for a turn, so there's none to save up.
+    (
+        "Locus",
+        "Creature \u2014 Elemental",
+        3,
+        "You don't lose unspent green mana as steps and phases end.",
+        "keeps the mana you don't spend, which the sims lose, played as",
+    ),
+    (
+        "Horizons",
+        "Enchantment Creature \u2014 God",
+        5,
+        "If you would lose unspent mana, that mana becomes colorless instead.",
+        "keeps the mana you don't spend, which the sims lose, played as",
+    ),
+    (
+        "Agni Kai",
+        "Instant",
+        2,
+        "Target creature you control fights target creature an opponent "
+        "controls. Until end of turn, you don't lose unspent red mana as "
+        "steps and phases end.",
+        "",
+    ),
     (
         "Great Split",
         "Enchantment",

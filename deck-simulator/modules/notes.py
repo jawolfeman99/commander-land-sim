@@ -507,12 +507,29 @@ def _with_luck(text: str, names: Callable[[str], str]) -> str:
     return SOMETIMES + does
 
 
+# "You don't lose unspent green mana as steps and phases end" (Omnath, Locus of
+# Mana), "If you would lose unspent mana, that mana becomes colorless instead"
+# (Kruphix, God of Horizons). For one turn, it's no more to spend later (The
+# Last Agni Kai).
+KEEPS_MANA = re.compile(
+    r"(?<!until end of turn, )\b(?:you|players) (?:don't|would) lose unspent\b"
+)
+
+
+def _kept_mana(text: str) -> str:
+    """Names mana you can save up: the sims lose what a turn leaves unused."""
+    if KEEPS_MANA.search(text):
+        return "keeps the mana you don't spend, which the sims lose"
+    return ""
+
+
 def _gets_you(text: str, front_type: str) -> str:
     """Names the mana or cards some rules text gets you, or ""."""
     return (
         _one_shot_mana(text, front_type)
         or _other_mana(text)
         or _land_mana(text)
+        or _kept_mana(text)
         or _graveyard(text)
     )
 
