@@ -742,6 +742,17 @@ CARD_CASES = [
         "the battlefield, then shuffle.",
         "growth",
     ),
+    # Grow from the Ashes finds two only if you pay two more mana.
+    (
+        "Regrowing Ashes",
+        "Sorcery",
+        3,
+        "Kicker {2}\nSearch your library for a basic land card, put it onto "
+        "the battlefield, then shuffle. If this spell was kicked, instead "
+        "search your library for two basic land cards, put them onto the "
+        "battlefield, then shuffle.",
+        "growth",
+    ),
     # A discard you may make for more cards (Bitter Reunion, Highway
     # Robbery) counts like one that's a cost; one card for one doesn't.
     (

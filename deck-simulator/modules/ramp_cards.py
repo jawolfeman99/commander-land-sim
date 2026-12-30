@@ -40,8 +40,17 @@ def lands_sacrificed(text: str) -> int:
     return cardtext.number(found.group(1)) or 1
 
 
+# "If this spell was kicked, instead search your library for two basic land
+# cards" (Grow from the Ashes): more lands, for more mana or once your graveyard
+# is full. The sims play the card at its printed cost, for what that gets.
+_FINDS_MORE = re.compile(
+    r"\bif [^.\n]*, instead search your library for [^.\n]*"
+)
+
+
 def lands_searched(text: str) -> int:
     """Counts the lands one library search finds (Cultivate: 2)."""
+    text = _FINDS_MORE.sub("", text)
     return max(
         cardtext.counts(
             rf"search your library for (?:up to )?({cardtext.COUNT}) "

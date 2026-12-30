@@ -595,7 +595,7 @@ Enduring Vitality	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Energy Refractor	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Enter the Enigma	cantrip			
 Enthusiastic Mechanaut	spell	makes spells cheaper, played as a plain spell		
-Entish Restoration	cultivate			
+Entish Restoration	growth	costs 3, played as a 2-mana spell that finds a land		
 Entomb	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell		
 Ephemerate	spell	can be cast again for free, which the sims don't play, played as a plain spell		
 Eroded Canyon	land tapped			UR
