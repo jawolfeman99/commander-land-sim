@@ -6403,7 +6403,38 @@ def check_explain() -> int:
         )["why"]
         if not why.startswith(f"its {called} spell: "):
             results.fail(f"a {called} spell: sorted as {why!r}")
-    return results.finish(len(EXPLAIN_CASES) + 3)
+    _check_prepared(results)
+    return results.finish(len(EXPLAIN_CASES) + 5)
+
+
+def _check_prepared(results: support.Results) -> None:
+    """Checks the note for a creature whose spell draws once it's prepared.
+
+    Tam, Observant Sequencer // Deep Sight had none.
+    """
+    for spell, expected in (
+        (
+            "You draw a card and gain 1 life.",
+            "draws cards, but only once it's prepared, which the sims don't "
+            "play, played as a plain spell",
+        ),
+        ("Destroy target creature.", ""),
+    ):
+        halves = [
+            support.made_up_card(
+                "Tam",
+                "Creature",
+                4,
+                "Whenever a land you control enters, Tam becomes prepared.",
+            ),
+            support.made_up_card("Sight", "Sorcery", 2, spell),
+        ]
+        whole = support.made_up_card("Tam // Sight", "Creature", 4, "")
+        card = whole | {"layout": "prepare", "faces": halves}
+        kind = cardsort.classify_card(card)["kind"]
+        got = notes.not_modeled(card, kind).text
+        if (kind, got) != ("spell", expected):
+            results.fail(f"prepared for {spell!r}: {kind}, note {got!r}")
 
 
 def check_misreads() -> int:

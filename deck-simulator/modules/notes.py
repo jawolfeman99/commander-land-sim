@@ -175,10 +175,19 @@ def _needs(card: Card, kind: str, note: Note) -> str:
 def _at_a_stage(card: Card, kind: str) -> Note:
     """Says what more a card does once it reaches a stage (see stages).
 
+    So does a creature whose spell waits until it's prepared: Tam, Observant
+    Sequencer draws a card for each land you play.
+
     Args:
         card: The card, which does nothing from the start that isn't played.
         kind: The kind the sims play it as.
     """
+    if card.get("layout") == "prepare" and kind == "spell":
+        prepared = cardtext.halves(card)[-1]
+        # One that enters prepared is counted as its spell.
+        if cardsort.classify_card(prepared)["kind"] in cardsort.DRAW:
+            does = _but_only(f"draws cards{UNPLAYED}", "once it's prepared")
+            return Note(does, _played_as(kind))
     start, later = stages.split(card["oracle_text"])
     # A deck that can't feed its draw has it as a plain spell (Caretaker's
     # Talent, with no tokens): that's no news of a later stage.
