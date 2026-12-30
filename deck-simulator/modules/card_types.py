@@ -14,11 +14,13 @@ import re
 
 COLORS = {"white": "W", "blue": "U", "black": "B", "red": "R", "green": "G"}
 # A type as a card prints it: card types in lowercase, the rest capitalized,
-# and what else a card can be ("historic").
+# and what else a card can be ("historic", or the "prepared" of Codie, Ravenous
+# Codex, which its type line doesn't say: see draw_needs).
 _TYPE = (
     r"(?:(?:non)?(?:artifact|battle|creature|enchantment|instant|land"
     r"|legendary|planeswalker|sorcery|token)s?|(?:non-)?[A-Z][\w'-]+"
-    rf"|{'|'.join(COLORS)}|colorless|historic|multicolored|permanent)"
+    rf"|{'|'.join(COLORS)}|colorless|historic|multicolored|permanent"
+    r"|prepared)"
 )
 _BETWEEN = r"(?:, (?:or )?| or | and/or )(?:an? )?"
 # "Vehicle", "artifact creature", "Aura, Equipment, or Vehicle".

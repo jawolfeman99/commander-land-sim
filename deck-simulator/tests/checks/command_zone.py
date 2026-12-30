@@ -565,7 +565,8 @@ def check_commander_notes() -> int:
 
 
 # A commander's text, and which of some cards it works with: an Officer, a
-# card that makes one, an Elf, an artifact and a creature that makes a Clue.
+# card that makes one, an Elf, an artifact, a creature that makes a Clue and one
+# with a prepared spell.
 WANTS_CASES = {
     "You may cast spells with mana value less than or equal to the number of "
     "Officers you control.": ["Officer", "Recruiter"],
@@ -575,6 +576,8 @@ WANTS_CASES = {
     "Whenever you cast an artifact spell, you gain 1 life.": ["Rock"],
     # A Clue is an artifact you control, though not one you cast.
     "Artifacts you control have ward {1}.": ["Rock", "Sleuth"],
+    # Codie, Ravenous Codex's plan cut its prepared creatures.
+    "Whenever you cast a prepared spell, copy it.": ["Emeritus"],
     # Nearly every deck is full of these.
     "Creatures you control have haste.": [],
     "Each nontoken creature you control has haste.": [],
@@ -615,6 +618,15 @@ def _check_wants(results: support.Results) -> int:
              "investigate."),
         )
     }  # fmt: skip
+    cards["Emeritus"] = support.made_up_card("Emeritus", "Creature", 3, "") | {
+        "layout": "prepare",
+        "faces": [
+            support.made_up_card(
+                "Emeritus", "Creature", 3, "This creature enters prepared."
+            ),
+            support.made_up_card("Bolt", "Instant", 1, "Scry 1."),
+        ],
+    }
     listed = deckfile.parse("".join(f"1 {name}\n" for name in cards))
     for text, wanted in WANTS_CASES.items():
         leader: scryfall.Card = support.made_up_card(
