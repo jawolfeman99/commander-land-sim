@@ -573,6 +573,29 @@ COMMANDER_CASES = [
         {},
         "Garna's ability isn't played",
     ),
+    # The Fifteenth Doctor: cheaper spells don't hide what it finds.
+    (
+        "Fifteenth",
+        "Whenever this creature attacks, mill three cards. You may put an "
+        "artifact card with mana value 2 or 3 from among them into your "
+        "hand.\nArtifact spells you cast cost {1} less to cast.",
+        [],
+        {},
+        "Fifteenth makes your spells cheaper, and may find you an artifact "
+        "card with mana value 2 or 3, which the sims don't play",
+    ),
+    # Nor does its mana (Kolvori, God of Kinship).
+    (
+        "Kolvori",
+        "{T}: Add {G}.\n{1}{G}, {T}: Look at the top six cards of your "
+        "library. You may reveal a legendary creature card from among them and "
+        "put it into your hand. Put the rest on the bottom of your library in "
+        "a random order.",
+        [],
+        {"mana": 1},
+        "Kolvori may find you a legendary creature card, which the sims don't "
+        "play",
+    ),
     # One every turn adds up (Zur the Enchanter).
     (
         "Steady Bringer",

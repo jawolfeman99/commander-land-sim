@@ -39,6 +39,7 @@ from modules import (
     scryfall,
     sim_cards,
     stages,
+    wording,
 )
 
 Card = scryfall.Card
@@ -530,12 +531,16 @@ def _commander_note(card: Card, kind: str) -> str:
     Kinnan make mana the sims have no card for.
     """
     text = cardtext.text_of(card)
-    if discounts.makes_cheaper(text):
-        return (
-            "makes your spells cheaper, which the sims don't play (your deck "
-            "is faster than they show)"
-        )
     found = finds.finds_card(card, kind)
+    if discounts.makes_cheaper(text):
+        # The Fifteenth Doctor finds artifacts too.
+        and_finds = (
+            f", and {found.removesuffix(wording.UNPLAYED)}" if found else ""
+        )
+        return (
+            f"makes your spells cheaper{and_finds}{wording.UNPLAYED} (your "
+            "deck is faster than they show)"
+        )
     does = notes.gets_besides(card, kind)
     if does == free_cards.FREE_CARDS or (
         does in (free_cards.CARDS_BACK, extra_cards.GRAVEYARD_CARDS)

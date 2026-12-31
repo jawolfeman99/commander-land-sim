@@ -12,6 +12,7 @@ Typical use:
 import re
 
 from modules import (
+    cardsort,
     cardtext,
     deckbuilding,
     keywords,
@@ -233,8 +234,12 @@ _TARGET_MILLS = re.compile(
 
 
 def finds_card(card: Card, kind: str) -> str:
-    """Says if a plain spell finds, or may find, another card, or ""."""
-    if kind != "spell":
+    """Says if a card finds, or may find, another card, or "".
+
+    Only for one played as a plain spell or for its mana (Kolvori, God of
+    Kinship): what draws, or finds a land, has got you a card already.
+    """
+    if kind != "spell" and kind not in cardsort.MANA_RAMP:
         return ""
     # As it's printed, for its capitals: "an Equipment card". What it finds at
     # a later stage, _at_a_stage reads (Cool but Rude).
