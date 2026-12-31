@@ -742,6 +742,18 @@ CARD_CASES = [
         "the battlefield, then shuffle.",
         "growth",
     ),
+    # Spirit Water Revival draws seven only if you pay six more mana.
+    (
+        "Water Revival",
+        "Sorcery",
+        3,
+        "As an additional cost to cast this spell, you may waterbend {6}.\n"
+        "Draw two cards. If this spell's additional cost was paid, instead "
+        "shuffle your graveyard into your library, draw seven cards, and you "
+        "have no maximum hand size for the rest of the game.\nExile this "
+        "spell.",
+        "draw2",
+    ),
     # Grow from the Ashes finds two only if you pay two more mana.
     (
         "Regrowing Ashes",

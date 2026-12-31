@@ -621,10 +621,13 @@ FOR_ONE_TURN = re.compile(
 
 
 # More cards on a condition: "draw a card. If a graveyard has twenty or more
-# cards in it, draw three cards instead."
+# cards in it, draw three cards instead." Or for more mana: "If this spell's
+# additional cost was paid, instead shuffle your graveyard into your library,
+# draw seven cards" (Spirit Water Revival).
 MORE_IF = re.compile(
     r"(?<=\. )(?:[^.\n]* \u2014 )?if [^.\n]*, (?:you )?draw [^.\n]* "
     r"cards instead\b[^.\n]*"
+    r"|(?<=\. )if [^.\n]*, instead [^.\n]*\bdraw [^.\n]*\bcards\b[^.\n]*"
     r"|(?<=\n)[^.\n]*\bif [^.\n]*, (?:you )?draw [^.\n]* cards instead\b"
     r"[^.\n]*"
 )
