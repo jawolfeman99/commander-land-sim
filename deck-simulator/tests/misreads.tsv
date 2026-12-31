@@ -54,6 +54,7 @@ Anvil of Bogardan	mentions card draw; tagged: draws again and again	It draws, th
 Applied Geometry	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 April, Reporter of the Weird	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Arc-Slogger	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
+Arcane Artisan	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Arcanum Wings	tagged: puts cards into play	It swaps one Aura for another in your hand, for 3 mana.
 Archghoul of Thraben	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Argent Dais	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
@@ -171,6 +172,7 @@ Braids's Frightful Return	mentions card draw	It depends on what an opponent does
 Brainbite	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Brainstone	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Brass Secretary	mentions card draw	It draws once, by giving itself up, not each turn.
+Bre of Clan Stoutarm	counts as drawing every turn, not tagged	You get a card each time, from your library into play or into your hand.
 Break Down	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Breakthrough	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Breathstealer's Crypt	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -647,7 +649,9 @@ Hollowhead Sliver	mentions card draw; tagged: draws again and again	It draws, th
 Homunculus Horde	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Honest Work	mentions mana; tagged: ramp	It takes over an opponent's creature, so the mana is theirs.
 Hoofprints of the Stag	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Hordewing Skaab	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Horizon Chimera	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Horrid Shadowspinner	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Hostile Investigator	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Howling Wolf	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Huddle Up	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -773,6 +777,7 @@ Kang, Temporal Tyrant	mentions card draw; tagged: draws again and again	It watch
 Kappa Tech-Wrecker	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Karn, Scion of Urza	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Karn, the Great Creator	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
+Kasmina, Enigmatic Mentor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Katara, Seeking Revenge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Kederekt Parasite	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Keen Buccaneer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -926,6 +931,7 @@ Merfolk Traders	mentions card draw	It draws, then discards or puts back about as
 Merfolk Windrobber	mentions card draw	It draws once, by giving itself up, not each turn.
 Mesmeric Trance	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Messenger Drake	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Messenger Jays	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Metamorphose	mentions a land put into play	The land goes to an opponent, not to you.
 Metathran Aerostat	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Mightstone's Animation	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1097,6 +1103,7 @@ Paranormal Analyst	mentions a card put into your hand	It works only with cards t
 Parcel Myr	mentions card draw	It draws once, by giving itself up, not each turn.
 Parcelbeast	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Parker Luck	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
+Part in Friendship	counts as drawing every turn, not tagged	You get a card each time, from your library into play or into your hand.
 Path to Exile	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
 Pattern Matcher	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Pavel Chekov, First Posting	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -1281,6 +1288,7 @@ Sapling of Colfenor	counts as drawing every turn, not tagged	It does get you car
 Sarcomite Myr	mentions card draw	It draws once, by giving itself up, not each turn.
 Sarinth Steelseeker	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Sarkhan the Mad	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
+Sarkhan, the Dragonspeaker	mentions card draw; tagged: draws again and again	It draws only with its last ability, and discards your hand each turn after that.
 Sasaya, Orochi Ascendant // Sasaya's Essence	tagged: ramp	Only its other side does it, and the sims play the side you cast.
 Satoru Umezawa	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Savage Gorilla	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -1396,6 +1404,7 @@ Soldevi Sentry	mentions card draw	Someone else draws the card, not you.
 Solfatara	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Solitary Cell	mentions card draw; tagged: draws again and again	It draws only when a particular card is discarded for it, so it's no steady card draw.
 Solitary Confinement	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
+Songbirds' Blessing	counts as drawing every turn, not tagged	You get a card each time, from your library into play or into your hand.
 Soothsayer Adept	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Soratami Cloudskater	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Soratami Seer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1709,6 +1718,9 @@ Wharf Infiltrator	mentions card draw; tagged: draws again and again	It draws, th
 Wheel and Deal	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Wheel of Potential	mentions card draw; mentions playing cards from elsewhere	How many it draws depends on the energy you've saved, and it exiles your hand first.
 Whirling Catapult	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
+Whirlpool Drake	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Whirlpool Rider	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Whirlpool Warrior	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Whirlwind Technique	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Whiskerquill Scribe	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 White Orchid Phantom	mentions a land put into play	The land goes to the owner of what you removed, not to you.
