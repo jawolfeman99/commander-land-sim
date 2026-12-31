@@ -120,6 +120,39 @@ NOTE_CASES = [
         "card onto the battlefield under your control.",
         "can get cards into play for free, which the sims don't play",
     ),
+    # Untapping your mana rocks is mana, on your own turn.
+    (
+        "Dramatic Reversal",
+        "Instant",
+        2,
+        "Untap all nonland permanents you control.",
+        "makes mana by untapping your mana rocks, played as a plain spell",
+    ),
+    (
+        "Unstoppable Plan",
+        "Enchantment",
+        3,
+        "At the beginning of your end step, untap all nonland permanents you "
+        "control.",
+        "",
+    ),
+    (
+        "Unwinding Clock",
+        "Artifact",
+        4,
+        "Untap all artifacts you control during each other player's untap "
+        "step.",
+        "",
+    ),
+    (
+        "Turnabout",
+        "Instant",
+        4,
+        "Choose artifact, creature, or land. Tap all untapped permanents of "
+        "the chosen type target player controls, or untap all tapped "
+        "permanents of that type that player controls.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
     # The dungeon's first room finds a basic land (Aarakocra Sneak). Having
     # the initiative already finds none.
     (

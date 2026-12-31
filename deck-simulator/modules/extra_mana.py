@@ -138,6 +138,17 @@ def plays_found_land(text: str) -> str:
     return ""
 
 
+# Everything but your lands, on your own turn: Dramatic Reversal, Paradox
+# Engine, Blinkmoth Infusion. Not at your turn's end (Unstoppable Plan) or in
+# someone else's (Unwinding Clock), when there's no mana to spend.
+UNTAPS_ROCKS = re.compile(
+    r"^(?!at the beginning of your end step\b)[^\n]*"
+    r"\buntap all (?:nonland permanents|artifacts)\b"
+    r"(?![^.\n]*\bduring each other player's untap step\b)",
+    re.M,
+)
+
+
 UNTAPS_ONE_LAND = re.compile(r"\buntap target land\b")
 
 
@@ -197,11 +208,16 @@ def land_mana(text: str) -> str:
         r"|gates?)\b)"
         # Early Harvest, Llanowar Druid, Awakening.
         r"|\buntaps? all (?:[a-z]+ (?:and )?)*?"
-        r"(?:lands|forests|plains|islands|swamps|mountains)\b",
+        r"(?:lands|forests|plains|islands|swamps|mountains)\b"
+        # Turnabout.
+        r"|\bchoose [^.\n]*\bland\b[^\n]*\buntap all tapped permanents of "
+        r"that type\b",
         text,
         re.M,
     ):
         return "makes mana by untapping lands"
+    if UNTAPS_ROCKS.search(text):
+        return "makes mana by untapping your mana rocks"
     # More land drops (Azusa, Burgeoning, Sakura-Tribe Scout) and Lander
     # tokens (a basic land later, for {2}).
     if re.search(
