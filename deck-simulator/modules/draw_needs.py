@@ -564,6 +564,8 @@ def _sorted_without(
     return left, cardsort.classify_card(left)
 
 
+# "{4}{U}: Target player draws a card" (Kenrith, the Returned King).
+_COSTS_MANA = re.compile(r"^[^:\n]*\{[0-9wubrgcx]\}[^:\n]*:", re.I)
 # A condition for all an ability does, whichever sentence draws: "{T}: Draw a
 # card. Activate only if you have no cards in hand" (Fool's Tome), "At the
 # beginning of your end step, if you control a creature with power 4 or greater,
@@ -571,6 +573,18 @@ def _sorted_without(
 _FOR_ALL = re.compile(
     r"activate only if|at the beginning of [^,.\n]*, if\b", re.I
 )
+
+
+def without_paid(card: scryfall.Card) -> tuple[scryfall.Card, cardtext.Sorted]:
+    """Returns a card without the draws that cost mana, and its kind then.
+
+    Alquist Proft, Master Sleuth's "{X}{W}{U}{U}, {T}, Sacrifice a Clue: You
+    draw X cards" goes, and the Clue he enters with is left.
+    """
+    return _sorted_without(
+        card,
+        lambda part: bool(_COSTS_MANA.search(cardtext.without_reminders(part))),
+    )
 
 
 def _whether(ability: str) -> list[str]:

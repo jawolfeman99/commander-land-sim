@@ -255,22 +255,17 @@ def card_ability(
     found: list[Note] = []
     kind = cardsort.classify_card(card)["kind"]
     name, text = card["name"], cardtext.text_of(card)
-    draw_lines = [line for line in text.split("\n") if "draw" in line]
-    if (
-        kind in ("engine", "value")
-        and draw_lines
-        and all(
-            re.search(r"\{[0-9wubrgcx]\}", line.partition(":")[0])
-            and ":" in line
-            for line in draw_lines
-        )
+    free, unpaid = draw_needs.without_paid(card)
+    if kind in ("engine", "value") and unpaid["kind"] not in (
+        "engine",
+        "value",
     ):
         # Kenrith's "{4}{U}: Target player draws a card": the sims would
         # have to spend mana on it, so it isn't a free card a turn.
         # Denethor, Stone Seer pays once to be the monarch.
         costs = (
             "comes only after you pay mana"
-            if all(map(draw_cards.crowns_you, draw_lines))
+            if draw_cards.crowns_you(text)
             else "costs mana each time"
         )
         found.append(
@@ -280,7 +275,7 @@ def card_ability(
             )
         )
     elif kind in ("engine", "value"):
-        counted = draw_needs.as_commander(card, deck)
+        counted = draw_needs.as_commander(free, deck)
         if counted.kind == "engine":
             ability["draws"] = 1
         elif counted.kind == "value":

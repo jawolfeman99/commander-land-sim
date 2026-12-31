@@ -297,6 +297,25 @@ def check_pairings() -> int:
 # Made-up commanders: (name, rules text, keywords, the ability read, how the
 # last note starts).
 COMMANDER_CASES = [
+    # What's free is counted apart from what costs mana: a Clue as he enters,
+    # not the cards he draws for X (Alquist Proft, Master Sleuth), and nothing
+    # for a line that draws you no card (Asmodeus the Archfiend).
+    (
+        "Alquist",
+        "When this creature enters, draw a card.\n{U}, {T}, Sacrifice a Clue: "
+        "Draw two cards.",
+        [],
+        {"cast_draw": 1},
+        "Alquist draws a card when it's cast",
+    ),
+    (
+        "Asmodeus",
+        "If you would draw a card, exile the top card of your library face "
+        "down instead.\n{B}, {T}: Draw seven cards.",
+        [],
+        {},
+        "Asmodeus's draw costs mana each time, so it isn't counted",
+    ),
     # It pays once to be the monarch, not each time it draws.
     (
         "Denethor",
