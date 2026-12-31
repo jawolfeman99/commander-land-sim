@@ -749,6 +749,31 @@ def check_fixing() -> int:
     three = support.deck_profile(
         colors="WUB", land_colors={"WUB": 36}, spell_needs={"W": 2, "WU": 2}
     )
+    # Two five-color decks were told their lands held them back more than they
+    # do: a 1-mana spell that needed two colors tapped nearly every land. Half
+    # of these spells are gold, and the cheapest cost 1.
+    needs_five = support.deck_profile(
+        colors="WUBRG",
+        land_colors={"WUBRG": 36},
+        spell_needs={"WUBRG": 1, "W": 1},
+    )
+    too_colored = {
+        folder: [
+            card
+            for card in sim_loader.load(folder, sim).make_deck(
+                colors="WUBRG",
+                **{"curve": {1: 20, 2: 10, 3: 10}}
+                if folder == "colors"
+                else {"avg": 1.5},
+                **deck_colors.spell_colors(needs_five, gold_colors),
+            )
+            if card[0] == engine.SPELL and len(card[2]) > card[1]
+        ]
+        for folder, sim, gold_colors in (
+            ("colors", "fixing", deck_colors.PAIR),
+            ("missing-color", "colorsim", 5),
+        )
+    }
     five = dict.fromkeys("WUBRG", 7) | {"WUBRG": 1}
     cheap = play(
         colors="WUBRG", commander_pips=["W"], land_colors=five, commander=3
@@ -846,9 +871,13 @@ def check_fixing() -> int:
         (
             "a card of two colors out of three is gold where a pair is",
             deck_colors.spell_colors(three, 2)
-            == {"split": [2, 0, 0], "gold": 0.5}
+            == {"split": [2, 0, 0], "gold": 0.5, "cap_pips": True}
             and deck_colors.spell_colors(three, 3)
-            == {"split": [4, 2, 0], "gold": 0.0},
+            == {"split": [4, 2, 0], "gold": 0.0, "cap_pips": True},
+        ),
+        (
+            f"no card needs more colored mana than it costs: {too_colored}",
+            not any(too_colored.values()),
         ),
         (
             "a hybrid symbol is paid by the color more lands make",

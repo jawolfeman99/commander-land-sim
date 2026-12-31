@@ -100,10 +100,14 @@ class SpellColors(TypedDict, total=False):
         split: Each color's share of the spells that aren't gold, in the order
             of the deck's colors.
         gold: The share that are. Left out, it's the videos' 1 in 10.
+        cap_pips: Whether a gold card that costs less mana than it has colors
+            needs only as much colored mana as it costs. The videos' decks
+            can hold a 1-mana card that needs two (colors/fixing.py).
     """
 
     split: list[float]
     gold: float
+    cap_pips: bool
 
 
 def spell_colors(deck: classify.Profile, gold_colors: int) -> SpellColors:
@@ -121,7 +125,7 @@ def spell_colors(deck: classify.Profile, gold_colors: int) -> SpellColors:
     lands = colored_lands(deck)
     needs = deck.get("spell_needs")
     if not needs:
-        return {"split": lands["split"]}
+        return {"split": lands["split"], "cap_pips": True}
     gold = sum(
         count for colors, count in needs.items() if len(colors) >= gold_colors
     )
@@ -136,6 +140,7 @@ def spell_colors(deck: classify.Profile, gold_colors: int) -> SpellColors:
     return {
         "split": split if any(split) else lands["split"],
         "gold": gold / sum(needs.values()),
+        "cap_pips": True,
     }
 
 

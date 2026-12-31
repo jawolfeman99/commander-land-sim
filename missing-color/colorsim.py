@@ -105,7 +105,7 @@ def even_split(k, colors, weight=None):
 
 def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                ramp_color=None, draw_color=None, seed=0, tapped=0, fetches=0, pairs=0,
-               colorless=0, land_list=None, no_color=None):
+               colorless=0, land_list=None, no_color=None, cap_pips=False):
     """Give curve.build_deck's 99 cards colors.
 
     colors      the commander's colors, e.g. "GU"
@@ -133,6 +133,12 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                 them from a real deck). split still sets the spells' colors.
     no_color    the share of the cards that need no color, by kind (added for
                 the deck simulator; see drop_colors). Default: none.
+    cap_pips    a spell that needs every color but costs less than that needs
+                as many of them as it costs, picked at random (added for the
+                deck simulator, off by default). Without it a 1-mana spell in
+                two colors needs two pips, which no Magic card does, and
+                playing one taps nearly all your mana. ../colors/fixing.py
+                has the same option.
     """
     n = len(colors)
     split = list(split or [1] * n)
@@ -191,6 +197,9 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                if len(lab) == 1 and c[1] >= 3]
     for i in rng.sample(singles, round(double * len(singles))):
         labels[i] = labels[i] * 2
+    if cap_pips:
+        labels = ["".join(sorted(rng.sample(lab, c[1]), key=colors.index))
+                  if len(lab) > c[1] else lab for c, lab in zip(spells, labels)]
     for c, lab in zip(spells, labels):
         out.append((SPELL, c[1], lab))
     for c in deck:
