@@ -153,6 +153,34 @@ NOTE_CASES = [
         "permanents of that type that player controls.",
         "makes mana by untapping lands, played as a plain spell",
     ),
+    # Lands you get as a copy, or from someone else's library.
+    (
+        "Rebuild the City",
+        "Sorcery",
+        6,
+        "Choose target land. Create three tokens that are copies of it, except "
+        "they're 3/3 creatures in addition to their other types.",
+        "makes land tokens, played as a plain spell",
+    ),
+    (
+        "Copy Land",
+        "Enchantment",
+        3,
+        "You may have this enchantment enter as a copy of any land on the "
+        "battlefield, except it's an enchantment in addition to its other "
+        "types.",
+        "becomes a copy of a land, played as a plain spell",
+    ),
+    (
+        "Smeagol",
+        "Legendary Creature \u2014 Halfling Horror",
+        3,
+        "Whenever the Ring tempts you, target opponent reveals cards from the "
+        "top of their library until they reveal a land card. Put that card "
+        "onto the battlefield tapped under your control and the rest into "
+        "their graveyard.",
+        "finds lands in a way the sims don't play, played as a plain spell",
+    ),
     # The dungeon's first room finds a basic land (Aarakocra Sneak). Having
     # the initiative already finds none.
     (

@@ -130,8 +130,17 @@ LAND_THEN_PLAYED = re.compile(
 )
 
 
+# The same from someone else's library (Sm\u00e9agol, Helpful Guide).
+THEIR_LAND_PLAYED = re.compile(
+    r"\breveal a land card\. put that card onto the battlefield "
+    r"(?:tapped )?under your control\b"
+)
+
+
 def plays_found_land(text: str) -> str:
     """Says if some rules text puts a land it comes across into play."""
+    if THEIR_LAND_PLAYED.search(text):
+        return FINDS_LANDS
     found = LAND_THEN_PLAYED.search(text)
     if found and not cardtext.someone_else(text, found.start()):
         return FINDS_LANDS
@@ -230,8 +239,17 @@ def land_mana(text: str) -> str:
     if LANDER.search(text):
         return "makes Lander tokens (a land later)"
     # Overlord of the Hauntwoods' Everywhere, Jyoti's Forest Dryads.
-    if re.search(r"\bcreates? [^.\n]*\bland (?:creature )?tokens?\b", text):
+    # Rebuild the City copies a land three times.
+    if re.search(
+        r"\bcreates? [^.\n]*\bland (?:creature )?tokens?\b"
+        r"|\bchoose target land\. create [^.\n]*\btokens? [^.\n]*"
+        r"\bcop(?:y|ies) of it\b",
+        text,
+    ):
         return "makes land tokens"
+    # Copy Land. A land that does (Vesuva) is one already.
+    if re.search(r"\benter as a copy of any land\b", text):
+        return "becomes a copy of a land"
     if UNTAPS_LANDS.search(text):
         return "untaps lands that enter tapped, which the sims don't"
     for sentence in cardtext.sentences(text):
