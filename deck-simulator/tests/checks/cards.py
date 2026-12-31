@@ -484,6 +484,24 @@ CARD_CASES = [
         '"Whenever a creature you control enters, you may draw a card."',
         "spell",
     ),
+    # Any card it mills, each turn (Ripples of Undeath), not only a land card.
+    (
+        "Ripples of Undeath",
+        "Enchantment",
+        2,
+        "At the beginning of your first main phase, mill three cards. Then "
+        "you may pay {1} and 3 life. If you do, put a card from among those "
+        "cards into your hand.",
+        "engine",
+    ),
+    (
+        "Ripples of Mud",
+        "Enchantment",
+        2,
+        "At the beginning of your first main phase, mill three cards. You may "
+        "put a land card from among those cards into your hand.",
+        "spell",
+    ),
     # A mana ability counts if the card gets it too: Jaheira, Friend of the
     # Forest is no token, and Clement, the Worrywort is a Frog.
     (

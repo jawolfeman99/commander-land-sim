@@ -1600,7 +1600,7 @@ Riftstone Portal	land			WG
 Rimewood Falls	land tapped			UG
 Ring of the Lucii	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Ringsight	spell	finds you a card that shares a color with a legendary creature you control, which the sims don't play, played as a plain spell		
-Ripples of Undeath	spell	may find you a card, which the sims don't play, played as a plain spell		
+Ripples of Undeath	engine	draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn		
 Riptide Laboratory	land			C
 Risa	land tapped			WG
 Rise of the Dark Realms	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		

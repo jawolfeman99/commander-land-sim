@@ -508,6 +508,12 @@ SPELLED_OUT = [
         r"your hand\b",
         "draw a card",
     ),
+    # Ripples of Undeath: any of the three it mills.
+    (
+        rf"(\bmill {COUNT} cards\.[^\n]*?)"
+        r"\bput a card from among those cards into your hand\b",
+        r"\1draw a card",
+    ),
     # Phyrexian Portal.
     (
         r"\btarget opponent looks at the top \w+ cards of your library and "

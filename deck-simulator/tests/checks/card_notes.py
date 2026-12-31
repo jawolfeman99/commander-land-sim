@@ -14,6 +14,17 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A card set aside to cast if it's the right kind.
+    (
+        "Vivien, Champion of the Wilds",
+        "Legendary Planeswalker \u2014 Vivien",
+        3,
+        "\u22122: Look at the top three cards of your library. Exile one face "
+        "down and put the rest on the bottom of your library in any order. "
+        "For as long as it remains exiled, you may look at that card and you "
+        "may cast it if it's a creature spell.",
+        "may find you a creature spell, which the sims don't play",
+    ),
     # A card exiled to play this turn for nothing (Mind's Desire).
     (
         "Mind's Desire",

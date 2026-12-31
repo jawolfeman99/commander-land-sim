@@ -65,7 +65,12 @@ MAY_FIND_CARD = re.compile(
     r"|\bexile the top [^.\n]*\bcards of your library\b[^\n]*?"
     r"\byou may cast (an? [^.\n]*?\bspell\b[^.\n]*?) "
     r"from among (?:them|those (?:exiled )?cards)\b"
-    r"(?![^.\n]*\bwithout paying\b)",
+    r"(?![^.\n]*\bwithout paying\b)"
+    # Or set aside, to cast if it's the right kind: Vivien, Champion of the
+    # Wilds' "exile one face down ... you may cast it if it's a creature
+    # spell".
+    rf"|{_LOOKS_THROUGH}\bexile one (?:of them )?face down\b"
+    r"[^\n]*?\byou may cast it if it's (an? [^.\n]*?\bspell)\b",
     re.I,
 )
 
