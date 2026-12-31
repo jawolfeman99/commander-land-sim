@@ -31,6 +31,7 @@ Typical use:
 """
 
 import enum
+import re
 from typing import NamedTuple
 
 
@@ -201,6 +202,15 @@ KEYWORDS = (
         meaning="you become the monarch. "
         "at the beginning of your end step, draw a card",
     ),
+    # Taking it ventures into the Undercity, and so does each upkeep you have
+    # it. Its first room finds a basic land; the ones after that vary.
+    Keyword(
+        "the initiative",
+        Does.READ_AS,
+        pattern=r"\byou take the initiative\b",
+        meaning="you take the initiative. search your library for a basic land "
+        "card, reveal it, put it into your hand",
+    ),
     Keyword("aftermath", Does.OWN_RULE, why="draw_cards.AFTERMATH"),
     Keyword("cascade", Does.OWN_RULE, why="free_cards.ALWAYS_FREE"),
     Keyword("discover", Does.OWN_RULE, why="free_cards.ALWAYS_FREE"),
@@ -305,6 +315,11 @@ KEYWORDS = (
         why="It finds cards with the same name, and you play one of each.",
     ),
     Keyword("transmute", Does.NOTHING, why="It swaps the card for another."),
+    Keyword(
+        "venture into the dungeon",
+        Does.NOTHING,
+        why="What you get depends on the dungeon and the rooms you pick.",
+    ),
 )
 
 # What cardtext.spell_out puts in place of each READ_AS keyword.
@@ -313,6 +328,17 @@ SPELLED_OUT = [
     for keyword in KEYWORDS
     if keyword.does is Does.READ_AS
 ]
+
+
+def in_other_words(text: str) -> str:
+    """Puts what each READ_AS keyword means in its place.
+
+    Args:
+        text: Rules text, in lowercase or as it's printed.
+    """
+    for pattern, meaning in SPELLED_OUT:
+        text = re.sub(pattern, meaning, text, flags=re.I)
+    return text
 
 
 def named(*does: Does) -> tuple[str, ...]:

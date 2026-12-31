@@ -14,6 +14,31 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # The dungeon's first room finds a basic land (Aarakocra Sneak). Having
+    # the initiative already finds none.
+    (
+        "Aarakocra Sneak",
+        "Creature \u2014 Bird Rogue",
+        4,
+        "Flying\nWhen this creature enters, you take the initiative.",
+        "finds you a basic land card, which the sims don't play",
+    ),
+    (
+        "From the Catacombs",
+        "Sorcery",
+        5,
+        "Put target creature card from a graveyard onto the battlefield under "
+        "your control. You take the initiative.",
+        "finds you a basic land card, and brings cards back",
+    ),
+    (
+        "Undercellar Guard",
+        "Creature \u2014 Human Soldier",
+        4,
+        "Whenever this creature attacks, if you have the initiative, it gets "
+        "+2/+2 until end of turn.",
+        "",
+    ),
     # A Clue is a card for {2}, however you get it.
     (
         "Trail",

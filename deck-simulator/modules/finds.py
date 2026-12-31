@@ -14,6 +14,7 @@ import re
 from modules import (
     cardtext,
     deckbuilding,
+    keywords,
     scryfall,
     stages,
     wording,
@@ -218,7 +219,9 @@ def finds_card(card: Card, kind: str) -> str:
     start = re.sub(r"[\[\]]", "", start)
     text = SHOWN_AFTER.sub(
         ", reveal those cards, ",
-        FINDS_INSTEAD.sub("", cardtext.library_only(start)),
+        FINDS_INSTEAD.sub(
+            "", cardtext.library_only(keywords.in_other_words(start))
+        ),
     )
     for sentence in cardtext.sentences(text):
         found = FINDS_CARD.search(sentence)
