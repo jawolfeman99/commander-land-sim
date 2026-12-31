@@ -633,6 +633,14 @@ NOTE_CASES = [
         "\u22123: Target creature gets +5/+5 until end of turn.",
         "makes mana by untapping lands, played as a plain spell",
     ),
+    # So can what's enchanted (Estrid, the Masked) or snow be.
+    (
+        "Jorn, God of Winter",
+        "Legendary Snow Creature \u2014 God",
+        3,
+        "Whenever Jorn attacks, untap each snow permanent you control.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
     # Every land you mill goes into play.
     (
         "Hedge Shredder",

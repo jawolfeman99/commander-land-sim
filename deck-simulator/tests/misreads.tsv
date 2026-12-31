@@ -426,7 +426,6 @@ Ertai Resurrected	mentions card draw	Someone else draws the card, not you.
 Ertai's Scorn	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Erudite Wizard	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Esoteric Duplicator	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
-Estrid, the Masked	tagged: ramp	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
 Etched Monstrosity	mentions card draw; tagged: draws again and again	It uses up the counters it comes with the first time, so it draws once.
 Etched Oracle	mentions card draw; tagged: draws again and again	It uses up the counters it comes with the first time, so it draws once.
 Eternity Snare	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.

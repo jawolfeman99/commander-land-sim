@@ -234,7 +234,11 @@ def land_mana(text: str) -> str:
     if re.search(
         UNTAPS_AGAIN + r"(?:"
         # Avatar Kyoshi: "earthbend 8, then untap that land".
-        r"that land\b|(?:up to )?(?:"
+        r"that land\b"
+        # Estrid, the Masked's "+2: Untap each enchanted permanent you control",
+        # Jorn, God of Winter's snow ones: lands, in a deck built for it.
+        r"|each (?:enchanted|snow) permanent you control\b"
+        r"|(?:up to )?(?:"
         + cardtext.COUNT
         + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|snow"
         r"|tapped)(?:, or |, | or | ))*"
