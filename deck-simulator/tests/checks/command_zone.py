@@ -297,6 +297,15 @@ def check_pairings() -> int:
 # Made-up commanders: (name, rules text, keywords, the ability read, how the
 # last note starts).
 COMMANDER_CASES = [
+    # As much mana as you have tokens starts at 1 (Hazel of the Rootbloom).
+    (
+        "Hazel",
+        "{T}, Pay 2 life, Tap X untapped tokens you control: Add X mana in any "
+        "combination of colors.",
+        [],
+        {"mana": 1},
+        "Hazel adds 1 mana each turn after it's cast (it can make more",
+    ),
     # What's free is counted apart from what costs mana: a Clue as he enters,
     # not the cards he draws for X (Alquist Proft, Master Sleuth), and nothing
     # for a line that draws you no card (Asmodeus the Archfiend).
@@ -357,14 +366,22 @@ COMMANDER_CASES = [
         {"mana": 1},
         "Drawing Mana can draw cards too, which the sims don't play",
     ),
-    # Mana with a condition (Lavinia, Foil to Conspiracy) says so.
+    # Mana with a condition says so. Mana you can't have on your own turn
+    # (Lavinia, Foil to Conspiracy) isn't counted.
+    (
+        "Artifact Mana",
+        "{T}: Add {C}{C}. Activate only if you control an artifact.",
+        [],
+        {"mana": 2},
+        "Artifact Mana adds 2 mana each turn after it's cast, but really only "
+        "if you control an artifact",
+    ),
     (
         "Late Mana",
         "{T}: Add {C}{C}. Activate only during an opponent's turn.",
         [],
-        {"mana": 2},
-        "Late Mana adds 2 mana each turn after it's cast, but really only "
-        "during an opponent's turn",
+        {},
+        "Late Mana makes mana in a way the sims don't play",
     ),
     # Its own affinity: the sims cast it at full cost (Witherbloom).
     (

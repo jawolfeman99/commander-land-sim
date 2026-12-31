@@ -127,6 +127,18 @@ def mana_waits_for(text: str) -> str:
     return needs[0] if needs else ""
 
 
+# Mana that isn't there on your turns: only once it has died (Old-Growth
+# Troll's "When this creature dies ... Enchanted Forest has '{T}: Add {G}{G}'"),
+# or only in between them (Hydro-Man, Fluid Felon; Lavinia, Foil to
+# Conspiracy).
+_NOT_ON_YOUR_TURN = re.compile(
+    r"^when this (?:\w+ )?dies\b"
+    r"|^at the beginning of your end step,(?s:.)*\buntil your next turn, [^.]*"
+    r"\bgains\b"
+    r"|\bactivate only during an opponent's turn\b"
+)
+
+
 def lasting_mana(text: str) -> bool:
     """Tells whether a {T} mana ability can be used every turn on most spells.
 
@@ -138,6 +150,8 @@ def lasting_mana(text: str) -> bool:
     """
     for ability in cardtext.abilities(text):
         if not cardtext.MANA_ABILITY.search(ability):
+            continue
+        if _NOT_ON_YOUR_TURN.search(ability):
             continue
         cost = ability.split(":")[0]
         if "sacrifice" in cost or "exile this" in cost:  # Ether: one burst
@@ -400,10 +414,13 @@ def tap_mana(text: str) -> TapMana:
         # most of it back.
         # "For each", "equal to", "where X is": more mana as the board grows
         # (Gaea's Cradle, Nykthos, Selvala, Heart of the Wilds).
+        # So does "Tap X untapped tokens you control: Add X mana" (Hazel of the
+        # Rootbloom).
         grows = grows or bool(
             re.search(
                 r"\badd [^.]*\b(?:for each|equal to|where x is)\b", effect
             )
+            or re.search(r"\btap x\b[^:]*:[^.]*\badd x\b", line)
         )
         if not is_filter:
             grows = grows or bool(

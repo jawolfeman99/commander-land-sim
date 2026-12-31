@@ -26,6 +26,32 @@ STREAK = (
 # Made-up cards for counts written any way (no list of number words to keep
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
+    # Mana you have only once it has died (Old-Growth Troll), or only between
+    # your turns (Hydro-Man, Fluid Felon).
+    (
+        "Old-Growth Troll",
+        "Creature \u2014 Troll Warrior",
+        3,
+        "Trample\nWhen this creature dies, if it was a creature, return it to "
+        "the battlefield. It's an Aura enchantment with enchant Forest you "
+        "control and \"Enchanted Forest has '{T}: Add {G}{G}.'\"",
+        "spell",
+    ),
+    (
+        "Hydro-Man",
+        "Creature \u2014 Elemental Villain",
+        2,
+        "At the beginning of your end step, untap this creature. Until your "
+        'next turn, he becomes a land and gains "{T}: Add {U}."',
+        "spell",
+    ),
+    (
+        "Lavinia",
+        "Creature \u2014 Human Wizard",
+        3,
+        "{T}: Add {C}{C}. Activate only during an opponent's turn.",
+        "spell",
+    ),
     # Everyone may play the card they exile, you too (Rocco, Street Chef). Not
     # if you can't play your hand meanwhile (Memory Vessel).
     (

@@ -235,7 +235,7 @@ def land_mana(text: str) -> str:
 # other card types and abilities" (Imprisoned in the Moon): it's removal, and
 # the mana goes to whoever has the permanent, seldom you.
 TAKES_ABILITIES = re.compile(
-    r"^.*\b(?:enchanted|target) [^\n]*\bloses all\b[^.\n]*\babilities\b.*$",
+    r"^.*\b(?:enchanted|target) [^.\n]*\bloses all\b[^.\n]*\babilities\b.*$",
     re.M,
 )
 

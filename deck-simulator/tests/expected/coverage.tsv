@@ -427,12 +427,12 @@ Hall of the Bandit Lord	land tapped			C
 Hanweir Battlements	land			C
 Hargilde, Kindly Runechanter	spell	makes mana in a way the sims don't play, played as a plain spell	commander partner group friends forever	
 Harmonized Crescendo	draw3	can cost less than its mana value (convoke), which the sims don't play, played as card draw only			how many it counts ("a card for each permanent you control of that type")
-Harold and Bob, First Numens	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1	commander	
+Harold and Bob, First Numens	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Haunted One	spell		background background	
 Haunted Ridge	land			BR
 Havengul Laboratory // Havengul Mystery	land			B
 Havenwood Battleground	land tapped	land that makes 2 or more mana, played as 1 mana		G
-Hazel of the Rootbloom	rock	costs 4 and adds 3, but only if you tap X untapped tokens you control, played as a 2-mana rock that adds 1	commander	
+Hazel of the Rootbloom	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander	
 Hazoret's Monument	spell	makes spells cheaper, played as a plain spell		
 Heart of Yavimaya	land	land that takes one of your lands back as it enters, played as a land of its own		G
 Hearth Elemental // Stoke Genius	spell	throws away your hand to draw a new one, which the sims don't play, and can cost less than its mana value, played as a plain spell		
@@ -682,7 +682,7 @@ Port Town	land			WU
 Port of Karfell	land tapped			U
 Priest of Forgotten Gods	engine	makes mana in a way the sims don't play, played as card draw only			your creatures dying
 Princess Irulan Corrino	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
-Princess Yue	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander	
+Princess Yue	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Prismari Campus	land tapped			UR
 Prismatic Vista	land fetch			WUBRG
 Profane Command	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
