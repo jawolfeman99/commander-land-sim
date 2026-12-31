@@ -82,6 +82,36 @@ CARD_CASES = [
         "only as a sorcery.",
         "spell",
     ),
+    # Digging until you reveal a land is as sure as a search for one.
+    (
+        "Clifftop Lookout",
+        "Creature \u2014 Frog Scout",
+        3,
+        "When this creature enters, reveal cards from the top of your library "
+        "until you reveal a land card. Put that card onto the battlefield "
+        "tapped and the rest on the bottom of your library in a random order.",
+        "growth",
+    ),
+    (
+        "Voyager",
+        "Legendary Artifact \u2014 Spacecraft",
+        4,
+        "When Voyager enters, reveal cards from the top of your library until "
+        "you reveal two land cards. Put those land cards onto the battlefield "
+        "tapped and the rest on the bottom of your library in a random order.",
+        "cultivate",
+    ),
+    # Not when each attack does.
+    (
+        "The Regalia",
+        "Legendary Artifact \u2014 Vehicle",
+        4,
+        "Whenever The Regalia attacks, reveal cards from the top of your "
+        "library until you reveal a land card. Put that card onto the "
+        "battlefield tapped and the rest on the bottom of your library in a "
+        "random order.",
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

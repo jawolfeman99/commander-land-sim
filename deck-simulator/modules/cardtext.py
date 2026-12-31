@@ -554,6 +554,15 @@ SPELLED_OUT = [
         "draw a card",
     ),
     (REVEAL_UNTIL.format("(two|three|four|x) "), r"draw \1 cards"),
+    # The same for lands that go onto the battlefield (Clifftop Lookout,
+    # Recross the Paths): as sure as a search. Not X of them, which waits for
+    # something (The Ring Goes South), or your opponents' lands.
+    (
+        r"(?<!\bmay )\b(reveal|exile) cards from the top of your library until "
+        r"you \1 (a|two|three) (land cards?)\. put (?:that card|those land "
+        r"cards) onto the battlefield( tapped)?",
+        r"search your library for \2 \3, put it onto the battlefield\4",
+    ),
 ]
 
 
