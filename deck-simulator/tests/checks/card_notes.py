@@ -31,6 +31,25 @@ NOTE_CASES = [
         "your control. You take the initiative.",
         "finds you a basic land card, and brings cards back",
     ),
+    # Each player's search is yours too (Jungle Wayfinder), unless it costs you
+    # a card (Borderland Explorer).
+    (
+        "Jungle Wayfinder",
+        "Creature \u2014 Elf Warrior",
+        3,
+        "When this creature enters, each player may search their library for a "
+        "basic land card, reveal it, put it into their hand, then shuffle.",
+        "finds you a basic land card, which the sims don't play",
+    ),
+    (
+        "Borderland Explorer",
+        "Creature \u2014 Elf Scout",
+        2,
+        "When this creature enters, each player may discard a card. Each "
+        "player who discarded a card this way may search their library for a "
+        "basic land card, reveal it, put it into their hand, then shuffle.",
+        "",
+    ),
     (
         "Undercellar Guard",
         "Creature \u2014 Human Soldier",

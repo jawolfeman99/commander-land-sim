@@ -207,6 +207,14 @@ def _of_each(cards: str, text: str) -> str:
     return _OF_THAT.sub(f"of each {each[1]}", cards) if each else cards
 
 
+# Everyone finds one, you too: Jungle Wayfinder's "each player may search their
+# library for a basic land card, reveal it, put it into their hand".
+_EVERYONE_FINDS = re.compile(
+    r"\beach player may search their library for ([^.\n]*) into their hand\b",
+    re.I,
+)
+
+
 def finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":
@@ -217,6 +225,9 @@ def finds_card(card: Card, kind: str) -> str:
     # Cleave's brackets are only for its other cost: "a [basic land] card" (Dig
     # Up).
     start = re.sub(r"[\[\]]", "", start)
+    start = _EVERYONE_FINDS.sub(
+        r"search your library for \1 into your hand", start
+    )
     text = SHOWN_AFTER.sub(
         ", reveal those cards, ",
         FINDS_INSTEAD.sub(
