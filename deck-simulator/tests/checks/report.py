@@ -737,6 +737,12 @@ def check_report() -> int:
                 not re.search(r"\b(nan|None|inf)\b", page.text),
             ),
         ]
+    # A list whose only land was Maze of Ith got a page with no reason.
+    no_lands = "(your deck has no lands that make mana)"
+    checks += [
+        ("no lands: says why", no_lands in Page(build(empty, lands=0)).text),
+        ("--no-sims: says no why", "deck, so" in Page(build(None)).text),
+    ]
     checks += _played_page(build(played), played)
     checks += _plan_warnings(played)
     checks += _too_cheap(played)

@@ -283,9 +283,11 @@ def _not_played(found: deck_results.DeckResults) -> list[str]:
             "just what each sim you picked found."
         )
     else:
+        why = your_deck.QUESTION.cannot_run(found.profile) if found.rows else ""
         text = (
-            "No sims were played for this deck, so there are no charts: just "
-            "what's in it, and how each card was sorted."
+            f"No sims were played for this deck{f' ({why})' if why else ''}, "
+            "so there are no charts: just what's in it, and how each card was "
+            "sorted."
         )
     return [f'<div class="intro"><p>{text}</p></div>']
 

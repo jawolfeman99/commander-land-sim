@@ -150,7 +150,8 @@ class Question(Generic[D]):
         """Says why this question can't be asked of a deck, or ""."""
         lands, spells = deck["lands"], deck["cards"] - deck["lands"]
         if not lands:
-            return "your deck has no lands"
+            # Maze of Ith is a land, but not one the sims count.
+            return "your deck has no lands that make mana"
         if not spells:
             return "your deck is all lands"
         if self.hand:
