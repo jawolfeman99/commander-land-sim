@@ -634,7 +634,17 @@ IMPULSE = re.compile(
 
 
 def impulse_as_draw(match: re.Match[str]) -> str:
-    """Rewrites one IMPULSE match as the draw it amounts to."""
+    """Rewrites one IMPULSE match as the draw it amounts to.
+
+    One you may play for nothing (Mind's Desire) still says so.
+    """
+    if free := re.search(r"\byou may [^.]*\bwithout paying\b[^.]*", match[0]):
+        return f"{_impulse_count(match)}. {free[0]}"
+    return _impulse_count(match)
+
+
+def _impulse_count(match: re.Match[str]) -> str:
+    """Says how many cards one IMPULSE match draws."""
     if match["single"] or match["choice"] or match["one"]:
         return "draw a card"
     if match["equal"]:

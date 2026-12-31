@@ -14,6 +14,35 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A card exiled to play this turn for nothing (Mind's Desire).
+    (
+        "Mind's Desire",
+        "Sorcery",
+        6,
+        "Shuffle your library. Then exile the top card of your library. Until "
+        "end of turn, you may play that card without paying its mana cost.",
+        "can get cards into play for free, which the sims don't play",
+    ),
+    # A pile everyone plays from, in their own turn (Share the Spoils).
+    (
+        "Share the Spoils",
+        "Enchantment",
+        2,
+        "When this enchantment enters, exile the top card of each player's "
+        "library.\nDuring each player's turn, that player may play a land or "
+        "cast a spell from among cards exiled with this enchantment.",
+        "can play other players' cards, which the sims don't play",
+    ),
+    # Cards that wait face down in play (Primordial Mist).
+    (
+        "Primordial Mist",
+        "Enchantment",
+        5,
+        "At the beginning of your end step, you may manifest the top card of "
+        "your library.\nExile a face-down permanent you control face up: You "
+        "may play that card this turn.",
+        "can play cards it exiles from your library",
+    ),
     # You draw if you find nothing, so it's always a card.
     (
         "Adventure Awaits",

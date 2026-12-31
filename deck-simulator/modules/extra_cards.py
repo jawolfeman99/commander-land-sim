@@ -52,6 +52,10 @@ STEALS = re.compile(
     # You're the one who exiled it (Vulcan Mind-Meld), or whose creature hit
     # them (Curse of Hospitality).
     r"|\b(?:the player who exiled it|that creature's controller) may play\b"
+    # A pile everyone plays from, each in their own turn (Share the Spoils,
+    # Ian Malcolm, Chaotician).
+    r"|\bduring each player's turn, that player may (?:play|cast) [^.\n]*"
+    r"\bfrom among (?:the )?cards [^.\n]*\bexiled with this\b"
 )
 
 
@@ -90,6 +94,10 @@ PLAYS_EXILED = re.compile(
     # Rona, Disciple of Gix says it the other way round.
     r"|\byou may (?:play|cast)\b[^.\n]*\bexiled with this\b(?s:.)*"
     r"\bexile [^.\n]*\bof your library\b"
+    # Primordial Mist's cards wait face down in play first.
+    r"|\b(?:manifest|cloak) the top card of your library\b(?s:.)*"
+    r"\bexile a face-down permanent you control\b[^.\n]*: you may play that "
+    r"card\b"
 )
 
 

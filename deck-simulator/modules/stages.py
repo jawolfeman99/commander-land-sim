@@ -48,13 +48,15 @@ UNEXPLAINED = ("Max speed",)
 # able") or what happens in place of something ("if you would create a Clue"),
 # or that only keeps an ability to once a turn ("if you haven't added mana with
 # this ability this turn").
-# Your own turn comes around every time ("during each of your turns"), and you
-# do tap things for mana ("if you tap a permanent for mana").
+# Your own turn comes around every time ("during each of your turns", "each
+# player's turn"), and you do tap things for mana ("if you tap a permanent for
+# mana").
 _NEEDS = (
     r"((?:if|as long as|during)"
     r"(?! (?:able|you do|you don't|you tap|a player does|no one does)\b"
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
-    r"|(?<=\bduring) (?:each of )?your turns?\b(?! and\b))"
+    r"|(?<=\bduring) (?:(?:each of )?your turns?\b(?! and\b)"
+    r"|each player's turn\b))"
     r"(?![^,.\n]*\b(?:this way|with this ability|can't|don't|would)\b)"
     rf" [^,.\n]*{MORE_OF_A_LIST})"
 )
