@@ -484,6 +484,47 @@ CARD_CASES = [
         '"Whenever a creature you control enters, you may draw a card."',
         "spell",
     ),
+    # A mode you can choose again draws each time (Mystic Confluence), for as
+    # many as its price leaves (Season of Weaving), if the card is yours
+    # (Season of the Burrow).
+    (
+        "Mystic Confluence",
+        "Instant",
+        5,
+        "Choose three. You may choose the same mode more than once.\n\u2022 "
+        "Return target creature to its owner's hand.\n\u2022 Draw a card.",
+        "draw3",
+    ),
+    (
+        "Season of Two",
+        "Sorcery",
+        5,
+        "Choose up to five {P} worth of modes. You may choose the same mode "
+        "more than once.\n{P}{P} \u2014 Draw a card.\n{P}{P}{P} \u2014 You "
+        "gain 3 life.",
+        "draw2",
+    ),
+    (
+        "Season of the Burrow",
+        "Sorcery",
+        5,
+        "Choose up to five {P} worth of modes. You may choose the same mode "
+        "more than once.\n{P} \u2014 Create a 1/1 white Rabbit creature "
+        "token.\n{P}{P} \u2014 Exile target nonland permanent. Its controller "
+        "draws a card.",
+        "spell",
+    ),
+    # Not when it already draws one for each of something (Season of Loss).
+    (
+        "Season of Loss",
+        "Sorcery",
+        5,
+        "Choose up to five {P} worth of modes. You may choose the same mode "
+        "more than once.\n{P} \u2014 Each player sacrifices a creature of "
+        "their choice.\n{P}{P} \u2014 Draw a card for each creature you "
+        "controlled that died this turn.",
+        "draw3",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

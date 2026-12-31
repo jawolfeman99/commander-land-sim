@@ -527,12 +527,49 @@ def trades_hand(text: str) -> bool:
     )
 
 
+# Modes you can choose again: Mystic Confluence's "Choose three", or the "five
+# {P} worth of modes" of Season of Weaving, where each says its price.
+_MODES_AGAIN = re.compile(
+    rf"\bchoose (?:up to )?({cardtext.COUNT})(?: \{{p\}} worth of modes)?\. "
+    r"you may choose the same mode more than once\.((?:\n(?:\u2022|\{p\}).*)+)"
+)
+
+
+def modes_again(text: str) -> str:
+    """Adds up the draws of a mode you can choose more than once.
+
+    Mystic Confluence's "Draw a card", chosen three times, draws three. Not a
+    draw that counts something (Season of Loss): that can be any number.
+    """
+
+    def added_up(modes: re.Match[str]) -> str:
+        """Returns the modes, each drawing all it can."""
+        choices = cardtext.number(modes[1]) or 1
+        lines = []
+        for mode in modes[2].split("\n"):
+            each = cards_drawn(mode)
+            times = choices // max(1, mode.count("{p}"))
+            lines.append(
+                re.sub(
+                    rf"\b(draws?) {cardtext.COUNT} cards?\b",
+                    rf"\1 {each * times} cards",
+                    mode,
+                )
+                if each and not DRAWS_FOR_EACH.search(mode)
+                else mode
+            )
+        return "\n".join(lines)
+
+    return _MODES_AGAIN.sub(added_up, text)
+
+
 def draw_text(text: str) -> str:
     """Rewrites a card's text so the draw rules see only real card draw.
 
     Returns:
         The text with looting, conditions and put-backs netted out.
     """
+    text = modes_again(text)
     text = INSTEAD_OF_LOSING.sub("", AFTERMATH.sub("", text))
     text = NEW_HAND.sub("", text)
     if DISCARDS_TO_TAP.search(text):
