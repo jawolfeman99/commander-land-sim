@@ -2241,4 +2241,12 @@ def check_names() -> int:
         for place, name in places.items()
     ]
     checks.append(("its link is to the real card", line.name == real))
+    # Chun-Li's report was headed "Zethi, Arcane Blademaster".
+    _, deck = classify.build(parsed, cards, [listed])
+    checks.append(
+        (
+            f"your commander: {deck['commander_names']}",
+            deck["commander_names"] == [shown],
+        )
+    )
     return support.tally("names", checks)

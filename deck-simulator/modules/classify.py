@@ -141,7 +141,8 @@ class Profile(_Counts, total=False):
             two), and at least 1.
         ramp: All the ramp (count_totals adds it up), and draw all the draw.
         commander_known: False if the cost is only assumed.
-        commander_names: The commanders' names.
+        commander_names: The commanders' names, as the report says them
+            (cardtext.shown_name).
         commander_costs: The mana each costs, in the same order.
         commander_colors: Their color identities, in the order they're cast
             (costlier first).
@@ -276,12 +277,19 @@ def build(
     land_cards.fetch_colors(entries, cards)
     land_cards.limit_colors(entries, cards, deck, overridden)
     commander_wants.mark(entries, cards, leaders)
-    return entries, profile(
+    totals = profile(
         entries,
         leaders,
         deck,
         deckbuilding.colors_let_in(entries, cards, commander),
     )
+    # Chun-Li, Countless Kicks is Zethi, Arcane Blademaster.
+    totals["commander_names"] = [
+        cardtext.shown_name(cards[name]["name"], name)
+        for name in commander
+        if name in cards
+    ]
+    return entries, totals
 
 
 # Spells costing this or more share the curve's top bucket, as in the curve
