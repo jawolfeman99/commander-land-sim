@@ -317,6 +317,8 @@ FREE_SPELLS = re.compile(
     # "If you cast a spell this way, you cast it without paying" (Brilliant
     # Ultimatum).
     r"|\byou cast it without paying its mana cost\b"
+    # Your commander, for a turn (Hellkite Courser).
+    r"|\bput a commander [^.\n]*\bfrom the command zone onto the battlefield\b"
     # You're one of "any player" (Aluren), "each player" (Guff Rewrites
     # History) and the player whose turn it is (Omen Machine).
     r"|(?<!of )\b(?:any|each|the) player (?:may )?casts? [^.\n]*"

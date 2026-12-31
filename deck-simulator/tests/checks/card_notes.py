@@ -643,6 +643,17 @@ NOTE_CASES = [
         "put them onto the battlefield tapped.\nCrew 1",
         "finds lands in a way the sims don't play, played as a plain spell",
     ),
+    # Your commander, for a turn, without its cost.
+    (
+        "Hellkite Courser",
+        "Creature \u2014 Dragon",
+        6,
+        "Flying\nWhen this creature enters, you may put a commander you own "
+        "from the command zone onto the battlefield. It gains haste. Return "
+        "it to the command zone at the beginning of the next end step.",
+        "can get cards into play for free, which the sims don't play, played "
+        "as a plain spell",
+    ),
     # Untapping your mana rocks is mana, on your own turn.
     (
         "Dramatic Reversal",
