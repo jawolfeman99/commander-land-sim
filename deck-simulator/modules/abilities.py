@@ -398,10 +398,18 @@ def card_ability(
     if stopped:
         found.append(
             Note(
-                f"{name} stops you from casting {stopped[1]}, "
+                f"{name} stops you from casting {stopped[1] or stopped[2]}, "
                 "but the sims "
                 "still cast them (your deck gets less done than they show, "
                 "and cards like that help only before your commander is out)",
+                missed=True,
+            )
+        )
+    if LANDS_STAY_TAPPED.search(text):
+        found.append(
+            Note(
+                f"{name} keeps your lands from untapping, but the sims untap "
+                "them every turn (your deck gets less done than they show)",
                 missed=True,
             )
         )
@@ -486,8 +494,16 @@ GRANTED = re.compile(
 
 
 # Codie, Vociferous Codex and Nikya of the Old Ways, but not a spell's own "you
-# can't cast this spell unless".
-STOPS_YOU = re.compile(r"^you can't cast (\w+ spells)\.", re.M)
+# can't cast this spell unless". Gaddock Teeg stops everyone.
+STOPS_YOU = re.compile(
+    r"^you can't cast (\w+ spells)\."
+    r"|^(\w+ spells with mana value \d+ or greater) can't be cast\.",
+    re.M,
+)
+
+
+# Hokori, Dust Drinker.
+LANDS_STAY_TAPPED = re.compile(r"^lands don't untap during", re.M)
 
 
 # One partner exiles cards that the other lets you play (Pako, Arcane

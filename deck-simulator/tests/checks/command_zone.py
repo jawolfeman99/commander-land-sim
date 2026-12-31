@@ -1017,6 +1017,13 @@ NOTE_CASES = {
         "stops you from casting permanent spells"
     ),
     "You can't cast this spell unless an opponent lost life this turn.": "",
+    # Gaddock Teeg and Hokori, Dust Drinker stop everyone, you too.
+    "Noncreature spells with mana value 4 or greater can't be cast.": (
+        "stops you from casting noncreature spells with mana value 4 or greater"
+    ),
+    "Lands don't untap during their controllers' untap steps.": (
+        "keeps your lands from untapping"
+    ),
     # Your commander is never in your hand (Bebop, Warthog Warrior; The Balrog
     # of Moria; Altanak, the Thrice-Called), or in your graveyard (Tocasia,
     # Dig Site Mentor).
