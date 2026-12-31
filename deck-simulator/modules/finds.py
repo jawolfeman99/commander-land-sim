@@ -153,14 +153,17 @@ FINDS_CARD = re.compile(
 # exile it face down ... Put the exiled card into your hand", a Saga's "put a
 # card exiled with this Saga into its owner's hand" (Roads Go Ever, Ever On)
 # and Scholar of New Horizons' "for a Plains card and reveal it. ... put it
-# into your hand". Or you play it from there: Hoarding Broodlord.
+# into your hand". Or you play it from there: Hoarding Broodlord, Evolving
+# Door.
 FINDS_FIRST = re.compile(
     r"\bsearch your library for "
     r"((?:an?|up to \w+|any number of) [^.,\n]*?\bcards?\b)"
-    r"(?:, exile (?:it|them)\b| and reveal (?:it|that card)\.)(?s:.)*?"
+    r"(?:, exile (?:it|them)\b| that's exactly [^.,\n]*\. exile that card\b"
+    r"| and reveal (?:it|that card)\.)(?s:.)*?"
     r"(?:\bput (?:it|the exiled card|a card [^.\n]*\bexiled with this[^.\n]*)"
     r" into (?:your|its owner's) hand\b"
-    r"|\bfor as long as that card remains exiled, you may (?:play|cast) it\b)",
+    r"|\bfor as long as that card remains exiled, you may (?:play|cast) it\b"
+    r"|\byou may (?:play|cast) the exiled card\b)",
     re.I,
 )
 

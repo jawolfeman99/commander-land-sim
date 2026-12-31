@@ -641,6 +641,17 @@ NOTE_CASES = [
         "Whenever Jorn attacks, untap each snow permanent you control.",
         "makes mana by untapping lands, played as a plain spell",
     ),
+    # It says "that card" after the find, and "the exiled card" after that.
+    (
+        "Evolving Door",
+        "Artifact",
+        3,
+        "{1}, {T}, Sacrifice a creature: Count the colors of the sacrificed "
+        "creature, then search your library for a creature card that's exactly "
+        "that many colors plus one. Exile that card, then shuffle. You may "
+        "cast the exiled card. Activate only as a sorcery.",
+        "finds you a creature card",
+    ),
     # Every land you mill goes into play.
     (
         "Hedge Shredder",
