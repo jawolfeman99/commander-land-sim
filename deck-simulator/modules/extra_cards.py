@@ -2,7 +2,8 @@
 
 Those are cards you play from somewhere other than your hand (your library,
 exile, the graveyard, an opponent's cards), a planeswalker's draw that costs
-loyalty, and a new hand for your old one. The notes say so (see notes.py).
+loyalty, a new hand for your old one, and a whole extra turn. The notes say so
+(see notes.py).
 
 Typical use:
 
@@ -113,6 +114,33 @@ LIBRARY_CARDS = f"can play cards from the top of your library{wording.UNPLAYED}"
 
 
 GRAVEYARD_CARDS = f"can play cards from your graveyard{wording.UNPLAYED}"
+
+
+# Another turn is another draw, land and untap: "Take an extra turn after this
+# one" (Temporal Manipulation), "target player takes two extra turns" (Time
+# Stretch).
+EXTRA_TURN = re.compile(
+    # Not a planeswalker's last ability, which takes most of a game to reach.
+    r"^(?![^\n]*\u2212\d+\]?: )(?:[^\n]*(?:[.:,] |\byou |\btarget player ))?"
+    # An opponent's turn is "target opponent takes" (Eon Frolicker). "Sacrifice
+    # this and take" waits until you're nearly dead (Second Chance).
+    r"takes? (?:an|two) extra turns? after this one\b"
+    # Then you lose (Final Fortune), unless you pay more to leave out what's in
+    # square brackets (Alchemist's Gambit).
+    r"(?![^\n]*\. at the beginning of that turn's end step, you lose the game)",
+    re.M,
+)
+
+
+# The turn you skip is the one you get back (Wormfang Manta).
+SKIPS_TURN = re.compile(r"\bskip your next turn\b")
+
+
+def extra_turn(text: str) -> str:
+    """Says if some rules text gives you another turn, or ""."""
+    if not EXTRA_TURN.search(text) or SKIPS_TURN.search(text):
+        return ""
+    return f"gives you an extra turn{wording.UNPLAYED}"
 
 
 def more_cards(text: str) -> str:

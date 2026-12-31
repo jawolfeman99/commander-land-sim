@@ -14,6 +14,81 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Another turn is another draw, land and untap (Time Warp), though not an
+    # opponent's (Eon Frolicker), the last one before you lose (Final
+    # Fortune), one you skipped a turn for (Wormfang Manta) or a
+    # planeswalker's last ability (Teferi, Timebender).
+    (
+        "Time Warp",
+        "Sorcery",
+        5,
+        "Target player takes an extra turn after this one.",
+        "gives you an extra turn, which the sims don't play",
+    ),
+    (
+        "Time Sieve",
+        "Artifact",
+        2,
+        "{T}, Sacrifice five artifacts: Take an extra turn after this one.",
+        "gives you an extra turn, which the sims don't play",
+    ),
+    (
+        "Medomai the Ageless",
+        "Legendary Creature \u2014 Sphinx",
+        6,
+        "Whenever this creature deals combat damage to a player, take an extra "
+        "turn after this one.\nThis creature can't attack during extra turns.",
+        "gives you an extra turn, which the sims don't play",
+    ),
+    (
+        "Stitch in Time",
+        "Sorcery",
+        3,
+        "Flip a coin. If you win the flip, take an extra turn after this one.",
+        "sometimes (by luck) gives you an extra turn",
+    ),
+    (
+        "Alchemist's Gambit",
+        "Sorcery",
+        3,
+        "Cleave {4}{U}{U}{R}\nTake an extra turn after this one. During that "
+        "turn, damage can't be prevented. [At the beginning of that turn's end "
+        "step, you lose the game.]",
+        "gives you an extra turn, which the sims don't play",
+    ),
+    (
+        "Eon Frolicker",
+        "Creature \u2014 Elemental Otter",
+        4,
+        "When this creature enters, if you cast it, target opponent takes an "
+        "extra turn after this one.",
+        "",
+    ),
+    (
+        "Final Fortune",
+        "Instant",
+        2,
+        "Take an extra turn after this one. At the beginning of that turn's "
+        "end step, you lose the game.",
+        "",
+    ),
+    (
+        "Wormfang Manta",
+        "Creature \u2014 Nightmare Fish Beast",
+        7,
+        "When this creature enters, you skip your next turn.\nWhen this "
+        "creature leaves the battlefield, you take an extra turn after this "
+        "one.",
+        "",
+    ),
+    (
+        "Teferi",
+        "Legendary Planeswalker \u2014 Teferi",
+        6,
+        "+2: Untap up to one target artifact or creature.\n\u22129: Take an "
+        "extra turn after this one.",
+        "",
+    ),
     # The dungeon's first room finds a basic land (Aarakocra Sneak). Having
     # the initiative already finds none.
     (

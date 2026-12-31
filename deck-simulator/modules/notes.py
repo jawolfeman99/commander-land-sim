@@ -1,11 +1,11 @@
 """Names what a card does that the sims don't play.
 
 The sims have no card for rituals, Treasure, cost reducers, lands that make
-two or more mana, extra land drops, cards back from the graveyard, cards put
-into play for free, or spells that lower their own cost, and they
-charge all land ramp and card draw the same few prices. not_modeled says what a
-card does and what it's played as instead, shown next to the card in
-decklist.html and the report, so you know where your deck is faster than the
+two or more mana, extra land drops, extra turns, cards back from the
+graveyard, cards put into play for free, or spells that lower their own cost,
+and they charge all land ramp and card draw the same few prices. not_modeled
+says what a card does and what it's played as instead, shown next to the card
+in decklist.html and the report, so you know where your deck is faster than the
 sims show, or slower (Note.too_cheap says which).
 
 Typical use:
@@ -349,6 +349,7 @@ def _gets_you(text: str, front_type: str) -> str:
         or extra_mana.land_mana(text)
         or extra_mana.kept_mana(text)
         or free_cards.graveyard(text)
+        or extra_cards.extra_turn(text)
     )
 
 

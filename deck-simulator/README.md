@@ -268,7 +268,7 @@ deck has few of them (Niv-Mizzet, Parun). So is a card that draws for each of so
 again with `--as "Coastal Piracy=spell"`. A card that finds you another (Fabricate), or may
 (Casey Jones, Jury-Rig Justiciar), counts as a plain spell (so does one that takes the initiative, whose first room
 finds a basic land), and the report says so, along with what else it does
-(Stoneforge Mystic). Treasure and other mana that takes
+(Stoneforge Mystic). It also says which cards give you an extra turn (Time Warp). Treasure and other mana that takes
 luck is marked "sometimes (by luck)" (Setzer, Wandering Gambler).
 
 When a quarter of your spells or more do something the sims don't play, the report says so before its advice and

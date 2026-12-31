@@ -178,7 +178,7 @@ run as you go (`python tests/check.py report`, say).
 | Which cards your commander's text works with ("Officers you control") | `commander_wants.py` | `commanders plan` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |
 | What the sims don't play: a card's note, put together from the modules below | `notes.py` | `notes decks` |
-| The mana a note names (rituals, Treasure, lands that make two), and the cards (played from exile, a new hand) | `extra_mana.py`, `extra_cards.py` | `notes decks` |
+| The mana a note names (rituals, Treasure, lands that make two), and the cards (played from exile, a new hand, an extra turn) | `extra_mana.py`, `extra_cards.py` | `notes decks` |
 | What costs less, or gets into play for free or from the graveyard | `discounts.py`, `free_cards.py` | `notes decks` |
 | Which card a card finds, and what it needs before it draws | `finds.py`, `draw_waits.py` | `notes decks` |
 | Commanders' abilities, and the ones that use up spare mana | `abilities.py`, `mana_sinks.py` | `commanders pairs decks` |

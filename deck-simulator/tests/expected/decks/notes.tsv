@@ -31,6 +31,7 @@ banned_and_game_changers	Crop Rotation	finds lands in a way the sims don't play,
 banned_and_game_changers	Demonic Consultation	finds you a card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Demonic Tutor	finds you a card, which the sims don't play, played as a plain spell
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
+banned_and_game_changers	Emrakul, the Aeons Torn	gives you an extra turn, which the sims don't play, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
 banned_and_game_changers	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 banned_and_game_changers	Flash	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -76,6 +77,8 @@ banned_and_game_changers	Sylvan Primordial	finds lands in a way the sims don't p
 banned_and_game_changers	Tainted Pact	costs 2, played as a 1-mana spell that draws a card
 banned_and_game_changers	Tergrid, God of Fright // Tergrid's Lantern	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	The One Ring	costs 4, played as a 3-mana card that draws an extra card every turn
+banned_and_game_changers	Time Vault	gives you an extra turn, which the sims don't play, played as a plain spell
+banned_and_game_changers	Time Walk	gives you an extra turn, which the sims don't play, played as a plain spell
 banned_and_game_changers	Tinker	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Tolarian Academy	land that makes more mana as the game goes on, played as 1 mana
 banned_and_game_changers	Underworld Breach	can play cards from your graveyard, which the sims don't play, played as a plain spell
