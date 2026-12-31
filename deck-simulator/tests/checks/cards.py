@@ -26,6 +26,27 @@ STREAK = (
 # Made-up cards for counts written any way (no list of number words to keep
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
+    # Everyone may play the card they exile, you too (Rocco, Street Chef). Not
+    # if you can't play your hand meanwhile (Memory Vessel).
+    (
+        "Rocco",
+        "Creature \u2014 Human Rogue Chef",
+        3,
+        "At the beginning of your end step, each player exiles the top card of "
+        "their library. Until your next end step, each player may play the "
+        "card they exiled this way.",
+        "engine",
+    ),
+    (
+        "Memory Vessel",
+        "Artifact",
+        5,
+        "{T}, Exile this artifact: Each player exiles the top seven cards of "
+        "their library. Until your next turn, players may play cards they "
+        "exiled this way, and they can't play cards from their hand. Activate "
+        "only as a sorcery.",
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

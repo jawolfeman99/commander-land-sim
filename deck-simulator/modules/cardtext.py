@@ -618,10 +618,25 @@ ANYONE_DRAWS = re.compile(
 )
 
 
+# Everyone plays the cards they exile, you too: Rocco, Street Chef's "each
+# player exiles the top card of their library. Until your next end step, each
+# player may play the card they exiled this way".
+_EVERYONE_EXILES = re.compile(
+    r"\beach player exiles the top ([^.\n]*?cards?) of their library\."
+    r"([^.\n]*?)\b(?:each player|players) may play (?:the )?cards? they "
+    r"exiled this way\b(?!, and they can't play)"
+)
+
+
 def spell_out(text: str) -> str:
     """Spells out keyword actions and impulse draw as plain card draw."""
     for pattern, meaning in SPELLED_OUT:
         text = re.sub(pattern, meaning, text)
+    text = _EVERYONE_EXILES.sub(
+        r"exile the top \1 of your library.\2you may play cards exiled this "
+        r"way",
+        text,
+    )
     text = IMPULSE.sub(impulse_as_draw, text)
     text = ANYONE_DRAWS.sub(r"\1you \2", text)
     # Parley: "each player reveals the top card of their library, then draws a
