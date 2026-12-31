@@ -401,10 +401,15 @@ def _draw_note(card: Card, kind: str) -> Note:
     elif draw_cards.only_by_luck(text):
         when = "with luck"
     else:
-        when = draw_waits.condition(
+        # Funnel-Web Recluse makes a Clue, but only if a creature died.
+        needs = draw_waits.condition(
             card,
-            lambda says: draw_cards.you_draw(cardtext.spell_out(says.lower())),
-        ) or draw_waits.pays_to_draw(text, "more")
+            lambda says: draw_cards.gets_you_cards(
+                cardtext.spell_out(says.lower())
+            ),
+        )
+        price = draw_waits.pays_to_draw(text, "more")
+        when = ", and ".join(filter(None, [needs, price]))
     note = _price_note(card, kind)
     if when:
         return _only_when(note, kind, "draws", when)

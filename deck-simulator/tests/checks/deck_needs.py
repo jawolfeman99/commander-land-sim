@@ -422,6 +422,20 @@ COUNT_CASES = [
         "cards. If the player doesn't, you mill three cards.",
         "an opponent's choice",
     ),
+    # Fatal Lore, but not Library of Lat-Nam: both its choices get you cards.
+    (
+        "Sorcery",
+        "An opponent chooses one \u2014\n\u2022 You draw three cards.\n\u2022 "
+        "You destroy up to two target creatures that player controls.",
+        "an opponent's choice",
+    ),
+    (
+        "Sorcery",
+        "An opponent chooses one \u2014\n\u2022 You draw three cards.\n\u2022 "
+        "You search your library for a card, put that card into your hand, "
+        "then shuffle.",
+        "",
+    ),
     (
         "Creature",
         "When this creature enters, draw cards equal to its power.",

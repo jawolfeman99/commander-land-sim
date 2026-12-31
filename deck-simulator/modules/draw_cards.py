@@ -510,6 +510,9 @@ SAME_NUMBER = re.compile(
     # Nantuko Cultivator, and Channeled Force's cost.
     r"|\bdiscard any number of [^.\n]*\. [^.\n]*\bdraw that many cards\b"
     r"|\bdiscard x cards\.\s+target player draws x cards\b"
+    # Sphinx of Lost Truths, for its printed cost.
+    rf"|\bdraw ({cardtext.COUNT}) cards\. then if it wasn't kicked, discard "
+    r"\1 cards\b"
     # Sensei's Divining Top is the next card you draw.
     r"|\bdraw a card, then put this(?: \w+)? on top of its owner's library"
 )
@@ -728,6 +731,11 @@ MORE_IF = re.compile(
     r"|(?<=\. )if [^.\n]*, instead [^.\n]*\bdraw [^.\n]*\bcards\b[^.\n]*"
     r"|(?<=\n)[^.\n]*\bif [^.\n]*, (?:you )?draw [^.\n]* cards instead\b"
     r"[^.\n]*"
+    # Teachings of the Archaics.
+    r"|(?<=\. )(?:you )?draw [^.\n]* cards instead if [^.\n]*"
+    # Advice from the Fae.
+    rf"|\bif [^.\n]*, put {cardtext.COUNT} of them into your hand\. "
+    r"(?=otherwise, put )"
 )
 
 

@@ -55,6 +55,8 @@ _NEEDS = (
     r"((?:if|as long as|during)"
     r"(?! (?:able|you do|you don't|you tap|a player does|no one does)\b"
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
+    # Hotshot Investigators' "if you controlled it".
+    r"| you control(?:led)? (?:it|them),"
     r"|(?<=\bduring) (?:(?:each of )?your turns?\b(?! and\b)"
     r"|each player's turn\b))"
     r"(?![^,.\n]*\b(?:this way|with this ability|can't|don't|would)\b)"

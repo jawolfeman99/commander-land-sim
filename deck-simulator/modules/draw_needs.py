@@ -179,6 +179,8 @@ GUESS = (
 _IF_THEY_LET_YOU = re.compile(
     r"\b(?:opponent|player) may have you draw\b", re.I
 )
+# The same, as one of the choices an opponent picks from (Fatal Lore).
+_THEY_CHOOSE = re.compile(r"\bopponent chooses one \u2014\n((?:\u2022.*\n?)+)")
 _COUNTS = re.compile(
     rf"\b[Dd]raws? ({cardtext.COUNT} cards? for each "
     r"(?!opponent\b(?! who\b))[^.,\n]+"
@@ -758,6 +760,12 @@ def depends_on(card: scryfall.Card, kind: str) -> str:
     if drawing and all(map(_IF_ONE_DIES.search, drawing)):
         return "a creature dying"
     if drawing and all(map(_IF_THEY_LET_YOU.search, drawing)):
+        return THEIR_CHOICE
+    choices = _THEY_CHOOSE.search(card["oracle_text"])
+    if choices and not all(
+        _draws(choice) or "into your hand" in choice
+        for choice in choices[1].splitlines()
+    ):
         return THEIR_CHOICE
     # A cantrip draws the one card it's counted as.
     if kind == "cantrip":

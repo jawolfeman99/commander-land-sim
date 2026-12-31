@@ -39,6 +39,17 @@ THEN_ONLY = re.compile(
 )
 
 
+# Whatever they choose, you get cards: "Target opponent may choose to put those
+# cards into your hand. If they don't, ... draw five cards" (Covenant of Minds),
+# "If that cost wasn't paid, you draw X cards" (Ingenious Mastery).
+EITHER_WAY = re.compile(
+    r"\bmay (?:choose to |have you )put [^.\n]* into your hand\. "
+    r"if [^,.\n]*(?:n't|\bno player does),"
+    r"|\bif that cost wasn't paid, you draw\b",
+    re.I,
+)
+
+
 def condition(card: Card, does: Callable[[str], bool]) -> str:
     """Returns what a card needs before it does something, or "".
 
@@ -52,10 +63,26 @@ def condition(card: Card, does: Callable[[str], bool]) -> str:
         little without the rest of the card (Sunpearl Kirin). "" if any part
         of the card does that whatever happens.
     """
+    printed_text = cardtext.without_reminders(card["oracle_text"])
+    if EITHER_WAY.search(printed_text):
+        return ""
     # What a card does over several sentences is one only once it's spelled out:
     # Strongbox Raider's "if you attacked this turn, exile the top two cards of
     # your library. Choose one of them. ... you may play that card."
-    printed = filter(does, cardtext.sentences(card["oracle_text"]))
+    # "If it was kicked, look at the top three cards of your library. Put one of
+    # them into your hand" (Vineshaper Prodigy) is one thing it does.
+    joined = re.sub(
+        r"(\blook at the top [^.\n]*)\. (?=put )",
+        r"\1, ",
+        printed_text,
+        flags=re.I,
+    )
+    printed = (
+        sentence
+        for sentence in filter(does, cardtext.sentences(joined))
+        # More cards in place of the first ones (Teachings of the Archaics).
+        if "cards instead if" not in sentence
+    )
     spelled_out = (
         cardtext.as_printed(sentence, card)
         for sentence in filter(does, cardtext.sentences(cardtext.text_of(card)))

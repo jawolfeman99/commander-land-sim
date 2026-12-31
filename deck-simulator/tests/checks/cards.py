@@ -416,6 +416,34 @@ CARD_CASES = [
         "artifact card.",
         "draw3",
     ),
+    # The cards you get if the rest of its text doesn't happen.
+    (
+        "Teachings of the Archaics",
+        "Sorcery",
+        3,
+        "If an opponent has more cards in hand than you, draw two cards. Draw "
+        "three cards instead if an opponent has at least four more cards in "
+        "hand than you.",
+        "draw2",
+    ),
+    (
+        "Advice from the Fae",
+        "Sorcery",
+        3,
+        "Look at the top five cards of your library. If you control more "
+        "creatures than each other player, put two of those cards into your "
+        "hand. Otherwise, put one of them into your hand. Then put the rest "
+        "on the bottom of your library in any order.",
+        "spell",
+    ),
+    (
+        "Sphinx of Lost Truths",
+        "Creature \u2014 Sphinx",
+        5,
+        "Kicker {1}{U}\nFlying\nWhen this creature enters, draw three cards. "
+        "Then if it wasn't kicked, discard three cards.",
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

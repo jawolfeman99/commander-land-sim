@@ -99,13 +99,21 @@ def classify_card(card: Card) -> cardtext.Sorted:
         return land
     if "playing for ante" in text:
         return dict(result, why="ante card (only in games played for ante)")
-    return (
+    found = (
         ramp_cards.sort_ramp(text, front_type, mana_value, result)
         or draw_cards.sort_draw(
             draw_cards.draw_text(text), front_type, mana_value, result
         )
         or result
     )
+    # You cast one half of a split card, for its own cost: Development's one
+    # card takes 5 mana, not the 2 of Research.
+    if card.get("layout") == "split" and all(
+        classify_card(half)["kind"] != found["kind"]
+        for half in cardtext.halves(card)
+    ):
+        return result
+    return found
 
 
 def apply_override(entry: cardtext.Sorted, spec: str) -> None:

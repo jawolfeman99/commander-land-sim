@@ -177,7 +177,25 @@ def check_explain() -> int:
         if not why.startswith(f"its {called} spell: "):
             results.fail(f"a {called} spell: sorted as {why!r}")
     _check_prepared(results)
-    return results.finish(len(EXPLAIN_CASES) + 5)
+    # Research // Development: one card for 5 mana, not for the 2 of Research.
+    halves = [
+        support.made_up_card(name, "Instant", cost, text)
+        | {"mana_cost": f"{{{cost}}}"}
+        for name, cost, text in (
+            ("Research", 2, "You gain 4 life."),
+            ("Development", 5, "Draw a card."),
+        )
+    ]
+    split = support.made_up_card(
+        "Research // Development",
+        "Instant",
+        7,
+        " // ".join(half["oracle_text"] for half in halves),
+    )
+    kind = cardsort.classify_card(split | {"layout": "split", "faces": halves})
+    if kind["kind"] != "spell":
+        results.fail(f"a split card's costly half: sorted as {kind['kind']}")
+    return results.finish(len(EXPLAIN_CASES) + 6)
 
 
 def _check_prepared(results: support.Results) -> None:

@@ -33,6 +33,48 @@ NOTE_CASES = [
         "cast a spell from among cards exiled with this enchantment.",
         "can play other players' cards, which the sims don't play",
     ),
+    # A Clue has a price, and what it takes to get one still counts.
+    (
+        "Funnel-Web Recluse",
+        "Creature \u2014 Spider",
+        5,
+        "Reach\nMorbid \u2014 When this creature enters, if a creature died "
+        "this turn, investigate. (Create a Clue token. It's an artifact with "
+        '"{2}, Sacrifice this token: Draw a card.")',
+        "costs 5 and draws only if a creature died this turn, and for 2 mana "
+        "more, played as",
+    ),
+    (
+        "Hotshot Investigators",
+        "Creature \u2014 Human Detective",
+        6,
+        "When this creature enters, return up to one other target creature to "
+        "its owner's hand. If you controlled it, investigate. (Create a Clue "
+        "token. It's an artifact with \"{2}, Sacrifice this token: Draw a "
+        'card.")',
+        "costs 6 and draws only sometimes (if you controlled it), and for 2 "
+        "mana more, played as",
+    ),
+    # A look at your library and the card you take from it are one thing.
+    (
+        "Vineshaper Prodigy",
+        "Creature \u2014 Merfolk Druid",
+        2,
+        "Kicker {1}{U}\nWhen this creature enters, if it was kicked, look at "
+        "the top three cards of your library. Put one of them into your hand "
+        "and the rest on the bottom of your library in any order.",
+        "draws only sometimes (if it was kicked), played as",
+    ),
+    # You get cards whichever way it goes.
+    (
+        "Covenant of Minds",
+        "Sorcery",
+        5,
+        "Reveal the top three cards of your library. Target opponent may "
+        "choose to put those cards into your hand. If they don't, put those "
+        "cards into your graveyard and draw five cards.",
+        "costs 5, played as a 4-mana spell that draws three",
+    ),
     # Cards that wait face down in play (Primordial Mist).
     (
         "Primordial Mist",
