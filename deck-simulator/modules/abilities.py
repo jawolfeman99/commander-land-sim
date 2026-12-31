@@ -293,6 +293,7 @@ def card_ability(
     kind = cardsort.classify_card(card)["kind"]
     name, text = card["name"], cardtext.text_of(card)
     free, unpaid = draw_needs.without_paid(card)
+    only_as = _only_as(card, kind)
     if kind in ("engine", "value") and unpaid["kind"] not in (
         "engine",
         "value",
@@ -317,7 +318,21 @@ def card_ability(
             ability["draws"] = 1
         elif counted.kind == "value":
             ability["cast_draw"] = counted.cards
-        found.append(Note(f"{name} {counted.why}", missed=counted.guess))
+        found.append(
+            Note(
+                f"{name} {counted.why}{only_as}",
+                missed=counted.guess or bool(only_as),
+            )
+        )
+    elif kind in cardsort.DRAW:
+        # Gandalf, Goblins' Bane's Adventure, Flameshape.
+        found.append(
+            Note(
+                f"{name} draws cards{only_as}{wording.UNPLAYED} (you'll run "
+                "out of cards less often than they show)",
+                missed=True,
+            )
+        )
     elif kind in cardsort.MANA_RAMP and _only_gives_mana(card):
         # Jaheira: 'Tokens you control have "{T}: Add {G}."'
         found.append(
@@ -342,8 +357,9 @@ def card_ability(
                     if taps.grows
                     else ""
                 )
-                + (f", but really only {taps.needs}" if taps.needs else ""),
-                missed=bool(taps.needs),
+                + (f", but really only {taps.needs}" if taps.needs else "")
+                + only_as,
+                missed=bool(taps.needs or only_as),
             )
         )
     elif kind in cardsort.LAND_RAMP:
@@ -382,7 +398,8 @@ def card_ability(
     if stopped:
         found.append(
             Note(
-                f"{name} stops you from casting {stopped[1]}, but the sims "
+                f"{name} stops you from casting {stopped[1]}, "
+                "but the sims "
                 "still cast them (your deck gets less done than they show, "
                 "and cards like that help only before your commander is out)",
                 missed=True,
@@ -410,6 +427,27 @@ def card_ability(
             )
         )
     return ability, found
+
+
+def _only_as(card: Card, kind: str) -> str:
+    """Says which side of a commander does what it counts for, or "".
+
+    Gwen Stacy costs 2 and draws once. It's Ghost-Spider, her other side, who
+    keeps drawing, and she costs 5.
+
+    Args:
+        card: The commander.
+        kind: Its kind, which one of its sides has.
+    """
+    halves = cardtext.halves(card)
+    kinds = [cardsort.classify_card(half)["kind"] for half in halves]
+    if kind == "spell" or kind not in kinds or kinds[0] == kind:
+        return ""
+    side = kinds.index(kind)
+    return (
+        f", but only as {card['name'].split(' // ')[side]} "
+        f"({cardtext.card_mana_value(halves[side])} mana)"
+    )
 
 
 # 'Frogs you control have "{T}: Add {G} or {U}."' (Clement, the Worrywort),

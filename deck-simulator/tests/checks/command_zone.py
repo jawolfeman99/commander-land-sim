@@ -767,6 +767,7 @@ def check_commander_notes() -> int:
             results.fail(f"{name!r} says it twice: {found}")
     checks = len(COMMANDER_CASES) + _check_sinks(results)
     checks += _check_wants(results) + _check_notes(results)
+    checks += _check_sides(results)
     return results.finish(checks + _check_two_gains(results), "read right")
 
 
@@ -854,6 +855,71 @@ def _check_wants(results: support.Results) -> int:
         if said != words:
             results.fail(f"{text!r} names {said}, not {words}")
     return len(WANTS_CASES) + len(WANTS_WORDS)
+
+
+# What a commander's two sides do (each: rules text, mana cost), and what the
+# note says of it.
+SIDE_CASES = [
+    # Gwen Stacy draws once. It's Ghost-Spider who keeps drawing.
+    (
+        ("When this creature enters, draw a card.", "{1}{R}"),
+        ("At the beginning of your upkeep, draw a card.", "{2}{U}{R}{W}"),
+        "draws an extra card each turn after it's cast, but only as Back "
+        "(5 mana)",
+    ),
+    (
+        ("At the beginning of your upkeep, draw a card.", "{1}{R}"),
+        ("Flying", "{2}{U}{R}{W}"),
+        "draws an extra card each turn after it's cast",
+    ),
+    # Kolvori, God of Kinship // The Ringhart Crest.
+    (
+        ("Vigilance", "{2}{G}{G}"),
+        ("{T}: Add {G}.", "{1}{G}"),
+        "adds 1 mana each turn after it's cast, but only as Back (2 mana)",
+    ),
+    # Gandalf, Goblins' Bane // Flameshape said that he does nothing.
+    (
+        ("Vigilance", "{2}{R}"),
+        ("Draw two cards.", "{1}{R}"),
+        "draws cards, but only as Back (2 mana), which the sims don't play "
+        "(you'll run out of cards less often than they show)",
+    ),
+]
+
+
+def _check_sides(results: support.Results) -> int:
+    """Checks that a commander's note names the side that does it.
+
+    Returns:
+        How many cases it checked.
+    """
+    for front, back, wanted in SIDE_CASES:
+        faces = [
+            {
+                "type_line": "Sorcery"
+                if words.startswith("Draw")
+                else "Legendary Creature \u2014 Human",
+                "oracle_text": words,
+                "mana_cost": cost,
+            }
+            for words, cost in (front, back)
+        ]
+        card = support.made_up_card(
+            "Front // Back",
+            " // ".join(face["type_line"] for face in faces),
+            2,
+            f"{front[0]} // {back[0]}",
+        )
+        card["layout"] = (
+            "adventure" if "Sorcery" in card["type_line"] else "modal_dfc"
+        )
+        card["mana_cost"] = front[1]
+        card["faces"] = faces
+        said = [note.text for note in abilities.commander_ability([card])[1]]
+        if said != [f"Front // Back {wanted}"]:
+            results.fail(f"{front[0]} // {back[0]}: {said}")
+    return len(SIDE_CASES)
 
 
 def _check_two_gains(results: support.Results) -> int:
