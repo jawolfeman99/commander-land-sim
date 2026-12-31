@@ -98,9 +98,11 @@ NOT_FOR_YOU = re.compile(
 )
 
 
-# Entomb and Buried Alive set those up.
+# Entomb and Buried Alive set those up. Lotuslight Dancers names the cards in
+# one sentence, and puts them there in the next.
 TO_GRAVEYARD = re.compile(
-    r"\bsearch your library for [^.]*\bput (?:it|them|that card|those cards) "
+    r"\bsearch your library for [^.]*(?:\. |\b)"
+    r"put (?:it|them|that card|those cards) "
     r"into your graveyard"
 )
 

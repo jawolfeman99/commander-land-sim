@@ -68,6 +68,16 @@ NOTE_CASES = [
         "paying its mana cost.",
         "can get cards into play for free",
     ),
+    # Named in one sentence and put there in the next (Lotuslight Dancers).
+    (
+        "Lotuslight Dancers",
+        "Creature \u2014 Zombie Bard",
+        5,
+        "Lifelink\nWhen this creature enters, search your library for a black "
+        "card, a green card, and a blue card. Put those cards into your "
+        "graveyard, then shuffle.",
+        "puts cards you choose into your graveyard",
+    ),
     (
         "Undercellar Guard",
         "Creature \u2014 Human Soldier",
