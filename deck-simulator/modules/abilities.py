@@ -204,6 +204,40 @@ def _unplayed(card: Card) -> list[Note]:
     ]
 
 
+# A keyword for a card in your hand, printed without its reminder text, and what
+# happens as you use it (The Balrog of Moria's Treasure).
+_CYCLED = re.compile(r"^[\w ]*cycling\b|\bwhen you (?:cycle|discard) this\b")
+
+
+def _once_cast(card: Card) -> Card:
+    """Returns a commander without what only works from your hand or graveyard.
+
+    It waits in the command zone and is cast from there, so Bebop, Warthog
+    Warrior's swampcycling finds no Swamp, and you never discard Altanak, the
+    Thrice-Called to get a land back.
+    """
+
+    def kept(text: str) -> str:
+        return "\n".join(
+            line
+            for line in text.split("\n")
+            if not _CYCLED.search(line.lower())
+            and (
+                not mana_sinks.ELSEWHERE.search(line.lower())
+                # Commander ninjutsu works from there too.
+                or "command zone" in line
+            )
+        )
+
+    return card | {
+        "oracle_text": kept(card["oracle_text"]),
+        "faces": [
+            face | {"oracle_text": kept(face["oracle_text"])}
+            for face in card.get("faces") or []
+        ],
+    }
+
+
 def cast_order(commander_cards: Iterable[Card]) -> list[Card]:
     """Puts commanders in the order the sims cast them: costlier first.
 
@@ -253,6 +287,7 @@ def card_ability(
     """
     ability: Ability = {}
     found: list[Note] = []
+    card = _once_cast(card)
     kind = cardsort.classify_card(card)["kind"]
     name, text = card["name"], cardtext.text_of(card)
     free, unpaid = draw_needs.without_paid(card)

@@ -33,10 +33,12 @@ MANA_SYMBOL = re.compile(r"\{(?:\d+|[wubrgcsx])(?:/[wubrgcp])*\}")
 
 
 # Abilities you use before the commander is out, or after it's gone: Derevi's
-# "Put this onto the battlefield from the command zone".
+# "Put this onto the battlefield from the command zone", swampcycling's
+# "Discard this card".
 ELSEWHERE = re.compile(
-    r"\bthis(?: card)?\b[^.]*\bfrom (?:your |the )?"
-    r"(?:graveyard|hand|command zone|exile)\b|\bdiscard this\b"
+    r"\b(?:cast|exile|play|put|return|reveal) this(?: card)?\b[^.,:]*"
+    r"\bfrom (?:your |the )?(?:graveyard|hand|command zone|exile)\b"
+    r"|\bdiscard this\b"
 )
 
 

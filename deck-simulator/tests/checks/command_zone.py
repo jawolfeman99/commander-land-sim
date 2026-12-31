@@ -825,6 +825,26 @@ NOTE_CASES = {
         "stops you from casting permanent spells"
     ),
     "You can't cast this spell unless an opponent lost life this turn.": "",
+    # Your commander is never in your hand (Bebop, Warthog Warrior; The Balrog
+    # of Moria; Altanak, the Thrice-Called), or in your graveyard (Tocasia,
+    # Dig Site Mentor).
+    "Swampcycling {2} ({2}, Discard this card: Search your library for a "
+    "Swamp card, reveal it, put it into your hand, then shuffle.)": "",
+    "Landcycling {2}": "",
+    "Cycling {3}{R} ({3}{R}, Discard this card: Draw a card.)\n"
+    "When you cycle this card, create two Treasure tokens.": "",
+    "{1}{G}, Discard this card: Return target land card from your graveyard "
+    "to the battlefield tapped.": "",
+    "{2}{G}, Exile this card from your graveyard: Return any number of target "
+    "artifact cards from your graveyard to the battlefield.": "",
+    "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to "
+    "hand: Put this card onto the battlefield from your hand tapped and "
+    "attacking.)": "",
+    # What happens as you cast it does count (Bruna, the Fading Light).
+    "When you cast this spell, you may return target Angel or Human creature "
+    "card from your graveyard to the battlefield.": (
+        "gets cards back from your graveyard"
+    ),
     # General Tazri: a card in hand doesn't make a deck faster.
     "When this creature enters, you may search your library for an Ally "
     "creature card, reveal it, put it into your hand, then shuffle.": (

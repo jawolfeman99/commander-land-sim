@@ -181,7 +181,8 @@ lot of mana, like Captain Benjamin Sisko's 7: the sims never use it, but they co
 it, and never tell you to cut lands or ramp (see "On purpose" below). What the ability does for you isn't in the
 numbers, so the report warns you before its advice. It warns you too about a commander that makes your spells cheaper
 (The Ur-Dragon), makes mana the sims can't play (Kinnan), finds you cards (Captain Sisay), or gets cards into play for
-free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons).
+free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons). What only works from your hand or graveyard isn't
+said, since a commander waits in neither (Bebop, Warthog Warrior's swampcycling).
 
 If that ability also gets you cards, as Sisko's does, the report says so beside "Cards to play": your hand runs out less
 often than the sims show. And if your commander's text names a type of card, like Sisko's Officers, a plan that cuts
