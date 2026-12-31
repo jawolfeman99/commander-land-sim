@@ -3474,14 +3474,42 @@ FREE_CARD_CASES = [
 ]
 
 
-# What a card can turn into: (layout, its back's type line, mana value, how
-# its note starts). Dowsing Dagger's back is Lost Vale; a draw engine that
-# costs more than the sims charge says that first (Aclazotz).
+MAKES_GREEN = "{T}: Add {G}."
+
+
+# What a card can turn into: (layout, its back's type line, its back's text,
+# mana value, how its note starts). Dowsing Dagger's back is Lost Vale; a draw
+# engine that costs more than the sims charge says that first (Aclazotz).
 BACK_CASES = [
-    ("transform", "Land", 2, "can turn into a land"),
-    ("transform", "Creature", 2, ""),
-    ("transform", "Land", 5, "costs 5"),
-    ("modal_dfc", "Land", 2, ""),
+    ("transform", "Land", MAKES_GREEN, 2, "can turn into a land"),
+    ("transform", "Land", MAKES_GREEN, 5, "costs 5"),
+    ("modal_dfc", "Land", MAKES_GREEN, 2, ""),
+    # Brigid, Doun's Mind; Dennick, Pious Apparition; and a flip card, Sasaya's
+    # Essence.
+    (
+        "transform",
+        "Creature",
+        MAKES_GREEN,
+        2,
+        "makes mana in a way the sims don't play, but only on its other side",
+    ),
+    (
+        "transform",
+        "Creature",
+        "Whenever this creature attacks, draw a card.",
+        2,
+        "draws cards, but only on its other side, which the sims don't play",
+    ),
+    (
+        "flip",
+        "Enchantment",
+        "Whenever you tap a land for mana, add an additional {G}.",
+        2,
+        "makes mana in a way the sims don't play, but only on its other side",
+    ),
+    # Nothing the sims count, and a side you can cast from your hand.
+    ("transform", "Creature", "Flying", 2, ""),
+    ("modal_dfc", "Creature", MAKES_GREEN, 2, ""),
 ]
 
 
@@ -3519,12 +3547,12 @@ def check_card_notes() -> int:
 
 def _check_faces(results: support.Results) -> None:
     """Checks the notes on cards with two halves."""
-    for layout, back, mana_value, note in BACK_CASES:
+    for layout, back, does, mana_value, note in BACK_CASES:
         dagger = support.made_up_card("Dagger", "Artifact", mana_value, "")
         dagger["layout"] = layout
         dagger["faces"] = [
             {"type_line": line, "oracle_text": words, "mana_cost": ""}
-            for line, words in (("Artifact", ""), (back, "{T}: Add {G}."))
+            for line, words in (("Artifact", ""), (back, does))
         ]
         kind = "engine" if mana_value > 3 else "spell"
         got = notes.not_modeled(dagger, kind).text

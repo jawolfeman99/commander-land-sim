@@ -910,19 +910,33 @@ def halves(card: Card) -> list[Card]:
     faces = card.get("faces") or []
     if len(faces) < 2 or card.get("layout") in FRONT_FACE_ONLY:
         return []
-    return [
-        dict(
-            card,
-            layout="normal",
-            faces=[],
-            type_line=face["type_line"],
-            oracle_text=face["oracle_text"],
-            mana_cost=face["mana_cost"],
-            cmc=cost_value(face["mana_cost"]),
-            power=face.get("power"),
-        )
-        for face in faces
-    ]
+    return [_alone(card, face) for face in faces]
+
+
+def back_side(card: Card) -> Card | None:
+    """Returns what a card turns into during the game, as a card of its own.
+
+    Brigid, Doun's Mind, for Brigid, Clachan's Heart. None for a card that
+    doesn't turn into anything.
+    """
+    faces = card.get("faces") or []
+    if len(faces) < 2 or card.get("layout") not in FRONT_FACE_ONLY:
+        return None
+    return _alone(card, faces[1])
+
+
+def _alone(card: Card, face: Card) -> Card:
+    """Returns one face of a card as a card of its own."""
+    return dict(
+        card,
+        layout="normal",
+        faces=[],
+        type_line=face["type_line"],
+        oracle_text=face["oracle_text"],
+        mana_cost=face["mana_cost"],
+        cmc=cost_value(face["mana_cost"]),
+        power=face.get("power"),
+    )
 
 
 def playable_face(card: Card) -> Card:

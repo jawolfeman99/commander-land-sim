@@ -27,6 +27,7 @@ Academy Manufactor	spell	makes Treasure, played as a plain spell
 Academy Ruins	land			C
 Accomplished Alchemist	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Accumulated Knowledge	cantrip	costs 2, played as a 1-mana spell that draws a card		
+Accursed Witch // Infectious Curse	spell	makes spells cheaper, but only on its other side, played as a plain spell		
 Ace, Fearless Rebel	spell		commander doctor's companion	
 Aclazotz, Deepest Betrayal // Temple of the Dead	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 Acolyte of Bahamut	spell	makes spells cheaper, played as a plain spell	background background	
@@ -485,7 +486,7 @@ Izzet Boilerworks	land tapped	land that makes 2 or more mana, played as 1 mana		
 J. Jonah Jameson	spell	makes Treasure, played as a plain spell	commander	
 Jace, Multiverse Architect	engine	can get cards into play for free, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
 Jacob Frye	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander partner with Evie Frye	
-Jacob Hauken, Inspector // Hauken's Insight	spell		commander	
+Jacob Hauken, Inspector // Hauken's Insight	spell	can get cards into play for free, but only on its other side, which the sims don't play, played as a plain spell	commander	
 Jaheira, Friend of the Forest	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander chooses background	
 Jamie McCrimmon	spell		commander doctor's companion	
 Jasmine Boreal of the Seven	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1	commander	

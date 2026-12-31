@@ -139,7 +139,8 @@ def later_on(card: Card, kind: str) -> Note:
     """Says what more a card does once it reaches a stage (see stages).
 
     So does a creature whose spell waits until it's prepared: Tam, Observant
-    Sequencer draws a card for each land you play.
+    Sequencer draws a card for each land you play. And a card that turns over:
+    Brigid, Doun's Mind makes mana, on the back of Brigid, Clachan's Heart.
 
     Args:
         card: The card, which does nothing from the start that isn't played.
@@ -166,7 +167,28 @@ def later_on(card: Card, kind: str) -> Note:
             note = Note(f"draws cards{wording.UNPLAYED}", _played_as(kind))
         if note.does and note != from_the_start:
             return note._replace(does=_but_only(note.does, stage.when))
-    return Note()
+    return _on_other_side(card, kind)
+
+
+def _on_other_side(card: Card, kind: str) -> Note:
+    """Says what a card does once it turns over that the sims don't play.
+
+    Args:
+        card: The card, whose front does nothing that isn't played.
+        kind: The kind the sims play it as.
+    """
+    back = cardtext.back_side(card)
+    # One that turns into a land says so already (see _becomes_land), and a
+    # land takes a lot of mana to turn over (Balamb Garden).
+    if not back or kind == "land" or "Land" in back["type_line"]:
+        return Note()
+    does = gets_cards(back, "spell")
+    draws = cardsort.classify_card(back)["kind"] in cardsort.DRAW
+    if not does and kind == "spell" and draws:
+        does = f"draws cards{wording.UNPLAYED}"
+    if not does:
+        return Note()
+    return Note(_but_only(does, "on its other side"), _played_as(kind))
 
 
 # What the sims play a card with Phyrexian mana as: they don't count life.

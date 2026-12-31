@@ -171,6 +171,7 @@ run as you go (`python tests/check.py report`, say).
 | Extra mana for having certain cards (Urza's Tower), only if the deck has them | `within_reach` in `ramp_cards.py` | `limited` |
 | Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards notes unfed coverage` |
 | What a card does only later (max speed, a Class's levels) or on a condition its text states | `stages.py` | `cards notes coverage` |
+| What a card does once it turns over (Brigid, Doun's Mind) | `later_on` in `notes.py` | `notes commanders coverage` |
 | What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `keywords cards notes second-prices coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
