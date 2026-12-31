@@ -970,7 +970,6 @@ Murder of Crows	mentions card draw; tagged: draws again and again	It draws, then
 Mutagen Man, Living Ooze	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Myojin of Seeing Winds	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
 Mystery Key	mentions card draw	It draws once, by giving itself up, not each turn.
-Mystic Confluence	mentions card draw	The draw is one of its choices, and it's played for the others.
 Mystic Melting	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Mystic Skull // Mystic Monstrosity	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Mystic Skyfish	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1227,6 +1226,7 @@ Ribskiff	mentions card draw	Its one card only replaces itself; it's played for t
 Riddlesmith	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Rielle, the Everwise	mentions card draw; tagged: draws again and again	It draws back the cards you discard; the one more comes only with a second discard.
 Ring of Ma'rûf	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
+Ripples of Undeath	counts as drawing every turn, not tagged	mills three cards each turn, and you keep any one of them for {1} and 3 life
 Riptide Crab	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Riptide Survivor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Risen Reef	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
@@ -1294,7 +1294,6 @@ Scroll Rack	mentions a card put into your hand	It changes which cards you draw o
 Scroll of Avacyn	mentions card draw	It draws once, by giving itself up, not each turn.
 Scrollshift	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Scurrilous Sentry	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
-Season of Weaving	mentions card draw	The draw is one of its choices, and it's played for the others.
 Season of the Burrow	mentions card draw; tagged: ramp	Someone else draws the card, not you.
 Seasoned Cryomancer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Seasoned Pyromancer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1628,7 +1627,6 @@ Unesh, Criosphinx Sovereign	counts as drawing every turn, not tagged	It does get
 Unfulfilled Desires	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Unhinge	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Union of the Third Path	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Unite the Coalition	mentions card draw	The draw is one of its choices, and it's played for the others.
 Unlucky Witness	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Unmoored Ego	mentions card draw	Someone else draws the card, not you.
 Unnatural Moonrise	mentions card draw	It draws only for what happens that one turn, not each turn.
@@ -1664,7 +1662,6 @@ Visions of Duplicity	mentions free or cheaper spells	Its discount is too small t
 Visions of Glory	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Vivien's Grizzly	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Vivien, Arkbow Ranger	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
-Vivien, Champion of the Wilds	mentions playing cards from elsewhere	It takes loyalty each time, and casts only a creature it finds.
 Vivify	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Vodalian Merchant	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Vodalian Wave-Knight	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1727,7 +1724,6 @@ Worf, Son of Mogh	mentions card draw	It watches for cards drawn; it doesn't draw
 Worldknit	mentions mana	A conspiracy only works in a draft: it's never in a Commander deck, legal or not.
 Wrath of the Bloodmane	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Wrench	mentions card draw	It draws once, by giving itself up, not each turn.
-Wretched Confluence	mentions card draw	The draw is one of its choices, and it's played for the others.
 Wretched Throng	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
 Yedora, Grave Gardener	tagged: ramp	It draws only once it dies or leaves play, and nothing of yours does in the sims.
