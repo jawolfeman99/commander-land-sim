@@ -93,6 +93,32 @@ NOTE_CASES = [
         "controller adds an additional {G} for each Elf on the battlefield.",
         "makes more mana as the game goes on",
     ),
+    # Not what only a planeswalker's last ability does, but one you can use.
+    (
+        "Saheeli, Filigree Master",
+        "Legendary Planeswalker \u2014 Saheeli",
+        4,
+        "+1: Scry 1. You may tap an untapped artifact you control. If you do, "
+        'draw a card.\n\u22124: You get an emblem with "Artifact spells you '
+        'cast cost {1} less to cast."',
+        "costs 4, played as",
+    ),
+    (
+        "Karn Liberated",
+        "Legendary Planeswalker \u2014 Karn",
+        7,
+        "+4: Target player exiles a card from their hand.\n\u221214: Restart "
+        "the game, leaving in exile all non-Aura permanent cards exiled with "
+        "Karn. Then put those cards onto the battlefield under your control.",
+        "",
+    ),
+    (
+        "Will Kenrith",
+        "Legendary Planeswalker \u2014 Will",
+        6,
+        "\u22122: Target player draws two cards.",
+        "draws with a minus ability",
+    ),
     # A Clue has a price, and what it takes to get one still counts.
     (
         "Funnel-Web Recluse",
@@ -3282,12 +3308,12 @@ NOTE_CASES = [
         "shuffle.",
         "finds you a Plains card, which",
     ),
-    # Dovin, Grand Arbiter: three cards, not in the word "draw".
+    # Three cards, not in the word "draw".
     (
         "Arbiter",
         "Planeswalker \u2014 Dovin",
         3,
-        "\u22127: Look at the top ten cards of your library. Put three of them "
+        "\u22124: Look at the top ten cards of your library. Put three of them "
         "into your hand and the rest on the bottom of your library.",
         "draws with a minus ability",
     ),

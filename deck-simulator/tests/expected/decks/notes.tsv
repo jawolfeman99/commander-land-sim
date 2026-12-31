@@ -16,7 +16,7 @@ atraxa_arena	Nissa, Who Shakes the World	makes mana in a way the sims don't play
 atraxa_arena	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock that adds 1
 atraxa_arena	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
 atraxa_arena	Smothering Tithe	makes Treasure, played as a plain spell
-atraxa_arena	Tamiyo, Field Researcher	can get cards into play for free, which the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn
+atraxa_arena	Tamiyo, Field Researcher	costs 4, played as a 3-mana card that draws an extra card every turn
 atraxa_arena	Teferi, Temporal Archmage	makes mana by untapping lands, and costs 6, played as a 3-mana card that draws an extra card every turn
 atraxa_arena	Tezzeret's Gambit	costs 3, and takes 2 life for part of its cost, played as a 2-mana spell that draws two
 banned_and_game_changers	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
@@ -100,7 +100,6 @@ big_mana_eldrazi	Smothering Tithe	makes Treasure, played as a plain spell
 big_mana_eldrazi	Temple of the False God	land that makes mana, but only if you control five or more lands, played as 1 mana from the start
 big_mana_eldrazi	Thran Dynamo	costs 4 and adds 3, played as a 2-mana rock that adds 1
 big_mana_eldrazi	Treasure Map	makes Treasure, but only if there are three or more landmark counters on it, played as a plain spell
-big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, and draws with a minus ability, which the sims don't play, played as a plain spell
 big_mana_eldrazi	Urza's Saga	can get cards into play for free, which the sims don't play, played as a plain land
 big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana

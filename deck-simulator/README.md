@@ -241,7 +241,8 @@ are played as plain spells or 1-mana lands, and the report names each one, so a 
 the numbers show. Cards that bring lands (Life from the Loam) or others (Animate Dead, Replenish) back from
 the graveyard are named too, and so are the ones that set that up (Entomb) and the ones that get cards into play for
 free (Sneak Attack, Lurking Predators, Hypergenesis, anything with cascade): the sims pay full price for every card. A
-planeswalker that draws with a minus ability (Will Kenrith) is named as well. So are lands
+planeswalker that draws with a minus ability (Will Kenrith) is named as well, but not for its last ability, which takes
+most of a game to reach (Karn Liberated's new game; 6 loyalty or more, or 4 or more for an emblem). So are lands
 found in ways the sims don't play, such as on each attack (The Regalia).
 Spells that can cost less than they say (Ghalta, Primal Hunger; Blasphemous Act) are named as well, and so are those that
 can start in play (Leyline of the Void). A plan that cuts

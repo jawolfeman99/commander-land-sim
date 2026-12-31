@@ -273,6 +273,27 @@ def library_only(text: str) -> str:
     return _MORE_PLACES.sub(r"\1library", text)
 
 
+# A planeswalker's last ability takes most of a game to reach, so it isn't what
+# the card is played for: "\u22128: You get an emblem with ..." (Huatli, Radiant
+# Champion). One that takes ULTIMATE loyalty or more, or makes an emblem for
+# less (Saheeli, Filigree Master). Not Gideon, Ally of Zendikar's "0: You get
+# an emblem", which works at once.
+ULTIMATE = 6
+_MINUS = re.compile(r"^\u2212(\d+|X): (.*)\n?", re.M)
+
+
+def without_ultimates(text: str) -> str:
+    """Drops the abilities a planeswalker needs many turns for."""
+
+    def kept(ability: re.Match[str]) -> str:
+        cost, does = ability.groups()
+        emblem = "you get an emblem" in does.lower() and cost not in "123X"
+        far = cost != "X" and int(cost) >= ULTIMATE
+        return "" if emblem or far else ability[0]
+
+    return _MINUS.sub(kept, text).rstrip("\n")
+
+
 def without_reminders(text: str) -> str:
     """Drops the reminder text in parentheses."""
     return re.sub(r"\s*\([^)]*\)", "", text)
@@ -336,7 +357,9 @@ def text_of(card: Card) -> str:
     (Dredge's "if you would draw a card" isn't card draw) and keyword actions
     spelled out (see spell_out).
     """
-    text = library_only(without_reminders(playable_face(card)["oracle_text"]))
+    text = library_only(
+        without_ultimates(without_reminders(playable_face(card)["oracle_text"]))
+    )
     # Matched as written (capitalized, whole words) so a card named "Hundred"
     # keeps the "one hundred" in its text.
     for name in _own_names(card):

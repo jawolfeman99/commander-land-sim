@@ -473,6 +473,17 @@ CARD_CASES = [
         "died this turn.",
         "spell",
     ),
+    # A planeswalker's last ability takes most of a game to reach.
+    (
+        "Huatli, Radiant Champion",
+        "Legendary Planeswalker \u2014 Huatli",
+        4,
+        "+1: Put a loyalty counter on Huatli for each creature you control.\n"
+        "\u22121: Target creature gets +X/+X until end of turn, where X is the "
+        "number of creatures you control.\n\u22128: You get an emblem with "
+        '"Whenever a creature you control enters, you may draw a card."',
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",
