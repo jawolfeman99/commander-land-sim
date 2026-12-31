@@ -791,6 +791,12 @@ def check_fixing() -> int:
         commander_pips=["RG", "U"],
         land_colors={"U": 12, "R": 12, "G": 12},
     )
+    # 33 lands, which the sims' 99 cards make 36.
+    limited = play(
+        colors="UG",
+        land_colors={"U": 11, "G": 10, "": 12},
+        limited_lands=12,
+    )
     cards = {
         "{2}{G}{G}": ["G", "G"],
         "{1}{W/U}": ["WU"],
@@ -854,6 +860,10 @@ def check_fixing() -> int:
         (
             f"two commanders: {pair['answer']}",
             "both commanders out turn" in pair["answer"],
+        ),
+        (
+            "the lands it names are counted in your deck, not the sims' 99",
+            limited["details"]["colorless"] == limited["details"]["limited"],
         ),
         ("one color: skipped", "skipped" in play(colors="G")["answer"]),
         (

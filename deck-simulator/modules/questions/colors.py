@@ -102,7 +102,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             colors=colors,
             lands=deck["lands"],
             every=lands["duals"],
-            colorless=lands["land_list"].count(""),
+            # Not the sims' lands: these are named, so they're your deck's.
+            colorless=(deck.get("land_colors") or {}).get("", 0),
             limited=deck.get("limited_lands", 0),
             lands_by_color=lands_by_color,
             cards_by_color={color: needs.get(color, 0) for color in colors},
