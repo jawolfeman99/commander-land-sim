@@ -216,7 +216,7 @@ the reason; if a fix moves one, `check.py` prints that reason, and the line chan
 nobody has read yet; no deck is needed. For each, fix the rule, or write in `tests/misreads.tsv` why the sorter is
 right. It also reads every card that can be a commander both ways, in a deck and in the command zone, and lists it if
 only one of the two counts its mana or its draw. A popular card can't be left out: `check.py misreads` fails until it
-has a reason.
+has a reason, and if a reason names a rule that has moved.
 
 **A report contradicts itself.** Add the mistake to `PROBLEMS` in `tests/made_up_decks.py`, which then looks for it in
 every made-up deck, and see it fail before you fix it. If it takes a kind of deck they don't make, add that to `THEMES`

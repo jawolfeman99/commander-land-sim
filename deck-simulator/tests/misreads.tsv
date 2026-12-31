@@ -9,7 +9,7 @@ Abomination of Gudul	mentions card draw; tagged: draws again and again	It draws,
 Abundance	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Abzan Devotee	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Academy Elite	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Academy Journeymage	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Academy Journeymage	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Academy Raider	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Academy Wall	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Acolyte Hybrid	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
@@ -37,14 +37,14 @@ Alandra, Sky Dreamer	mentions card draw	It watches for cards drawn; it doesn't d
 Alania, Divergent Storm	mentions card draw	Someone else draws the card, not you.
 Alchemist's Apprentice	mentions card draw	It draws once, by giving itself up, not each turn.
 Alms	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
-Alms Collector	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
+Alms Collector	mentions card draw; tagged: draws again and again	It draws only when opponents draw extra cards, and the sims play without opponents.
 Alpine Moon	mentions mana	The mana is for your opponents' lands.
 Amareth, the Lustrous	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Ambitious Assault	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Aminatou, the Fateshifter	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 An Offer You Can't Refuse	mentions Treasure	The Treasure goes to whoever cast the spell, usually an opponent.
 Andromedan Automatons	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
-Animist's Might	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Animist's Might	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Anje Falkenrath	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Anje, Maid of Dishonor	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Annex	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
@@ -52,7 +52,7 @@ Annihilate	mentions card draw	Its one card only replaces itself; it's played for
 Anvil of Bogardan	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Applied Geometry	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 Arc-Slogger	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
-Arcane Artisan	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Arcane Artisan	mentions card draw; tagged: draws again and again	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Arcanum Wings	tagged: puts cards into play	It swaps one Aura for another in your hand, for 3 mana.
 Archghoul of Thraben	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Argent Dais	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
@@ -61,13 +61,13 @@ Arjun, the Shifting Flame	mentions card draw; tagged: draws again and again	It d
 Ark of Hunger	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Armageddon Clock	mentions card draw	It only mentions the draw step, and draws nothing.
 Armed with Proof	mentions card draw	Each of its Clues costs {2} more to draw one card, so it isn't cheap card draw.
-Arms Race	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Arms Race	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Arni, Humble Scribe	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Arrester's Admonition	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ashiok, Nightmare Muse	tagged: casts other players' cards	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
 Ashiok, Wicked Manipulator	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Assassin Gauntlet	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Assassin's Ink	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Assassin's Ink	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Assassin's Trophy	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Assembly Hall	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Astral Dragon	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
@@ -84,19 +84,19 @@ Auriok Steelshaper	tagged: makes something cheaper	It lowers what abilities or e
 Avarax	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Aven Fisher	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Aven Heartstabber	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Avenge	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Avenge	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Avengers Disassembled	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Axiom Engraver	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Azra Bladeseeker	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Back for Seconds	mentions a card put into your hand	It takes a card back from your graveyard, one you had already.
 Backup Plan	mentions card draw	A conspiracy only works in a draft: it's never in a Commander deck, legal or not.
-Bag of Holding	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Bag of Holding	mentions card draw; tagged: draws again and again	It draws, then discards, and gives the discards back once, for 4 mana (mana_sinks.sink).
 Bagel and Schmear	mentions card draw	It draws once, by giving itself up, not each turn.
 Balduvian Rage	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Balor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Bane Alley Broker	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Bane Alley Broker	mentions card draw; tagged: draws again and again	It sets a card aside for each one it draws, and gets one back for 2 mana and a turn without drawing.
 Bane's Contingency	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Banish from Edoras	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Banish from Edoras	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Barbed Sextant	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Barbed Shocker	mentions card draw	Someone else draws the card, not you.
 Bard the Bowman	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -113,7 +113,7 @@ Baxter, Fly in the Ointment	mentions card draw	It watches for cards drawn; it do
 Bazaar Trademage	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Bazaar of Baghdad	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Befuddle	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Belbe's Portal	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Belbe's Portal	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Belligerent Guest	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Bellowing Crier	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Benthic Biomancer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -126,7 +126,7 @@ Bilbo's Gambit	mentions Treasure	The Treasure is a gift to an opponent.
 Bilbo, Luckwearer // Burglar's Plot	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Biomancer's Familiar	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Bioplasm	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
-Bite Down on Crime	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Bite Down on Crime	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Biting-Palm Ninja	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Bitter Chill	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Blade-Blizzard Kitsune	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
@@ -161,7 +161,7 @@ Book Devourer	mentions card draw; tagged: draws again and again	It draws, then d
 Boom Scholar	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Boosted Sloop	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Borg Scout Sphere	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Bouncer's Beatdown	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Bouncer's Beatdown	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Boundary Lands Ranger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Braids's Frightful Return	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
 Brainbite	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -177,13 +177,13 @@ Brilliant Spectrum	mentions card draw	Its one card only replaces itself; it's pl
 Broadside Barrage	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Browse	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Bruenor Battlehammer	mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
-Brush Off	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Brush Off	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Budding Insurgent	mentions card draw	It draws once, by giving itself up, not each turn.
 Burlfist Oak	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Burning Inquiry	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Burning Wish	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Burning-Tree Vandal	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Bury in Books	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Bury in Books	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Buy Your Silence	mentions Treasure; tagged: ramp	The Treasure goes to whoever's permanent it was, seldom yours.
 Buzz Bots	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Byway Courier	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -200,7 +200,7 @@ Candy Trail	mentions card draw	It draws once, by giving itself up, not each turn
 Canyon Crab	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Capashen Standard	mentions card draw	It draws once, by giving itself up, not each turn.
 Capenna Express	mentions Treasure	It uses Treasure, or has counters named for it, but makes you none.
-Captain Benjamin Sisko	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Captain Benjamin Sisko	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Captain James T. Kirk	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Captain of Umbar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Careful Study	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -230,7 +230,7 @@ Charging Strifeknight	mentions card draw; tagged: draws again and again	It draws
 Chase Stein, Runaway	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chasm Skulker	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Chief Miles O'Brien	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Chief Montgomery Scott	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Chief Montgomery Scott	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Chill of the Grave	mentions card draw; mentions free or cheaper spells	Its one card only replaces itself; it's played for the rest of what it does.
 Choco, Seeker of Paradise	counts as drawing every turn, not tagged	It may put one of the top cards into your hand each time Birds attack.
 Chromatic Sphere	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
@@ -245,7 +245,7 @@ Clinquant Skymage	mentions card draw	It watches for cards drawn; it doesn't draw
 Clockwork Fox	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Clockwork Percussionist	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Cloistered Telepath	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Closing Statement	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Closing Statement	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Cloud, Planet's Champion	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Coal Golem	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
 Coax from the Blind Eternities	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
@@ -275,7 +275,7 @@ Construct a Cosmic Cube	mentions card draw	It watches for cards drawn; it doesn'
 Contradict	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Convergence of Dominion	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Cool Fluffy Loxodon	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Copper Gnomes	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Copper Gnomes	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Copycrook	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Corpse Augur	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Courageous Resolve	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -311,7 +311,7 @@ Daring Saboteur	mentions card draw; tagged: draws again and again	It draws, then
 Dark Confidant	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
 Dark Dabbling	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dark Deal	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
-Dark Endurance	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Dark Endurance	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Dark Intimations	mentions card draw	It takes back one card you had already, and its one draw only replaces itself.
 Dark Tutelage	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Darkslick Drake	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -339,21 +339,21 @@ Desperate Research	mentions a card put into your hand	You'd have to guess what's
 Detective of the Month	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Detective's Satchel	mentions card draw	Each of its Clues costs {2} more to draw one card, so it isn't cheap card draw.
 Devour Intellect	mentions Treasure	It uses Treasure, or has counters named for it, but makes you none.
-Didgeridoo	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Didgeridoo	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Dihada's Ploy	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Dire Downdraft	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Dire Downdraft	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Dire-Strain Rampage	mentions a land put into play; tagged: ramp	The land it destroys can be anyone's; you'd get basics only for one of yours.
 Discerning Peddler	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Discerning Taste	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
 Disciple of Perdition	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Disinformation Campaign	mentions card draw; tagged: draws again and again	Its one card only replaces itself; it's played for the rest of what it does.
+Disinformation Campaign	mentions card draw; tagged: draws again and again	It draws again only once you pay for it again: 3 mana a card.
 Dismiss	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dismissive Pyromancer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Disorder in the Court	mentions card draw	Each of its Clues costs {2} more to draw one card, so it isn't cheap card draw.
 Divine Intervention	mentions card draw	It ends the game, or keeps you in it, and the sims never get there.
 Diviner's Lockbox	mentions card draw	You get to draw only if you name the top card of your library.
 Divining Duelist	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Djinn of Wishes	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Djinn of Wishes	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Doc Ock's Henchmen	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Doctor Doom, King of Latveria	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Doctor Jane Foster	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
@@ -369,11 +369,11 @@ Doom Foretold	mentions card draw	It depends on what an opponent does, and the si
 Doom Weaver	mentions card draw; tagged: draws again and again	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Doppelgang	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
 Dosan's Oldest Chant	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Dovin's Acuity	mentions card draw; tagged: draws again and again	Its one card only replaces itself; it's played for the rest of what it does.
+Dovin's Acuity	mentions card draw; tagged: draws again and again	It draws again only once you pay for it again: 3 mana a card.
 Dr. Leonard "Bones" McCoy	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Dr. Pulaski, Cynical Clinician	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Drag Under	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Drag to the Roots	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Drag to the Roots	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Dragonborn Looter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Dragonfly Swarm	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Dragonkin Berserker	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
@@ -390,8 +390,8 @@ Dryad Greenseeker	counts as drawing every turn, not tagged	It does get you cards
 Duelist of the Mind	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Dune Chanter	mentions mana	It lets your lands tap for other colors, and makes no more mana.
 Dune Mover	mentions a land search	The land goes on top of your library, in place of your next draw.
-Duplicity	mentions a card put into your hand; mentions exiling cards you may play	It changes which cards you draw or stops others drawing, and draws no more of them.
-Dusk Feaster	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Duplicity	mentions a card put into your hand; mentions exiling cards you may play	It saves cards up, and you get them only by giving up your hand.
+Dusk Feaster	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Dusk Urchins	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Duskmantle Seer	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Dwarven Mauler	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
@@ -406,7 +406,7 @@ Elder Owyn Lyons	gets cards back, which only its commander note says	It takes a 
 Eldrazi Ravager	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Electrolyze	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Elena, Turk Recruit	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
-Elite Arcanist	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Elite Arcanist	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Elite Instructor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Ellyn Harbreeze, Busybody	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Elspeth Resplendent	tagged: ramp	It can bring back a land, but it's played for any small permanent.
@@ -416,16 +416,16 @@ Embermage Goblin	mentions a card put into your hand	Finds only another copy of i
 Emergency Eject	tagged: ramp	The Lander token goes to the owner of what you removed, not to you.
 Enduring Renewal	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Enlightened Confidant	mentions a card put into your hand	It gets a card only if you gained enough life that turn, and by luck.
-Ephara's Dispersal	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Ephara's Dispersal	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Epiphany Storm	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Era of Innovation	mentions card draw	It draws once, by giving itself up, not each turn.
 Erdwal Illuminator	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Erode	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
 Erratic Visionary	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Ertai Resurrected	mentions card draw	Someone else draws the card, not you.
-Ertai's Scorn	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Ertai's Scorn	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Erudite Wizard	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Esoteric Duplicator	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
+Esoteric Duplicator	mentions card draw; tagged: draws again and again	Each draw uses it up, and each new copy costs {2} more: 4 mana a card.
 Etched Monstrosity	mentions card draw; tagged: draws again and again	It uses up the counters it comes with the first time, so it draws once.
 Etched Oracle	mentions card draw; tagged: draws again and again	It uses up the counters it comes with the first time, so it draws once.
 Eternity Snare	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -444,7 +444,7 @@ Explosive Revelation	mentions card draw	Its one card only replaces itself; it's 
 Exsanguinator Cavalry	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Extrapolate the Impossible	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Exultant Cultist	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Eye of Yawgmoth	mentions a card put into your hand	It takes another creature each time, and the sims have none to spare.
+Eye of Yawgmoth	mentions a card put into your hand	Its ability costs 3 mana: one to spend spare mana on (mana_sinks.sink).
 Eyes of Gitaxias	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Facet Reader	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Fae of Wishes // Granted	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
@@ -465,12 +465,12 @@ Farm // Market	mentions card draw	It draws, then discards or puts back about as 
 Farrelite Priest	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Fasting	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Fate Unraveler	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Fate of the Sun-Cryst	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Fate of the Sun-Cryst	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Fateful Absence	mentions card draw	Someone else draws the card, not you.
 Fateful Showdown	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Fateful Tempest	mentions exiling cards you may play; mentions playing cards from elsewhere	It depends on what an opponent does, and the sims play without opponents.
 Fatespinner	mentions card draw	It only mentions the draw step, and draws nothing.
-Fathom Seer	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Fathom Seer	mentions card draw	It draws only once it's turned face up, for two Islands back in your hand.
 Fatigue	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Fblthp, Impossibly Lost	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
 Fear of Missing Out	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -496,7 +496,7 @@ Flash Foliage	mentions card draw	Its one card only replaces itself; it's played 
 Flash Photography	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 Flash of Insight	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
 Fleeting Memories	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Flight Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Flight Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
 Flitterwing Nuisance	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
 Floating-Dream Zubera	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Flow of Knowledge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -539,7 +539,7 @@ Furtive Analyst	mentions card draw; tagged: draws again and again	It draws, then
 Furtive Courier	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Galestrike	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Galvanic Relay	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Game Over	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Game Over	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Gamma Grotesque	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
 Gandalf, Wandering Wizard	mentions card draw	It draws once, by giving itself up, not each turn.
 Garland, Royal Kidnapper	tagged: draws again and again	It makes an opponent the monarch, or only watches for one.
@@ -547,14 +547,14 @@ Garruk, Savage Herald	counts as drawing every turn, not tagged	It does get you c
 Garth One-Eye	mentions playing cards from elsewhere; tagged: ramp	It casts copies of six cards named on it, each once and for its full cost.
 Gathering Stone	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Gathering Throng	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
-Gavi, Nest Warden	mentions card draw; mentions free or cheaper spells; tagged: makes something cheaper	It watches for cards drawn; it doesn't draw any.
-Geistlight Snare	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Gavi, Nest Warden	mentions card draw; mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
+Geistlight Snare	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 General Leo Cristophe	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Geomancer's Gambit	mentions card draw; mentions a land put into play	Its one card only replaces itself; it's played for the rest of what it does.
 Geometer's Arthropod	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Geyser Leaper	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Ghastly Discovery	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Ghostfire Slice	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Ghostfire Slice	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Giant Ladybug	mentions a land search	The land goes on top of your library, in place of your next draw.
 Giant Oyster	mentions card draw	It only mentions the draw step, and draws nothing.
 Giant's Boulder	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -573,7 +573,7 @@ Glimpse the Future	mentions a card put into your hand	Its one card only replaces
 Glint-Horn Buccaneer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Glittering Wish	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Goblin Picker	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-God-Eternal Kefnet	mentions card draw; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: makes something cheaper	It watches for cards drawn; it doesn't draw any.
+God-Eternal Kefnet	mentions card draw; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: makes something cheaper	It copies the first card you draw each turn, only if that's an instant or sorcery: luck.
 Golden Wish	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Golgari Brownscale	mentions a card put into your hand	It watches for itself coming back to your hand; it gets you no other card.
 Goliath, Mass Manipulator	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
@@ -593,19 +593,19 @@ Grisly Transformation	mentions card draw	Its one card only replaces itself; it's
 Gristle Glutton	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Grixis Battlemage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Grothama, All-Devouring	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Grow Extra Arms	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Grow Extra Arms	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Growth-Chamber Guardian	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
-Guidance Failure	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Guidance Failure	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Guided Passage	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Guildsworn Prowler	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Gunner Conscript	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Gust of Wind	mentions card draw; mentions free or cheaper spells	Its one card only replaces itself; it's played for the rest of what it does.
 Gwafa Hazid, Profiteer	mentions card draw	Someone else draws the card, not you.
-Gwaihir the Windlord	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Gwaihir the Windlord	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Haldan, Avid Arcanist	mentions playing cards from elsewhere; tagged: casts other players' cards	It plays only what Pako, its partner, exiles.
 Hallway Heckler // Vicious Verse	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Halt Order	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Hamlet Glutton	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Hamlet Glutton	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Hangar Scrounger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Hanna, Ship's Navigator	gets cards back, which only its commander note says	It costs 3 mana each time, which a commander's note says and a deck's leaves out (mana_sinks.SINK_COST).
 Hans Eriksson	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
@@ -616,7 +616,7 @@ Hard Cover	mentions card draw; tagged: draws again and again	It draws, then disc
 Harness the Storm	mentions playing cards from elsewhere	It needs a second copy of the spell, which a Commander deck can't have.
 Harrier Strix	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Hatching Plans	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Hawkeye's Shot	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Hawkeye's Shot	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Hawkeye, Master Marksman	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Healing Hands	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Heart of Kiran	mentions free or cheaper spells	It changes how you pay for crewing, echo or another cost that isn't a spell's.
@@ -659,26 +659,26 @@ Hylda's Crown of Winter	mentions card draw	It draws once, by giving itself up, n
 Hypnotic Grifter	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 I Am Iron Man	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ice Cauldron	mentions playing cards from elsewhere; tagged: ramp	It saves up mana for a card in your hand, and makes none.
-Ice Out	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Ice Out	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Iceman and Firestar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Icewind Elemental	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Identity Echo	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Identity Echo	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Idol of False Gods	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
-Igneous Elemental	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Igneous Elemental	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Illuminate History	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Illuminated Wings	mentions card draw	It draws once, by giving itself up, not each turn.
 Illuminator Virtuoso	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
-Illusionary Mask	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Illusionary Mask	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Illusionist's Stratagem	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Illusory Ambusher	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Illvoi Galeblade	mentions card draw	It draws once, by giving itself up, not each turn.
 Immersturm Raider	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Impaler Shrike	mentions card draw	It draws once, by giving itself up, not each turn.
-Implement of Combustion	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Implement of Combustion	mentions card draw	It draws once, by giving itself up, not each turn.
 Implement of Examination	mentions card draw	It draws once, by giving itself up, not each turn.
-Implement of Ferocity	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Implement of Improvement	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Implement of Malice	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Implement of Ferocity	mentions card draw	It draws once, by giving itself up, not each turn.
+Implement of Improvement	mentions card draw	It draws once, by giving itself up, not each turn.
+Implement of Malice	mentions card draw	It draws once, by giving itself up, not each turn.
 Implode	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Impossible Inferno	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Imprisoned in the Moon	mentions mana; tagged: ramp	It's removal: the mana goes to whoever has the permanent, seldom you.
@@ -700,10 +700,10 @@ Inga and Esika	counts as ramp, not tagged	It does make mana: your creatures tap 
 Initiates of the Ebon Hand	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Insolent Neonate	mentions card draw	It draws once, by giving itself up, not each turn.
 Inspired Sprite	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Inspired Tethermage	tagged: draws again and again	Its Jace has too little loyalty to draw a card (notes.MAKES_JACE).
+Inspired Tethermage	tagged: draws again and again	Its Jace has too little loyalty to draw a card (extra_cards.MAKES_JACE).
 Instill Infection	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Inti, Seneschal of the Sun	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Intimidation Campaign	mentions card draw; tagged: draws again and again	Its one card only replaces itself; it's played for the rest of what it does.
+Intimidation Campaign	mentions card draw; tagged: draws again and again	It draws again only once you pay for it again: 3 mana a card.
 Into the Fire	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Into the Night	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Introduction to Annihilation	mentions card draw	Someone else draws the card, not you.
@@ -753,7 +753,7 @@ Joiner Adept	mentions mana	It lets your lands tap for other colors, and makes no
 Jolrael, Mwonvuli Recluse	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Jolt	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 K'un-Lun Warrior	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Kaho, Minamo Historian	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Kaho, Minamo Historian	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Kairi, the Swirling Sky	gets cards back, which only its commander note says	Only when it dies, and nothing of yours dies in the sims.
 Kaito, Cunning Infiltrator	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Kamber, the Plunderer	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
@@ -785,7 +785,7 @@ Kiora, the Rising Tide	mentions card draw	It draws, then discards or puts back a
 Kitsa, Otterball Elite	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Knife	mentions card draw	It draws once, by giving itself up, not each turn.
 Knights of Dol Amroth	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Knockout Blow	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Knockout Blow	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Knowledge Pool	mentions free or cheaper spells; tagged: casts other players' cards	Everyone plays from the cards it exiles, so it gets you no more than anyone else.
 Knowledge Seeker	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Knowledge Vault	mentions exiling cards you may play	It saves cards up, and you get them only by giving up your hand.
@@ -806,7 +806,7 @@ Land Equilibrium	mentions a land put into play	It only stops an opponent's lands
 Lantern of the Lost	mentions card draw	It draws once, by giving itself up, not each turn.
 Laquatus's Creativity	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Lashknife Barrier	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Lashwhip Predator	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Lashwhip Predator	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Last Caress	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Last Stand	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Lat-Nam Adept	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -835,13 +835,13 @@ Living Lectern	mentions card draw	It draws once, by giving itself up, not each t
 Living Lies of Loki	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Living Wish	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Llanowar Envoy	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
-Llanowar Mentor	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
+Llanowar Mentor	mentions mana; tagged: ramp	It makes a Llanowar Elves for {G} and a card, which is what one costs.
 Loam Larva	mentions a land search	The land goes on top of your library, in place of your next draw.
 Loch Dragon	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Locke Cole	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Lodestone Bauble	mentions card draw	Someone else draws the card, not you.
 Lone Revenant	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
-Lookout's Dispersal	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Lookout's Dispersal	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Looter il-Kor	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Lord of Tresserhorn	mentions card draw	Someone else draws the card, not you.
 Lore Broker	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -854,15 +854,15 @@ Lyla, Holographic Assistant	mentions card draw	It watches for cards drawn; it do
 M'Baku, Jabari Chieftain	tagged: draws again and again	It makes an opponent the monarch, or only watches for one.
 M.O.D.O.K.	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 M.O.D.O.K., Evil Intellect	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Macabre Reconstruction	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Macabre Reconstruction	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Machinate	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
-Machine Over Matter	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Machine Over Matter	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Mad Prophet	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mad Ratter	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Madame Masque	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Maestros Charm	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
 Maestros Initiate	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Mage Duel	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Mage Duel	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Magmatic Channeler	mentions exiling cards you may play; mentions playing cards from elsewhere	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Magmatic Hellkite	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Magus of the Bazaar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -915,7 +915,7 @@ Mesmeric Trance	mentions card draw; tagged: draws again and again	It draws, then
 Messenger Drake	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Messenger Jays	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Metamorphose	mentions a land put into play	The land goes to an opponent, not to you.
-Metathran Aerostat	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Metathran Aerostat	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Mightstone's Animation	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Mild-Mannered Librarian	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
 Mimeofacture	tagged: ramp	It finds other copies of a card, and a Commander deck has one of each.
@@ -927,7 +927,7 @@ Mindless Conscription	mentions card draw	It watches for cards drawn; it doesn't 
 Mindmoil	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mindreaver	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Mindspring Merfolk	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
-Mindwrack Liege	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Mindwrack Liege	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Minimus Containment	mentions mana; mentions Treasure	It's removal: the Treasure is whoever's permanent it was, seldom yours.
 Mirrodin Besieged	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mirrorform	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
@@ -953,15 +953,15 @@ Moment of Defiance	mentions card draw	Its one card only replaces itself; it's pl
 Momir Vig, Simic Visionary	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Monastery Siege	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Moonlit Lamenter	mentions card draw; tagged: draws again and again	Its ability works once, not each turn, so it's no draw engine.
-Moonrager's Slash	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Moonring Mirror	mentions card draw; mentions a card put into your hand; mentions exiling cards you may play	It changes which cards you draw or stops others drawing, and draws no more of them.
+Moonrager's Slash	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Moonring Mirror	mentions card draw; mentions a card put into your hand; mentions exiling cards you may play	It saves cards up, and you get them only by giving up your hand.
 Moonstone Eulogist	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Morbius the Living Vampire	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
 Moria Scavenger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Moriok Replica	mentions card draw	It draws once, by giving itself up, not each turn.
 Moritte of the Frost	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 Mornsong Aria	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
-Mortality Spear	mentions free or cheaper spells	It costs {2} less only if you gained life: too little to say so (notes.BIG_DISCOUNT).
+Mortality Spear	mentions free or cheaper spells	It costs {2} less only if you gained life: too little to say so (discounts.BIG_DISCOUNT).
 Mossfire Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Mouth // Feed	mentions card draw	Its second half is cast only from your graveyard (draw_cards.AFTERMATH).
 Mu Yanling, Sky Dancer	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
@@ -973,7 +973,7 @@ Mystery Key	mentions card draw	It draws once, by giving itself up, not each turn
 Mystic Melting	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Mystic Skull // Mystic Monstrosity	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Mystic Skyfish	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Mystical Dispute	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Mystical Dispute	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Mythos of Illuna	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 N'Yami-Class Mother Ship	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
 Nadir Kraken	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -986,7 +986,7 @@ Nahiri, the Harbinger	mentions card draw; tagged: draws again and again	Its firs
 Namor, Scourge of the Seas	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Nantuko Cultivator	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Narset Transcendent	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
-Nature's Chosen	tagged: ramp	It untaps one permanent for a card, 4 mana or a tapped creature each time.
+Nature's Chosen	tagged: ramp	It untaps one creature a turn, or one permanent for a tapped creature.
 Nature's Kiss	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Necra Disciple	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Necratog	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
@@ -1003,10 +1003,10 @@ New Way Forward	mentions card draw	It draws only for what happens that one turn,
 Nezumi Freewheeler // Hideous Fleshwheeler	tagged: ramp	Only its other side does it, and the sims play the side you cast.
 Nezumi Prowler	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Niambi, Esteemed Speaker	mentions card draw; tagged: draws again and again	It draws only when a particular card is discarded for it, so it's no steady card draw.
-Nico Minoru, Runaway	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Nico Minoru, Runaway	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Nightmares and Daydreams	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Nihil Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Nin, the Pain Artist	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
+Nihil Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
+Nin, the Pain Artist	mentions card draw; tagged: draws again and again	You draw only by aiming at a creature of your own, for the mana you have to spare (mana_sinks.sink).
 Ninja's Blades	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Nissa's Defeat	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Nissa, Resurgent Animist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -1020,7 +1020,7 @@ Nothic	mentions card draw	It draws only once it dies or leaves play, and nothing
 Notion Thief	mentions card draw; tagged: draws again and again	It draws only when opponents draw extra cards, and the sims play without opponents.
 Novice Occultist	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Null Group Biological Assets	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Nutrient Block	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Nutrient Block	mentions card draw	It draws once, by giving itself up, not each turn.
 Nylea, Keen-Eyed	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Nymris, Oona's Trickster	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Oath of Jace	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1046,10 +1046,10 @@ Olivia's Attendants	tagged: draws again and again	Its Blood tokens swap one card
 Ominous Harvest	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ominous Seas	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Omnath, Locus of All	counts as drawing every turn, not tagged	Its card goes into your hand either way, one each turn.
-Omnispell Adept	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Omnispell Adept	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 On the Job	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Oneirophage	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Oona's Grace	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Oona's Grace	mentions card draw	It draws again only for 3 mana and a land each time.
 Open into Wonder	mentions card draw	It draws only for what happens that one turn, not each turn.
 Oracle of Dust	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Oracle of Tragedy	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1059,14 +1059,14 @@ Orcish Cannonade	mentions card draw	Its one card only replaces itself; it's play
 Orcish Squatters	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Ordeal of Thassa	mentions card draw	It draws once, by giving itself up, not each turn.
 Oread of Mountain's Blaze	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Origin Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Origin Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
 Origin of the Avengers	mentions card draw; tagged: puts cards into play	Its one card only replaces itself; it's played for the rest of what it does.
-Ormos, Archive Keeper	mentions card draw; tagged: draws again and again	It draws only when a particular card is discarded for it, so it's no steady card draw.
+Ormos, Archive Keeper	mentions card draw; tagged: draws again and again	Its ability costs 3 mana: one to spend spare mana on (mana_sinks.sink).
 Orochi Leafcaller	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Orvar, the All-Form	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 Otter-Penguin	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Out Cold	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Out of Air	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Out of Air	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Out of the Way	mentions card draw; mentions free or cheaper spells	Its one card only replaces itself; it's played for the rest of what it does.
 Outlaw Medic	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Outlaws' Fury	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1079,7 +1079,7 @@ Pack Hunt	mentions a card put into your hand	It finds other copies of a card, an
 Pain Seer	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Palace Familiar	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Paleontologist's Pick-Axe // Dinosaur Headdress	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Panic Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Panic Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
 Papercraft Decoy	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Parallel Thoughts	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Paranormal Analyst	mentions a card put into your hand	It works only with cards that manifest dread, one more card each time.
@@ -1111,7 +1111,7 @@ Pirate Hat	mentions card draw; tagged: draws again and again	It draws, then disc
 Plagiarize	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Plague Dogs	mentions card draw	It draws once, by giving itself up, not each turn.
 Planar Birth	tagged: ramp	It brings back lands only once they've been sacrificed, discarded or destroyed.
-Planar Bridge	tagged: ramp	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Planar Bridge	tagged: ramp	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Plargg, Dean of Chaos // Augusta, Dean of Order	mentions card draw; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Plasma Cascade	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Playable Delusionary Hydra	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
@@ -1123,8 +1123,8 @@ Possessed Portal	mentions card draw	It changes which cards you draw or stops oth
 Possibility Storm	mentions free or cheaper spells	It swaps each spell you cast for another, by luck.
 Power Artifact	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Preferred Selection	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
-Prehistoric Turtlesaurus	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Price of Fame	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Prehistoric Turtlesaurus	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Price of Fame	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Price of Loyalty	mentions Treasure	It uses Treasure, or has counters named for it, but makes you none.
 Prince Imrahil the Fair	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Priority Boarding	mentions playing cards from elsewhere	It takes excess damage, or dice, to find a card to play.
@@ -1149,30 +1149,30 @@ Psychosis Crawler	mentions card draw	It watches for cards drawn; it doesn't draw
 Public Enemy	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Pulse of the Grid	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Pumpkin Bombs	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Punishing Punch	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Purphoros, Bronze-Blooded	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
-Purple Worm	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Punishing Punch	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Purphoros, Bronze-Blooded	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
+Purple Worm	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Purple-Crystal Crab	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Pursuit of Knowledge	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
+Pursuit of Knowledge	mentions card draw	It gives up three draws for seven cards, once.
 Pyrite Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
 Pyrrhic Blast	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Q, Stacking the Deck	mentions playing cards from elsewhere	It copies one card, and each copy takes a card from your hand.
 Qasali Ambusher	mentions free or cheaper spells	It depends on what an opponent does, and the sims play without opponents.
 Qiqirn Merchant	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Queen Kayla bin-Kroog	mentions card draw; tagged: draws again and again; tagged: puts cards into play	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Queen Kayla bin-Kroog	mentions card draw; tagged: draws again and again; tagged: puts cards into play	Its ability costs 4 mana: one to spend spare mana on (mana_sinks.sink).
 Questing Phelddagrif	mentions card draw	Someone else draws the card, not you.
 Queza, Augur of Agonies	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Quicksilver Amulet	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Quicksilver Amulet	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Quicksilver Fisher	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Quicksmith Genius	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Quintorius, Loremaster	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Quintorius, Loremaster	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Rabid Attack	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Raffine, Scheming Seer	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Rage into the Valley	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Rakish Revelers	mentions mana	It lets one land tap for other colors, and makes no more mana.
 Ral's Outburst	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
 Rally the Horde	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
-Rally the Monastery	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Rally the Monastery	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Ranar the Ever-Watchful	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Ransom Note	mentions card draw	The draw is one of its choices, and it's played for the others.
 Rashmi, Eternities Crafter	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
@@ -1187,7 +1187,7 @@ Reckless Racer	mentions card draw; tagged: draws again and again	It draws, then 
 Reckless Scholar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Reconnaissance Partition	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Recover	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Red Alert!	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Red Alert!	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Red Ghost, Intangible Genius	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Red Herring	mentions card draw	It draws once, by giving itself up, not each turn.
 Red XIII, Proud Warrior	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
@@ -1250,8 +1250,8 @@ Rousing of Souls	mentions card draw	Its one card only replaces itself; it's play
 Royal Herbalist	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Ruin Raider	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Rummaging Goblin	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Run Behind	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Run Over	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Run Behind	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Run Over	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Runeboggle	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Runed Servitor	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Runewing	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -1263,7 +1263,7 @@ Salt Vampire	mentions card draw	Someone else draws the card, not you.
 Salvage Drone	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Salvaged Manaworker	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Sam, Loyal Attendant	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
-Sanctum Lurker	tagged: draws again and again	Its Jace has too little loyalty to draw a card (notes.MAKES_JACE).
+Sanctum Lurker	tagged: draws again and again	Its Jace has too little loyalty to draw a card (extra_cards.MAKES_JACE).
 Sandworm	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Sapling of Colfenor	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Sarcomite Myr	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -1273,8 +1273,8 @@ Sarkhan, the Dragonspeaker	tagged: draws again and again	It draws only with its 
 Satoru Umezawa	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Satsuki, the Living Lore	gets cards back, which only its commander note says	Only when it dies, and nothing of yours dies in the sims.
 Savage Gorilla	mentions card draw	It draws once, by giving itself up, not each turn.
-Savage Stomp	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Saved by the Shell	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Savage Stomp	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Saved by the Shell	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Sawtooth Loon	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Scarab of the Unseen	mentions card draw	It draws once, by giving itself up, not each turn.
 Scarecrow Guide	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1316,7 +1316,7 @@ Shadow of the Goblin	mentions card draw; tagged: draws again and again	It draws,
 Shadowblood Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Shah of Naar Isle	mentions card draw	Someone else draws the card, not you.
 Shake the Foundations	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Shang-Chi and the Ten Rings	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Shang-Chi and the Ten Rings	mentions card draw	It watches for cards drawn, and draws only once itself, at the tenth.
 Shared Fate	mentions card draw; tagged: casts other players' cards	It changes which cards you draw or stops others drawing, and draws no more of them.
 Shatter the Sky	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Shattered Perception	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1327,7 +1327,7 @@ Sheoldred, the Apocalypse	mentions card draw	It watches for cards drawn; it does
 Shepherd of the Clouds	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Shepherd of the Cosmos	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Shielding Plax	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Shifty Doppelganger	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Shifty Doppelganger	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Shipwreck Looter	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Shipwreck Sifters	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Shire Scarecrow	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1343,16 +1343,16 @@ Sifa Grent	tagged: casts other players' cards	It does that only with its last ab
 Signpost Scarecrow	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Silent Gravestone	mentions card draw	It draws once, by giving itself up, not each turn.
 Silent Hallcreeper	mentions card draw	It draws for one turn's combat damage, or once, like Hunter's Insight.
-Silvan Reveler	mentions card draw; mentions a land put into play; tagged: ramp	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Silvan Reveler	mentions card draw; mentions a land put into play; tagged: ramp	It draws one and discards one. Only a land it discards comes back, into play.
 Silver Deputy	mentions a land search	The land goes on top of your library, in place of your next draw.
 Silver-Fur Master	tagged: makes something cheaper; tagged: puts cards into play	It lowers what abilities or equipping cost, which the sims never pay for.
 Silverback Shaman	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Silvergill Peddler	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Silverquill Command	mentions card draw	The draw is one of its choices, and it's played for the others.
-Silversmote Ghoul	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
+Silversmote Ghoul	mentions card draw; tagged: draws again and again	It draws by giving itself up, and comes back only on a turn you gained 3 life.
 Sin Prodder	mentions a card put into your hand	It depends on what an opponent does, and the sims play without opponents.
 Sinister Monolith	mentions card draw	It draws once, by giving itself up, not each turn.
-Siren Reaver	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Siren Reaver	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Sizzling Changeling	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Skeleton Key	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Skull Raid	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
@@ -1396,7 +1396,7 @@ Soulfire Grand Master	mentions a card put into your hand	It takes a spell back t
 Sovereign's Realm	mentions mana; mentions playing cards from elsewhere	A conspiracy only works in a draft: it's never in a Commander deck, legal or not.
 Spara's Adjudicators	mentions mana	It lets one land tap for other colors, and makes no more mana.
 Spark Rupture	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Spawnsire of Ulamog	mentions mana; mentions free or cheaper spells; tagged: ramp	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Spawnsire of Ulamog	mentions mana; mentions free or cheaper spells; tagged: ramp	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Spell Queller	mentions free or cheaper spells	It depends on what an opponent does, and the sims play without opponents.
 Spell Snuff	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Spellbook Seeker // Careful Study	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1405,7 +1405,7 @@ Spellgorger Barbarian	mentions card draw	It draws only once it dies or leaves pl
 Spellshift	mentions free or cheaper spells	The owner of what you counter or destroy gets the free spell.
 Sphinx of Clear Skies	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Sphinx of False Conclusions	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Sphinx of Lost Truths	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Sphinx of Lost Truths	mentions card draw	It draws three and discards three, unless you pay 2 mana more for its kicker.
 Sphinx of the Chimes	mentions card draw; tagged: draws again and again	It draws only when a particular card is discarded for it, so it's no steady card draw.
 Sphinx's Tutelage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Spider-Bot	mentions a land search	The land goes on top of your library, in place of your next draw.
@@ -1433,7 +1433,7 @@ Steam Augury	counts as card draw, not tagged	It does get you cards as it's playe
 Steelgaze Griffin	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Stensia Banquet	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Stirge	mentions card draw	It draws once, by giving itself up, not each turn.
-Stoic Rebuttal	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Stoic Rebuttal	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Stone of Erech	mentions card draw	It draws once, by giving itself up, not each turn.
 Stonework Packbeast	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Storm Elemental	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
@@ -1445,7 +1445,7 @@ Strix Lookout	mentions card draw; tagged: draws again and again	It draws, then d
 Stronghold Arena	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Stronghold Gambit	tagged: puts cards into play	It depends on what an opponent does, and the sims play without opponents.
 Stunning Reversal	mentions card draw	It ends the game, or keeps you in it, and the sims never get there.
-Subira, Tulzidi Caravanner	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Subira, Tulzidi Caravanner	mentions card draw; tagged: draws again and again	You give up your whole hand first, and get a card for each small creature that connects.
 Sublime Epiphany	mentions card draw	The draw is one of its choices, and it's played for the others.
 Sudden Strength	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Suit Up	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1468,9 +1468,9 @@ Survive the Night	mentions card draw	Its one card only replaces itself; it's pla
 Survivor's Med Kit	mentions card draw	The draw is one of its choices, and it's played for the others.
 Suurok-Class Science Vessel	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Svella, Ice Shaper	mentions mana; mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: ramp	It makes mana rocks for 3 mana each, about what one costs.
-Swampsnare Trap	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Swans of Bryn Argoll	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
-Swat Away	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Swampsnare Trap	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Swans of Bryn Argoll	mentions card draw; tagged: draws again and again	It draws for whoever's damage it prevents: yours only if you aim at your own creature.
+Swat Away	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Swift Warkite	tagged: puts cards into play	It puts small creatures into play, and takes them back at the end of the turn.
 Swindler's Scheme	mentions free or cheaper spells	It depends on what an opponent does, and the sims play without opponents.
 Sword-Point Diplomacy	mentions a card put into your hand	It depends on what an opponent does, and the sims play without opponents.
@@ -1479,7 +1479,7 @@ Sycorax Commander	mentions card draw	Someone else draws the card, not you.
 Sygg's Command	mentions card draw	The draw is one of its choices, and it's played for the others.
 Symbiote Spider-Man	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Symbol of Unsummoning	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Synchronized Eviction	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Synchronized Eviction	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 T'Pring, Never Parted	mentions card draw	It draws only for what happens that one turn, not each turn.
 Taigam, Sidisi's Hand	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Tainted Well	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1487,14 +1487,14 @@ Take Out the Trash	mentions card draw	It draws, then discards or puts back about
 Take Possession	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Talas Lookout	mentions a card put into your hand	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Talion's Messenger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Tamiyo Meets the Story Circle	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Tamiyo Meets the Story Circle	mentions card draw	Each of its Clues costs {2} more to draw one card, so it isn't cheap card draw.
 Tamiyo, Collector of Tales	mentions a card put into your hand	You'd have to guess what's on top of your library to get any.
 Tangletrove Kelp	mentions card draw	It draws once, by giving itself up, not each turn.
 Tasha Yar, Out of Time	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Tayam, Luminous Enigma	gets cards back, which only its commander note says; tagged: ramp	It costs 3 mana each time, which a commander's note says and a deck's leaves out (mana_sinks.SINK_COST).
 Tectonic Reformation	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Teferi's Protege	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Teferi's Puzzle Box	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
+Teferi's Puzzle Box	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Teferi's Talent	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Teferi's Tutelage	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Teferi, Master of Time	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1503,17 +1503,17 @@ Temmet, Naktamun's Will	mentions card draw; tagged: draws again and again	It dra
 Tempest Efreet	mentions a card put into your hand	It's only for games played for ante, and never makes a deck otherwise.
 Tempest Hart // Scan the Clouds	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tempest Harvester	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Temporal Aperture	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
-Temporal Intervention	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Temporal Aperture	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
+Temporal Intervention	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Temporal Machinations	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Tempt with Bunnies	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Tempting Wurm	mentions a land put into play; tagged: puts cards into play	The land goes to an opponent, not to you.
 Temur Devotee	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Temur Tawnyback	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Tenacious Underdog	tagged: draws again and again	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Tenacious Underdog	tagged: draws again and again	It comes back from your graveyard for 4 mana and 2 life each time, to draw one card.
 Teo, Spirited Glider	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Terrarion	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
-Terrific Team-Up	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Terrific Team-Up	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Territorial Kavu	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Territory Culler	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Territory Forge	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
@@ -1546,7 +1546,7 @@ The Watcher in the Water	mentions card draw	It watches for cards drawn; it doesn
 The Wrath of Khan	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Thick-Skinned Goblin	mentions free or cheaper spells	It changes how you pay for crewing, echo or another cost that isn't a spell's.
 Thief of Existence	mentions card draw	Someone else draws the card, not you.
-Thing Swing	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Thing Swing	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Thopter Fabricator	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Thopter Mechanic	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Those Old Scientists	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1557,7 +1557,7 @@ Thought Shucker	mentions card draw	Its ability works once, not each turn, so it'
 Thought Sponge	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Thought-Knot Seer	mentions card draw	Someone else draws the card, not you.
 Thousand-Faced Shadow	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
-Thran Temporal Gateway	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Thran Temporal Gateway	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Three Steps Ahead	mentions card draw	It draws two and discards one, as one choice of several: one card ahead at most, and not each time.
 Three Tree Mascot	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Thrill-Kill Disciple	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -1568,7 +1568,7 @@ Tibalt, the Fiend-Blooded	mentions card draw; tagged: draws again and again	It d
 Tiger Shark, Abyssal Hunter	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Tiger-Seal	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Tin Street Market	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Titanic Brawl	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Titanic Brawl	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Tolarian Geyser	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Tolarian Kraken	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Tolarian Winds	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1578,7 +1578,7 @@ Tomorrow, Azami's Familiar	mentions card draw; mentions a card put into your han
 Toothy, Imaginary Friend	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Toph, Hardheaded Teacher	gets cards back, which only its commander note says	You discard a card for the one it takes back: one for one.
 Topple the Statue	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Torch Breath	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Torch Breath	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Torch the Witness	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Torrent Sculptor // Flamethrower Sonata	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Touch of Death	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1593,7 +1593,7 @@ Transplant Theorist	mentions card draw; tagged: draws again and again	It draws, 
 Traumatic Critique	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Traveler's Cloak	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Traveling Botanist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
-Traxos, Academy Guardian	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Traxos, Academy Guardian	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Treasure Nabber	tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
 Treeshaker Chimera	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Trench Gorger	mentions a land search	It takes lands out of your library, and gets you none of them.
@@ -1603,7 +1603,7 @@ Triarch Praetorian	mentions card draw	It draws only when it comes from your grav
 Troi, Winging It	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Trove Tracker	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Trove Warden	tagged: ramp	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Truck Toss	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Truck Toss	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 True Love's Kiss	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Trustworthy Scout	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Truth or Tale	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1621,7 +1621,7 @@ Unctus, Grand Metatect	mentions card draw; tagged: draws again and again	It draw
 Undead Gladiator	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Underrealm Lich	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Underworld Dreams	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Uneasy Partings	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Uneasy Partings	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Unesh, Criosphinx Sovereign	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Unfulfilled Desires	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Unhinge	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1645,7 +1645,7 @@ Varina, Lich Queen	mentions card draw; tagged: draws again and again	It draws, t
 Vault 11: Voter's Dilemma	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
 Vendilion Clique	mentions card draw	Someone else draws the card, not you.
 Vengeful Possession	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Venom's Hunger	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Venom's Hunger	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Vessel of Paramnesia	mentions card draw	It draws once, by giving itself up, not each turn.
 Vex	mentions card draw	Someone else draws the card, not you.
 Vexing Bauble	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -1653,12 +1653,12 @@ Vexing Sphinx	mentions card draw	It draws only once it dies or leaves play, and 
 Viashino Racketeer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Vic Fontaine, One Night Only	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Vikya, Scorching Stalwart	mentions card draw; tagged: draws again and again	Its ability costs a card and draws one: no cards ahead, like Faithless Looting.
-Vile Redeemer	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
+Vile Redeemer	mentions mana; tagged: ramp	It makes mana only for creatures of yours that died, and nothing of yours dies in the sims.
 Viridian Acolyte	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Visionary's Dance	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
-Visions of Dominance	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Visions of Duplicity	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Visions of Glory	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Visions of Dominance	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Visions of Duplicity	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Visions of Glory	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Vivien's Grizzly	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Vivien, Arkbow Ranger	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Vivify	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1683,7 +1683,7 @@ Warriors' Lesson	mentions card draw	It draws only for what happens that one turn
 Watchful Blisterzoa	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Wave of Terror	mentions card draw	It only mentions the draw step, and draws nothing.
 Wave of Vitriol	mentions a land put into play	The land goes to the owner of what you removed, not to you.
-Way of the Necromancer	tagged: draws again and again	Its Jace has too little loyalty to draw a card (notes.MAKES_JACE).
+Way of the Necromancer	tagged: draws again and again	Its Jace has too little loyalty to draw a card (extra_cards.MAKES_JACE).
 Welcome the Dead	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Welkin Hawk	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Wellspring	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
@@ -1701,7 +1701,7 @@ White Orchid Phantom	mentions a land put into play	The land goes to the owner of
 White Widow, Free Agent	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Wickerfolk Thresher	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Wildsize	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Wilt in the Heat	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Wilt in the Heat	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Wilt-Leaf Liege	tagged: puts cards into play	It depends on what an opponent does, and the sims play without opponents.
 Windrider Wizard	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Winds of Change	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1711,8 +1711,8 @@ Wistful Thinking	mentions card draw	It draws, then discards or puts back about a
 Witching Well	mentions card draw	It draws once, by giving itself up, not each turn.
 Withstand	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Witness the Future	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
-Wizard's Lightning	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Wizard's Retort	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Wizard's Lightning	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
+Wizard's Retort	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Wolfbat	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Wood Sage	mentions a card put into your hand	You'd have to guess what's on top of your library to get any.
 Words of War	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -1722,7 +1722,7 @@ Words of Wind	mentions card draw	It changes which cards you draw or stops others
 Words of Worship	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Worf, Son of Mogh	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Worldknit	mentions mana	A conspiracy only works in a draft: it's never in a Commander deck, legal or not.
-Wrath of the Bloodmane	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+Wrath of the Bloodmane	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Wrench	mentions card draw	It draws once, by giving itself up, not each turn.
 Wretched Throng	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
@@ -1732,7 +1732,7 @@ Yes Man, Personal Securitron	mentions card draw	It draws once, by giving itself 
 Yggdrasil, Rebirth Engine	mentions exiling cards you may play	It puts creatures it exiled into play for 4 mana each time, by luck.
 You Find the Villains' Lair	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Youthful Scholar	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Yue, the Moon Spirit	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Yue, the Moon Spirit	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Yume, Chronicler of Valor	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Yuna's Whistle	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Yuriko, the Tiger's Shadow	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.

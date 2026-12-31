@@ -5,9 +5,11 @@ card that looks misread is right, and the cards sorted a way on purpose.
 """
 
 import contextlib
+import importlib.util
 import io
 import json
 import os
+import re
 import tempfile
 
 from modules import (
@@ -249,11 +251,30 @@ READING_CASES = [
 ]
 
 
+# The rule a reason goes by: "(mana_sinks.sink)".
+RULE_NAMED = re.compile(r"\((\w+)\.(\w+)\)")
+
+
+def _is_rule(module: str, name: str) -> bool:
+    """Tells whether a module of the simulator defines a function or constant.
+
+    Not one it only imports, from where it has moved to.
+    """
+    spec = importlib.util.find_spec(f"modules.{module}")
+    if spec is None or spec.origin is None:
+        return False
+    with open(spec.origin, encoding="utf-8") as source:
+        return bool(
+            re.search(rf"^(?:def )?{name}\b(?: =|:|\()", source.read(), re.M)
+        )
+
+
 def check_misreads() -> int:
     """Checks each popular card that looks misread has a reason it's right.
 
     So a rule that stops matching one says so here, and not in a deck's
-    report. Goes by the cards' own text: Scryfall's tags aren't saved.
+    report. Goes by the cards' own text: Scryfall's tags aren't saved. A rule
+    that a reason names has to be where it says.
     """
     listed = misreads.read_list()
     popular = support.read_json(support.POPULAR)
@@ -273,8 +294,16 @@ def check_misreads() -> int:
         found = misreads.two_readings(card, kind, silent=True)
         if bool(found) != expected:
             results.fail(f"{text!r} as {kind}: {found}")
+    rules = {
+        rule for _, why in listed.values() for rule in RULE_NAMED.findall(why)
+    }
+    for module, name in sorted(rules):
+        if not _is_rule(module, name):
+            results.fail(
+                f"misreads.tsv names {module}.{name}, which isn't there"
+            )
     return results.finish(
-        len(popular) + len(MISREAD_CASES) + len(READING_CASES)
+        len(popular) + len(MISREAD_CASES) + len(READING_CASES) + len(rules)
     )
 
 
