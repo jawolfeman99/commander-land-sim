@@ -1054,6 +1054,9 @@ def check_pair_abilities() -> int:
     for leaders, words in (
         ([horror], "costs 4"),
         ([horror, giant], "cost 4 and 6, cast one at a time"),
+        # In the order of their names: "Ravos, Soultender and Tormod, the
+        # Desecrator" cost 5 and 4.
+        ([giant, horror], "cost 6 and 4, cast one at a time"),
         ([], "costs 4, assumed"),
     ):
         for leader in leaders:

@@ -86,7 +86,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
         details=Details(
             colors=deck.get("colors", ""),
             commander=deck["commander"],
-            costs=deck.get("commander_costs") or [deck["commander"]],
+            costs=sorted(deck.get("commander_costs") or [deck["commander"]]),
             tapped=deck["tapped"],
             turn=result["cmdr_turn"],
             perfect_turn=perfect["cmdr_turn"],

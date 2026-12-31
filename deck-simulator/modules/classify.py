@@ -142,7 +142,7 @@ class Profile(_Counts, total=False):
         ramp: All the ramp (count_totals adds it up), and draw all the draw.
         commander_known: False if the cost is only assumed.
         commander_names: The commanders' names.
-        commander_costs: The mana each costs, cheapest first.
+        commander_costs: The mana each costs, in the same order.
         commander_colors: Their color identities, in the order they're cast
             (costlier first).
         commander_pips: The colored mana each one's cost asks for, in the
@@ -505,7 +505,7 @@ def profile(
         ),
         "commander_known": commander_cost is not None,
         "commander_names": [card["name"] for card in commander_cards],
-        "commander_costs": sorted(map(cardtext.least_mana, commander_cards)),
+        "commander_costs": list(map(cardtext.least_mana, commander_cards)),
         "commander_colors": [
             "".join(
                 color
@@ -603,7 +603,10 @@ def not_modeled(
 
 
 def costs_text(deck: Profile) -> str:
-    """Says what the commander costs: "5", or "3 and 5" for two."""
+    """Says what the commander costs: "5", or "3 and 5" for two.
+
+    They're in the order of the names, which are often said first.
+    """
     costs = deck.get("commander_costs") or [deck["commander"]]
     return " and ".join(str(cost) for cost in costs)
 
