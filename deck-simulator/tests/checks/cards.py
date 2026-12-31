@@ -187,6 +187,24 @@ CARD_CASES = [
         "creates a token that's a copy of that card.",
         "spell",
     ),
+    # Mana you pay for first is only saved up. Not if the counters are free.
+    (
+        "Jeweled Amulet",
+        "Artifact",
+        0,
+        "{1}, {T}: Put a charge counter on this artifact.\n{T}, Remove a "
+        "charge counter from this artifact: Add one mana of any color.",
+        "spell",
+    ),
+    (
+        "Sphere of the Suns",
+        "Artifact",
+        2,
+        "This artifact enters tapped and with three charge counters on it.\n"
+        "{T}, Remove a charge counter from this artifact: Add one mana of any "
+        "color.",
+        "rock",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

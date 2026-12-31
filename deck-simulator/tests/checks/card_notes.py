@@ -3197,6 +3197,13 @@ MANA_CASES = [
         2,
         "if you control a creature with power 4 or greater",
     ),
+    # Weather Maker.
+    (
+        "{T}: Add one mana of any color.\n{T}, Remove two charge counters from "
+        "this artifact: Add {C}{C}.",
+        2,
+        "with two charge counters",
+    ),
     # The same mana with no strings attached.
     (
         "{T}: Add {C}. Activate only if you control a Dragon.\n{T}: Add {G}.",

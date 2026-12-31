@@ -1012,7 +1012,7 @@ Jeskai Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Jet Medallion	spell	makes spells cheaper, played as a plain spell		
 Jetmir's Garden	land tapped			WRG
 Jetmir, Nexus of Revels	spell		commander	
-Jeweled Amulet	rock	costs 0 and adds 1, played as a 2-mana rock that adds 1		
+Jeweled Amulet	spell	makes mana in a way the sims don't play, played as a plain spell		
 Jhoira, Weatherlight Captain	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		you cast a historic spell
 Jidoor, Aristocratic Capital // Overture	land tapped			U
 Jinnie Fay, Jetmir's Second	spell		commander	
@@ -2333,7 +2333,7 @@ Waterveil Cavern	land			UB
 Watery Grave	land			UB
 Wayfarer's Bauble	spell	finds lands in a way the sims don't play, played as a plain spell		
 Wayward Swordtooth	spell	plays extra lands, which the sims don't, played as a plain spell		
-Weather Maker	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
+Weather Maker	rock	costs 3 and adds 2, but only with two charge counters, played as a 2-mana rock that adds 1		
 Weathered Wayfarer	spell	finds you a land card, but only if an opponent controls more lands than you, which the sims don't play, played as a plain spell		
 Weatherseed Totem	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Weftstalker Ardent	spell	can be cast for 1 mana (warp), which the sims don't play, played as a plain spell		

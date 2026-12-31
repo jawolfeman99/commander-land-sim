@@ -139,6 +139,32 @@ _NOT_ON_YOUR_TURN = re.compile(
 )
 
 
+# "{T}, Remove a charge counter from this artifact: Add one mana".
+_SPENDS_COUNTER = re.compile(r"\bremove an? ([^ :\n]+) counter from this\b")
+
+
+def _saves_mana(ability: str, text: str) -> bool:
+    """Tells whether a mana ability only gives back mana you paid before.
+
+    Jeweled Amulet's "{1}, {T}: Put a charge counter on this artifact" pays for
+    the one mana its counter makes.
+
+    Args:
+        ability: The mana ability.
+        text: The card's whole text, which says how it gets its counters.
+    """
+    spends = _SPENDS_COUNTER.search(ability)
+    if not spends:
+        return False
+    return any(
+        f"put a {spends[1]} counter on this" in effect
+        and mana_in(cost) >= cardtext.mana_made(ability)
+        for cost, _, effect in (
+            other.partition(":") for other in cardtext.abilities(text)
+        )
+    )
+
+
 def lasting_mana(text: str) -> bool:
     """Tells whether a {T} mana ability can be used every turn on most spells.
 
@@ -160,7 +186,7 @@ def lasting_mana(text: str) -> bool:
         # Fire Sprites) spends as much as it makes; lands that tap for any
         # color (Joiner Adept, Toxicrene) make no more mana than before. Mana
         # that can't be counted ("add {G} for each", Nyx Lotus) isn't one.
-        if is_filter(ability):
+        if is_filter(ability) or _saves_mana(ability, text):
             continue
         if "doesn't untap during your untap step" in text:
             continue  # Mana Vault, Grim Monolith: one burst
@@ -313,6 +339,14 @@ COLOR_AMONG = re.compile(
 )
 
 
+# Weather Maker's "{T}, Remove two charge counters from this artifact: Add
+# {C}{C}": not every turn. Any number of them is up to you.
+SPENDS_COUNTERS = re.compile(
+    rf"^[^:]*\bremove ((?!an?\b|x\b|any\b|one or\b){cardtext.COUNT} [^ :]+ "
+    r"counters) from this\b[^:]*:"
+)
+
+
 def mana_needs(line: str) -> str:
     """Returns what a mana ability needs first, or "" if nothing.
 
@@ -326,6 +360,8 @@ def mana_needs(line: str) -> str:
         return "if you " + re.sub(r"\bx\b", "X", taps[1])
     if among := COLOR_AMONG.search(line):
         return "if you control " + among[1].replace(" and ", " or ")
+    if spends := SPENDS_COUNTERS.search(line):
+        return f"with {spends[1]}"
     needs = [
         stages.condition(sentence)
         for sentence in cardtext.sentences(line)
