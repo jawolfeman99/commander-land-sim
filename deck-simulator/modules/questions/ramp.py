@@ -228,7 +228,9 @@ def _verdict(
             "Your deck could use more cheap ramp",
             f"{text} Your deck gets going slowly, though, and "
             f"{health.sign_for('cmdr_turn').fix} is what usually helps, so "
-            "add some rather than cut any.",
+            "add some rather than cut any."
+            # The best swap can add ramp to a deck that leaves mana unused.
+            + plan.other_way(rows, {"ramp": 1}, "how fast your deck starts"),
         )
     if clear:
         return advice.finding(

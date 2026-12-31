@@ -325,11 +325,17 @@ def check_whole_deck() -> int:
     return support.tally("whole deck", checks)
 
 
-def _planned(step: tuple[card_changes.Cut, Any] | None) -> dict[str, Any]:
+def _planned(
+    step: tuple[card_changes.Cut, Any] | None,
+    yours: sim_rows.GameStats,
+    standard: sim_rows.GameStats,
+) -> plan.Details:
     """Returns the plan question's details, recommending one step or none.
 
     Args:
         step: What it cuts and the kind it adds.
+        yours: How the deck plays.
+        standard: How the benchmark deck plays.
     """
     plans = [
         plan.Plan(
@@ -340,7 +346,15 @@ def _planned(step: tuple[card_changes.Cut, Any] | None) -> dict[str, Any]:
         )
         for cut, add in ([step] if step else [])
     ]
-    return {"shortfall": 2.0, "worth": plan.WORTH, "plans": plans}
+    return plan.Details(
+        standard=standard,
+        yours=yours,
+        shortfall=2.0,
+        worth=plan.WORTH,
+        most_cards=2,
+        plans=plans,
+        tried=1,
+    )
 
 
 def check_partners() -> int:
@@ -501,6 +515,19 @@ def check_ramp() -> int:
     on_time: dict[health.SignKey, float] = {}
     late: dict[health.SignKey, float] = {"cmdr_turn": 1.0}
     stuck: dict[health.SignKey, float] = {"stuck_t4": 0.3}
+    idle: dict[health.SignKey, float] = {"idle_t2_t4": 0.3, "wasted_t1_t8": 3.0}
+    adds_ramp = best_change.Details(
+        yours=5.0,
+        smallest_gain=0.1,
+        swaps=[
+            {
+                "swap": "cut a land for a 2-mana rock",
+                "step": {"cut": {"what": "land"}, "add": "rock", "count": 1},
+                "t8": 1.0,
+                "t12": 1.0,
+            }
+        ],
+    )
     for mana, turns, behind, plan_step, wanted in (
         (2.0, 0.0, on_time, None, "Your ramp pulls its weight"),
         (-2.0, 0.5, on_time, None, too_much),
@@ -525,6 +552,9 @@ def check_ramp() -> int:
         (-0.4, 0.1, stuck, None, "Ramp isn't what your deck is short of"),
         (-0.4, 0.1, stuck, (spell, "rock"), more),
         (2.0, 0.0, late, (spell, "rock"), "Your ramp pulls its weight"),
+        # One was told to add ramp here, and to play less for the mana it
+        # left unused, with nothing to say why.
+        (0.0, 0.1, idle, None, more),
         # Sisay, Weatherlight Captain's looked good, and the plan cut four.
         (2.0, 0.0, on_time, (rock, "engine"), "Your ramp pulls its weight"),
     ):
@@ -558,7 +588,8 @@ def check_ramp() -> int:
                     ),
                 ),
                 ("your-deck", {"yours": yours, "typical": benchmark}),
-                ("plan", _planned(plan_step)),
+                ("plan", _planned(plan_step, yours, benchmark)),
+                *([("best-change", adds_ramp)] if behind is idle else []),
             )
         }
         finding = ramp.QUESTION.verdict_in(rows)
@@ -571,7 +602,8 @@ def check_ramp() -> int:
                 and "half as many (3, Sol Ring included)" in said
                 and "0.0" not in said
                 and ("The plan still cuts" in said)
-                == (mana > 0 and plan_step == (rock, "engine")),
+                == (mana > 0 and plan_step == (rock, "engine"))
+                and ("asks for less ramp instead" in said) == (behind is idle),
             )
         )
     # Two commanders were "your commander", out by the turn both are.
