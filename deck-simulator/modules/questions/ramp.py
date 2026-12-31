@@ -165,9 +165,9 @@ def _verdict(
     if details["half"]:
         kept = ", Sol Ring included" if details["sol_kept"] else ""
         left = f"half as many ({details['half']}{kept})"
-    amount = f"{abs(gain):.1f}"
-    more = "more" if gain >= 0 else "less"
-    mana = "about as much" if amount == "0.0" else f"{amount} {more}"
+    shown = advice.mana_gap(yours["spent_t1_t8"], half["spent_t1_t8"])
+    more = "more" if shown > 0 else "less"
+    mana = f"{advice.mana(abs(shown))} {more}" if shown else "about as much"
     pair = details.get("pair", False)
     turns = f"{sooner:.1f} turns sooner"
     commander = (

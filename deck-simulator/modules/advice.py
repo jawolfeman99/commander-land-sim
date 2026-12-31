@@ -73,3 +73,12 @@ def is_clear(difference: float, margin: Margin, small: float) -> bool:
 def mana(value: float) -> str:
     """Formats mana spent, like 26.3."""
     return f"{value:.1f}"
+
+
+def mana_gap(more: float, less: float) -> float:
+    """Returns how far apart two amounts of mana are, as they're shown.
+
+    26.34 and 26.28 are both 26.3 in a table, so the words beside it can't say
+    that one is 0.1 more.
+    """
+    return round(float(mana(more)) - float(mana(less)), 1)

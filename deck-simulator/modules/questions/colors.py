@@ -28,8 +28,6 @@ from modules import (
 # Colors that cost this much mana over 8 turns need more lands that fix them
 # (try); less, but more than advice.SMALL_MANA, is worth a look.
 FIX_LANDS = 1.0
-# Less than this shows as no mana at all.
-SMALLEST_SHOWN = 0.05
 
 
 class Details(TypedDict):
@@ -160,12 +158,13 @@ def _verdict(
     del rows
     yours, perfect = details["yours"], details["perfect"]
     cost = perfect["spent_t1_t8"] - yours["spent_t1_t8"]
+    shown = advice.mana_gap(perfect["spent_t1_t8"], yours["spent_t1_t8"])
     later = yours["cmdr_turn"] - perfect["cmdr_turn"]
     text = (
         "Next to the same deck with lands that all make every color, yours "
         + (
-            f"spends {advice.mana(cost)} less mana on spells by turn 8"
-            if cost >= SMALLEST_SHOWN
+            f"spends {advice.mana(shown)} less mana on spells by turn 8"
+            if shown > 0
             else "spends as much mana on spells by turn 8"
         )
         + ", and "

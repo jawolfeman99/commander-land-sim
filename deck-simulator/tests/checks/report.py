@@ -451,10 +451,13 @@ def plan_rows(played: list[sim_rows.Row], worth: float) -> list[sim_rows.Row]:
 
 
 def colors_details(
-    cost: float = 0.0, colorless: int = 0, limited: int = 0
+    cost: float = 0.0,
+    colorless: int = 0,
+    limited: int = 0,
+    spent: float = 20.0,
 ) -> colors.Details:
-    """Returns a deck whose lands' colors cost this much mana."""
-    yours, perfect = support.game_stats(20.0), support.game_stats(20.0)
+    """Returns a deck whose lands' colors cost this much of the mana spent."""
+    yours, perfect = support.game_stats(spent), support.game_stats(spent)
     perfect["spent_t1_t8"] += cost
     return colors.Details(
         colors="GU",
@@ -473,10 +476,14 @@ def colors_details(
 
 
 def colors_verdict(
-    cost: float, margin: float, colorless: int = 0, limited: int = 0
+    cost: float,
+    margin: float,
+    colorless: int = 0,
+    limited: int = 0,
+    spent: float = 20.0,
 ) -> str:
     """Returns the verdict on lands whose colors cost this much mana."""
-    details = colors_details(cost, colorless, limited)
+    details = colors_details(cost, colorless, limited, spent)
     row = sim_row("colors", details, margin)
     finding = colors.QUESTION.verdict_in({"colors": row})
     return f"{finding['status']}: {finding['text']}" if finding else ""
@@ -802,6 +809,10 @@ def check_report() -> int:
          card_changes.cost_words(1) == "1 or less"),
         ("colors that cost little are good enough",
          colors_verdict(0.2, 0.1).startswith(advice.GOOD)),
+        # "0.1 less mana" stood over a table with 26.3 in both columns.
+        ("words agree with the table's rounded numbers",
+         "spends as much mana" in colors_verdict(0.06, 0.1, spent=26.28)
+         and "0.1 less mana" in colors_verdict(0.02, 0.1, spent=26.34)),
         ("colors that cost some are worth a look",
          colors_verdict(0.7, 0.1).startswith(advice.LOOK)),
         ("colors that cost a lot need better lands",

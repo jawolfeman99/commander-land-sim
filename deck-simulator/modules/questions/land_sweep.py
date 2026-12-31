@@ -168,6 +168,11 @@ def _verdict(
     lands, best, cost = details["lands"], details["best"], details["cost"]
     by_lands = details["by_lands"]
     gain = by_lands[best]["spent_t1_t8"] - by_lands[lands]["spent_t1_t8"]
+    shown = advice.mana(
+        advice.mana_gap(
+            by_lands[best]["spent_t1_t8"], by_lands[lands]["spent_t1_t8"]
+        )
+    )
     clear = best != lands and advice.is_clear(gain, margin, advice.SMALL_MANA)
     stuck = your_deck.vital_signs(rows).get("stuck_t4")
     if stuck and stuck.off and (best < lands or not clear):
@@ -183,7 +188,7 @@ def _verdict(
         return advice.finding(
             advice.GOOD,
             f"Your land count ({lands}) works",
-            f"With {best} you'd spend {gain:.1f} more mana on spells by turn "
+            f"With {best} you'd spend {shown} more mana on spells by turn "
             "8, but your commander has an ability to spend mana on too"
             + (f", and you'd less often have {less}." if less else "."),
         )
@@ -198,7 +203,7 @@ def _verdict(
     return advice.finding(
         advice.TRY,
         f"Try {best} lands instead of {lands}",
-        f"That is, {swap}. You'd spend {gain:.1f} more mana on spells by "
+        f"That is, {swap}. You'd spend {shown} more mana on spells by "
         f"turn 8 ({advice.mana(by_lands[best]['spent_t1_t8'])} instead of "
         f"{advice.mana(by_lands[lands]['spent_t1_t8'])})."
         + _at_the_end(details)
