@@ -46,8 +46,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "curve"))
 sys.path.insert(0, os.path.join(HERE, "..", "missing-color"))
 from curve import (CULT, DORK, DRAWS, GROWTH, LAND, ROCK, SOL, SPELL,  # noqa: E402
                    TAPLAND, Tally, avg_mv, build_deck, curve_for, draw_mix, ramp_mix)
-from colorsim import (FETCH, TURNS, drop_colors, even_split, is_land,  # noqa: E402
-                      mulligan, pair_order, pay_plan, play)
+from colorsim import (FETCH, TURNS, drop_colors, even_split, fit_gold,  # noqa: E402
+                      is_land, mulligan, pair_order, pay_plan, play)
 
 PIPS = ("single", "normal", "CC", "CCC")
 
@@ -64,7 +64,7 @@ def weighted_split(k, colors, weights):
 def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="normal",
                gold=0.1, ramp_color=None, draw_color=None, seed=0, fetches=0,
                more_tapped=0, cap_pips=False, colorless=0,
-               land_list=None, split=None, no_color=None):
+               land_list=None, split=None, no_color=None, gold_fits=False):
     """Give curve.build_deck's 99 cards a mana base and pips (see the top of
     the file).
 
@@ -85,7 +85,9 @@ def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="norma
     Rogue's Passage), in place of tower, duals, tapped_duals and basics;
     split is the weight of each color among the one-color spells (default
     even). no_color is the share of the cards that need no color, by kind
-    (default none): see colorsim.drop_colors."""
+    (default none): see colorsim.drop_colors. gold_fits: only spells that
+    cost two or more are gold (see colorsim.fit_gold), where cap_pips turns a
+    cheaper gold card into a one-color one."""
     n = len(colors)
     if pips not in PIPS:
         raise ValueError(f"pips must be one of {PIPS}")
@@ -136,6 +138,8 @@ def color_deck(deck, colors="GUR", tower=1, duals=0, tapped_duals=0, pips="norma
     labels = ["".join(sorted(rng.sample(colors, 2), key=colors.index))
               for _ in range(ngold)] + one
     rng.shuffle(labels)
+    if gold_fits:
+        labels = fit_gold(spells, labels, rng)
 
     def double(min_mv, share, times):
         idx = [i for i, (c, lab) in enumerate(zip(spells, labels))

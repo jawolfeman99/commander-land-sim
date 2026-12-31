@@ -757,7 +757,7 @@ def check_fixing() -> int:
         land_colors={"WUBRG": 36},
         spell_needs={"WUBRG": 1, "W": 1},
     )
-    too_colored = {
+    colored = {
         folder: [
             card
             for card in sim_loader.load(folder, sim).make_deck(
@@ -767,13 +767,19 @@ def check_fixing() -> int:
                 else {"avg": 1.5},
                 **deck_colors.spell_colors(needs_five, gold_colors),
             )
-            if card[0] == engine.SPELL and len(card[2]) > card[1]
+            if card[0] == engine.SPELL
         ]
         for folder, sim, gold_colors in (
             ("colors", "fixing", deck_colors.PAIR),
             ("missing-color", "colorsim", 5),
         )
     }
+    too_colored = {
+        folder: [card for card in spells if len(card[2]) > card[1]]
+        for folder, spells in colored.items()
+    }
+    # Cutting those down to one color left fewer gold cards, none of them green.
+    pairs = [card[2] for card in colored["colors"] if len(set(card[2])) > 1]
     five = dict.fromkeys("WUBRG", 7) | {"WUBRG": 1}
     cheap = play(
         colors="WUBRG", commander_pips=["W"], land_colors=five, commander=3
@@ -871,13 +877,18 @@ def check_fixing() -> int:
         (
             "a card of two colors out of three is gold where a pair is",
             deck_colors.spell_colors(three, 2)
-            == {"split": [2, 0, 0], "gold": 0.5, "cap_pips": True}
+            == {"split": [2, 0, 0], "gold": 0.5, "gold_fits": True}
             and deck_colors.spell_colors(three, 3)
-            == {"split": [4, 2, 0], "gold": 0.0, "cap_pips": True},
+            == {"split": [4, 2, 0], "gold": 0.0, "gold_fits": True},
         ),
         (
             f"no card needs more colored mana than it costs: {too_colored}",
             not any(too_colored.values()),
+        ),
+        (
+            f"and the deck keeps its gold cards, in every color: {pairs}",
+            len(pairs) == len(colored["colors"]) // 2
+            and set("".join(pairs)) == set("WUBRG"),
         ),
         (
             "a hybrid symbol is paid by the color more lands make",

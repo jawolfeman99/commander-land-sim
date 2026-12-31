@@ -105,7 +105,7 @@ def even_split(k, colors, weight=None):
 
 def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                ramp_color=None, draw_color=None, seed=0, tapped=0, fetches=0, pairs=0,
-               colorless=0, land_list=None, no_color=None, cap_pips=False):
+               colorless=0, land_list=None, no_color=None, gold_fits=False):
     """Give curve.build_deck's 99 cards colors.
 
     colors      the commander's colors, e.g. "GU"
@@ -133,12 +133,8 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
                 them from a real deck). split still sets the spells' colors.
     no_color    the share of the cards that need no color, by kind (added for
                 the deck simulator; see drop_colors). Default: none.
-    cap_pips    a spell that needs every color but costs less than that needs
-                as many of them as it costs, picked at random (added for the
-                deck simulator, off by default). Without it a 1-mana spell in
-                two colors needs two pips, which no Magic card does, and
-                playing one taps nearly all your mana. ../colors/fixing.py
-                has the same option.
+    gold_fits   only spells that cost enough are gold (added for the deck
+                simulator, off by default; see fit_gold).
     """
     n = len(colors)
     split = list(split or [1] * n)
@@ -193,13 +189,12 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
     ngold = round(gold * len(spells)) if n > 1 else 0
     labels = [colors] * ngold + deal_out(len(spells) - ngold)
     rng.shuffle(labels)
+    if gold_fits:
+        labels = fit_gold(spells, labels, rng)
     singles = [i for i, (c, lab) in enumerate(zip(spells, labels))
                if len(lab) == 1 and c[1] >= 3]
     for i in rng.sample(singles, round(double * len(singles))):
         labels[i] = labels[i] * 2
-    if cap_pips:
-        labels = ["".join(sorted(rng.sample(lab, c[1]), key=colors.index))
-                  if len(lab) > c[1] else lab for c, lab in zip(spells, labels)]
     for c, lab in zip(spells, labels):
         out.append((SPELL, c[1], lab))
     for c in deck:
@@ -212,6 +207,28 @@ def color_deck(deck, colors="GU", duals=6, split=None, gold=0.1, double=0.25,
     if len(out) != len(deck):
         raise ValueError("lost a card")
     return drop_colors(out, no_color, rng)
+
+
+def fit_gold(spells, labels, rng):
+    """Give the gold cards' colors to spells that cost enough for them (added
+    for the deck simulator). The videos deal them out whatever a spell costs,
+    so a 1-mana spell can need two colors, which no Magic card does, and
+    playing one taps nearly all your mana. Here such a spell trades colors
+    with a random one-color spell that costs enough, so the deck keeps its
+    share of gold cards. With none left to trade with, it needs as many of its
+    colors as it costs, picked at random."""
+    labels = list(labels)
+    for i, (c, lab) in enumerate(zip(spells, labels)):
+        if len(lab) <= c[1]:
+            continue
+        room = [j for j, other in enumerate(spells)
+                if len(labels[j]) == 1 and other[1] >= len(lab)]
+        if room:
+            j = rng.choice(room)
+            labels[i], labels[j] = labels[j], lab
+        else:
+            labels[i] = "".join(sorted(rng.sample(lab, c[1]), key=lab.index))
+    return labels
 
 
 def drop_colors(deck, no_color, rng):
