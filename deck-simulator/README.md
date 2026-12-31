@@ -162,7 +162,7 @@ things to cast sooner than the videos' decks would.
 To see what your ramp is worth, the sims take half of it out. The half that's left keeps your Sol Ring, since nobody
 cuts that first. Ramp counts as pulling its weight if it means more mana spent, or a commander that's out sooner. The
 report won't tell you to cut ramp while the plan adds some, or while your commander comes down late, and says so when
-the plan cuts ramp that does its job. Nor does it ask for more when the games show your ramp leaves you with less to
+the plan cuts ramp that does its job. If your ramp makes little difference and more lands would help, it says that. Nor does it ask for more when the games show your ramp leaves you with less to
 cast, or when it makes little difference, your commander is on time and the plan passed ramp over. The plan is
 recommended only if it helps clearly, or if it leaves every vital sign healthy.
 

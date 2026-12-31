@@ -1,5 +1,6 @@
 """Checks the sims' rows: their numbers' shape, your whole deck, the plan."""
 
+import collections
 import dataclasses
 import functools
 import os
@@ -33,6 +34,7 @@ from modules import (
 from modules.questions import (
     best_change,
     bonus_01,
+    land_sweep,
     landsim,
     missing_color,
     plan,
@@ -618,6 +620,18 @@ def check_ramp() -> int:
         assert ramp.QUESTION.verdict
         said = ramp.QUESTION.verdict(few, 0.1, {})["text"]
         checks.append((f"{count} ramp: {said}", said.startswith(words)))
+    # Francisco and Thrasios's deck, told to play 3 more lands, was told to
+    # cut its one ramp card first.
+    with mock.patch.object(land_sweep, "advised") as advised_lands:
+        for lands, words in (
+            (3, "It's more lands that help your deck."),
+            (0, "look at your ramp first."),
+            (-3, "look at your ramp first."),
+        ):
+            advised_lands.return_value = collections.Counter(lands=lands)
+            assert ramp.QUESTION.verdict
+            said = ramp.QUESTION.verdict(few, 0.1, {})["text"]
+            checks.append((f"{lands} lands: {said}", said.endswith(words)))
     # Q's deck has none, and "your ramp minus half of it" was "0.00, give or
     # take 0.00".
     none = support.deck_profile(ramp=0, sol=0, rocks=0, dorks=0, growth=0)

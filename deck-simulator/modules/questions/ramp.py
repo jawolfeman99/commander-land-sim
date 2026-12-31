@@ -23,7 +23,13 @@ from modules import (
     whole_deck,
     wording,
 )
-from modules.questions import best_change, bonus_01, plan, your_deck
+from modules.questions import (
+    best_change,
+    bonus_01,
+    land_sweep,
+    plan,
+    your_deck,
+)
 
 
 class Details(TypedDict):
@@ -231,10 +237,15 @@ def _verdict(
             f"{text}{TAKES_A_SPELL} Playing card draw or spells instead of "
             "some of it may help, more so with a cheap commander.",
         )
+    # A deck told to play more lands isn't one to cut mana from.
+    short_of_lands = land_sweep.advised(rows)["lands"] > 0
     return advice.finding(
         advice.LOOK,
         "Your ramp makes little difference",
-        text + " If you want room for something else, look at your ramp first.",
+        f"{text} It's more lands that help your deck."
+        if short_of_lands
+        else f"{text} If you want room for something else, look at your ramp "
+        "first.",
     )
 
 
