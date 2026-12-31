@@ -1624,6 +1624,16 @@ CARD_CASES = [
         "card until your next end step.",
         "spell",
     ),
+    # Everyone draws, you too (Rankle, Master of Pranks).
+    (
+        "Prankster",
+        "Legendary Creature \u2014 Faerie Rogue",
+        4,
+        "Whenever this creature deals combat damage to a player, choose any "
+        "number \u2014\n\u2022 Each player discards a card.\n"
+        "\u2022 Each player loses 1 life and draws a card.",
+        "engine",
+    ),
     # What's used up is another card, one each time: a creature (Foot
     # Chopper), or any of your artifacts (Senator Peacock).
     (

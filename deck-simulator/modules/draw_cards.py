@@ -135,7 +135,8 @@ def cards_kept(text: str) -> int:
 
 
 YOU_DRAW_WORDS = (
-    r"(?:\b(?:you|(?:target|each) player)(?: gains \d+ life and)? draws"
+    r"(?:\b(?:you|(?:target|each) player)(?: (?:gains|loses) \d+ life and)?"
+    r" draws"
     r"|\bdraw) "
 )
 

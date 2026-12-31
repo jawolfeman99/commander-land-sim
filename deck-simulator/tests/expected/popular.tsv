@@ -1550,7 +1550,7 @@ Rampant Growth	growth
 Ramunap Excavator	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Ramunap Ruins	land			R
 Ranger-Captain of Eos	spell	finds you a creature card with mana value 1 or less, which the sims don't play, played as a plain spell		
-Rankle, Master of Pranks	spell		commander	
+Rankle, Master of Pranks	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat
 Ratadrabik of Urborg	spell		commander	
 Rath's Edge	land			C
 Rattleclaw Mystic	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
