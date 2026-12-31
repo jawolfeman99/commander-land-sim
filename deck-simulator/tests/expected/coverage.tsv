@@ -69,7 +69,7 @@ Alpine Guide	growth	costs 3, played as a 2-mana spell that finds a land
 Alrund, God of the Cosmos // Hakka, Whispering Raven	spell	may find you cards, which the sims don't play, played as a plain spell	commander	
 Altanak, the Thrice-Called	engine	gets lands back from your graveyard, which the sims don't play, and costs 7, played as a 3-mana card that draws an extra card every turn	commander		your opponents
 Altar of Bhaal // Bone Offering	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
-Altar of the Wretched // Wretched Bonemass	draw3			
+Altar of the Wretched // Wretched Bonemass	draw3				how many it counts ("X cards, then mill X cards, where X is that creature's power")
 Altar's Reap	draw2			
 Amanda Grayson, Logic's Link	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell	commander	
 Amareth, the Lustrous	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		another permanent you control enters

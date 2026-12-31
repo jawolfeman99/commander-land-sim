@@ -397,6 +397,14 @@ UNFED_CASES = [
 # Card draw that counts something: (its type, what it says, what the report
 # says its draw depends on). X alone is mana, and you know your opponents.
 COUNT_CASES = [
+    # Altar of the Wretched does something else with the same X in between.
+    (
+        "Artifact",
+        "When this artifact enters, you may sacrifice a creature. If you do, "
+        "draw X cards, then mill X cards, where X is that creature's power.",
+        'how many it counts ("X cards, then mill X cards, where X is that '
+        "creature's power\")",
+    ),
     (
         "Sorcery",
         "Draw a card for each creature you control.\nFerocious \u2014 You "
@@ -468,6 +476,19 @@ COUNT_CASES = [
 
 # What a draw engine says, and what the report says its draw depends on.
 GUESS_CASES = [
+    # Trouble in Pairs and Isperia, Supreme Judge wait for others to attack,
+    # not for your own creatures to.
+    (
+        "Whenever an opponent attacks you with two or more creatures, draws "
+        "their second card each turn, or casts their second spell each turn, "
+        "you draw a card.",
+        "your opponents",
+    ),
+    (
+        "Whenever a creature attacks you or a planeswalker you control, you "
+        "may draw a card.",
+        "your opponents",
+    ),
     # Technodrome and Vraska, Golgari Queen use up a card for each they draw,
     # which nothing said. A Clue the card makes itself isn't one.
     (

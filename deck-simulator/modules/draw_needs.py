@@ -185,7 +185,8 @@ _COUNTS = re.compile(
     rf"\b[Dd]raws? ({cardtext.COUNT} cards? for each "
     r"(?!opponent\b(?! who\b))[^.,\n]+"
     r"|cards equal to (?!the number of opponents you have)[^.,\n]+"
-    r"|X cards(?: and [^.,\n]*)?, where X is [^.,\n]+)"
+    # "Draw X cards, then mill X cards, where X is" (Altar of the Wretched).
+    r"|X cards(?:(?:, then| and) [^.,\n]*)?, where X is [^.,\n]+)"
 )
 # A spell's draw that comes when a creature dies: A Good Day to Die's "When that
 # creature dies this turn, you draw a card".
@@ -203,6 +204,8 @@ _UNSEEN = {
     "combat": re.compile(
         # Kindred Discovery draws when "a creature you control" enters too.
         r"^(?!(?:an?|another|one or more) [^,]*\benters? or attacks?\b)"
+        # It's up to your opponents whether they attack (Trouble in Pairs).
+        r"(?!.*\b(?:opponents? attacks?|attacks? you)\b)"
         r".*\battack"
         r"|\bblock|\bcombat damage\b|\bis dealt\b"
         # "Deals 5 or more damage to a player" (Dragonborn Champion).
@@ -212,7 +215,7 @@ _UNSEEN = {
     # Visionary: to an opponent.
     "dealing noncombat damage": re.compile(r"\bdeals? noncombat damage\b"),
     OPPONENTS: re.compile(
-        r"\bopponents?\b|\bplayers? other than you\b"
+        r"\bopponents?\b|\bplayers? other than you\b|\battacks? you\b"
         r"|\banother player\b|\benchanted player\b"
         r"|\byou don't control\b|\bnot their turn\b"
         # "If you control the artifact with the greatest mana value" (Padeem):
