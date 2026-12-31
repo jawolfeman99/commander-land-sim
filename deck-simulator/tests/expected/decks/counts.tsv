@@ -978,15 +978,15 @@ sisko_moxfield	spell_needs	{"B": 3, "G": 9, "R": 8, "U": 6, "UR": 1, "W": 15, "W
 sisko_moxfield	tapped	7
 top64_finds	avg	2.85
 top64_finds	cards	20
-top64_finds	colorless	{"draw": 0.18181818181818182, "ramp": 0.0, "spell": 0.5555555555555556}
+top64_finds	colorless	{"draw": 0.25, "ramp": 0.0, "spell": 0.5}
 top64_finds	colors	WUB
 top64_finds	commander	3
-top64_finds	curve	{"1": 4, "2": 2, "3": 1, "4": 1, "6": 1}
-top64_finds	draw	11
+top64_finds	curve	{"1": 4, "2": 2, "4": 1, "6": 1}
+top64_finds	draw	12
 top64_finds	draw2	3
 top64_finds	draw3	2
 top64_finds	draw_colors	{"B": 5, "U": 4, "W": 0}
-top64_finds	engine	6
+top64_finds	engine	7
 top64_finds	pips	3
 top64_finds	ramp_colors	{"B": 0, "U": 0, "W": 0}
 top64_finds	spell_colors	{"B": 5, "U": 7, "W": 1}

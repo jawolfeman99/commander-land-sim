@@ -724,6 +724,20 @@ GUESS_CASES = [
         "you draw an additional card.",
         "",
     ),
+    # Ceta Sanctuary and The Destined Thief only loot without theirs.
+    (
+        "At the beginning of your upkeep, if you control a red or green "
+        "permanent, draw a card, then discard a card. If you control a red "
+        "permanent and a green permanent, instead draw two cards, then discard "
+        "a card.",
+        "whether you control a red permanent and a green permanent",
+    ),
+    (
+        "Whenever a creature you control deals combat damage to a player, draw "
+        "a card, then discard a card. If you have a full party, instead draw "
+        "three cards.",
+        "whether you have a full party",
+    ),
     ("{2}, Sacrifice an artifact: Draw a card.", "what you sacrifice"),
     (
         "Whenever you cast your second spell each turn, draw a card.",

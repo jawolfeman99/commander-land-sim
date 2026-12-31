@@ -592,6 +592,16 @@ def without_paid(card: scryfall.Card) -> tuple[scryfall.Card, cardtext.Sorted]:
     )
 
 
+def _only_loots(sentence: str) -> bool:
+    """Tells whether a sentence, as printed, draws no more than it discards."""
+    text = cardtext.spell_out(sentence.lower())
+    return (
+        "discard" in text
+        and draw_cards.you_draw(text)
+        and not draw_cards.you_draw(draw_cards.draw_text(text))
+    )
+
+
 def _whether(ability: str) -> list[str]:
     """Quotes the condition an ability's draw needs, in a list, or nothing.
 
@@ -599,13 +609,18 @@ def _whether(ability: str) -> list[str]:
     or greater", which no sim plays and _UNSEEN has no name for. What your
     deck's cards answer ("if you gained life this turn") isn't one. Neither is
     a condition for drawing more than the card counted ("draw two cards
-    instead", Zimone), or one that holds unless someone breaks it (Howling
-    Mine's "if this artifact is untapped", Crown of Gondor's "if there is no
-    monarch").
+    instead", Zimone; but Ceta Sanctuary only loots without its second), or one
+    that holds unless someone breaks it (Howling Mine's "if this artifact is
+    untapped", Crown of Gondor's "if there is no monarch").
     """
     if need_of(ability):
         return []
-    sentences = cardtext.sentences(ability)
+    sentences = [
+        sentence
+        for sentence in cardtext.sentences(ability)
+        if not _only_loots(sentence)
+    ]
+    loots_first = len(sentences) < len(cardtext.sentences(ability))
     # The sentence that draws, then one whose condition is for all the
     # ability does.
     for part, whole in [(each, each) for each in sentences] + [
@@ -616,7 +631,7 @@ def _whether(ability: str) -> list[str]:
         if (
             re.match(r"(?:if|as long as)\b", stated)
             and _draws(does)
-            and not re.search(r"\binstead\b", does)
+            and (loots_first or not re.search(r"\binstead\b", does))
             and not stated.endswith((" is untapped", " there is no monarch"))
         ):
             return [re.sub(r"^(?:if|as long as)", "whether", stated)]
@@ -653,6 +668,11 @@ def _how_often(ability: str) -> list[str]:
 
 def _unseen_in(ability: str) -> list[str]:
     """Names what an ability's draw depends on that no sim plays."""
+    # The Destined Thief loots in combat, and draws with a full party.
+    if any(map(_only_loots, cardtext.sentences(ability))) and (
+        for_more := _whether(ability)
+    ):
+        return for_more
     clauses = [
         clause
         for found in _DEPENDS_ON.finditer(cardtext.spell_out(ability.lower()))

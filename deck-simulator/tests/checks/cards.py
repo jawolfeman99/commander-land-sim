@@ -1565,6 +1565,65 @@ CARD_CASES = [
         "turn. Draw two cards.",
         "engine",
     ),
+    # It draws, and you discard only if you like (Borborygmos and Fblthp), or
+    # if you can't get out of it (Oblivious Bookworm). Not one that's true
+    # once (Moon-Circuit Hacker).
+    (
+        "Giant",
+        "Legendary Creature \u2014 Cyclops Homunculus",
+        5,
+        "Whenever this creature enters or attacks, draw a card, then you may "
+        "discard any number of land cards.",
+        "engine",
+    ),
+    (
+        "Bookworm",
+        "Creature \u2014 Human Wizard",
+        2,
+        "At the beginning of your end step, you may draw a card. If you do, "
+        "discard a card unless you turned a permanent face up this turn.",
+        "engine",
+    ),
+    (
+        "Hacker",
+        "Creature \u2014 Human Ninja",
+        2,
+        "Whenever this creature deals combat damage to a player, you may draw "
+        "a card. If you do, discard a card unless this creature entered this "
+        "turn.",
+        "spell",
+    ),
+    # Only its second half is ahead (Ceta Sanctuary).
+    (
+        "Sanctuary",
+        "Enchantment",
+        3,
+        "At the beginning of your upkeep, if you control a red permanent, draw "
+        "a card, then discard a card. If you control a red permanent and a "
+        "green permanent, instead draw two cards, then discard a card.",
+        "engine",
+    ),
+    # A discard that sets off a draw isn't its cost (Rielle, the Everwise),
+    # unless the card has you discard for nothing else (Inti, Seneschal of
+    # the Sun).
+    (
+        "Everwise",
+        "Legendary Creature \u2014 Human Wizard",
+        3,
+        "Whenever you discard one or more cards for the first time each turn, "
+        "draw that many cards.",
+        "engine",
+    ),
+    (
+        "Seneschal",
+        "Legendary Creature \u2014 Human Knight",
+        2,
+        "Whenever you attack, you may discard a card. When you do, put a "
+        "+1/+1 counter on target attacking creature.\nWhenever you discard one "
+        "or more cards, exile the top card of your library. You may play that "
+        "card until your next end step.",
+        "spell",
+    ),
     # A card that uses itself up draws once (Relic of Progenitus, the
     # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
     # every turn.

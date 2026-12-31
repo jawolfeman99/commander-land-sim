@@ -470,6 +470,35 @@ EVERYONES_DISCARDS = re.compile(
 )
 
 
+# What sets off a draw isn't its cost: Rielle, the Everwise's "whenever you
+# discard one or more cards ..., draw that many cards" is a card more each time
+# you loot, and Hostile Investigator's is for anyone's discard.
+WATCHES_DISCARDS = re.compile(
+    r"^whenever (?:you|a player|one or more players) discards?\b[^,\n]*,", re.M
+)
+# Unless the card has you discard for nothing else (Inti, Seneschal of the
+# Sun): then its draw is that card's replacement.
+DISCARDS_UNPAID = re.compile(r"\byou may discard a card\. when you do\b")
+
+# A discard you can get out of, right after the draw: Oblivious Bookworm's "if
+# you do, discard a card unless a permanent entered the battlefield face down",
+# or Borborygmos and Fblthp's "then you may discard any number of land cards".
+# Muse Seeker's "Draw a card. Then discard a card unless" is two sentences, and
+# needs no rule. Not Moon-Circuit Hacker's "unless this creature entered this
+# turn", which is true once.
+DISCARD_AVOIDED = re.compile(
+    r"(?<=\bdraw a card), then you may discard [^.\n]*"
+    r"|(?<=\bdraw a card)(?:, then|\. if you do,) "
+    rf"discard {cardtext.COUNT} cards? "
+    r"unless (?!this \w+ entered\b)[^.\n]*"
+)
+
+
+# When a sentence happens, if it says. A card that loots, "If you have a full
+# party, instead draw three cards" (The Destined Thief), says it only once.
+TRIGGER = re.compile(r"^(?:when|whenever|at the beginning of)\b[^,\n]*,")
+
+
 def swaps_a_card(ability: str) -> bool:
     """Tells whether an ability costs a card and draws you one: looting."""
     return (
@@ -633,6 +662,9 @@ def draw_text(text: str) -> str:
         ),
         text,
     )
+    text = DISCARD_AVOIDED.sub("", text)
+    if not DISCARDS_UNPAID.search(text):
+        text = WATCHES_DISCARDS.sub("whenever that happens,", text)
     # Drawing more than you discard is still card draw: Focus the Mind's
     # "draw three cards, then discard a card" nets two.
     # Rummaging is looting too: "you may discard a card. If you do, draw a
@@ -718,10 +750,11 @@ def draw_text(text: str) -> str:
     )
     return "".join(
         sentence
-        for sentence in re.split(r"(?<=[.\n])", text)
         if not (
             "discard" in OTHERS_DISCARD.sub("", sentence) and "draw" in sentence
         )
+        else "".join(TRIGGER.findall(sentence))
+        for sentence in re.split(r"(?<=[.\n])", text)
     )
 
 

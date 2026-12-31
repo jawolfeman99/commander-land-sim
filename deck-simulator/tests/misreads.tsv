@@ -160,7 +160,6 @@ Booby Trap	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Book Devourer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Boom Scholar	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Boosted Sloop	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Borborygmos and Fblthp	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Borg Scout Sphere	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Bouncer's Beatdown	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Boundary Lands Ranger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -221,7 +220,6 @@ Cephalid Broker	mentions card draw; tagged: draws again and again	It draws, then
 Cephalid Looter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Ceremonial Knife	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Ceta Disciple	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
-Ceta Sanctuary	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chains of Mephistopheles	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Chandra's Defeat	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chandra's Regulator	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -568,7 +566,6 @@ Gift of Estates	mentions a card put into your hand	It depends on what an opponen
 Giott, King of the Dwarves	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Give // Take	mentions card draw	It draws a card for each land or counter you give up for it.
 Gixian Puppeteer	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Glacial Dragonhunt	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Glacial Grasp	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Glacian, Powerstone Engineer	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Glamorous Outlaw	mentions mana	It lets one land tap for other colors, and makes no more mana.
@@ -651,7 +648,6 @@ Hoofprints of the Stag	mentions card draw	It watches for cards drawn; it doesn't
 Hordewing Skaab	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Horizon Chimera	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Horrid Shadowspinner	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Hostile Investigator	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Howling Wolf	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Huatli, Radiant Champion	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
 Huddle Up	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -771,7 +767,6 @@ Kappa Tech-Wrecker	tagged: puts cards into play	Ninjutsu puts only itself into p
 Karn, Scion of Urza	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Karn, the Great Creator	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Kasmina, Enigmatic Mentor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Katara, Seeking Revenge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Kederekt Parasite	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Keen Buccaneer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Keen Duelist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -1039,7 +1034,6 @@ Ob Nixilis of the Black Oath	tagged: draws again and again	It does that only wit
 Ob Nixilis, the Adversary	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
 Ob Nixilis, the Hate-Twisted	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
 Obelisk of Alara	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Oblivious Bookworm	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Observed Stasis	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
 Obsessive Astronomer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Obstinate Baloth	tagged: puts cards into play	It depends on what an opponent does, and the sims play without opponents.
@@ -1235,7 +1229,6 @@ Rhet-Tomb Mystic	tagged: draws again and again	Cycling swaps one card for anothe
 Ribbons of Night	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ribskiff	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Riddlesmith	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Rielle, the Everwise	mentions card draw; tagged: draws again and again	It draws back the cards you discard; the one more comes only with a second discard.
 Ring of Ma'rûf	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Ripples of Undeath	counts as drawing every turn, not tagged	mills three cards each turn, and you keep any one of them for {1} and 3 life
 Riptide Crab	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -1540,7 +1533,6 @@ The Astonishing Ant-Man	mentions card draw	It watches for cards drawn; it doesn'
 The Celestial Toymaker	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 The Chase Is On	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 The Clone Saga	mentions card draw	It draws only for what happens that one turn, not each turn.
-The Destined Thief	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 The Echoverse Fulcrum	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 The Elder Dragon War	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 The End	mentions card draw; mentions free or cheaper spells	Someone else draws the card, not you.
@@ -1661,7 +1653,6 @@ Vault 11: Voter's Dilemma	mentions card draw	It depends on what an opponent does
 Vendilion Clique	mentions card draw	Someone else draws the card, not you.
 Vengeful Possession	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Venom's Hunger	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Veronica, Dissident Scribe	mentions card draw; tagged: draws again and again	It draws back the cards you discard; the one more comes only with a second discard.
 Vessel of Paramnesia	mentions card draw	It draws once, by giving itself up, not each turn.
 Vex	mentions card draw	Someone else draws the card, not you.
 Vexing Bauble	mentions card draw	It draws once, by giving itself up, not each turn.
