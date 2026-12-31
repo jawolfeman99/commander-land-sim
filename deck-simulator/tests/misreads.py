@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finds the cards the sorter may have misread, without needing a deck.
 
-It reads every Commander-legal card (every_card.py's download) and lists the
+It reads every Commander card (every_card.py's download) and lists the
 ones that look wrong:
 
     python tests/misreads.py              # the ones nobody has listed yet
@@ -95,7 +95,12 @@ def load_tags(fetch: bool = False) -> Tags:
     if fetch or not os.path.exists(SAVED_TAGS):
         print("downloading Scryfall's community tags (a few minutes)...")
         found = {
-            tag: [card["name"] for card in scryfall.search(f"otag:{tag} f:edh")]
+            tag: [
+                card["name"]
+                for card in scryfall.search(
+                    f"otag:{tag} {every_card.EVERY_CARD}"
+                )
+            ]
             for tag in TAGS
         }
         safe_write.json_file(

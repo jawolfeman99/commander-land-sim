@@ -4,7 +4,7 @@ A card's line is its kind, the note on what the sims can't play, its place in
 the command zone, a land's colors and what a draw engine waits for: everything
 about one card that a change to the sorter's modules can move. check.py
 compares the coverage cards' lines with expected/coverage.tsv, and
-every_card.py compares every Commander-legal card's lines with a baseline
+every_card.py compares every Commander card's lines with a baseline
 saved before a change.
 
 Typical use:

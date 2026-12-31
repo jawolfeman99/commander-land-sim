@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sorts every Commander-legal card, to see what a sorter change moved.
+"""Sorts every Commander card, to see what a sorter change moved.
 
 The everyday tests (check.py) sort a few hundred coverage cards, chosen to
 hit every way the sorter can file a card. A new rule can still match some
@@ -11,7 +11,8 @@ sorter (classify.SORTER), run this on every card in the game:
     python tests/every_card.py              # what moved, card by card
     python tests/every_card.py --all        # not only the first 40
 
-The first run downloads every Commander-legal card from Scryfall (about 190
+The first run downloads every card that's legal in Commander or banned there
+(a banned card can come back, and it should be ready) from Scryfall (about 190
 pages, a few minutes) into tests/every_card/, which git ignores;
 --download fetches them again (new sets come out all the time). Cards
 released after the baseline are listed apart, not as changes.
@@ -88,8 +89,11 @@ from tests import card_rows  # noqa: E402
 from tests.checks import support  # noqa: E402
 
 # The download's format: 2 keeps all of scryfall.slim's fields (the crash
-# check reads what analyze.py reads); an older download is fetched again.
-FORMAT = 2
+# check reads what analyze.py reads), and 3 has the banned cards too; an older
+# download is fetched again.
+FORMAT = 3
+# The cards the download has, as a Scryfall search.
+EVERY_CARD = "(f:commander or banned:commander)"
 # Downloads and baselines (gitignored).
 WORK = os.path.join(HERE, "every_card")
 CARDS = os.path.join(WORK, "cards.json.gz")
@@ -116,14 +120,14 @@ Read = TypeVar("Read")
 
 
 def download() -> dict[str, scryfall.Card]:
-    """Fetches every Commander-legal card from Scryfall and saves it.
+    """Fetches every Commander card, banned ones too, and saves them.
 
     Returns:
         {name: card}, with only the fields the sorter reads.
     """
-    print("downloading every Commander-legal card (a few minutes)...")
+    print("downloading every Commander card (a few minutes)...")
     found = {}
-    for raw in scryfall.search("f:commander"):
+    for raw in scryfall.search(EVERY_CARD):
         card = scryfall.slim(raw)
         found[card["name"]] = card
     data = json.dumps(
@@ -153,7 +157,7 @@ def read_saved() -> tuple[dict[str, scryfall.Card], str, int]:
 
 
 def load_cards(fetch: bool = False) -> dict[str, scryfall.Card]:
-    """Returns every Commander-legal card, downloading them if needed.
+    """Returns every Commander card, downloading them if needed.
 
     Args:
         fetch: Download them again even if a copy is saved.
@@ -513,7 +517,7 @@ def pinned_check(cards: dict[str, scryfall.Card]) -> int:
         report.append("Reworded on Scryfall, and now sorted differently:")
         report += moved
     if gone:
-        report.append("Not in the download (renamed, or no longer legal):")
+        report.append("Not in the download (renamed):")
         report += gone
     if same:
         report.append(f"Reworded on Scryfall, sorted the same ({len(same)}):")
@@ -602,7 +606,7 @@ def compare_with_baseline(rows: dict[str, str], most: int | None) -> int:
         if len(new) > card_rows.SHOWN:
             print(f"    ... and {len(new) - card_rows.SHOWN} more")
     if gone:
-        print(f"{len(gone)} baseline cards are gone (renamed or not legal)")
+        print(f"{len(gone)} baseline cards are gone (renamed)")
     return 1 if lines else 0
 
 

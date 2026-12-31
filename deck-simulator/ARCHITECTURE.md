@@ -269,7 +269,7 @@ behavior, add an option to `curve.py` that's off unless it's asked for.
 | `python tests/engines.py` | Every episode's default command still plays the same games | After any change to an engine, especially `curve.py` |
 | `python tests/fuzz.py` | Junk lists never crash or hang the readers | After a change to the readers |
 | `python tests/launcher.py` | `check-decks` as people use it: each choice in its menu ends with that deck's report open in the browser (a stand-in for one), from a folder with an awkward name | After a change to the launchers, `browser.py`, or where files are kept |
-| `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card (downloads them) | Before and after a change to the sorter |
+| `python tests/every_card.py --baseline`, then without | What a sorter change does to every Commander card, banned ones too (downloads them) | Before and after a change to the sorter |
 | `python tests/every_card.py --crash-check` | No card in the game crashes the code | CI runs it every Monday |
 | `python tests/every_card.py --pinned-check` | Scryfall didn't reword a test card so that it sorts differently (the tests would pass on the old copy) | CI runs it every Monday; `--refresh-pinned` then `check.py` to take the new wording |
 | `python tests/misreads.py` | Every card in the game that looks misread, by its own text or by Scryfall's community tags, and isn't in `tests/misreads.tsv` yet | CI runs it every Monday, and lists what's new on the run's page; after a change to the sorter |
