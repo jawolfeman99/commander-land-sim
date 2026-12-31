@@ -70,7 +70,9 @@ def kept_mana(text: str) -> str:
 # Amulet of Vigor, Spelunking, Gond Gate. Lands that enter tapped cost their
 # mana that turn in the sims.
 UNTAPS_LANDS = re.compile(
-    r"\bwhenever a permanent you control enters tapped, untap it"
+    r"\bwhenever a (?:permanent|land) you control enters tapped, "
+    # Tiller Engine has you choose between that and tapping theirs.
+    r"(?:untap it|choose one \u2014\n\u2022 untap that land)"
     r"|\b(?:(?:lands|gates) you control|other permanents) enter untapped"
 )
 
@@ -185,12 +187,14 @@ def land_mana(text: str) -> str:
     if re.search(
         # Ral Zarek's "+1: Tap target permanent, then untap another", too.
         r"(?:^[^:{\n]*\{t\}[^:{\n]*:|^\+\d+:|\bwhenever|\bat the )"
-        r"(?:(?!\bplayer may\b)[^.\n])*\buntap (?:up to )?(?:"
+        r"(?:(?!\bplayer may\b)[^.\n])*\buntap (?:"
+        # Avatar Kyoshi: "earthbend 8, then untap that land".
+        r"that land\b|(?:up to )?(?:"
         + cardtext.COUNT
         + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|nonland"
         r"|snow|tapped)(?:, or |, | or | ))*"
         r"(?:permanents?|lands?|forests?|plains|islands?|swamps?|mountains?"
-        r"|gates?)\b"
+        r"|gates?)\b)"
         # Early Harvest, Llanowar Druid, Awakening.
         r"|\buntaps? all (?:[a-z]+ (?:and )?)*?"
         r"(?:lands|forests|plains|islands|swamps|mountains)\b",

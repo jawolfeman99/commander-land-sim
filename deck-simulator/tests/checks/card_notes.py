@@ -78,6 +78,24 @@ NOTE_CASES = [
         "graveyard, then shuffle.",
         "puts cards you choose into your graveyard",
     ),
+    # A land that enters tapped, or that you turned into a creature, untapped.
+    (
+        "Tiller Engine",
+        "Artifact Creature \u2014 Construct",
+        2,
+        "Whenever a land you control enters tapped, choose one \u2014\n\u2022 "
+        "Untap that land.\n\u2022 Tap target nonland permanent an opponent "
+        "controls.",
+        "untaps lands that enter tapped",
+    ),
+    (
+        "Avatar Kyoshi",
+        "Creature \u2014 Human Avatar",
+        8,
+        "At the beginning of combat on your turn, earthbend 8, then untap that "
+        "land.",
+        "makes mana by untapping lands",
+    ),
     (
         "Undercellar Guard",
         "Creature \u2014 Human Soldier",
