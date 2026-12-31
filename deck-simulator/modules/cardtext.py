@@ -376,6 +376,22 @@ REVEAL_UNTIL = (
     r"|all cards revealed this way) into your hand[^.\n]*"
 )
 SPELLED_OUT = [
+    # The sims cast everything in your main phase (Precognitive Perception's
+    # addendum), and "instead" takes the place of the sentence before it
+    # (Careful Consideration).
+    (
+        r"\btarget player [^.\n]*\. if you cast this spell during your main "
+        r"phase, instead that player\b",
+        "target player",
+    ),
+    (r"\bif you cast this spell during your main phase, (?!instead\b)", ""),
+    # A hand for one a card bigger (Chandra, Flamecaller, each turn).
+    (
+        r"\b(?:discard (?:all the cards in your hand|any number of cards)"
+        r"|put any number of cards from your hand on the bottom of your "
+        r"library), then draw that many cards plus one\b",
+        "draw a card",
+    ),
     # The creatures that hit your opponents are mostly yours (Gix, Yawgmoth
     # Praetor; Edric's text just says "you").
     (
@@ -400,6 +416,14 @@ SPELLED_OUT = [
         r"\bput one of them into your hand, ([^.\n]*)\bexile one of them\. "
         r"you may play the exiled card this turn\b",
         r"put two of them into your hand, \1exile none",
+    ),
+    # Florian, Voldaren Scion gets the best of a few, to play this turn. The
+    # number to look at stays, as it can be 0.
+    (
+        rf"\blook at the top {COUNT} cards of your library(, where x is "
+        r"[^.\n]*)?\. exile one of (?:those cards|them) (?:face down )?and put "
+        r"the rest [^.\n]*\. you may play the exiled card\b[^.\n]*",
+        r"draw a card\1",
     ),
     # Cards of your library put into your hand in other words. One pile of
     # Fact or Fiction's five is about two cards, whether you take it or an
@@ -481,6 +505,13 @@ SPELLED_OUT = [
         r"(\bwhenever a player [^.\n]*?, )(?:that player|they) may pay "
         r"((?:\{[^}]+\})+)\. if (?:the|that) player does, they draw\b",
         r"\1you may pay \2. if you do, you draw",
+    ),
+    # You're one of the others when an opponent does it (Heartwood
+    # Storyteller, Zenith Chronicler), as with Rhystic Study.
+    (
+        r"\bwhenever a player ([^.,\n]*, )each (?:other player|of that "
+        r"player's opponents) (may draw|draw)s?\b",
+        r"whenever an opponent \1you \2",
     ),
     # Cards exiled face down are still yours to play, for IMPULSE (Three
     # Wishes, Intet, the Dreamer).

@@ -153,7 +153,8 @@ def net_draw(words: str, drawn: int | None, discarded: int | None) -> str:
     if drawn is None or discarded is None or drawn <= discarded:
         return words
     ahead = drawn - discarded
-    return "draw a card" if ahead == 1 else f"draw {ahead} cards"
+    draw = "draws" if words.startswith("draws") else "draw"
+    return f"{draw} a card" if ahead == 1 else f"{draw} {ahead} cards"
 
 
 def paid_draw(words: str, drawn: int | None, discarded: int | None) -> str:
@@ -561,12 +562,16 @@ def draw_text(text: str) -> str:
     # Something may come between them: Pore Over the Pages' "draw three cards,
     # untap up to two lands, then discard a card".
     text = re.sub(
-        rf"\bdraw ({cardtext.COUNT}) cards?, (?:[^,.\n]*, )?"
-        rf"then discard ({cardtext.COUNT}) cards?",
+        rf"\bdraws? ({cardtext.COUNT}) cards?, (?:[^,.\n]*, )?"
+        rf"then discards? ({cardtext.COUNT}) cards?",
         lambda m: net_draw(
             m.group(0), cardtext.number(m.group(1)), cardtext.number(m.group(2))
         ),
         text,
+    )
+    # April, Reporter of the Weird draws two for her power, and discards one.
+    text = re.sub(
+        r"\b(draw that many cards), then discard a card\b", r"\1", text
     )
     # Putting cards back is the same: Brainstorm's "draw three cards, then put
     # two cards from your hand on top of your library" nets one, Aminatou's

@@ -49,7 +49,6 @@ Annex	tagged: ramp	It takes over an opponent's permanent, or lets you use it, an
 Annihilate	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Anvil of Bogardan	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Applied Geometry	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
-April, Reporter of the Weird	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Arc-Slogger	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Arcane Artisan	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Arcanum Wings	tagged: puts cards into play	It swaps one Aura for another in your hand, for 3 mana.
@@ -201,7 +200,6 @@ Capenna Express	mentions Treasure	It uses Treasure, or has counters named for it
 Captain Benjamin Sisko	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Captain James T. Kirk	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Captain of Umbar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Careful Consideration	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Careful Study	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Carnival Elephant Meteor	mentions card draw	It draws once, by giving itself up, not each turn.
 Case of the Pilfered Proof	tagged: draws again and again	It makes Clues only once solved, along with other tokens.
@@ -212,7 +210,6 @@ Cathartic Pyre	mentions card draw	It draws, then discards or puts back about as 
 Caustic Bronco	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Cavalier of Flame	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Cease-Fire	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Celes, Rune Knight	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Celestial Convergence	mentions card draw	It ends the game, or keeps you in it, and the sims never get there.
 Celestial Prism	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Cephalid Broker	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -223,7 +220,6 @@ Ceta Sanctuary	mentions card draw; tagged: draws again and again	It draws, then 
 Chains of Mephistopheles	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Chandra's Defeat	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chandra's Regulator	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Chandra, Flamecaller	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chandra, Spark Hunter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chaos Harlequin	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Charging Strifeknight	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -308,7 +304,7 @@ Dark Confidant	counts as drawing every turn, not tagged	It does give you a card 
 Dark Dabbling	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dark Deal	mentions card draw	Wheels refill your hand after throwing it away, so they aren't counted as draw, like Wheel of Fortune.
 Dark Endurance	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
-Dark Intimations	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Dark Intimations	mentions card draw	It takes back one card you had already, and its one draw only replaces itself.
 Dark Tutelage	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Darkslick Drake	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Darkwater Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
@@ -330,7 +326,6 @@ Demonic Pact	mentions card draw	The draw is one of its choices, and it's played 
 Deny Entry	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Depopulate	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Depower	mentions card draw; mentions free or cheaper spells	Its one card only replaces itself; it's played for the rest of what it does.
-Depth Defiler	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Desert Warfare	tagged: ramp	It brings back lands only once they've been sacrificed, discarded or destroyed.
 Desperate Research	mentions a card put into your hand	You'd have to guess what's on top of your library to get any.
 Detective of the Month	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -490,7 +485,6 @@ Fleeting Memories	mentions card draw	Its one card only replaces itself; it's pla
 Flight Spellbomb	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Flitterwing Nuisance	mentions card draw	Its ability works once, not each turn, so it's no draw engine.
 Floating-Dream Zubera	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Florian, Voldaren Scion	mentions playing cards from elsewhere	It depends on what an opponent does, and the sims play without opponents.
 Flow of Knowledge	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Fluctuator	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Flux	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -614,7 +608,6 @@ Healing Hands	mentions card draw	Its one card only replaces itself; it's played 
 Heart of Kiran	mentions free or cheaper spells	It changes how you pay for crewing, echo or another cost that isn't a spell's.
 Heartstone	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Heartwarming Redemption	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Heartwood Storyteller	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Hedge Shredder	mentions a land put into play; tagged: ramp	It puts a land into play only for lands milled when it attacks, which is up to luck.
 Heirloom Blade	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Heirloom Mirror // Inherited Fiend	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1004,7 +997,6 @@ Nissa's Defeat	mentions card draw	Its one card only replaces itself; it's played
 Nissa, Resurgent Animist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Nivix Guildmage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 No Witnesses	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Noggle Ransacker	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Nomadic Elf	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Norin, Swift Survivalist	mentions playing cards from elsewhere	It depends on what an opponent does, and the sims play without opponents.
 North Wind Avatar	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
@@ -1729,7 +1721,6 @@ Yuna's Whistle	mentions card draw	Its one card only replaces itself; it's played
 Yuriko, the Tiger's Shadow	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Yuyan Archers	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Zap	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Zenith Chronicler	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
 Zephyr Boots	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Zephyr Scribe	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Zethi, Arcane Blademaster	mentions playing cards from elsewhere	It plays only cards it has exiled first, which come from your own discards, deaths or graveyard.

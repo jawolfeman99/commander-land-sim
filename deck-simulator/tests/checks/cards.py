@@ -26,6 +26,71 @@ STREAK = (
 # Made-up cards for counts written any way (no list of number words to keep
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
+    # A card ahead, in words of their own: a hand for one a card bigger, each
+    # turn (Chandra, Flamecaller) or once (Celes, Rune Knight).
+    (
+        "Flamecaller",
+        "Legendary Planeswalker \u2014 Chandra",
+        6,
+        "0: Discard all the cards in your hand, then draw that many cards "
+        "plus one.",
+        "engine",
+    ),
+    (
+        "Rune Knight",
+        "Creature \u2014 Human Knight",
+        4,
+        "When this creature enters, discard any number of cards, then draw "
+        "that many cards plus one.",
+        "value",
+    ),
+    # The sims cast it in your main phase (Careful Consideration).
+    (
+        "Consideration",
+        "Instant",
+        4,
+        "Target player draws four cards, then discards three cards. If you "
+        "cast this spell during your main phase, instead that player draws "
+        "four cards, then discards two cards.",
+        "draw2",
+    ),
+    # April draws two for her power each time; Merfolk Looter is no better off.
+    (
+        "April",
+        "Creature \u2014 Human",
+        3,
+        "Whenever April deals combat damage to a player, draw that many "
+        "cards, then discard a card.",
+        "engine",
+    ),
+    (
+        "Broker",
+        "Creature \u2014 Cephalid",
+        4,
+        "{T}: Target player draws two cards, then discards two cards.",
+        "spell",
+    ),
+    # Florian's best of a few, each turn.
+    (
+        "Florian",
+        "Creature \u2014 Vampire",
+        3,
+        "At the beginning of each of your postcombat main phases, look at the "
+        "top X cards of your library, where X is the total amount of life "
+        "your opponents lost this turn. Exile one of those cards and put the "
+        "rest on the bottom of your library in a random order. You may play "
+        "the exiled card this turn.",
+        "engine",
+    ),
+    # You're one of a player's opponents (Heartwood Storyteller).
+    (
+        "Storyteller",
+        "Creature \u2014 Treefolk",
+        3,
+        "Whenever a player casts a noncreature spell, each of that player's "
+        "opponents may draw a card.",
+        "engine",
+    ),
     # A Clue each turn, picked from a list.
     (
         "Transmutation Font",
