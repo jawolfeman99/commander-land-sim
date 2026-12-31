@@ -14,6 +14,62 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # Nonland permanents and artifacts are your mana rocks, not your lands, and
+    # there's nothing to spend that mana on in an opponent's turn.
+    (
+        "Thistledown Players",
+        "Creature \u2014 Mouse Bard",
+        3,
+        "Whenever this creature attacks, untap target nonland permanent.",
+        "makes mana by untapping your mana rocks",
+    ),
+    (
+        "Aphetto Alchemist",
+        "Creature \u2014 Human Wizard",
+        2,
+        "{T}: Untap target artifact or creature.",
+        "makes mana by untapping your mana rocks",
+    ),
+    (
+        "Tezzeret, Cruel Captain",
+        "Legendary Planeswalker \u2014 Tezzeret",
+        3,
+        "0: Untap target artifact or creature.",
+        "makes mana by untapping your mana rocks",
+    ),
+    (
+        "Stinging Lionfish",
+        "Creature \u2014 Fish",
+        2,
+        "Whenever you cast your first spell during each opponent's turn, you "
+        "may tap or untap target nonland permanent.",
+        "",
+    ),
+    (
+        "Hyperion Blacksmith",
+        "Creature \u2014 Human Artificer",
+        3,
+        "{T}: You may tap or untap target artifact an opponent controls.",
+        "",
+    ),
+    # What it gets into play counts for more.
+    (
+        "Tezzeret the Seeker",
+        "Legendary Planeswalker \u2014 Tezzeret",
+        5,
+        "+1: Untap up to two target artifacts.\n\u2212X: Search your library "
+        "for an artifact card with mana value X or less, put it onto the "
+        "battlefield, then shuffle.",
+        "can get cards into play for free",
+    ),
+    # What it makes pays for untapping it.
+    (
+        "Voltaic Key",
+        "Artifact",
+        1,
+        "{1}, {T}: Untap target artifact.",
+        "",
+    ),
     # What only an opponent gets is no help to you.
     (
         "Accursed Witch",
@@ -111,8 +167,8 @@ NOTE_CASES = [
         "Teferi",
         "Legendary Planeswalker \u2014 Teferi",
         6,
-        "+2: Untap up to one target artifact or creature.\n\u22129: Take an "
-        "extra turn after this one.",
+        "+2: Untap up to one target creature.\n\u22129: Take an extra turn "
+        "after this one.",
         "",
     ),
     # You're "the player who exiled it", or the creature's controller.

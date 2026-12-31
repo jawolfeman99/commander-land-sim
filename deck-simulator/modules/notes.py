@@ -292,14 +292,17 @@ def left_out(card: Card, kind: str) -> str:
     does = _with_luck(text, lambda way: _gets_you(way, front_type))
     if not does and free_cards.plays_free_cards(card):
         does = free_cards.FREE_CARDS
+    # It comes last: the mana depends on which rocks you have out.
+    rocks = _with_luck(text, extra_mana.rock_mana)
     # Card draw is counted already, and its land comes in place of a card the
     # sims count (Risen Reef).
     if kind != "spell":
-        return does or extra_cards.more_cards(text)
+        return does or extra_cards.more_cards(text) or rocks
     does = (
         does
         or _with_luck(text, extra_mana.plays_found_land)
         or extra_cards.more_cards(text)
+        or rocks
     )
     draws = extra_cards.minus_draw(text)
     if does and draws:

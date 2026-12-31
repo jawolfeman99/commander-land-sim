@@ -148,15 +148,38 @@ def plays_found_land(text: str) -> str:
     return ""
 
 
+# An untap you get again and again for no mana: Kiora's Follower's "{T}: Untap
+# another target permanent", Ral Zarek's "+1: Tap target permanent, then untap
+# another". Not Twiddle or Captain of the Mists, which spend the mana they make,
+# nor what another player untaps (Curse of Inertia).
+UNTAPS_AGAIN = (
+    r"(?:^[^:{\n]*\{t\}[^:{\n]*:|^(?:\+\d+|0):|\bwhenever|\bat the )"
+    r"(?:(?!\bplayer may\b)[^.\n])*\buntap "
+)
+
+
 # Everything but your lands, on your own turn: Dramatic Reversal, Paradox
-# Engine, Blinkmoth Infusion. Not at your turn's end (Unstoppable Plan) or in
-# someone else's (Unwinding Clock), when there's no mana to spend.
+# Engine, Blinkmoth Infusion, or one at a time (Tezzeret the Seeker, Thistledown
+# Players). Not at your turn's end (Unstoppable Plan) or in someone else's
+# (Unwinding Clock, Stinging Lionfish), when there's no mana to spend.
 UNTAPS_ROCKS = re.compile(
-    r"^(?!at the beginning of your end step\b)[^\n]*"
+    r"^(?!at the beginning of your end step\b"
+    r"|[^\n]*\bduring each opponent's turn\b)[^\n]*"
     r"\buntap all (?:nonland permanents|artifacts)\b"
-    r"(?![^.\n]*\bduring each other player's untap step\b)",
+    r"(?![^.\n]*\bduring each other player's untap step\b)"
+    r"|^(?!at the beginning of your end step\b"
+    r"|[^\n]*\bduring each opponent's turn\b)[^\n]*?"
+    rf"{UNTAPS_AGAIN}(?:up to )?(?:{cardtext.COUNT} )?(?:other )?target "
+    r"(?:nonland permanents?|artifacts?)\b(?! creature| an opponent controls)",
     re.M,
 )
+
+
+def rock_mana(text: str) -> str:
+    """Says if some rules text makes mana by untapping your mana rocks."""
+    if UNTAPS_ROCKS.search(text):
+        return "makes mana by untapping your mana rocks"
+    return ""
 
 
 UNTAPS_ONE_LAND = re.compile(r"\buntap target land\b")
@@ -202,18 +225,13 @@ def land_mana(text: str) -> str:
         text,
     ):
         return "makes mana by untapping lands"
-    # Kiora's Follower's "{T}: Untap another target permanent", again and
-    # again. Not Twiddle or Captain of the Mists, which spend the mana they
-    # make, nor what another player untaps (Curse of Inertia).
     if re.search(
-        # Ral Zarek's "+1: Tap target permanent, then untap another", too.
-        r"(?:^[^:{\n]*\{t\}[^:{\n]*:|^\+\d+:|\bwhenever|\bat the )"
-        r"(?:(?!\bplayer may\b)[^.\n])*\buntap (?:"
+        UNTAPS_AGAIN + r"(?:"
         # Avatar Kyoshi: "earthbend 8, then untap that land".
         r"that land\b|(?:up to )?(?:"
         + cardtext.COUNT
-        + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|nonland"
-        r"|snow|tapped)(?:, or |, | or | ))*"
+        + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|snow"
+        r"|tapped)(?:, or |, | or | ))*"
         r"(?:permanents?|lands?|forests?|plains|islands?|swamps?|mountains?"
         r"|gates?)\b)"
         # Early Harvest, Llanowar Druid, Awakening.
@@ -226,8 +244,6 @@ def land_mana(text: str) -> str:
         re.M,
     ):
         return "makes mana by untapping lands"
-    if UNTAPS_ROCKS.search(text):
-        return "makes mana by untapping your mana rocks"
     # More land drops (Azusa, Burgeoning, Sakura-Tribe Scout) and Lander
     # tokens (a basic land later, for {2}).
     if re.search(
