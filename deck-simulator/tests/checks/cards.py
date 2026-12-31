@@ -1634,6 +1634,15 @@ CARD_CASES = [
         "\u2022 Each player loses 1 life and draws a card.",
         "engine",
     ),
+    # It taps for what your lands do (Manascape Refractor).
+    (
+        "Refractor",
+        "Artifact",
+        3,
+        "This artifact enters tapped.\nThis artifact has all activated "
+        "abilities of all lands on the battlefield.",
+        "rock",
+    ),
     # What's used up is another card, one each time: a creature (Foot
     # Chopper), or any of your artifacts (Senator Peacock).
     (

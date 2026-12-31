@@ -586,6 +586,12 @@ SPELLED_OUT = [
         r"draw that many cards instead\b",
         r"whenever you \1, draw that many cards",
     ),
+    # Manascape Refractor taps for what your lands do.
+    (
+        r"\bthis (?:\w+ )?has all activated abilities of all lands on the "
+        r"battlefield\b",
+        "{t}: add one mana of any color",
+    ),
     # Leader, Super-Genius draws each time a creature of yours connives.
     (
         r"\bif a creature you control would connive, instead you draw a card\b",
