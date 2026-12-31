@@ -2240,7 +2240,7 @@ Urborg Volcano	land tapped			BR
 Urborg, Tomb of Yawgmoth	land			B
 Ureni of the Unwritten	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 Ureni, the Song Unending	spell		commander	
-Uro, Titan of Nature's Wrath	engine	plays extra lands, which the sims don't, played as card draw only	commander		combat
+Uro, Titan of Nature's Wrath	value	plays extra lands, which the sims don't, and costs 3, played as a 2-mana creature that draws a card	commander	
 Urza's Cave	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Urza's Factory	land			C
 Urza's Incubator	spell	makes spells cheaper, played as a plain spell		

@@ -305,6 +305,19 @@ CARD_CASES = [
         "creature spells.",
         "rock",
     ),
+    # Gone as it enters, so it draws once, and it calls itself by a name of
+    # three letters.
+    (
+        "Uro, Titan of Nature's Wrath",
+        "Legendary Creature \u2014 Elder Giant",
+        3,
+        "When Uro enters, sacrifice it unless it escaped.\nWhenever Uro "
+        "enters or attacks, you gain 3 life and draw a card, then you may put "
+        "a land card from your hand onto the battlefield.\n"
+        "Escape\u2014{G}{G}{U}{U}, Exile five other cards from your "
+        "graveyard.",
+        "value",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

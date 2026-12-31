@@ -286,8 +286,10 @@ SEVERAL_DO = re.compile(
 )
 
 
-# A name this short isn't read as the card's: it may be a word.
-MIN_SHORT_NAME = 3
+# A name this short isn't read as the card's: it may be a letter of a cost.
+# Matched as written, a longer one (Uro, Sam, Me) hasn't been mistaken for a
+# word on any card.
+MIN_SHORT_NAME = 1
 
 
 def _own_names(card: Card) -> list[str]:
@@ -495,6 +497,13 @@ SPELLED_OUT = [
         r"\bexile cards from the top of your library until you exile a "
         r"nonland card, then put that card into your hand\b",
         "draw a card",
+    ),
+    # Uro, Titan of Nature's Wrath is gone before it can attack, so what it does
+    # when it "enters or attacks" happens once.
+    (
+        r"(\bsacrifice it unless it escaped\.\n)"
+        r"whenever this enters or attacks\b",
+        r"\1when this enters",
     ),
     # "Draw half X cards" (Hydroid Krasis), or 2 to the power of X
     # (Mathemagics): X is yours to choose, and you pay for it (see X_COUNT).
