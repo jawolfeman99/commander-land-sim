@@ -57,7 +57,14 @@ MAY_FIND_CARD = re.compile(
     # from among them. ... you may cast it".
     rf"|{_LOOKS_THROUGH}"
     rf"\bexile (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
-    r"[^\n]*?\byou may (?:play|cast) (?:it|(?:that|the exiled) cards?)\b",
+    r"[^\n]*?\byou may (?:play|cast) (?:it|(?:that|the exiled) cards?)\b"
+    # Or cast from where they are: Chiss-Goria's "exile the top five cards of
+    # your library. You may cast an artifact spell from among them this turn".
+    # For nothing is a free card (free_cards.FREE_SPELLS).
+    r"|\bexile the top [^.\n]*\bcards of your library\b[^\n]*?"
+    r"\byou may cast (an? [^.\n]*?\bspell\b[^.\n]*?) "
+    r"from among (?:them|those (?:exiled )?cards)\b"
+    r"(?![^.\n]*\bwithout paying\b)",
     re.I,
 )
 

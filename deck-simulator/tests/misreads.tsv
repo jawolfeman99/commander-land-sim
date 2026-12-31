@@ -139,7 +139,6 @@ Blood Celebrant	mentions mana	It only turns mana into another color: you pay as 
 Blood Sun	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Bloodfire Mentor	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Bloodhaze Wolverine	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Bloodline Recollector // Ancestral Craving	mentions card draw; tagged: draws again and again	It becomes prepared only once something else happens, so its spell isn't counted (cardsort.classify_card).
 Bloodline Shaman	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Bloodtracker	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Blooming Blast	mentions Treasure	It uses Treasure, or has counters named for it, but makes you none.
@@ -332,7 +331,6 @@ Death Wish	mentions a card put into your hand	It gets a card from outside the ga
 Decaying Time Loop	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Declaration in Stone	mentions card draw	Someone else draws the card, not you.
 Decoy Gambit	mentions card draw	The draw is one of its choices, and it's played for the others.
-Defacing Duskmage // Vandal's Edit	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Deliver Unto Evil	mentions a card put into your hand	It takes a card back from your graveyard, one you had already.
 Demonic Pact	mentions card draw	The draw is one of its choices, and it's played for the others.
 Dennick, Pious Apprentice // Dennick, Pious Apparition	tagged: draws again and again	Only its other side draws, and the sims play the side you cast.
@@ -617,7 +615,6 @@ Hapless Researcher	mentions card draw	It draws, then discards or puts back about
 Happily Ever After	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Harbor Guardian	mentions card draw	Someone else draws the card, not you.
 Hard Cover	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Harmonized Trio // Brainstorm	mentions card draw; tagged: draws again and again	It becomes prepared only once something else happens, so its spell isn't counted (cardsort.classify_card).
 Harness the Storm	mentions playing cards from elsewhere	It needs a second copy of the spell, which a Commander deck can't have.
 Harrier Strix	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Hatching Plans	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -650,7 +647,6 @@ Homunculus Horde	mentions card draw	It watches for cards drawn; it doesn't draw 
 Honest Work	mentions mana; tagged: ramp	It takes over an opponent's creature, so the mana is theirs.
 Hoofprints of the Stag	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Horizon Chimera	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Horizon Stone	tagged: ramp	It saves your mana for later, and makes none.
 Hostile Investigator	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Howling Wolf	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Huddle Up	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -760,7 +756,6 @@ Jetmir's Fixer	mentions Treasure	It uses Treasure, or has counters named for it,
 Jiang Yanggu, Alone	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Jo Grant	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Johann's Stopgap	mentions card draw; mentions free or cheaper spells	Its one card only replaces itself; it's played for the rest of what it does.
-Joined Researchers // Secret Rendezvous	mentions card draw; tagged: draws again and again	It depends on what an opponent does, and the sims play without opponents.
 Joiner Adept	mentions mana	It lets your lands tap for other colors, and makes no more mana.
 Jolrael, Mwonvuli Recluse	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Jolt	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -809,7 +804,6 @@ Krenko's Buzzcrusher	mentions a land put into play	The land goes to the owner of
 Krovikan Fetish	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Krovikan Plague	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Krovikan Sorcerer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Kruphix, God of Horizons	tagged: ramp	It saves your mana for later, and makes none.
 Kylox's Voltstrider	mentions playing cards from elsewhere	It plays only cards it has exiled first, which come from your own discards, deaths or graveyard.
 Kyren Archive	mentions exiling cards you may play	It saves cards up, and you get them only by giving up your hand.
 Laboratory Maniac	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
@@ -838,7 +832,6 @@ Legacy's Allure	mentions Treasure	It uses Treasure, or has counters named for it
 Legion Angel	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
 Legion Conquistador	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Leonardo da Vinci	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Leyline Tyrant	tagged: ramp	It saves your mana for later, and makes none.
 Lich's Mirror	mentions card draw	It ends the game, or keeps you in it, and the sims never get there.
 Liesa, Shroud of Dusk	mentions free or cheaper spells	It has you pay life for the commander tax, which the sims don't count.
 Life of Toshiro Umezawa // Memory of Toshiro	tagged: ramp	Only its other side does it, and the sims play the side you cast.
@@ -1061,7 +1054,6 @@ Olivia's Attendants	tagged: draws again and again	Its Blood tokens swap one card
 Ominous Harvest	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ominous Seas	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Omnath, Locus of All	counts as drawing every turn, not tagged	Its card goes into your hand either way, one each turn.
-Omnath, Locus of Mana	tagged: ramp	It saves your mana for later, and makes none.
 Omnispell Adept	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 On the Job	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Oneirophage	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1282,7 +1274,6 @@ Salvaged Manaworker	mentions mana	It only turns mana into another color: you pay
 Sam, Loyal Attendant	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Sanctum Lurker	tagged: draws again and again	Its Jace has too little loyalty to draw a card (notes.MAKES_JACE).
 Sandworm	mentions a land put into play	The land goes to the owner of what you removed, not to you.
-Sanwell, Avenger Ace	mentions exiling cards you may play; mentions playing cards from elsewhere	It casts one only if the top six cards have a Vehicle or an artifact creature.
 Sapling of Colfenor	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Sarcomite Myr	mentions card draw	It draws once, by giving itself up, not each turn.
 Sarinth Steelseeker	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
@@ -1297,7 +1288,6 @@ Scarab of the Unseen	mentions card draw	It draws once, by giving itself up, not 
 Scarecrow Guide	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Scatter Arc	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Scavenged Weaponry	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Scheming Silvertongue // Sign in Blood	mentions card draw; tagged: draws again and again	Its other half, Sign in Blood, comes only after you gain 2 life in a turn.
 Scion of Halaster	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Scorn-Blade Berserker	mentions card draw	It draws once, by giving itself up, not each turn.
 Scorpion, Seething Striker	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
@@ -1510,7 +1500,6 @@ Take Out the Trash	mentions card draw	It draws, then discards or puts back about
 Take Possession	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Talas Lookout	mentions a card put into your hand	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Talion's Messenger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Tam, Observant Sequencer // Deep Sight	mentions card draw; tagged: draws again and again	It becomes prepared only once something else happens, so its spell isn't counted (cardsort.classify_card).
 Tamiyo Meets the Story Circle	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tamiyo, Collector of Tales	mentions a card put into your hand	You'd have to guess what's on top of your library to get any.
 Tangletrove Kelp	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -1658,7 +1647,6 @@ Unnatural Moonrise	mentions card draw	It draws only for what happens that one tu
 Unquestioned Authority	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Unravel	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Unwilling Ingredient	mentions card draw	It draws once, by giving itself up, not each turn.
-Upwelling	tagged: ramp	It saves your mana for later, and makes none.
 Urban Burgeoning	tagged: ramp	It untaps the land in other players' turns, when the sims spend no mana.
 Urborg Uprising	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Urn of Godfire	mentions mana	It only turns mana into another color: you pay as much as you get, or more.

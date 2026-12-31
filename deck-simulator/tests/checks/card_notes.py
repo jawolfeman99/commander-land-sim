@@ -50,6 +50,24 @@ NOTE_CASES = [
         "basic land card, reveal it, put it into their hand, then shuffle.",
         "",
     ),
+    # One to cast from among the cards it exiles, for its cost or for nothing.
+    (
+        "Chiss-Goria",
+        "Creature \u2014 Dragon",
+        4,
+        "Whenever this creature attacks, exile the top five cards of your "
+        "library. You may cast an artifact spell from among them this turn.",
+        "may find you an artifact spell, which the sims don't play",
+    ),
+    (
+        "Free Caster",
+        "Creature \u2014 Dragon",
+        4,
+        "Whenever this creature attacks, exile the top five cards of your "
+        "library. You may cast an artifact spell from among them without "
+        "paying its mana cost.",
+        "can get cards into play for free",
+    ),
     (
         "Undercellar Guard",
         "Creature \u2014 Human Soldier",
