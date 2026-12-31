@@ -78,11 +78,18 @@ ACTIVATED = re.compile(
 )
 
 
+# An ability given to all your cards of a kind: Senator Peacock's 'Artifacts you
+# control are Clues ... and have "{2}, Sacrifice this artifact: Draw a card."'
+# One of them is used up each time, not the card that gives it.
+GIVES_MANY = re.compile(
+    r"^(?:all \w+|[^\"\n:.]*\byou control\b[^\"\n:.]*) have \""
+)
 # The same, given to what an Aura enchants: Underworld Connections' 'Enchanted
 # land has "{T}, Pay 1 life: Draw a card."'
 GIVES_ACTIVATED = re.compile(
     r"^(?:enchanted (?:land|creature)\b[^\"\n]*\bhas"
     r'|commander creatures you own have) "'
+    rf"|{GIVES_MANY.pattern}"
 )
 
 
@@ -340,8 +347,10 @@ DRAWS_ONCE = re.compile(
     r"|^[^\n]*\b(?:draw a card, then|into your hand this way,[^\n]*\band) "
     r"transform this\b"
     # So does "you may sacrifice this creature. If you do, draw a card"
-    # (Dreamcatcher), or "it" (Impaler Shrike).
-    r"|^[^\n]*\bsacrifice (?:it|this(?: \w+)?)\. "
+    # (Dreamcatcher), or "it" (Impaler Shrike). Not when "it" is another card:
+    # the creature that wears a Foot Chopper.
+    r"|^(?:(?!whenever equipped creature\b)[^\n]*\bsacrifice it"
+    r"|[^\n]*\bsacrifice this(?: \w+)?)\. "
     r"if you do, [^.\n]*\bdraws?\b"
     # It says it works once: "Exhaust \u2014", "Activate only once" (but not
     # "only once each turn").
@@ -419,6 +428,8 @@ def draws_once(ability: str, text: str) -> bool:
         ability: One of the card's abilities.
         text: The card's whole text, which can say why.
     """
+    if GIVES_MANY.search(ability):
+        return False
     if DRAWS_ONCE.search(ability):
         return True
     if spends_counters_once(ability, text):

@@ -1624,6 +1624,32 @@ CARD_CASES = [
         "card until your next end step.",
         "spell",
     ),
+    # What's used up is another card, one each time: a creature (Foot
+    # Chopper), or any of your artifacts (Senator Peacock).
+    (
+        "Chopper",
+        "Artifact \u2014 Equipment",
+        2,
+        "Whenever equipped creature deals combat damage to a player, you may "
+        "sacrifice it. If you do, draw cards equal to its power.",
+        "engine",
+    ),
+    (
+        "Shrike",
+        "Creature \u2014 Bird",
+        4,
+        "Whenever this creature deals combat damage to a player, you may "
+        "sacrifice it. If you do, draw three cards.",
+        "spell",
+    ),
+    (
+        "Senator",
+        "Legendary Creature \u2014 Human Advisor",
+        5,
+        "Artifacts you control are Clues in addition to their other types and "
+        'have "{2}, Sacrifice this artifact: Draw a card."',
+        "engine",
+    ),
     # A card that uses itself up draws once (Relic of Progenitus, the
     # Surveyors, a channel), and so does a Saga's chapter; the monarch draws
     # every turn.

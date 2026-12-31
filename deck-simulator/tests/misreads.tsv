@@ -509,7 +509,6 @@ Foggy Swamp Spirit Keeper	mentions card draw	It watches for cards drawn; it does
 Fold into Aether	tagged: puts cards into play	The creature goes to an opponent, not to you.
 Follow the Bodies	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Font of Fortunes	mentions card draw	It draws once, by giving itself up, not each turn.
-Foot Chopper	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
 Footbottom Feast	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Foraging Wickermaw	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Forbidden Alchemy	mentions a card put into your hand	Its one card only replaces itself; it's played for the rest of what it does.
@@ -946,7 +945,6 @@ Mistway Spy	mentions card draw	It draws only for what happens that one turn, not
 Misty Knight, Hero for Hire	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mitotic Manipulation	tagged: ramp	It finds other copies of a card, and a Commander deck has one of each.
 Mjölnir's Might	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Mnemonic Sliver	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
 Mnemonic Sphere	mentions card draw	It draws once, by giving itself up, not each turn.
 Mob Verdict	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
 Mog, Moogle Warrior	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1311,7 +1309,6 @@ Seeker of Insight	mentions card draw; tagged: draws again and again	It draws, th
 Selhoff Entomber	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Selvala's Charge	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Senate Guildmage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Senator Peacock	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
 Sensei's Divining Top	mentions card draw; tagged: draws again and again	It goes on top of your library as it draws, so it's the next card you draw: no cards ahead.
 Serpent's Soul-Jar	mentions playing cards from elsewhere	It plays only cards it has exiled first, which come from your own discards, deaths or graveyard.
 Settle the Wreckage	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
