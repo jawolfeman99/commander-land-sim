@@ -228,6 +228,27 @@ def _check_prepared(results: support.Results) -> None:
             results.fail(f"prepared for {spell!r}: {kind}, note {got!r}")
 
 
+LEGEND = "Legendary Creature \u2014 Human Druid"
+# A commander's text, a kind it has in a deck, and whether its two readings
+# disagree then.
+READING_CASES = [
+    # Jaheira, Friend of the Forest was a mana rock in a deck.
+    ('Tokens you control have "{T}: Add {G}."', "rock", True),
+    ('Tokens you control have "{T}: Add {G}."', "spell", False),
+    ("{T}: Add {G}.", "rock", False),
+    ("Whenever you cast a spell, draw a card.", "spell", True),
+    ("Whenever you cast a spell, draw a card.", "engine", False),
+    # Only a deck counts a draw you pay for each time.
+    ("{4}{U}: Draw a card.", "engine", False),
+    (
+        "At the beginning of your upkeep, return target creature card from "
+        "your graveyard to your hand.",
+        "spell",
+        True,
+    ),
+]
+
+
 def check_misreads() -> int:
     """Checks each popular card that looks misread has a reason it's right.
 
@@ -240,14 +261,21 @@ def check_misreads() -> int:
     for name, looks in misreads.find(popular).items():
         if not listed.get(name, ("", ""))[1]:
             results.fail(
-                f"{name}: a plain spell with no note, but it {looks}. Fix the "
-                "rule, or say in misreads.tsv why it's right"
+                f"{name} looks misread: {looks}. Fix the rule, or say in "
+                "misreads.tsv why it's right"
             )
     for case, kind, silent, tags, expected in MISREAD_CASES:
         found = misreads.against_tags(kind, silent, tags)
         if bool(found) != expected:
             results.fail(f"{case}: {found}")
-    return results.finish(len(popular) + len(MISREAD_CASES))
+    for text, kind, expected in READING_CASES:
+        card = support.made_up_card("Leader", LEGEND, 3, text)
+        found = misreads.two_readings(card, kind, silent=True)
+        if bool(found) != expected:
+            results.fail(f"{text!r} as {kind}: {found}")
+    return results.finish(
+        len(popular) + len(MISREAD_CASES) + len(READING_CASES)
+    )
 
 
 # Made-up cards with a keyword or token no set has, the same words on two cards:

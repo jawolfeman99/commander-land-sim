@@ -9,7 +9,7 @@ ones that look wrong:
     python tests/misreads.py --update     # save the list as it is now
     python tests/misreads.py --download   # fetch the cards and tags again
 
-A card looks wrong in one of two ways:
+A card looks wrong in one of three ways:
 
     Its own text. A plain spell with no note, whose text has words for
     something the sims count (explain.LOOKS_LIKE): "draw", "into your hand",
@@ -21,6 +21,12 @@ A card looks wrong in one of two ways:
     card draw that nobody tagged as card advantage. The tags aren't an answer
     key: they count looting, wheels and an opponent's draws as draw, and
     stealing a land as ramp, which the sims don't.
+
+    Its two readings. A card that can be a commander is read twice, by rules
+    of their own: as one of the 99, and in the command zone. If only one of
+    them counts its mana or its draw, or says it gets cards back, one is
+    likely wrong: Jaheira, Friend of the Forest was a mana rock in a deck,
+    while the commander's rules knew that only your tokens make the mana.
 
 misreads.tsv lists every card found so far, and why the sorter is right about
 each one that has been read. The rest say nothing there yet. So a new set's
@@ -44,10 +50,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # The simulator's folder, so "from modules import ..." works.
 sys.path.insert(0, os.path.dirname(HERE))
 from modules import (  # noqa: E402
+    abilities,
     cardsort,
     cardtext,
+    commanders,
     console,
+    draw_needs,
     explain,
+    free_cards,
     notes,
     safe_write,
     scryfall,
@@ -78,6 +88,8 @@ NEEDS_NOTE = {
     "theft-cast": "casts other players' cards",
     "cheat-into-play": "puts cards into play",
 }
+# The kinds of permanent whose draw the sims play for a commander too.
+DRAWS_ON = ("engine", "value")
 TAGS = (ANY_DRAW, *DRAWS_AGAIN, *(t for t in NEEDS_NOTE if t != DRAWS_AGAIN[0]))
 
 # {tag: the names of the cards that have it}.
@@ -126,10 +138,39 @@ def looks_wrong(card: scryfall.Card, tags: Tags | None = None) -> str:
         found = [
             f"mentions {label}" for label in explain.looks_counted(kind, text)
         ]
+    if commanders.can_command(card):
+        found += two_readings(card, kind, silent)
     if tags:
         has = {tag for tag, names in tags.items() if card["name"] in names}
         found += against_tags(kind, silent, has)
     return "; ".join(found)
+
+
+def two_readings(card: scryfall.Card, kind: str, silent: bool) -> list[str]:
+    """Says where a card is read one way as a commander, and another in a deck.
+
+    Args:
+        card: A card that can be a commander.
+        kind: Its kind in a deck.
+        silent: Whether it has no note in a deck.
+    """
+    ability, said = abilities.card_ability(card, None)
+    found = []
+    if (kind in cardsort.MANA_RAMP) != bool(ability.get("mana")):
+        found.append("makes mana in only one of its readings")
+    # A draw you pay for each time counts only in a deck, which says so.
+    unpaid = draw_needs.without_paid(card)[1]["kind"]
+    paid = kind in DRAWS_ON and unpaid not in DRAWS_ON
+    draws = bool(ability.get("draws") or ability.get("cast_draw"))
+    if (kind in DRAWS_ON) != draws and not paid:
+        found.append("draws in only one of its readings")
+    if silent and any(
+        gets in note.text
+        for note in said
+        for gets in (free_cards.CARDS_TO_HAND, free_cards.CARDS_BACK)
+    ):
+        found.append("gets cards back, which only its commander note says")
+    return found
 
 
 def against_tags(kind: str, silent: bool, has: set[str]) -> list[str]:

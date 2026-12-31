@@ -15,6 +15,7 @@ Academy Wall	mentions card draw; tagged: draws again and again	It draws, then di
 Acolyte Hybrid	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
 Acrobatic Maneuver	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Action News Crew	mentions card draw	It draws once, by giving itself up, not each turn.
+Adun Oakenshield	gets cards back, which only its commander note says	It costs 3 mana each time, which a commander's note says and a deck's leaves out (mana_sinks.SINK_COST).
 Advancing the Spirit	mentions card draw; mentions free or cheaper spells; tagged: makes something cheaper	Its one card only replaces itself; it's played for the rest of what it does.
 Adventurer's Airship	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Advice from the Fae	mentions a card put into your hand	It takes one card for 3 mana, and a second only if you control the most creatures.
@@ -204,6 +205,7 @@ Captain Benjamin Sisko	mentions exiling cards you may play; mentions free or che
 Captain James T. Kirk	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Captain of Umbar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Careful Study	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Carnage, Crimson Chaos	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Carnival Elephant Meteor	mentions card draw	It draws once, by giving itself up, not each turn.
 Case of the Pilfered Proof	tagged: draws again and again	It makes Clues only once solved, along with other tokens.
 Casting of Bones	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -305,6 +307,7 @@ Customs Depot	mentions card draw; tagged: draws again and again	It draws, then d
 Dack Fayden	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Daemogoth Woe-Eater	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Dakkon, Shadow Slayer	tagged: puts cards into play	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Daniels, Temporal Agent	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Daredevil Dragster	mentions card draw	It draws once, by giving itself up, not each turn.
 Daring Saboteur	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Dark Confidant	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
@@ -355,9 +358,11 @@ Divining Duelist	mentions card draw	It draws, then discards or puts back about a
 Djinn of Wishes	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Doc Ock's Henchmen	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Doctor Doom, King of Latveria	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
+Doctor Jane Foster	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Dodecapod	tagged: puts cards into play	It depends on what an opponent does, and the sims play without opponents.
 Does Machines	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Dogged Detective	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Dogmeat, Ever Loyal	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Dokuchi Silencer	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Dominus of Fealty	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Domri Rade	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -367,6 +372,7 @@ Doom Weaver	mentions card draw; tagged: draws again and again	It draws only once
 Doppelgang	tagged: ramp	It copies or finds permanents for the X you pay, and the sims cast an X spell at X = 0.
 Dosan's Oldest Chant	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dovin's Acuity	mentions card draw; tagged: draws again and again	Its one card only replaces itself; it's played for the rest of what it does.
+Dr. Leonard "Bones" McCoy	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Dr. Pulaski, Cynical Clinician	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Drag Under	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Drag to the Roots	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
@@ -398,8 +404,10 @@ Edge Rover	tagged: ramp	It draws only once it dies or leaves play, and nothing o
 Eidolon of Philosophy	mentions card draw	It draws once, by giving itself up, not each turn.
 Eject	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Elder Druid	tagged: ramp	It untaps one permanent for a card, 4 mana or a tapped creature each time.
+Elder Owyn Lyons	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Eldrazi Ravager	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Electrolyze	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Elena, Turk Recruit	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Elite Arcanist	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Elite Instructor	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Ellyn Harbreeze, Busybody	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -439,7 +447,6 @@ Explosion of Riches	mentions card draw	Its one card only replaces itself; it's p
 Explosive Revelation	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Exsanguinator Cavalry	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Extrapolate the Impossible	mentions a card put into your hand	It gets a card from outside the game, and your list has none.
-Extus, Oriq Overlord // Awaken the Blood Avatar	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Exultant Cultist	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Eye of Yawgmoth	mentions a card put into your hand	It takes another creature each time, and the sims have none to spare.
 Eyes of Gitaxias	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -547,6 +554,7 @@ Gathering Stone	counts as drawing every turn, not tagged	It does get you cards a
 Gathering Throng	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Gavi, Nest Warden	mentions card draw; mentions free or cheaper spells; tagged: makes something cheaper	It watches for cards drawn; it doesn't draw any.
 Geistlight Snare	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
+General Leo Cristophe	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Geomancer's Gambit	mentions card draw; mentions a land put into play	Its one card only replaces itself; it's played for the rest of what it does.
 Geometer's Arthropod	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Geyser Leaper	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -605,6 +613,7 @@ Hallway Heckler // Vicious Verse	mentions card draw; tagged: draws again and aga
 Halt Order	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Hamlet Glutton	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Hangar Scrounger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Hanna, Ship's Navigator	gets cards back, which only its commander note says	It costs 3 mana each time, which a commander's note says and a deck's leaves out (mana_sinks.SINK_COST).
 Hans Eriksson	counts as drawing every turn, not tagged	You get its card either way: into play or cast for free, or else into your hand.
 Hapless Researcher	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Happily Ever After	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -685,6 +694,7 @@ Improbable Alliance	mentions card draw; tagged: draws again and again	It draws, 
 In Bolas's Clutches	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 In Too Deep	mentions card draw	It draws once, by giving itself up, not each turn.
 In the Pale Moonlight	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Iname, Life Aspect	gets cards back, which only its commander note says	Only when it dies, and nothing of yours dies in the sims.
 Incendiary Command	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Incinerating Blast	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Indentured Djinn	mentions card draw	Someone else draws the card, not you.
@@ -752,6 +762,7 @@ Jolrael, Mwonvuli Recluse	mentions card draw	It watches for cards drawn; it does
 Jolt	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 K'un-Lun Warrior	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Kaho, Minamo Historian	mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
+Kairi, the Swirling Sky	gets cards back, which only its commander note says	Only when it dies, and nothing of yours dies in the sims.
 Kaito, Cunning Infiltrator	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Kamber, the Plunderer	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Kamiz, Obscura Oculus	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
@@ -998,6 +1009,7 @@ Neonate's Rush	mentions card draw; mentions free or cheaper spells	Its one card 
 Nessian Boar	mentions card draw	Someone else draws the card, not you.
 Nesting Wurm	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Netherborn Altar	mentions a card put into your hand	It gets your commander back, not another card.
+Neva, Stalked by Nightmares	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 New Way Forward	mentions card draw	It draws only for what happens that one turn, not each turn.
 Nezumi Freewheeler // Hideous Fleshwheeler	tagged: ramp	Only its other side does it, and the sims play the side you cast.
 Nezumi Prowler	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
@@ -1134,7 +1146,7 @@ Private Eye	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Private Research	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Probe	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Professor Onyx	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
-Professor Zei, Anthropologist	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Professor Zei, Anthropologist	mentions card draw; gets cards back, which only its commander note says; tagged: draws again and again	It sacrifices itself for the card: one for one. Zei's draw costs a card too.
 Projektor Inspector	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Promising Duskmage	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Propagator Drone	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
@@ -1192,6 +1204,7 @@ Recover	mentions card draw	Its one card only replaces itself; it's played for th
 Red Alert!	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Red Ghost, Intangible Genius	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Red Herring	mentions card draw	It draws once, by giving itself up, not each turn.
+Red XIII, Proud Warrior	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Refresh	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Refute	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Reg Barclay, Fidgety Fantasist	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1273,6 +1286,7 @@ Sarinth Steelseeker	counts as card draw, not tagged	It does get you cards as it'
 Sarkhan the Mad	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Sarkhan, the Dragonspeaker	tagged: draws again and again	It draws only with its last ability, and discards your hand each turn after that.
 Satoru Umezawa	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
+Satsuki, the Living Lore	gets cards back, which only its commander note says	Only when it dies, and nothing of yours dies in the sims.
 Savage Gorilla	mentions card draw	It draws once, by giving itself up, not each turn.
 Savage Stomp	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Saved by the Shell	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
@@ -1493,7 +1507,7 @@ Tamiyo Meets the Story Circle	mentions card draw	It draws, then discards or puts
 Tamiyo, Collector of Tales	mentions a card put into your hand	You'd have to guess what's on top of your library to get any.
 Tangletrove Kelp	mentions card draw	It draws once, by giving itself up, not each turn.
 Tasha Yar, Out of Time	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Tayam, Luminous Enigma	tagged: ramp	It can bring back a land, but it's played for any small permanent.
+Tayam, Luminous Enigma	gets cards back, which only its commander note says; tagged: ramp	It costs 3 mana each time, which a commander's note says and a deck's leaves out (mana_sinks.SINK_COST).
 Tectonic Reformation	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Teferi's Protege	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Teferi's Puzzle Box	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
@@ -1533,6 +1547,7 @@ The Echoverse Fulcrum	mentions card draw	It draws, then discards or puts back ab
 The Elder Dragon War	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 The End	mentions card draw; mentions free or cheaper spells	Someone else draws the card, not you.
 The Face of Boe	mentions playing cards from elsewhere	It casts a card you have in hand for its suspend cost.
+The Immortal Weapons	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 The Locust God	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 The Mana Rig	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 The Master of Lake-town	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -1578,6 +1593,7 @@ Tom Paris, Risk-Taker	mentions card draw	It watches for cards drawn; it doesn't 
 Tomebound Lich	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tomorrow, Azami's Familiar	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Toothy, Imaginary Friend	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Toph, Hardheaded Teacher	gets cards back, which only its commander note says	You discard a card for the one it takes back: one for one.
 Topple the Statue	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Torch Breath	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Torch the Witness	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1640,6 +1656,7 @@ Urza's Bauble	mentions card draw	It draws once, by giving itself up, not each tu
 Urza's Guilt	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Uthros Scanship	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Valentina Allegra de Fontaine	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
+Vanille, Cheerful l'Cie	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Vannifar, Evolved Enigma	tagged: puts cards into play	It puts a card from your hand into play face down, as a small creature.
 Varina, Lich Queen	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Vault 11: Voter's Dilemma	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
@@ -1699,6 +1716,7 @@ Whirlpool Warrior	mentions card draw	It draws, then discards or puts back about 
 Whirlwind Technique	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Whiskerquill Scribe	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 White Orchid Phantom	mentions a land put into play	The land goes to the owner of what you removed, not to you.
+White Widow, Free Agent	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Wickerfolk Thresher	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Wildsize	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Wilt in the Heat	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
@@ -1726,6 +1744,7 @@ Wrath of the Bloodmane	mentions free or cheaper spells	Its discount is too small
 Wrench	mentions card draw	It draws once, by giving itself up, not each turn.
 Wretched Throng	mentions a card put into your hand	Finds only another copy of itself, and a Commander deck has one.
 Wrinkly Monkey Shenanigans	mentions card draw; tagged: draws again and again	It's a sticker or an Attraction, which a decklist has none of.
+Xiahou Dun, the One-Eyed	gets cards back, which only its commander note says	It sacrifices itself for the card: one for one.
 Yedora, Grave Gardener	tagged: ramp	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Yes Man, Personal Securitron	mentions card draw	It draws once, by giving itself up, not each turn.
 Yggdrasil, Rebirth Engine	mentions exiling cards you may play	It puts creatures it exiled into play for 4 mana each time, by luck.
