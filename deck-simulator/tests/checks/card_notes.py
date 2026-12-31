@@ -14,6 +14,63 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # A card back every turn, or many at once, puts you ahead. One for one
+    # doesn't (Regrowth, Hana Kami, Tortured Existence, Nostalgic Dreams).
+    (
+        "Palace Siege",
+        "Enchantment",
+        5,
+        "At the beginning of your upkeep, return target creature card from "
+        "your graveyard to your hand.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    (
+        "Phyrexian Reclamation",
+        "Enchantment",
+        1,
+        "{1}{B}, Pay 2 life: Return target creature card from your graveyard "
+        "to your hand.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    (
+        "Praetor's Counsel",
+        "Sorcery",
+        8,
+        "Return all cards from your graveyard to your hand. Exile Praetor's "
+        "Counsel.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    (
+        "Regrowth",
+        "Sorcery",
+        2,
+        "Return target card from your graveyard to your hand.",
+        "",
+    ),
+    (
+        "Hana Kami",
+        "Creature \u2014 Spirit",
+        1,
+        "{1}{G}, Sacrifice this creature: Return target Arcane card from your "
+        "graveyard to your hand.",
+        "",
+    ),
+    (
+        "Tortured Existence",
+        "Enchantment",
+        1,
+        "{B}, Discard a creature card: Return target creature card from your "
+        "graveyard to your hand.",
+        "",
+    ),
+    (
+        "Nostalgic Dreams",
+        "Sorcery",
+        2,
+        "As an additional cost to cast this spell, discard X cards.\nReturn X "
+        "target cards from your graveyard to your hand.",
+        "",
+    ),
     # A card set aside to cast if it's the right kind.
     (
         "Vivien, Champion of the Wilds",

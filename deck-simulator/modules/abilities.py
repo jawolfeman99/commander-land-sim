@@ -377,9 +377,8 @@ def card_ability(
                 f"{name} {free_cards.CARDS_BACK} (your deck gets more done "
                 "than they show)"
                 if free_cards.back_into_play(text)
-                else f"{name} gets cards back from your graveyard, which the "
-                "sims don't play (you'll run out of cards less often than "
-                "they show)",
+                else f"{name} {free_cards.CARDS_TO_HAND} (you'll run out of "
+                "cards less often than they show)",
                 missed=True,
             )
         )
@@ -580,7 +579,12 @@ def _commander_note(card: Card, kind: str) -> str:
         )
     does = notes.gets_besides(card, kind)
     if does == free_cards.FREE_CARDS or (
-        does in (free_cards.CARDS_BACK, extra_cards.GRAVEYARD_CARDS)
+        does
+        in (
+            free_cards.CARDS_BACK,
+            free_cards.CARDS_TO_HAND,
+            extra_cards.GRAVEYARD_CARDS,
+        )
         and free_cards.FROM_GRAVEYARD.search(text)
     ):
         # card_ability says that already, but not what it finds.

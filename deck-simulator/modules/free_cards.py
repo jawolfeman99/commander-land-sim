@@ -194,7 +194,9 @@ ONLY_LANDS = (
 # "cast from your graveyard"; lands have a note of their own
 # (extra_mana.LANDS_BACK).
 FROM_GRAVEYARD = re.compile(
-    r"(?<!whenever you )\b(?:play|cast)\b"
+    # Anti-Venom, Horrifying Healer's "if he was cast, return target creature
+    # card" plays none.
+    r"(?<!whenever you )(?<!\bwas )\b(?:play|cast)\b"
     rf"(?! (?:this|it|him|her|them|from|{ONLY_LANDS} from)\b)"
     r"[^.]*\bfrom (?:among (?:the )?cards in )?your graveyard"
     rf"|{CASTS_AGAIN.pattern}"
@@ -208,6 +210,65 @@ FROM_GRAVEYARD = re.compile(
     r"|\bexile that card instead of putting it into your graveyard\b[^.]*\. "
     r"if you do, return it to your hand\b"
 )
+
+
+CARDS_TO_HAND = "gets cards back from your graveyard, which the sims don't play"
+
+
+# "Return up to three target creature cards" (Aphetto Dredging), "return any
+# number of cards" (Seasons Past), "return all cards" (Praetor's Counsel).
+_RETURNS_COUNT = re.compile(
+    rf"\breturns? (?:to your hand )?(?:up to )?(all|any number|"
+    rf"{cardtext.COUNT})\b"
+)
+
+
+# What makes it one card for another: using the card itself up ("Sacrifice this
+# creature:" on Hana Kami, or "Exile this card from your graveyard:"), or a
+# card from your hand (Tortured Existence, Holistic Wisdom).
+_CARD_FOR_CARD = re.compile(
+    r"\b(?:sacrifice|exile|discard) (?:this|it)\b"
+    r"|(?<!whenever you )\bdiscard\b|\bexile a card from your hand\b"
+)
+# Nostalgic Dreams returns as many as you discard, in a line of its own.
+_DISCARDS_AS_MANY = re.compile(
+    r"\badditional cost to cast this spell, discard x cards\b"
+)
+
+
+def _returns_many(words: str) -> bool:
+    """Tells whether words like "return up to three target cards" get many."""
+    found = _RETURNS_COUNT.search(words)
+    if not found:
+        return False
+    if found[1] in ("all", "any number"):
+        return True
+    return (cardtext.number(found[1]) or 0) >= draw_cards.MANY
+
+
+def back_to_hand(text: str) -> str:
+    """Says if a card puts you ahead with cards from your graveyard, or "".
+
+    Palace Siege returns one every turn, and Praetor's Counsel all at once.
+    Regrowth's one is a card for a card, and so is one you discard another
+    for. An ability that takes a lot of mana isn't free (see mana_sinks).
+
+    Args:
+        text: The card's text, as text_of gives it.
+    """
+    if _DISCARDS_AS_MANY.search(text):
+        return ""
+    for ability in cardtext.abilities(text):
+        again = _REPEATS.search(ability) or draw_cards.ACTIVATED.match(ability)
+        for found in FROM_GRAVEYARD.finditer(ability):
+            if (
+                "to your hand" in found[0]
+                and (again or _returns_many(found[0]))
+                and not _CARD_FOR_CARD.search(ability[: found.start()])
+                and not mana_sinks.sink(ability)
+            ):
+                return CARDS_TO_HAND
+    return ""
 
 
 def back_into_play(text: str) -> bool:

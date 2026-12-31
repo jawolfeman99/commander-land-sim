@@ -536,6 +536,7 @@ Dunes of the Dead	land			C
 Dungeon Descent	land tapped			C
 Dungeon Map	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Dungeoneer's Pack	spell	finds you a basic land card, and makes Treasure, played as a plain spell		
+Dusk // Dawn	spell	gets cards back from your graveyard, which the sims don't play, played as a plain spell		
 Duskmantle, House of Shadow	land			C
 Dust Bowl	land			C
 Dwarven Hold	land tapped	land that makes more mana as the game goes on, played as 1 mana		R
@@ -615,6 +616,7 @@ Eureka Moment	draw2	plays extra lands, which the sims don't, and costs 4, played
 Evendo, Waking Haven	land tapped	land that makes more mana as the game goes on, but only with 12 or more charge counters, played as 1 mana		G
 Everflowing Chalice	rock			
 Everglades	land tapped	land that makes 2 or more mana, played as 1 mana		B
+Evolution Witness	spell	gets cards back from your graveyard, which the sims don't play, played as a plain spell		
 Evolving Wilds	land tapped fetch			WUBRG
 Exalted Sunborn	spell	can be cast for 2 mana (warp), which the sims don't play, played as a plain spell		
 Exemplar of Light	engine	costs 4, played as a 3-mana card that draws an extra card every turn			putting counters on your cards
@@ -1449,6 +1451,7 @@ Phyrexian Arena	engine
 Phyrexian Atlas	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Phyrexian Lens	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Phyrexian Metamorph	spell	takes 2 life for part of its cost, played as if the life were free		
+Phyrexian Reclamation	spell	gets cards back from your graveyard, which the sims don't play, played as a plain spell		
 Phyrexian Tower	land	land that makes 2 or more mana, played as 1 mana		B
 Pia, Aether Ascetic	spell	finds you an enchantment card, which the sims don't play, played as a plain spell	commander	
 Pictures of Spider-Man	spell	may find you creature cards, and makes Treasure, played as a plain spell		
@@ -1658,7 +1661,7 @@ Salt Marsh	land tapped			UB
 Saltcrusted Steppe	land			WG
 Samut, Hazoret's Champion	spell		commander	
 Samut, Tyrant of Naktamun	spell		commander	
-Samwise Gamgee	spell		commander	
+Samwise Gamgee	spell	gets cards back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Sanctum Weaver	dork	makes more mana as the game goes on, played as a 1-mana creature that adds 1		
 Sanctum of All	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Sanctum of Eternity	land			C

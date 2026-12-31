@@ -239,7 +239,7 @@ Ged Recovery) counts as a land, and the report's Lands section names yours. Ritu
 (Smothering Tithe), cost reducers (the Medallions) and lands that make 2 or more mana (Ancient Tomb, Gaea's Cradle)
 are played as plain spells or 1-mana lands, and the report names each one, so a deck full of them is faster than
 the numbers show. Cards that bring lands (Life from the Loam) or others (Animate Dead, Replenish) back from
-the graveyard are named too, and so are the ones that set that up (Entomb) and the ones that get cards into play for
+the graveyard are named too, and so are the ones that set that up (Entomb), the ones that keep putting cards back in your hand (Palace Siege) and the ones that get cards into play for
 free (Sneak Attack, Lurking Predators, Hypergenesis, anything with cascade): the sims pay full price for every card. A
 planeswalker that draws with a minus ability (Will Kenrith) is named as well, but not for its last ability, which takes
 most of a game to reach (Karn Liberated's new game; 6 loyalty or more, or 4 or more for an emblem). So are lands
