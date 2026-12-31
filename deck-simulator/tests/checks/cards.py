@@ -484,6 +484,22 @@ CARD_CASES = [
         '"Whenever a creature you control enters, you may draw a card."',
         "spell",
     ),
+    # A mana ability counts if the card gets it too: Jaheira, Friend of the
+    # Forest is no token, and Clement, the Worrywort is a Frog.
+    (
+        "Friend of Tokens",
+        "Legendary Creature \u2014 Human Elf Druid",
+        3,
+        'Tokens you control have "{T}: Add {G}."',
+        "spell",
+    ),
+    (
+        "Friend of Frogs",
+        "Legendary Creature \u2014 Frog Druid",
+        3,
+        'Frogs you control have "{T}: Add {G}."',
+        "rock",
+    ),
     # A mode you can choose again draws each time (Mystic Confluence), for as
     # many as its price leaves (Season of Weaving), if the card is yours
     # (Season of the Burrow).

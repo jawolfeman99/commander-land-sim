@@ -243,11 +243,11 @@ not_legal_cards	commander_names	["Goramou the Coral-Taken"]
 not_legal_cards	commander_pips	["RG"]
 pairing_background	commander	["Jaheira, Friend of the Forest", "Agent of the Iron Throne"]
 pairing_background	commander_ability	{"partner": {"cost": 3}}
-pairing_background	commander_ability_notes	["Jaheira, Friend of the Forest gives a mana ability to other permanents; not counted", "Jaheira, Friend of the Forest and Agent of the Iron Throne are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out", "Agent of the Iron Throne's ability isn't played: once it's cast, it does nothing in the sims"]
+pairing_background	commander_ability_notes	["Jaheira, Friend of the Forest makes mana in a way the sims don't play (your deck is faster than they show)", "Jaheira, Friend of the Forest and Agent of the Iron Throne are cast one at a time (3 and 3 mana); \"commander on turn\" is the turn both are out", "Agent of the Iron Throne's ability isn't played: once it's cast, it does nothing in the sims"]
 pairing_background	commander_colors	["G", "B"]
 pairing_background	commander_costs	[3, 3]
 pairing_background	commander_known	true
-pairing_background	commander_missed	["Jaheira, Friend of the Forest gives a mana ability to other permanents; not counted"]
+pairing_background	commander_missed	["Jaheira, Friend of the Forest makes mana in a way the sims don't play (your deck is faster than they show)"]
 pairing_background	commander_names	["Jaheira, Friend of the Forest", "Agent of the Iron Throne"]
 pairing_background	commander_pips	["G", "B"]
 pairing_doctor	commander	["The Thirteenth Doctor", "Martha Jones"]

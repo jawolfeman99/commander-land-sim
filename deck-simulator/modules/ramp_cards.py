@@ -206,6 +206,34 @@ def lasting_mana(text: str) -> bool:
     return False
 
 
+# 'Frogs you control have "{T}: Add {G} or {U}."' (Clement, the Worrywort),
+# 'Each creature you control with a counter on it has "{T}: Add {G}."' (Rishkar,
+# Peema Renegade, who puts one on himself).
+_GIVES_MANA = re.compile(
+    rf"(?:\bEach )?(?P<other>\b[Oo]ther )?(?P<types>{card_types.TYPES}) "
+    r"you control (?:with a counter on it )?(?:have|has) "
+    r'(?:\w+ and )?"\{T\}: Add[^\n]*'
+)
+
+
+def own_mana(card: scryfall.Card) -> scryfall.Card:
+    """Returns a card without a mana ability that only other cards get.
+
+    Jaheira, Friend of the Forest gives your tokens one, and is no token.
+    Clement, the Worrywort gives Frogs one and is a Frog, so he has it too.
+    """
+
+    def kept(gives: re.Match[str]) -> str:
+        itself = not gives["other"] and card_types.is_type(
+            gives["types"],
+            cardtext.front_face(card)["type_line"],
+            card.get("colors") or [],
+        )
+        return gives[0] if itself else ""
+
+    return card | {"oracle_text": _GIVES_MANA.sub(kept, card["oracle_text"])}
+
+
 # The priciest card counted as each kind of ramp; dearer ones are plain
 # spells. "sol" is a rock this cheap that makes two or more mana; a mana
 # creature past DORK_COST (up to RAMP_COST) is counted as a rock.

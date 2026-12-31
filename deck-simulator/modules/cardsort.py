@@ -100,7 +100,12 @@ def classify_card(card: Card) -> cardtext.Sorted:
     if "playing for ante" in text:
         return dict(result, why="ante card (only in games played for ante)")
     found = (
-        ramp_cards.sort_ramp(text, front_type, mana_value, result)
+        ramp_cards.sort_ramp(
+            cardtext.text_of(ramp_cards.own_mana(card)),
+            front_type,
+            mana_value,
+            result,
+        )
         or draw_cards.sort_draw(
             draw_cards.draw_text(text), front_type, mana_value, result
         )

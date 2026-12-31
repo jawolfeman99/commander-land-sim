@@ -116,7 +116,7 @@ How cards are sorted (the sims only know these kinds):
 |---|---|---|
 | `land` (`land tapped`, `land fetch`) | one land drop a turn; tapped ones give no mana that turn | is a land that makes mana. One that needs certain cards to come in untapped (Flamekin Village an Elemental, Sulfur Falls an Island or a Mountain) counts as tapped if your deck has few of them |
 | `sol` | costs 1, taps for 2 | is a 1-mana rock that taps for two or more (Sol Ring) |
-| `rock` | costs 2, taps for 1 right away | is an artifact that taps for mana and costs 4 or less, or a 3-4 mana creature that does |
+| `rock` | costs 2, taps for 1 right away | is an artifact that taps for mana and costs 4 or less, or a 3-4 mana creature that does. One that lets only other cards tap for mana (Jaheira, Friend of the Forest: your tokens) is a `spell` |
 | `dork` | costs 1, taps for 1 from next turn | is a creature that taps for mana and costs 2 or less |
 | `growth` | costs 2, puts a land from your library onto the battlefield tapped | puts one land onto the battlefield and costs 4 or less |
 | `cultivate` | costs 3, one land onto the battlefield, one into your hand | finds two lands or more and costs 4 or less |

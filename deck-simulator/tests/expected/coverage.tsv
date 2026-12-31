@@ -213,7 +213,7 @@ Breaking // Entering	spell	brings cards back from the graveyard, which the sims 
 Breeches, Eager Pillager	engine	makes Treasure, played as card draw only	commander		combat
 Bretagard Stronghold	land tapped			G
 Bridgeworks Battle // Tanglespan Bridgeworks	land			G
-Brightcap Badger // Fungus Frolic	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
+Brightcap Badger // Fungus Frolic	spell	makes mana in a way the sims don't play, played as a plain spell		
 Brightclimb Pathway // Grimclimb Pathway	land			WB
 Bringer of the Blue Dawn	engine	costs up to 9, played as a 3-mana card that draws an extra card every turn		
 Bristling Backwoods	land tapped			RG
@@ -487,7 +487,7 @@ J. Jonah Jameson	spell	makes Treasure, played as a plain spell	commander
 Jace, Multiverse Architect	engine	can get cards into play for free, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
 Jacob Frye	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell	commander partner with Evie Frye	
 Jacob Hauken, Inspector // Hauken's Insight	spell	can get cards into play for free, but only on its other side, which the sims don't play, played as a plain spell	commander	
-Jaheira, Friend of the Forest	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1	commander chooses background	
+Jaheira, Friend of the Forest	spell	makes mana in a way the sims don't play, played as a plain spell	commander chooses background	
 Jamie McCrimmon	spell		commander doctor's companion	
 Jasmine Boreal of the Seven	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Jefferies Tube	engine	plays extra lands, which the sims don't, and draws only for 4 mana each time, played as a 3-mana card that draws an extra card every turn		

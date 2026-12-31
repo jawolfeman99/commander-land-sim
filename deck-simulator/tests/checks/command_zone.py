@@ -362,14 +362,14 @@ COMMANDER_CASES = [
         'Other Elves you control have "{T}: Add {G}."',
         [],
         {},
-        "Elder gives a mana ability to other permanents",
+        "Elder makes mana in a way the sims don't play",
     ),
     (
         "Jaheira",
         'Tokens you control have "{T}: Add {G}."',
         [],
         {},
-        "Jaheira gives a mana ability to other permanents",
+        "Jaheira makes mana in a way the sims don't play",
     ),
     # What's free is counted apart from what costs mana: a Clue as he enters,
     # not the cards he draws for X (Alquist Proft, Master Sleuth), and nothing
