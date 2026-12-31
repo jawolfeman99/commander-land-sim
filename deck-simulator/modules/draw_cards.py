@@ -328,6 +328,9 @@ DRAWS_ONCE = re.compile(
     # is part of it.
     r"^[^\n]*\b(?:sacrifice|exile|discard) (?:this|it)\b[^:\n]*:"
     r"(?!(?s:.)*\bthe monarch\b)(?s:.)*\b(?:draw|into your hand)"
+    # So does making you the monarch, if it has to be in your graveyard first
+    # (T'Chaka, Venerable King): nothing of yours dies in the sims.
+    r"|^[^:\n]*\bexile this(?: \w+)? from your graveyard:(?s:.)*\bdraw"
     # Silent Gravestone's "exile this artifact and all cards from all
     # graveyards. Draw a card" is one too.
     r"|^[^\n:]*:[^\n]*\bexile this(?: \w+)? and\b[^\n]*\bdraw"

@@ -484,6 +484,15 @@ CARD_CASES = [
         '"Whenever a creature you control enters, you may draw a card."',
         "spell",
     ),
+    # The monarch, but only once it's in your graveyard (T'Chaka).
+    (
+        "T'Chaka, Venerable King",
+        "Legendary Creature \u2014 Human Noble Hero",
+        2,
+        "{3}, Exile this card from your graveyard: You become the monarch. "
+        "Activate only if you control your commander.",
+        "spell",
+    ),
     # Any card it mills, each turn (Ripples of Undeath), not only a land card.
     (
         "Ripples of Undeath",
