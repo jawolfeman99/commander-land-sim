@@ -112,6 +112,33 @@ CARD_CASES = [
         "random order.",
         "spell",
     ),
+    # However a card says it arrives, the land it finds then is one.
+    (
+        "Moldering Gym",
+        "Enchantment \u2014 Room",
+        3,
+        "When you unlock this door, search your library for a basic land card, "
+        "put it onto the battlefield tapped, then shuffle.",
+        "growth",
+    ),
+    (
+        "Scouting Hawk",
+        "Creature \u2014 Bird",
+        3,
+        "Keen Sight \u2014 When this creature enters, if an opponent controls "
+        "more lands than you, search your library for a basic Plains card, put "
+        "it onto the battlefield tapped, then shuffle.",
+        "growth",
+    ),
+    (
+        "Lumbering Worldwagon",
+        "Artifact \u2014 Vehicle",
+        3,
+        "Whenever this Vehicle enters or attacks, you may search your library "
+        "for a basic land card, put it onto the battlefield tapped, then "
+        "shuffle.",
+        "growth",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

@@ -271,8 +271,9 @@ def sort_ramp(
         if cardtext.LAND_SEARCH.search(ability)
         and "onto the battlefield" in ability
         and (
-            re.match(r"when this (?:\w+ )?enters", ability)
-            or re.match(r"when you cast this", ability)
+            draw_cards.ARRIVING.search(ability)
+            # The one it finds as it enters; the sims don't attack.
+            or re.search(r"\bwhenever this \w+ enters or attacks\b", ability)
             or re.match(r"i(?:, ii)? \u2014", ability)
             or re.match(r"sacrifice this[^:]*:", ability)
         )
