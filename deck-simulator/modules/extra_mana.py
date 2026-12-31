@@ -107,6 +107,7 @@ LANDS_BACK = re.compile(
 )
 
 
+EXTRA_LANDS = "plays extra lands, which the sims don't"
 FINDS_LANDS = "finds lands in a way the sims don't play"
 
 
@@ -257,7 +258,7 @@ def land_mana(text: str) -> str:
         r"|put a (?:basic )?land card from your hand onto the battlefield",
         text,
     ):
-        return "plays extra lands, which the sims don't"
+        return EXTRA_LANDS
     if LANDER.search(text):
         return "makes Lander tokens (a land later)"
     # Overlord of the Hauntwoods' Everywhere, Jyoti's Forest Dryads.
@@ -281,7 +282,8 @@ def land_mana(text: str) -> str:
             sentence,
         )
         if found and not cardtext.someone_else(sentence, found.start()):
-            return FINDS_LANDS
+            # From your hand, they're lands you have (Patron of the Moon).
+            return EXTRA_LANDS if " hand" in found[0] else FINDS_LANDS
     if LANDS_BACK.search(text):
         return "gets lands back from your graveyard, which the sims don't play"
     return ""

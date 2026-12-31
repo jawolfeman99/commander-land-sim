@@ -119,6 +119,41 @@ NOTE_CASES = [
         "\u22122: Target player draws two cards.",
         "draws with a minus ability",
     ),
+    # Lands from a hand aren't found, however many, or whoever's hand it is.
+    (
+        "Patron of the Moon",
+        "Legendary Creature \u2014 Spirit",
+        7,
+        "Flying\n{1}: Put up to two land cards from your hand onto the "
+        "battlefield tapped.",
+        "plays extra lands, which the sims don't",
+    ),
+    (
+        "Kynaios and Tiro of Meletis",
+        "Legendary Creature \u2014 Human Soldier",
+        4,
+        "At the beginning of your end step, draw a card. Each player may put a "
+        "land card from their hand onto the battlefield, then each opponent "
+        "who didn't draws a card.",
+        "plays extra lands, which the sims don't",
+    ),
+    # A small discount for one turn, once or each time it attacks.
+    (
+        "Armor Wars",
+        "Enchantment \u2014 Saga",
+        3,
+        "I \u2014 Scry 1.\nII \u2014 Artifact spells you cast this turn cost "
+        "{1} less to cast.",
+        "",
+    ),
+    (
+        "Goblin Maskmaker",
+        "Creature \u2014 Goblin Citizen",
+        2,
+        "Whenever this creature attacks, face-down spells you cast this turn "
+        "cost {1} less to cast.",
+        "makes spells cheaper",
+    ),
     # What each draw really costs. X cards for {X}{X}.
     (
         "Folio of Fancies",
@@ -3023,7 +3058,7 @@ NOTE_CASES = [
         "Each opponent may put a land card from their hand onto the "
         "battlefield. Then you may put up to two land cards from your hand "
         "onto the battlefield.",
-        "finds lands in a way the sims don't play",
+        "plays extra lands, which the sims don't",
     ),
     # A spell that lowers its own cost (Ghalta, Primal Hunger; Embercleave;
     # Avatar of Might, whose "if" comes first), not other spells' cost.

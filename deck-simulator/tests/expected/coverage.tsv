@@ -107,7 +107,7 @@ Arguel's Blood Fast // Temple of Aclazotz	engine	draws only for 2 mana each time
 Arid Archway	land tapped	land that makes 2 or more mana, played as 1 mana		C
 Arid Mesa	land fetch			WR
 Arixmethes, Slumbering Isle	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1	commander	
-Armor Wars	draw3	makes spells cheaper, played as card draw only			how many it counts ("a card for each artifact you control")
+Armor Wars	draw3				how many it counts ("a card for each artifact you control")
 Arni Slays the Troll	spell	makes mana in a way the sims don't play, played as a plain spell		
 Artist's Talent	spell	makes spells cheaper, but only at level 2, played as a plain spell		
 Ascent of the Worthy	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
@@ -193,7 +193,7 @@ Blooming Marsh	land			BG
 Bloomvine Regent // Claim Territory	cultivate			
 Blue, Loyal Raptor	spell		commander partner with Owen Grady, Raptor Trainer	
 Boggart Trawler // Boggart Bog	land			B
-Bonny Pall, Clearcutter	engine	finds lands in a way the sims don't play, and costs 6, played as a 3-mana card that draws an extra card every turn	commander		combat
+Bonny Pall, Clearcutter	engine	plays extra lands, which the sims don't, and costs 6, played as a 3-mana card that draws an extra card every turn	commander		combat
 Bookwurm	value	costs 8, played as a 2-mana creature that draws a card		
 Boros Garrison	land tapped	land that makes 2 or more mana, played as 1 mana		WR
 Boseiju, Who Endures	land			G
@@ -478,7 +478,7 @@ Invasion of Pyrulea // Gargantuan Slabhorn	cantrip	costs 2 and draws only with l
 Invasion of Tolvada // The Broken Sky	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Invasion of Vryn // Overloaded Mage-Ring	draw2	costs 4, played as a 2-mana spell that draws two		
 Invasion of Zendikar // Awakened Skyclave	cultivate	costs 4, played as a 3-mana spell that finds two lands		
-Invasion of the Giants	cantrip	makes spells cheaper, and costs 2, played as a 1-mana spell that draws a card		
+Invasion of the Giants	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Iron Myr	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Irrigation Ditch	land tapped	land that makes 2 or more mana, played as 1 mana		WUG
 Ishgard, the Holy See // Faith & Grief	land tapped			W
@@ -538,7 +538,7 @@ Krav, the Unredeemed	engine	costs 5 and draws only for 1 mana each time, played 
 Krosan Verge	land tapped	land that finds another land for mana, played as a land that doesn't fetch		WG
 Kulrath Zealot	value	can be cycled for a land, and costs 6, played as a 2-mana creature that draws a card		
 Kydele, Chosen of Kruphix	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1	commander partner	
-Kynaios and Tiro of Meletis	engine	finds lands in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Kynaios and Tiro of Meletis	engine	plays extra lands, which the sims don't, and costs 4, played as a 3-mana card that draws an extra card every turn	commander	
 Kyren Toy	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
 Lair of the Hydra	land			G
 Lake of the Dead	land	land that makes 2 or more mana, played as 1 mana		B
@@ -562,7 +562,7 @@ Lore Weaver	engine	costs 4 and draws only for 7 mana each time, played as a 3-ma
 Lorehold Archivist // Restore Relic	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Lorehold Campus	land tapped			WR
 Lotus Field	land tapped	land that makes 2 or more mana, played as 1 mana		WUBRG
-Lt. Arex, Ever-Adapting	value	finds lands in a way the sims don't play, and costs 7 and draws three, played as a 2-mana creature that draws a card	commander	
+Lt. Arex, Ever-Adapting	value	plays extra lands, which the sims don't, and costs 7 and draws three, played as a 2-mana creature that draws a card	commander	
 Lórien Revealed	draw3	can be cycled for a land, and costs 5, played as a 4-mana spell that draws three		
 Madame Vastra	engine	costs 4 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander partner with Jenny Flint		your creatures dying
 Madblind Mountain	land tapped			R

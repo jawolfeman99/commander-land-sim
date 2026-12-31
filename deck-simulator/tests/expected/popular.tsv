@@ -2379,7 +2379,7 @@ Woodland Cemetery	land			BG
 Woodland Chasm	land tapped			BG
 Woodland Stream	land tapped			UG
 World Shaper	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
-Worldsoul's Rage	spell	finds lands in a way the sims don't play, played as a plain spell		
+Worldsoul's Rage	spell	plays extra lands, which the sims don't, played as a plain spell		
 Worn Powerstone	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Xander's Lounge	land tapped			UBR
 Xenagos, God of Revels	spell		commander	

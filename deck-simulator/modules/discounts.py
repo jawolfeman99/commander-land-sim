@@ -70,6 +70,24 @@ GIVES_DISCOUNT = re.compile(
 )
 
 
+# What happens once: a Saga's chapter, or as a card enters or leaves.
+_ONCE = re.compile(r"^(?:[iv, ]+ \u2014|when )")
+
+
+def _for_one_turn(ability: str) -> bool:
+    """Tells whether an ability's discount is small, and for one turn only.
+
+    Armor Wars' "II \u2014 Artifact spells you cast this turn cost {1} less".
+    Goblin Maskmaker's comes each time it attacks, and Mutated Cultist's "for
+    each counter removed this way" can be a lot.
+    """
+    return bool(
+        _ONCE.search(ability)
+        and "this turn cost" in ability
+        and "for each" not in ability
+    )
+
+
 def makes_cheaper(text: str) -> bool:
     """Says whether a card's text makes other spells cost less.
 
@@ -81,7 +99,9 @@ def makes_cheaper(text: str) -> bool:
     """
     return bool(GIVES_DISCOUNT.search(text)) or any(
         COST_REDUCER.search(sentence)
-        for sentence in cardtext.sentences(text)
+        for ability in cardtext.abilities(text)
+        if not _for_one_turn(ability)
+        for sentence in cardtext.sentences(ability)
         if not OWN_COST.search(sentence)
     )
 
