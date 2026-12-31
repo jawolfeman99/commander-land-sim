@@ -329,6 +329,24 @@ CARD_CASES = [
         "battlefield tapped and the rest into your graveyard.",
         "engine",
     ),
+    # A creature's power in cards is more than the one you discard, unless you
+    # discard as many.
+    (
+        "Tom, Bert, and William",
+        "Legendary Creature \u2014 Troll",
+        5,
+        "{1}, Sacrifice another creature: Draw cards equal to the sacrificed "
+        "creature's power, then discard a card.",
+        "engine",
+    ),
+    (
+        "Ancient Excavation",
+        "Instant",
+        4,
+        "Draw cards equal to the number of cards in your hand, then discard a "
+        "card for each card drawn this way.",
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

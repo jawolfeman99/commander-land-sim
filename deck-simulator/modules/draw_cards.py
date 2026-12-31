@@ -616,8 +616,12 @@ def draw_text(text: str) -> str:
         text,
     )
     # April, Reporter of the Weird draws two for her power, and discards one.
+    # Tom, Bert, and William draw a creature's power.
     text = re.sub(
-        r"\b(draw that many cards), then discard a card\b", r"\1", text
+        r"\b(draw (?:that many cards|cards equal to [^.\n]*)), then discard a "
+        r"card\b(?! for each)",
+        r"\1",
+        text,
     )
     # Putting cards back is the same: Brainstorm's "draw three cards, then put
     # two cards from your hand on top of your library" nets one, Aminatou's

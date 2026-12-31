@@ -129,7 +129,7 @@ Bitter Chill	mentions card draw	It draws only once it dies or leaves play, and n
 Blade-Blizzard Kitsune	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Bladehold War-Whip	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Blatant Thievery	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
-Blex, Vexing Pest // Search for Blex	mentions a card put into your hand	Only its other side does it, and the sims play the side you cast.
+Blex, Vexing Pest // Search for Blex	mentions card draw; mentions a card put into your hand	Only its other side does it, and the sims play the side you cast. As a commander, its report says so.
 Blindblast	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Blinding Spray	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Blink	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
@@ -228,6 +228,7 @@ Chasm Skulker	mentions card draw	It watches for cards drawn; it doesn't draw any
 Chief Miles O'Brien	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Chief Montgomery Scott	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Chill of the Grave	mentions card draw; mentions free or cheaper spells	Its one card only replaces itself; it's played for the rest of what it does.
+Choco, Seeker of Paradise	counts as drawing every turn, not tagged	It may put one of the top cards into your hand each time Birds attack.
 Chromatic Sphere	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Chromatic Star	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Circling Vultures	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
@@ -270,6 +271,7 @@ Construct a Cosmic Cube	mentions card draw	It watches for cards drawn; it doesn'
 Contradict	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Convergence of Dominion	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Cool Fluffy Loxodon	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Copper Gnomes	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Copycrook	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Corpse Augur	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Courageous Resolve	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -388,7 +390,6 @@ Ecstatic Awakener // Awoken Demon	mentions card draw	Its ability works once, not
 Ecstatic Electromancer	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Edge Rover	tagged: ramp	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Eidolon of Philosophy	mentions card draw	It draws once, by giving itself up, not each turn.
-Eivor, Wolf-Kissed	mentions a land put into play; tagged: ramp	It puts a land into play only for lands milled when it attacks, which is up to luck.
 Eject	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Elder Druid	tagged: ramp	It untaps one permanent for a card, 4 mana or a tapped creature each time.
 Eldrazi Ravager	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
@@ -985,7 +986,6 @@ Nessian Boar	mentions card draw	Someone else draws the card, not you.
 Nesting Wurm	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
 Netherborn Altar	mentions a card put into your hand	It gets your commander back, not another card.
 New Way Forward	mentions card draw	It draws only for what happens that one turn, not each turn.
-Neyam Shai Murad	tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
 Nezumi Freewheeler // Hideous Fleshwheeler	tagged: ramp	Only its other side does it, and the sims play the side you cast.
 Nezumi Prowler	tagged: puts cards into play	Ninjutsu puts only itself into play, in place of an attacker, and you pay for it.
 Niambi, Esteemed Speaker	mentions card draw; tagged: draws again and again	It draws only when a particular card is discarded for it, so it's no steady card draw.
@@ -1175,7 +1175,6 @@ Recover	mentions card draw	Its one card only replaces itself; it's played for th
 Red Alert!	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Red Ghost, Intangible Genius	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Red Herring	mentions card draw	It draws once, by giving itself up, not each turn.
-Redemption Choir	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Refresh	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Refute	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Reg Barclay, Fidgety Fantasist	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -1311,6 +1310,7 @@ Sheoldred, the Apocalypse	mentions card draw	It watches for cards drawn; it does
 Shepherd of the Clouds	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Shepherd of the Cosmos	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Shielding Plax	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Shifty Doppelganger	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (notes.plays_free_cards).
 Shipwreck Looter	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Shipwreck Sifters	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Shire Scarecrow	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1400,7 +1400,6 @@ Split the Spoils	mentions a card put into your hand	It takes a card back from yo
 Spoils of the Hunt	mentions Treasure	It uses Treasure, or has counters named for it, but makes you none.
 Spore Crawler	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Squadron Hawk	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
-Squall, SeeD Mercenary	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Squee's Revenge	mentions card draw	You get its cards only by guessing right, or by playing a card with the same name.
 Stadium Tidalmage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Stall for Time	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
@@ -1435,7 +1434,6 @@ Sultai Charm	mentions card draw	It draws two and discards one, as one choice of 
 Sultai Devotee	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Summit Sentinel	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Summon: Leviathan	mentions card draw; tagged: draws again and again	It draws only for what happens that one turn, not each turn.
-Sun Titan	tagged: ramp	It can bring back a land, but it's played for any small permanent.
 Sunbeam Spellbomb	mentions card draw	It draws once, by giving itself up, not each turn.
 Sunforger	mentions free or cheaper spells	It finds one instant for each {R}{W} and unattaching: a cost each time, not a free card.
 Sungrass Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
@@ -1556,7 +1554,6 @@ Tolarian Geyser	mentions card draw	Its one card only replaces itself; it's playe
 Tolarian Kraken	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Tolarian Winds	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tom Paris, Risk-Taker	mentions card draw	It watches for cards drawn; it doesn't draw any.
-Tom, Bert, and William	mentions card draw; tagged: draws again and again	It takes another creature each time, and the sims have none to spare.
 Tomebound Lich	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Tomorrow, Azami's Familiar	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Toothy, Imaginary Friend	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
