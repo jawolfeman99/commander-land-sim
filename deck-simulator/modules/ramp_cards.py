@@ -165,13 +165,22 @@ def _saves_mana(ability: str, text: str) -> bool:
     )
 
 
+# Mana for few things: only Elementals (Flamebraider), only costs with {X}
+# (Rosheen Meanderer), only artifacts (Hydraulic Helper), or nothing in your
+# hand (Heartwood Crafter).
+_FOR_FEW_THINGS = re.compile(
+    r"spend this mana only "
+    r"(?!to cast (?:a )?creature spells?\b(?! with no abilities))"
+    r"|can't be spent to cast (?:spells from your hand|a nonartifact spell)"
+)
+
+
 def lasting_mana(text: str) -> bool:
     """Tells whether a {T} mana ability can be used every turn on most spells.
 
     Not when it sacrifices something (Generator Servant, Orcish Lumberjack: a
     one-shot burst; Mana Vault, which doesn't untap), or makes mana for few
-    things (Flamebraider: Elementals only; Heartwood Crafter: not from your
-    hand; Rosheen Meanderer: only costs with {X}). Creature-only mana
+    things (Flamebraider: Elementals only). Creature-only mana
     (Somberwald Sage) still counts: most of a deck's spells can use it. Not
     Jasmine Boreal of the Seven's, for creatures with no abilities.
     """
@@ -191,12 +200,7 @@ def lasting_mana(text: str) -> bool:
             continue
         if "doesn't untap during your untap step" in text:
             continue  # Mana Vault, Grim Monolith: one burst
-        if re.search(
-            r"spend this mana only "
-            r"(?!to cast (?:a )?creature spells?\b(?! with no abilities))|"
-            r"can't be spent to cast spells from your hand",
-            ability,
-        ):
+        if _FOR_FEW_THINGS.search(ability):
             continue
         return True
     return False
@@ -212,6 +216,12 @@ DORK_COST = 2
 
 
 RAMP_COST = 4
+
+
+# Your hand gets the land, unless something happened first (Caravan Vigil).
+_INTO_PLAY_INSTEAD = re.compile(
+    r"\bonto the battlefield instead of putting it into your hand if\b"
+)
 
 
 def sort_ramp(
@@ -268,6 +278,7 @@ def sort_ramp(
         and "onto the battlefield" in text
         and mana_value <= RAMP_COST
         and lands_searched(text) > lands_sacrificed(text)
+        and not _INTO_PLAY_INSTEAD.search(text)
         and not re.search(r"return [^.]*lands? you control", text)
     ):
         # Lands gained, not found: Harrow sacrifices one of its two.
@@ -305,7 +316,9 @@ def sort_ramp(
             or re.match(r"sacrifice this[^:]*:", ability)
         )
     ]
-    if is_permanent and mana_value <= RAMP_COST and fetching:
+    # The Naked Time sacrifices a land in its last chapter.
+    kept = not re.search(r"^[iv]+ \u2014 sacrifice a land\b", text, re.M)
+    if is_permanent and mana_value <= RAMP_COST and fetching and kept:
         if lands_searched(fetching[0]) - lands_sacrificed(fetching[0]) >= 2:
             return dict(
                 result,
@@ -348,6 +361,16 @@ SPENDS_COUNTERS = re.compile(
 )
 
 
+# What else you give up for a mana ability, more than you can each turn:
+# Conversion Apparatus's "{T}, Pay {E}{E}{E}", Thornvault Forager's "{T},
+# Forage", Oasis Ritualist's "{T}, Exert this creature", Bog Witch's "{T},
+# Discard a card".
+GIVES_UP = re.compile(
+    r"^[^:]*\{t\}, (pay \{e\}(?:\{e\})+|forage|exert this creature"
+    r"|collect evidence \w+|discard a card):"
+)
+
+
 def mana_needs(line: str) -> str:
     """Returns what a mana ability needs first, or "" if nothing.
 
@@ -361,6 +384,9 @@ def mana_needs(line: str) -> str:
         return "if you " + re.sub(r"\bx\b", "X", taps[1])
     if among := COLOR_AMONG.search(line):
         return "if you control " + among[1].replace(" and ", " or ")
+    if gives_up := GIVES_UP.search(line):
+        energy = gives_up[1].count("{e}")
+        return "if you " + (f"pay {energy} energy" if energy else gives_up[1])
     if spends := SPENDS_COUNTERS.search(line):
         return f"with {spends[1]}"
     needs = [
@@ -422,25 +448,44 @@ class TapMana(NamedTuple):
     """The mana a card's {T} abilities make.
 
     Attributes:
-        most: The most from one "{T}: Add" ability with no mana in its cost.
+        most: The most from one "{T}: Add" ability, less the mana in its cost.
         needs: What that one needs first (see mana_needs), or "".
         grows: Whether any "{T}: Add" ability adds "for each" something.
+        for_few: The most from one that's only for few things (Eldrazi
+            Temple's {C}{C} for Eldrazi), or 0.
     """
 
     most: int
     needs: str
     grows: bool
+    for_few: int
+
+
+# Market Festival's "Whenever enchanted land is tapped for mana, its controller
+# adds an additional two mana in any combination of colors".
+_AURA_ADDS = re.compile(
+    r"\benchanted \w+ is tapped for mana, [^.\n]*"
+    r"\badds? an additional ([^.\n]*)"
+)
 
 
 def tap_mana(text: str) -> TapMana:
-    """Reads how much mana a card's {T} abilities make.
+    """Reads how much mana a card's {T} abilities make, or a land's Aura adds.
 
-    A filter land's "{1}, {T}: Add {W}{U}" nets 1 mana, like any land, so it
-    doesn't count.
+    A filter land's "{1}, {T}: Add {W}{U}" nets 1 mana, like any land, and
+    Knotvine Mystic's "{1}, {T}: Add {R}{G}{W}" nets 2. Mana for few things
+    (Elfhame Druid's {G}{G}, only for kicked spells) is counted apart.
     """
-    most, needs, grows = 0, "", False
+    most, needs, grows, for_few = 0, "", False, 0
     for line in text.split("\n"):
         cost, colon, effect = line.partition(":")
+        made = cardtext.mana_made(effect) - mana_in(cost)
+        if _FOR_FEW_THINGS.search(line):
+            for_few = max(for_few, made if "{t}" in cost else 0)
+            continue
+        if added := _AURA_ADDS.search(line):
+            most = max(most, cardtext.mana_made(f"add {added[1]}"))
+            grows = grows or "for each" in added[1]
         if not colon or "{t}" not in cost:
             continue
         # Any mana symbol, hybrid too: Flooded Grove's "{G/U}, {T}: Add {G}{G}"
@@ -458,13 +503,15 @@ def tap_mana(text: str) -> TapMana:
             re.search(
                 r"\badd [^.]*\b(?:for each|equal to|where x is)\b", effect
             )
-            or re.search(r"\btap x\b[^:]*:[^.]*\badd x\b", line)
+            # And Haruspex's "Remove X +1/+1 counters from this creature".
+            or re.search(r"\b(?:tap|remove) x\b[^:]*:[^.]*\badd x\b", line)
         )
         if not is_filter:
             grows = grows or bool(
                 re.search(r"\bfor each color among [^.]*, add\b", effect)
             )
-            made, first = cardtext.mana_made(effect), mana_needs(line)
+        if "{x}" not in cost:
+            first = mana_needs(line)
             if made > most or (made == most and not first):
                 most, needs = made, first
-    return TapMana(most, needs, grows)
+    return TapMana(most, needs, grows, for_few)

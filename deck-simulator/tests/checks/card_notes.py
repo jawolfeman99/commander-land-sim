@@ -33,6 +33,66 @@ NOTE_CASES = [
         "cast a spell from among cards exiled with this enchantment.",
         "can play other players' cards, which the sims don't play",
     ),
+    # The mana it adds each turn, for any spell: not its bigger mana for few
+    # things, nor what it takes to make it.
+    (
+        "Elfhame Druid",
+        "Creature \u2014 Elf Druid",
+        2,
+        "{T}: Add {G}.\n{T}: Add {G}{G}. Spend this mana only to cast kicked "
+        "spells.",
+        "costs 2 and adds 1, played as",
+    ),
+    (
+        "Knotvine Mystic",
+        "Creature \u2014 Elf Druid",
+        3,
+        "{1}, {T}: Add {R}{G}{W}.",
+        "costs 3 and adds 2, played as",
+    ),
+    (
+        "Conversion Apparatus",
+        "Artifact",
+        3,
+        "{T}: Add {C}.\n{3}, {T}: You get {E}{E}{E}.\n{T}, Pay {E}{E}{E}: Add "
+        "three mana in any combination of colors.",
+        "costs 3 and adds 3, but only if you pay 3 energy, played as",
+    ),
+    (
+        "Haruspex",
+        "Creature \u2014 Tyranid",
+        4,
+        "Whenever another creature dies, put a +1/+1 counter on this "
+        "creature.\n{T}, Remove X +1/+1 counters from this creature: Add X "
+        "mana of any one color.",
+        "makes more mana as the game goes on",
+    ),
+    # Eldrazi Temple's bigger mana still says so: a deck can be built for it.
+    (
+        "Eldrazi Temple",
+        "Land",
+        0,
+        "{T}: Add {C}.\n{T}: Add {C}{C}. Spend this mana only to cast "
+        "colorless Eldrazi spells or activate abilities of colorless Eldrazi.",
+        "land that makes 2 or more mana",
+    ),
+    # Auras on a land, by what they add.
+    (
+        "Market Festival",
+        "Enchantment \u2014 Aura",
+        4,
+        "Enchant land\nWhenever enchanted land is tapped for mana, its "
+        "controller adds an additional two mana in any combination of colors.",
+        "costs 4 and adds 2, played as",
+    ),
+    (
+        "Elvish Guidance",
+        "Enchantment \u2014 Aura",
+        3,
+        "Enchant land\nWhenever enchanted land is tapped for mana, its "
+        "controller adds an additional {G} for each Elf on the battlefield.",
+        "makes more mana as the game goes on",
+    ),
     # A Clue has a price, and what it takes to get one still counts.
     (
         "Funnel-Web Recluse",

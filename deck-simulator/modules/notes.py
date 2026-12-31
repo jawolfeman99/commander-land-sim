@@ -510,7 +510,7 @@ def _land_note(card: Card) -> Note:
             "1 mana from the start",
             too_cheap=True,
         )
-    if mana.most >= 2:
+    if max(mana.most, mana.for_few) >= 2:
         return Note("land that makes 2 or more mana", "1 mana")
     if COSTS_A_LAND.search(text):
         return Note(

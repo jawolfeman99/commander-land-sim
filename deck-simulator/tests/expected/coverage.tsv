@@ -149,7 +149,7 @@ Bard Class	spell	makes spells cheaper, but only at level 2, played as a plain sp
 Barkchannel Pathway // Tidechannel Pathway	land			UG
 Barren Moor	land tapped			B
 Barricade Breaker	spell	can cost less than its mana value (improvise), which the sims don't play, played as a plain spell		
-Battery Bearer	rock	costs 4 and adds 1, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
+Battery Bearer	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn			you cast an artifact spell with mana value 6 or greater
 Battle Angels of Tyr	engine	makes Treasure, and costs 4, played as a 3-mana card that draws an extra card every turn			combat
 Battlefield Forge	land			WR
 Baylen, the Haymaker	engine	makes mana in a way the sims don't play, played as card draw only	commander	
@@ -264,7 +264,7 @@ Connive // Concoct	spell	brings cards back from the graveyard, which the sims do
 Constable Odo	value	costs 5 and draws only for 2 mana more, played as a 2-mana creature that draws a card	commander	
 Contaminant Grafter	engine	plays extra lands, which the sims don't, but only if an opponent has three or more poison counters, and costs 5, played as a 3-mana card that draws an extra card every turn			your opponents
 Contaminated Landscape	land tapped fetch			WUB
-Conversion Apparatus	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
+Conversion Apparatus	rock	costs 3 and adds 3, but only if you pay 3 energy, played as a 2-mana rock that adds 1		
 Coral Atoll	land tapped	land that makes 2 or more mana, played as 1 mana		U
 Count Nefaria	spell	can cost less than its mana value, but only if you've sacrificed a permanent this turn, which the sims don't play, played as a plain spell	commander	
 Coveted Jewel	draw3	makes mana in a way the sims don't play, and costs 6, played as a 4-mana spell that draws three		
@@ -282,7 +282,7 @@ Darigaaz's Caldera	land	land that takes one of your lands back as it enters, pla
 Darkbore Pathway // Slitherbore Pathway	land			BG
 Darkmoss Bridge	land tapped			BG
 Darkwater Catacombs	land	land that makes mana, but only with mana from another card, played as 1 mana from the start		UB
-Dawn's Reflection	dork	costs 4 and adds 1, played as a 1-mana creature that adds 1		
+Dawn's Reflection	dork	costs 4 and adds 2, played as a 1-mana creature that adds 1		
 Dawnhart Rejuvenator	rock	costs 4 and adds 1, played as a 2-mana rock that adds 1		
 Dazzling Theater // Prop Room	spell	makes spells cheaper, played as a plain spell		
 Death Begets Life	draw3	costs 8, played as a 4-mana spell that draws three			how many it counts ("a card for each permanent destroyed this way")
@@ -313,7 +313,7 @@ Earth, Sector 001	land tapped			UG
 Ebon Stronghold	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight	spell	makes spells cheaper, played as a plain spell	commander	
 Elder Pine of Jukai	spell	may find you land cards, which the sims don't play, played as a plain spell		
-Elfhame Druid	dork	costs 2 and adds 2, played as a 1-mana creature that adds 1		
+Elfhame Druid	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Elite Interceptor // Rejoinder	cantrip			
 Ellie, Brick Master	spell		commander partner group survivors	
 Elmar, Ulvenwald Informant	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander partner group friends forever		doing something twice in a turn
@@ -352,7 +352,7 @@ Federation Outpost	land			W
 Fertile Ground	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Fetid Heath	land			WB
 Fiery Gambit	spell	sometimes (by luck) makes mana by untapping lands, played as a plain spell		
-Fire Nation Palace	land			R
+Fire Nation Palace	land	land that makes 2 or more mana, played as 1 mana		R
 Fire-Lit Thicket	land			RG
 First Family	draw3				how many it counts ("X cards and gain X life, where X is the number of colors among permanents you control and spells you've cast this turn")
 Fisher's Talent	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
@@ -527,7 +527,7 @@ King Macar, the Gold-Cursed	spell	makes Gold tokens for mana, played as a plain 
 Kirol, History Buff // Pack a Punch	spell		commander	
 Kirri, Talented Sprout	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Kjeldoran Outpost	land	land that takes one of your lands back as it enters, played as a land of its own		W
-Knotvine Mystic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Knotvine Mystic	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
 Kodama of the East Tree	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander partner	
 Kolvori, God of Kinship // The Ringhart Crest	rock		commander	
 Konstrari Annex	land			RG
@@ -636,7 +636,7 @@ Norman Osborn // Green Goblin	spell	makes spells cheaper, played as a plain spel
 Nylea, Keen-Eyed	engine	makes spells cheaper, and costs 4 and draws only for 3 mana each time, played as a 3-mana card that draws an extra card every turn	commander		luck
 Nyssa of Traken	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor's companion		combat
 Oakhollow Village	land			G
-Oasis Ritualist	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
+Oasis Ritualist	rock	costs 4 and adds 2, but only if you exert this creature, played as a 2-mana rock that adds 1		
 Oath of Eorl	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Ob Nixilis Reignited	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
 Oboro, Palace in the Clouds	land			U
@@ -838,7 +838,7 @@ The Fugitive Doctor	value	can play cards from your graveyard, which the sims don
 The Inner Light	spell	makes Treasure, played as a plain spell		
 The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only			how many it counts ("X cards and you lose X life, where X is the greatest mana value among cards exiled this way")
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		
-The Naked Time	growth			
+The Naked Time	spell	finds lands in a way the sims don't play, played as a plain spell		
 The Pride of Hull Clade	engine	costs up to 11, played as a 3-mana card that draws an extra card every turn	commander		combat
 The Second Doctor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor	
 The Seventh Doctor	engine	can get cards into play for free, which the sims don't play, and costs 5 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander doctor		combat

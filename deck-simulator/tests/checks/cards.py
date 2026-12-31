@@ -444,6 +444,35 @@ CARD_CASES = [
         "Then if it wasn't kicked, discard three cards.",
         "spell",
     ),
+    # Mana for artifact spells only (Hydraulic Helper).
+    (
+        "Hydraulic Helper",
+        "Artifact Creature \u2014 Robot",
+        2,
+        "Defender\n{T}: Add {U}. This mana can't be spent to cast a "
+        "nonartifact spell.",
+        "spell",
+    ),
+    # Lands you don't keep, or get in your hand unless a creature died.
+    (
+        "The Naked Time",
+        "Enchantment \u2014 Saga",
+        2,
+        "I \u2014 Search your library for a basic Mountain card, put it onto "
+        "the battlefield tapped, then shuffle.\nII \u2014 Scry 1.\n"
+        "III \u2014 Sacrifice a land.",
+        "spell",
+    ),
+    (
+        "Caravan Vigil",
+        "Sorcery",
+        1,
+        "Search your library for a basic land card, reveal it, put it into "
+        "your hand, then shuffle.\nMorbid \u2014 You may put that card onto "
+        "the battlefield instead of putting it into your hand if a creature "
+        "died this turn.",
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

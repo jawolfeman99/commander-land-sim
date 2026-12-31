@@ -104,6 +104,7 @@ big_mana_eldrazi	Ugin, the Spirit Dragon	can get cards into play for free, and d
 big_mana_eldrazi	Urza's Saga	can get cards into play for free, which the sims don't play, played as a plain land
 big_mana_eldrazi	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 bumble_arena_about	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
+bumble_arena_about	Castle Garenbrig	land that makes 2 or more mana, played as 1 mana
 bumble_arena_about	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
 bumble_arena_about	Hadana's Climb	can turn into a land, which the sims don't play, played as a plain spell
 bumble_arena_about	Herd Heirloom	can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1
@@ -114,6 +115,7 @@ bumble_arena_about	Yuna, Grand Summoner	costs 4 and adds 1, played as a 2-mana r
 bumble_moxfield_first_line	Alisaie Leveilleur	makes spells cheaper, played as a plain spell
 bumble_moxfield_first_line	Alphinaud Leveilleur	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
+bumble_moxfield_first_line	Castle Garenbrig	land that makes 2 or more mana, played as 1 mana
 bumble_moxfield_first_line	Devoted Druid	costs 2 and adds 1, played as a 1-mana creature that adds 1
 bumble_moxfield_first_line	Fathom Mage	costs 4, played as a 3-mana card that draws an extra card every turn
 bumble_moxfield_first_line	Gyre Sage	makes more mana as the game goes on, played as a 1-mana creature that adds 1
@@ -368,6 +370,7 @@ lands_arixmethes	Urza's Saga	can get cards into play for free, which the sims do
 lutri_commander	Niv-Mizzet, Parun	costs 6, played as a 3-mana card that draws an extra card every turn
 maular_rulebreaker	Apex Devastator	can get cards into play for free, which the sims don't play, played as a plain spell
 maular_rulebreaker	Atraxa, Grand Unifier	may find you a card of each type, which the sims don't play, played as a plain spell
+maular_rulebreaker	Castle Garenbrig	land that makes 2 or more mana, played as 1 mana
 maular_rulebreaker	Cavern-Hoard Dragon	makes Treasure, and can cost less than its mana value, played as a plain spell
 maular_rulebreaker	Dryad of the Ilysian Grove	plays extra lands, which the sims don't, played as a plain spell
 maular_rulebreaker	Earth's Mightiest Heroes	can get cards into play for free, which the sims don't play, played as a plain spell
@@ -524,6 +527,7 @@ rulebreaker_whtz_250	Wayfarer's Bauble	finds lands in a way the sims don't play,
 rulebreaker_whtz_250	Windfall	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 rulebreaker_whtz_250	Worn Powerstone	costs 3 and adds 2, played as a 2-mana rock that adds 1
 selvala_parley	Beast Whisperer	costs 4, played as a 3-mana card that draws an extra card every turn
+selvala_parley	Castle Garenbrig	land that makes 2 or more mana, played as 1 mana
 selvala_parley	Collective Voyage	finds lands in a way the sims don't play, played as a plain spell
 selvala_parley	Elvish Archdruid	makes more mana as the game goes on, played as a 2-mana rock that adds 1
 selvala_parley	Gaea's Cradle	land that makes more mana as the game goes on, played as 1 mana
@@ -576,6 +580,7 @@ tovolar_flavor_name	Avengers Monitoring Station	makes spells cheaper, played as 
 tovolar_flavor_name	Bear Umbra	makes mana by untapping lands, played as a plain spell
 tovolar_flavor_name	Blasphemous Act	can cost less than its mana value, which the sims don't play, played as a plain spell
 tovolar_flavor_name	Bloom Tender	makes more mana as the game goes on, played as a 1-mana creature that adds 1
+tovolar_flavor_name	Castle Garenbrig	land that makes 2 or more mana, played as 1 mana
 tovolar_flavor_name	Cemetery Prowler	makes spells cheaper, played as a plain spell
 tovolar_flavor_name	Druids' Repository	makes mana in a way the sims don't play, played as a plain spell
 tovolar_flavor_name	Duskwatch Recruiter	may find you a creature card, which the sims don't play, played as a plain spell

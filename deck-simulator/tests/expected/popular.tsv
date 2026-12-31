@@ -295,7 +295,7 @@ Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, playe
 Castle Ardenvale	land			W
 Castle Doom	land			WUBRG
 Castle Embereth	land			R
-Castle Garenbrig	land			G
+Castle Garenbrig	land	land that makes 2 or more mana, played as 1 mana		G
 Castle Locthwain	land			B
 Castle Sengir	land			UBR
 Castle Vantress	land			U
@@ -378,7 +378,7 @@ Contaminated Aquifer	land tapped			UB
 Contaminated Landscape	land tapped fetch			WUB
 Contested Cliffs	land			C
 Contested War Zone	land			C
-Conversion Apparatus	rock	costs 3 and adds 3, played as a 2-mana rock that adds 1		
+Conversion Apparatus	rock	costs 3 and adds 3, but only if you pay 3 energy, played as a 2-mana rock that adds 1		
 Copperline Gorge	land			RG
 Coral Atoll	land tapped	land that makes 2 or more mana, played as 1 mana		U
 Cori Mountain Monastery	land			R
@@ -406,7 +406,7 @@ Crumbling Vestige	land tapped			WUBRG
 Crypt Ghast	spell	makes mana in a way the sims don't play, played as a plain spell		
 Crypt of Agadeem	land tapped	land that makes more mana as the game goes on, played as 1 mana		B
 Crypt of the Eternals	land			UBR
-Cryptex	rock			
+Cryptex	rock	costs 2 and adds 1, but only if you collect evidence 3, played as a 2-mana rock that adds 1		
 Cryptic Caves	land			C
 Cryptic Spires	land tapped			WUBRG
 Cryptolith Rite	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -562,7 +562,7 @@ Electro, Assaulting Battery	spell	makes mana in a way the sims don't play, playe
 Electrodominance	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Elegant Parlor	land tapped			WR
 Elemental Bond	engine				a creature you control with power 3 or greater enters
-Elementalist's Palette	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
+Elementalist's Palette	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Elenda, the Dusk Rose	spell		commander	
 Elephant Graveyard	land			C
 Elesh Norn, Grand Cenobite	spell		commander	
@@ -673,7 +673,7 @@ Fighter Class	spell	finds you an Equipment card, which the sims don't play, play
 Finale of Revelation	draw3	makes mana by untapping lands, but only if X is 10 or more, and costs 5, played as a 4-mana spell that draws three		
 Firdoch Core	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Fire Diamond	rock			
-Fire Nation Palace	land			R
+Fire Nation Palace	land	land that makes 2 or more mana, played as 1 mana		R
 Fire-Lit Thicket	land			RG
 Firemind Vessel	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Firewild Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
@@ -1982,7 +1982,7 @@ Szarel, Genesis Shepherd	spell	gets lands back from your graveyard, which the si
 Séance Board	spell	makes mana in a way the sims don't play, played as a plain spell		
 TCRI Building	land tapped			UR
 Tablet of Compleation	rock	costs 2 and adds 1, but only if this artifact has two or more oil counters on it, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
-Tablet of Discovery	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
+Tablet of Discovery	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Taiga	land			RG
 Tainted Field	land			WB
 Tainted Isle	land			UB
