@@ -270,6 +270,41 @@ CARD_CASES = [
         "color.",
         "rock",
     ),
+    # Mana for few of your cards isn't ramp, however it says so: Rosheen
+    # Meanderer, Jasmine Boreal of the Seven, Karfell Harbinger. Mana for any
+    # creature is.
+    (
+        "Rosheen",
+        "Legendary Creature \u2014 Giant Shaman",
+        4,
+        "{T}: Add {C}{C}{C}{C}. Spend this mana only on costs that contain "
+        "{X}.",
+        "spell",
+    ),
+    (
+        "Jasmine",
+        "Legendary Creature \u2014 Human Druid",
+        3,
+        "{T}: Add {G}{W}. Spend this mana only to cast creature spells with no "
+        "abilities.",
+        "spell",
+    ),
+    (
+        "Karfell Harbinger",
+        "Creature \u2014 Zombie Wizard",
+        2,
+        "{T}: Add {U}. Spend this mana only to foretell a card from your hand "
+        "or cast an instant or sorcery spell.",
+        "spell",
+    ),
+    (
+        "Somberwald Sage",
+        "Creature \u2014 Human Druid",
+        3,
+        "{T}: Add three mana of any one color. Spend this mana only to cast "
+        "creature spells.",
+        "rock",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

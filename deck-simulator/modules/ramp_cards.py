@@ -169,10 +169,11 @@ def lasting_mana(text: str) -> bool:
     """Tells whether a {T} mana ability can be used every turn on most spells.
 
     Not when it sacrifices something (Generator Servant, Orcish Lumberjack: a
-    one-shot burst; Mana Vault, which doesn't untap), or makes mana for one
-    kind of spell (Flamebraider: Elementals only; Heartwood Crafter: not from
-    your hand). Creature-only mana (Somberwald Sage) still counts: most of a
-    deck's spells can use it.
+    one-shot burst; Mana Vault, which doesn't untap), or makes mana for few
+    things (Flamebraider: Elementals only; Heartwood Crafter: not from your
+    hand; Rosheen Meanderer: only costs with {X}). Creature-only mana
+    (Somberwald Sage) still counts: most of a deck's spells can use it. Not
+    Jasmine Boreal of the Seven's, for creatures with no abilities.
     """
     for ability in cardtext.abilities(text):
         if not cardtext.MANA_ABILITY.search(ability):
@@ -191,8 +192,8 @@ def lasting_mana(text: str) -> bool:
         if "doesn't untap during your untap step" in text:
             continue  # Mana Vault, Grim Monolith: one burst
         if re.search(
-            r"spend this mana only to "
-            r"(?:cast (?!(?:a )?creature spells?)|activate)|"
+            r"spend this mana only "
+            r"(?!to cast (?:a )?creature spells?\b(?! with no abilities))|"
             r"can't be spent to cast spells from your hand",
             ability,
         ):
