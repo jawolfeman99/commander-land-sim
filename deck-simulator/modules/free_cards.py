@@ -313,6 +313,9 @@ ALWAYS_FREE = re.compile(
     r"\bdiscover (?:x|\d+)\b|(?<!you )(?<!with )\bcascade\b"
     r"|\b(?:nonland card|card from your hand|exile (?:that card|the spell you "
     r"cast) with)\b[^\n]*\bgains? suspend\b"
+    # Nexus of Becoming: a token as good as the card, for the card alone.
+    r"|\bexile an? [^.\n]*\bcard from your hand\. if you do, create a token "
+    r"that's a copy of the exiled card\b"
     # Polymorph and Indomitable Creativity, on a small creature of your own.
     r"|\btarget (?:artifact|creature|permanent)s?\b"
     r"(?! an opponent| controlled by)[^\n]*"

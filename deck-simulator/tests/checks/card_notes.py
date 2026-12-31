@@ -3289,6 +3289,15 @@ PRICE_CASES = [
 # answer). notes.not_modeled then says so, for a card in the deck, and
 # abilities.commander_ability for a commander.
 FREE_CARD_CASES = [
+    # Nexus of Becoming: a token as good as the card in your hand.
+    (
+        "{6}",
+        "At the beginning of combat on your turn, draw a card. Then you may "
+        "exile an artifact or creature card from your hand. If you do, create "
+        "a token that's a copy of the exiled card, except it's a 3/3 Golem "
+        "artifact creature in addition to its other types.",
+        True,
+    ),
     # Polymorph turns your token into your best creature; Wild Magic Surge is
     # removal.
     (
