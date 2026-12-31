@@ -878,6 +878,18 @@ SIDE_CASES = [
         ("{T}: Add {G}.", "{1}{G}"),
         "adds 1 mana each turn after it's cast, but only as Back (2 mana)",
     ),
+    # Blex, Vexing Pest // Search for Blex.
+    (
+        ("Vigilance", "{2}{G}"),
+        (
+            "Look at the top five cards of your library. You may put any "
+            "number of them into your hand and the rest into your graveyard. "
+            "You lose 3 life for each card you put into your hand this way.",
+            "{2}{B}{B}",
+        ),
+        "draws cards, but only as Back (4 mana), which the sims don't play "
+        "(you'll run out of cards less often than they show)",
+    ),
     # Gandalf, Goblins' Bane // Flameshape said that he does nothing.
     (
         ("Vigilance", "{2}{R}"),
@@ -898,7 +910,7 @@ def _check_sides(results: support.Results) -> int:
         faces = [
             {
                 "type_line": "Sorcery"
-                if words.startswith("Draw")
+                if words.startswith(("Draw", "Look"))
                 else "Legendary Creature \u2014 Human",
                 "oracle_text": words,
                 "mana_cost": cost,
@@ -912,7 +924,7 @@ def _check_sides(results: support.Results) -> int:
             f"{front[0]} // {back[0]}",
         )
         card["layout"] = (
-            "adventure" if "Sorcery" in card["type_line"] else "modal_dfc"
+            "adventure" if back[0].startswith("Draw") else "modal_dfc"
         )
         card["mana_cost"] = front[1]
         card["faces"] = faces

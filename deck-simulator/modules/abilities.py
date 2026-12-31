@@ -293,6 +293,9 @@ def card_ability(
     kind = cardsort.classify_card(card)["kind"]
     name, text = card["name"], cardtext.text_of(card)
     free, unpaid = draw_needs.without_paid(card)
+    if kind == "spell":
+        # Blex, Vexing Pest draws nothing, but Search for Blex does.
+        kind = _other_draw(card) or kind
     only_as = _only_as(card, kind)
     if kind in ("engine", "value") and unpaid["kind"] not in (
         "engine",
@@ -435,6 +438,20 @@ def card_ability(
             )
         )
     return ability, found
+
+
+def _other_draw(card: Card) -> str:
+    """Returns the kind of a commander's side that draws once, or "".
+
+    A prepared spell has a note of its own (see notes.later_on).
+    """
+    if card.get("layout") == "prepare":
+        return ""
+    for half in cardtext.halves(card):
+        kind: str = cardsort.classify_card(half)["kind"]
+        if kind in cardsort.DRAW and kind not in ("engine", "value"):
+            return kind
+    return ""
 
 
 def _only_as(card: Card, kind: str) -> str:

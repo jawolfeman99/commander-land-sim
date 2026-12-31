@@ -466,6 +466,12 @@ SPELLED_OUT = [
         r"the rest into your hand\b",
         "draw x cards",
     ),
+    # Search for Blex: as many of the five as you like, for life.
+    (
+        rf"\blook at the top ({COUNT}) cards of your library\. you may put any "
+        r"number of them into your hand\b",
+        r"draw \1 cards",
+    ),
     # Memories Returning: you get three of five, one at a time.
     (
         r"\breveal the top five cards of your library\. put one of them into "
