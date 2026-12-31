@@ -487,6 +487,31 @@ COMMANDER_CASES = [
         {},
         "Odd Mana makes mana in a way the sims don't play",
     ),
+    # Only lands from there: said once, as lands. Kagha's cards are in the
+    # graveyard, though the library is where they were.
+    (
+        "Desert Shaper",
+        "You may play Desert lands from your graveyard.",
+        [],
+        {},
+        "Desert Shaper gets lands back from your graveyard",
+    ),
+    (
+        "Forest Force",
+        "You may play Forests from your graveyard.",
+        [],
+        {},
+        "Forest Force gets lands back from your graveyard",
+    ),
+    (
+        "Shadow Archdruid",
+        "Once during each of your turns, you may play a land or cast a "
+        "permanent spell from among cards in your graveyard that were put "
+        "there from your library this turn.",
+        [],
+        {},
+        "Shadow Archdruid gets cards back from your graveyard",
+    ),
     # The graveyard as a second hand (Muldrotha; Lier; Meren), but not a
     # commander that only comes back itself.
     (

@@ -103,8 +103,7 @@ def one_shot_mana(text: str, front_type: str) -> str:
 # to your hand (Life from the Loam) or played from there (Crucible of Worlds).
 LANDS_BACK = re.compile(
     r"\breturns? [^.]*\bland cards?\b[^.]*\bfrom (?:your|their) graveyard"
-    # Hazezon, Shaper of Sand plays only "Desert lands".
-    r"|\bplay (?:a land|(?:\w+ )?lands)(?: cards?)? from your graveyard"
+    rf"|\bplay {free_cards.ONLY_LANDS} from your graveyard"
 )
 
 

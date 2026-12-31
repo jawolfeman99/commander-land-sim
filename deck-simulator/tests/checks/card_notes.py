@@ -14,6 +14,16 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # They're in your graveyard, though your library is where they were.
+    (
+        "Kagha, Shadow Archdruid",
+        "Legendary Creature \u2014 Elf Druid",
+        4,
+        "Once during each of your turns, you may play a land or cast a "
+        "permanent spell from among cards in your graveyard that were put "
+        "there from your library this turn.",
+        "can play cards from your graveyard",
+    ),
     # Nonland permanents and artifacts are your mana rocks, not your lands, and
     # there's nothing to spend that mana on in an opponent's turn.
     (

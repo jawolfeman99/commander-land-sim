@@ -163,6 +163,14 @@ def sink_gets_cards(card: Card) -> bool:
     )
 
 
+# Lands and nothing else: "a land", "lands", "Desert lands" (Hazezon, Shaper of
+# Sand), "Forests" (Titania, Nature's Force).
+ONLY_LANDS = (
+    r"(?:a land|(?:\w+ )?lands|plains|islands|swamps|mountains|forests)"
+    r"(?: cards?)?"
+)
+
+
 # A commander that makes your graveyard a second hand: Muldrotha and Karador
 # cast from it, Lier gives its cards flashback, Meren takes cards back. Not a
 # card that brings back only itself, or that counts or watches for spells
@@ -170,7 +178,7 @@ def sink_gets_cards(card: Card) -> bool:
 # (extra_mana.LANDS_BACK).
 FROM_GRAVEYARD = re.compile(
     r"(?<!whenever you )\b(?:play|cast)\b"
-    r"(?! (?:this|it|him|her|them|from|lands from)\b)"
+    rf"(?! (?:this|it|him|her|them|from|{ONLY_LANDS} from)\b)"
     r"[^.]*\bfrom (?:among (?:the )?cards in )?your graveyard"
     rf"|{CASTS_AGAIN.pattern}"
     r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
