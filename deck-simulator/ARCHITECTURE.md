@@ -169,18 +169,18 @@ run as you go (`python tests/check.py report`, say).
 | The formats a list can be in | `deckfile.py` | `reader decks`, then `tests/fuzz.py` |
 | How cards are sorted | `land_cards.py`, `ramp_cards.py`, `draw_cards.py` | everything |
 | Extra mana for having certain cards (Urza's Tower), only if the deck has them | `within_reach` in `ramp_cards.py` | `limited` |
-| Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards unfed coverage` |
-| What a card does only later (max speed, a Class's levels) or on a condition its text states | `stages.py` | `cards coverage` |
-| What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `keywords cards second-prices coverage` |
+| Coin flips, dice and other luck: the ways a card can turn out | `luck.py` | `cards notes unfed coverage` |
+| What a card does only later (max speed, a Class's levels) or on a condition its text states | `stages.py` | `cards notes coverage` |
+| What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `keywords cards notes second-prices coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
 | What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
 | Which cards your commander's text works with ("Officers you control") | `commander_wants.py` | `commanders plan` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |
-| What the sims don't play: a card's note, put together from the modules below | `notes.py` | `cards decks` |
-| The mana a note names (rituals, Treasure, lands that make two), and the cards (played from exile, a new hand) | `extra_mana.py`, `extra_cards.py` | `cards decks` |
-| What costs less, or gets into play for free or from the graveyard | `discounts.py`, `free_cards.py` | `cards decks` |
-| Which card a card finds, and what it needs before it draws | `finds.py`, `draw_waits.py` | `cards decks` |
+| What the sims don't play: a card's note, put together from the modules below | `notes.py` | `notes decks` |
+| The mana a note names (rituals, Treasure, lands that make two), and the cards (played from exile, a new hand) | `extra_mana.py`, `extra_cards.py` | `notes decks` |
+| What costs less, or gets into play for free or from the graveyard | `discounts.py`, `free_cards.py` | `notes decks` |
+| Which card a card finds, and what it needs before it draws | `finds.py`, `draw_waits.py` | `notes decks` |
 | Commanders' abilities, and the ones that use up spare mana | `abilities.py`, `mana_sinks.py` | `commanders pairs decks` |
 | What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |
 | Who can lead a deck, the deck-building rules, how a broken one is worded | `commanders.py`, `deckbuilding.py`, `rule_check.py` | `pairings rules legal decks` |
@@ -205,10 +205,10 @@ from its saved numbers, in about a second and without playing a game. `report.tx
 
 **A card is sorted wrong.** `python analyze.py --explain "Card"` shows the text the rules read and which rule decided.
 Fix the rule, not the one card. Add the card to a test deck (or a made-up card to `CARD_CASES` in
-`tests/checks/cards.py`), run `every_card.py` before and after to see what else moved, and `check.py --update`. If a
-fix moves one of the popular cards, which were checked by hand, make sure the new sorting is right before you update. A
-card sorted a certain way on purpose goes in `tests/judgments.tsv` with the reason; if a fix moves one, `check.py`
-prints that reason, and the line changes only if the reason no longer holds.
+`tests/checks/cards.py`, or `NOTE_CASES` in `card_notes.py` for its note), run `every_card.py` before and after to see
+what else moved, and `check.py --update`. If a fix moves one of the popular cards, which were checked by hand, make sure
+the new sorting is right before you update. A card sorted a certain way on purpose goes in `tests/judgments.tsv` with
+the reason; if a fix moves one, `check.py` prints that reason, and the line changes only if the reason no longer holds.
 
 **Finding cards that are sorted wrong.** `python tests/misreads.py --unread` lists cards that look misread and that
 nobody has read yet; no deck is needed. For each, fix the rule, or write in `tests/misreads.tsv` why the sorter is
