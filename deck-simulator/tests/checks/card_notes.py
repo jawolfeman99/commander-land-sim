@@ -14,6 +14,30 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # However many more lands it lets you play.
+    (
+        "Summer Bloom",
+        "Sorcery",
+        2,
+        "You may play up to three additional lands this turn.",
+        "plays extra lands, which the sims don't",
+    ),
+    (
+        "Fastbond",
+        "Enchantment",
+        1,
+        "You may play any number of lands on each of your turns.",
+        "plays extra lands, which the sims don't",
+    ),
+    # Mana for someone else's turn, like Seedborn Muse's.
+    (
+        "Prophet of Kruphix",
+        "Creature \u2014 Human Wizard",
+        5,
+        "Untap all creatures and lands you control during each other player's "
+        "untap step.",
+        "",
+    ),
     # They're in your graveyard, though your library is where they were.
     (
         "Kagha, Shadow Archdruid",

@@ -233,9 +233,11 @@ def land_mana(text: str) -> str:
         r"|tapped)(?:, or |, | or | ))*"
         r"(?:permanents?|lands?|forests?|plains|islands?|swamps?|mountains?"
         r"|gates?)\b)"
-        # Early Harvest, Llanowar Druid, Awakening.
+        # Early Harvest, Llanowar Druid, Awakening. Not only in someone else's
+        # turn, when there's little to spend it on (Prophet of Kruphix).
         r"|\buntaps? all (?:[a-z]+ (?:and )?)*?"
         r"(?:lands|forests|plains|islands|swamps|mountains)\b"
+        r"(?![^.\n]*\bduring each other player's untap step\b)"
         # Turnabout.
         r"|\bchoose [^.\n]*\bland\b[^\n]*\buntap all tapped permanents of "
         r"that type\b",
@@ -247,7 +249,10 @@ def land_mana(text: str) -> str:
     # tokens (a basic land later, for {2}).
     if re.search(
         r"\bplay an additional land"
-        r"|\bplay (?:two|three|any number of) additional lands"
+        rf"|\bplay (?:up to )?(?!x\b){cardtext.COUNT} additional lands"
+        # Fastbond. Not X more, for the X you sacrificed (Nahiri's
+        # Lithoforming).
+        r"|\bplay any number of (?:additional )?lands"
         r"|put a (?:basic )?land card from your hand onto the battlefield",
         text,
     ):

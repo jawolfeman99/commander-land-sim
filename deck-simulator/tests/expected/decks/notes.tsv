@@ -33,6 +33,7 @@ banned_and_game_changers	Demonic Tutor	finds you a card, which the sims don't pl
 banned_and_game_changers	Dockside Extortionist	makes Treasure, played as a plain spell
 banned_and_game_changers	Emrakul, the Aeons Torn	gives you an extra turn, which the sims don't play, played as a plain spell
 banned_and_game_changers	Entomb	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell
+banned_and_game_changers	Fastbond	plays extra lands, which the sims don't, played as a plain spell
 banned_and_game_changers	Fierce Guardianship	can cost less than its mana value, but only if you control a commander, which the sims don't play, played as a plain spell
 banned_and_game_changers	Flash	can get cards into play for free, which the sims don't play, played as a plain spell
 banned_and_game_changers	Force of Will	can cost less than its mana value, which the sims don't play, played as a plain spell
@@ -66,7 +67,6 @@ banned_and_game_changers	Natural Order	can get cards into play for free, which t
 banned_and_game_changers	Opposition Agent	can play other players' cards, which the sims don't play, played as a plain spell
 banned_and_game_changers	Paradox Engine	makes mana by untapping your mana rocks, played as a plain spell
 banned_and_game_changers	Primeval Titan	finds lands in a way the sims don't play, played as a plain spell
-banned_and_game_changers	Prophet of Kruphix	makes mana by untapping lands, played as a plain spell
 banned_and_game_changers	Recurring Nightmare	brings cards back from the graveyard, which the sims don't play, played as a plain spell
 banned_and_game_changers	Rofellos, Llanowar Emissary	makes more mana as the game goes on, played as a 1-mana creature that adds 1
 banned_and_game_changers	Secrets of Paradise	makes mana in a way the sims don't play, played as a plain spell
