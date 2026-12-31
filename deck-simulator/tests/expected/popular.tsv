@@ -1926,7 +1926,7 @@ Strength of the Harvest // Haven of the Harvest	land tapped			WG
 Strike It Rich	spell	makes Treasure, played as a plain spell		
 Strip Mine	land			C
 Strixhaven Stadium	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Studious First-Year // Rampant Growth	growth			
+Studious First-Year // Rampant Growth	growth	costs 3, played as a 2-mana spell that finds a land		
 Study	land tapped			WU
 Study Hall	land			WUBRG
 Stump Stomp // Burnwillow Clearing	land tapped			RG
@@ -2082,7 +2082,7 @@ The Last Agni Kai	spell	makes mana in a way the sims don't play, played as a pla
 The Locust God	spell		commander	
 The Lonely Mountain	land			R
 The Lord of Pain	spell		commander	
-The Mana Rig	engine	makes Powerstone tokens for mana, and draws only for X mana each time, played as a 3-mana card that draws an extra card every turn		
+The Mana Rig	engine	makes Powerstone tokens for mana, and draws only for three times X mana each time, played as a 3-mana card that draws an extra card every turn		
 The Master, Transcendent	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 The Mind Stone	rock			

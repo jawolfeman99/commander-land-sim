@@ -19,6 +19,7 @@ from modules import (
     mana_sinks,
     scryfall,
     stages,
+    wording,
 )
 
 Card = scryfall.Card
@@ -152,6 +153,15 @@ def _energy_to_draw(text: str) -> int:
     )
 
 
+# An ability you pay for that gives a creature the draw: The Pride of Hull
+# Clade's "{2}{U}{U}: Until end of turn, target creature you control ... gains
+# 'Whenever this creature deals combat damage to a player, draw cards ...'".
+_GIVES_DRAW = re.compile(
+    rf'([^:"\n]*{mana_sinks.MANA_SYMBOL.pattern}[^:"\n]*): '
+    r'[^"\n]*\bgains?\b[^"\n]*"[^"\n]*"'
+)
+
+
 def pays_to_draw(text: str, often: str) -> str:
     """Says what a card's draws cost, or "" if any is free.
 
@@ -176,11 +186,16 @@ def pays_to_draw(text: str, often: str) -> str:
         symbols = "".join(mana_sinks.MANA_SYMBOL.findall(cost)).upper()
         return cardtext.mana_to_pay(symbols)
 
-    def in_words(mana: int, takes_x: bool) -> str:
-        """Says a price, with the {X} it takes: you choose how much."""
+    def in_words(mana: int, takes_x: int) -> str:
+        """Says a price, with the {X}s it takes: you choose how much."""
+        # Folio of Fancies draws X for {X}{X}.
+        times = {0: "", 1: "", 2: "twice "}.get(
+            takes_x, f"{wording.count_word(takes_x)} times "
+        )
+        much = f"{times}X"
         if not mana:
-            return "X mana"
-        return f"{mana} mana{' plus X' if takes_x else ''}"
+            return f"{much} mana"
+        return f"{mana} mana{f' plus {much}' if takes_x else ''}"
 
     def for_clue(does: str) -> int:
         """Returns the mana a Clue takes, if that's the only draw here."""
@@ -191,23 +206,39 @@ def pays_to_draw(text: str, often: str) -> str:
 
     costs = []
     # What a die's table does is what the roll above it pays for (Arcane
-    # Investigator).
-    text = re.sub(rf"\n(?={cardtext.TABLE_ROW})", " ", text, flags=re.M)
-    # A card's other half has a cost of its own (Stormshriek Feral).
-    for ability in re.split(r"\n| // ", text):
+    # Investigator), and a choice what the line above it does (Hylda of the Icy
+    # Crown). A card's other half has a cost of its own (Stormshriek Feral).
+    for ability in [
+        each.replace("\n", " ") for each in cardtext.abilities(text)
+    ]:
         if not draw_cards.gets_you_cards(ability):
+            continue
+        # Puca's Eye draws a card for free only as it enters.
+        arrives = draw_cards.ARRIVING.match(ability)
+        if (
+            often == "each time"
+            and arrives
+            # Not "when this enters and at the beginning of your upkeep".
+            and ability[arrives.end()] == ","
+        ):
+            continue
+        # Raving Visionary's {U} only swaps a card, and its {2}{U} draws one.
+        if not draw_cards.gets_you_cards(draw_cards.draw_text(ability)):
             continue
         paid = [
             (
                 price(cost) + for_clue(effect),
-                "{x}" in cost,
+                cost.count("{x}"),
                 draw_cards.crowns_you(effect),
             )
             for cost, effect in mana_sinks.paid_abilities(ability)
             if draw_cards.gets_you_cards(effect)
         ]
+        if not paid and (gives := _GIVES_DRAW.match(ability)):
+            for_good = "until end of turn" not in ability
+            paid = [(price(gives[1]), gives[1].count("{x}"), for_good)]
         if not paid and (clue := for_clue(ability)):
-            paid = [(clue, False, False)]
+            paid = [(clue, 0, False)]
         if not paid:
             return ""
         costs += paid

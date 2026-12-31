@@ -219,7 +219,7 @@ Bringer of the Blue Dawn	engine	costs up to 9, played as a 3-mana card that draw
 Bristling Backwoods	land tapped			RG
 Brokers Hideout	land tapped fetch			WUG
 Brokkos, Apex of Forever	spell		commander	
-Bruce Banner // The Incredible Hulk	engine	draws only for X mana each time, played as a 3-mana card that draws an extra card every turn	commander	
+Bruce Banner // The Incredible Hulk	engine	draws only for twice X mana each time, played as a 3-mana card that draws an extra card every turn	commander	
 Bruna, the Fading Light	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Brushland	land			WG
 Budoka Gardener // Dokai, Weaver of Life	spell	plays extra lands, which the sims don't, played as a plain spell		
@@ -314,14 +314,14 @@ Ebon Stronghold	land tapped	land that makes 2 or more mana, played as 1 mana		B
 Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight	spell	makes spells cheaper, played as a plain spell	commander	
 Elder Pine of Jukai	spell	may find you land cards, which the sims don't play, played as a plain spell		
 Elfhame Druid	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
-Elite Interceptor // Rejoinder	cantrip			
+Elite Interceptor // Rejoinder	cantrip	costs 3, played as a 1-mana spell that draws a card		
 Ellie, Brick Master	spell		commander partner group survivors	
 Elmar, Ulvenwald Informant	engine	draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander partner group friends forever		doing something twice in a turn
 Elven Passage	land tapped fetch			WUBRG
 Embrace the Paradox	draw3	plays extra lands, which the sims don't, and costs 5, played as a 4-mana spell that draws three		
 Embrace the Unknown	draw2	costs 3, played as a 2-mana spell that draws two		
 Emeria's Call // Emeria, Shattered Skyclave	land			W
-Emeritus of Ideation // Ancestral Recall	draw3	costs 5, played as a 4-mana spell that draws three		
+Emeritus of Ideation // Ancestral Recall	draw3	costs 6, played as a 4-mana spell that draws three		
 Emrakul, the Exigent Doom	spell	makes mana by untapping lands, played as a plain spell	commander	
 Enclave Cryptologist	spell	draws cards, but only at level 3, which the sims don't play, played as a plain spell		
 Encroaching Dragonstorm	cultivate	costs 4, played as a 3-mana spell that finds two lands		
@@ -543,7 +543,7 @@ Kyren Toy	rock	makes more mana as the game goes on, played as a 2-mana rock that
 Lair of the Hydra	land			G
 Lake of the Dead	land	land that makes 2 or more mana, played as 1 mana		B
 Land Cap	land			WU
-Landscape Painter // Vibrant Idea	draw2			
+Landscape Painter // Vibrant Idea	draw2	costs 7, played as a 2-mana spell that draws two		
 Laurine, the Diversion	spell		commander partner with Kamber, the Plunderer	
 Lava Tubes	land			BR
 Lavaclaw Reaches	land tapped			BR
@@ -805,12 +805,12 @@ Spock, Logical Choice	engine	costs 5, played as a 3-mana card that draws an extr
 Springjack Pasture	land	land that makes 2 or more mana, played as 1 mana		WUBRG
 Sprouting Vines	spell	finds you a basic land card, which the sims don't play, played as a plain spell		
 Starfleet Academy	land	land that makes more mana as the game goes on, played as 1 mana		WUBRG
-Stark's Ingenuity	draw3			
+Stark's Ingenuity	draw3	draws only for X mana more, played as a 4-mana spell that draws three		
 Starting Town	land			WUBRG
 Starwinder	engine	costs 7, played as a 3-mana card that draws an extra card every turn			combat
 Steam Vents	land			UR
 Strength of the Harvest // Haven of the Harvest	land tapped			WG
-Studious First-Year // Rampant Growth	growth			
+Studious First-Year // Rampant Growth	growth	costs 3, played as a 2-mana spell that finds a land		
 Stump Stomp // Burnwillow Clearing	land tapped			RG
 Sulfur Vent	land tapped	land that makes 2 or more mana, played as 1 mana		UBR
 Summon: Fenrir	growth	costs 3, played as a 2-mana spell that finds a land		
@@ -839,7 +839,7 @@ The Inner Light	spell	makes Treasure, played as a plain spell
 The Kenriths' Royal Funeral	draw3	makes spells cheaper, played as card draw only			how many it counts ("X cards and you lose X life, where X is the greatest mana value among cards exiled this way")
 The Mightstone and Weakstone	draw2	makes mana in a way the sims don't play, and costs 5, played as a 2-mana spell that draws two		
 The Naked Time	spell	finds lands in a way the sims don't play, played as a plain spell		
-The Pride of Hull Clade	engine	costs up to 11, played as a 3-mana card that draws an extra card every turn	commander		combat
+The Pride of Hull Clade	engine	costs up to 11 and draws only for 4 mana each time, played as a 3-mana card that draws an extra card every turn	commander		combat
 The Second Doctor	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor	
 The Seventh Doctor	engine	can get cards into play for free, which the sims don't play, and costs 5 and draws only for 2 mana each time, played as a 3-mana card that draws an extra card every turn	commander doctor		combat
 The Third Doctor	spell	makes Treasure, played as a plain spell	commander doctor	

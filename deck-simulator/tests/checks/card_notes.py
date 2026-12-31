@@ -119,6 +119,88 @@ NOTE_CASES = [
         "\u22122: Target player draws two cards.",
         "draws with a minus ability",
     ),
+    # What each draw really costs. X cards for {X}{X}.
+    (
+        "Folio of Fancies",
+        "Artifact",
+        2,
+        "Players have no maximum hand size.\n{X}{X}, {T}: Each player draws X "
+        "cards.",
+        "draws only for twice X mana each time",
+    ),
+    # A draw you pay to give a creature: for a turn, or for good.
+    (
+        "Blitzball Stadium",
+        "Artifact",
+        3,
+        '{3}, {T}: Until end of turn, target creature gains "Whenever this '
+        'creature deals combat damage to a player, draw a card."',
+        "draws only for 3 mana each time",
+    ),
+    (
+        "Kellan, Planar Trailblazer",
+        "Legendary Creature \u2014 Human Faerie Scout",
+        1,
+        "{1}{R}: If Kellan is a Scout, it becomes a Human Faerie Detective and "
+        'gains "Whenever Kellan deals combat damage to a player, draw a card."',
+        "draws only after you pay 2 mana",
+    ),
+    # You pay for a choice as much as for anything else.
+    (
+        "Hylda of the Icy Crown",
+        "Legendary Creature \u2014 Human Warlock",
+        3,
+        "Whenever you tap an untapped creature an opponent controls, you may "
+        "pay {1}. When you do, choose one \u2014\n\u2022 Create a 4/4 blue "
+        "Elemental creature token.\n\u2022 Scry 2, then draw a card.",
+        "draws only for 1 mana each time",
+    ),
+    # The free card comes only once, and every upkeep's isn't free.
+    (
+        "Eye of Vecna",
+        "Legendary Artifact",
+        2,
+        "When Eye of Vecna enters, you draw a card and you lose 2 life.\nAt "
+        "the beginning of your upkeep, you may pay {2}. If you do, you draw a "
+        "card and you lose 2 life.",
+        "draws only for 2 mana each time",
+    ),
+    (
+        "Obsessive Pursuit",
+        "Enchantment",
+        2,
+        "When this enchantment enters and at the beginning of your upkeep, you "
+        "lose 1 life and create a Clue token. (It's an artifact with \"{2}, "
+        'Sacrifice this token: Draw a card.")',
+        "draws only for 2 mana each time",
+    ),
+    # Its cheaper ability draws a card, then discards one.
+    (
+        "Raving Visionary",
+        "Creature \u2014 Merfolk Wizard",
+        2,
+        "{U}, {T}: Draw a card, then discard a card.\nDelirium \u2014 {2}{U}, "
+        "{T}: Draw a card. Activate only if there are four or more card types "
+        "among cards in your graveyard.",
+        "draws only for 3 mana each time",
+    ),
+    # A Spree card costs what its draw does, not its cheapest choice.
+    (
+        "Metamorphic Blast",
+        "Instant",
+        1,
+        "Spree\n+ {1} \u2014 Until end of turn, target creature becomes a "
+        "Rabbit.\n+ {3} \u2014 Target player draws two cards.",
+        "costs 4, played as",
+    ),
+    (
+        "Water Whip",
+        "Sorcery",
+        2,
+        "As an additional cost to cast this spell, waterbend {5}.\nReturn up "
+        "to two target creatures to their owners' hands. Draw two cards.",
+        "costs 7, played as",
+    ),
     # A Clue has a price, and what it takes to get one still counts.
     (
         "Funnel-Web Recluse",
@@ -3851,6 +3933,18 @@ def _check_costs(results: support.Results) -> None:
     said = notes.not_modeled(whip, "spell")
     if said.does != f"{discounts.COSTS_LESS} (waterbend){wording.UNPLAYED}":
         results.fail(f"Water Whip can cost less: {said.does!r}")
+    # Landscape Painter's Vibrant Idea is paid for after its creature.
+    halves = [
+        support.made_up_card(name, type_line, 0, text) | {"mana_cost": cost}
+        for name, type_line, cost, text in (
+            ("Student", "Creature", "{2}{G}", "This enters prepared."),
+            ("Vibrant Idea", "Sorcery", "{4}{U}", "Draw two cards."),
+        )
+    ]
+    student = halves[0] | {"layout": "prepare", "faces": halves}
+    said = notes.not_modeled(student, "draw2")
+    if not said.does.startswith("costs 8"):
+        results.fail(f"a prepared spell's price: {said.does!r}")
     for kind, mana_value, text, too_cheap in PRICE_CASES:
         card = support.made_up_card("Priced", "Artifact", mana_value, text)
         said = notes.not_modeled(card, kind)

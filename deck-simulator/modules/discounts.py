@@ -39,9 +39,15 @@ def lowered_price(card: Card, kind: str) -> str:
     """Says how a card can cost less than the sims pay for it, or "".
 
     They pay a plain spell's full cost. Card draw has one low price whatever
-    it costs, so only a keyword takes off more than that.
+    it costs, so only a keyword takes off more than that. Not one that only
+    helps with what a card costs on top (Water Whip).
     """
-    discount = for_less(card) if kind == "spell" else keyword_discount(card)
+    if kind == "spell":
+        discount = for_less(card)
+    elif cardtext.FORCED_COST.search(card["oracle_text"] or ""):
+        discount = ""
+    else:
+        discount = keyword_discount(card)
     return f"{discount}, which the sims don't play" if discount else ""
 
 

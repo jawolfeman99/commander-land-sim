@@ -27,7 +27,7 @@ Sol Talisman	sol	comes 3 turns after you pay for it	Suspend 3 brings it in three
 Flywheel Racer	rock	costs 2 and adds 1, but only if	It taps for mana only while crewed into a creature; played as a rock: generous, and its note says so. (2026-12-23)
 Tablet of Compleation	rock	costs 2 and adds 1, but only if	It makes mana only after two turns of oil counters; played as a rock: generous, and its note says so. (2026-12-23)
 Gilded Lotus	spell	makes mana in a way the sims don't play	A five-mana rock comes down after the turns where ramp matters, so it's a plain spell, with a note. (2026-12-20)
-Blitzball Stadium	engine	costs 4, played as a 3-mana card	Its draw needs combat damage each turn, which goldfish games always give: a card a turn. A one-turn combat draw isn't counted (Hunter's Insight). (2026-12-21)
+Blitzball Stadium	engine	costs 4 and draws only for 3 mana each time, played as a 3-mana card	Its draw needs combat damage each turn, which goldfish games always give: a card a turn. A one-turn combat draw isn't counted (Hunter's Insight). (2026-12-21)
 Hunter's Insight	spell	none	A draw for one turn's combat damage isn't counted; a repeatable one is (Blitzball Stadium). (2026-12-21)
 Trash the Town	spell	none	Like Hunter's Insight: its draw-two mode needs combat damage that turn. (2026-12-21)
 Consuming Tide	draw3	none	It draws one card per opponent with more cards in hand than you: after bouncing everyone's board, about three. (2026-12-21)

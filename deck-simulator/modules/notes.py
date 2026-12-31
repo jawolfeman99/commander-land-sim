@@ -467,16 +467,24 @@ def _cost_as(card: Card, kind: str) -> int:
 
     That's the cost of the half that is one: 3 for Fertile Footsteps, which
     finds a land, not the 7 of Beanstalk Giant on the same card, and 5 for
-    Ghost-Spider, who keeps drawing, not the 2 of Gwen Stacy. A prepare
-    card's spell can't be cast without its creature.
+    Ghost-Spider, who keeps drawing, not the 2 of Gwen Stacy. For a Spree card
+    that's its choice that does it: 4 for Metamorphic Blast's two cards. A
+    prepare card's spell can't be cast without its creature, so you pay for
+    both: 5 for Landscape Painter's two cards.
     """
-    halves = [] if card.get("layout") == "prepare" else cardtext.halves(card)
+    halves = cardtext.halves(card) or cardtext.spree_choices(card)
     costs = [
         cardtext.card_mana_value(half)
         for half in halves
         if cardsort.classify_card(half)["kind"] == kind
     ]
-    return min(costs, default=cardtext.card_mana_value(card))
+    cost = min(costs, default=cardtext.card_mana_value(card))
+    if card.get("layout") != "prepare" or not halves:
+        return cost
+    creature, spell = halves
+    alone = cardsort.classify_card(creature)["kind"] == kind
+    paid = cardtext.card_mana_value(creature)
+    return paid if alone else paid + cardtext.card_mana_value(spell)
 
 
 # A land that costs you a land to play: the Lairs' "When this land enters,

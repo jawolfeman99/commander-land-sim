@@ -940,6 +940,15 @@ def _added_cost(card: Card) -> int:
     return min(choices, default=0) + forced
 
 
+def spree_choices(card: Card) -> list[Card]:
+    """Returns a Spree card once for each of its choices, with only that one."""
+    text = card["oracle_text"] or ""
+    return [
+        card | {"oracle_text": choice[0]}
+        for choice in EXTRA_COST.finditer(text)
+    ]
+
+
 def card_mana_value(card: Card) -> int:
     """Returns the mana you pay to cast a card.
 
