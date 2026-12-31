@@ -247,10 +247,12 @@ NOT_INTO_PLAY = re.compile(
 
 # Where the cards you don't put into play go: "put that card onto the
 # battlefield and put all other cards revealed this way into your graveyard"
-# (Gamekeeper).
+# (Gamekeeper). Telemin Performance puts theirs away first.
 REST_TO_GRAVEYARD = re.compile(
     r"\band (?:put )?(?:the rest|all other cards revealed this way) into your "
     r"graveyard\b"
+    r"|\bthat player puts all [a-z]+ cards revealed this way into their "
+    r"graveyard, then\b"
 )
 
 

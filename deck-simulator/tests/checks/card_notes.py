@@ -89,6 +89,37 @@ NOTE_CASES = [
         "extra turn after this one.",
         "",
     ),
+    # You're "the player who exiled it", or the creature's controller.
+    (
+        "Vulcan Mind-Meld",
+        "Sorcery",
+        3,
+        "Target opponent looks at the top card of your library, then exiles it "
+        "face down. You look at the top two cards of their library, then exile "
+        "them face down. For each card exiled this way, the player who exiled "
+        "it may play it for as long as it remains exiled.",
+        "can play other players' cards, which the sims don't play",
+    ),
+    (
+        "Curse of Hospitality",
+        "Enchantment \u2014 Aura Curse",
+        3,
+        "Whenever a creature deals combat damage to enchanted player, that "
+        "player exiles the top card of their library. Until end of turn, that "
+        "creature's controller may play that card.",
+        "can play other players' cards, which the sims don't play",
+    ),
+    # The cards that go to their graveyard aren't the one you get.
+    (
+        "Telemin Performance",
+        "Sorcery",
+        5,
+        "Target opponent reveals cards from the top of their library until "
+        "they reveal a creature card. That player puts all noncreature cards "
+        "revealed this way into their graveyard, then you put the creature "
+        "card onto the battlefield under your control.",
+        "can get cards into play for free, which the sims don't play",
+    ),
     # The dungeon's first room finds a basic land (Aarakocra Sneak). Having
     # the initiative already finds none.
     (

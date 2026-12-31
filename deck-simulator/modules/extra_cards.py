@@ -49,6 +49,9 @@ STEALS = re.compile(
     r"|nonland permanent))\b[^\n]*\byou may (?:play|cast) that card "
     # Hurl Through Hell.
     r"(?:for as long as|and you may spend mana)\b"
+    # You're the one who exiled it (Vulcan Mind-Meld), or whose creature hit
+    # them (Curse of Hospitality).
+    r"|\b(?:the player who exiled it|that creature's controller) may play\b"
 )
 
 

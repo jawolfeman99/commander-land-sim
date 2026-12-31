@@ -322,6 +322,7 @@ kratos_commander_tag	Blasphemous Act	can cost less than its mana value, which th
 kratos_commander_tag	Buster Sword	can get cards into play for free, which the sims don't play, played as card draw only
 kratos_commander_tag	Clive, Ifrit's Dominant / Ifrit, Warden of Inferno	throws away your hand to draw a new one, which the sims don't play, played as a plain spell
 kratos_commander_tag	Court of Embereth	costs 4, played as a 3-mana card that draws an extra card every turn
+kratos_commander_tag	Curse of Hospitality	can play other players' cards, which the sims don't play, played as a plain spell
 kratos_commander_tag	Curse of Opulence	makes Gold tokens for mana, played as a plain spell
 kratos_commander_tag	Cursed Mirror	costs 3 and adds 1, played as a 2-mana rock that adds 1
 kratos_commander_tag	Dowsing Dagger / Lost Vale	can turn into a land, which the sims don't play, played as a plain spell
