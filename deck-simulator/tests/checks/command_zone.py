@@ -781,6 +781,10 @@ SINK_CASES = {
     "Whenever this creature attacks, you may pay {8}. If you do, tap eight.": (
         "an ability that costs 8 mana"
     ),
+    # Another way to pay for a spell, not one more thing to spend mana on
+    # (Kentaro, the Smiling Cat; Jodah, Archmage Eternal).
+    "You may pay {X} rather than pay the mana cost for Samurai spells you "
+    "cast, where X is that spell's mana value.": "",
     # Given to your other cards.
     'Creatures you control have "{3}, {T}: Draw a card."': (
         "an ability that costs 3 mana"

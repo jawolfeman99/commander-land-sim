@@ -24,8 +24,12 @@ Card = scryfall.Card
 PAID_ABILITY = re.compile(r'(?:^|")([^:"\n]*): ([^"\n]*)', re.M)
 
 
-# "Whenever this attacks, you may pay {8}. If you do, ..." (Lorthos).
-MAY_PAY = re.compile(r"\byou may pay ((?:\{[^}]+\})+)([^\n]*)")
+# "Whenever this attacks, you may pay {8}. If you do, ..." (Lorthos). Not what
+# a spell can cost instead: Jodah, Archmage Eternal's "you may pay
+# {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast".
+MAY_PAY = re.compile(
+    r"\byou may pay ((?:\{[^}]+\})+)(?!\{| rather than\b)([^\n]*)"
+)
 
 
 # One mana symbol of a cost, lowercase: not {t} (tap) or {e} (energy).
