@@ -14,6 +14,17 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # You draw if you find nothing, so it's always a card.
+    (
+        "Adventure Awaits",
+        "Sorcery",
+        2,
+        "Look at the top five cards of your library. You may reveal a creature "
+        "card from among them and put it into your hand. Put the rest on the "
+        "bottom of your library in a random order. If you didn't put a card "
+        "into your hand this way, draw a card.",
+        "costs 2, played as",
+    ),
     # However many more lands it lets you play.
     (
         "Summer Bloom",

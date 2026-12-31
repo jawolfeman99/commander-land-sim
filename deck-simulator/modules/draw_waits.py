@@ -25,13 +25,15 @@ Card = scryfall.Card
 
 
 # "If it was a token, draw a card": what "it" is, the card says before that.
-# Not "if you do", which is up to you.
+# Not "if you do", which is up to you, nor "if you didn't put a card into your
+# hand this way", when you get one either way (Adventure Awaits).
 # Or last: "Draw a card if that creature has a +1/+1 counter on it".
 # Nor does the creature a spell is cast on always die: "When that creature dies
 # this turn, you draw a card" (A Good Day to Die).
 THEN_ONLY = re.compile(
     r"(?:^|, |\bdraw (?:a card|\w+ cards) )"
-    rf"(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST}"
+    r"(if (?!you do\b|able\b|you didn't put a card into your hand\b)"
+    rf"[^,.\n]*{stages.MORE_OF_A_LIST}"
     r"|when (?:that creature|it) dies (?:[^,.\n]* )?this turn)",
     re.I,
 )

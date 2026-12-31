@@ -42,10 +42,19 @@ TOP_TO_HAND = re.compile(
     # Rashmi, Eternities Crafter's "You may cast it ... If you don't cast it,
     # put it into your hand". Not when it can be lost: Sin Prodder's "any
     # opponent may have you put that card into your graveyard".
-    r"|top card of your library\."
+    # So does digging for one: Songbirds' Blessing's "until you reveal an Aura
+    # card. You may put that card onto the battlefield. If you don't, put it
+    # into your hand".
+    r"|(?:top card of your library"
+    r"|\bfrom the top of your library until you (?:reveal|exile) an? "
+    r"[^.\n]*\bcard)\."
     r"(?: (?![^.\n]*\b(?:(?:opponent|player) may|graveyard)\b)[^.\n]*\.){1,3}"
     r" (?:otherwise|if you don't[^,.\n]*), "
     r"put (?:it|that card|the card) into your hand"
+    # Planar Genesis: a land into play, or any card from among them.
+    r"|top \w+ cards of your library\. you may put a land card from among them "
+    r"onto the battlefield[^.\n]*\. if you don't, put a card from among them "
+    r"into your hand"
     # Keen Duelist: "You and target opponent each reveal the top card of your
     # library. ... You each put the card you revealed into your hand." Not a
     # card you get only if it's a land, or the one you named.

@@ -139,6 +139,27 @@ CARD_CASES = [
         "shuffle.",
         "growth",
     ),
+    # A card either way, into play or into your hand, is a draw.
+    (
+        "Songbirds' Blessing",
+        "Enchantment \u2014 Aura",
+        4,
+        "Enchant creature\nWhenever enchanted creature attacks, reveal cards "
+        "from the top of your library until you reveal an Aura card. You may "
+        "put that card onto the battlefield. If you don't, put it into your "
+        "hand. Put the rest on the bottom of your library in a random order.",
+        "engine",
+    ),
+    (
+        "Planar Genesis",
+        "Instant",
+        2,
+        "Look at the top four cards of your library. You may put a land card "
+        "from among them onto the battlefield tapped. If you don't, put a card "
+        "from among them into your hand. Put the rest on the bottom of your "
+        "library in a random order.",
+        "cantrip",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

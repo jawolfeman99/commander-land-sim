@@ -1462,7 +1462,7 @@ Pitiless Plunderer	spell	makes Treasure, played as a plain spell
 Plains	land			W
 Planar Atlas	rock			
 Planar Engineering	cultivate	costs 4, played as a 3-mana spell that finds two lands		
-Planar Genesis	spell	finds lands in a way the sims don't play, played as a plain spell		
+Planar Genesis	cantrip	finds lands in a way the sims don't play, and costs 2, played as a 1-mana spell that draws a card		
 Planar Nexus	land			WUBRG
 Plateau	land			WR
 Plaza of Harmony	land			WUBRG
