@@ -1,0 +1,263 @@
+"""Names the mana a card makes that the sims have no card for.
+
+Those are rituals and Treasure, lands that make two or more mana, extra land
+drops, lands from the graveyard, and mana you keep. The sims play such cards
+as plain spells or plain lands, and the notes say so (see notes.py).
+
+Typical use:
+
+    extra_mana.one_shot_mana(text, front_type)     # "" if it makes none
+    extra_mana.land_mana(text)
+"""
+
+import re
+
+from modules import (
+    cardtext,
+    discounts,
+    free_cards,
+    keywords,
+    mana_sinks,
+    ramp_cards,
+)
+
+# Tokens someone else gets: "Its controller creates two Treasure tokens" (An
+# Offer You Can't Refuse), "Target opponent creates". Not "that player", who
+# can be you.
+THEIR_TOKENS = re.compile(
+    r"\b(?:its controller|opponent) (?:may )?"
+    r"creates? [^.\n]*"
+)
+
+
+TREASURE = re.compile(r"\bcreates? [^.]*\btreasure tokens?\b")
+
+
+MANA_TOKENS = re.compile(
+    r"\bcreates? [^.]*"
+    rf"\b({keywords.one_of(keywords.Does.MANA_TOKEN)}) tokens?\b"
+)
+
+
+LANDER = re.compile(r"\bcreate \w+ lander tokens?")
+
+
+LANDCYCLING = re.compile(
+    r"\b(?:basic )?(?:land|plains|island|swamp|mountain|forest|desert)"
+    r"cycling\b"
+)
+
+
+ONE_SHOT_TYPES = ("Instant", "Sorcery")
+
+
+# "You don't lose unspent green mana as steps and phases end" (Omnath, Locus of
+# Mana), "If you would lose unspent mana, that mana becomes colorless instead"
+# (Kruphix, God of Horizons). For one turn, it's no more to spend later (The
+# Last Agni Kai).
+KEEPS_MANA = re.compile(
+    r"(?<!until end of turn, )\b(?:you|players) (?:don't|would) lose unspent\b"
+)
+
+
+def kept_mana(text: str) -> str:
+    """Names mana you can save up: the sims lose what a turn leaves unused."""
+    if KEEPS_MANA.search(text):
+        return "keeps the mana you don't spend, which the sims lose"
+    return ""
+
+
+# Amulet of Vigor, Spelunking, Gond Gate. Lands that enter tapped cost their
+# mana that turn in the sims.
+UNTAPS_LANDS = re.compile(
+    r"\bwhenever a permanent you control enters tapped, untap it"
+    r"|\b(?:(?:lands|gates) you control|other permanents) enter untapped"
+)
+
+
+LANDCYCLES = "can be cycled for a land"
+
+
+def one_shot_mana(text: str, front_type: str) -> str:
+    """Names mana the sims can't spend: rituals, Treasure, cost reducers."""
+    if any(
+        word in front_type for word in ONE_SHOT_TYPES
+    ) and cardtext.mana_made(text):
+        return "makes one-shot mana (a ritual)"
+    text = THEIR_TOKENS.sub("", text)
+    if TREASURE.search(text):
+        return "makes Treasure"
+    if token := MANA_TOKENS.search(text):
+        return f"makes {token[1].title()} tokens for mana"
+    if LANDCYCLING.search(text):
+        return LANDCYCLES
+    if discounts.makes_cheaper(text):
+        return "makes spells cheaper"
+    return ""
+
+
+# Lands from the graveyard: back onto the battlefield (Splendid Reclamation),
+# to your hand (Life from the Loam) or played from there (Crucible of Worlds).
+LANDS_BACK = re.compile(
+    r"\breturns? [^.]*\bland cards?\b[^.]*\bfrom (?:your|their) graveyard"
+    # Hazezon, Shaper of Sand plays only "Desert lands".
+    r"|\bplay (?:a land|(?:\w+ )?lands)(?: cards?)? from your graveyard"
+)
+
+
+FINDS_LANDS = "finds lands in a way the sims don't play"
+
+
+# A land named first and put into play after: "Reveal cards ... until you
+# reveal a land card. Put that card onto the battlefield tapped" (The
+# Regalia), "If it's a land card, you may put it onto the battlefield"
+# (Thrasios, Triton Hero). "Puts all land cards revealed this way onto the
+# battlefield" (Clear the Land) is everyone, you included.
+LAND_THEN_PLAYED = re.compile(
+    r"\b(?:reveal|exile)s? an? (?:basic )?land card\. "
+    r"(?:if you do, )?(?:you may )?put (?:that card|it) onto the battlefield"
+    # Omenpath Journey exiles five of them first, and has one a turn.
+    r"|\bsearch your library for [^.]*\bland cards?\b[^.]*, exile them\b"
+    r"(?s:.)*\bexiled with this\b[^.]*\bput it onto the battlefield"
+    r"|\beach player reveals [^.]*\bputs all land cards revealed this way onto "
+    r"the battlefield"
+    r"|\bif (?:it's|that card is) an? (?:basic )?land(?: card)?, "
+    r"(?:you may )?put (?:it|that card) onto the battlefield"
+    # Galadriel of Lothl\u00f3rien.
+    r"|\bif a land card is revealed this way, put it onto the battlefield"
+)
+
+
+def plays_found_land(text: str) -> str:
+    """Says if some rules text puts a land it comes across into play."""
+    found = LAND_THEN_PLAYED.search(text)
+    if found and not cardtext.someone_else(text, found.start()):
+        return FINDS_LANDS
+    return ""
+
+
+UNTAPS_ONE_LAND = re.compile(r"\buntap target land\b")
+
+
+def land_mana(text: str) -> str:
+    """Names mana from lands the sims don't play: found, untapped, extra."""
+    # Lands found some other way: Sword of the Animist on each attack,
+    # Knight of the White Orchid when behind. Land ramp the sims play already
+    # (Rampant Growth) was sorted as such before this. Sword of Hearth and Home
+    # finds one, then says "Put both cards onto the battlefield"; Elemental
+    # Teachings has an opponent choose first.
+    if re.search(
+        rf"search your library for [^.\n]*{free_cards.LAND_CARD.pattern}"
+        r"(?:[^.\n]*\.(?: an opponent chooses [^.\n]*\.)? put\b)?"
+        r"[^.\n]*onto the battlefield",
+        text,
+    ):
+        return FINDS_LANDS
+    # Everyone finds some, you too: New Frontiers, Veteran Explorer.
+    if re.search(
+        r"\b(?:each (?:player|friend)|target players)\b[^.\n]*"
+        r"\bsearch(?:es)? their library for [^.\n]*"
+        rf"{free_cards.LAND_CARD.pattern}"
+        r"[^.\n]*\bonto the battlefield",
+        text,
+    ):
+        return FINDS_LANDS
+    # Wakeroot Elemental pays five mana to untap one land, and make it a 5/5.
+    text = "\n".join(
+        line
+        for line in text.split("\n")
+        if not (UNTAPS_ONE_LAND.search(line) and mana_sinks.sink(line))
+    )
+    # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
+    # Frantic Search's "Untap up to three lands" pays for itself.
+    if re.search(
+        r"\buntap (?:up to )?(?:"
+        + cardtext.COUNT
+        + r" )?target (?:basic |snow )?(?:lands?|forests?|plains|"
+        r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b"
+        rf"|\buntap up to {cardtext.COUNT} lands?\b",
+        text,
+    ):
+        return "makes mana by untapping lands"
+    # Kiora's Follower's "{T}: Untap another target permanent", again and
+    # again. Not Twiddle or Captain of the Mists, which spend the mana they
+    # make, nor what another player untaps (Curse of Inertia).
+    if re.search(
+        # Ral Zarek's "+1: Tap target permanent, then untap another", too.
+        r"(?:^[^:{\n]*\{t\}[^:{\n]*:|^\+\d+:|\bwhenever|\bat the )"
+        r"(?:(?!\bplayer may\b)[^.\n])*\buntap (?:up to )?(?:"
+        + cardtext.COUNT
+        + r" )?(?:other )?target (?:(?:artifact|creature|enchantment|nonland"
+        r"|snow|tapped)(?:, or |, | or | ))*"
+        r"(?:permanents?|lands?|forests?|plains|islands?|swamps?|mountains?"
+        r"|gates?)\b"
+        # Early Harvest, Llanowar Druid, Awakening.
+        r"|\buntaps? all (?:[a-z]+ (?:and )?)*?"
+        r"(?:lands|forests|plains|islands|swamps|mountains)\b",
+        text,
+        re.M,
+    ):
+        return "makes mana by untapping lands"
+    # More land drops (Azusa, Burgeoning, Sakura-Tribe Scout) and Lander
+    # tokens (a basic land later, for {2}).
+    if re.search(
+        r"\bplay an additional land"
+        r"|\bplay (?:two|three|any number of) additional lands"
+        r"|put a (?:basic )?land card from your hand onto the battlefield",
+        text,
+    ):
+        return "plays extra lands, which the sims don't"
+    if LANDER.search(text):
+        return "makes Lander tokens (a land later)"
+    # Overlord of the Hauntwoods' Everywhere, Jyoti's Forest Dryads.
+    if re.search(r"\bcreates? [^.\n]*\bland (?:creature )?tokens?\b", text):
+        return "makes land tokens"
+    if UNTAPS_LANDS.search(text):
+        return "untaps lands that enter tapped, which the sims don't"
+    for sentence in cardtext.sentences(text):
+        found = re.search(
+            r"\bput (?:any number of|up to \w+|\w+) land cards?"
+            r"[^.]* onto the battlefield",
+            sentence,
+        )
+        if found and not cardtext.someone_else(sentence, found.start()):
+            return FINDS_LANDS
+    if LANDS_BACK.search(text):
+        return "gets lands back from your graveyard, which the sims don't play"
+    return ""
+
+
+# "Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all
+# other card types and abilities" (Imprisoned in the Moon): it's removal, and
+# the mana goes to whoever has the permanent, seldom you.
+TAKES_ABILITIES = re.compile(
+    r"^.*\b(?:enchanted|target) [^\n]*\bloses all\b[^.\n]*\babilities\b.*$",
+    re.M,
+)
+
+
+def other_mana(text: str) -> str:
+    """Names any other mana a card makes that the sims don't play."""
+    text = TAKES_ABILITIES.sub("", text)
+    # Any other mana: an ability (Lotus Petal, Lion's Eye Diamond, a Spirit
+    # Guide from your hand) or a trigger (Carpet of Flowers). Not a filter
+    # or a land that taps for another color: no more mana than before.
+    if not ramp_cards.only_fixes_colors(text) and re.search(
+        # "Adds" too: Gauntlet of Power's "its controller adds an additional
+        # one mana", Tangleroot's "that player adds {G}".
+        r"\badds? (?:\{|(?:"
+        + cardtext.COUNT
+        + r" )?(?:mana\b|\{)|an amount of|an additional"
+        # Avatar Roku's "add six {R}"; Sakiko's "add that much {G}".
+        r"|(?:twice )?that much (?:mana\b|\{))"
+        # Your creatures tap for mana too: Ashaya, Life and Limb.
+        r"|\bare (?:[^.\n]* )?forest lands in addition to\b"
+        # Doubling Cube.
+        r"|\bdouble the amount of [^.\n]*\bmana\b"
+        # Nyxbloom Ancient: "it produces three times as much of that mana
+        # instead".
+        r"|\bproduces? (?:twice|\w+ times) as much\b",
+        text,
+    ):
+        return "makes mana in a way the sims don't play"
+    return ""

@@ -25,8 +25,13 @@ from modules import (
     cardsort,
     cardtext,
     commanders,
+    discounts,
     draw_cards,
     draw_needs,
+    extra_cards,
+    finds,
+    free_cards,
+    mana_sinks,
     notes,
     partners,
     ramp_cards,
@@ -327,7 +332,7 @@ def card_ability(
     note = _commander_note(card, kind)
     if note:
         found.append(Note(f"{name} {note}", missed=True))
-    if notes.FROM_GRAVEYARD.search(text):
+    if free_cards.FROM_GRAVEYARD.search(text):
         found.append(
             Note(
                 f"{name} gets cards back from your graveyard, which the sims "
@@ -336,11 +341,11 @@ def card_ability(
                 missed=True,
             )
         )
-    if notes.plays_free_cards(card):
+    if free_cards.plays_free_cards(card):
         found.append(
             Note(
-                f"{name} {notes.FREE_CARDS} (your deck gets more done than "
-                "they show)",
+                f"{name} {free_cards.FREE_CARDS} (your deck gets more done "
+                "than they show)",
                 missed=True,
             )
         )
@@ -354,7 +359,7 @@ def card_ability(
                 missed=True,
             )
         )
-    sink = notes.mana_sink(card)
+    sink = mana_sinks.mana_sink(card)
     if sink:
         found.append(
             Note(
@@ -365,7 +370,7 @@ def card_ability(
                 missed=True,
             )
         )
-    discount = notes.own_discount(card)
+    discount = discounts.own_discount(card)
     if discount:
         # Witherbloom, the Balancer's affinity: often far less than 8.
         found.append(
@@ -469,19 +474,19 @@ def _commander_note(card: Card, kind: str) -> str:
     Kinnan make mana the sims have no card for.
     """
     text = cardtext.text_of(card)
-    if notes.makes_cheaper(text):
+    if discounts.makes_cheaper(text):
         return (
             "makes your spells cheaper, which the sims don't play (your deck "
             "is faster than they show)"
         )
-    finds = notes.finds_card(card, kind)
+    found = finds.finds_card(card, kind)
     does = notes.gets_besides(card, kind)
-    if does == notes.FREE_CARDS or (
-        does in (notes.CARDS_BACK, notes.GRAVEYARD_CARDS)
-        and notes.FROM_GRAVEYARD.search(text)
+    if does == free_cards.FREE_CARDS or (
+        does in (free_cards.CARDS_BACK, extra_cards.GRAVEYARD_CARDS)
+        and free_cards.FROM_GRAVEYARD.search(text)
     ):
         # card_ability says that already, but not what it finds.
-        does = finds
+        does = found
     else:
         does = notes.gets_cards(card, kind)
     if not does:
@@ -491,7 +496,7 @@ def _commander_note(card: Card, kind: str) -> str:
     # A card in hand (General Tazri's Ally) is no mana.
     shows = (
         "you'll run out of cards less often than they show"
-        if finds
+        if found
         else "your deck is faster than they show"
     )
     return f"{does}{who} ({shows})"

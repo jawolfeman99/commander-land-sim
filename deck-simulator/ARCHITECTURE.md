@@ -177,7 +177,11 @@ run as you go (`python tests/check.py report`, say).
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
 | Which cards your commander's text works with ("Officers you control") | `commander_wants.py` | `commanders plan` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |
-| What the sims don't play, and commanders' abilities | `notes.py`, `abilities.py` | `cards commanders pairs decks` |
+| What the sims don't play: a card's note, put together from the modules below | `notes.py` | `cards decks` |
+| The mana a note names (rituals, Treasure, lands that make two), and the cards (played from exile, a new hand) | `extra_mana.py`, `extra_cards.py` | `cards decks` |
+| What costs less, or gets into play for free or from the graveyard | `discounts.py`, `free_cards.py` | `cards decks` |
+| Which card a card finds, and what it needs before it draws | `finds.py`, `draw_waits.py` | `cards decks` |
+| Commanders' abilities, and the ones that use up spare mana | `abilities.py`, `mana_sinks.py` | `commanders pairs decks` |
 | What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |
 | Who can lead a deck, the deck-building rules, how a broken one is worded | `commanders.py`, `deckbuilding.py`, `rule_check.py` | `pairings rules legal decks` |
 | Bans, Game Changers and brackets | `legality.py` | `brackets legal` |
@@ -233,11 +237,11 @@ two differ).
 **What the next step is.** `next_step` in `front_page.py`: the plan if there is one, then your colors, then the first
 topic with something to try. It's the only advice the top of the report gives.
 
-**A commander that wants spare mana.** `sink_mana` in `notes.py` reads what its ability costs (`_again_and_again` finds
-the cheap ones worth using over and over), and `commander_sink` in the
+**A commander that wants spare mana.** `sink_mana` in `mana_sinks.py` reads what its ability costs (`_again_and_again`
+finds the cheap ones worth using over and over), and `commander_sink` in the
 profile holds it. The engine then counts the turns with that much unused (`spare` in `curve.py`'s `deck_test`, off for
 the videos), `health.compare` calls unused mana "on purpose", and `card_changes.needs_mana` keeps lands and ramp out of
-the cuts. If the ability also gets you cards (`sink_gets_cards` in `notes.py`), `front_page.py` says so beside "Cards to
+the cuts. If the ability also gets you cards (`sink_gets_cards` in `free_cards.py`), `front_page.py` says so beside "Cards to
 play".
 
 **What your commander works with.** `commander_wants.py` reads the types its text names ("Officers you control") and

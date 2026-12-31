@@ -15,8 +15,10 @@ from modules import (
     deckbuilding,
     deckfile,
     decklist,
+    discounts,
     draw_needs,
     explain,
+    free_cards,
     keywords,
     land_cards,
     legality,
@@ -24,6 +26,7 @@ from modules import (
     ramp_cards,
     scryfall,
     stages,
+    wording,
 )
 from tests import card_rows, every_card, misreads, new_keywords
 from tests.checks import support
@@ -4907,7 +4910,7 @@ def check_made_up_cards() -> int:
         card = support.made_up_card("Free Card", "Enchantment", 5, text)
         card["mana_cost"] = mana_cost
         said = notes.not_modeled(card, "spell")
-        if (said.does == notes.FREE_CARDS) != free:
+        if (said.does == free_cards.FREE_CARDS) != free:
             results.fail(f"free cards: {said.does!r} for {text!r}")
     for mana_cost, mana_value, text, cost in COST_CASES:
         card = support.made_up_card("Cost", "Sorcery", mana_value, text)
@@ -4930,7 +4933,7 @@ def check_made_up_cards() -> int:
     if cardtext.full_value(whip) != 2:
         results.fail(f"Water Whip's value: {cardtext.full_value(whip)}")
     said = notes.not_modeled(whip, "spell")
-    if said.does != f"{notes.COSTS_LESS} (waterbend){notes.UNPLAYED}":
+    if said.does != f"{discounts.COSTS_LESS} (waterbend){wording.UNPLAYED}":
         results.fail(f"Water Whip can cost less: {said.does!r}")
     card = support.made_up_card("Cost", "Artifact", 7, PROTOTYPE_TEXT)
     if cardtext.pips(card) != ["R"]:
@@ -6573,7 +6576,7 @@ def check_second_prices() -> int:
     )
     for name, card in cards.items():
         text = cardtext.front_face(card)["oracle_text"]
-        named = notes.SECOND_PRICE.search(text)
+        named = discounts.SECOND_PRICE.search(text)
         if named and named[1].lower() not in second_prices:
             results.fail(
                 f"{name}: {named[1]} isn't a SECOND_PRICE in keywords.py"

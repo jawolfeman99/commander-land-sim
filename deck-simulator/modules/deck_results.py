@@ -16,8 +16,8 @@ import dataclasses
 from modules import (
     classify,
     decklist,
+    finds,
     legality,
-    notes,
     rule_check,
     sim_rows,
     wording,
@@ -86,7 +86,7 @@ class DeckResults:
         does: collections.Counter[str] = collections.Counter()
         for entry in spells:
             if entry.get("does") and not entry.get("too_cheap"):
-                does[notes.in_short(entry["does"])] += entry["qty"]
+                does[finds.in_short(entry["does"])] += entry["qty"]
         total = sum(entry["qty"] for entry in spells)
         if not does or does.total() < MANY * total:
             return ""

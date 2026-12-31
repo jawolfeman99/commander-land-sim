@@ -1,0 +1,181 @@
+"""Says what a card needs before it draws: a condition, counters or mana.
+
+The sims play a draw engine from the turn after you cast it. Waterbender
+Ascension waits for four counters first, and others ask for mana each time;
+the notes say so (see notes.py).
+
+Typical use:
+
+    draw_waits.pays_to_draw(card)     # "" if it draws for nothing more
+"""
+
+import re
+from collections.abc import Callable
+
+from modules import (
+    cardtext,
+    draw_cards,
+    keywords,
+    mana_sinks,
+    scryfall,
+    stages,
+)
+
+Card = scryfall.Card
+
+
+# "If it was a token, draw a card": what "it" is, the card says before that.
+# Not "if you do", which is up to you.
+# Or last: "Draw a card if that creature has a +1/+1 counter on it".
+# Nor does the creature a spell is cast on always die: "When that creature dies
+# this turn, you draw a card" (A Good Day to Die).
+THEN_ONLY = re.compile(
+    r"(?:^|, |\bdraw (?:a card|\w+ cards) )"
+    rf"(if (?!you do\b|able\b)[^,.\n]*{stages.MORE_OF_A_LIST}"
+    r"|when (?:that creature|it) dies (?:[^,.\n]* )?this turn)",
+    re.I,
+)
+
+
+def condition(card: Card, does: Callable[[str], bool]) -> str:
+    """Returns what a card needs before it does something, or "".
+
+    Args:
+        card: The card.
+        does: Tells whether one of its sentences does that.
+
+    Returns:
+        Such as "if an opponent controls more lands than you" (Knight of the
+        White Orchid), or "sometimes (if it was a token)" for one that means
+        little without the rest of the card (Sunpearl Kirin). "" if any part
+        of the card does that whatever happens.
+    """
+    # What a card does over several sentences is one only once it's spelled out:
+    # Strongbox Raider's "if you attacked this turn, exile the top two cards of
+    # your library. Choose one of them. ... you may play that card."
+    printed = filter(does, cardtext.sentences(card["oracle_text"]))
+    spelled_out = (
+        cardtext.as_printed(sentence, card)
+        for sentence in filter(does, cardtext.sentences(cardtext.text_of(card)))
+    )
+    needs = []
+    for sentence in list(printed) or spelled_out:
+        if stated := stages.condition(sentence):
+            needs.append(stated)
+        elif found := THEN_ONLY.search(sentence):
+            needs.append(f"sometimes ({found[1][0].lower()}{found[1][1:]})")
+        else:
+            return ""
+    return needs[0] if needs else ""
+
+
+# "Then if it has four or more quest counters on it, draw a card" (Waterbender
+# Ascension). One counter is there from the start (Ingenious Prodigy).
+COUNTERS_FIRST = re.compile(
+    rf"\bif (?:it|this) has ((?!one\b){cardtext.COUNT}) or more "
+    r"((?:[\w+/-]+ )?counters) on it\b"
+)
+
+
+def counts_up_to_draw(text: str) -> str:
+    """Says how many counters a card needs before it draws at all, or "".
+
+    Args:
+        text: The card's text, as cardtext.text_of gives it.
+
+    Returns:
+        Such as "once it has four quest counters".
+    """
+    needs = [
+        COUNTERS_FIRST.search(sentence)
+        for sentence in cardtext.sentences(text)
+        if draw_cards.gets_you_cards(sentence)
+    ]
+    if not needs or not needs[0] or not all(needs):
+        return ""
+    return f"once it has {needs[0][1]} {needs[0][2]}"
+
+
+# "{T}, Pay {E}{E}{E}: Draw a card" (Dr. Madison Li), "Pay fifty {E}"
+# (Aetherflux Conduit).
+PAYS_ENERGY = re.compile(
+    rf"\bpay (?:((?:\{{e\}})+)|({cardtext.COUNT}) \{{e\}})"
+)
+
+
+def _energy_to_draw(text: str) -> int:
+    """Returns the energy a card's cheapest draw takes, 0 if one takes none."""
+    costs = [
+        PAYS_ENERGY.search(ability)
+        for ability in text.split("\n")
+        if draw_cards.gets_you_cards(ability)
+    ]
+    # An {X} is up to you.
+    return min(
+        (
+            (cost[1] or "").count("{e}")
+            or (0 if cost[2] == "x" else cardtext.number(cost[2]) or 0)
+            if cost
+            else 0
+            for cost in costs
+        ),
+        default=0,
+    )
+
+
+def pays_to_draw(text: str, often: str) -> str:
+    """Says what a card's draws cost, or "" if any is free.
+
+    Spectral Sailor's "{3}{U}: Draw a card" takes 4 mana a turn that the sims
+    spend on your other cards, a Clue takes 2, and Floodhound's "{3}, {T}:
+    Investigate" 5. Denethor, Stone Seer's 4 make you the monarch, who draws
+    every turn after that for nothing.
+
+    Args:
+        text: The card's text, as cardtext.text_of gives it.
+        often: What to say after the price: "each time" or "more".
+
+    Returns:
+        Such as "for 4 mana each time", "after you pay 4 mana" or "for 3
+        energy each time".
+    """
+    if energy := _energy_to_draw(text):
+        return f"for {energy} energy {often}"
+
+    def price(cost: str) -> int:
+        """Returns the mana in an ability's cost."""
+        symbols = "".join(mana_sinks.MANA_SYMBOL.findall(cost)).upper()
+        return cardtext.mana_to_pay(symbols)
+
+    def for_clue(does: str) -> int:
+        """Returns the mana a Clue takes, if that's the only draw here."""
+        without = does.replace(keywords.CLUE, "")
+        if without == does or draw_cards.gets_you_cards(without):
+            return 0
+        return price(keywords.CLUE)
+
+    costs = []
+    # What a die's table does is what the roll above it pays for (Arcane
+    # Investigator).
+    text = re.sub(rf"\n(?={cardtext.TABLE_ROW})", " ", text, flags=re.M)
+    # A card's other half has a cost of its own (Stormshriek Feral).
+    for ability in re.split(r"\n| // ", text):
+        if not draw_cards.gets_you_cards(ability):
+            continue
+        paid = [
+            (price(cost) + for_clue(effect), draw_cards.crowns_you(effect))
+            for cost, effect in mana_sinks.paid_abilities(ability)
+            if draw_cards.gets_you_cards(effect)
+        ]
+        if not paid and (clue := for_clue(ability)):
+            paid = [(clue, False)]
+        if not paid:
+            return ""
+        costs += paid
+    # An {X} alone counts as 0: you choose how much.
+    if not costs:
+        return ""
+    least, lasts = min(costs)
+    if lasts:
+        return f"after you pay {least or 'X'} mana"
+    return f"for {least or 'X'} mana {often}"

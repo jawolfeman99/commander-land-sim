@@ -53,7 +53,7 @@ from modules import (  # noqa: E402
     health,
     html_report,
     legality,
-    notes,
+    mana_sinks,
     options,
     questions,
     result_pages,
@@ -261,7 +261,7 @@ def _leaders(cards: Cards, rng: random.Random, theme: Theme) -> list[str]:
         name
         for name in sorted(cards)
         if commanders.can_command(cards[name])
-        and (not theme.wants_mana or notes.sink_mana(cards[name]))
+        and (not theme.wants_mana or mana_sinks.sink_mana(cards[name]))
     ]
     paired = [name for name in able if commanders.pairings(cards[name])]
     pool = paired if theme.pair else able

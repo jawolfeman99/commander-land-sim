@@ -14,10 +14,17 @@ ones listed before it:
     ramp_cards    Sol Ring, rocks, mana creatures, land ramp
     draw_cards    card draw
     cardsort      classify_card: each card's kind, and overrides
-    notes         what the sims don't play
-    commanders    who can be your commander, and with whom
-    abilities     what your commanders do once cast
     deckbuilding  colors, copies, cards never legal
+    commanders    who can be your commander, and with whom
+    discounts     what costs less than its mana value
+    mana_sinks    abilities that use up spare mana
+    free_cards    cards put into play, or brought back, for free
+    extra_cards   cards you get that aren't in the sims' card draw
+    extra_mana    mana you get that the sims have no card for
+    draw_waits    what a card needs before it draws
+    finds         cards found in your library
+    notes         what the sims don't play, put together from those
+    abilities     what your commanders do once cast
 
 Typical use:
 
@@ -36,10 +43,17 @@ from modules import (
     commanders,
     deckbuilding,
     deckfile,
+    discounts,
     draw_cards,
     draw_needs,
+    draw_waits,
+    extra_cards,
+    extra_mana,
+    finds,
+    free_cards,
     keywords,
     land_cards,
+    mana_sinks,
     notes,
     partners,
     ramp_cards,
@@ -142,11 +156,13 @@ class Profile(_Counts, total=False):
             guess at, which can put their plan off. Only there if there are
             any.
         commander_sink: What an ability of theirs that uses up a lot of mana
-            costs (notes.sink_mana). The sims never pay for it, but count how
-            often you could. Only there if one has such an ability.
+            costs (mana_sinks.sink_mana). The sims never pay for it, but
+            count how often you could. Only there if one has such an
+            ability.
         commander_sink_draws: That an ability like that gets you cards
-            (notes.sink_gets_cards) and the sims don't play it, so your hand
-            runs out less often than they show. Only there if one does.
+            (free_cards.sink_gets_cards) and the sims don't play it, so
+            your hand runs out less often than they show. Only there if one
+            does.
         commander_untaps: The commander whose lands enter untapped (The
             Wandering Minstrel), by name, so tapped lands cost you less than
             the sims show. Only there if one does.
@@ -538,14 +554,14 @@ def profile(
     missed = [note.text for note in ability_notes if note.missed]
     if missed:
         deck["commander_missed"] = missed
-    if sink := max(map(notes.sink_mana, commander_cards), default=0):
+    if sink := max(map(mana_sinks.sink_mana, commander_cards), default=0):
         deck["commander_sink"] = sink
     if "draws" not in ability and any(
-        map(notes.sink_gets_cards, commander_cards)
+        map(free_cards.sink_gets_cards, commander_cards)
     ):
         deck["commander_sink_draws"] = True
     for card in commander_cards:
-        if notes.UNTAPS_LANDS.search(cardtext.text_of(card)):
+        if extra_mana.UNTAPS_LANDS.search(cardtext.text_of(card)):
             deck["commander_untaps"] = card["name"]
     pairs = [
         (_played_as(one), _played_as(other))
@@ -711,9 +727,16 @@ SORTER = (
     ramp_cards,
     draw_cards,
     cardsort,
-    draw_needs,
-    notes,
-    commanders,
-    abilities,
     deckbuilding,
+    commanders,
+    discounts,
+    mana_sinks,
+    free_cards,
+    extra_cards,
+    extra_mana,
+    draw_waits,
+    draw_needs,
+    finds,
+    notes,
+    abilities,
 )

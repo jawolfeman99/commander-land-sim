@@ -10,7 +10,8 @@ from modules import (
     commanders,
     deckbuilding,
     deckfile,
-    notes,
+    free_cards,
+    mana_sinks,
     scryfall,
     sim_loader,
 )
@@ -800,7 +801,7 @@ def _check_sinks(results: support.Results) -> int:
         card = support.made_up_card(
             "Sink", "Legendary Creature \u2014 Elf", 4, text
         )
-        got = notes.mana_sink(card)
+        got = mana_sinks.mana_sink(card)
         # "Abilities that cost up to 5 mana ... mana you'd spend on it".
         if sink and not any(
             "which the sims never use" in note.text
@@ -822,18 +823,18 @@ def _check_sinks(results: support.Results) -> int:
         ("{2}{W}: Gain 5 life.\n{4}{B}: Return target creature.", 5),
         ("{B}: This creature gets +1/+0 until end of turn.", 0),
         ("{2}: Create a 1/1 colorless Sliver creature token.",
-         notes.SINK_COST),
+         mana_sinks.SINK_COST),
     ):  # fmt: skip
         card = support.made_up_card(
             "Sink", "Legendary Creature \u2014 Elf", 4, text
         )
-        if (got_mana := notes.sink_mana(card)) != mana:
+        if (got_mana := mana_sinks.sink_mana(card)) != mana:
             results.fail(f"{text!r}: {got_mana} mana to have, not {mana}")
     for text, gets_cards in SINK_CARD_CASES.items():
         card = support.made_up_card(
             "Sink", "Legendary Creature \u2014 Elf", 4, text
         )
-        if notes.sink_gets_cards(card) != gets_cards:
+        if free_cards.sink_gets_cards(card) != gets_cards:
             results.fail(f"{text!r}: gets you cards should be {gets_cards}")
     return len(SINK_CASES) + len(SINK_CARD_CASES)
 

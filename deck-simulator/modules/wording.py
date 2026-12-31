@@ -11,6 +11,9 @@ Typical use:
 
 import unicodedata
 
+# Ends a note that would read as praise without it.
+UNPLAYED = ", which the sims don't play"
+
 # Small counts are written as words: "two 2-mana rocks", not "2 2-mana rocks".
 COUNT_WORDS = [
     "no", "one", "two", "three", "four", "five", "six", "seven", "eight",

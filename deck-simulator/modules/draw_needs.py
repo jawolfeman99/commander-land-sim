@@ -34,7 +34,7 @@ from modules import (
     cardsort,
     cardtext,
     draw_cards,
-    notes,
+    draw_waits,
     scryfall,
     stages,
     wording,
@@ -649,7 +649,8 @@ def unseen(card: scryfall.Card) -> str:
         """Tells whether a draw waits for something, or costs mana."""
         text = cardtext.spell_out(ability.lower())
         return bool(
-            _waits_for(card, ability) or notes.pays_to_draw(text, "each time")
+            _waits_for(card, ability)
+            or draw_waits.pays_to_draw(text, "each time")
         )
 
     _, left = _sorted_without(card, unsure)
@@ -803,7 +804,7 @@ def as_commander(
     counted = _counted(card, deck)
     if counted.kind == "spell":
         return counted
-    price = notes.pays_to_draw(
+    price = draw_waits.pays_to_draw(
         cardtext.text_of(card),
         "each time" if counted.kind == "engine" else "more",
     )
