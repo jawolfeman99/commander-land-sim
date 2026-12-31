@@ -127,8 +127,8 @@ How cards are sorted (the sims only know these kinds):
 
 Some cards do more at a later stage: max speed, a Class's level 2, a solved Case, a Spacecraft with enough counters. That
 comes too late to count, so a card is sorted by what it does from the start (Endrider Catalyzer is a `spell`), and the
-report names the stage next to it: "but only at max speed". When a card's own words set a condition, the report quotes
-them: Temple of the False God makes mana, "but only if you control five or more lands".
+report names the stage next to it: "but only at max speed". A commander's is named too (Vnwxt,
+Verbose Host). When a card's own words set a condition, the report quotes them: Temple of the False God makes mana, "but only if you control five or more lands".
 
 A card with a second, lower price (warp, evoke, dash, suspend) is played at its full cost, and the report names the lower
 one: "can be cast for 1 mana (warp)", or "for no mana (evoke)" for Solitude. A spell you can pay for some other way

@@ -297,6 +297,28 @@ def check_pairings() -> int:
 # Made-up commanders: (name, rules text, keywords, the ability read, how the
 # last note starts).
 COMMANDER_CASES = [
+    # What it does at a later stage is said, with the stage (Vnwxt, Verbose
+    # Host), but not what it costs from the start (U.S.S. Voyager, whose
+    # land ramp is said once).
+    (
+        "Vnwxt",
+        "Start your engines! (If you have no speed, it starts at 1. Max speed "
+        "is 4.)\nMax speed \u2014 If you would draw a card, draw two cards "
+        "instead.",
+        ["Start your engines!"],
+        {},
+        "Vnwxt draws more each time you draw, but only at max speed",
+    ),
+    (
+        "Voyager",
+        "When Voyager enters, search your library for up to two basic land "
+        "cards, put them onto the battlefield tapped, then shuffle.\nStation "
+        "(Tap another creature you control: Put charge counters equal to its "
+        "power on this Spacecraft.)\n8+ | Flying",
+        ["Station"],
+        {},
+        "Voyager's land ramp isn't counted",
+    ),
     # As much mana as you have tokens starts at 1 (Hazel of the Rootbloom).
     (
         "Hazel",

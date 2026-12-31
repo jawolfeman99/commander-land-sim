@@ -71,7 +71,7 @@ def not_modeled(card: Card, kind: str) -> Note:
     """
     note = _on_time(card, kind)
     if not note.does:
-        note = _at_a_stage(card, kind)
+        note = later_on(card, kind)
     elif needs := _needs(card, kind, note):
         note = note._replace(does=_but_only(note.does, needs))
     note = _with_price(note, card, kind)
@@ -135,7 +135,7 @@ def _needs(card: Card, kind: str, note: Note) -> str:
     return ""
 
 
-def _at_a_stage(card: Card, kind: str) -> Note:
+def later_on(card: Card, kind: str) -> Note:
     """Says what more a card does once it reaches a stage (see stages).
 
     So does a creature whose spell waits until it's prepared: Tam, Observant
@@ -157,13 +157,14 @@ def _at_a_stage(card: Card, kind: str) -> Note:
     # A deck that can't feed its draw has it as a plain spell (Caretaker's
     # Talent, with no tokens): that's no news of a later stage.
     draws_first = cardsort.classify_card(card)["kind"] in cardsort.DRAW
+    from_the_start = _on_time(card, kind)
     for stage in later:
         then = card | {"oracle_text": f"{start}\n{stage.text}"}
         note = _on_time(then, kind)
         draws = cardsort.classify_card(then)["kind"] in cardsort.DRAW
         if not note.does and kind == "spell" and draws and not draws_first:
             note = Note(f"draws cards{wording.UNPLAYED}", _played_as(kind))
-        if note.does:
+        if note.does and note != from_the_start:
             return note._replace(does=_but_only(note.does, stage.when))
     return Note()
 

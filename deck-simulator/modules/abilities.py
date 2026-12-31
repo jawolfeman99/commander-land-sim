@@ -483,7 +483,8 @@ def _commander_note(card: Card, kind: str) -> str:
         # card_ability says that already, but not what it finds.
         does = found
     else:
-        does = notes.gets_cards(card, kind)
+        # Or what it does at a later stage, or once it turns over.
+        does = notes.gets_cards(card, kind) or notes.later_on(card, kind).does
     if not does:
         return ""
     # Some of the words say already that it's the sims that don't play it.
