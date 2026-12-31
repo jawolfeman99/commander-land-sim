@@ -31,8 +31,10 @@ TOP_TO_HAND = re.compile(
     r"|(?:top \w+ cards|that many cards from the top) of your library"
     r"(?:, where x is [^.]*)?(?:\. |, (?:then )?)"
     # Polygraph Orb puts two there, The Mana Rig up to two, and Codecracker
-    # Hound "one into your hand and the other into your graveyard".
-    rf"put (?:a card|(?:up to )?{cardtext.COUNT})(?: of them)? into your hand"
+    # Hound "one into your hand and the other into your graveyard". Choco,
+    # Seeker of Paradise says "you may put one of them".
+    rf"(?:you may )?put (?:a card|(?:up to )?{cardtext.COUNT})(?: of them)? "
+    r"into your hand"
     # Coiling Oracle: "Reveal the top card of your library. If it's a land
     # card, put it onto the battlefield. Otherwise, put that card into your
     # hand." Either way you get a card.

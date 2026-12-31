@@ -318,6 +318,17 @@ CARD_CASES = [
         "graveyard.",
         "value",
     ),
+    # You may take one, and why wouldn't you.
+    (
+        "Choco",
+        "Legendary Creature \u2014 Bird",
+        4,
+        "Whenever one or more Birds you control attack, look at that many "
+        "cards from the top of your library. You may put one of them into your "
+        "hand. Then put any number of land cards from among them onto the "
+        "battlefield tapped and the rest into your graveyard.",
+        "engine",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",
