@@ -704,12 +704,14 @@ MORE_IF = re.compile(
 )
 
 
-# "Draw X cards" (Gadwick, the Wizened), "for each" of something (Regal Force)
-# or "draw two cards instead" (Fblthp, the Lost). Nor when you lose cards for
+# "Draw X cards, where X is" what you have (Liliana's Standard Bearer), "for
+# each" of something (Regal Force) or "draw two cards instead" (Fblthp, the
+# Lost). An X with no such words is one you pay for (Gadwick, the Wizened), and
+# counts like any other. Nor when you lose cards for
 # them: Casey Jones, Vigilante discards three a turn later, and Herigast,
 # Erupting Nullkite exiles your hand. (net_draw has taken off a sure discard.)
 NO_SET_NUMBER = re.compile(
-    r"\b(?:x|equal to|for each|cards instead|discards?|exile your hand)\b"
+    r"\b(?:where x|equal to|for each|cards instead|discards?|exile your hand)\b"
 )
 
 

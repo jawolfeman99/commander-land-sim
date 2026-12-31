@@ -497,8 +497,9 @@ SPELLED_OUT = [
         "draw a card",
     ),
     # "Draw half X cards" (Hydroid Krasis), or 2 to the power of X
-    # (Mathemagics): X is yours to choose.
-    (r"\bdraws? (?:half x|2\u02e3) cards\b", "draw x cards"),
+    # (Mathemagics): X is yours to choose, and you pay for it (see X_COUNT).
+    (r"\bdraws? half x cards\b", f"draw {X_COUNT // 2} cards"),
+    (r"\bdraws? 2\u02e3 cards\b", "draw x cards"),
     # You're a player too: "Whenever a player casts a spell, that player may
     # pay {2}. If the player does, they draw a card" (Unifying Theory).
     (

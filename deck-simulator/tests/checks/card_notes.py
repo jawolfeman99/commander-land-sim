@@ -1671,6 +1671,32 @@ NOTE_CASES = [
         "Flying\nWhen this creature enters, draw two cards.",
         "costs 5 and draws two, played as a 2-mana creature that draws a card",
     ),
+    # Gadwick, the Wizened draws the X you paid for, Hydroid Krasis half of
+    # it, and Liliana's Standard Bearer an X that depends on the game.
+    (
+        "Gadwick Test",
+        "Creature",
+        6,
+        "When this creature enters, draw X cards.",
+        "costs 6 and draws three, played as a 2-mana creature that draws a "
+        "card",
+    ),
+    (
+        "Krasis Test",
+        "Creature",
+        5,
+        "When you cast this spell, you gain half X life and draw half X "
+        "cards. Round down each time.",
+        "costs 5, played as a 2-mana creature that draws a card",
+    ),
+    (
+        "Bearer Test",
+        "Creature",
+        3,
+        "When this creature enters, draw X cards, where X is the number of "
+        "creatures that died under your control this turn.",
+        "costs 3, played as a 2-mana creature that draws a card",
+    ),
     # Fblthp, the Lost draws two only if he came from your library.
     (
         "Lost Test",

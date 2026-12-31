@@ -381,7 +381,7 @@ Funeral Room // Awakening Hall	spell	brings cards back from the graveyard, which
 Furnace Hellkite	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell		
 Future Flight	draw2	costs 4, played as a 2-mana spell that draws two		
 Fyndhorn Elder	rock	costs 3 and adds 2, played as a 2-mana rock that adds 1		
-Gadwick, the Wizened	value	costs 6, played as a 2-mana creature that draws a card	commander	
+Gadwick, the Wizened	value	costs 6 and draws three, played as a 2-mana creature that draws a card	commander	
 Gaea's Cradle	land	land that makes more mana as the game goes on, played as 1 mana		G
 Gallifrey Council Chamber	land			WUBRG
 Galvanic Giant // Storm Reading	draw2	costs 7, played as a 2-mana spell that draws two		
@@ -453,7 +453,7 @@ Hollow Trees	land tapped	land that makes more mana as the game goes on, played a
 Homura, Human Ascendant // Homura's Essence	spell		commander	
 Honest Rutstein	spell	makes spells cheaper, played as a plain spell	commander	
 Hostile Hostel // Creeping Inn	land			C
-Hugs, Grisly Guardian	value	plays extra lands, which the sims don't, and costs 7, played as a 2-mana creature that draws a card	commander	
+Hugs, Grisly Guardian	value	plays extra lands, which the sims don't, and costs 7 and draws three, played as a 2-mana creature that draws a card	commander	
 Hulldrifter	draw2	costs 5, played as a 2-mana spell that draws two		
 Hunter's Talent	spell	draws cards, but only at level 3, which the sims don't play, played as a plain spell		
 Hydroelectric Specimen // Hydroelectric Laboratory	land			U

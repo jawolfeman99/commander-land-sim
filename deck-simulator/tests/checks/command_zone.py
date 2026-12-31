@@ -328,6 +328,14 @@ COMMANDER_CASES = [
         {"mana": 1},
         "Hazel adds 1 mana each turn after it's cast (it can make more",
     ),
+    # The X you pay for (Gadwick, the Wizened).
+    (
+        "Gadwick",
+        "When Gadwick enters, draw X cards.",
+        [],
+        {"cast_draw": 3},
+        "Gadwick draws three cards when it's cast",
+    ),
     # One that gives Elves a mana ability and is an Elf has it too (Clement,
     # the Worrywort, a Frog; Sachi, Daughter of Seshiro, a Shaman), and so does
     # one that puts the counter on itself (Rishkar, Peema Renegade), but not
