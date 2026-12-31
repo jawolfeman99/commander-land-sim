@@ -59,6 +59,10 @@ RUNS = {
     ),
     "mdfc": ("bonus-03-mdfc", ["mdfc.py", "deck"]),
     "deck_thinning": ("bonus-04-deck-thinning", ["thin.py", "deck"]),
+    "commander_value": (
+        "bonus-09-commander-value",
+        ["cmdrvalue.py", "deck", "--makes", "1", "--draws", "1"],
+    ),
     "missing_color": ("missing-color", ["missingcolor.py", "hand"]),
     "colors": ("colors", ["fixing.py", "deck", "--colors", "GUR"]),
     "colors_duals": (

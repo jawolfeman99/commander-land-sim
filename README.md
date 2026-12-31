@@ -190,6 +190,17 @@ cd bonus-02-fast-mana
 python3 fastmana.py deck --add ritual chrome --cut-lands 2
 ```
 
+## Bonus: should your commander draw cards or make mana?
+
+The [`bonus-09-commander-value/`](bonus-09-commander-value/) folder gives your commander something to do: extra mana
+every turn, extra cards every turn, or both. It also tells you whether a ramp commander pays for itself:
+
+```
+cd bonus-09-commander-value
+python3 cmdrvalue.py deck --draws 1
+python3 cmdrvalue.py deck --makes 2 --commander 5
+```
+
 ## Rebuild the video's charts
 
 ```

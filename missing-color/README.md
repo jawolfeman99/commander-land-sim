@@ -63,6 +63,8 @@ This folder adds real colors to the sim, written so later videos can reuse it wi
   nothing. Fetchlands come out of the basics and find a basic of the color you're shortest on. With colors off,
   these play the same games as `curve.py`'s tapped lands and fetchlands (`check_same.py` checks that too).
   The episode's numbers don't change: no deck in it has tapped lands or fetchlands.
+- Added for the web page's second round: two-color duals (`color_deck(..., pairs=)`, `missingcolor.py hand --pairs`) and the
+  curve shape video's casting rule with colors (`play(fit="best")`). Both off by default, so the video's numbers don't change.
 
 ### What this model assumes
 

@@ -219,3 +219,26 @@ input:disabled { opacity: 0.45; }
 .k-land.c-X { --kind: #d9b44a; }
 .k-off .cname { color: var(--text2); }
 .chart[hidden] { display: none; }
+
+/* a curve by mana value, and the wide select for color-heavy spells */
+fieldset label.curveon { display: flex; flex-wrap: wrap; margin: 0 0 12px; }
+fieldset label.curveon input { width: 18px; height: 18px; }
+fieldset label.curveon small { flex-basis: 100%; padding-left: 26px; }
+[data-hint="avg"]:empty { display: none; }
+.curvebox[hidden] { display: none; }
+.slots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0 0 14px; }
+.slots label { display: block; margin: 0; text-align: center; color: var(--text2); font-size: 0.8rem; }
+.slots input { padding: 6px 2px; text-align: center; font-size: 1rem; appearance: textfield; -moz-appearance: textfield; }
+.slots input::-webkit-inner-spin-button, .slots input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.hint.off { color: #ff9a76; }
+fieldset label.wide { grid-template-columns: 1fr; row-gap: 6px; }
+fieldset label.wide select { grid-column: 1; grid-row: auto; }
+select:disabled, input:disabled { opacity: 0.45; }
+.deckpresets { margin: 0 0 14px; }
+fieldset label[hidden] { display: none; }
+
+/* MDFCs, Moxes and rituals */
+details.more { margin: 0 0 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+details.more summary { margin-bottom: 12px; }
+details.more .hint { margin: 0 0 12px; }
+.k-land.c-C { --kind: #b8b0a8; }

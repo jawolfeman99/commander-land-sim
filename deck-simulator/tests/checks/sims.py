@@ -705,7 +705,7 @@ def check_fixing() -> int:
         {"U": 18, "G": 18}, colorless={"spell": 0.9, "ramp": 0, "draw": 0.5}
     )
     half = fixing.make_deck(
-        colors="GU", colorless={"spell": 0.5, "ramp": 1.0, "draw": 0}
+        colors="GU", no_color={"spell": 0.5, "ramp": 1.0, "draw": 0}
     )
     needs_none = {
         kind: [card[2] == "" for card in half if card[0] == kind]

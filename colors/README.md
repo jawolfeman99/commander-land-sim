@@ -41,6 +41,9 @@ pip install matplotlib
 python3 make_charts.py                   # charts/*.png
 ```
 
+Checked after the video: some decks held a 1-mana card with two colored pips, which can't exist. Fixing that changes
+none of the video's advice. See `one_mana_card_check.md`.
+
 ### What this model assumes
 
 - Same table rules as every earlier video: 99-card library, London mulligan, first mulligan free,

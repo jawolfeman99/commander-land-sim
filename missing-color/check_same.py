@@ -18,7 +18,7 @@ KEYS = ("lands", "mana", "spent", "wasted", "drawn", "gas", "discards", "missed"
         "empty", "cast", "idle", "dead", "land_draws", "cmdr_turn", "thinned")
 
 
-def check(games=20000, **deck_kw):
+def check(games=20000, fit="biggest", **deck_kw):
     rm, dm = curve.ramp_mix(deck_kw.get("ramp", 8)), curve.draw_mix(deck_kw.get("draw", 10))
     base = curve.build_deck(deck_kw.get("lands", 36), rm, dm,
                             curve.curve_for(deck_kw["avg"], deck_kw.get("lands", 36), rm, dm)
@@ -30,13 +30,15 @@ def check(games=20000, **deck_kw):
     s1, s2 = random.Random(9), random.Random(9)
     for g in range(games):
         h, lib, _ = curve.mulligan(base, r1)
-        a = curve.play(h, lib, cmdr, search_rng=s1)
+        a = curve.play(h, lib, cmdr, search_rng=s1, fit=fit)
         h, lib, _ = colorsim.mulligan(plain, r2, 0)
-        b = colorsim.play(h, lib, cmdr, cmdr_colors="", deck_colors="*", search_rng=s2)
+        b = colorsim.play(h, lib, cmdr, cmdr_colors="", deck_colors="*", search_rng=s2,
+                          fit=fit)
         for k in KEYS:
             if a[k] != b[k]:
                 sys.exit(f"game {g}: {k} differs\n{a[k]}\n{b[k]}")
-    print(f"same: {games:,} games, {deck_kw or 'base deck'}")
+    print(f"same: {games:,} games, {deck_kw or 'base deck'}"
+          + (", best fit" if fit == "best" else ""))
 
 
 if __name__ == "__main__":
@@ -48,3 +50,7 @@ if __name__ == "__main__":
     check(tapped=10)
     check(fetches=8, ramp=12)
     check(tapped=6, fetches=6, lands=38, commander=5)
+    # Episode 12's casting rule (added for the website).
+    check(fit="best")
+    check(fit="best", avg=3.8, ramp=14, draw=16, commander=6)
+    check(fit="best", tapped=6, fetches=4, avg=3.0)

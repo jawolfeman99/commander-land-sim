@@ -140,15 +140,19 @@
 
   var LAND = 0, SPELL = 1, SOL = 2, ROCK = 3, DORK = 4, GROWTH = 5, CULT = 6,
       CANTRIP = 7, DRAW2 = 8, DRAW3 = 9, ENGINE = 10, VALUE = 11,
-      TAPLAND_K = 12, FETCH_K = 13;   // tapped lands and fetchlands (only the color engine plays these)
+      TAPLAND_K = 12, FETCH_K = 13,   // tapped lands and fetchlands
+      MDFC = 14, MDFC_T = 15,         // spell/land cards: the land side can enter untapped, or not
+      MOX = 16, CHROME = 17, DIAMOND = 18, AMBER = 19, PETAL = 20, RITUAL = 21, SONG = 22;
   var NAMES = ["land", "spell", "sol", "rock", "dork", "growth", "cultivate",
-               "cantrip", "draw2", "draw3", "engine", "value"];
+               "cantrip", "draw2", "draw3", "engine", "value", "tapland", "fetch", "mdfc", "mdfc_t",
+               "mox", "chrome", "diamond", "amber", "petal", "ritual", "song"];
   var RAMP = [SOL, DORK, ROCK, GROWTH, CULT];
   var DRAWS = [CANTRIP, DRAW2, DRAW3, ENGINE, VALUE];
   var DRAW_SPELLS = [CANTRIP, DRAW2, DRAW3];
   var COST = {}; COST[SOL] = 1; COST[DORK] = 1; COST[ROCK] = 2; COST[GROWTH] = 2;
   COST[CULT] = 3; COST[CANTRIP] = 1; COST[DRAW2] = 2; COST[DRAW3] = 4;
   COST[ENGINE] = 3; COST[VALUE] = 2;
+  COST[MOX] = COST[CHROME] = COST[DIAMOND] = COST[AMBER] = COST[PETAL] = 0; COST[RITUAL] = 1; COST[SONG] = 3;
   var CARDS = {}; CARDS[CANTRIP] = 1; CARDS[DRAW2] = 2; CARDS[DRAW3] = 3; CARDS[VALUE] = 1;
   var TURNS = 12, RAMP_FIRST_UNTIL = 4, HAND_LIMIT = 7;
 
@@ -185,16 +189,18 @@
     return spells;
   }
 
-  function buildDeck(lands, ramp, draw, curve, tapped, fetches) {
+  // extras: MDFCs, Moxes and rituals (see deckParts()).
+  function buildDeck(lands, ramp, draw, curve, tapped, fetches, extras) {
     var deck = [], i;
     tapped = tapped || 0; fetches = fetches || 0;
     if (tapped + fetches > lands) throw new Error("more tapped lands and fetchlands than lands");
     for (i = 0; i < lands - tapped - fetches; i++) deck.push(LAND_CARD);
     for (i = 0; i < tapped; i++) deck.push(card(TAPLAND_K, 0));
     for (i = 0; i < fetches; i++) deck.push(card(FETCH_K, 0));
-    ramp.concat(draw).forEach(function (p) {
+    (extras ? extras.fast : []).concat(ramp, draw).forEach(function (p) {
       for (var i = 0; i < p[1]; i++) deck.push(card(p[0], COST[p[0]]));
     });
+    if (extras) for (i = 0; i < extras.mdfcs; i++) deck.push(card(extras.mdfcKind, extras.mdfcMv));
     var spells = curveSpells(curve || DEFAULT_CURVE);
     var need = 99 - deck.length;
     if (need < 0) throw new Error("more than 99 lands, ramp and draw");
@@ -232,9 +238,10 @@
     return s;
   }
 
-  function curveFor(avg, lands, ramp, draw) {
+  function curveFor(avg, lands, ramp, draw, mdfcs, mdfcMv) {
     var nfix = 0, mvfix = 0;
     ramp.concat(draw).forEach(function (p) { nfix += p[1]; mvfix += COST[p[0]] * p[1]; });
+    if (mdfcs) { nfix += mdfcs; mvfix += mdfcs * mdfcMv; }
     var nspell = 99 - lands - nfix;
     var want = avg * (99 - lands) - mvfix;
     var lo = -4.0, hi = 4.0;
@@ -339,7 +346,31 @@
   // (the defaults the core videos used). searchRng: land search takes a
   // random basic (curve.py's search_rng, used by the hand videos).
 
-  function play(hand, lib, commander, turns, searchRng) {
+  // curve.py's best_first and colorsim.py's: sums[i][n] is true if some of the
+  // cards from i on cost exactly n together (n up to your mana).
+  function sumsFrom(mvs, mana) {
+    var sums = new Array(mvs.length + 1), i, n;
+    sums[mvs.length] = new Uint8Array(mana + 1);
+    sums[mvs.length][0] = 1;
+    for (i = mvs.length - 1; i >= 0; i--) {
+      sums[i] = sums[i + 1].slice();
+      for (n = mvs[i]; n <= mana; n++) if (sums[i + 1][n - mvs[i]]) sums[i][n] = 1;
+    }
+    return sums;
+  }
+  // The most expensive card that is part of a combination using as much of
+  // your mana as possible. fits: cards you can afford, most expensive first.
+  function bestFirst(fits, mana) {
+    var mvs = fits.map(mvOf), sums = sumsFrom(mvs, mana), top = mana;
+    while (!sums[0][top]) top--;
+    for (var i = 0; i < fits.length; i++) {
+      if (top >= mvs[i] && sums[i + 1][top - mvs[i]]) return fits[i];
+    }
+    return fits[0];
+  }
+
+  // fit: "biggest" or "best", which spell to cast next (see curve.py's play).
+  function play(hand, lib, commander, turns, searchRng, fit) {
     hand = hand.slice();
     lib = lib.slice();
     var st = { pos: 0, lands: 0, rocks: 0, dorksReady: 0, dorksNew: 0, engines: 0,
@@ -445,6 +476,9 @@
         if (mvOf(c) > mvOf(best) ||
             (mvOf(c) === mvOf(best) && kindOf(c) === VALUE && kindOf(best) !== VALUE)) best = c;
       }
+      if (fit === "best" && fits.length > 1 && mvOf(best) < st.avail) {
+        best = bestFirst(sortedBy(fits, function (c) { return [-mvOf(c), kindOf(c) !== VALUE]; }), st.avail);
+      }
       pay(best);
       st.spent += mvOf(best);
       st.cast++;
@@ -510,6 +544,355 @@
     }
     out.cmdrTurn = st.cmdr || turns + 1;
     return out;
+  }
+
+  // ------------------------------------- MDFCs, Moxes and rituals (no colors)
+  // The rest of curve.py's play(): MDFCs (bonus video 3), Moxes and rituals
+  // (bonus video 2), with tapped lands, fetchlands and both casting rules. The
+  // shorter play() above is the same thing for decks without any of these.
+
+  var ALL_LANDS = [LAND, TAPLAND_K, FETCH_K], MDFCS = [MDFC, MDFC_T];
+  var MOXES = [MOX, CHROME, DIAMOND, AMBER], RITUALS = [PETAL, RITUAL, SONG];
+  var FAST = MOXES.concat(RITUALS);      // also the order they sit in the deck
+  var FAST_NAMES = FAST.map(function (k) { return NAMES[k]; });
+  var RITUAL_MANA = {}; RITUAL_MANA[PETAL] = 1; RITUAL_MANA[RITUAL] = 3; RITUAL_MANA[SONG] = 5;
+  var MDFC_LAND_UNTIL = 6, CHROME_UNTIL = 4, DIAMOND_SPARE = 1, EXTRAS_SEED = 1000003;
+  var TAPLAND_CARD = card(TAPLAND_K, 0), FETCH_CARD = card(FETCH_K, 0);
+  function among(c, kinds) { return kinds.indexOf(kindOf(c)) >= 0; }
+
+  // The land you'd rather lose: tapped first, then a basic, then a fetch.
+  function spareLand(hand) {
+    var order = [TAPLAND_CARD, LAND_CARD, FETCH_CARD];
+    for (var i = 0; i < order.length; i++) if (hand.indexOf(order[i]) >= 0) return order[i];
+    return null;
+  }
+
+  function fullBottom(hand, k) {
+    hand = hand.slice();
+    for (var n = 0; n < k; n++) {
+      var pick;
+      if (count(hand, ALL_LANDS) > 4) pick = spareLand(hand);
+      else {
+        var spells = hand.filter(function (c) { return kindOf(c) === SPELL; });
+        var others = hand.filter(function (c) { return !among(c, ALL_LANDS); });
+        pick = spells.length ? firstMax(spells) : others.length ? firstMax(others) : spareLand(hand);
+      }
+      remove(hand, pick);
+    }
+    return hand;
+  }
+
+  // websim.py's mulligan: when you decide to keep, an MDFC is a land and a Mox
+  // is a 2-mana rock.
+  function fullMulligan(deck, rng, mulls) {
+    for (;;) {
+      var lib = deck.slice();
+      rng.shuffle(lib);
+      var hand = lib.slice(0, 7);
+      lib = lib.slice(7);
+      var toBottom = Math.max(0, mulls - 1);
+      var seen = hand.map(function (c) {
+        return among(c, ALL_LANDS) || among(c, MDFCS) ? LAND_CARD : among(c, MOXES) ? card(ROCK, COST[ROCK]) : c;
+      });
+      if (toBottom >= 4 || keepRule(seen, mulls, toBottom)) {
+        var kept = fullBottom(hand, toBottom), rest = hand.slice();
+        kept.forEach(function (c) { remove(rest, c); });
+        return { hand: kept, lib: lib.concat(rest), mulls: mulls };
+      }
+      mulls++;
+    }
+  }
+
+  function fullPlay(hand, lib, commander, turns, searchRng, fit) {
+    hand = hand.slice();
+    lib = lib.slice();
+    var st = { pos: 0, lands: 0, rocks: 0, dorksReady: 0, dorksNew: 0, engines: 0, enginesNew: 0,
+               cmdr: null, spent: 0, other: 0, wasted: 0, drawn: 0, discards: 0, missed: 0,
+               played: false, avail: 0, t: 0, cast: 0, tapped: 0, amber: 0, manaNow: 0,
+               mdfcLand: 0, mdfcSpell: 0, moxPlayed: 0, ritualsCast: 0 };
+    var out = { lands: [], mana: [], spent: [], wasted: [], drawn: [], gas: [],
+                discards: [], missed: [], empty: [], cast: [], idle: [], dead: [] };
+    var fast = hand.concat(lib).some(function (c) { return among(c, FAST); });
+    function holds(c) { return hand.indexOf(c) >= 0; }
+
+    function draw(n) {
+      for (var i = 0; i < n; i++) {
+        if (st.pos < lib.length) { hand.push(lib[st.pos]); st.pos++; st.drawn++; }
+      }
+    }
+    function fetchLand() {
+      var basics = [];
+      for (var i = st.pos; i < lib.length; i++) if (lib[i] === LAND_CARD) basics.push(i);
+      if (!basics.length) return false;
+      lib.splice(searchRng.choice(basics), 1);
+      return true;
+    }
+    // asked: null (the untapped land if you have one), LAND or TAPLAND_K.
+    function landDrop(asked) {
+      if (st.played) return;
+      var kind = asked == null ? (holds(LAND_CARD) || holds(FETCH_CARD) ? LAND : TAPLAND_K) : asked;
+      if (kind === LAND && holds(FETCH_CARD)) kind = FETCH_K;     // untapped too, and thins
+      if (!holds(card(kind, 0))) { mdfcDrop(asked === TAPLAND_K); return; }
+      remove(hand, card(kind, 0));
+      st.played = true;
+      if (kind === FETCH_K && !fetchLand()) return;               // no basic left to find
+      st.lands++;
+      if (kind === TAPLAND_K) st.tapped++; else st.avail++;
+    }
+    // No other land to play: an MDFC, if you still want lands.
+    function mdfcDrop(tappedOnly) {
+      if (st.lands >= MDFC_LAND_UNTIL) return;
+      var best = null;
+      hand.forEach(function (c) {
+        if (kindOf(c) !== MDFC_T && (tappedOnly || kindOf(c) !== MDFC)) return;
+        if (best === null || mvOf(c) > mvOf(best) ||
+            (mvOf(c) === mvOf(best) && kindOf(c) === MDFC && kindOf(best) !== MDFC)) best = c;
+      });
+      if (best === null) return;
+      remove(hand, best);
+      st.played = true;
+      st.lands++;
+      st.mdfcLand++;
+      if (kindOf(best) === MDFC) st.avail++; else st.tapped++;
+    }
+    function pay(c) { remove(hand, c); st.avail -= mvOf(c); }
+
+    function tryCommander() {
+      if (st.cmdr !== null || st.avail < commander) return false;
+      st.avail -= commander;
+      st.spent += commander;
+      st.cmdr = st.t;
+      st.avail += st.amber;                                       // Mox Amber wakes up
+      return true;
+    }
+    function tryMox() {
+      var order = [MOX, AMBER, DIAMOND, CHROME];
+      for (var i = 0; i < order.length; i++) {
+        var k = order[i], c = card(k, 0);
+        if (!holds(c)) continue;
+        if (k === AMBER) {
+          st.amber++;
+          if (st.cmdr !== null) st.avail++;
+        } else {
+          if (k === DIAMOND) {
+            if (count(hand, ALL_LANDS) < Math.max(1, DIAMOND_SPARE + (st.played ? 0 : 1))) continue;
+            remove(hand, spareLand(hand));
+          } else if (k === CHROME) {
+            // Exile a spell if you have one, or else draw or green ramp.
+            if (st.t > CHROME_UNTIL) continue;
+            var pitch = hand.filter(function (x) { return kindOf(x) === SPELL; });
+            if (!pitch.length) pitch = hand.filter(function (x) { return among(x, DRAWS.concat([DORK, GROWTH, CULT])); });
+            if (!pitch.length) continue;
+            remove(hand, firstMax(pitch));
+          }
+          st.rocks++;
+          st.avail++;
+        }
+        remove(hand, c);
+        st.moxPlayed++;
+        return true;
+      }
+      return false;
+    }
+    // The fewest rituals from your hand, cheapest first, that get you to a
+    // point where enough(mana, mana gained) is true.
+    function ritualChain(enough) {
+      var have = sortedBy(hand.filter(function (c) { return among(c, RITUALS); }), function (c) { return [mvOf(c)]; });
+      for (var n = 1; n <= have.length; n++) {
+        for (var start = 0; start + n <= have.length; start++) {
+          var a = st.avail, chain = have.slice(start, start + n);
+          var ok = chain.every(function (c) {
+            if (a < mvOf(c)) return false;
+            a += RITUAL_MANA[kindOf(c)] - mvOf(c);
+            return true;
+          });
+          if (ok && enough(a, a - st.avail)) return chain;
+        }
+      }
+      return [];
+    }
+    function castRituals(chain) {
+      chain.forEach(function (c) {
+        pay(c);
+        st.avail += RITUAL_MANA[kindOf(c)];
+        st.other += mvOf(c);
+        st.ritualsCast++;
+      });
+    }
+    function tryRitualCommander() {
+      if (st.cmdr !== null) return false;
+      var chain = ritualChain(function (a) { return a >= commander; });
+      if (!chain.length) return false;
+      if (holds(card(SOL, COST[SOL])) && st.avail >= 1) return false;   // Sol Ring first, it may be enough
+      castRituals(chain);
+      return tryCommander();
+    }
+    // Mana spent if you keep casting the biggest spell that fits.
+    function spellsFor(mana) {
+      var left = mana;
+      hand.filter(function (c) { return kindOf(c) === SPELL || kindOf(c) === VALUE; }).map(mvOf)
+        .sort(function (a, b) { return b - a; }).forEach(function (mv) { if (mv <= left) left -= mv; });
+      return mana - left;
+    }
+    function tryRitualSpell() {
+      if (st.cmdr === null) return false;
+      var now = spellsFor(st.avail);
+      var chain = ritualChain(function (a, gain) { return spellsFor(a) - now >= gain; });
+      if (!chain.length) return false;
+      castRituals(chain);
+      while (trySpell()) { /* spend it */ }
+      return true;
+    }
+    function tryRamp() {
+      for (var i = 0; i < RAMP.length; i++) {
+        var k = RAMP[i], c = card(k, COST[k]);
+        if (!holds(c) || st.avail < COST[k]) continue;
+        pay(c);
+        st.other += COST[k];
+        if (k === SOL) { st.rocks += 2; st.avail += 2; }
+        else if (k === ROCK) { st.rocks++; st.avail++; }
+        else if (k === DORK) st.dorksNew++;
+        else {
+          if (fetchLand()) st.lands++;                            // enters tapped
+          if (k === CULT && fetchLand()) { hand.push(LAND_CARD); landDrop(); }
+        }
+        return true;
+      }
+      return false;
+    }
+    function tryEngine() {
+      var c = card(ENGINE, COST[ENGINE]);
+      if (!holds(c) || st.avail < COST[ENGINE]) return false;
+      pay(c); st.other += COST[ENGINE]; st.enginesNew++;
+      return true;
+    }
+    function castable() {
+      var fits = hand.filter(function (c) { return (kindOf(c) === SPELL || kindOf(c) === VALUE) && mvOf(c) <= st.avail; });
+      // An MDFC is a spell once your lands reach six without it.
+      if (count(hand, MDFCS) && st.lands + count(hand, ALL_LANDS) >= MDFC_LAND_UNTIL) {
+        fits = fits.concat(hand.filter(function (c) { return among(c, MDFCS) && mvOf(c) <= st.avail; }));
+      }
+      return fits;
+    }
+    function tryDrawSpell() {
+      var fits = hand.filter(function (c) { return among(c, DRAW_SPELLS) && mvOf(c) <= st.avail; });
+      if (!fits.length) return false;
+      var c = maxBy(fits, function (c) { return [CARDS[kindOf(c)], -mvOf(c)]; });
+      pay(c); st.other += mvOf(c); draw(CARDS[kindOf(c)]); landDrop();
+      return true;
+    }
+    function trySpell() {
+      var fits = castable();
+      if (!fits.length) return false;
+      fits = sortedBy(fits, function (c) { return [-mvOf(c), kindOf(c) !== VALUE]; });
+      var c = fits[0];
+      if (fit === "best" && fits.length > 1 && mvOf(c) < st.avail) c = bestFirst(fits, st.avail);
+      pay(c); st.spent += mvOf(c); st.cast++;
+      if (among(c, MDFCS)) st.mdfcSpell++;
+      if (kindOf(c) === VALUE) { draw(1); landDrop(); }
+      return true;
+    }
+    function needCards() { return !st.played || !castable().length; }
+
+    var early;
+    function runTurn(kind) {
+      landDrop(kind);
+      st.manaNow = st.lands - st.tapped + st.rocks + st.dorksReady + (st.cmdr !== null ? st.amber : 0);
+      for (;;) {
+        if (fast && tryMox()) continue;
+        if (tryCommander()) continue;
+        if (fast && tryRitualCommander()) continue;
+        if (early && (tryRamp() || tryEngine())) continue;
+        if (needCards() && tryDrawSpell()) continue;
+        if (fast && tryRitualSpell()) continue;
+        if (trySpell()) continue;
+        if (tryDrawSpell()) continue;
+        if ((!early && tryRamp()) || tryEngine()) continue;
+        break;
+      }
+      return st.spent + st.other;
+    }
+
+    for (var t = 1; t <= turns; t++) {
+      st.t = t;
+      st.dorksReady += st.dorksNew;
+      st.engines += st.enginesNew;
+      st.dorksNew = st.enginesNew = 0;
+      st.played = false;
+      draw(1 + st.engines);
+      st.avail = st.lands + st.rocks + st.dorksReady + (st.cmdr !== null ? st.amber : 0);
+      var before = st.spent + st.other;
+      early = t <= RAMP_FIRST_UNTIL;
+      var tapOption = holds(TAPLAND_CARD) || (st.lands < MDFC_LAND_UNTIL && count(hand, [MDFC_T]) > 0);
+      if (!(tapOption && (holds(LAND_CARD) || holds(FETCH_CARD)))) {
+        runTurn(null);
+      } else {
+        // Smart: try the untapped land, then the tapped one, and keep the
+        // tapped one unless it costs you mana this turn.
+        var snap = [hand.slice(), lib.slice(), Object.assign({}, st)];
+        var restore = function () { hand = snap[0].slice(); lib = snap[1].slice(); st = Object.assign({}, snap[2]); };
+        var gotUntapped = runTurn(LAND);
+        restore();
+        if (runTurn(TAPLAND_K) < gotUntapped) { restore(); runTurn(LAND); }
+      }
+      if (!st.played) st.missed++;
+      var manaNow = st.manaNow;
+      st.tapped = 0;
+      out.idle.push(st.spent + st.other === before && t >= 2);
+      out.dead.push(hand.filter(function (c) {
+        return (kindOf(c) === SPELL || kindOf(c) === VALUE) && mvOf(c) > manaNow + 1;
+      }).length);
+      st.wasted += st.avail;
+      out.empty.push(hand.length === count(hand, ALL_LANDS));
+      while (hand.length > HAND_LIMIT) {
+        var nl = count(hand, ALL_LANDS) > 2 ? [] : hand.filter(function (c) { return !among(c, ALL_LANDS); });
+        remove(hand, nl.length ? firstMax(nl) : spareLand(hand));
+        st.discards++;
+      }
+      out.lands.push(st.lands);
+      out.mana.push(manaNow);
+      out.spent.push(st.spent);
+      out.wasted.push(st.wasted);
+      out.drawn.push(st.drawn);
+      out.gas.push(hand.length - count(hand, ALL_LANDS));
+      out.discards.push(st.discards);
+      out.missed.push(st.missed);
+      out.cast.push(st.cast);
+    }
+    out.cmdrTurn = st.cmdr || turns + 1;
+    out.mdfcLand = st.mdfcLand; out.mdfcSpell = st.mdfcSpell;
+    out.moxPlayed = st.moxPlayed; out.ritualsCast = st.ritualsCast;
+    return out;
+  }
+
+  // websim.py's tally with add_extras.
+  function fullGame(tally, r, mulls) {
+    tally.game(r, mulls);
+    tally.add("mdfc_land", r.mdfcLand);
+    tally.add("mdfc_spell", r.mdfcSpell);
+    tally.add("mox_played", r.moxPlayed);
+    tally.add("rituals_cast", r.ritualsCast);
+  }
+
+  // What a deck is made of, from the page's or websim.py's options: ramp and
+  // draw mixes, MDFCs, and Moxes and rituals ({chrome: 1, ritual: 2}).
+  function deckParts(o) {
+    var fast = [];
+    FAST.forEach(function (k) { if (o.fast && o.fast[NAMES[k]]) fast.push([k, o.fast[NAMES[k]]]); });
+    var n = fast.reduce(function (a, p) { return a + p[1]; }, 0);
+    var mdfcs = o.mdfcs || 0;
+    return { lands: o.lands, ramp: rampMix(o.ramp), draw: drawMix(o.draw), fast: fast, nFast: n, mdfcs: mdfcs,
+             mdfcMv: o.mdfcMv || 3, mdfcKind: o.mdfcUntapped ? MDFC : MDFC_T, extras: mdfcs + n > 0,
+             room: 99 - o.lands - o.ramp - o.draw - mdfcs - n };
+  }
+  function curveOf(o, p) {
+    if (o.byCost) return byCostCurve(o.byCost, p.room);
+    return o.avg == null ? null : curveFor(o.avg, p.lands, p.ramp.concat(p.fast), p.draw, p.mdfcs, p.mdfcMv);
+  }
+  // websim.py's plain_deck. The Moxes and rituals sit right behind the lands.
+  function fullDeck(o, tapped, fetches) {
+    var p = deckParts(o);
+    return buildDeck(p.lands, p.ramp, p.draw, curveOf(o, p), tapped, fetches, p);
   }
 
   // ------------------------------------------------------------- the tally
@@ -582,27 +965,53 @@
   // ------------------------------------------------------------- deck test
   // web/websim.py's deck_test. opts: lands, ramp, draw, commander, games,
   // seed, turns, avg (null = the typical curve), tapped, fetches, colors
-  // ("" = no colors, or like "GU"), duals. onProgress(done, games) now and then.
+  // ("" = no colors, or like "GU"), duals (lands that make every color),
+  // twoColor (lands that make two), pips, byCost (eight numbers, spells that
+  // cost 1 to 8+, instead of avg), fit ("biggest" or "best", default best with
+  // byCost), colorless (lands), mdfcs, mdfcMv, mdfcUntapped, fast ({chrome: 1,
+  // ritual: 2}). MDFCs, Moxes and rituals need colors off. onProgress(done, games) now and then.
 
-  var SEARCH_SEED = 7919;
+  var SEARCH_SEED = { biggest: 7919, best: 1000 };
+
+  function byCostCurve(byCost, slots) {
+    var sum = 0, curve = {};
+    byCost.forEach(function (n, i) { sum += n; if (n) curve[i + 1] = n; });
+    if (byCost.length !== 8 || Math.min.apply(null, byCost) < 0 || sum !== slots) {
+      throw new Error("the curve needs eight numbers that add up to " + slots);
+    }
+    return curve;
+  }
 
   function deckTest(opts, onProgress) {
     var lands = opts.lands, commander = opts.commander;
     var games = opts.games || 20000, turns = opts.turns || TURNS;
     var tapped = opts.tapped || 0, fetches = opts.fetches || 0;
-    var colors = opts.colors || "", duals = opts.duals || 0;
-    var ramp = rampMix(opts.ramp), draw = drawMix(opts.draw);
+    var colors = opts.colors || "", duals = opts.duals || 0, twoColor = opts.twoColor || 0;
+    var pips = opts.pips || "normal", byCost = opts.byCost || null;
+    var fit = opts.fit || (byCost ? "best" : "biggest");
+    var p = deckParts(opts), ramp = p.ramp, draw = p.draw, colorless = opts.colorless || 0;
+    if (colors && p.extras) throw new Error("MDFCs, Moxes and rituals only work with colors off");
     var avg = opts.avg == null ? null : opts.avg;
     var seed = opts.seed == null ? 1 : opts.seed;
-    var rng = new PyRandom(seed), search = new PyRandom(seed + SEARCH_SEED);
-    var curve = avg == null ? null : curveFor(avg, lands, ramp, draw);
+    var rng = new PyRandom(seed);
+    var search = new PyRandom(seed + (p.extras && fit === "biggest" ? EXTRAS_SEED : SEARCH_SEED[fit]));
+    var curve = curveOf(opts, p);
     var tally = new Tally(turns, commander), deck, m;
     if (colors) {
       deck = buildDeck(lands, ramp, draw, curve);
-      var cdeck = colorDeck(deck, colors, duals, tapped, fetches);
+      var twoTapped = colors.length > 1 ? Math.min(tapped, twoColor) : 0;
+      var cdeck = colorDeck(deck, colors, { tower: duals, duals: twoColor - twoTapped, tappedDuals: twoTapped,
+                                            moreTapped: tapped - twoTapped, fetches: fetches, pips: pips, colorless: colorless });
       while (tally.n < games) {
         m = colorMulligan(cdeck, rng, 0);
-        colorGame(tally, colorPlay(m.hand, m.lib, commander, colors, colors, turns, search), m.mulls);
+        colorGame(tally, colorPlay(m.hand, m.lib, commander, colors, colors, turns, search, fit), m.mulls);
+        if (onProgress && tally.n % 1000 === 0) onProgress(tally.n, games);
+      }
+    } else if (p.extras) {
+      deck = fullDeck(opts, tapped, fetches);
+      while (tally.n < games) {
+        m = fullMulligan(deck, rng, 0);
+        fullGame(tally, fullPlay(m.hand, m.lib, commander, turns, search, fit), m.mulls);
         if (onProgress && tally.n % 1000 === 0) onProgress(tally.n, games);
       }
     } else if (tapped || fetches) {
@@ -612,20 +1021,23 @@
       var pdeck = plainDeck(deck);
       while (tally.n < games) {
         m = colorMulligan(pdeck, rng, 0);
-        tally.game(colorPlay(m.hand, m.lib, commander, "", "*", turns, search), m.mulls);
+        tally.game(colorPlay(m.hand, m.lib, commander, "", "*", turns, search, fit), m.mulls);
         if (onProgress && tally.n % 1000 === 0) onProgress(tally.n, games);
       }
     } else {
       deck = buildDeck(lands, ramp, draw, curve);
       while (tally.n < games) {
         m = mulligan(deck, rng);
-        tally.game(play(m.hand, m.lib, commander, turns, search), m.mulls);
+        tally.game(play(m.hand, m.lib, commander, turns, search, fit), m.mulls);
         if (onProgress && tally.n % 2000 === 0) onProgress(tally.n, games);
       }
     }
     var r = tally.result();
     r.lands = lands; r.commander = commander; r.turns = turns;
     r.tapped = tapped; r.fetches = fetches; r.colors = colors; r.duals = colors ? duals : 0;
+    r.colorless = colors ? colorless : 0; r.mdfcs = p.mdfcs; r.mdfc_mv = p.mdfcMv;
+    r.mdfc_untapped = p.mdfcKind === MDFC; r.fast = p.nFast ? opts.fast : null;
+    r.two_color = colors ? twoColor : 0; r.pips = pips; r.fit = fit;
     r.avg = Math.round(avgMv(deck) * 1000) / 1000;
     r.target = avg;
     var parts = [];
@@ -711,45 +1123,91 @@
     return true;
   }
 
-  function colorDeck(deck, colors, duals, tapped, fetches, split) {
+  // colorsim.pair_order: every pair of your colors, ordered so that the first
+  // k pairs give each color as even a share as they can.
+  function pairOrder(colors) {
+    var pairs = [], out = [], count = {}, i, j;
+    for (i = 0; i < colors.length; i++) {
+      count[colors[i]] = 0;
+      for (j = i + 1; j < colors.length; j++) pairs.push(colors[i] + colors[j]);
+    }
+    while (pairs.length) {
+      var best = minBy(pairs, function (p) {
+        return [Math.max(count[p[0]], count[p[1]]) + 1, count[p[0]] + count[p[1]], pairs.indexOf(p)];
+      });
+      remove(pairs, best);
+      out.push(best);
+      count[best[0]]++; count[best[1]]++;
+    }
+    return out;
+  }
+
+  // colorsim.even_split: k basics, topping up the colors that have fewest.
+  function evenSplit(k, colors, weight) {
+    var have = Object.assign({}, weight), out = [], cols = colors.split("");
+    for (var i = 0; i < k; i++) {
+      var c = minBy(cols, function (c) { return [have[c], colors.indexOf(c)]; });
+      have[c]++;
+      out.push(c);
+    }
+    return out;
+  }
+
+  function zeroCount(colors) {
+    var have = {};
+    colors.split("").forEach(function (c) { have[c] = 0; });
+    return have;
+  }
+  // The first k two-color duals (after skipping some), counted into have.
+  function dealPairs(k, skip, colors, have) {
+    var order = pairOrder(colors), out = [];
+    for (var i = 0; i < k; i++) {
+      var p = order[(skip + i) % order.length];
+      out.push(p);
+      if (p !== colors) { have[p[0]]++; have[p[1]]++; }
+    }
+    return out;
+  }
+  function countLands(deck) {
+    return deck.filter(function (c) { return kindOf(c) === LAND; }).length;
+  }
+  // The deck's nonland cards with their colors (labels: one per spell).
+  function addNonlands(out, deck, labels, rampColor, drawColor) {
+    var j = 0;
+    deck.forEach(function (c) { if (kindOf(c) === SPELL) out.push(cc("spell", mvOf(c), labels[j++])); });
+    deck.forEach(function (c) {
+      var k = kindOf(c), name = KIND_NAME[k];
+      if (k === SOL || k === ROCK) out.push(cc(name, mvOf(c), ""));
+      else if (k === DORK || k === GROWTH || k === CULT) out.push(cc(name, mvOf(c), rampColor));
+      else if (DRAWS.indexOf(k) >= 0) out.push(cc(name, mvOf(c), drawColor));
+    });
+    if (out.length !== deck.length) throw new Error("lost a card");
+    return out;
+  }
+
+  // missing-color/colorsim.py's color_deck, for the hand test. duals make
+  // every color, pairs make two, colorless ones make none.
+  function handColorDeck(deck, colors, duals, pairs, colorless) {
     var n = colors.length, gold = 0.1, dbl = 0.25, i;
-    split = split || colors.split("").map(function () { return 1; });
-    var rampColor = colors[0], drawColor = colors[n - 1];
     var rng = new PyRandom(0);
-    var wsum = split.reduce(function (a, b) { return a + b; }, 0);
     function dealOut(k) {
-      var raw = split.map(function (w) { return k * w / wsum; });
-      var got = raw.map(Math.floor), left = k - got.reduce(function (a, b) { return a + b; }, 0);
-      var idx = [];
-      for (var i = 0; i < n; i++) idx.push([raw[i] - got[i], i]);
-      // sorted(..., key=remainder, reverse=True) keeps ties in order
-      idx.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-      for (var j = 0; j < left; j++) got[idx[j][1]]++;
-      var out = [];
-      for (var c = 0; c < n; c++) for (var g = 0; g < got[c]; g++) out.push(colors[c]);
+      // split evenly, largest remainder first (all equal: in color order)
+      var out = [], each = Math.floor(k / n), left = k - each * n;
+      for (var c = 0; c < n; c++) for (var g = 0; g < each + (c < left ? 1 : 0); g++) out.push(colors[c]);
       return out;
     }
-    var nLands = deck.filter(function (c) { return kindOf(c) === LAND; }).length;
-    if (duals + fetches > nLands) throw new Error("more duals and fetchlands than lands");
-    if (tapped > nLands - fetches) throw new Error("more tapped lands than duals and basics");
-    var out = [];
+    var nLands = countLands(deck);
+    if (duals + pairs + colorless > nLands) throw new Error("more duals and colorless lands than lands");
+    var out = [], basics;
     for (i = 0; i < duals; i++) out.push(cc(C_LAND, 0, colors));
-    var basics = dealOut(nLands - duals - fetches);
+    if (pairs) {
+      // Unlike colorDeck, a two-color deck's pairs count here too (it makes no difference).
+      var have = zeroCount(colors);
+      dealPairs(pairs, 0, colors, have).forEach(function (p) { out.push(cc(C_LAND, 0, p)); });
+      basics = evenSplit(nLands - out.length - colorless, colors, have);
+    } else basics = dealOut(nLands - duals - colorless);
     basics.forEach(function (col) { out.push(cc(C_LAND, 0, col)); });
-    if (tapped) {
-      // Duals first, then basics taking turns between the colors.
-      var order = [], byCol = {}, cols = colors.split("");
-      for (i = 0; i < duals; i++) order.push(i);
-      cols.forEach(function (col) {
-        byCol[col] = [];
-        basics.forEach(function (b, j) { if (b === col) byCol[col].push(duals + j); });
-      });
-      while (cols.some(function (col) { return byCol[col].length; })) {
-        cols.forEach(function (col) { if (byCol[col].length) order.push(byCol[col].shift()); });
-      }
-      order.slice(0, tapped).forEach(function (j) { out[j] = cc(C_TAP, 0, out[j].c); });
-    }
-    for (i = 0; i < fetches; i++) out.push(cc(C_FETCH, 0, ""));
+    for (i = 0; i < colorless; i++) out.push(cc(C_LAND, 0, ""));
     var spells = deck.filter(function (c) { return kindOf(c) === SPELL; });
     var ngold = n > 1 ? pyRound(gold * spells.length) : 0;
     var labels = [];
@@ -759,15 +1217,61 @@
     var singles = [];
     spells.forEach(function (c, j) { if (labels[j].length === 1 && mvOf(c) >= 3) singles.push(j); });
     rng.sample(singles, pyRound(dbl * singles.length)).forEach(function (j) { labels[j] = labels[j] + labels[j]; });
-    spells.forEach(function (c, j) { out.push(cc("spell", mvOf(c), labels[j])); });
-    deck.forEach(function (c) {
-      var k = kindOf(c), name = KIND_NAME[k];
-      if (k === SOL || k === ROCK) out.push(cc(name, mvOf(c), ""));
-      else if (k === DORK || k === GROWTH || k === CULT) out.push(cc(name, mvOf(c), rampColor));
-      else if (DRAWS.indexOf(k) >= 0) out.push(cc(name, mvOf(c), drawColor));
-    });
-    if (out.length !== deck.length) throw new Error("lost a card");
-    return out;
+    return addNonlands(out, deck, labels, colors[0], colors[n - 1]);
+  }
+
+  // colors/fixing.py's color_deck, for the deck test. o: tower (lands that
+  // make every color), duals and tappedDuals (two colors), pips, fetches,
+  // moreTapped (tower lands first, then basics), colorless (lands that make
+  // only colorless mana).
+  var PIPS = ["single", "normal", "CC", "CCC"];
+  function colorDeck(deck, colors, o) {
+    var n = colors.length, rng = new PyRandom(0), i, out = [];
+    if (PIPS.indexOf(o.pips) < 0) throw new Error("pips must be one of " + PIPS.join(", "));
+    var tower = n > 1 ? o.tower : 0, duals = n > 1 ? o.duals : 0, tappedDuals = n > 1 ? o.tappedDuals : 0;
+    var nLands = countLands(deck);
+    if (tower + duals + tappedDuals + o.fetches + o.colorless > nLands) throw new Error("more fixing lands than lands");
+    var have = zeroCount(colors);
+    for (i = 0; i < tower; i++) out.push(cc(C_LAND, 0, colors));
+    if (n > 1) {
+      dealPairs(duals, 0, colors, have).forEach(function (p) { out.push(cc(C_LAND, 0, p)); });
+      dealPairs(tappedDuals, duals, colors, have).forEach(function (p) { out.push(cc(C_TAP, 0, p)); });
+    }
+    var basics = evenSplit(nLands - out.length - o.fetches - o.colorless, colors, have);
+    if (o.moreTapped > tower + basics.length) throw new Error("more tapped lands than lands that can be tapped");
+    basics.forEach(function (col) { out.push(cc(C_LAND, 0, col)); });
+    var spots = [];
+    for (i = 0; i < tower; i++) spots.push(i);
+    for (i = 0; i < basics.length; i++) spots.push(out.length - 1 - i);
+    spots.slice(0, o.moreTapped).forEach(function (j) { out[j] = cc(C_TAP, 0, out[j].c); });
+    for (i = 0; i < o.fetches; i++) out.push(cc(C_FETCH, 0, ""));
+    for (i = 0; i < o.colorless; i++) out.push(cc(C_LAND, 0, ""));
+
+    var spells = deck.filter(function (c) { return kindOf(c) === SPELL; });
+    var ngold = n > 1 ? pyRound(0.1 * spells.length) : 0, labels = [];
+    for (i = 0; i < ngold; i++) {
+      labels.push(rng.sample(colors.split(""), 2)
+        .sort(function (a, b) { return colors.indexOf(a) - colors.indexOf(b); }).join(""));
+    }
+    for (i = 0; i < spells.length - ngold; i++) labels.push(colors[i % n]);
+    rng.shuffle(labels);
+    function more(share, times, ok) {
+      var idx = [];
+      spells.forEach(function (c, j) { if (labels[j].length === 1 && ok(mvOf(c))) idx.push(j); });
+      rng.sample(idx, pyRound(share * idx.length)).forEach(function (j) {
+        labels[j] = new Array(times + 1).join(labels[j]);
+      });
+    }
+    if (o.pips === "normal") more(0.25, 2, function (mv) { return mv >= 3; });
+    else if (o.pips === "CC") more(0.5, 2, function (mv) { return mv >= 2; });
+    else if (o.pips === "CCC") {
+      more(0.5, 2, function (mv) { return mv === 2; });
+      more(0.5, 3, function (mv) { return mv >= 3; });
+    }
+    // fixing.py's cap_pips: a two-color card that costs 1 needs one pip.
+    spells.forEach(function (c, j) { labels[j] = labels[j].slice(0, mvOf(c)); });
+    return addNonlands(out, deck, labels, has(colors, "G") ? "G" : colors[0],
+                       has(colors, "U") ? "U" : colors[n - 1]);
   }
 
   // colorsim.plain_deck: no colors, the same games as curve.py.
@@ -782,7 +1286,11 @@
   }
 
   // colorsim.pay_plan: which sources pay for the pips plus generic mana.
-  function payPlan(pool, need, generic) {
+  // later: pips of spells you still want to cast this turn. Sources for those
+  // stay untapped.
+  function payPlan(pool, need, generic, later) {
+    var ours = need.length;
+    if (later) need += later;
     if (need.length + generic > pool.length) return null;
     var match = new Map(), i, j;            // pool index -> pip index
     if (need.length) {
@@ -822,11 +1330,39 @@
         return [pool[j].length, -sum];
       });
     }
-    return Array.from(match.keys()).concat(rest.slice(0, generic));
+    return Array.from(match.keys()).filter(function (j) { return match.get(j) < ours; }).concat(rest.slice(0, generic));
+  }
+
+  // colorsim.best_first: bestFirst with colors. Only combinations your
+  // sources can pay for, pips and all, count. Returns [card, pips of the rest
+  // of the combination].
+  function colorBestFirst(fits, pool) {
+    var mvs = fits.map(function (c) { return c.mv; }), sums = sumsFrom(mvs, pool.length);
+    function find(i, left, need, generic) {
+      for (var j = i; j < fits.length; j++) {
+        var c = fits[j];
+        if (j > i && c === fits[j - 1]) continue;      // same card, same answer
+        if (c.mv > left || !sums[j + 1][left - c.mv]) continue;
+        var n = need + c.c, g = generic + c.mv - c.c.length;
+        if (c.mv === left) {
+          if (payPlan(pool, n, g) !== null) return [c];
+        } else {
+          var more = find(j + 1, left - c.mv, n, g);
+          if (more !== null) return [c].concat(more);
+        }
+      }
+      return null;
+    }
+    for (var total = pool.length; total > 0; total--) {
+      if (!sums[0][total]) continue;
+      var combo = find(0, total, "", 0);
+      if (combo !== null) return [combo[0], combo.slice(1).map(function (c) { return c.c; }).join("")];
+    }
+    return [fits[0], ""];
   }
 
   // colorsim.play: one goldfish game with colors (and tapped lands, fetchlands).
-  function colorPlay(hand, lib, commander, cmdrColors, deckColors, turns, searchRng) {
+  function colorPlay(hand, lib, commander, cmdrColors, deckColors, turns, searchRng, fit) {
     hand = hand.slice(); lib = lib.slice();
     var perm = [], pool = [], newDorks = [];
     var st = { pos: 0, cmdr: null, spent: 0, other: 0, wasted: 0, drawn: 0, discards: 0,
@@ -907,11 +1443,11 @@
       if (c.k !== C_TAP) pool.push(c.c);
     }
     function canPay(card) { return payPlan(pool, card.c, card.mv - card.c.length) !== null; }
-    function spend(cost, need) {
-      payPlan(pool, need, cost - need.length).sort(function (a, b) { return b - a; })
+    function spend(cost, need, later) {
+      payPlan(pool, need, cost - need.length, later).sort(function (a, b) { return b - a; })
         .forEach(function (j) { pool.splice(j, 1); });
     }
-    function pay(card) { remove(hand, card); spend(card.mv, card.c); }
+    function pay(card, later) { remove(hand, card); spend(card.mv, card.c, later); }
     function first(kind) {
       for (var i = 0; i < hand.length; i++) if (hand[i].k === kind && canPay(hand[i])) return hand[i];
       return null;
@@ -965,8 +1501,12 @@
     function trySpell() {
       var fits = castable();
       if (!fits.length) return false;
-      var c = maxBy(fits, function (c) { return [c.mv, c.k === "value"]; });
-      pay(c); st.spent += c.mv; st.cast++;
+      var c = maxBy(fits, function (c) { return [c.mv, c.k === "value"]; }), later = "";
+      if (fit === "best" && fits.length > 1 && c.mv < pool.length) {
+        var plan = colorBestFirst(sortedBy(fits, function (c) { return [-c.mv, c.k !== "value"]; }), pool);
+        c = plan[0]; later = plan[1];
+      }
+      pay(c, later); st.spent += c.mv; st.cast++;
       if (c.k === "value") { draw(1); landDrop(); }
       return true;
     }
@@ -1181,6 +1721,57 @@
              keep: keep.result(), mulligan: mull.result() };
   }
 
+  // ---------------------------------- hands with MDFCs, Moxes and rituals
+  // websim.py's deal and hand_test. opts as handTest, plus the deck's mdfcs,
+  // mdfcMv, mdfcUntapped and fast. cards can also be "mdfc", "chrome"...
+
+  function fullDeal(deck, rng, lands, cards) {
+    var pool = deck.slice(), hand = [], i;
+    rng.shuffle(pool);
+    function firstOf(ok) {
+      for (var i = 0; i < pool.length; i++) if (ok(pool[i])) return i;
+      throw new Error("the deck doesn't have those cards");
+    }
+    var named = cards.slice();
+    for (i = 0; i < lands; i++) named.unshift(LAND_CARD);
+    named.forEach(function (c) {
+      // Not in this deck: it replaces a random spell.
+      if (pool.indexOf(c) < 0) pool[firstOf(function (x) { return kindOf(x) === SPELL; })] = c;
+      remove(pool, c);
+      hand.push(c);
+    });
+    while (hand.length < 7) {
+      hand.push(pool.splice(firstOf(function (c) { return !among(c, ALL_LANDS) && !among(c, MDFCS); }), 1)[0]);
+    }
+    rng.shuffle(pool);
+    return { hand: hand, lib: pool };
+  }
+
+  function fullHandTest(opts, onProgress) {
+    var games = opts.games || 20000, turns = opts.turns || TURNS, commander = opts.commander;
+    var seed = opts.seed == null ? 1 : opts.seed, names = opts.cards || [];
+    function inHand(n) { return names.filter(function (c) { return c === n; }).length; }
+    // The deck has at least what's in the hand.
+    var o = Object.assign({}, opts, { fast: {}, mdfcs: Math.max(opts.mdfcs || 0, inHand("mdfc")) });
+    FAST_NAMES.forEach(function (n) { o.fast[n] = Math.max((opts.fast || {})[n] || 0, inHand(n)); });
+    var p = deckParts(o), deck = fullDeck(o, 0, 0);
+    var cards = names.map(function (c) { return c === "mdfc" ? card(p.mdfcKind, p.mdfcMv) : parseCard(c); });
+    if (opts.handLands + cards.length > 7) throw new Error("more than seven cards");
+    var keep = new Tally(turns, commander), mull = new Tally(turns, commander);
+    var rng = new PyRandom(seed), search = new PyRandom(seed + EXTRAS_SEED);
+    for (var g = 0; g < games; g++) {
+      var d = fullDeal(deck, rng, opts.handLands, cards);
+      fullGame(keep, fullPlay(d.hand, d.lib, commander, turns, search, "biggest"), 0);
+      var m = fullMulligan(deck, rng, opts.alreadyMulled ? 2 : 1);
+      fullGame(mull, fullPlay(m.hand, m.lib, commander, turns, search, "biggest"), m.mulls);
+      if (onProgress && (g + 1) % 1000 === 0) onProgress(g + 1, games);
+    }
+    return { deck_avg: Math.round(avgMv(deck) * 1000) / 1000, deck_lands: opts.lands,
+             ramp: opts.ramp, draw: opts.draw, commander: commander, mdfcs: p.mdfcs, fast: p.nFast,
+             fast_in_deck: o.fast, already_mulled: !!opts.alreadyMulled, games: games,
+             keep: keep.result(), mulligan: mull.result() };
+  }
+
   // ------------------------------------------------------- color hand test
   // missing-color/missingcolor.py's deal and hand_test: a hand with colored
   // lands, kept or mulliganed, in a deck with colors.
@@ -1236,9 +1827,9 @@
     var rng = new PyRandom(seed), search = new PyRandom(seed + 7919);
     var ramp = rampMix(opts.ramp), draw = drawMix(opts.draw);
     var avg = opts.avg == null ? null : opts.avg;
-    var deck = colorDeck(buildDeck(opts.lands, ramp, draw,
-      avg == null ? null : curveFor(avg, opts.lands, ramp, draw)), colors, opts.duals || 0, 0, 0);
-    var lands = opts.handColors || [];
+    var deck = handColorDeck(buildDeck(opts.lands, ramp, draw,
+      avg == null ? null : curveFor(avg, opts.lands, ramp, draw)), colors, opts.duals || 0, opts.twoColor || 0, opts.colorless || 0);
+    var lands = (opts.handColors || []).map(function (c) { return c === "C" ? "" : c; });     // C: a colorless land
     var cards = (opts.cards || []).map(parseColorCard);
     if (lands.length + cards.length > 7) throw new Error("more than seven cards");
     var keep = new Tally(turns, commander), mull = new Tally(turns, commander);
@@ -1255,21 +1846,30 @@
     });
     return { deck_avg: Math.round(avgMv(plain) * 1000) / 1000, deck_lands: opts.lands,
              ramp: opts.ramp, draw: opts.draw, commander: commander, colors: colors,
-             duals: opts.duals || 0, already_mulled: !!opts.alreadyMulled, games: games,
+             duals: opts.duals || 0, pairs: opts.twoColor || 0, colorless: opts.colorless || 0, already_mulled: !!opts.alreadyMulled, games: games,
              keep: keep.result(), mulligan: mull.result() };
   }
 
-  // One job from the page: {kind: "deck" | "hand" | "colorhand", opts}.
+  // One job from the page: {kind: "deck" | "hand" | "fasthand" | "colorhand", opts}.
   function run(job, onProgress) {
-    var fn = job.kind === "hand" ? handTest : job.kind === "colorhand" ? colorHandTest : deckTest;
+    var fn = job.kind === "hand" ? handTest : job.kind === "fasthand" ? fullHandTest : job.kind === "colorhand" ? colorHandTest : deckTest;
     return fn(job.opts, onProgress);
   }
 
-  var api = { run: run, PyRandom: PyRandom, deckTest: deckTest, handTest: handTest, colorHandTest: colorHandTest, curveFor: curveFor,
+  var api = { run: run, PyRandom: PyRandom, deckTest: deckTest, handTest: handTest, fullHandTest: fullHandTest, pairOrder: pairOrder, colorHandTest: colorHandTest, curveFor: curveFor,
               rampMix: rampMix, drawMix: drawMix, buildDeck: buildDeck, avgMv: avgMv,
-              typicalAvg: function (lands, ramp, draw) {
-                return avgMv(buildDeck(lands, rampMix(ramp), drawMix(draw), null));
+              // These take a deck as the page reads it.
+              // How many spells cost 1, 2, ... 8+ (your other spells only).
+              spellCounts: function (d) {
+                var deck = fullDeck(d);
+                return [1, 2, 3, 4, 5, 6, 7, 8].map(function (mv) {
+                  return deck.filter(function (c) { return c === card(SPELL, mv); }).length;
+                });
               },
+              // Its average mana value. Throws if the deck can't be built.
+              deckAvg: function (d) { return avgMv(fullDeck(d)); },
+              room: function (d) { return deckParts(d).room; },
+              PIPS: PIPS, FAST: FAST_NAMES,
               MAX_RAMP: RAMP_ORDER.length, MAX_DRAW: DRAW_ORDER.length, TURNS: TURNS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CommanderSim = api;

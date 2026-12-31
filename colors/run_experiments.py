@@ -4,6 +4,7 @@ Runs every experiment for the lands-in-2-to-5-colors episode and writes
 data/*.csv.
     python3 run_experiments.py               # 40,000 games per deck
     python3 run_experiments.py --games 5000  # quick draft
+    python3 run_experiments.py --cap-pips --out data_cap_pips   # see one_mana_card_check.md
 Only needs the Python standard library.
 """
 import argparse
@@ -37,8 +38,8 @@ def run(kw):
     return out
 
 
-def write(name, rows):
-    with open(os.path.join(DATA, name), "w", newline="") as f:
+def write(folder, name, rows):
+    with open(os.path.join(folder, name), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -49,13 +50,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--games", type=int, default=40000)
     ap.add_argument("--only", default=None, help="run one file, e.g. 2_duals.csv")
+    ap.add_argument("--cap-pips", action="store_true",
+                    help="two-color cards that cost 1 need one pip, not two (off: as in the video)")
+    ap.add_argument("--out", default=DATA, help="folder for the CSVs (default data/)")
     g = ap.parse_args()
     games, only = g.games, g.only
-    os.makedirs(DATA, exist_ok=True)
+    if g.cap_pips and os.path.realpath(g.out) == os.path.realpath(DATA):
+        ap.error("--cap-pips needs its own --out folder; data/ holds the video's numbers")
+    os.makedirs(g.out, exist_ok=True)
     # Base deck: 36 lands (basics split evenly plus one Command Tower),
     # 8 ramp (green), 10 draw (blue), typical curve (average 3.17), a 5-mana
     # commander needing one pip of each of its colors, "normal" pips.
     base = dict(games=games)
+    if g.cap_pips:
+        base["cap_pips"] = True
     jobs = {}
     # 1. The color tax, and does the land count change with colors?
     jobs["1_lands_by_colors.csv"] = [
@@ -95,7 +103,7 @@ def main():
             if only and name != only:
                 continue
             rows = pool.map(run, js, chunksize=1)
-            write(name, rows)
+            write(g.out, name, rows)
 
 
 if __name__ == "__main__":

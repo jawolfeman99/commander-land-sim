@@ -1,5 +1,6 @@
 {
  "already_mulled": false,
+ "colorless": 0,
  "colors": "GU",
  "commander": 4,
  "deck_avg": 3.175,
@@ -249,5 +250,6 @@
   "wasted_t8": 2.292,
   "wasted_t9": 3.246
  },
+ "pairs": 0,
  "ramp": 8
 }
