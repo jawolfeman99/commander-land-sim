@@ -275,7 +275,7 @@ Caesar, Legion's Emperor	engine	costs 4, played as a 3-mana card that draws an e
 Caged Sun	spell	makes mana in a way the sims don't play, played as a plain spell		
 Calciform Pools	land			WU
 Caldera Lake	land tapped			UR
-Call of the Ring	engine			
+Call of the Ring	engine				how often you choose a creature as your Ring-bearer
 Camellia, the Seedmiser	spell		commander	
 Canopy Vista	land			WG
 Canyon Slough	land tapped			BR
@@ -630,7 +630,7 @@ Expressive Iteration	draw2
 Extraplanar Lens	spell	makes mana in a way the sims don't play, played as a plain spell		
 Eye of Ramos	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Eye of Ugin	spell	finds you a colorless creature card, and makes spells cheaper, played as a plain spell		
-Ezuri, Stalker of Spheres	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Ezuri, Stalker of Spheres	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		how often you proliferate
 Fabled Passage	land tapped fetch			WUBRG
 Fabricate	spell	finds you an artifact card, which the sims don't play, played as a plain spell		
 Fabrication Foundry	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -768,7 +768,7 @@ Ghalta, Stampede Tyrant	spell	can get cards into play for free, which the sims d
 Ghitu Encampment	land tapped			R
 Ghost Quarter	land			C
 Ghost Town	land			C
-Ghostly Pilferer	engine				your opponents
+Ghostly Pilferer	engine				your opponents and how often this creature becomes untapped
 Gideon's Memorial	spell	makes mana in a way the sims don't play, played as a plain spell		
 Gifts Ungiven	spell	finds you cards an opponent picks from, which the sims don't play, played as a plain spell		
 Gilded Goose	spell	makes mana in a way the sims don't play, played as a plain spell		
@@ -860,7 +860,7 @@ HELIOS One	land			C
 Hagra Mauling // Hagra Broodpit	land tapped			B
 Halana and Alena, Partners	spell		commander	
 Halimar Depths	land tapped			U
-Haliya, Guided by Light	engine		commander		whether you've gained 3 or more life this turn
+Haliya, Guided by Light	engine		commander		you gain life
 Hall	land tapped			WR
 Hall of Echoes	land			C
 Hall of Heliod's Generosity	land			C
@@ -1346,7 +1346,7 @@ Nimbus Maze	land			WU
 Nissa, Leyline Tamer	engine	can get cards into play for free, which the sims don't play, and costs 7, played as a 3-mana card that draws an extra card every turn	commander		a land you control enters
 Niv-Mizzet, Ghost Counsel	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		you gain life
 Niv-Mizzet, Parun	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		a player casts an instant or sorcery spell
-Niv-Mizzet, Visionary	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		your opponents
+Niv-Mizzet, Visionary	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		dealing noncombat damage
 Niv-Mizzet, the Firemind	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander	
 Nivix, Aerie of the Firemind	land			C
 Noble Hierarch	dork			
@@ -1537,7 +1537,7 @@ Rakdos Keyrune	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Rakdos Locket	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Rakdos Signet	rock			
 Rakdos, Lord of Riots	spell	makes spells cheaper, played as a plain spell	commander	
-Rakdos, Patron of Chaos	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander	
+Rakdos, Patron of Chaos	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		an opponent's choice
 Ral, Crackling Wit	spell	draws with a minus ability, which the sims don't play, played as a plain spell		
 Ramos, Dragon Engine	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Rampant Growth	growth			
@@ -1576,7 +1576,7 @@ Remote Farm	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Remote Isle	land tapped			U
 Replicating Ring	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Reprieve	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Resonating Lute	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn		
+Resonating Lute	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn			whether you have seven or more cards in your hand
 Restless Anchorage	land tapped			WU
 Restless Bivouac	land tapped			WR
 Restless Cottage	land tapped			BG
@@ -1749,7 +1749,7 @@ Shalai, Voice of Plenty	spell		commander
 Shamanic Revelation	draw3	costs 5, played as a 4-mana spell that draws three			how many it counts ("a card for each creature you control")
 Shambling Vent	land tapped			WB
 Shang-Chi, Master of Kung Fu	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
-Shanid, Sleepers' Scourge	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Shanid, Sleepers' Scourge	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		how often you play a legendary land or cast a legendary spell
 Shared Roots	growth			
 Sharlayan, Nation of Scholars	land tapped			WU
 Shattered Landscape	land tapped fetch			WBR
@@ -2068,7 +2068,7 @@ The Fair Basilica	land tapped			W
 The Fire Crystal	spell	makes spells cheaper, played as a plain spell		
 The First Sliver	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 The Gaffer	engine		commander		you gain life
-The Gitrog Monster	engine	plays extra lands, which the sims don't, and costs 5, played as a 3-mana card that draws an extra card every turn	commander	
+The Gitrog Monster	engine	plays extra lands, which the sims don't, and costs 5, played as a 3-mana card that draws an extra card every turn	commander		how often one or more land cards are put into your graveyard from anywhere
 The Gold Saucer	land			C
 The Goose Mother	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 The Great Henge	engine	makes mana in a way the sims don't play, and costs up to 9, played as a 3-mana card that draws an extra card every turn			a nontoken creature you control enters
@@ -2202,7 +2202,7 @@ Turntimber Grove	land tapped			G
 Turntimber Symbiosis // Turntimber, Serpentine Wood	land	can get cards into play for free, which the sims don't play, played as a plain land		G
 Turtle Lair	land			WUBRG
 Twilight Mire	land			BG
-Twilight Prophet	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
+Twilight Prophet	engine	costs 4, played as a 3-mana card that draws an extra card every turn			whether you have the city's blessing
 Twisted Landscape	land tapped fetch			BRG
 Twitching Doll	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Two-Headed Hellkite	engine	costs 6, played as a 3-mana card that draws an extra card every turn			combat
@@ -2264,7 +2264,7 @@ Vault of Whispers	land			B
 Vault of the Archangel	land			C
 Vec Townships	land			WG
 Vector, Imperial Capital	land tapped			BR
-Vega, the Watcher	engine		commander	
+Vega, the Watcher	engine		commander		how often you cast a spell from anywhere other than your hand
 Veil of Summer	cantrip	draws only if an opponent has cast a blue or black spell this turn, played as a 1-mana spell that draws a card		
 Veinfire Borderpost	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Veldt	land			WG
@@ -2283,7 +2283,7 @@ Victimize	spell	brings cards back from the graveyard, which the sims don't play,
 Victory Chimes	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Vigorbloom Annex	land			WG
 Vigorbloom Charm	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Vilis, Broker of Blood	engine	costs 8, played as a 3-mana card that draws an extra card every turn	commander	
+Vilis, Broker of Blood	engine	costs 8, played as a 3-mana card that draws an extra card every turn	commander		how often you lose life
 Village Rites	draw2			
 Villainous Hideout	land			WUBRG
 Villainous Wealth	spell	can get cards into play for free, which the sims don't play, played as a plain spell		

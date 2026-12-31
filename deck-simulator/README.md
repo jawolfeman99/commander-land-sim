@@ -258,7 +258,8 @@ play your whole deck, not in the ones about one hand, one card or your colors.
 Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
 when you're ahead of them (Padeem, Consul of Innovation) or when luck is with you: a coin flip, a die, a clash, the right
 card on top (Domri Rade). Others need a creature of yours to die or be sacrificed (Skullclamp; Krav, the Unredeemed), or
-something done twice in a turn (Alphinaud Leveilleur's second spell), or counters put on your cards (Danny Pink). An
+something done twice in a turn (Alphinaud Leveilleur's second spell), counters put on your cards (Danny Pink), or
+something else no sim plays (the crimes of Marchesa, Dealer of Death). An
 opponent may get to choose (Combustible Gearhulk), or counters set how many you draw (Cosima, God of the Voyage). No sim
 plays that, so each still counts as an extra card every turn, and the report lists them as a guess. So is one that draws
 by using up tokens you only get that way (Professional Face-Breaker's Treasure), or from any player's spells if your

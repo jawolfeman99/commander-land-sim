@@ -81,7 +81,8 @@ _ONLY_IF = re.compile(r"\bdraw a card (if it(?:s| has) ([^.,\n]*))")
 _ENTERS = re.compile(
     r"\b[Ww]henever [^.\n]*?\b(?:an?|another|one or more)(?: other)?"
     rf" ({card_types.TYPES}) you control(?: with ([^.,\n]*?))?"
-    r" (?:enters?|dies?)\b(?! or\b)"
+    # Few enter "during combat" (The Blue Spirit), whatever your deck has.
+    r" (?:enters?|dies?)\b(?! or\b| during combat\b)"
 )
 # "Whenever you cast an Aura, Equipment, or Vehicle spell" (Sram), "Whenever
 # you cast a spell with mana value 5 or greater" (Up the Beanstalk), "Whenever
@@ -120,7 +121,7 @@ _THINGS = {
     "you gain life": _Thing(
         re.compile(
             r"\bwhenever you gain life\b"
-            r"|\bif you gained (?:\w+ or more )?life this turn\b"
+            r"|\bif you(?:'ve)? gained (?:\w+ or more )?life this turn\b"
         ),
         re.compile(
             r"\b(?:you\b[^.]*\bgain|(?:target|each) player gains) "
@@ -205,15 +206,17 @@ _UNSEEN = {
         # "Deals 5 or more damage to a player" (Dragonborn Champion).
         r"|\bdeals? (?:\w+ or more )?damage\b"
     ),
+    # Taii Wakeen: to a creature, by as much as its toughness. Niv-Mizzet,
+    # Visionary: to an opponent.
+    "dealing noncombat damage": re.compile(r"\bdeals? noncombat damage\b"),
     OPPONENTS: re.compile(
-        r"\bopponents?\b|\banother player\b|\benchanted player\b"
+        r"\bopponents?\b|\bplayers? other than you\b"
+        r"|\banother player\b|\benchanted player\b"
         r"|\byou don't control\b|\bnot their turn\b"
         # "If you control the artifact with the greatest mana value" (Padeem):
         # of all artifacts, theirs too.
         r"|\bwith the greatest\b"
     ),
-    # Taii Wakeen: to a creature, by as much as its toughness.
-    "dealing noncombat damage": re.compile(r"\bdeals? noncombat damage\b"),
     # Keranos, God of Storms draws again only for a land.
     "which card you reveal": re.compile(
         r"\byou reveal an? [^,]*\bcard this way\b"
@@ -244,7 +247,7 @@ _UNSEEN = {
         r"\b(?:none of them were|wasn't|weren't) cast\b"
     ),
     # Combustible Gearhulk's "target opponent may have you draw three cards".
-    THEIR_CHOICE: re.compile(r"^may have you$"),
+    THEIR_CHOICE: re.compile(r"^(?:may|may have you|a villainous choice)$"),
     # Cosima, God of the Voyage's voyage counters. Gwen Stacy's other side
     # uses them up: "Remove two counters from Ghost-Spider".
     "how many counters you have": re.compile(
@@ -253,10 +256,12 @@ _UNSEEN = {
 }
 # The same for a draw that only luck gives you (draw_cards.only_by_luck).
 _LUCK = "luck"
-# What an ability's draw depends on, in lowercase. A list has commas of its
-# own: "Whenever one or more Mutants, Ninjas, and/or Turtles you control ...,".
+# A list in what an ability waits for has commas of its own: "Whenever one or
+# more Mutants, Ninjas, and/or Turtles you control ...,".
+_LISTED = r"(?:(?:, [\w'-]+)+, (?:and/or|and|or) [^,\n]*)?"
+# What an ability's draw depends on, in lowercase.
 _DEPENDS_ON = re.compile(
-    r"\bwhenever ([^,\n]*(?:(?:, [\w'-]+)+, (?:and/or|and|or) [^,\n]*)?),"
+    rf"(?:\bwhenever|^when) ([^,\n]*{_LISTED}),"
     r"|\bat the beginning of [^,.\n]*, if ([^,.\n]*)"
     # "If you attacked with two or more creatures this turn, draw a card."
     r"|\bif ([^,.\n]*),(?=[^.\n]*\bdraw)"
@@ -267,6 +272,12 @@ _DEPENDS_ON = re.compile(
     r"|\bactivate only if ([^.\n]*)"
     # Someone else decides: "target opponent may have you draw a card".
     r"|\b(?:opponent|player) (may have you) draw\b"
+    # "Target opponent may sacrifice two permanents. If they don't, you draw
+    # two cards" (Rakdos, Patron of Chaos), "each opponent faces a villainous
+    # choice \u2014 That player discards a card, or you draw a card".
+    r"|\bopponent (may) [^.\n]*\. if (?:they|that player|a player) do"
+    r"(?:es)?(?:n't)?,[^.\n]*\byou (?:may )?draw\b"
+    r"|\bfaces (a villainous choice)\b[^.\n]*\byou draw\b"
     # "{2}, Sacrifice another creature: Draw a card."
     # "Remove two counters from this creature: Draw a card."
     r"|^([^:\n]*\b(?:sacrifice|remove)\b[^:\n]*):"
@@ -553,6 +564,15 @@ def _sorted_without(
     return left, cardsort.classify_card(left)
 
 
+# A condition for all an ability does, whichever sentence draws: "{T}: Draw a
+# card. Activate only if you have no cards in hand" (Fool's Tome), "At the
+# beginning of your end step, if you control a creature with power 4 or greater,
+# exile the top card of your library. You may play that card" (Furious Rise).
+_FOR_ALL = re.compile(
+    r"activate only if|at the beginning of [^,.\n]*, if\b", re.I
+)
+
+
 def _whether(ability: str) -> list[str]:
     """Quotes the condition an ability's draw needs, in a list, or nothing.
 
@@ -561,21 +581,55 @@ def _whether(ability: str) -> list[str]:
     deck's cards answer ("if you gained life this turn") isn't one. Neither is
     a condition for drawing more than the card counted ("draw two cards
     instead", Zimone), or one that holds unless someone breaks it (Howling
-    Mine's "if this artifact is untapped").
+    Mine's "if this artifact is untapped", Crown of Gondor's "if there is no
+    monarch").
     """
     if need_of(ability):
         return []
-    for sentence in cardtext.sentences(ability):
-        stated = stages.condition(sentence)
-        does = sentence.replace(stated, "")
+    sentences = cardtext.sentences(ability)
+    # The sentence that draws, then one whose condition is for all the
+    # ability does.
+    for part, whole in [(each, each) for each in sentences] + [
+        (each, ability) for each in sentences if _FOR_ALL.match(each)
+    ]:
+        stated = stages.condition(part)
+        does = whole.replace(stated, "")
         if (
             re.match(r"(?:if|as long as)\b", stated)
-            and draw_cards.you_draw(does.lower())
+            and _draws(does)
             and not re.search(r"\binstead\b", does)
-            and not stated.endswith(" is untapped")
+            and not stated.endswith((" is untapped", " there is no monarch"))
         ):
             return [re.sub(r"^(?:if|as long as)", "whether", stated)]
     return []
+
+
+# What every deck does turn after turn, so a draw for it comes every turn: "you
+# cast a spell" (Moderation), "a player plays a land" (Horn of Greed), "you
+# cast your first spell each turn" (Rashmi), "a creature you control of the
+# chosen type enters or attacks" (Kindred Discovery).
+_EVERY_TURN = re.compile(
+    r"(?:you|a player) (?:casts?|plays?|draws?) (?:a|your first) "
+    r"(?:card|land|spell)(?: or cast a spell)?"
+    r"(?: each turn| during each of your draw steps)?"
+    r"|(?:a|another) creature you control(?: of the chosen type)? enters or .*"
+)
+# What a triggered ability waits for, as it's printed.
+_TRIGGER = re.compile(rf"\b[Ww]henever ([^,\n]*{_LISTED}),")
+
+
+def _how_often(ability: str) -> list[str]:
+    """Quotes what an ability's draw waits for, in a list, or nothing.
+
+    Marchesa, Dealer of Death draws when "you commit a crime", which no sim
+    plays and _UNSEEN has no name for. What your deck's cards answer ("a
+    Vehicle you control enters") isn't one, and neither is what you do every
+    turn.
+    """
+    found = _TRIGGER.search(ability)
+    if need_of(ability) or not found or _EVERY_TURN.fullmatch(found[1]):
+        return []
+    return [f"how often {found[1]}"]
 
 
 def _unseen_in(ability: str) -> list[str]:
@@ -592,7 +646,7 @@ def _unseen_in(ability: str) -> list[str]:
     ]
     by_luck = draw_cards.only_by_luck(cardtext.spell_out(ability.lower()))
     named = found_in[:1] + [_LUCK] * by_luck
-    return named or _whether(ability)
+    return named or _whether(ability) or _how_often(ability)
 
 
 # "Sacrifice a Treasure: Draw a card" (Professional Face-Breaker).

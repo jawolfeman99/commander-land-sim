@@ -39,7 +39,7 @@ Adarkar Wastes	land			WU
 Admiral Brass, Unsinkable	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 Adrestia	engine		commander		combat
 Advanced Reconstruction	spell	can play cards from your graveyard, which the sims don't play, played as a plain spell		
-Aeon Chronicler	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
+Aeon Chronicler	engine	costs 5, played as a 3-mana card that draws an extra card every turn			how often a time counter is removed from this card while it's exiled
 Aerial Boost	spell	can cost less than its mana value (convoke), which the sims don't play, played as a plain spell		
 Aesi, Tyrant of Gyre Strait	engine	plays extra lands, which the sims don't, and costs 6, played as a 3-mana card that draws an extra card every turn	commander		a land you control enters
 Aether Channeler	value	costs 3, played as a 2-mana creature that draws a card		
@@ -121,7 +121,7 @@ Atreus, Impulsive Son	spell		commander partner group father & son
 Auntie's Hovel	land			BR
 Aurelia, the Law Above	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat
 Avacyn's Pilgrim	dork			
-Avatar Aang // Aang, Master of Elements	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn	commander	
+Avatar Aang // Aang, Master of Elements	engine	makes mana in a way the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn	commander		how often you waterbend, earthbend, firebend, or airbend
 Avengers Hangar	land tapped			WU
 Avengers: Under Siege	spell	makes Treasure, played as a plain spell		
 Averna, the Chaos Bloom	spell	finds lands in a way the sims don't play, played as a plain spell	commander	
@@ -302,7 +302,7 @@ Donatello, Turtle Techie	value	costs 4 and draws only if you control an artifact
 Donatello, the Brains	spell		commander partner group character select	
 Dormant Volcano	land tapped	land that makes 2 or more mana, played as 1 mana		R
 Dragon's Desire	spell	makes one-shot mana (a ritual), played as a plain spell		
-Dreamtail Heron	engine	costs 5, played as a 3-mana card that draws an extra card every turn		
+Dreamtail Heron	engine	costs 5, played as a 3-mana card that draws an extra card every turn			how often this creature mutates
 Dregs of Sorrow	draw3	costs 8, played as a 4-mana spell that draws three		
 Dromar's Cavern	land	land that takes one of your lands back as it enters, played as a land of its own		WUB
 Drowner of Truth // Drowned Jungle	land tapped			UG
@@ -346,7 +346,7 @@ Faceless One	spell		commander chooses background background
 Fact or Fiction	draw2	costs 4, played as a 2-mana spell that draws two		
 False Dawn	cantrip	makes mana in a way the sims don't play, and costs 2, played as a 1-mana spell that draws a card		
 Fanatic of Rhonas	dork	costs 2 and adds 4, but only if you control a creature with power 4 or greater, played as a 1-mana creature that adds 1		
-Fang, Fearless l'Cie	engine		commander	
+Fang, Fearless l'Cie	engine		commander		how often one or more cards leave your graveyard
 Fecund Greenshell	engine	costs 5, played as a 3-mana card that draws an extra card every turn			this creature or another creature you control with toughness greater than its power enters
 Federation Outpost	land			W
 Fertile Ground	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
@@ -365,7 +365,7 @@ Flood Plain	land tapped fetch			WU
 Flooded Grove	land			UG
 Flooded Strand	land fetch			WU
 Flow State	cantrip	costs 2, played as a 1-mana spell that draws a card		
-Folk Hero	engine		background background	
+Folk Hero	engine		background background		how often you cast a spell that shares a creature type with this creature
 Font of Mythos	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Footsteps of the Goryo	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Foreboding Landscape	land tapped fetch			UBG
@@ -496,7 +496,7 @@ Jenny Flint	spell		commander partner with Madame Vastra
 Jeska's Will	draw3	makes one-shot mana (a ritual), played as card draw only		
 Jeskai Revelation	draw2	costs 7, played as a 2-mana spell that draws two		
 Jetmir's Garden	land tapped			WRG
-Jett Reno, Problem Solver	engine		commander	
+Jett Reno, Problem Solver	engine		commander		how often Jett Reno becomes tapped
 Jidoor, Aristocratic Capital // Overture	land tapped			U
 Jin-Gitaxias, Core Augur	engine	costs 10, played as a 3-mana card that draws an extra card every turn	commander	
 Joel, Resolute Survivor	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander partner group survivors		your creatures dying
@@ -605,7 +605,7 @@ Mossfire Valley	land	land that makes mana, but only with mana from another card,
 Mosswood Dreadknight // Dread Whispers	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Mountain Valley	land tapped fetch			RG
 Mox Jasper	rock	costs 0 and adds 1, but only if you control a Dragon, played as a 2-mana rock that adds 1		
-Muerra, Trash Tactician	engine	makes mana in a way the sims don't play, played as card draw only	commander	
+Muerra, Trash Tactician	engine	makes mana in a way the sims don't play, played as card draw only	commander		how often you expend 8
 Mulldrifter	value	costs 5 and draws two, played as a 2-mana creature that draws a card		
 Multiversal Passage	land			WUBRG
 Murmuring Bosk	land			WBG
@@ -865,11 +865,11 @@ Utopia Sprawl	dork
 Vance's Blasting Cannons // Spitfire Bastion	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 Verdant Catacombs	land fetch			BG
 Vhal, Candlekeep Researcher	spell	makes mana in a way the sims don't play, played as a plain spell	commander chooses background	
-Vilis, Broker of Blood	engine	costs 8, played as a 3-mana card that draws an extra card every turn	commander	
+Vilis, Broker of Blood	engine	costs 8, played as a 3-mana card that draws an extra card every turn	commander		how often you lose life
 Virtue of Strength // Garenbrig Growth	spell	makes mana in a way the sims don't play, played as a plain spell		
 Virtus the Veiled	spell		commander partner with Gorm the Great	
 Vislor Turlough	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor's companion	
-Vizier of the Anointed	engine	puts cards you choose into your graveyard, which the sims don't use, and costs 4, played as a 3-mana card that draws an extra card every turn		
+Vizier of the Anointed	engine	puts cards you choose into your graveyard, which the sims don't use, and costs 4, played as a 3-mana card that draws an extra card every turn			how often you activate an eternalize or embalm ability
 Waking the Trolls	spell	finds lands in a way the sims don't play, played as a plain spell		
 Walk-In Closet // Forgotten Cellar	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Waterlogged Grove	land			UG

@@ -549,6 +549,61 @@ GUESS_CASES = [
     (
         "Whenever a source you control deals noncombat damage to an "
         "opponent, you draw that many cards.",
+        "dealing noncombat damage",
+    ),
+    # What the sims have no name for is quoted (Marchesa, the Fantastic Four),
+    # but not what every deck does each turn (Moderation, Rashmi).
+    (
+        "Whenever you commit a crime, draw a card.",
+        "how often you commit a crime",
+    ),
+    (
+        "Whenever you cast a spell with power, toughness, or mana value 4, "
+        "draw a card.",
+        "how often you cast a spell with power, toughness, or mana value 4",
+    ),
+    (
+        "Whenever a nontoken creature you control enters during combat, draw "
+        "a card.",
+        "how often a nontoken creature you control enters during combat",
+    ),
+    ("Whenever you cast a spell, draw a card.", ""),
+    ("Whenever you cast your first spell each turn, draw a card.", ""),
+    # A condition can come after what it's for (Fool's Tome), or before
+    # another sentence draws (Furious Rise).
+    (
+        "{2}, {T}: Draw a card. Activate only if you have no cards in hand.",
+        "whether you have no cards in hand",
+    ),
+    (
+        "At the beginning of your end step, if you control a creature with "
+        "power 4 or greater, exile the top card of your library. You may play "
+        "that card until you exile another card with this creature.",
+        "whether you control a creature with power 4 or greater",
+    ),
+    # The sentence that draws says it best (\u00c9owyn, Shieldmaiden).
+    (
+        "At the beginning of combat on your turn, if another Human entered "
+        "the battlefield under your control this turn, create two 2/2 red "
+        "Human Knight creature tokens. Then if you control six or more "
+        "Humans, draw a card.",
+        "whether you control six or more Humans",
+    ),
+    # Someone else's choice (Rakdos, Patron of Chaos; Missy).
+    (
+        "At the beginning of your end step, target opponent may sacrifice two "
+        "nonland, nontoken permanents of their choice. If they don't, you "
+        "draw two cards.",
+        "an opponent's choice",
+    ),
+    (
+        "At the beginning of your end step, each opponent faces a villainous "
+        "choice \u2014 That player discards a card, or you draw a card.",
+        "an opponent's choice",
+    ),
+    (
+        "At the beginning of each player's end step, that player may draw a "
+        "card if a player other than you lost life this turn.",
         "your opponents",
     ),
     (
