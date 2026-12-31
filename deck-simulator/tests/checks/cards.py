@@ -347,6 +347,75 @@ CARD_CASES = [
         "card for each card drawn this way.",
         "spell",
     ),
+    # As many cards gone as you get, in words of their own.
+    (
+        "Fire Prophecy",
+        "Instant",
+        2,
+        "Fire Prophecy deals 3 damage to target creature. You may put a card "
+        "from your hand on the bottom of your library. If you do, draw a card.",
+        "spell",
+    ),
+    (
+        "Channeled Force",
+        "Instant",
+        4,
+        "As an additional cost to cast this spell, discard X cards.\nTarget "
+        "player draws X cards. Channeled Force deals X damage to up to one "
+        "target creature or planeswalker.",
+        "spell",
+    ),
+    (
+        "Nantuko Cultivator",
+        "Creature \u2014 Insect Druid",
+        4,
+        "When this creature enters, you may discard any number of land cards. "
+        "Put that many +1/+1 counters on this creature and draw that many "
+        "cards.",
+        "spell",
+    ),
+    (
+        "Sensei's Divining Top",
+        "Artifact",
+        1,
+        "{1}: Look at the top three cards of your library, then put them back "
+        "in any order.\n{T}: Draw a card, then put this artifact on top of its "
+        "owner's library.",
+        "spell",
+    ),
+    # One card ahead: too few for 3 mana or more, and a cantrip for 2.
+    (
+        "Brilliant Spectrum",
+        "Sorcery",
+        4,
+        "Converge \u2014 Draw X cards, where X is the number of colors of mana "
+        "spent to cast this spell. Then discard two cards.",
+        "spell",
+    ),
+    (
+        "Dream Cache",
+        "Sorcery",
+        3,
+        "Draw three cards, then put two cards from your hand both on top of "
+        "your library or both on the bottom of your library.",
+        "spell",
+    ),
+    (
+        "See Beyond",
+        "Sorcery",
+        2,
+        "Draw two cards, then shuffle a card from your hand into your library.",
+        "cantrip",
+    ),
+    # You can get out of that discard.
+    (
+        "Thirst for Knowledge",
+        "Instant",
+        3,
+        "Draw three cards. Then discard two cards unless you discard an "
+        "artifact card.",
+        "draw3",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",

@@ -171,6 +171,7 @@ Breakthrough	mentions card draw	It draws, then discards or puts back about as ma
 Breathstealer's Crypt	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Briarbridge Tracker	counts as card draw, not tagged	It does get you cards as it's played; Scryfall's tag is missing.
 Bright Reprisal	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Brilliant Spectrum	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Broadside Barrage	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Browse	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Bruenor Battlehammer	mentions free or cheaper spells; tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
@@ -221,6 +222,7 @@ Chains of Mephistopheles	mentions card draw	It changes which cards you draw or s
 Chandra's Defeat	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chandra's Regulator	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chandra, Spark Hunter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Channeled Force	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chaos Harlequin	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
 Charging Strifeknight	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Chase Stein, Runaway	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -370,6 +372,7 @@ Dragonfly Swarm	mentions card draw	It draws only once it dies or leaves play, an
 Dragonkin Berserker	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Dragonlord Ojutai	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Dreadwing Scavenger	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Dream Cache	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dream Fracture	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dream Leash	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Dreamcatcher	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -474,6 +477,7 @@ Fiery Encore	mentions card draw	It draws, then discards or puts back about as ma
 Filigree Familiar	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Filigree Fracture	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Fire Nation Warship	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
+Fire Prophecy	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Fire Sprites	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Firion, Wild Rose Warrior	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Firja, Judge of Valor	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -864,6 +868,7 @@ Manaforge Cinder	mentions mana	It only turns mana into another color: you pay as
 Manascape Refractor	tagged: ramp	It could copy a land or a mana rock, but it's played for any permanent.
 Mangara's Tome	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Manhole Cover	mentions card draw	It draws once, by giving itself up, not each turn.
+Manhole Missile	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mantle of Tides	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Maralen of the Mornsong	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Marauding Looter	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -972,6 +977,7 @@ Nahiri's Lithoforming	mentions card draw; mentions playing cards from elsewhere;
 Nahiri's Warcrafting	mentions playing cards from elsewhere	It takes excess damage, or dice, to find a card to play.
 Nahiri, Storm of Stone	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Namor, Scourge of the Seas	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
+Nantuko Cultivator	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Narset Transcendent	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Nature's Chosen	tagged: ramp	It untaps one permanent for a card, 4 mana or a tapped creature each time.
 Nature's Kiss	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.
@@ -1289,6 +1295,7 @@ Selhoff Entomber	mentions card draw; tagged: draws again and again	It draws, the
 Selvala's Charge	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Senate Guildmage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Senator Peacock	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
+Sensei's Divining Top	mentions card draw; tagged: draws again and again	It goes on top of your library as it draws, so it's the next card you draw: no cards ahead.
 Serpent's Soul-Jar	mentions playing cards from elsewhere	It plays only cards it has exiled first, which come from your own discards, deaths or graveyard.
 Settle the Wreckage	mentions a land put into play; tagged: ramp	The land goes to the owner of what you removed, not to you.
 Seven of Nine, Tertiary Adjunct	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1648,6 +1655,7 @@ Vodalian Wave-Knight	mentions card draw	It watches for cards drawn; it doesn't d
 Vogar, Necropolis Tyrant	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Void Attendant	mentions mana; tagged: ramp	Its mana costs as much to make, or more, each time.
 Volatile Wanderglyph	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Volcanic Spite	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Voldaren Bloodcaster // Bloodbat Summoner	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Volition Reins	tagged: ramp	It takes over an opponent's permanent, or lets you use it, and the sims play without opponents.
 Vraska, the Cutting Glare	mentions Treasure	The Treasure goes to an opponent.

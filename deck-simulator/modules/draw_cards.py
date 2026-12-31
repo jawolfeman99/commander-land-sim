@@ -504,6 +504,14 @@ SAME_NUMBER = re.compile(
     r"discard that many cards"
     r"|for each card drawn this way, discard a card(?! unless\b))"
     r"|\btarget player draws a card, then exiles a card from their hand"
+    # Fire Prophecy.
+    r"|\bput a card from your hand on the bottom of your library\. if you do, "
+    r"draw a card\b"
+    # Nantuko Cultivator, and Channeled Force's cost.
+    r"|\bdiscard any number of [^.\n]*\. [^.\n]*\bdraw that many cards\b"
+    r"|\bdiscard x cards\.\s+target player draws x cards\b"
+    # Sensei's Divining Top is the next card you draw.
+    r"|\bdraw a card, then put this(?: \w+)? on top of its owner's library"
 )
 
 
@@ -623,6 +631,17 @@ def draw_text(text: str) -> str:
         r"\1",
         text,
     )
+    # Brilliant Spectrum says it in two sentences. Not a discard you can get
+    # out of (Thirst for Knowledge).
+    text = re.sub(
+        rf"\bdraw ({cardtext.COUNT}) cards?(?:, where [^.\n]*)?\. "
+        rf"then discard ({cardtext.COUNT}) cards?\b"
+        r"(?! at random unless| unless)",
+        lambda m: net_draw(
+            m.group(0), cardtext.number(m.group(1)), cardtext.number(m.group(2))
+        ),
+        text,
+    )
     # Putting cards back is the same: Brainstorm's "draw three cards, then put
     # two cards from your hand on top of your library" nets one, Aminatou's
     # "draw a card, then put a card from your hand on top" nets none. A card
@@ -630,8 +649,10 @@ def draw_text(text: str) -> str:
     # later (Ethereal Valkyrie's foretold card).
     text = re.sub(
         rf"\bdraw ({cardtext.COUNT}) cards?, "
-        rf"then (?:put|exile) ({cardtext.COUNT}) cards? from your hand"
-        r"(?: on (?:top|the bottom) of your library"
+        rf"then (?:put|exile|shuffle) ({cardtext.COUNT}) cards? from your hand"
+        # See Beyond shuffles it in, and Dream Cache has you choose for both.
+        r"(?: (?:both )?on (?:top|the bottom) of your library"
+        r"(?: or both on the bottom of your library)?| into your library"
         r"|(?: face down)?(?=\.(?! it becomes foretold)))",
         lambda m: put_back(
             cardtext.number(m.group(1)), cardtext.number(m.group(2))
