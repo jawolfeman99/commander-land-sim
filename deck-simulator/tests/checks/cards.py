@@ -26,6 +26,15 @@ STREAK = (
 # Made-up cards for counts written any way (no list of number words to keep
 # up to date): (name, type line, mana value, rules text, expected kind).
 CARD_CASES = [
+    # A Clue each turn, picked from a list.
+    (
+        "Transmutation Font",
+        "Artifact",
+        5,
+        "{T}: Create your choice of a Blood token, a Clue token, or a Food "
+        "token.",
+        "engine",
+    ),
     # Mana you have only once it has died (Old-Growth Troll), or only between
     # your turns (Hydro-Man, Fluid Felon).
     (

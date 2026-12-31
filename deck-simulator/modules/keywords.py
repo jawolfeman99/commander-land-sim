@@ -155,12 +155,14 @@ KEYWORDS = (
         pattern=r"\binvestigates?\b",
         meaning=CLUE,
     ),
-    # Investigating in other words (Forecasting Fortune Teller). One made with
-    # a Treasure is about the mana.
+    # Investigating in other words (Forecasting Fortune Teller), or one of a
+    # list you choose from (Transmutation Font). One made with a Treasure is
+    # about the mana.
     Keyword(
         "clue token",
         Does.READ_AS,
-        pattern=r"\bcreates? a clue token\b(?![^.\n]*\btreasure\b)",
+        pattern=r"\bcreates? (?:your choice of )?(?:an? \w+ token, )*"
+        r"a clue token\b(?![^.\n]*\btreasure\b)",
         meaning=CLUE,
     ),
     # A Clue that also scries (Niko Aris).
