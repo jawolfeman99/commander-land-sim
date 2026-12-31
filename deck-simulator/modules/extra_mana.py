@@ -220,7 +220,8 @@ def land_mana(text: str) -> str:
         + cardtext.COUNT
         + r" )?target (?:basic |snow )?(?:lands?|forests?|plains|"
         r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b"
-        rf"|\buntap up to {cardtext.COUNT} lands?\b",
+        # Teferi, Temporal Archmage's four permanents can all be lands.
+        rf"|\buntap up to {cardtext.COUNT} (?:lands?|target permanents)\b",
         text,
     ):
         return "makes mana by untapping lands"

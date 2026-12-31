@@ -76,6 +76,14 @@ NOTE_CASES = [
         "there from your library this turn.",
         "can play cards from your graveyard",
     ),
+    # Any permanents can be lands.
+    (
+        "Teferi, Temporal Archmage",
+        "Legendary Planeswalker \u2014 Teferi",
+        6,
+        "\u22121: Untap up to four target permanents.",
+        "makes mana by untapping lands",
+    ),
     # Nonland permanents and artifacts are your mana rocks, not your lands, and
     # there's nothing to spend that mana on in an opponent's turn.
     (

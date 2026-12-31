@@ -17,7 +17,7 @@ atraxa_arena	Rishkar, Peema Renegade	costs 3 and adds 1, played as a 2-mana rock
 atraxa_arena	Simic Growth Chamber	land that makes 2 or more mana, played as 1 mana
 atraxa_arena	Smothering Tithe	makes Treasure, played as a plain spell
 atraxa_arena	Tamiyo, Field Researcher	can get cards into play for free, which the sims don't play, and costs 4, played as a 3-mana card that draws an extra card every turn
-atraxa_arena	Teferi, Temporal Archmage	costs 6, played as a 3-mana card that draws an extra card every turn
+atraxa_arena	Teferi, Temporal Archmage	makes mana by untapping lands, and costs 6, played as a 3-mana card that draws an extra card every turn
 atraxa_arena	Tezzeret's Gambit	costs 3, and takes 2 life for part of its cost, played as a 2-mana spell that draws two
 banned_and_game_changers	Ad Nauseam	costs 5, played as a 4-mana spell that draws three
 banned_and_game_changers	Ancient Tomb	land that makes 2 or more mana, played as 1 mana
@@ -453,7 +453,7 @@ planeswalkers	Garruk Wildspeaker	makes mana by untapping lands, played as a plai
 planeswalkers	Jace, Multiverse Architect	can get cards into play for free, which the sims don't play, and costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Jace, the Mind Sculptor	costs 4, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Teferi, Hero of Dominaria	makes mana by untapping lands, and costs 5, played as a 3-mana card that draws an extra card every turn
-planeswalkers	Teferi, Temporal Archmage	costs 6, played as a 3-mana card that draws an extra card every turn
+planeswalkers	Teferi, Temporal Archmage	makes mana by untapping lands, and costs 6, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Tevesh Szat, Doom of Fools	costs 5, played as a 3-mana card that draws an extra card every turn
 planeswalkers	Wilderness Reclamation	makes mana by untapping lands, played as a plain spell
 rulebreaker_everforger	Embercleave	can cost less than its mana value, which the sims don't play, played as a plain spell
