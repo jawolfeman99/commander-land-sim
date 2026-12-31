@@ -126,6 +126,9 @@ LAND_THEN_PLAYED = re.compile(
     r"the battlefield"
     r"|\bif (?:it's|that card is) an? (?:basic )?land(?: card)?, "
     r"(?:you may )?put (?:it|that card) onto the battlefield"
+    # Every land you mill (Hedge Shredder).
+    r"|\bland cards are put into your graveyard from your library, put them "
+    r"onto the battlefield"
     # Galadriel of Lothl\u00f3rien.
     r"|\bif a land card is revealed this way, put it onto the battlefield"
 )
@@ -214,10 +217,12 @@ def land_mana(text: str) -> str:
         for line in text.split("\n")
         if not (UNTAPS_ONE_LAND.search(line) and mana_sinks.sink(line))
     )
-    # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn.
+    # Garruk Wildspeaker's "+1: Untap two target lands" is two mana a turn, and
+    # so is Nissa, Genesis Mage's "up to two target creatures and up to two
+    # target lands".
     # Frantic Search's "Untap up to three lands" pays for itself.
     if re.search(
-        r"\buntap (?:up to )?(?:"
+        r"\buntap (?:[^.,\n]*\btarget creatures? and )?(?:up to )?(?:"
         + cardtext.COUNT
         + r" )?target (?:basic |snow )?(?:lands?|forests?|plains|"
         r"islands?|swamps?|mountains?)\b|\buntap all lands you control\b"

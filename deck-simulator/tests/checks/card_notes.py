@@ -624,6 +624,25 @@ NOTE_CASES = [
         "card onto the battlefield under your control.",
         "can get cards into play for free, which the sims don't play",
     ),
+    # Lands untapped along with creatures.
+    (
+        "Nissa, Genesis Mage",
+        "Legendary Planeswalker \u2014 Nissa",
+        7,
+        "+2: Untap up to two target creatures and up to two target lands.\n"
+        "\u22123: Target creature gets +5/+5 until end of turn.",
+        "makes mana by untapping lands, played as a plain spell",
+    ),
+    # Every land you mill goes into play.
+    (
+        "Hedge Shredder",
+        "Artifact \u2014 Vehicle",
+        4,
+        "Whenever this Vehicle attacks, you may mill two cards.\nWhenever one "
+        "or more land cards are put into your graveyard from your library, "
+        "put them onto the battlefield tapped.\nCrew 1",
+        "finds lands in a way the sims don't play, played as a plain spell",
+    ),
     # Untapping your mana rocks is mana, on your own turn.
     (
         "Dramatic Reversal",
