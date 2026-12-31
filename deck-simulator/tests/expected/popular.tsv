@@ -1051,7 +1051,7 @@ Kazandu Refuge	land tapped			RG
 Kazuul's Fury // Kazuul's Cliffs	land tapped			R
 Kediss, Emberclaw Familiar	spell		commander partner	
 Keeper of the Accord	spell	finds lands in a way the sims don't play, played as a plain spell		
-Kefka, Court Mage // Kefka, Ruler of Ruin	spell	draws cards, but only on its other side, which the sims don't play, played as a plain spell	commander	
+Kefka, Court Mage // Kefka, Ruler of Ruin	engine	costs 5, played as a 3-mana card that draws an extra card every turn	commander		combat and your opponents
 Keldon Megaliths	land tapped			R
 Keldon Necropolis	land			C
 Kellogg, Dangerous Mind	spell	makes Treasure, played as a plain spell	commander	

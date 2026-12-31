@@ -223,6 +223,15 @@ _EVERYONE_FINDS = re.compile(
 )
 
 
+# You can be the player who mills: Grub's Command's "target player mills five
+# cards, then puts each Goblin card milled this way into their hand".
+_TARGET_MILLS = re.compile(
+    r"\btarget player mills ([^.\n]*), then puts each ([^.\n]*\bcard) "
+    r"milled this way into their hand\b",
+    re.I,
+)
+
+
 def finds_card(card: Card, kind: str) -> str:
     """Says if a plain spell finds, or may find, another card, or ""."""
     if kind != "spell":
@@ -235,6 +244,9 @@ def finds_card(card: Card, kind: str) -> str:
     start = re.sub(r"[\[\]]", "", start)
     start = _EVERYONE_FINDS.sub(
         r"search your library for \1 into your hand", start
+    )
+    start = _TARGET_MILLS.sub(
+        r"mill \1, then put all \2s milled this way into your hand", start
     )
     text = SHOWN_AFTER.sub(
         ", reveal those cards, ",

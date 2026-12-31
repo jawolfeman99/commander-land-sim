@@ -1170,6 +1170,36 @@ NOTE_CASES = [
         "throws away your hand to draw a new one, which the sims don't play, "
         "played as a plain spell",
     ),
+    # So does Peer Past the Veil.
+    (
+        "Past the Veil",
+        "Instant",
+        4,
+        "Discard your hand. Then draw X cards, where X is the number of card "
+        "types among cards in your graveyard.",
+        "throws away your hand to draw a new one, which the sims don't play, "
+        "played as a plain spell",
+    ),
+    # You can be the player who mills (Grub's Command).
+    (
+        "Command",
+        "Sorcery",
+        5,
+        "Target player mills five cards, then puts each Goblin card milled "
+        "this way into their hand.",
+        "may find you Goblin cards, which the sims don't play, played as a "
+        "plain spell",
+    ),
+    # Its 3 mana alone draw nothing (Azor, the Lawbringer).
+    (
+        "Lawbringer",
+        "Creature \u2014 Sphinx",
+        3,
+        "Whenever this creature attacks, you may pay {X}{W}{U}{U}. If you do, "
+        "you gain X life and draw X cards.",
+        "draws only for 3 mana plus X each time, played as a 3-mana card that "
+        "draws an extra card every turn",
+    ),
     # Carpet of Flowers: "once a turn" isn't something it needs.
     (
         "Carpet",

@@ -413,6 +413,8 @@ Ertai Resurrected	mentions card draw	Someone else draws the card, not you.
 Ertai's Scorn	mentions free or cheaper spells	Its discount is too small to say so (notes.BIG_DISCOUNT), or needs something first.
 Erudite Wizard	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Esoteric Duplicator	mentions card draw; tagged: draws again and again	It draws once, by giving itself up, not each turn.
+Etched Monstrosity	mentions card draw; tagged: draws again and again	It uses up the counters it comes with the first time, so it draws once.
+Etched Oracle	mentions card draw; tagged: draws again and again	It uses up the counters it comes with the first time, so it draws once.
 Eternity Snare	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Etrata, Deadly Fugitive	mentions free or cheaper spells; mentions playing cards from elsewhere; tagged: casts other players' cards	It depends on what an opponent does, and the sims play without opponents.
 Evangel of Synthesis	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -907,6 +909,7 @@ Mimeofacture	tagged: ramp	It finds other copies of a card, and a Commander deck 
 Mind Over Matter	tagged: ramp	It untaps one permanent for a card, 4 mana or a tapped creature each time.
 Mind Ravel	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Mind Transfer Protocol	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
+Mindless Automaton	mentions card draw; tagged: draws again and again	Its own counters draw once, and each new one takes a card from your hand.
 Mindless Conscription	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Mindmoil	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mindreaver	mentions exiling cards you may play	It exiles the cards for good, or as a cost: you never get to play them.

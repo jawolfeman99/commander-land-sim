@@ -138,16 +138,22 @@ def pays_to_draw(text: str, often: str) -> str:
         often: What to say after the price: "each time" or "more".
 
     Returns:
-        Such as "for 4 mana each time", "after you pay 4 mana" or "for 3
-        energy each time".
+        Such as "for 4 mana each time", "for 3 mana plus X each time" (Azor,
+        the Lawbringer), "after you pay 4 mana" or "for 3 energy each time".
     """
     if energy := _energy_to_draw(text):
         return f"for {energy} energy {often}"
 
     def price(cost: str) -> int:
-        """Returns the mana in an ability's cost."""
+        """Returns the mana in an ability's cost, with an {X} as 0."""
         symbols = "".join(mana_sinks.MANA_SYMBOL.findall(cost)).upper()
         return cardtext.mana_to_pay(symbols)
+
+    def in_words(mana: int, takes_x: bool) -> str:
+        """Says a price, with the {X} it takes: you choose how much."""
+        if not mana:
+            return "X mana"
+        return f"{mana} mana{' plus X' if takes_x else ''}"
 
     def for_clue(does: str) -> int:
         """Returns the mana a Clue takes, if that's the only draw here."""
@@ -165,19 +171,22 @@ def pays_to_draw(text: str, often: str) -> str:
         if not draw_cards.gets_you_cards(ability):
             continue
         paid = [
-            (price(cost) + for_clue(effect), draw_cards.crowns_you(effect))
+            (
+                price(cost) + for_clue(effect),
+                "{x}" in cost,
+                draw_cards.crowns_you(effect),
+            )
             for cost, effect in mana_sinks.paid_abilities(ability)
             if draw_cards.gets_you_cards(effect)
         ]
         if not paid and (clue := for_clue(ability)):
-            paid = [(clue, False)]
+            paid = [(clue, False, False)]
         if not paid:
             return ""
         costs += paid
-    # An {X} alone counts as 0: you choose how much.
     if not costs:
         return ""
-    least, lasts = min(costs)
+    least, takes_x, lasts = min(costs)
     if lasts:
-        return f"after you pay {least or 'X'} mana"
-    return f"for {least or 'X'} mana {often}"
+        return f"after you pay {in_words(least, takes_x)}"
+    return f"for {in_words(least, takes_x)} {often}"

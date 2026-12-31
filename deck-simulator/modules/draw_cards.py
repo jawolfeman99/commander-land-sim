@@ -14,7 +14,7 @@ Typical use:
 
 import re
 
-from modules import cardtext, keywords, luck
+from modules import card_types, cardtext, keywords, luck
 
 # The top card of your library put into your hand: a draw in all but name
 # (Necropotence, Ad Nauseam, Dark Confidant).
@@ -362,14 +362,49 @@ DRAWS_ONCE = re.compile(
 GONE_THIS_TURN = re.compile(
     r"^at the beginning of the end step, sacrifice this\b", re.M
 )
-# The one counter it comes with (Myojin of Seeing Winds, Flitterwing Nuisance).
-ONE_COUNTER = re.compile(
-    r"\bthis(?: \w+)? enters with an? ([^ \n]+) counter on it\b(?! for each)"
+# The counters it comes with: one (Myojin of Seeing Winds), or five (Etched
+# Monstrosity).
+COMES_WITH = re.compile(
+    rf"\bthis(?: \w+)? enters with ({cardtext.COUNT}) ([^ \n]+) counters? on it"
+    r"\b(?! for each| equal to)"
 )
-TAKES_COUNTER = re.compile(r"^[^:\n]*\bremove an? [^:\n]*counter from this\b")
+# Or one for each color of mana you paid (Etched Oracle), so five at most.
+SUNBURST = re.compile(r"^sunburst\b", re.M)
+TAKES_COUNTERS = re.compile(
+    rf"^[^:\n]*\bremove ({cardtext.COUNT}) (?:([^ :\n]+) )?counters? "
+    r"from this\b"
+)
 # A card in your upkeep in place of the one you'd draw (Taigam, Sidisi's Hand).
 SKIPS_DRAW = re.compile(r"^skip your draw step\.", re.M)
 IN_UPKEEP = re.compile(r"^at the beginning of your upkeep, ")
+
+
+def spends_counters_once(ability: str, text: str) -> bool:
+    """Tells whether an ability uses up the counters its card comes with.
+
+    Args:
+        ability: One of the card's abilities.
+        text: The card's whole text, which says how many it comes with.
+    """
+    takes = TAKES_COUNTERS.search(ability)
+    if not takes:
+        return False
+    if comes := COMES_WITH.search(text):
+        starts_with, kind = cardtext.number(comes[1]), comes[2]
+    elif SUNBURST.search(text):
+        starts_with, kind = len(card_types.COLORS), takes[2]
+    else:
+        return False
+    each_time = cardtext.number(takes[1])
+    if not starts_with or not each_time or starts_with // each_time != 1:
+        return False
+    # Tome of Legends gets another each time your commander attacks. Mindless
+    # Automaton pays a card for each one, so it's no cards ahead.
+    return not any(
+        f"put a {kind} counter on this" in other
+        and not COSTS_A_CARD.search(other)
+        for other in cardtext.abilities(text)
+    )
 
 
 def draws_once(ability: str, text: str) -> bool:
@@ -381,9 +416,8 @@ def draws_once(ability: str, text: str) -> bool:
     """
     if DRAWS_ONCE.search(ability):
         return True
-    if TAKES_COUNTER.search(ability) and (comes := ONE_COUNTER.search(text)):
-        # Tome of Legends gets another each time your commander attacks.
-        return f"put a {comes[1]} counter on this" not in text
+    if spends_counters_once(ability, text):
+        return True
     if GONE_THIS_TURN.search(text):
         return "whenever" in ability
     return bool(
@@ -422,6 +456,15 @@ OTHERS_DISCARD = re.compile(
 )
 
 
+# "Each player discards a card. Then you draw a card for each card type among
+# cards discarded this way" (Kefka, Court Mage): one card is yours, and you
+# draw for your opponents' too, so you're ahead.
+EVERYONES_DISCARDS = re.compile(
+    r"(?<=\beach player discards a card\. )then you draw a card for each "
+    r"[^.\n]*\bdiscarded this way\b"
+)
+
+
 def swaps_a_card(ability: str) -> bool:
     """Tells whether an ability costs a card and draws you one: looting."""
     return (
@@ -440,8 +483,9 @@ NEW_HAND = re.compile(
     r"(?<!\bopponents each )\b(?:discards? (?:their|your) hands?\b"
     r"(?:: |[^.:\n]*\b)"
     # "You may discard your hand. If you do, draw four cards" (Sauron, the
-    # Dark Lord) says it in two sentences.
-    r"|discard your hand\. (?:if you do, )?"
+    # Dark Lord) says it in two sentences, and so does "Discard your hand.
+    # Then draw X cards" (Peer Past the Veil).
+    r"|discard your hand\. (?:if you do, |then )?"
     # Sway of the Stars shuffles in all your permanents too.
     r"|shuffles? (?:their|your) hands?\b[^.\n]* into (?:their|your) library\b"
     r"[^\n]*?\b)draws?\b"
@@ -588,6 +632,7 @@ def draw_text(text: str) -> str:
         ),
         text,
     )
+    text = EVERYONES_DISCARDS.sub("you draw a card", text)
     # A "sacrifice this: draw" ability is read whole, not by sentence:
     # Chromatic Sphere's "{1}, {T}, Sacrifice this artifact: Add one mana of
     # any color. Draw a card." draws once, and so do Relic of Progenitus's

@@ -1381,6 +1381,53 @@ CARD_CASES = [
         "rest on the bottom of your library in a random order.",
         "draw3",
     ),
+    # Nor is everyone discarding, if you draw for all of it (Kefka, Court Mage).
+    (
+        "Court Mage",
+        "Creature \u2014 Human Wizard",
+        5,
+        "Whenever this creature enters or attacks, each player discards a "
+        "card. Then you draw a card for each card type among cards discarded "
+        "this way.",
+        "engine",
+    ),
+    # It uses up the counters it comes with the first time (Etched Monstrosity,
+    # Etched Oracle), and Mindless Automaton pays a card for each new one. Loch
+    # Mare has enough for three.
+    (
+        "Monstrosity",
+        "Artifact Creature \u2014 Golem",
+        5,
+        "This creature enters with five -1/-1 counters on it.\n{W}{U}{B}{R}{G}"
+        ", Remove five -1/-1 counters from this creature: Target player draws "
+        "three cards.",
+        "spell",
+    ),
+    (
+        "Oracle",
+        "Artifact Creature \u2014 Wizard",
+        4,
+        "Sunburst\n{1}, Remove four +1/+1 counters from this creature: Target "
+        "player draws three cards.",
+        "spell",
+    ),
+    (
+        "Automaton",
+        "Artifact Creature \u2014 Construct",
+        4,
+        "This creature enters with two +1/+1 counters on it.\n{1}, Discard a "
+        "card: Put a +1/+1 counter on this creature.\nRemove two +1/+1 "
+        "counters from this creature: Draw a card.",
+        "spell",
+    ),
+    (
+        "Mare",
+        "Creature \u2014 Horse",
+        2,
+        "This creature enters with three -1/-1 counters on it.\n{1}{U}, Remove "
+        "a counter from this creature: Draw a card.",
+        "engine",
+    ),
     # Opponents discarding isn't looting (Syphon Mind).
     (
         "Their Loss",
