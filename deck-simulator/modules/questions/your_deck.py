@@ -163,6 +163,14 @@ def _why_less(details: Details) -> str:
             f"It has {wording.join_words(details['causes'])}, which leaves "
             "you less to spend your mana on. "
         )
+    elif lean in mana_budget.FASTER:
+        # Nothing about the deck stands out, but what follows needs a reason.
+        words = (
+            f"By turn {mana_budget.TURN} you've had enough mana to pay for "
+            f"{mana_budget.covered(yours):.0%} of what your cards cost (the "
+            f"benchmark deck: {mana_budget.covered(typical):.0%}), so you "
+            "have less to spend it on. "
+        )
     if mana_budget.runs_out_more(yours, typical):
         return (
             f"{words}{mana_budget.hand_words(yours, typical)} More card draw "

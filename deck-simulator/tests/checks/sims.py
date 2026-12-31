@@ -1853,6 +1853,7 @@ def check_mana_budget() -> int:
     typical = whole_deck.TYPICAL
     landy = support.deck_profile(avg=3.2, lands=50, ramp=8, draw=10)
     cheap = support.deck_profile(avg=2.8, lands=36, ramp=11, draw=6)
+    alike = support.deck_profile(avg=3.2, lands=36, ramp=8, draw=10)
     more_lands, big_words = (
         "It has more lands (50 to 36), which leaves",
         "wait longer to cast",
@@ -1870,6 +1871,8 @@ def check_mana_budget() -> int:
         (cheap, 50, 0.4, ["cheaper spells (2.8"], [big_words]),
         (landy, 40, 0.6, [more_draw, "60%"], ["more lands", big_words]),
         (landy, 30, 0.4, [big_words], [more_lands, more_draw]),
+        # "That's why your hand runs out" came with no reason before it.
+        (alike, 50, 0.6, ["125% of what your cards cost", more_draw], []),
     ):
         slow = budget_stats(40, had, empty) | {"spent_t1_t8": 2.0}
         details = your_deck.Details(
