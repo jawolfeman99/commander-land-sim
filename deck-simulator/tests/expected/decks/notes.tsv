@@ -224,7 +224,7 @@ jasper_flint	Gilded Lotus	makes mana in a way the sims don't play, played as a p
 jasper_flint	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_flint	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Grim Hireling	makes Treasure, played as a plain spell
-jasper_flint	Hoarding Broodlord	makes spells cheaper, played as a plain spell
+jasper_flint	Hoarding Broodlord	finds you a card, and makes spells cheaper, played as a plain spell
 jasper_flint	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_flint	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 jasper_flint	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
@@ -262,7 +262,7 @@ jasper_no_commander	Gilded Lotus	makes mana in a way the sims don't play, played
 jasper_no_commander	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_no_commander	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Grim Hireling	makes Treasure, played as a plain spell
-jasper_no_commander	Hoarding Broodlord	makes spells cheaper, played as a plain spell
+jasper_no_commander	Hoarding Broodlord	finds you a card, and makes spells cheaper, played as a plain spell
 jasper_no_commander	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_no_commander	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 jasper_no_commander	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell
@@ -300,7 +300,7 @@ jasper_off_color	Gilded Lotus	makes mana in a way the sims don't play, played as
 jasper_off_color	Goldspan Dragon	makes Treasure, played as a plain spell
 jasper_off_color	Grenzo, Havoc Raiser	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Grim Hireling	makes Treasure, played as a plain spell
-jasper_off_color	Hoarding Broodlord	makes spells cheaper, played as a plain spell
+jasper_off_color	Hoarding Broodlord	finds you a card, and makes spells cheaper, played as a plain spell
 jasper_off_color	Inside Information	can play other players' cards, which the sims don't play, played as a plain spell
 jasper_off_color	Jeska's Will	makes one-shot mana (a ritual), played as card draw only
 jasper_off_color	Kaervek, the Punisher	can play cards from your graveyard, which the sims don't play, played as a plain spell

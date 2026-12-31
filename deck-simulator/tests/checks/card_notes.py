@@ -76,6 +76,16 @@ NOTE_CASES = [
         "there from your library this turn.",
         "can play cards from your graveyard",
     ),
+    # A card you find and may play from exile is as good as in your hand.
+    (
+        "Hoarding Broodlord",
+        "Creature \u2014 Dragon",
+        8,
+        "When this creature enters, search your library for a card, exile it "
+        "face down, then shuffle. For as long as that card remains exiled, you "
+        "may play it.",
+        "finds you a card",
+    ),
     # Any permanents can be lands.
     (
         "Teferi, Temporal Archmage",
