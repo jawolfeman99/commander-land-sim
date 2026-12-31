@@ -25,6 +25,23 @@ NOTE_CASES = [
         "into your hand this way, draw a card.",
         "costs 2, played as",
     ),
+    # A draw that costs you a card is no card draw for a planeswalker either.
+    (
+        "Kasmina, Enigmatic Mentor",
+        "Legendary Planeswalker \u2014 Kasmina",
+        4,
+        "\u22122: Create a 2/2 blue Wizard creature token. Draw a card, then "
+        "discard a card.",
+        "",
+    ),
+    (
+        "Garruk, Veiled Butcher",
+        "Legendary Planeswalker \u2014 Garruk",
+        4,
+        "\u22123: Each opponent discards two cards. For each opponent who "
+        "didn't discard two nonland cards this way, you draw a card.",
+        "draws with a minus ability",
+    ),
     # However many more lands it lets you play.
     (
         "Summer Bloom",

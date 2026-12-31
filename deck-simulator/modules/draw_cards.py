@@ -416,7 +416,8 @@ COSTS_A_CARD = re.compile(r"^[^:\n\"]*\bdiscard a card\b[^:\n\"]*:")
 # discards a card, you may draw a card".
 OTHERS_DISCARD = re.compile(
     r"\b(?:that player|(?:that|target|each|an) opponent|defending player"
-    r"|each other player) discard(?:s|ed)\b"
+    # Garruk, Veiled Butcher's "each opponent who didn't discard two".
+    r"|each other player) (?:discard(?:s|ed)|who didn't discard)\b"
 )
 
 
@@ -443,6 +444,19 @@ NEW_HAND = re.compile(
     # Sway of the Stars shuffles in all your permanents too.
     r"|shuffles? (?:their|your) hands?\b[^.\n]* into (?:their|your) library\b"
     r"[^\n]*?\b)draws?\b"
+)
+
+
+# As many cards gone as you draw, said in words the other rules can't count.
+SAME_NUMBER = re.compile(
+    r"\bput the cards in your hand on the bottom of your library in any "
+    r"order, then draw that many cards"
+    r"|\bshuffles? the cards from (?:your|their) hand into (?:your|their) "
+    r"library, then draws? that many cards"
+    r"|\bdraw (?:cards equal to|a card for each) [^.\n]*\. (?:if you do, "
+    r"discard that many cards"
+    r"|for each card drawn this way, discard a card(?! unless\b))"
+    r"|\btarget player draws a card, then exiles a card from their hand"
 )
 
 
@@ -491,12 +505,10 @@ def draw_text(text: str) -> str:
         text,
     )
     # A hand for another of the same size is no more cards (Mindmoil).
-    text = re.sub(
-        r"\bput the cards in your hand on the bottom of your library in any "
-        r"order, then draw that many cards",
-        "look at cards",
-        text,
-    )
+    # Nor is shuffling it in first (Whirlpool Rider), or discarding or exiling
+    # one for each card you drew (Hordewing Skaab, Messenger Jays, Arcane
+    # Artisan).
+    text = SAME_NUMBER.sub("look at cards", text)
     # The draw at the end of Aladdin's Lamp's "the next time you would draw a
     # card this turn, instead look at the top X cards" is the one it replaces.
     text = re.sub(

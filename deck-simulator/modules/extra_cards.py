@@ -187,7 +187,11 @@ def minus_draw(text: str) -> str:
     """
     if MAKES_JACE.search(text):
         return f"makes a Jace that can draw cards{wording.UNPLAYED}"
-    if not any(map(draw_cards.gets_you_cards, MINUS_ABILITY.findall(text))):
+    # Kasmina, Enigmatic Mentor's draws a card, then discards one.
+    if not any(
+        draw_cards.gets_you_cards(draw_cards.draw_text(ability))
+        for ability in MINUS_ABILITY.findall(text)
+    ):
         return ""
     return f"draws with a minus ability{wording.UNPLAYED}"
 

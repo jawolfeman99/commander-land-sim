@@ -160,6 +160,33 @@ CARD_CASES = [
         "library in a random order.",
         "cantrip",
     ),
+    # As many cards gone as you draw is no card draw, however it's said.
+    (
+        "Hordewing Skaab",
+        "Creature \u2014 Zombie Horror",
+        5,
+        "Whenever one or more Zombies you control deal combat damage to one or "
+        "more of your opponents, you may draw cards equal to the number of "
+        "opponents dealt damage this way. If you do, discard that many cards.",
+        "spell",
+    ),
+    (
+        "Whirlpool Rider",
+        "Creature \u2014 Merfolk",
+        2,
+        "When this creature enters, shuffle the cards from your hand into your "
+        "library, then draw that many cards.",
+        "spell",
+    ),
+    (
+        "Arcane Artisan",
+        "Creature \u2014 Human Wizard",
+        3,
+        "{2}{U}, {T}: Target player draws a card, then exiles a card from "
+        "their hand. If a creature card is exiled this way, that player "
+        "creates a token that's a copy of that card.",
+        "spell",
+    ),
     # Browse looks and takes in one sentence, as often as you pay for it.
     (
         "Browse Again",
