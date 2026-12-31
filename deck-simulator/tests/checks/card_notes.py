@@ -2310,7 +2310,28 @@ NOTE_CASES = [
         "your graveyard to the battlefield.",
         "brings cards back from the graveyard",
     ),
-    # Not reanimation: only small creatures (Sun Titan), a gift to an
+    # Small creatures, but one every turn (Sun Titan).
+    (
+        "Small Titan",
+        "Creature \u2014 Giant",
+        6,
+        "Whenever this creature enters or attacks, you may return target "
+        "permanent card with mana value 3 or less from your graveyard to the "
+        "battlefield.",
+        "brings cards back from the graveyard",
+    ),
+    # The half that keeps going isn't the one that brings a card back
+    # (Surgical Suite // Hospital Room).
+    (
+        "Small Suite",
+        "Enchantment \u2014 Room",
+        2,
+        "When you unlock this door, return target creature card with mana "
+        "value 3 or less from your graveyard to the battlefield. // Whenever "
+        "you attack, put a +1/+1 counter on target attacking creature.",
+        "",
+    ),
+    # Not reanimation: only a small creature once (Unearth), a gift to an
     # opponent (Jailbreak), back to your hand (Raise Dead), only itself
     # (Arclight Phoenix) or others of its name (Demigod of Revenge).
     (
@@ -3417,7 +3438,23 @@ FREE_CARD_CASES = [
     ),
     # Thrumming Stone, in a deck with 30 of one card.
     ("{5}", "Spells you cast have ripple 4.", True),
-    # Only small ones go into play (Guidelight Pathmaker).
+    # Small ones too, if it's every turn (Zur the Enchanter).
+    (
+        "{1}{W}{U}{B}",
+        "Whenever this creature attacks, you may search your library for an "
+        "enchantment card with mana value 3 or less, put it onto the "
+        "battlefield, then shuffle.",
+        True,
+    ),
+    # Not only lands (Eivor, Wolf-Kissed).
+    (
+        "{3}{R}{G}{W}",
+        "Whenever this creature deals combat damage to a player, you mill that "
+        "many cards. You may put a Saga card and/or a land card from among "
+        "them onto the battlefield.",
+        True,
+    ),
+    # Only a small one goes into play, once (Guidelight Pathmaker).
     (
         "{4}{W}{U}",
         "When this Vehicle enters, you may search your library for an artifact "

@@ -87,12 +87,22 @@ CARD_BACK_LATER = re.compile(
 )
 
 
-# What only brings back small cards (Sun Titan) saves you little mana, and
-# Jailbreak's goes to an opponent. Nor is it about a card that brings back
+# One small card for free saves you little mana (Guidelight Pathmaker's "if its
+# mana value is 2 or less", Unearth), but one every turn adds up (Zur the
+# Enchanter, Sun Titan).
+_SMALL = re.compile(r"\b(?:mana value|power) (?:is )?[0-3] or less")
+_REPEATS = re.compile(r"\bwhenever\b|\bat the beginning of (?!the next\b)")
+
+
+def _saves_little(sentence: str, ability: str) -> bool:
+    """Says whether a sentence of an ability gets you one small card, once."""
+    return bool(_SMALL.search(sentence)) and not _REPEATS.search(ability)
+
+
+# Jailbreak's card goes to an opponent. Nor is it about a card that brings back
 # only itself, or others of a name, which a Commander deck can't have.
 NOT_FOR_YOU = re.compile(
-    r"\b(?:mana value|power) [0-3] or less"
-    r"|\beach other player\b|\bunder their control\b"
+    r"\beach other player\b|\bunder their control\b"
     r"|\bthis card from\b|\bcards? named this\b"
     r"|\ball cards with the same name\b"
 )
@@ -122,8 +132,10 @@ def graveyard(text: str) -> str:
     if CARD_BACK_LATER.search(text) or any(
         CARD_BACK.search(sentence)
         and not NOT_FOR_YOU.search(sentence)
+        and not _saves_little(sentence, ability)
         and not _only_lands(sentence)
-        for sentence in cardtext.sentences(text)
+        for ability in cardtext.abilities(text)
+        for sentence in cardtext.sentences(ability)
     ):
         return CARDS_BACK
     if TO_GRAVEYARD.search(text):
@@ -156,7 +168,7 @@ def sink_gets_cards(card: Card) -> bool:
             and (
                 FREE_SPELLS.search(effect)
                 or TO_HAND.search(effect)
-                or any(map(_into_play, cardtext.sentences(effect)))
+                or _into_play(effect)
             )
         )
         for _, effect in mana_sinks.sinks(cardtext.text_of(card))
@@ -237,8 +249,8 @@ INTO_PLAY = re.compile(
 
 
 # Not what comes from a graveyard (see FROM_GRAVEYARD), what goes to an
-# opponent or back to its owner, something small, which saves little mana, or
-# another copy of a card, which a Commander deck can't have.
+# opponent or back to its owner, or another copy of a card, which a Commander
+# deck can't have.
 NOT_INTO_PLAY = re.compile(
     # Zara, Renegade Recruiter's creature is yours, "attacking that player or
     # a planeswalker they control".
@@ -247,8 +259,6 @@ NOT_INTO_PLAY = re.compile(
     # Boldwyr Heavyweights has your opponents find a creature.
     r"|\bopponents? (?:may )?search(?:es)? their library\b"
     r"|\bunder (?:their|its|the)\b"
-    # Guidelight Pathmaker: "if its mana value is 2 or less".
-    r"|\b(?:mana value|power) (?:is )?[0-3] or less"
     r"|\bcards? named this\b|\b(?:with|has) the same name\b"
 )
 
@@ -281,6 +291,8 @@ OTHER_CARD = re.compile(
     r"\b(?:nonland|creature|permanent|artifact) cards?\b"
     # Braids, Conjurer Adept's "an artifact, creature, or land card".
     r"|\b(?:artifact|creature)(?:, \w+)*,? (?:and/or|and|or) land cards?\b"
+    # Eivor, Wolf-Kissed's "a Saga card and/or a land card".
+    r"|\ban? (?!land\b)\w+ card and/or a land card\b"
 )
 
 
@@ -289,20 +301,23 @@ def _only_lands(text: str) -> bool:
     return bool(LAND_CARD.search(text)) and not OTHER_CARD.search(text)
 
 
-def _into_play(sentence: str) -> bool:
-    """Says whether a sentence has you put a card into play that isn't a land.
+def _into_play(ability: str) -> bool:
+    """Says whether an ability has you put a card into play that isn't a land.
 
     Not what someone else puts there: the owner of a permanent hit by Chaos
     Warp ("they put it onto the battlefield").
     """
-    sentence = REST_TO_GRAVEYARD.sub("", sentence)
-    found = INTO_PLAY.search(sentence)
-    return (
-        found is not None
-        and not cardtext.someone_else(sentence, found.start())
-        and not NOT_INTO_PLAY.search(sentence)
-        and not _only_lands(sentence)
-    )
+    for sentence in cardtext.sentences(REST_TO_GRAVEYARD.sub("", ability)):
+        found = INTO_PLAY.search(sentence)
+        if (
+            found
+            and not cardtext.someone_else(sentence, found.start())
+            and not NOT_INTO_PLAY.search(sentence)
+            and not _saves_little(sentence, ability)
+            and not _only_lands(sentence)
+        ):
+            return True
+    return False
 
 
 # Words that mean a free card for you whatever else a line says: Walk with the
@@ -351,6 +366,6 @@ def plays_free_cards(card: Card) -> bool:
             or FINDS_SAME_CREATURE.search(line)
         ):
             continue
-        if any(map(_into_play, cardtext.sentences(line))):
+        if _into_play(line):
             return True
     return False

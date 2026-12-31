@@ -1944,6 +1944,7 @@ Sultai Banner	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1
 Summon: Fenrir	growth	costs 3, played as a 2-mana spell that finds a land		
 Summon: Titan	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
 Summoning Materia	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Sun Titan	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Sun-Blessed Peak	land tapped			WR
 Sunbaked Canyon	land			WR
 Sunbillow Verge	land			WR
@@ -2404,7 +2405,7 @@ Zimone, Paradox Sculptor	spell		commander
 Zoetic Cavern	land			C
 Zof Consumption // Zof Bloodbog	land tapped			B
 Zopandrel, Hunger Dominus	spell		commander	
-Zur the Enchanter	spell		commander	
+Zur the Enchanter	spell	can get cards into play for free, which the sims don't play, played as a plain spell	commander	
 Zur, Eternal Schemer	spell		commander	
 Zurgo Stormrender	engine		commander		combat
 Zurgo, Thunder's Decree	spell		commander	

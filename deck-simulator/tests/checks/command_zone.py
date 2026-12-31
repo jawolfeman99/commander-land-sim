@@ -520,11 +520,20 @@ COMMANDER_CASES = [
     ),
     (
         "Small Bringer",
+        "When this creature enters, you may put a creature card with mana "
+        "value 3 or less from your hand onto the battlefield.",
+        [],
+        {},
+        "Small Bringer's ability isn't played",
+    ),
+    # One every turn adds up (Zur the Enchanter).
+    (
+        "Steady Bringer",
         "Whenever this creature attacks, you may put a creature card with "
         "mana value 3 or less from your hand onto the battlefield.",
         [],
         {},
-        "Small Bringer's ability isn't played",
+        "Steady Bringer can get cards into play for free",
     ),
     (
         "Cascade Watcher",
