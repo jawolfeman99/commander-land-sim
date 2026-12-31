@@ -328,6 +328,41 @@ COMMANDER_CASES = [
         {"mana": 1},
         "Hazel adds 1 mana each turn after it's cast (it can make more",
     ),
+    # One that gives Elves a mana ability and is an Elf has it too (Clement,
+    # the Worrywort, a Frog; Sachi, Daughter of Seshiro, a Shaman), and so does
+    # one that puts the counter on itself (Rishkar, Peema Renegade), but not
+    # one that gives it to other Elves, or to tokens (Jaheira, Friend of the
+    # Forest).
+    (
+        "Sachi",
+        'Elves you control have "{T}: Add {G}{G}."',
+        [],
+        {"mana": 2},
+        "Sachi adds 2 mana each turn after it's cast",
+    ),
+    (
+        "Rishkar",
+        "When Rishkar enters, put a +1/+1 counter on each of up to two target "
+        "creatures.\nEach creature you control with a counter on it has "
+        '"{T}: Add {G}."',
+        [],
+        {"mana": 1},
+        "Rishkar adds 1 mana each turn after it's cast",
+    ),
+    (
+        "Elder",
+        'Other Elves you control have "{T}: Add {G}."',
+        [],
+        {},
+        "Elder gives a mana ability to other permanents",
+    ),
+    (
+        "Jaheira",
+        'Tokens you control have "{T}: Add {G}."',
+        [],
+        {},
+        "Jaheira gives a mana ability to other permanents",
+    ),
     # What's free is counted apart from what costs mana: a Clue as he enters,
     # not the cards he draws for X (Alquist Proft, Master Sleuth), and nothing
     # for a line that draws you no card (Asmodeus the Archfiend).

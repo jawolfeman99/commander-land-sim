@@ -22,6 +22,7 @@ from collections.abc import Iterable
 from typing import NamedTuple, TypedDict, cast
 
 from modules import (
+    card_types,
     cardsort,
     cardtext,
     commanders,
@@ -316,10 +317,7 @@ def card_ability(
         elif counted.kind == "value":
             ability["cast_draw"] = counted.cards
         found.append(Note(f"{name} {counted.why}", missed=counted.guess))
-    elif kind in cardsort.MANA_RAMP and re.search(
-        r'\bha(?:ve|s) "\{t\}: add',
-        text,
-    ):
+    elif kind in cardsort.MANA_RAMP and _only_gives_mana(card):
         # Jaheira: 'Tokens you control have "{T}: Add {G}."'
         found.append(
             Note(
@@ -411,6 +409,34 @@ def card_ability(
             )
         )
     return ability, found
+
+
+# 'Frogs you control have "{T}: Add {G} or {U}."' (Clement, the Worrywort),
+# 'Each creature you control with a counter on it has "{T}: Add {G}."' (Rishkar,
+# Peema Renegade, who puts one on himself).
+_GIVES_MANA = re.compile(
+    rf"(?:\bEach )?(?P<other>\b[Oo]ther )?(?P<types>{card_types.TYPES}) "
+    r"you control (?:with a counter on it )?(?:have|has) "
+    r'(?:\w+ and )?"\{T\}: Add'
+)
+
+
+def _only_gives_mana(card: Card) -> bool:
+    """Tells whether a commander's mana ability is one it gives to others.
+
+    Jaheira, Friend of the Forest gives your tokens one, and is no token.
+    Clement, the Worrywort gives Frogs one and is a Frog, so he has it too.
+    """
+    text = card["oracle_text"]
+    gives = _GIVES_MANA.search(text)
+    # Esika, God of the Tree has one of her own too.
+    if not gives or re.search(r"^\{T\}: Add", text, re.M):
+        return False
+    return bool(gives["other"]) or not card_types.is_type(
+        gives["types"],
+        cardtext.front_face(card)["type_line"],
+        card.get("colors") or [],
+    )
 
 
 # What a Background gives your commander: 'Commander creatures you own have
