@@ -25,7 +25,9 @@ Card = scryfall.Card
 # says (a plain spell, or a land that makes one mana), so a deck full of them
 # is faster in real games than the sims show.
 COST_REDUCER = re.compile(
-    r"\bspells?\b[^.]*\bcosts? (?:\{[^}]+\})+ less to cast"
+    # An opponent's spells are no help to you (Accursed Witch).
+    r"\bspells?\b(?! your opponents cast\b)[^.]*"
+    r"\bcosts? (?:\{[^}]+\})+ less to cast"
 )
 
 

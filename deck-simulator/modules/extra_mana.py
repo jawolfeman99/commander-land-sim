@@ -22,10 +22,11 @@ from modules import (
 )
 
 # Tokens someone else gets: "Its controller creates two Treasure tokens" (An
-# Offer You Can't Refuse), "Target opponent creates". Not "that player", who
-# can be you.
+# Offer You Can't Refuse), "Target opponent creates", "destroy target permanent
+# an opponent controls. They create" (Vraska, the Cutting Glare). Not "that
+# player", who can be you.
 THEIR_TOKENS = re.compile(
-    r"\b(?:its controller|opponent) (?:may )?"
+    r"\b(?:its controller|opponent|opponent controls\. they) (?:may )?"
     r"creates? [^.\n]*"
 )
 
@@ -267,9 +268,11 @@ def land_mana(text: str) -> str:
 
 # "Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all
 # other card types and abilities" (Imprisoned in the Moon): it's removal, and
-# the mana goes to whoever has the permanent, seldom you.
+# the mana goes to whoever has the permanent, seldom you. Alpine Moon does that
+# to "lands your opponents control".
 TAKES_ABILITIES = re.compile(
-    r"^.*\b(?:enchanted|target) [^.\n]*\bloses all\b[^.\n]*\babilities\b.*$",
+    r"^.*\b(?:enchanted|target|your opponents control) [^.\n]*"
+    r"\bloses? all\b[^.\n]*\babilities\b.*$",
     re.M,
 )
 

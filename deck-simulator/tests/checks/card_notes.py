@@ -14,6 +14,32 @@ from tests.checks import cards, support
 # Made-up cards for the "played as" notes: (name, type line, mana value,
 # rules text, how the note starts).
 NOTE_CASES = [
+    # What only an opponent gets is no help to you.
+    (
+        "Accursed Witch",
+        "Creature \u2014 Human Shaman",
+        4,
+        "Spells your opponents cast that target this creature cost {1} less "
+        "to cast.",
+        "",
+    ),
+    (
+        "Vraska, the Cutting Glare",
+        "Legendary Creature \u2014 Gorgon Assassin",
+        5,
+        "When this creature enters, destroy target permanent an opponent "
+        "controls. They create a Treasure token.",
+        "",
+    ),
+    (
+        "Alpine Moon",
+        "Enchantment",
+        1,
+        "Lands your opponents control with the chosen name lose all land "
+        'types and abilities, and they gain "{T}: Add one mana of any '
+        'color."',
+        "",
+    ),
     # Another turn is another draw, land and untap (Time Warp), though not an
     # opponent's (Eon Frolicker), the last one before you lose (Final
     # Fortune), one you skipped a turn for (Wormfang Manta) or a
