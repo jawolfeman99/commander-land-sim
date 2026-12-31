@@ -210,6 +210,21 @@ FROM_GRAVEYARD = re.compile(
 )
 
 
+def back_into_play(text: str) -> bool:
+    """Tells whether what a card gets back all goes straight into play.
+
+    Ratchet, Field Medic's artifact does, so it's no card to cast. Meren of
+    Clan Nel Toth can put hers into your hand.
+
+    Args:
+        text: The card's text, as text_of gives it.
+    """
+    back = [found[0] for found in FROM_GRAVEYARD.finditer(text)]
+    return bool(back) and all(
+        words.endswith("the battlefield") for words in back
+    )
+
+
 # A card that plays others for you: Pantlaza's discover, cascade (Maelstrom
 # Wanderer's own, or The First Sliver's gift), Etali's "you may cast any number
 # of spells ... without paying their mana costs", or for something other than

@@ -374,9 +374,12 @@ def card_ability(
     if free_cards.FROM_GRAVEYARD.search(text):
         found.append(
             Note(
-                f"{name} gets cards back from your graveyard, which the sims "
-                "don't play (you'll run out of cards less often than they "
-                "show)",
+                f"{name} {free_cards.CARDS_BACK} (your deck gets more done "
+                "than they show)"
+                if free_cards.back_into_play(text)
+                else f"{name} gets cards back from your graveyard, which the "
+                "sims don't play (you'll run out of cards less often than "
+                "they show)",
                 missed=True,
             )
         )

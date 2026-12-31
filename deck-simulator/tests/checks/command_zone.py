@@ -681,6 +681,16 @@ COMMANDER_CASES = [
         {},
         "Raiser gets cards back from your graveyard",
     ),
+    # Ratchet, Field Medic's goes straight into play: no card to cast.
+    (
+        "Medic",
+        "At the beginning of your end step, return target artifact card from "
+        "your graveyard to the battlefield tapped.",
+        [],
+        {},
+        "Medic brings cards back from the graveyard, which the sims don't "
+        "play (your deck gets more done",
+    ),
     (
         "Comes Back",
         "You may cast this card from your graveyard.",
@@ -1054,7 +1064,7 @@ NOTE_CASES = {
     # What happens as you cast it does count (Bruna, the Fading Light).
     "When you cast this spell, you may return target Angel or Human creature "
     "card from your graveyard to the battlefield.": (
-        "gets cards back from your graveyard"
+        "brings cards back from the graveyard"
     ),
     # General Tazri: a card in hand doesn't make a deck faster.
     "When this creature enters, you may search your library for an Ally "
