@@ -79,11 +79,16 @@ CARD_BACK_LATER = re.compile(
     r"(?: from your graveyard| and [^.\n]*)? to the battlefield"
     # Or a token that's a copy of one: The Scarab God, Feldon of the Third
     # Path; Foggy Swamp Visions takes them from any graveyards. Back from the
-    # Brink has you pay for the card.
-    r"|(?<!\bthis )\bcards? from (?:(?:your|a) graveyard|graveyards)\b"
+    # Brink has you pay for the card. Gyrus, Waker of Corpses takes one "with
+    # lesser power".
+    r"|(?<!\bthis )\bcards?(?: with (?!mana value [0-3] or less)[^.\n]*?)? "
+    r"from (?:(?:your|a) graveyard|graveyards)\b"
     r"(?! and pay)[^\n]*"
     r"\btoken that's a copy of (?:it\b|(?:that|the exiled) card\b)"
     r"|\btoken that's a copy of [^.\n]*\bcard in (?:your|a) graveyard\b"
+    # Neyam Shai Murad's opponent chooses which.
+    r"|\bchooses? [^.\n]*\bcard in your graveyard, then you put it onto the "
+    r"battlefield\b"
 )
 
 
@@ -195,6 +200,13 @@ FROM_GRAVEYARD = re.compile(
     rf"|{CASTS_AGAIN.pattern}"
     r"|\breturns? (?!this\b)[^.:]*(?<!\bland )\bcards? (?!named this\b)"
     r"[^.:]*\bfrom your graveyard to (?:your hand|the battlefield)"
+    # Storrev, Devkarin Lich says it the other way round, and Feather, the
+    # Redeemed takes back a spell before it gets there. Not what died this
+    # turn (Garna, the Bloodflame): nothing of yours dies in the sims.
+    r"|\breturns? to your hand [^.:]*\bcards? [^.:]*\byour graveyard\b"
+    r"(?![^.:]*\bthis turn\b)"
+    r"|\bexile that card instead of putting it into your graveyard\b[^.]*\. "
+    r"if you do, return it to your hand\b"
 )
 
 

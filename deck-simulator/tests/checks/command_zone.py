@@ -526,6 +526,53 @@ COMMANDER_CASES = [
         {},
         "Small Bringer's ability isn't played",
     ),
+    # Cards that come back, in other words: Storrev, Devkarin Lich, Feather,
+    # the Redeemed, Neyam Shai Murad and Gyrus, Waker of Corpses. Not what died
+    # this turn (Garna, the Bloodflame).
+    (
+        "Storrev",
+        "Whenever Storrev deals combat damage to a player, return to your hand "
+        "target creature card in your graveyard.",
+        [],
+        {},
+        "Storrev gets cards back from your graveyard",
+    ),
+    (
+        "Feather",
+        "Whenever you cast an instant spell that targets a creature you "
+        "control, exile that card instead of putting it into your graveyard as "
+        "it resolves. If you do, return it to your hand at the beginning of "
+        "the next end step.",
+        [],
+        {},
+        "Feather gets cards back from your graveyard",
+    ),
+    (
+        "Neyam",
+        "Whenever this creature deals combat damage to a player, that player "
+        "chooses a permanent card in your graveyard, then you put it onto the "
+        "battlefield under your control.",
+        [],
+        {},
+        "Neyam brings cards back from the graveyard",
+    ),
+    (
+        "Gyrus",
+        "Whenever this creature attacks, you may exile target creature card "
+        "with lesser power from your graveyard. If you do, create a token "
+        "that's a copy of that card.",
+        [],
+        {},
+        "Gyrus brings cards back from the graveyard",
+    ),
+    (
+        "Garna",
+        "When this creature enters, return to your hand all creature cards in "
+        "your graveyard that were put there from anywhere this turn.",
+        [],
+        {},
+        "Garna's ability isn't played",
+    ),
     # One every turn adds up (Zur the Enchanter).
     (
         "Steady Bringer",
