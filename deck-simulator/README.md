@@ -261,7 +261,7 @@ Pairs of partners ("Partner with": Sam, Loyal Attendant and Frodo, Adventurous H
 comes to your hand if it's still in your library. The report says how many pairs your deck has. This is in the sims that
 play your whole deck, not in the ones about one hand, one card or your colors.
 
-Many cards draw only when your creatures get through (Coastal Piracy), when an opponent does something (Rhystic Study)
+Many cards draw only when your creatures get through (Coastal Piracy; Subterfuge, once), when an opponent does something (Rhystic Study)
 when you're ahead of them (Padeem, Consul of Innovation) or when luck is with you: a coin flip, a die, a clash, the right
 card on top (Domri Rade). Others need a creature of yours to die or be sacrificed (Skullclamp; Krav, the Unredeemed), or
 something done twice in a turn (Alphinaud Leveilleur's second spell), counters put on your cards (Danny Pink), or

@@ -423,6 +423,26 @@ COUNT_CASES = [
         "Draw two cards. If a creature died this turn, draw two cards.",
         "",
     ),
+    # Subterfuge's gift, and raid (Storm Fleet Spy).
+    (
+        "Creature",
+        "When this creature enters, target creature gains flying and "
+        '"Whenever this creature deals combat damage to a player, draw that '
+        'many cards" until end of turn.',
+        "combat",
+    ),
+    (
+        "Creature",
+        "When this creature enters, if you attacked this turn, draw a card.",
+        "combat",
+    ),
+    # Uro, Titan of Nature's Wrath draws as it enters.
+    (
+        "Creature",
+        "When Counter enters, sacrifice it unless it escaped.\nWhenever "
+        "Counter enters or attacks, draw a card.",
+        "",
+    ),
     # Combustible Gearhulk.
     (
         "Creature",

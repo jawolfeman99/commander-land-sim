@@ -195,13 +195,14 @@ _IF_ONE_DIES = re.compile(
 )
 THEIR_CHOICE = "an opponent's choice"
 OPPONENTS = "your opponents"
+COMBAT = "combat"
 # What the sims don't play, by what a triggered ability says it waits for:
 # whether your creatures get through, and what anyone else does or has. No
 # creature of yours dies, leaves or is sacrificed in them (Krav's "Sacrifice X
 # creatures: Target player draws X cards"), and they don't count what you did
 # earlier in a turn ("your second spell each turn").
 _UNSEEN = {
-    "combat": re.compile(
+    COMBAT: re.compile(
         # Kindred Discovery draws when "a creature you control" enters too.
         r"^(?!(?:an?|another|one or more) [^,]*\benters? or attacks?\b)"
         # It's up to your opponents whether they attack (Trouble in Pairs).
@@ -793,8 +794,15 @@ def depends_on(card: scryfall.Card, kind: str) -> str:
     # A cantrip draws the one card it's counted as.
     if kind == "cantrip":
         return ""
-    counts = _COUNTS.search(card["oracle_text"])
-    return f'how many it counts ("{counts.group(1)}")' if counts else ""
+    if counts := _COUNTS.search(card["oracle_text"]):
+        return f'how many it counts ("{counts.group(1)}")'
+    # Subterfuge gives a creature "Whenever this creature deals combat damage
+    # to a player, draw that many cards". Read from text_of, which knows that
+    # Uro, Titan of Nature's Wrath is gone before it attacks.
+    drawing = list(filter(_draws, cardtext.sentences(cardtext.text_of(card))))
+    if drawing and all(COMBAT in _unseen_in(each) for each in drawing):
+        return COMBAT
+    return ""
 
 
 def needs(card: scryfall.Card) -> tuple[list[Need], cardtext.Sorted]:
