@@ -47,7 +47,8 @@ if it's wrong (never the one card), or write why it's right in the last
 column. check.py misreads fails if a popular card is found and has no reason.
 
 The first run downloads the cards and the tags (needs internet, a few
-minutes) into tests/every_card/, which git ignores. CI runs it every week on
+minutes) into tests/every_card/, which git ignores. Tags older than the cards
+are downloaded again. CI runs it every week on
 fresh ones and lists what's new on the run's page.
 """
 
@@ -128,13 +129,27 @@ Tags = dict[str, set[str]]
 Listed = dict[str, tuple[str, str]]
 
 
+def _tags_outdated() -> bool:
+    """Tells whether the saved tags are missing, or older than the cards.
+
+    A card downloaded since then would look like one that nobody tagged: the
+    banned cards did (Mana Crypt, Ancestral Recall).
+    """
+    if not os.path.exists(SAVED_TAGS):
+        return True
+    _, cards_day, _ = every_card.read_saved()
+    return str(support.read_json(SAVED_TAGS)["date"]) < cards_day
+
+
 def load_tags(fetch: bool = False) -> Tags:
     """Returns each tag's cards, downloading them if needed.
 
+    Call it after every_card.load_cards, whose cards the tags have to cover.
+
     Args:
-        fetch: Download them again even if a copy is saved.
+        fetch: Download them again even if a good copy is saved.
     """
-    if fetch or not os.path.exists(SAVED_TAGS):
+    if fetch or _tags_outdated():
         print("downloading Scryfall's community tags (a few minutes)...")
         found = {
             tag: [

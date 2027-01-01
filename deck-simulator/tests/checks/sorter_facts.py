@@ -312,6 +312,47 @@ def _is_rule(module: str, name: str) -> bool:
         )
 
 
+# The day the tags were saved (None: never), the day the cards were, and
+# whether the tags have to be downloaded again.
+TAG_DAYS = [
+    (None, "2026-12-20", True),
+    # The banned cards came with the newer cards, and looked untagged.
+    ("2026-12-24", "2027-01-01", True),
+    ("2027-01-01", "2027-01-01", False),
+    ("2027-01-02", "2027-01-01", False),
+]
+
+
+def _check_tag_days(results: support.Results) -> int:
+    """Checks that tags older than the cards are downloaded again.
+
+    Returns:
+        How many cases it checked.
+    """
+    for tags_day, cards_day, expected in TAG_DAYS:
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            mock.patch.object(
+                misreads, "SAVED_TAGS", os.path.join(folder, "tags.json")
+            ),
+            mock.patch.object(
+                every_card, "read_saved", return_value=({}, cards_day, 0)
+            ),
+            mock.patch.object(scryfall, "search", return_value=[]) as search,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            if tags_day:
+                with open(misreads.SAVED_TAGS, "w", encoding="utf-8") as out:
+                    json.dump({"date": tags_day, "tags": {}}, out)
+            misreads.load_tags()
+        if search.called != expected:
+            results.fail(
+                f"tags of {tags_day} for cards of {cards_day}: downloaded "
+                f"again is {search.called}"
+            )
+    return len(TAG_DAYS)
+
+
 def check_misreads() -> int:
     """Checks each popular card that looks misread has a reason it's right.
 
@@ -366,6 +407,7 @@ def check_misreads() -> int:
         + len(UNSAID_CASES)
         + len(PLACE_CASES)
         + len(rules)
+        + _check_tag_days(results)
     )
 
 
