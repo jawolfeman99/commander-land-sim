@@ -3141,6 +3141,75 @@ NOTE_CASES = [
         "artifact spell, draw a card.\n12+ | Flying",
         "draws cards, but only with 3 or more charge counters",
     ),
+    # Every extra is said, each with what it needs.
+    (
+        "Oracle of Mul Daya",
+        "Creature \u2014 Elf Shaman",
+        4,
+        "You may play an additional land on each of your turns.\nPlay with the "
+        "top card of your library revealed.\nYou may play lands from the top "
+        "of your library.",
+        "plays extra lands, which the sims don't, and can play cards from the "
+        "top of your library",
+    ),
+    (
+        "Ruthless Technomancer",
+        "Creature \u2014 Human Wizard",
+        4,
+        "When this creature enters, create two Treasure tokens.\n{2}{B}, "
+        "Sacrifice X artifacts: Return target creature card from your "
+        "graveyard to the battlefield. Activate only if you control an Elf.",
+        "makes Treasure, and brings cards back from the graveyard, but only "
+        "if you control an Elf",
+    ),
+    (
+        "Wild Research",
+        "Enchantment",
+        3,
+        "{1}{W}: Search your library for an enchantment card and reveal that "
+        "card. Put it into your hand. Then shuffle.\n{1}{U}: Search your "
+        "library for an instant card and reveal that card. Put it into your "
+        "hand. Then shuffle.",
+        "finds you an enchantment card or an instant card",
+    ),
+    (
+        "Crystal Skull, Isu Spyglass",
+        "Legendary Artifact",
+        4,
+        "You may cast historic spells from the top of your library.\n"
+        "{T}: Add {U}.",
+        "costs 4 and adds 1, and can play cards from the top of your library",
+    ),
+    # Growth Spiral's extra land is what it's played as, and another line of
+    # Wormfang Manta's takes back the turn.
+    (
+        "Growth Spiral",
+        "Instant",
+        2,
+        "Draw a card. You may put a land card from your hand onto the "
+        "battlefield.\nYou gain 1 life.",
+        "",
+    ),
+    (
+        "Wormfang Manta",
+        "Creature \u2014 Nightmare Fish Beast",
+        7,
+        "When this creature enters, you skip your next turn.\nWhen this "
+        "creature leaves the battlefield, you take an extra turn after this "
+        "one.",
+        "",
+    ),
+    # It goes on from the ability before (Omenpath Journey).
+    (
+        "Omenpath Journey",
+        "Enchantment",
+        4,
+        "When this enchantment enters, search your library for up to five land "
+        "cards, exile them, then shuffle.\nAt the beginning of your end step, "
+        "choose a card at random exiled with this enchantment and put it onto "
+        "the battlefield tapped.",
+        "finds lands in a way the sims don't play",
+    ),
     (
         "Hearthhull, the Worldseed",
         "Legendary Artifact \u2014 Spacecraft",

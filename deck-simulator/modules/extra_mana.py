@@ -109,7 +109,7 @@ def one_shot_mana(text: str, front_type: str) -> str:
     if LANDCYCLING.search(text):
         return LANDCYCLES
     if discounts.makes_cheaper(text):
-        return "makes spells cheaper"
+        return CHEAPER_SPELLS
     return ""
 
 
@@ -121,6 +121,7 @@ LANDS_BACK = re.compile(
 )
 
 
+CHEAPER_SPELLS = "makes spells cheaper"
 EXTRA_LANDS = "plays extra lands, which the sims don't"
 FINDS_LANDS = "finds lands in a way the sims don't play"
 

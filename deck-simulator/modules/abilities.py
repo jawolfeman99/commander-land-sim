@@ -29,6 +29,7 @@ from modules import (
     draw_cards,
     draw_needs,
     extra_cards,
+    extra_mana,
     finds,
     free_cards,
     mana_sinks,
@@ -437,6 +438,12 @@ def card_ability(
                 missed=True,
             )
         )
+    said = " ".join(each.text for each in found)
+    found += [
+        Note(f"{name} {_shown(does, finds_it='find' in does)}", missed=True)
+        for does in notes.also_gets(card, kind, said)
+        if not _is_said(does, text)
+    ]
     stopped = STOPS_YOU.search(text)
     if stopped:
         found.append(
@@ -639,14 +646,38 @@ def _commander_note(card: Card, kind: str) -> str:
     else:
         # Or what it does at a later stage, or once it turns over.
         does = notes.gets_cards(card, kind) or notes.later_on(card, kind).does
-    if not does:
-        return ""
+    return _shown(does, finds_it=bool(found)) if does else ""
+
+
+def _is_said(does: str, text: str) -> bool:
+    """Tells whether a commander's notes say this in words of their own.
+
+    Args:
+        does: What one of its abilities does, as a card in the deck says it.
+        text: The commander's text.
+    """
+    if does.startswith(extra_mana.CHEAPER_SPELLS):
+        return discounts.makes_cheaper(text)
+    return (
+        bool(free_cards.FROM_GRAVEYARD.search(text))
+        and "from your graveyard" in does
+        and "lands" not in does
+    )
+
+
+def _shown(does: str, finds_it: bool) -> str:
+    """Says what a commander does, and how that changes what the sims show.
+
+    Args:
+        does: What it does.
+        finds_it: Whether that's finding you a card.
+    """
     # Some of the words say already that it's the sims that don't play it.
     who = "" if "the sims" in does else ", which the sims don't play"
     # A card in hand (General Tazri's Ally) is no mana.
     shows = (
         "you'll run out of cards less often than they show"
-        if found
+        if finds_it
         else "your deck is faster than they show"
     )
     return f"{does}{who} ({shows})"

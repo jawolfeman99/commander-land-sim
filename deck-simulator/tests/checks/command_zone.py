@@ -777,7 +777,7 @@ def check_commander_notes() -> int:
             results.fail(f"{name!r} says it twice: {found}")
     checks = len(COMMANDER_CASES) + _check_sinks(results)
     checks += _check_wants(results) + _check_notes(results)
-    checks += _check_from_hand(results)
+    checks += _check_every_note(results)
     checks += _check_sides(results)
     return results.finish(checks + _check_two_gains(results), "read right")
 
@@ -1075,9 +1075,10 @@ NOTE_CASES = {
 }
 
 
-# A commander is cast from the command zone: {text: every note it gets}.
+# {a commander's text: every note it gets}. It's cast from the command zone, so
+# what needs your hand is one of them.
 NOT_FROM_HAND = "has an ability that works only if you cast it from your hand"
-FROM_HAND_CASES = {
+EVERY_NOTE_CASES = {
     # Myojin of Life's Web has no counter to remove.
     "Leader enters with a divinity counter on it if you cast it from your "
     "hand.\nRemove a divinity counter from Leader: Put any number of creature "
@@ -1090,6 +1091,14 @@ FROM_HAND_CASES = {
         NOT_FROM_HAND,
         "brings cards back from the graveyard",
     ],
+    # Gonti, Canny Acquisitor does two things.
+    "Spells you cast but don't own cost {1} less to cast.\nWhenever one or "
+    "more creatures you control deal combat damage to a player, exile the top "
+    "card of that player's library. You may play that card for as long as it "
+    "remains exiled.": [
+        "makes your spells cheaper",
+        "can play other players' cards",
+    ],
     # Phage the Untouchable.
     "When Leader enters, if you didn't cast it from your hand, you lose the "
     "game.": ["makes you lose the game when it enters"],
@@ -1101,20 +1110,20 @@ FROM_HAND_CASES = {
 }
 
 
-def _check_from_hand(results: support.Results) -> int:
-    """Checks what's said of a commander that wants to be cast from your hand.
+def _check_every_note(results: support.Results) -> int:
+    """Checks that a commander gets these notes and no others.
 
     Returns:
         How many cases it checked.
     """
-    for text, wanted in FROM_HAND_CASES.items():
+    for text, wanted in EVERY_NOTE_CASES.items():
         card = support.made_up_card("Leader", "Legendary Creature", 4, text)
         said = [note.text for note in abilities.commander_ability([card])[1]]
         if len(said) != len(wanted) or not all(
             words in note for words, note in zip(wanted, said, strict=True)
         ):
             results.fail(f"{text!r}: the notes say {said}, not {wanted}")
-    return len(FROM_HAND_CASES)
+    return len(EVERY_NOTE_CASES)
 
 
 def _check_notes(results: support.Results) -> int:

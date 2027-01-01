@@ -74,6 +74,9 @@ def not_modeled(card: Card, kind: str) -> Note:
         note = later_on(card, kind)
     elif needs := _needs(card, kind, note):
         note = note._replace(does=_but_only(note.does, needs))
+    for more in also_gets(card, kind, note.does):
+        # A rock's other use counts for more than what it costs.
+        note = Note(_both(note.does, more), note.played_as or _played_as(kind))
     note = _with_price(note, card, kind)
     if turns := cardtext.turns_late(card):
         late = f"comes {wording.plural(turns, 'turn')} after you pay for it"
@@ -83,6 +86,75 @@ def not_modeled(card: Card, kind: str) -> Note:
             note, kind, f"takes {life} life for part of its cost", LIFE_IS_FREE
         )
     return note
+
+
+# An ability that goes on from another one: "choose a card at random exiled with
+# this enchantment and put it onto the battlefield" (Omenpath Journey), "you
+# may put that card onto the battlefield instead" (Caravan Vigil). Alone, it
+# says too little to tell what it does.
+_GOES_ON_FROM = re.compile(
+    r"\bexiled with\b|\byou may cast the exiled card\b|\binstead\b", re.I
+)
+
+
+def also_gets(card: Card, kind: str, said: str) -> list[str]:
+    """Names what else a card gets you, past the first thing its note says.
+
+    Each ability is read on its own: Ruthless Technomancer makes Treasure in
+    one, and brings a creature back in the next.
+
+    Args:
+        card: The card.
+        kind: The kind the sims play it as.
+        said: What's said about it already.
+
+    Returns:
+        What each of them does, and when if it needs something. Nothing for a
+        plain spell that gets you nothing as a whole: another of its lines
+        says why (Wormfang Manta skips the turn it gives you).
+    """
+    if kind == "spell" and not gets_cards(card, kind):
+        return []
+    face = cardtext.playable_face(card)
+    front_type = cardtext.front_face(card)["type_line"]
+    more: list[str] = []
+    for ability in cardtext.abilities(
+        cardtext.without_ultimates(str(face["oracle_text"]))
+    ):
+        if _GOES_ON_FROM.search(cardtext.without_reminders(ability)):
+            continue
+        alone: Card = face | {
+            "oracle_text": ability,
+            "type_line": front_type,
+            "faces": [],
+            "layout": "normal",
+        }
+        # A rock's ability is read as if it weren't one: its mana is known.
+        does = gets_cards(alone, "spell" if kind in cardsort.RAMP else kind)
+        if not does or _is_said(does, kind, [said, *more]):
+            continue
+        needs = _needs(alone, "spell", Note(does))
+        more.append(_but_only(does, needs) if needs else does)
+    return more
+
+
+def _is_said(does: str, kind: str, said: list[str]) -> bool:
+    """Tells whether a note says what an ability does already.
+
+    Args:
+        does: What the ability does.
+        kind: The kind the sims play its card as.
+        said: What's said about the card already.
+    """
+    if any(does.removesuffix(wording.UNPLAYED) in each for each in said):
+        return True
+    # Growth Spiral's extra land is the one it's played as.
+    if kind in cardsort.LAND_RAMP and re.search(r"\bfinds?\b|\blands\b", does):
+        return True
+    # One way to make mana is enough to say, and a rock's is played.
+    return "mana" in does and (
+        kind in cardsort.RAMP or any("mana" in each for each in said)
+    )
 
 
 def _but_only(does: str, when: str) -> str:
@@ -306,6 +378,9 @@ def _both(first: str, second: str) -> str:
     """Joins two things a card does, either of which may be ""."""
     if not first or not second:
         return first or second
+    if first.startswith(finds.SURE) and second.startswith(finds.SURE):
+        second = second.removeprefix(finds.SURE)
+        return f"{first.removesuffix(wording.UNPLAYED)} or {second}"
     # That the sims don't play them is said once.
     return f"{first.removesuffix(wording.UNPLAYED)}, and {second}"
 

@@ -23,6 +23,9 @@ from modules import (
 
 Card = scryfall.Card
 
+# Starts a note about a card that it always finds.
+SURE = "finds you "
+
 
 # "Look at the top four cards of your library. You may reveal an artifact card
 # from among them and put it into your hand" (Casey Jones, Jury-Rig Justiciar):
@@ -198,7 +201,7 @@ def in_short(does: str) -> str:
     """
     first, _, _ = does.partition(", and ")
     if re.match(r"(?:may )?finds? you\b", first):
-        return f"finds you a card{wording.UNPLAYED}"
+        return f"{SURE}a card{wording.UNPLAYED}"
     return first
 
 
@@ -283,15 +286,13 @@ def finds_card(card: Card, kind: str) -> str:
             and "opponent" not in stages.condition(sentence)
             and not _finds_itself(card, found[1])
         ):
-            return f"finds you {found[1]}{wording.UNPLAYED}"
+            return f"{SURE}{found[1]}{wording.UNPLAYED}"
     if THEY_PICK.search(text):
-        return f"finds you cards an opponent picks from{wording.UNPLAYED}"
+        return f"{SURE}cards an opponent picks from{wording.UNPLAYED}"
     if found := FINDS_ONE_OF.search(text):
-        return f"finds you one of {found[1]}{wording.UNPLAYED}"
+        return f"{SURE}one of {found[1]}{wording.UNPLAYED}"
     if found := FINDS_FIRST.search(text) or FINDS_NAMED.search(text):
-        return (
-            f"finds you {next(filter(None, found.groups()))}{wording.UNPLAYED}"
-        )
+        return f"{SURE}{next(filter(None, found.groups()))}{wording.UNPLAYED}"
     if found := MAY_FIND_CARD.search(text) or MAY_FIND_SOME.search(text):
         cards = _of_each(next(filter(None, found.groups())), text)
         return f"may find you {cards}{wording.UNPLAYED}"
