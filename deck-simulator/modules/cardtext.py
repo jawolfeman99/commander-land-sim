@@ -523,6 +523,12 @@ SPELLED_OUT = [
         r"\bput a card from among those cards into your hand\b",
         r"\1draw a card",
     ),
+    # Wall of Mourning hands you the cards it set aside, one each turn.
+    (
+        r"(\bexile a card from the top of your library face down\b[^\n]*\n"
+        r"[^\n]*)\bput a card exiled with this \w+ into its owner's hand\b",
+        r"\1draw a card",
+    ),
     # Phyrexian Portal.
     (
         r"\btarget opponent looks at the top \w+ cards of your library and "

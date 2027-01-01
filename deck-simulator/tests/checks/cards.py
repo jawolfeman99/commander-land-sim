@@ -89,6 +89,18 @@ CARD_CASES = [
         "into your hand.",
         "draw3",
     ),
+    # The cards it sets aside come to your hand one at a time.
+    (
+        "Mourning Wall",
+        "Creature \u2014 Wall",
+        2,
+        "Defender\nWhen this creature enters, exile a card from the top of "
+        "your library face down for each opponent you have.\nCoven \u2014 At "
+        "the beginning of your end step, if you control three or more "
+        "creatures with different powers, put a card exiled with this creature "
+        "into its owner's hand.",
+        "engine",
+    ),
     # Florian's best of a few, each turn.
     (
         "Florian",
