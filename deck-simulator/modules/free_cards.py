@@ -231,8 +231,9 @@ FROM_GRAVEYARD = re.compile(
     # Storrev, Devkarin Lich says it the other way round, and Feather, the
     # Redeemed takes back a spell before it gets there. Not what died this
     # turn (Garna, the Bloodflame): nothing of yours dies in the sims.
-    # You're each player too (Empty the Catacombs).
-    r"|\beach player returns [^.:]*\bcards? from their graveyard to their hand"
+    # You're each player too (Empty the Catacombs, Grave Sifter).
+    r"|\beach player (?:[^.:]* )?returns [^.:]*\bcards? [^.:]*"
+    r"\bfrom their graveyard to their hand"
     r"|\breturns? to your hand [^.:]*\bcards? [^.:]*\byour graveyard\b"
     r"(?![^.:]*\bthis turn\b)"
     r"|\bexile that card instead of putting it into your graveyard\b[^.]*\. "

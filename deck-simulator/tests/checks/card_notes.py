@@ -74,6 +74,15 @@ NOTE_CASES = [
         "hand.",
         "gets cards back from your graveyard, which the sims don't play",
     ),
+    (
+        "Grave Sifter",
+        "Creature \u2014 Elemental Beast",
+        6,
+        "When this creature enters, each player chooses a creature type and "
+        "returns any number of cards of that type from their graveyard to "
+        "their hand.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
     # Small cards save you little mana, but not many of them at once. Patch
     # Up's three cost 3 in all.
     (
