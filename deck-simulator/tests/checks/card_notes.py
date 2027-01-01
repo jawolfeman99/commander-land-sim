@@ -177,6 +177,65 @@ NOTE_CASES = [
         "may find you creature cards with mana value X or less, which the sims "
         "don't play",
     ),
+    # A ritual's mana is gone once it's spent, however it's counted. What a
+    # spell leaves behind makes more every turn.
+    (
+        "Sacrifice",
+        "Instant",
+        1,
+        "As an additional cost to cast this spell, sacrifice a creature.\nAdd "
+        "an amount of {B} equal to the sacrificed creature's mana value.",
+        "makes one-shot mana (a ritual)",
+    ),
+    (
+        "Mana Seism",
+        "Sorcery",
+        2,
+        "Sacrifice any number of lands, then add that much {C}.",
+        "makes one-shot mana (a ritual)",
+    ),
+    (
+        "Genesis Effect",
+        "Sorcery",
+        5,
+        "Genesis Effect deals 6 damage to target creature. Destroy target land "
+        "you control. Create a tapped Planet land token named New Planet with "
+        '"{T}: Add one mana of any color."',
+        "makes mana in a way the sims don't play",
+    ),
+    (
+        "Skittering Invasion",
+        "Kindred Sorcery \u2014 Eldrazi",
+        7,
+        "Create five 0/1 colorless Eldrazi Spawn creature tokens. They have "
+        '"Sacrifice this token: Add {C}."',
+        "makes one-shot mana (a ritual)",
+    ),
+    # A land that makes another color still makes one mana.
+    (
+        "Divergent Growth",
+        "Instant",
+        1,
+        'Until end of turn, lands you control gain "{T}: Add one mana of any '
+        'color."',
+        "",
+    ),
+    (
+        "Unbridled Growth",
+        "Enchantment \u2014 Aura",
+        1,
+        'Enchant land\nEnchanted land has "{T}: Add one mana of any color."\n'
+        "Sacrifice this Aura: Draw a card.",
+        "",
+    ),
+    (
+        "Gift of Paradise",
+        "Enchantment \u2014 Aura",
+        3,
+        'Enchant land\nEnchanted land has "{T}: Add two mana of any one '
+        'color."',
+        "makes mana in a way the sims don't play",
+    ),
     # A card set aside to cast if it's the right kind.
     (
         "Vivien, Champion of the Wilds",

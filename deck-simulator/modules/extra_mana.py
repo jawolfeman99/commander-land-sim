@@ -81,12 +81,26 @@ UNTAPS_LANDS = re.compile(
 LANDCYCLES = "can be cycled for a land"
 
 
+# What a spell leaves behind to make mana turn after turn: Genesis Effect's land
+# "with "{T}: Add one mana of any color"", Fire Nation Attacks's firebending
+# Soldiers. An Eldrazi Spawn is used up.
+_LASTING_MANA = re.compile(
+    r"\"\{t\}: add [^\"]*\""
+    r"|\bcreates? [^.\n]*\btokens? [^.\n]*\bwhenever [^.\n]*\badd [^.\n]*"
+)
+
+
+# As much as something else: Sacrifice's "add an amount of {B} equal to the
+# sacrificed creature's mana value", Mana Seism's "add that much {C}".
+_ADDS_AS_MUCH = re.compile(r"\badd (?:an amount of|that much) \{")
+
+
 def one_shot_mana(text: str, front_type: str) -> str:
     """Names mana the sims can't spend: rituals, Treasure, cost reducers."""
-    if any(
-        word in front_type for word in ONE_SHOT_TYPES
-    ) and cardtext.mana_made(text):
-        return "makes one-shot mana (a ritual)"
+    if any(word in front_type for word in ONE_SHOT_TYPES):
+        once = _LASTING_MANA.sub("", text)
+        if cardtext.mana_made(once) or _ADDS_AS_MUCH.search(once):
+            return "makes one-shot mana (a ritual)"
     text = THEIR_TOKENS.sub("", text)
     if TREASURE.search(text):
         return "makes Treasure"

@@ -1191,11 +1191,11 @@ Mahadi, Emporium Master	spell	makes Treasure, played as a plain spell	commander
 Makindi Stampede // Makindi Mesas	land tapped			W
 Malakir Rebirth // Malakir Mire	land tapped			B
 Mana Confluence	land			WUBRG
-Mana Drain	spell	makes mana in a way the sims don't play, played as a plain spell		
+Mana Drain	spell	makes one-shot mana (a ritual), played as a plain spell		
 Mana Geode	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Mana Geyser	spell	makes one-shot mana (a ritual), played as a plain spell		
 Mana Prism	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
-Mana Sculpt	spell	makes mana in a way the sims don't play, but only if you control a Wizard, played as a plain spell		
+Mana Sculpt	spell	makes one-shot mana (a ritual), but only if you control a Wizard, played as a plain spell		
 Mana Vault	spell	makes mana in a way the sims don't play, played as a plain spell		
 Manalith	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Manamorphose	cantrip	makes one-shot mana (a ritual), and costs 2, played as a 1-mana spell that draws a card		
@@ -2083,7 +2083,7 @@ The Grey Havens	land			WUBRG
 The Hunter Maze	land tapped			G
 The Irencrag	rock			
 The Jolly Balloon Man	spell		commander	
-The Last Agni Kai	spell	makes mana in a way the sims don't play, played as a plain spell		
+The Last Agni Kai	spell	makes one-shot mana (a ritual), played as a plain spell		
 The Locust God	spell		commander	
 The Lonely Mountain	land			R
 The Lord of Pain	spell		commander	

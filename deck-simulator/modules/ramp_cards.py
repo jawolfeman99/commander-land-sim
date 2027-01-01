@@ -77,7 +77,8 @@ def is_filter(ability: str) -> bool:
     """Tells whether a mana ability only changes the mana's color.
 
     It spends as much as it makes ("{2}, {T}: Add one mana of any color":
-    Celestial Prism) or gives lands another color (Joiner Adept). Not one that
+    Celestial Prism) or gives lands another color: all of yours (Joiner Adept),
+    for a turn (Divergent Growth) or only one (Abundant Growth). Not one that
     makes more as the game goes on ("{2}, {T}: Add {B} for each Swamp you
     control", Magus of the Coffers).
     """
@@ -86,7 +87,9 @@ def is_filter(ability: str) -> bool:
     if re.search(r"\badd [^.]*\bfor each\b", effect):
         return False
     return bool(made and mana_in(cost) >= made) or bool(
-        re.search(r'\blands\b[^"]*\bhave "', ability)
+        re.search(
+            r'\b(?:lands\b[^"]*\b(?:have|gain)|enchanted land has) "', ability
+        )
     )
 
 
