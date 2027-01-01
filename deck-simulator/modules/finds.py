@@ -47,13 +47,18 @@ _OF_THOSE = (
 )
 
 
+# Not "the rest into your hand": what it has you choose from among those goes
+# somewhere else (Genesis Ultimatum).
+_TO_HAND = r"[^\n]*?(?<!\bthe rest )\binto your hand\b"
+
+
 MAY_FIND_CARD = re.compile(
     rf"{_LOOKS_THROUGH}"
     # Terra, Magical Adept takes "up to one enchantment card".
     r"\b(?:reveal|put|choose) (?:up to )?"
     r"((?:an?|one) [^.\n]*?\bcard\b[^.\n]*?) "
     rf"{_OF_THOSE}\b"
-    r"[^\n]*?\binto your hand\b"
+    rf"{_TO_HAND}"
     # To cast instead: Durnan of the Yawning Portal's "exile a creature card
     # from among them. ... you may cast it".
     rf"|{_LOOKS_THROUGH}"
@@ -84,7 +89,7 @@ MAY_FIND_SOME = re.compile(
     # Rip, Spawn Hunter's have to have "different powers".
     r"([^.\n]*?\bcards)(?: of the chosen type| with different \w+)?"
     rf" {_OF_THOSE}\b"
-    r"[^\n]*?\binto your hand\b",
+    rf"{_TO_HAND}",
     re.I,
 )
 

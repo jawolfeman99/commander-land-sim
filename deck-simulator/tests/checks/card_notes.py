@@ -133,6 +133,27 @@ NOTE_CASES = [
         "target cards from your graveyard to your hand.",
         "",
     ),
+    # The lands it chooses go into play, and only the rest to your hand.
+    (
+        "Nissa, Nature's Artisan",
+        "Legendary Planeswalker \u2014 Nissa",
+        6,
+        "\u22124: Reveal the top two cards of your library. Put all land cards "
+        "from among them onto the battlefield and the rest into your hand.",
+        "finds lands in a way the sims don't play, and draws with a minus "
+        "ability, which the sims don't play",
+    ),
+    (
+        "Nine-Fingers Keene",
+        "Legendary Creature \u2014 Human Rogue",
+        4,
+        "Whenever Nine-Fingers Keene deals combat damage to a player, look at "
+        "the top nine cards of your library. You may put a Gate card from "
+        "among them onto the battlefield. Then if you control nine or more "
+        "Gates, put the rest into your hand. Otherwise, put the rest on the "
+        "bottom of your library in a random order.",
+        "finds lands in a way the sims don't play",
+    ),
     # A card set aside to cast if it's the right kind.
     (
         "Vivien, Champion of the Wilds",

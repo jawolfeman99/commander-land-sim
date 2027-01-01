@@ -759,7 +759,7 @@ Geist of Saint Thalia	spell	makes spells cheaper, played as a plain spell	comman
 Gemstone Array	spell	makes mana in a way the sims don't play, played as a plain spell		
 Gemstone Caverns	land			C
 Gemstone Mine	land			WUBRG
-Genesis Ultimatum	spell	may find you permanent cards, and can get cards into play for free, which the sims don't play, played as a plain spell		
+Genesis Ultimatum	draw3	can get cards into play for free, which the sims don't play, and costs 7, played as a 4-mana spell that draws three		
 Genesis Wave	spell	can get cards into play for free, which the sims don't play, played as a plain spell		
 Geothermal Bog	land tapped			BR
 Geothermal Crevice	land tapped	land that makes 2 or more mana, played as 1 mana		BRG

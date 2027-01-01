@@ -70,6 +70,25 @@ CARD_CASES = [
         "{T}: Target player draws two cards, then discards two cards.",
         "spell",
     ),
+    # Every card they look at is yours: in play, plotted or in your hand.
+    (
+        "Ultimatum",
+        "Sorcery",
+        7,
+        "Look at the top five cards of your library. Put any number of "
+        "permanent cards from among them onto the battlefield and the rest "
+        "into your hand. Exile Ultimatum.",
+        "draw3",
+    ),
+    (
+        "Own Luck",
+        "Sorcery",
+        5,
+        "Look at the top three cards of your library. You may exile a nonland "
+        "card from among them. If you do, it becomes plotted. Put the rest "
+        "into your hand.",
+        "draw3",
+    ),
     # Florian's best of a few, each turn.
     (
         "Florian",

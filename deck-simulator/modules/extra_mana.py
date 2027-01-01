@@ -286,8 +286,9 @@ def land_mana(text: str) -> str:
         return "untaps lands that enter tapped, which the sims don't"
     for sentence in cardtext.sentences(text):
         found = re.search(
-            r"\bput (?:any number of|up to \w+|\w+) land cards?"
-            r"[^.]* onto the battlefield",
+            # Any kind of land: Nine-Fingers Keene puts a Gate card.
+            r"\bput (?:any number of|up to \w+|\w+) "
+            rf"{free_cards.LAND_CARD.pattern}[^.]* onto the battlefield",
             sentence,
         )
         if found and not cardtext.someone_else(sentence, found.start()):

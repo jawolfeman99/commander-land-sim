@@ -495,6 +495,15 @@ SPELLED_OUT = [
         r"number of them into your hand\b",
         r"draw \1 cards",
     ),
+    # You keep every card Genesis Ultimatum looks at, in play or in your hand,
+    # and Make Your Own Luck's, one of them to cast later for nothing.
+    (
+        rf"(\b(?:look at|reveal) the top ({COUNT}) cards of your library\. "
+        r"(?:[^.\n]*\bonto the battlefield and"
+        r"|[^.\n]*\. if you do, it becomes plotted\. put)) "
+        r"the rest into your hand\b",
+        r"\1 draw \2 cards",
+    ),
     # Memories Returning: you get three of five, one at a time.
     (
         r"\breveal the top five cards of your library\. put one of them into "
