@@ -208,6 +208,40 @@ def _unplayed(card: Card) -> list[Note]:
 # A keyword for a card in your hand, printed without its reminder text, and what
 # happens as you use it (The Balrog of Moria's Treasure).
 _CYCLED = re.compile(r"^[\w ]*cycling\b|\bwhen you (?:cycle|discard) this\b")
+# What it does as it enters only if you held it first: Iname as One's Spirit,
+# and the one counter that the Myojins come with. Not what it does for another
+# card that you cast from your hand.
+_CAST_FROM_HAND = re.compile(
+    r"^(?!whenever\b)[^.\n]*\benters\b[^.\n]*\bif you cast it from your hand\b"
+)
+_COMES_WITH = re.compile(r"\benters with an? (\w+ counter) on it\b")
+# Phage the Untouchable.
+_LOSES_UNLESS_HELD = re.compile(
+    r"\benters, if you didn't cast it from your hand, you lose the game\b"
+)
+
+
+def _needs_your_hand(card: Card) -> list[Note]:
+    """Says what goes wrong as you cast a commander from the command zone."""
+    text = cardtext.text_of(card)
+    if _LOSES_UNLESS_HELD.search(text):
+        return [
+            Note(
+                f"{card['name']} makes you lose the game when it enters, "
+                "unless you cast it from your hand. Your commander is cast "
+                "from the command zone, so have a way around that: the sims "
+                "play on"
+            )
+        ]
+    if any(map(_CAST_FROM_HAND.search, text.split("\n"))):
+        return [
+            Note(
+                f"{card['name']} has an ability that works only if you cast "
+                "it from your hand. Your commander is cast from the command "
+                "zone, so you don't get that"
+            )
+        ]
+    return []
 
 
 def _once_cast(card: Card) -> Card:
@@ -215,14 +249,27 @@ def _once_cast(card: Card) -> Card:
 
     It waits in the command zone and is cast from there, so Bebop, Warthog
     Warrior's swampcycling finds no Swamp, and you never discard Altanak, the
-    Thrice-Called to get a land back.
+    Thrice-Called to get a land back. Myojin of Grim Betrayal has no counter to
+    remove, as you didn't cast it from your hand.
     """
 
     def kept(text: str) -> str:
+        never = [
+            line
+            for line in text.lower().split("\n")
+            if _CAST_FROM_HAND.search(line)
+        ]
+        counters = [
+            f"remove an? {found[1]} from"
+            for line in never
+            if (found := _COMES_WITH.search(line))
+        ]
         return "\n".join(
             line
             for line in text.split("\n")
-            if not _CYCLED.search(line.lower())
+            if line.lower() not in never
+            and not any(re.match(each, line.lower()) for each in counters)
+            and not _CYCLED.search(line.lower())
             and (
                 not mana_sinks.ELSEWHERE.search(line.lower())
                 # Commander ninjutsu works from there too.
@@ -287,7 +334,7 @@ def card_ability(
         (its ability, the notes saying what was counted and what wasn't).
     """
     ability: Ability = {}
-    found: list[Note] = []
+    found = _needs_your_hand(card)
     card = _once_cast(card)
     kind = cardsort.classify_card(card)["kind"]
     name, text = card["name"], cardtext.text_of(card)

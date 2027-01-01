@@ -182,7 +182,9 @@ it, and never tell you to cut lands or ramp (see "On purpose" below). What the a
 numbers, so the report warns you before its advice. It warns you too about a commander that makes your spells cheaper
 (The Ur-Dragon), makes mana the sims can't play (Kinnan), finds you cards (Captain Sisay), or gets cards into play for
 free (Pantlaza's discover, Kaalia's Angels, Demons and Dragons). What only works from your hand or graveyard isn't
-said, since a commander waits in neither (Bebop, Warthog Warrior's swampcycling).
+said, since a commander waits in neither (Bebop, Warthog Warrior's swampcycling). What works only if
+you cast it from your hand doesn't count either, and the report says so, with a warning if that loses you the game
+(Phage the Untouchable).
 
 If that ability also gets you cards, as Sisko's does, the report says so beside "Cards to play": your hand runs out less
 often than the sims show. And if your commander's text names a type of card, like Sisko's Officers, a plan that cuts
