@@ -94,14 +94,40 @@ CARD_BACK_LATER = re.compile(
 
 # One small card for free saves you little mana (Guidelight Pathmaker's "if its
 # mana value is 2 or less", Unearth), but one every turn adds up (Zur the
-# Enchanter, Sun Titan).
-_SMALL = re.compile(r"\b(?:mana value|power) (?:is )?[0-3] or less")
+# Enchanter, Sun Titan), and so do many at once (Raise the Past).
+_LITTLE = 3
+_SMALL = re.compile(
+    rf"\b(total )?(?:mana value|power) (?:is )?([0-{_LITTLE}]) or less"
+)
 _REPEATS = re.compile(r"\bwhenever\b|\bat the beginning of (?!the next\b)")
 
 
+# "Return up to three target creature cards" (Aphetto Dredging), "return any
+# number of cards" (Seasons Past), "return all cards" (Praetor's Counsel), "put
+# up to two creature cards ... onto the battlefield".
+_HOW_MANY = re.compile(
+    r"\b(?:returns?|puts?) (?:to your hand )?(?:up to |one or )?"
+    rf"(all|each|any number|{cardtext.COUNT})\b"
+)
+
+
+def _how_many(words: str) -> int:
+    """Returns how many cards words like "return up to three cards" get you."""
+    found = _HOW_MANY.search(words)
+    if not found:
+        return 1
+    if found[1] in ("all", "each", "any number"):
+        return draw_cards.MANY
+    return cardtext.number(found[1]) or 1
+
+
 def _saves_little(sentence: str, ability: str) -> bool:
-    """Says whether a sentence of an ability gets you one small card, once."""
-    return bool(_SMALL.search(sentence)) and not _REPEATS.search(ability)
+    """Says whether what a sentence of an ability gets you is little, once."""
+    small = _SMALL.search(sentence)
+    if not small or _REPEATS.search(ability):
+        return False
+    cards = 1 if small[1] else _how_many(sentence)
+    return cards * int(small[2]) <= _LITTLE
 
 
 # Jailbreak's card goes to an opponent. Nor is it about a card that brings back
@@ -205,6 +231,8 @@ FROM_GRAVEYARD = re.compile(
     # Storrev, Devkarin Lich says it the other way round, and Feather, the
     # Redeemed takes back a spell before it gets there. Not what died this
     # turn (Garna, the Bloodflame): nothing of yours dies in the sims.
+    # You're each player too (Empty the Catacombs).
+    r"|\beach player returns [^.:]*\bcards? from their graveyard to their hand"
     r"|\breturns? to your hand [^.:]*\bcards? [^.:]*\byour graveyard\b"
     r"(?![^.:]*\bthis turn\b)"
     r"|\bexile that card instead of putting it into your graveyard\b[^.]*\. "
@@ -215,11 +243,14 @@ FROM_GRAVEYARD = re.compile(
 CARDS_TO_HAND = "gets cards back from your graveyard, which the sims don't play"
 
 
-# "Return up to three target creature cards" (Aphetto Dredging), "return any
-# number of cards" (Seasons Past), "return all cards" (Praetor's Counsel).
-_RETURNS_COUNT = re.compile(
-    rf"\breturns? (?:to your hand )?(?:up to )?(all|any number|"
-    rf"{cardtext.COUNT})\b"
+# One of each of many kinds: "for each color, return up to one target card of
+# that color" (All Suns' Dawn), "return up to one target artifact card, up to
+# one target enchantment card, up to one ..." (Reconstruct History), "then do
+# the same for Vampire, Dinosaur, and Merfolk" (Grim Captain's Call).
+_ONE_OF_EACH = re.compile(
+    r"\bfor each color, return\b"
+    rf"|\breturn(?:[^.\n]*?\bup to one target\b){{{draw_cards.MANY}}}"
+    r"|\breturn [^.\n]*, then do the same for [^.,\n]*, "
 )
 
 
@@ -236,16 +267,6 @@ _DISCARDS_AS_MANY = re.compile(
 )
 
 
-def _returns_many(words: str) -> bool:
-    """Tells whether words like "return up to three target cards" get many."""
-    found = _RETURNS_COUNT.search(words)
-    if not found:
-        return False
-    if found[1] in ("all", "any number"):
-        return True
-    return (cardtext.number(found[1]) or 0) >= draw_cards.MANY
-
-
 def back_to_hand(text: str) -> str:
     """Says if a card puts you ahead with cards from your graveyard, or "".
 
@@ -259,11 +280,15 @@ def back_to_hand(text: str) -> str:
     if _DISCARDS_AS_MANY.search(text):
         return ""
     for ability in cardtext.abilities(text):
-        again = _REPEATS.search(ability) or draw_cards.ACTIVATED.match(ability)
+        again = (
+            _REPEATS.search(ability)
+            or draw_cards.ACTIVATED.match(ability)
+            or _ONE_OF_EACH.search(ability)
+        )
         for found in FROM_GRAVEYARD.finditer(ability):
             if (
-                "to your hand" in found[0]
-                and (again or _returns_many(found[0]))
+                re.search(r"\bto (?:your|their) hand\b", found[0])
+                and (again or _how_many(found[0]) >= draw_cards.MANY)
                 and not _CARD_FOR_CARD.search(ability[: found.start()])
                 and not mana_sinks.sink(ability)
             ):

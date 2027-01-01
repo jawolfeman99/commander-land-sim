@@ -40,6 +40,68 @@ NOTE_CASES = [
         "Counsel.",
         "gets cards back from your graveyard, which the sims don't play",
     ),
+    # So does one of each of many kinds, said three ways.
+    (
+        "Rogues' Gallery",
+        "Sorcery",
+        3,
+        "For each color, return up to one target creature card of that color "
+        "from your graveyard to your hand.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    (
+        "Reconstruct History",
+        "Sorcery",
+        4,
+        "Return up to one target artifact card, up to one target enchantment "
+        "card, and up to one target instant card from your graveyard to your "
+        "hand.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    (
+        "Grim Captain's Call",
+        "Sorcery",
+        3,
+        "Return a Pirate card from your graveyard to your hand, then do the "
+        "same for Vampire, Dinosaur, and Merfolk.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    (
+        "Empty the Catacombs",
+        "Sorcery",
+        4,
+        "Each player returns all creature cards from their graveyard to their "
+        "hand.",
+        "gets cards back from your graveyard, which the sims don't play",
+    ),
+    # Small cards save you little mana, but not many of them at once. Patch
+    # Up's three cost 3 in all.
+    (
+        "Raise the Past",
+        "Sorcery",
+        4,
+        "Return all creature cards with mana value 2 or less from your "
+        "graveyard to the battlefield.",
+        "brings cards back from the graveyard, which the sims don't play",
+    ),
+    (
+        "Collected Company",
+        "Instant",
+        4,
+        "Look at the top six cards of your library. Put up to two creature "
+        "cards with mana value 3 or less from among them onto the "
+        "battlefield. Put the rest on the bottom of your library in any "
+        "order.",
+        "can get cards into play for free, which the sims don't play",
+    ),
+    (
+        "Patch Up",
+        "Sorcery",
+        3,
+        "Return up to three target creature cards with total mana value 3 or "
+        "less from your graveyard to the battlefield.",
+        "",
+    ),
     (
         "Regrowth",
         "Sorcery",
