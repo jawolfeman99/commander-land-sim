@@ -74,7 +74,7 @@ Altar's Reap	draw2
 Amanda Grayson, Logic's Link	spell	can cost less than its mana value (affinity), which the sims don't play, played as a plain spell	commander	
 Amareth, the Lustrous	engine	costs 6, played as a 3-mana card that draws an extra card every turn	commander		another permanent you control enters
 Amass the Components	draw2	costs 4, played as a 2-mana spell that draws two		
-Aminatou's Augury	spell	finds lands in a way the sims don't play, played as a plain spell		
+Aminatou's Augury	spell	finds lands in a way the sims don't play, and can get cards into play for free, which the sims don't play, played as a plain spell		
 Amy Pond	spell		commander partner with Rory Williams doctor's companion	
 An-Havva Township	land			WRG
 Ancestral Memories	draw2	costs 5, played as a 2-mana spell that draws two		
@@ -720,7 +720,7 @@ Rejuvenating Springs	land			UG
 Relic of Sauron	rock	costs 4 and adds 2, and can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Remote Farm	land tapped	land that makes 2 or more mana, played as 1 mana		W
 Renewal	spell	finds lands in a way the sims don't play, played as a plain spell		
-Repair and Recharge	spell	makes Powerstone tokens for mana, played as a plain spell		
+Repair and Recharge	spell	makes Powerstone tokens for mana, and brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Reverse Engineer	draw3	can cost less than its mana value (improvise), which the sims don't play, played as card draw only		
 Revitalizing Repast // Old-Growth Grove	land tapped			BG
 Rhoda, Geist Avenger	spell		commander partner with Timin, Youthful Geist	
@@ -872,7 +872,7 @@ Virtus the Veiled	spell		commander partner with Gorm the Great
 Vislor Turlough	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander doctor's companion	
 Vizier of the Anointed	engine	puts cards you choose into your graveyard, which the sims don't use, and costs 4, played as a 3-mana card that draws an extra card every turn			how often you activate an eternalize or embalm ability
 Waking the Trolls	spell	finds lands in a way the sims don't play, played as a plain spell		
-Walk-In Closet // Forgotten Cellar	spell	gets lands back from your graveyard, which the sims don't play, played as a plain spell		
+Walk-In Closet // Forgotten Cellar	spell	gets lands back from your graveyard, and can play cards from your graveyard, which the sims don't play, played as a plain spell		
 Waterlogged Grove	land			UG
 Waterlogged Teachings // Inundated Archive	land tapped			UB
 Weather Maker	rock	costs 3 and adds 2, but only with two charge counters, played as a 2-mana rock that adds 1		

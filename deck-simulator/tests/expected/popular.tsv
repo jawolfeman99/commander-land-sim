@@ -582,7 +582,7 @@ Emergence Zone	land			C
 Emeria's Call // Emeria, Shattered Skyclave	land			W
 Emeria, the Sky Ruin	land tapped	land that brings cards back from the graveyard, but only if you control seven or more Plains, which the sims don't play, played as a plain land		W
 Emeritus of Woe // Demonic Tutor	spell	finds you a card, which the sims don't play, played as a plain spell		
-Emet-Selch of the Third Seat	spell	makes spells cheaper, played as a plain spell	commander	
+Emet-Selch of the Third Seat	spell	makes spells cheaper, and can play cards from your graveyard, which the sims don't play, played as a plain spell	commander	
 Emiel the Blessed	spell		commander	
 Empowered Autogenerator	spell	makes mana in a way the sims don't play, played as a plain spell		
 Emry, Lurker of the Loch	spell	can play cards from your graveyard, which the sims don't play, and can cost less than its mana value (affinity), played as a plain spell	commander	
@@ -1445,7 +1445,7 @@ Perilous Landscape	land tapped fetch			WUR
 Persist	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Petrified Field	land			C
 Petrified Hamlet	land			C
-Phial of Galadriel	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Phial of Galadriel	rock	costs 3 and adds 1, and draws more each time you draw, which the sims don't play, played as a 2-mana rock that adds 1		
 Phyrexia's Core	land			C
 Phyrexian Altar	spell	makes mana in a way the sims don't play, played as a plain spell		
 Phyrexian Arena	engine			

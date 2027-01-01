@@ -15,7 +15,7 @@ Typical use:
 """
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import NamedTuple
 
 from modules import (
@@ -30,6 +30,7 @@ from modules import (
     free_cards,
     land_cards,
     luck,
+    mana_sinks,
     ramp_cards,
     scryfall,
     sim_cards,
@@ -93,15 +94,51 @@ def not_modeled(card: Card, kind: str) -> Note:
 # may put that card onto the battlefield instead" (Caravan Vigil). Alone, it
 # says too little to tell what it does.
 _GOES_ON_FROM = re.compile(
-    r"\bexiled with\b|\byou may cast the exiled card\b|\binstead\b", re.I
+    r"\bexiled with\b|\byou may cast the exiled card\b"
+    r"|\binstead (?:of putting it into your hand|search)\b",
+    re.I,
 )
+
+
+# A sentence that points back to one before it: "Put that card onto the
+# battlefield", "If it's a land card, put it ...". One that names its own card
+# first doesn't: "search your library for an artifact card, put it ...". "If
+# you don't put the card onto the battlefield" (Risen Reef) does, and so do "the
+# copies" (Bloodthirsty Adversary) and "both cards" (Sword of Hearth and Home).
+_POINTS_BACK = re.compile(
+    r"^(?:(?!\bcards?\b)[^\n])*"
+    r"\b(?:it|them|they|those|that|among|exiled|both|copies)\b"
+    r"|^if you (?:don't|didn't)\b",
+    re.I,
+)
+
+
+def _read_alone(text: str) -> Iterator[tuple[str, bool]]:
+    """Splits rules text into what can be read on its own.
+
+    Yields:
+        (an ability, True), then each of its sentences that stands on its own,
+        with False: The Belligerent makes Treasure in one, and plays cards
+        from the top of your library in the next.
+    """
+    for ability in cardtext.abilities(cardtext.without_ultimates(text)):
+        yield ability, True
+        plain = cardtext.without_reminders(ability)
+        # A sentence alone wouldn't say that it costs a lot of mana (Kinnan).
+        if mana_sinks.sinks(plain.lower()):
+            continue
+        sentences = [part.strip() for part in _SENTENCE.findall(plain)]
+        for sentence in sentences if len(sentences) > 1 else []:
+            if not _POINTS_BACK.search(sentence):
+                yield sentence, False
 
 
 def also_gets(card: Card, kind: str, said: str) -> list[str]:
     """Names what else a card gets you, past the first thing its note says.
 
-    Each ability is read on its own: Ruthless Technomancer makes Treasure in
-    one, and brings a creature back in the next.
+    Each ability is read on its own, and so is each sentence that can be:
+    Ruthless Technomancer makes Treasure in one, and brings a creature back in
+    the next.
 
     Args:
         card: The card.
@@ -120,10 +157,10 @@ def also_gets(card: Card, kind: str, said: str) -> list[str]:
     front_type = cardtext.front_face(card)["type_line"]
     parts = [_Part("", start, front_type), *_comes_later(card, kind)]
     more: list[str] = []
-    for when, ability, type_line in [
-        (part.when, ability, part.type_line)
+    for when, ability, whole, type_line in [
+        (part.when, ability, whole, part.type_line)
         for part in parts
-        for ability in cardtext.abilities(cardtext.without_ultimates(part.text))
+        for ability, whole in _read_alone(part.text)
     ]:
         if _GOES_ON_FROM.search(cardtext.without_reminders(ability)):
             continue
@@ -135,9 +172,15 @@ def also_gets(card: Card, kind: str, said: str) -> list[str]:
         }
         # A rock's ability is read as if it weren't one: its mana is known.
         does = gets_cards(alone, "spell" if kind in cardsort.RAMP else kind)
-        # From the start, a card that draws is sorted as one.
-        if when and kind == "spell" and not does and _draws(alone):
+        # From the start, a card that draws is sorted as one. A sentence alone
+        # may only loot: "You may draw a card. If you do, discard a card".
+        if not whole:
+            pass
+        elif when and kind == "spell" and not does and _draws(alone):
             does = DRAWS
+        # Llanowar Visionary is played for her mana alone.
+        elif kind in cardsort.MANA_RAMP and not does and _draws(alone):
+            does = DRAWS_TOO
         if not does or _is_said(does, kind, [said, *more]):
             continue
         needs = when or _needs(alone, "spell", Note(does))

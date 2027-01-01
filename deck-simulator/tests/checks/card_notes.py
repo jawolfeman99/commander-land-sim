@@ -3180,6 +3180,46 @@ NOTE_CASES = [
         "{T}: Add {U}.",
         "costs 4 and adds 1, and can play cards from the top of your library",
     ),
+    # Two sentences of one ability, each on its own (The Belligerent). Kinnan's
+    # second ability costs a lot of mana, and Risen Reef's "if you don't" goes
+    # on from the sentence before.
+    (
+        "The Belligerent",
+        "Legendary Artifact \u2014 Vehicle",
+        4,
+        "Whenever The Belligerent attacks, create a Treasure token. Until end "
+        "of turn, you may play lands and cast spells from the top of your "
+        "library.",
+        "makes Treasure, and can play cards from the top of your library",
+    ),
+    (
+        "Kinnan, Bonder Prodigy",
+        "Legendary Creature \u2014 Human Druid",
+        2,
+        "Whenever you tap a nonland permanent for mana, add one mana of any "
+        "type that permanent produced.\n{5}{G}{U}: Look at the top five cards "
+        "of your library. You may put a non-Human creature card from among "
+        "them onto the battlefield.",
+        "makes mana in a way the sims don't play",
+    ),
+    (
+        "Risen Reef",
+        "Creature \u2014 Elemental",
+        3,
+        "Whenever this creature or another Elemental you control enters, look "
+        "at the top card of your library. If it's a land card, you may put it "
+        "onto the battlefield tapped. If you don't put the card onto the "
+        "battlefield, put it into your hand.",
+        "",
+    ),
+    # A rock's mana is played, and not the card it draws.
+    (
+        "Llanowar Visionary",
+        "Creature \u2014 Elf Druid",
+        3,
+        "When this creature enters, draw a card.\n{T}: Add {G}.",
+        "costs 3 and adds 1, and can draw cards too",
+    ),
     # Growth Spiral's extra land is what it's played as, and another line of
     # Wormfang Manta's takes back the turn.
     (
