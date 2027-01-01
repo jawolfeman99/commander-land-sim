@@ -178,9 +178,12 @@ def later_on(card: Card, kind: str) -> Note:
         then = card | {"oracle_text": f"{start}\n{stage.text}"}
         note = _on_time(then, kind)
         draws = cardsort.classify_card(then)["kind"] in cardsort.DRAW
-        if not note.does and kind == "spell" and draws and not draws_first:
-            note = Note(f"draws cards{wording.UNPLAYED}", _played_as(kind))
-        if note.does and note != from_the_start:
+        new = note != from_the_start
+        if kind == "spell" and draws and not draws_first:
+            # Hearthhull, the Worldseed plays another land then, too.
+            does = _both(f"draws cards{wording.UNPLAYED}", note.does * new)
+            note, new = Note(does, _played_as(kind)), True
+        if note.does and new:
             return note._replace(does=_but_only(note.does, stage.when))
     return _on_other_side(card, kind)
 

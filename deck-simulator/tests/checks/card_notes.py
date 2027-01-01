@@ -3141,6 +3141,17 @@ NOTE_CASES = [
         "artifact spell, draw a card.\n12+ | Flying",
         "draws cards, but only with 3 or more charge counters",
     ),
+    (
+        "Hearthhull, the Worldseed",
+        "Legendary Artifact \u2014 Spacecraft",
+        4,
+        "Station (Tap another creature you control: Put charge counters equal "
+        "to its power on this Spacecraft.)\n2+ | {1}, {T}, Sacrifice a land: "
+        "Draw two cards. You may play an additional land this turn.\n"
+        "8+ | Flying, vigilance, haste",
+        "draws cards, and plays extra lands, which the sims don't, but only "
+        "with 2 or more charge counters",
+    ),
     # A stage this code has never heard of, explained like max speed.
     (
         "New Stage",
