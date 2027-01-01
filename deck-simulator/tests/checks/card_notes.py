@@ -149,8 +149,19 @@ NOTE_CASES = [
         6,
         "\u22124: Reveal the top two cards of your library. Put all land cards "
         "from among them onto the battlefield and the rest into your hand.",
+        # Said once: the sims don't play either.
         "finds lands in a way the sims don't play, and draws with a minus "
-        "ability, which the sims don't play",
+        "ability, played as a plain spell",
+    ),
+    (
+        "Spelunking",
+        "Enchantment",
+        3,
+        "When this enchantment enters, draw a card, then you may put a land "
+        "card from your hand onto the battlefield.\nLands you control enter "
+        "untapped.",
+        "plays extra lands, which the sims don't, and untaps lands that enter "
+        "tapped, played as a plain spell",
     ),
     (
         "Nine-Fingers Keene",

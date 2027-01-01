@@ -261,7 +261,7 @@ Bumi, Unleashed	spell	makes mana by untapping lands, played as a plain spell	com
 Burgeoning	spell	plays extra lands, which the sims don't, played as a plain spell		
 Buried Alive	spell	puts cards you choose into your graveyard, which the sims don't use, played as a plain spell		
 Buried Ruin	land			C
-Buried Treasure	spell	makes mana in a way the sims don't play, and can get cards into play for free, which the sims don't play, played as a plain spell		
+Buried Treasure	spell	makes mana in a way the sims don't play, and can get cards into play for free, played as a plain spell		
 Burnished Hart	spell	finds lands in a way the sims don't play, played as a plain spell		
 Burnt Offering	spell	makes one-shot mana (a ritual), played as a plain spell		
 Bushwhack	spell	finds you a basic land card, which the sims don't play, played as a plain spell		
@@ -291,7 +291,7 @@ Carnelian Orb of Dragonkind	rock	costs 3 and adds 1, played as a 2-mana rock tha
 Carpet of Flowers	spell	makes mana in a way the sims don't play, played as a plain spell		
 Cascade Bluffs	land			UR
 Cascading Cataracts	land			WUBRG
-Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, and can play cards from the top of your library, but only once solved, which the sims don't play, played as a plain spell		
+Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, and can play cards from the top of your library, but only once solved, played as a plain spell		
 Castle Ardenvale	land			W
 Castle Doom	land			WUBRG
 Castle Embereth	land			R
@@ -569,7 +569,7 @@ Elephant Graveyard	land			C
 Elesh Norn, Grand Cenobite	spell		commander	
 Elesh Norn, Mother of Machines	spell		commander	
 Elfhame Palace	land tapped			WG
-Elven Chorus	spell	makes mana in a way the sims don't play, and can play cards from the top of your library, which the sims don't play, played as a plain spell		
+Elven Chorus	spell	makes mana in a way the sims don't play, and can play cards from the top of your library, played as a plain spell		
 Elven Passage	land tapped fetch			WUBRG
 Elvenking's Halls	land tapped			UG
 Elves of Deep Shadow	dork			
@@ -626,7 +626,7 @@ Expedition Map	spell	finds you a land card, which the sims don't play, played as
 Experimental Augury	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Exploding Barrel	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Exploration	spell	plays extra lands, which the sims don't, played as a plain spell		
-Exploration Broodship	spell	plays extra lands, which the sims don't, but only with 3 or more charge counters, and can play cards from your graveyard, but only with 8 or more charge counters, which the sims don't play, played as a plain spell		
+Exploration Broodship	spell	plays extra lands, which the sims don't, but only with 3 or more charge counters, and can play cards from your graveyard, but only with 8 or more charge counters, played as a plain spell		
 Explore	cantrip	plays extra lands, which the sims don't, and costs 2, played as a 1-mana spell that draws a card		
 Explosive Vegetation	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Expressive Iteration	draw2			
@@ -636,7 +636,7 @@ Eye of Ugin	spell	finds you a colorless creature card, and makes spells cheaper,
 Ezuri, Stalker of Spheres	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		how often you proliferate
 Fabled Passage	land tapped fetch			WUBRG
 Fabricate	spell	finds you an artifact card, which the sims don't play, played as a plain spell		
-Fabrication Foundry	spell	makes mana in a way the sims don't play, and brings cards back from the graveyard, which the sims don't play, played as a plain spell		
+Fabrication Foundry	spell	makes mana in a way the sims don't play, and brings cards back from the graveyard, played as a plain spell		
 Faceless Haven	land			C
 Fact or Fiction	draw2	costs 4, played as a 2-mana spell that draws two		
 Faeburrow Elder	rock	makes more mana as the game goes on, played as a 2-mana rock that adds 1		
@@ -948,7 +948,7 @@ Hydroelectric Specimen // Hydroelectric Laboratory	land			U
 Hydroid Krasis	value	costs 5, played as a 2-mana creature that draws a card		
 Icatian Store	land tapped	land that makes more mana as the game goes on, played as 1 mana		W
 Ice Tunnel	land tapped			UB
-Icetill Explorer	spell	plays extra lands, which the sims don't, and gets lands back from your graveyard, which the sims don't play, played as a plain spell		
+Icetill Explorer	spell	plays extra lands, which the sims don't, and gets lands back from your graveyard, played as a plain spell		
 Ichor Elixir	rock	costs 4 and adds 2, played as a 2-mana rock that adds 1		
 Idol of Oblivion	engine				a token you control enters
 Idyllic Beachfront	land tapped			WU
@@ -1397,7 +1397,7 @@ Open the Armory	spell	finds you an Aura or Equipment card, which the sims don't 
 Opposition Agent	spell	can play other players' cards, which the sims don't play, played as a plain spell		
 Opt	cantrip			
 Opulent Palace	land tapped			UBG
-Oracle of Mul Daya	spell	plays extra lands, which the sims don't, and can play cards from the top of your library, which the sims don't play, played as a plain spell		
+Oracle of Mul Daya	spell	plays extra lands, which the sims don't, and can play cards from the top of your library, played as a plain spell		
 Oran-Rief, the Vastwood	land tapped			G
 Orazca Relic	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Orb of Dragonkind	spell	may find you a Dragon card, and makes mana in a way the sims don't play, played as a plain spell		
@@ -1881,7 +1881,7 @@ Spectator Seating	land			WR
 Spectral Searchlight	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Spell Satchel	rock	can draw cards too, which the sims don't play, played as a 2-mana rock that adds 1		
 Spellseeker	spell	finds you an instant or sorcery card with mana value 2 or less, which the sims don't play, played as a plain spell		
-Spelunking	spell	plays extra lands, which the sims don't, and untaps lands that enter tapped, which the sims don't, played as a plain spell		
+Spelunking	spell	plays extra lands, which the sims don't, and untaps lands that enter tapped, played as a plain spell		
 Sphere of the Suns	rock			
 Spider Manifestation	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Spikefield Hazard // Spikefield Cave	land tapped			R

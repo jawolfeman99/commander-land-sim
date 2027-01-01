@@ -202,7 +202,7 @@ def unsaid(card: scryfall.Card, kind: str) -> list[str]:
             "layout": "normal",
             "faces": [],
         }
-        does = notes.gets_cards(alone, read_as).removesuffix(wording.UNPLAYED)
+        does = wording.without_unplayed(notes.gets_cards(alone, read_as))
         # One way to make mana is enough to say, a rock's is played, and a
         # card that finds a land is played as that.
         known = ("mana" in does and ("mana" in said or kind != read_as)) or (

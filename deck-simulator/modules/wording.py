@@ -9,10 +9,13 @@ Typical use:
     wording.without_accents("Éomer")            # Eomer
 """
 
+import re
 import unicodedata
 
 # Ends a note that would read as praise without it.
 UNPLAYED = ", which the sims don't play"
+# Also "plays extra lands, which the sims don't".
+_UNPLAYED_END = re.compile(r", which the sims don't(?: play)?$")
 
 # Small counts are written as words: "two 2-mana rocks", not "2 2-mana rocks".
 COUNT_WORDS = [
@@ -72,6 +75,11 @@ def join_names(names: list[str], last: str = "") -> str:
     if last and len(names) > 1:
         return mark.join(names[:-1]) + last + names[-1]
     return mark.join(names)
+
+
+def without_unplayed(text: str) -> str:
+    """Takes "which the sims don't play" off the end of a note."""
+    return _UNPLAYED_END.sub("", text)
 
 
 def count_word(count: int) -> str:

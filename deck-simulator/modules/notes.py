@@ -479,8 +479,12 @@ def _both(first: str, second: str) -> str:
     ):
         second = second.removeprefix(finds.SURE)
         return f"{first.removesuffix(wording.UNPLAYED)} or {second}"
-    # That the sims don't play them is said once.
-    return f"{first.removesuffix(wording.UNPLAYED)}, and {second}"
+    # That the sims don't play them is said once: at the end, or already with
+    # "makes mana in a way the sims don't play" (Elven Chorus).
+    first = first.removesuffix(wording.UNPLAYED)
+    if "the sims don't" in first:
+        second = wording.without_unplayed(second)
+    return f"{first}, and {second}"
 
 
 def gets_besides(card: Card, kind: str) -> str:
