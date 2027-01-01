@@ -2130,6 +2130,12 @@ def _ramp_clash() -> list[tuple[str, bool]]:
     unused["details"]["standard"] = stats
     spare = bonus_01.QUESTION.verdict_in(unplanned | {"plan": unused})
     assert spare is not None
+    # One with no ramp at all was told to play less.
+    unused["details"]["no_ramp"] = True
+    rampless = {"plan": unused}
+    none_to_cut = bonus_01.QUESTION.verdict_in(unplanned | rampless)
+    assert none_to_cut is not None
+    unused_mana = your_deck.vital_signs(rampless)["wasted_t1_t8"].fix
     # Another was stuck on 2 lands, which cheap ramp helps.
     stuck = stats.copy()
     stuck["stuck_t4"] += 1
@@ -2155,6 +2161,11 @@ def _ramp_clash() -> list[tuple[str, bool]]:
             f"so is a vital sign that asks for less: {spare['text']}",
             "More cheap ramp" in spare["text"]
             and "usually asks for less ramp instead" in spare["text"],
+        ),
+        (
+            f"no deck without ramp is told to cut some: {unused_mana}",
+            "fewer lands" in unused_mana
+            and "less ramp" not in unused_mana + none_to_cut["text"],
         ),
     ]
 

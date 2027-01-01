@@ -65,7 +65,17 @@ class Plan(TypedDict):
     result: sim_rows.GameStats
 
 
-class Details(TypedDict):
+class _KeptLater(TypedDict, total=False):
+    """What results saved before January 2027 don't say.
+
+    Attributes:
+        no_ramp: Whether your deck has no ramp, so none can be cut.
+    """
+
+    no_ramp: bool
+
+
+class Details(_KeptLater):
     """The plans that bring the deck closest to healthy.
 
     Attributes:
@@ -233,6 +243,7 @@ def _ask(run: sim_run.SimRun) -> question.Answer[Details]:
             most_cards=max(*SIZES, 2 * PAIR),
             plans=best,
             tried=len(tried) + stuck,
+            no_ramp=not run.deck["ramp"],
         ),
         question="What few changes make your deck healthiest (its vital signs "
         "next to the videos' typical deck)?",
@@ -295,6 +306,12 @@ def planned(rows: sim_rows.Rows) -> collections.Counter[health.Part]:
     return card_changes.moves(best["steps"] if best else [])
 
 
+def missing(rows: sim_rows.Rows) -> list[health.Part]:
+    """Names the parts the deck has none of, for health.compare."""
+    details = QUESTION.details_in(rows)
+    return ["ramp"] if details and details.get("no_ramp") else []
+
+
 def cuts_ramp(rows: sim_rows.Rows) -> str:
     """Says that the plan cuts ramp all the same, or ""."""
     cut = -planned(rows)["ramp"]
@@ -346,7 +363,7 @@ def other_way(
                 f"{goes_by}."
             )
     signs = health.compare(
-        [details["yours"]], details["standard"], planned(rows)
+        [details["yours"]], details["standard"], planned(rows), missing(rows)
     )
     for seen in signs:
         for remedy in seen.remedies:

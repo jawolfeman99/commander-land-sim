@@ -271,7 +271,9 @@ def vital_signs(
     if not played:
         return {}
     yours, benchmark = played
-    signs = health.compare([changed or yours], benchmark, plan.planned(rows))
+    signs = health.compare(
+        [changed or yours], benchmark, plan.planned(rows), plan.missing(rows)
+    )
     return {seen.sign.key: seen for seen in signs}
 
 

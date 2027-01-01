@@ -29,7 +29,7 @@ Typical use:
 
 import dataclasses
 import itertools
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Literal, NamedTuple
 
 from modules import batch_math, sim_cards, sim_rows
@@ -101,6 +101,10 @@ class Remedy(NamedTuple):
         """Says whether a change does the opposite of this."""
         change = sum(moves.get(part, 0) for part in self.parts)
         return change < 0 if self.more else change > 0
+
+    def possible(self, missing: Collection[Part]) -> bool:
+        """Says whether a deck can do this: it can't cut what it has none of."""
+        return self.more or not set(self.parts) <= set(missing)
 
 
 # What helps a sign when the plan does the opposite of all that usually does.
@@ -480,6 +484,7 @@ def compare(
     decks: Sequence[sim_rows.GameStats],
     benchmark: sim_rows.GameStats,
     planned: Moves | None = None,
+    missing: Collection[Part] = (),
 ) -> list[Comparison]:
     """Judges every vital sign of some decks against the benchmark deck's.
 
@@ -490,6 +495,7 @@ def compare(
         decks: How each deck plays, yours first.
         benchmark: How the benchmark deck plays.
         planned: What the plan changes, so no sign asks for the opposite.
+        missing: The parts your deck has none of, so no sign asks for less.
     """
     signs = [_compare(sign, decks, benchmark) for sign in SIGNS]
     off = {seen.sign.key for seen in signs if seen.off}
@@ -501,6 +507,7 @@ def compare(
                 for remedy in seen.sign.remedies
                 if off.isdisjoint(remedy.against)
                 and not remedy.undone_by(planned or {})
+                and remedy.possible(missing)
             ),
         )
         if seen.off
