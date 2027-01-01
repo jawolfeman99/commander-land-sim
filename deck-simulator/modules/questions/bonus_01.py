@@ -142,7 +142,12 @@ def _verdict(
             f" Lands that make more of your colors get {it} out sooner, and "
             "so does cheap ramp."
         )
-    fix += plan.cuts_ramp(rows)
+    # Mana left unused asks for less ramp, which a late commander can use.
+    fix += plan.cuts_ramp(rows) or plan.other_way(
+        rows,
+        {"ramp": 1},
+        f"when your commander{'s' if pair else ''} can come down",
+    )
     if late:
         return advice.finding(
             advice.LOOK,

@@ -2121,6 +2121,15 @@ def _ramp_clash() -> list[tuple[str, bool]]:
     unplanned = {"bonus-01": timed, "ramp": halved}
     found = ramp.QUESTION.verdict_in(unplanned)
     late = bonus_01.QUESTION.verdict_in(unplanned | {"plan": cuts_ramp})
+    # A made-up deck with a 10-mana commander left a lot of its mana unused.
+    unused = plan_row(0.3)
+    unused["details"]["plans"] = []
+    unused["details"]["yours"] = stats | {
+        "wasted_t1_t8": stats["wasted_t1_t8"] + 5
+    }
+    unused["details"]["standard"] = stats
+    spare = bonus_01.QUESTION.verdict_in(unplanned | {"plan": unused})
+    assert spare is not None
     # Another was stuck on 2 lands, which cheap ramp helps.
     stuck = stats.copy()
     stuck["stuck_t4"] += 1
@@ -2141,6 +2150,11 @@ def _ramp_clash() -> list[tuple[str, bool]]:
         (
             f"a plan that cuts it is named: {late['text']}",
             "The plan still cuts 4 ramp cards" in late["text"],
+        ),
+        (
+            f"so is a vital sign that asks for less: {spare['text']}",
+            "More cheap ramp" in spare["text"]
+            and "usually asks for less ramp instead" in spare["text"],
         ),
     ]
 
