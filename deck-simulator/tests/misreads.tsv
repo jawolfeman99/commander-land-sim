@@ -204,6 +204,7 @@ Capenna Express	mentions Treasure	It uses Treasure, or has counters named for it
 Captain Benjamin Sisko	mentions exiling cards you may play; mentions free or cheaper spells; mentions playing cards from elsewhere	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Captain James T. Kirk	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Captain of Umbar	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Caravan Vigil	an ability can get cards into play for free, not in its note	The card it puts into play is the land it says it finds.
 Careful Study	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Carnage, Crimson Chaos	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Carnival Elephant Meteor	mentions card draw	It draws once, by giving itself up, not each turn.
@@ -1022,6 +1023,7 @@ Nothic	mentions card draw	It draws only once it dies or leaves play, and nothing
 Notion Thief	mentions card draw; tagged: draws again and again	It draws only when opponents draw extra cards, and the sims play without opponents.
 Novice Occultist	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
 Null Group Biological Assets	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Null Summoner	an ability can play cards from your graveyard, not in its note	The card it plays is the opponent's, as its note says; your graveyard only has to be full.
 Nutrient Block	mentions card draw	It draws once, by giving itself up, not each turn.
 Nylea, Keen-Eyed	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Nymris, Oona's Trickster	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
@@ -1045,6 +1047,7 @@ Ojutai's Command	mentions card draw	The draw is one of its choices, and it's pla
 Old Thrush	mentions a land search	The land goes on top of your library, in place of your next draw.
 Old-Growth Dryads	mentions a land put into play	The land goes to an opponent, not to you.
 Olivia's Attendants	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
+Omenpath Journey	an ability can get cards into play for free, not in its note	The cards it puts into play are the lands it says it finds.
 Ominous Harvest	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Ominous Seas	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Omnath, Locus of All	counts as drawing every turn, not tagged	Its card goes into your hand either way, one each turn.
@@ -1435,6 +1438,7 @@ Steam Augury	counts as card draw, not tagged	It does get you cards as it's playe
 Steelgaze Griffin	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Stensia Banquet	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Stirge	mentions card draw	It draws once, by giving itself up, not each turn.
+Stoic Farmer	an ability finds you a basic Plains card, not in its note	The Plains it finds is the land it's played as.
 Stoic Rebuttal	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Stone of Erech	mentions card draw	It draws once, by giving itself up, not each turn.
 Stonework Packbeast	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1595,6 +1599,7 @@ Transplant Theorist	mentions card draw; tagged: draws again and again	It draws, 
 Traumatic Critique	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Traveler's Cloak	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Traveling Botanist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
+Traverse the Ulvenwald	an ability finds you a creature or land card, not in its note	It finds the basic land unless your graveyard has four card types, which comes late.
 Traxos, Academy Guardian	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Treasure Nabber	tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
 Treeshaker Chimera	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
@@ -1624,6 +1629,7 @@ Unctus, Grand Metatect	mentions card draw; tagged: draws again and again	It draw
 Undead Gladiator	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
 Underrealm Lich	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Underworld Dreams	mentions card draw	It watches for cards drawn; it doesn't draw any.
+Underworld Sentinel	an ability can get cards into play for free, not in its note	The cards it puts into play are the ones it says it brings back.
 Uneasy Partings	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
 Unesh, Criosphinx Sovereign	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Unfulfilled Desires	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.

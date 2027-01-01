@@ -9,12 +9,17 @@ ones that look wrong:
     python tests/misreads.py --update     # save the list as it is now
     python tests/misreads.py --download   # fetch the cards and tags again
 
-A card looks wrong in one of three ways:
+A card looks wrong in one of four ways:
 
     Its own text. A plain spell with no note, whose text has words for
     something the sims count (explain.LOOKS_LIKE): "draw", "into your hand",
     "add {G}", "without paying". Either no rule knows that wording, or it's
     left out on purpose.
+
+    Its abilities, one at a time. If one of them alone gets you mana or cards
+    and the whole card's note doesn't say it, it was lost behind another:
+    Oracle of Mul Daya's note said that she plays extra lands, and not that
+    she plays cards from the top of your library.
 
     Scryfall's community tags (Scryfall Tagger), a second opinion on every
     card. A card tagged as ramp that has no note, or one the sims count as
@@ -43,6 +48,7 @@ fresh ones and lists what's new on the run's page.
 import argparse
 import functools
 import os
+import re
 import sys
 import time
 
@@ -57,10 +63,12 @@ from modules import (  # noqa: E402
     console,
     draw_needs,
     explain,
+    finds,
     free_cards,
     notes,
     safe_write,
     scryfall,
+    wording,
 )
 from tests import card_rows, every_card  # noqa: E402
 from tests.checks import support  # noqa: E402
@@ -138,12 +146,48 @@ def looks_wrong(card: scryfall.Card, tags: Tags | None = None) -> str:
         found = [
             f"mentions {label}" for label in explain.looks_counted(kind, text)
         ]
+    else:
+        found = unsaid(card, kind)
     if commanders.can_command(card):
         found += two_readings(card, kind, silent)
     if tags:
         has = {tag for tag, names in tags.items() if card["name"] in names}
         found += against_tags(kind, silent, has)
     return "; ".join(found)
+
+
+def unsaid(card: scryfall.Card, kind: str) -> list[str]:
+    """Names what a card's abilities do, one at a time, that its note doesn't.
+
+    Args:
+        card: The card, which has a note.
+        kind: Its kind.
+    """
+    said = notes.not_modeled(card, kind).text
+    if kind == "land":
+        return []
+    front = cardtext.front_face(card)["type_line"]
+    # A rock's other abilities are read as if it weren't one.
+    read_as = "spell" if kind in cardsort.RAMP else kind
+    found = []
+    for ability in cardtext.abilities(
+        cardtext.playable_face(card)["oracle_text"]
+    ):
+        alone: scryfall.Card = card | {
+            "oracle_text": ability,
+            "type_line": front,
+            "layout": "normal",
+            "faces": [],
+        }
+        does = notes.gets_cards(alone, read_as).removesuffix(wording.UNPLAYED)
+        # One way to make mana is enough to say, a rock's is played, and a
+        # card that finds a land is played as that.
+        known = ("mana" in does and ("mana" in said or kind != read_as)) or (
+            kind in cardsort.LAND_RAMP and re.search(r"\bland", does)
+        )
+        if does.removeprefix(finds.SURE) not in said and not known:
+            found.append(f"an ability {does}, not in its note")
+    return list(dict.fromkeys(found))
 
 
 def two_readings(card: scryfall.Card, kind: str, silent: bool) -> list[str]:

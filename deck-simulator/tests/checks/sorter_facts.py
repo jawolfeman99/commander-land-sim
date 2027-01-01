@@ -251,6 +251,33 @@ READING_CASES = [
 ]
 
 
+# A card's text, and whether one of its abilities, read alone, does something
+# that the card's note doesn't say.
+UNSAID_CASES = [
+    # Oracle of Mul Daya's note says both.
+    (
+        "You may play an additional land on each of your turns.\nYou may play "
+        "lands from the top of your library.",
+        False,
+    ),
+    # "That card" is the land from the line before (Caravan Vigil), which only
+    # a person can tell.
+    (
+        "When this creature enters, search your library for a basic land card, "
+        "reveal it, put it into your hand, then shuffle.\nMorbid \u2014 You "
+        "may put that card onto the battlefield instead of putting it into "
+        "your hand if a creature died this turn.",
+        True,
+    ),
+    # One way to make mana is enough to say.
+    (
+        "You don't lose unspent red mana as steps and phases end.\nWhenever "
+        "you cast an instant or sorcery spell, add {R}.",
+        False,
+    ),
+]
+
+
 # The rule a reason goes by: "(mana_sinks.sink)".
 RULE_NAMED = re.compile(r"\((\w+)\.(\w+)\)")
 
@@ -294,6 +321,11 @@ def check_misreads() -> int:
         found = misreads.two_readings(card, kind, silent=True)
         if bool(found) != expected:
             results.fail(f"{text!r} as {kind}: {found}")
+    for text, expected in UNSAID_CASES:
+        card = support.made_up_card("Leader", LEGEND, 3, text)
+        found = misreads.unsaid(card, "spell")
+        if bool(found) != expected:
+            results.fail(f"{text!r}: {found}")
     rules = {
         rule for _, why in listed.values() for rule in RULE_NAMED.findall(why)
     }
@@ -303,7 +335,11 @@ def check_misreads() -> int:
                 f"misreads.tsv names {module}.{name}, which isn't there"
             )
     return results.finish(
-        len(popular) + len(MISREAD_CASES) + len(READING_CASES) + len(rules)
+        len(popular)
+        + len(MISREAD_CASES)
+        + len(READING_CASES)
+        + len(UNSAID_CASES)
+        + len(rules)
     )
 
 
