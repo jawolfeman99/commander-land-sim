@@ -113,29 +113,86 @@ def also_gets(card: Card, kind: str, said: str) -> list[str]:
         plain spell that gets you nothing as a whole: another of its lines
         says why (Wormfang Manta skips the turn it gives you).
     """
-    if kind == "spell" and not gets_cards(card, kind):
-        return []
     face = cardtext.playable_face(card)
+    start = str(face["oracle_text"])
+    if kind == "spell" and not gets_cards(card, kind):
+        start = ""
     front_type = cardtext.front_face(card)["type_line"]
+    parts = [_Part("", start, front_type), *_comes_later(card, kind)]
     more: list[str] = []
-    for ability in cardtext.abilities(
-        cardtext.without_ultimates(str(face["oracle_text"]))
-    ):
+    for when, ability, type_line in [
+        (part.when, ability, part.type_line)
+        for part in parts
+        for ability in cardtext.abilities(cardtext.without_ultimates(part.text))
+    ]:
         if _GOES_ON_FROM.search(cardtext.without_reminders(ability)):
             continue
         alone: Card = face | {
             "oracle_text": ability,
-            "type_line": front_type,
+            "type_line": type_line,
             "faces": [],
             "layout": "normal",
         }
         # A rock's ability is read as if it weren't one: its mana is known.
         does = gets_cards(alone, "spell" if kind in cardsort.RAMP else kind)
+        # From the start, a card that draws is sorted as one.
+        if when and kind == "spell" and not does and _draws(alone):
+            does = DRAWS
         if not does or _is_said(does, kind, [said, *more]):
             continue
-        needs = _needs(alone, "spell", Note(does))
+        needs = when or _needs(alone, "spell", Note(does))
         more.append(_but_only(does, needs) if needs else does)
     return more
+
+
+def _draws(card: Card) -> bool:
+    """Tells whether a card, or a part of one, would count as card draw."""
+    return cardsort.classify_card(card)["kind"] in cardsort.DRAW
+
+
+class _Part(NamedTuple):
+    """A part of a card that works from the start, or only later.
+
+    Attributes:
+        when: When it works: "at level 2". "" from the start.
+        text: What it does then.
+        type_line: What the card is then.
+    """
+
+    when: str
+    text: str
+    type_line: str
+
+
+def _comes_later(card: Card, kind: str) -> list[_Part]:
+    """Returns what a card does at later stages, prepared or turned over."""
+    front = cardtext.front_face(card)
+    only_front = card.get("layout") in cardtext.FRONT_FACE_ONLY
+    _, later = stages.split((front if only_front else card)["oracle_text"])
+    parts = [_Part(*stage, front["type_line"]) for stage in later]
+    if card.get("layout") == "prepare":
+        half = cardtext.halves(card)[-1]
+        parts.append(_Part(_PREPARED, half["oracle_text"], half["type_line"]))
+    if back := _turned_over(card, kind):
+        parts.append(_Part(_OTHER_SIDE, back["oracle_text"], back["type_line"]))
+    return parts
+
+
+# When a card does what its other half says, said like a stage.
+_PREPARED = "once it's prepared"
+_OTHER_SIDE = "on its other side"
+# What's said of a card that draws only then.
+DRAWS = f"draws cards{wording.UNPLAYED}"
+
+
+def _turned_over(card: Card, kind: str) -> Card | None:
+    """Returns what a card turns into that its note can tell of, or None."""
+    back = cardtext.back_side(card)
+    # One that turns into a land says so already (see _becomes_land), and a
+    # land takes a lot of mana to turn over (Balamb Garden).
+    if not back or kind == "land" or "Land" in back["type_line"]:
+        return None
+    return back
 
 
 def _is_said(does: str, kind: str, said: list[str]) -> bool:
@@ -236,24 +293,21 @@ def later_on(card: Card, kind: str) -> Note:
     if card.get("layout") == "prepare" and kind == "spell":
         prepared = cardtext.halves(card)[-1]
         # One that enters prepared is counted as its spell.
-        if cardsort.classify_card(prepared)["kind"] in cardsort.DRAW:
-            does = _but_only(
-                f"draws cards{wording.UNPLAYED}", "once it's prepared"
-            )
-            return Note(does, _played_as(kind))
+        if _draws(prepared):
+            return Note(_but_only(DRAWS, _PREPARED), _played_as(kind))
     start, later = stages.split(card["oracle_text"])
     # A deck that can't feed its draw has it as a plain spell (Caretaker's
     # Talent, with no tokens): that's no news of a later stage.
-    draws_first = cardsort.classify_card(card)["kind"] in cardsort.DRAW
+    draws_first = _draws(card)
     from_the_start = _on_time(card, kind)
     for stage in later:
         then = card | {"oracle_text": f"{start}\n{stage.text}"}
         note = _on_time(then, kind)
-        draws = cardsort.classify_card(then)["kind"] in cardsort.DRAW
+        draws = _draws(then)
         new = note != from_the_start
         if kind == "spell" and draws and not draws_first:
             # Hearthhull, the Worldseed plays another land then, too.
-            does = _both(f"draws cards{wording.UNPLAYED}", note.does * new)
+            does = _both(DRAWS, note.does * new)
             note, new = Note(does, _played_as(kind)), True
         if note.does and new:
             return note._replace(does=_but_only(note.does, stage.when))
@@ -267,18 +321,15 @@ def _on_other_side(card: Card, kind: str) -> Note:
         card: The card, whose front does nothing that isn't played.
         kind: The kind the sims play it as.
     """
-    back = cardtext.back_side(card)
-    # One that turns into a land says so already (see _becomes_land), and a
-    # land takes a lot of mana to turn over (Balamb Garden).
-    if not back or kind == "land" or "Land" in back["type_line"]:
+    back = _turned_over(card, kind)
+    if not back:
         return Note()
     does = gets_cards(back, "spell")
-    draws = cardsort.classify_card(back)["kind"] in cardsort.DRAW
-    if not does and kind == "spell" and draws:
-        does = f"draws cards{wording.UNPLAYED}"
+    if not does and kind == "spell" and _draws(back):
+        does = DRAWS
     if not does:
         return Note()
-    return Note(_but_only(does, "on its other side"), _played_as(kind))
+    return Note(_but_only(does, _OTHER_SIDE), _played_as(kind))
 
 
 # What the sims play a card with Phyrexian mana as: they don't count life.
@@ -378,7 +429,11 @@ def _both(first: str, second: str) -> str:
     """Joins two things a card does, either of which may be ""."""
     if not first or not second:
         return first or second
-    if first.startswith(finds.SURE) and second.startswith(finds.SURE):
+    if (
+        first.startswith(finds.SURE)
+        and second.startswith(finds.SURE)
+        and ", but only " not in first + second
+    ):
         second = second.removeprefix(finds.SURE)
         return f"{first.removesuffix(wording.UNPLAYED)} or {second}"
     # That the sims don't play them is said once.

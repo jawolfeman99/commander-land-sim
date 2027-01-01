@@ -291,7 +291,7 @@ Carnelian Orb of Dragonkind	rock	costs 3 and adds 1, played as a 2-mana rock tha
 Carpet of Flowers	spell	makes mana in a way the sims don't play, played as a plain spell		
 Cascade Bluffs	land			UR
 Cascading Cataracts	land			WUBRG
-Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, played as a plain spell		
+Case of the Locked Hothouse	spell	plays extra lands, which the sims don't, and can play cards from the top of your library, but only once solved, which the sims don't play, played as a plain spell		
 Castle Ardenvale	land			W
 Castle Doom	land			WUBRG
 Castle Embereth	land			R
@@ -626,7 +626,7 @@ Expedition Map	spell	finds you a land card, which the sims don't play, played as
 Experimental Augury	cantrip	costs 2, played as a 1-mana spell that draws a card		
 Exploding Barrel	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
 Exploration	spell	plays extra lands, which the sims don't, played as a plain spell		
-Exploration Broodship	spell	plays extra lands, which the sims don't, but only with 3 or more charge counters, played as a plain spell		
+Exploration Broodship	spell	plays extra lands, which the sims don't, but only with 3 or more charge counters, and can play cards from your graveyard, but only with 8 or more charge counters, which the sims don't play, played as a plain spell		
 Explore	cantrip	plays extra lands, which the sims don't, and costs 2, played as a 1-mana spell that draws a card		
 Explosive Vegetation	cultivate	costs 4, played as a 3-mana spell that finds two lands		
 Expressive Iteration	draw2			
@@ -2101,7 +2101,7 @@ The Reaver Cleaver	spell	makes Treasure, played as a plain spell
 The Scarab God	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell	commander	
 The Seedcore	land			WUBRG
 The Shire	land			G
-The Soul Stone	rock			
+The Soul Stone	rock	brings cards back from the graveyard, but only once harnessed, which the sims don't play, played as a 2-mana rock that adds 1		
 The Surgical Bay	land tapped			U
 The Theorist, Jace Beleren	engine	costs 4, played as a 3-mana card that draws an extra card every turn		
 The Unicomplex	land			B

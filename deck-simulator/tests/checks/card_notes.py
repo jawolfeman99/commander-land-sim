@@ -3231,6 +3231,18 @@ NOTE_CASES = [
         "graveyard to the battlefield.",
         "brings cards back from the graveyard, but only once harnessed",
     ),
+    # What comes later is said beside what it does from the start.
+    (
+        "Alchemist's Talent",
+        "Enchantment \u2014 Class",
+        2,
+        "(Gain the next level as a sorcery to add its ability.)\nWhen this "
+        "Class enters, create two Treasure tokens.\n{1}{R}: Level 2\n"
+        'Creatures you control have "{T}: Add {R}."\n{4}{R}: Level 3\n'
+        "Whenever you cast a spell, draw a card.",
+        "makes Treasure, and makes mana in a way the sims don't play, but only "
+        "at level 2, and draws cards, but only at level 3",
+    ),
     # A stage this code has never heard of, explained like max speed.
     (
         "New Stage",

@@ -129,7 +129,8 @@ Some cards do more at a later stage: max speed, a Class's level 2, a solved Case
 comes too late to count, so a card is sorted by what it does from the start (Endrider Catalyzer is a `spell`), and the
 report names the stage next to it: "but only at max speed". A commander's is named too (Vnwxt,
 Verbose Host). So is what a card does once it turns over: Brigid, Clachan's Heart makes mana, "but only on its other
-side". When a card's own words set a condition, the report quotes them: Temple of the False God makes mana,
+side". Each comes after what the card does from the start: Alchemist's Talent "makes Treasure, and makes mana in a way
+the sims don't play, but only at level 2". When a card's own words set a condition, the report quotes them: Temple of the False God makes mana,
 "but only if you control five or more lands".
 
 A card with a second, lower price (warp, evoke, dash, suspend) is played at its full cost, and the report names the lower
