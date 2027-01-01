@@ -3152,6 +3152,16 @@ NOTE_CASES = [
         "draws cards, and plays extra lands, which the sims don't, but only "
         "with 2 or more charge counters",
     ),
+    (
+        "The Soul Stone",
+        "Legendary Artifact \u2014 Infinity Stone",
+        2,
+        "{6}{B}, {T}, Exile a creature you control: Harness The Soul Stone. "
+        "(Once harnessed, its \u221e ability is active.)\n\u221e \u2014 At the "
+        "beginning of your upkeep, return target creature card from your "
+        "graveyard to the battlefield.",
+        "brings cards back from the graveyard, but only once harnessed",
+    ),
     # A stage this code has never heard of, explained like max speed.
     (
         "New Stage",

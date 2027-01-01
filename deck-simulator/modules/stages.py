@@ -23,6 +23,10 @@ from typing import NamedTuple
 
 # "Max speed \u2014 {T}: Add {R}{R}": a name, then what it does.
 _NAMED = re.compile(r"^([A-Z][^:{\n\u2014.\"]*) \u2014 (.*)")
+# A sign for a name: The Soul Stone's "\u221e \u2014 At the beginning of your
+# upkeep". Its reminder text says when: "Once harnessed, its \u221e ability
+# is active."
+_SIGNED = re.compile(r"^(\W) \u2014 (.*)")
 # A Class's "{1}{G}: Level 2", with what level 2 does on the lines below.
 _BOUGHT = re.compile(r"^\{[^:\n]*\}: ([A-Z][a-z]+ \d+)$")
 # A creature that levels up: "LEVEL 1-4", "LEVEL 5+", then the lines below.
@@ -134,6 +138,15 @@ def _opens(line: str, text: str) -> _Opens | None:
     if counters and (counted := _COUNTED.match(line)):
         when = f"with {counted[1]} or more {counters[1]}"
         return _Opens(Stage(when, counted[2]), goes_on=True)
+    if signed := _SIGNED.match(line):
+        opens = re.search(
+            rf"\((once \w+), its {re.escape(signed[1])} ability is active\b",
+            text,
+            re.I,
+        )
+        if opens:
+            when = opens[1].lower()
+            return _Opens(Stage(when, signed[2]), goes_on=False)
     named = _NAMED.match(line)
     if named and (when := _named(named[1], text)):
         return _Opens(Stage(when, named[2]), goes_on=False)
