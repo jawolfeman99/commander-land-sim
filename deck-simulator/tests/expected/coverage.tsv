@@ -679,7 +679,7 @@ Plagon, Lord of the Beach	value	costs 3, played as a 2-mana creature that draws 
 Plaza of Harmony	land			WUBRG
 Polluted Delta	land fetch			UB
 Port Town	land			WU
-Port of Karfell	land tapped			U
+Port of Karfell	land tapped	land that brings cards back from the graveyard, which the sims don't play, played as a plain land		U
 Priest of Forgotten Gods	engine	makes mana in a way the sims don't play, played as card draw only			your creatures dying
 Princess Irulan Corrino	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander	
 Princess Yue	spell	makes mana in a way the sims don't play, played as a plain spell	commander	

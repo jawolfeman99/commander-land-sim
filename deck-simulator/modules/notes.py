@@ -504,10 +504,11 @@ def _land_note(card: Card) -> Note:
 
     It makes more mana, or none until it has what it needs (Temple of the
     False God, Skycloud Expanse), takes back a land you have, plays a card
-    for free (Spinerock Knoll), has others enter untapped (Gond Gate), or
-    finds a land only for mana (Bant Panorama's "{1}, {T}, Sacrifice this
-    land: Search your library", Thawing Glaciers), which free_land_search
-    doesn't count as a fetch.
+    for free (Spinerock Knoll), has others enter untapped (Gond Gate), plays
+    another from your hand (Terrain Generator), brings a card back (Emeria, the
+    Sky Ruin), or finds a land only for mana (Bant Panorama's "{1}, {T},
+    Sacrifice this land: Search your library", Thawing Glaciers), which
+    free_land_search doesn't count as a fetch.
     """
     text = cardtext.text_of(card)
     mana = ramp_cards.tap_mana(text)
@@ -531,10 +532,13 @@ def _land_note(card: Card) -> Note:
         cardtext.LAND_SEARCH.search(text)
         and "onto the battlefield" in text
         and not land_cards.free_land_search(text)
-    ):
+        # Field of Ruin finds everyone one.
+    ) or extra_mana.EVERYONE_FINDS_LANDS.search(text):
         return Note(
             "land that finds another land for mana", "a land that doesn't fetch"
         )
+    if extra_mana.LAND_FROM_HAND.search(text):
+        return Note(f"land that {extra_mana.EXTRA_LANDS}", "a plain land")
     if free_cards.plays_free_cards(card):
         return Note(free_cards.FREE_CARDS, "a plain land")
     if extra_mana.UNTAPS_LANDS.search(text):
@@ -542,6 +546,8 @@ def _land_note(card: Card) -> Note:
             f"land that has others enter untapped{wording.UNPLAYED}",
             "a plain land",
         )
+    if back := free_cards.graveyard(text) or free_cards.back_to_hand(text):
+        return Note(f"land that {back}", "a plain land")
     return Note()
 
 

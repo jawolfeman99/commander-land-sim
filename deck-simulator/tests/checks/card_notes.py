@@ -236,6 +236,34 @@ NOTE_CASES = [
         'color."',
         "makes mana in a way the sims don't play",
     ),
+    # Lands that do more than make a mana.
+    (
+        "Field of Ruin",
+        "Land",
+        0,
+        "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Destroy target nonbasic "
+        "land an opponent controls. Each player searches their library for a "
+        "basic land card, puts it onto the battlefield, then shuffles.",
+        "land that finds another land for mana",
+    ),
+    (
+        "Terrain Generator",
+        "Land",
+        0,
+        "{T}: Add {C}.\n{2}, {T}: You may put a basic land card from your hand "
+        "onto the battlefield tapped.",
+        "land that plays extra lands, which the sims don't",
+    ),
+    (
+        "Emeria, the Sky Ruin",
+        "Land",
+        0,
+        "This land enters tapped.\nAt the beginning of your upkeep, if you "
+        "control seven or more Plains, you may return target creature card "
+        "from your graveyard to the battlefield.\n{T}: Add {W}.",
+        "land that brings cards back from the graveyard, but only if you "
+        "control seven or more Plains, which the sims don't play",
+    ),
     # A card set aside to cast if it's the right kind.
     (
         "Vivien, Champion of the Wilds",

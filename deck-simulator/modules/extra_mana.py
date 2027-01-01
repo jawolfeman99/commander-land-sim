@@ -125,6 +125,21 @@ EXTRA_LANDS = "plays extra lands, which the sims don't"
 FINDS_LANDS = "finds lands in a way the sims don't play"
 
 
+# Everyone finds some, you too: New Frontiers, Veteran Explorer.
+EVERYONE_FINDS_LANDS = re.compile(
+    r"\b(?:each (?:player|friend)|target players)\b[^.\n]*"
+    r"\bsearch(?:es)? their library for [^.\n]*"
+    rf"{free_cards.LAND_CARD.pattern}"
+    r"[^.\n]*\bonto the battlefield"
+)
+
+
+# Another land each turn, from your hand: Walking Atlas, Terrain Generator.
+LAND_FROM_HAND = re.compile(
+    r"\bput a (?:basic )?land card from your hand onto the battlefield"
+)
+
+
 # A land named first and put into play after: "Reveal cards ... until you
 # reveal a land card. Put that card onto the battlefield tapped" (The
 # Regalia), "If it's a land card, you may put it onto the battlefield"
@@ -216,14 +231,7 @@ def land_mana(text: str) -> str:
         text,
     ):
         return FINDS_LANDS
-    # Everyone finds some, you too: New Frontiers, Veteran Explorer.
-    if re.search(
-        r"\b(?:each (?:player|friend)|target players)\b[^.\n]*"
-        r"\bsearch(?:es)? their library for [^.\n]*"
-        rf"{free_cards.LAND_CARD.pattern}"
-        r"[^.\n]*\bonto the battlefield",
-        text,
-    ):
+    if EVERYONE_FINDS_LANDS.search(text):
         return FINDS_LANDS
     # Wakeroot Elemental pays five mana to untap one land, and make it a 5/5.
     text = "\n".join(
@@ -278,7 +286,7 @@ def land_mana(text: str) -> str:
         # Fastbond. Not X more, for the X you sacrificed (Nahiri's
         # Lithoforming).
         r"|\bplay any number of (?:additional )?lands"
-        r"|put a (?:basic )?land card from your hand onto the battlefield",
+        rf"|{LAND_FROM_HAND.pattern}",
         text,
     ):
         return EXTRA_LANDS
