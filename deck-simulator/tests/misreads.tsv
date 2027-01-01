@@ -6,6 +6,7 @@
 #
 # Columns, tab-separated: the card; what looks wrong; why it's right.
 Abomination of Gudul	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
+Abstract Performance	counts as card draw, not tagged	You keep one pile of four: a card to cast for nothing, and the rest in your hand.
 Abundance	mentions card draw; mentions a card put into your hand	It changes which cards you draw or stops others drawing, and draws no more of them.
 Abzan Devotee	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Academy Elite	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -350,6 +351,7 @@ Disinformation Campaign	mentions card draw; tagged: draws again and again	It dra
 Dismiss	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Dismissive Pyromancer	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Disorder in the Court	mentions card draw	Each of its Clues costs {2} more to draw one card, so it isn't cheap card draw.
+Divergent Growth	mentions mana	It only changes the color your lands make, for a turn.
 Divine Intervention	mentions card draw	It ends the game, or keeps you in it, and the sims never get there.
 Diviner's Lockbox	mentions card draw	You get to draw only if you name the top card of your library.
 Divining Duelist	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -1616,6 +1618,7 @@ Twitch	mentions card draw	Its one card only replaces itself; it's played for the
 Uba Mask	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
 Ugin, the Spirit Dragon	tagged: draws again and again; tagged: ramp; tagged: puts cards into play	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
 Ultron, Unlimited	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
+Unbridled Growth	mentions card draw; mentions mana	It only changes the color a land makes, and its draw replaces itself.
 Uncomfortable Chill	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Unctus, Grand Metatect	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Undead Gladiator	tagged: draws again and again	Cycling swaps one card for another: no cards ahead.
@@ -1673,6 +1676,7 @@ Volition Reins	tagged: ramp	It takes over an opponent's permanent, or lets you u
 Vraska, the Cutting Glare	mentions Treasure	The Treasure goes to an opponent.
 Vraska, the Silencer	mentions mana; mentions Treasure; tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
 Waker of Waves	mentions a card put into your hand	It draws once, by giving itself up, not each turn.
+Wall of Mourning	counts as drawing every turn, not tagged	It hands you a card it set aside each turn, while your creatures' powers differ.
 Waltz of Rage	mentions card draw	It draws only for what happens that one turn, not each turn.
 Wandering Champion	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Wanted Scoundrels	mentions Treasure	The Treasure goes to an opponent.
