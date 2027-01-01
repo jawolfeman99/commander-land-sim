@@ -94,8 +94,15 @@ def _but_only(does: str, when: str) -> str:
 
 
 # A sentence, with what's said after it about when you can use it, and with the
-# space or line break that follows.
-_SENTENCE = re.compile(r"[^\n]+?(?:(?<=\.)[^\S\n]+(?!Activate\b)|\n|$)")
+# space or line break that follows. What goes on from it is part of it: "if
+# you've committed a crime this turn, you may sacrifice this creature. If you
+# do, search your library" (Servant of the Stinger), "if you cast it, each
+# player sacrifices ... Then each player returns" (Bringer of the Last Gift),
+# "Copy it. You may cast the copy" (Roving Actuator).
+_GOES_ON = (
+    r"(?:Activate|(?:If|When) you do|Then(?! if)|Copy it|You may cast the copy)"
+)
+_SENTENCE = re.compile(rf"[^\n]+?(?:(?<=\.)[^\S\n]+(?!{_GOES_ON}\b)|\n|$)")
 
 
 def _needs(card: Card, kind: str, note: Note) -> str:

@@ -271,6 +271,18 @@ NOTE_CASES = [
         "may find you a creature card with power 3 or less, but only if you "
         "gained or lost life this turn, which the sims don't play",
     ),
+    # It goes on after the sentence with the condition.
+    (
+        "Servant of the Stinger",
+        "Creature \u2014 Scorpion Warlock",
+        2,
+        "Whenever this creature deals combat damage to a player, if you've "
+        "committed a crime this turn, you may sacrifice this creature. If you "
+        "do, search your library for a card, put it into your hand, then "
+        "shuffle.",
+        "finds you a card, but only if you've committed a crime this turn, "
+        "which the sims don't play",
+    ),
     # The condition is only for its other line.
     (
         "Survival Cache",
