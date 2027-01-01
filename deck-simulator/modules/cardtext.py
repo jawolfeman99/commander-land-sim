@@ -504,6 +504,14 @@ SPELLED_OUT = [
         r"the rest into your hand\b",
         r"\1 draw \2 cards",
     ),
+    # The same with the pile Abstract Performance leaves you: you cast one of
+    # its cards for nothing, and the rest go to your hand.
+    (
+        rf"(\bexile the top ({COUNT}) cards of your library in a face-up pile\b"
+        r"[^\n]*\blook at the cards in the other pile\. you may cast [^.\n]*\."
+        r" put) the rest into your hand\b",
+        r"\1 draw \2 cards",
+    ),
     # Memories Returning: you get three of five, one at a time.
     (
         r"\breveal the top five cards of your library\. put one of them into "

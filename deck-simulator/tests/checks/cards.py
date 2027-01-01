@@ -2415,6 +2415,19 @@ CARD_CASES = [
         "nonland card from among them, then you put the rest into your hand.",
         "draw3",
     ),
+    # Abstract Performance: one pile of four is yours, and a card of it's free.
+    (
+        "Two Piles",
+        "Sorcery",
+        6,
+        "Exile the top four cards of your library in a face-down pile, then "
+        "exile the top four cards of your library in a face-up pile. An "
+        "opponent chooses one of those piles. Put that pile into your "
+        "graveyard. Look at the cards in the other pile. You may cast a spell "
+        "from among them without paying its mana cost. Put the rest into your "
+        "hand.",
+        "draw3",
+    ),
     (
         "Raid",
         "Sorcery",
