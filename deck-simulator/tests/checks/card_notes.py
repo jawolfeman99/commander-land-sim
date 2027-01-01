@@ -236,6 +236,28 @@ NOTE_CASES = [
         'color."',
         "makes mana in a way the sims don't play",
     ),
+    # A new hand is said beside the mana, and beside a free card that the sims
+    # would always get: they cast everything in your main phase.
+    (
+        "Time Spiral",
+        "Sorcery",
+        6,
+        "Exile Time Spiral. Each player shuffles their hand and graveyard into "
+        "their library, then draws seven cards. You untap up to six lands.",
+        "makes mana by untapping lands, and throws away your hand to draw a "
+        "new one, which the sims don't play",
+    ),
+    (
+        "Emergency Powers",
+        "Instant",
+        7,
+        "Each player shuffles their hand and graveyard into their library, "
+        "then draws seven cards. Exile Emergency Powers.\nAddendum \u2014 If "
+        "you cast this spell during your main phase, you may put a permanent "
+        "card with mana value 7 or less from your hand onto the battlefield.",
+        "can get cards into play for free, and throws away your hand to draw "
+        "a new one, which the sims don't play",
+    ),
     # Lands that do more than make a mana.
     (
         "Field of Ruin",

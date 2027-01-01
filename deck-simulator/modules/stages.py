@@ -76,6 +76,9 @@ _CONDITION_LAST = re.compile(
 )
 
 
+_ALWAYS_SO = re.compile(r"\bduring your main phase$", re.I)
+
+
 class Stage(NamedTuple):
     """What a card does only once it reaches a stage.
 
@@ -142,6 +145,9 @@ def condition(words: str) -> str:
         Such as "if you control three or more artifacts".
     """
     found = _CONDITION.search(words) or _CONDITION_LAST.search(words)
+    # That's when the sims cast everything (Emergency Powers).
+    if found and _ALWAYS_SO.search(found[1]):
+        return ""
     return found[1][0].lower() + found[1][1:] if found else ""
 
 

@@ -279,20 +279,24 @@ def gets_cards(card: Card, kind: str) -> str:
     found = finds.finds_card(card, kind)
     more = gets_besides(card, kind)
     # These say already that it's a land it finds.
-    if not found or more in (extra_mana.LANDCYCLES, extra_mana.FINDS_LANDS):
+    if more.startswith((extra_mana.LANDCYCLES, extra_mana.FINDS_LANDS)):
         return more
-    return (
-        f"{found.removesuffix(wording.UNPLAYED)}, and {more}" if more else found
-    )
+    return _both(found, more)
+
+
+def _both(first: str, second: str) -> str:
+    """Joins two things a card does, either of which may be ""."""
+    if not first or not second:
+        return first or second
+    # That the sims don't play them is said once.
+    return f"{first.removesuffix(wording.UNPLAYED)}, and {second}"
 
 
 def gets_besides(card: Card, kind: str) -> str:
     """Names what a card gets you other than a card it finds, or ""."""
-    return (
-        left_out(card, kind)
-        or extra_cards.new_hand(card, kind)
-        or (_becomes_land(card) if kind == "spell" else "")
-    )
+    # Time Spiral untaps your lands, and has you draw a new hand.
+    does = _both(left_out(card, kind), extra_cards.new_hand(card, kind))
+    return does or (_becomes_land(card) if kind == "spell" else "")
 
 
 def left_out(card: Card, kind: str) -> str:
@@ -329,11 +333,7 @@ def left_out(card: Card, kind: str) -> str:
         or rocks
         or back
     )
-    draws = extra_cards.minus_draw(text)
-    if does and draws:
-        # Said once, for both.
-        return f"{does.removesuffix(wording.UNPLAYED)}, and {draws}"
-    return does or draws
+    return _both(does, extra_cards.minus_draw(text))
 
 
 def _is_engine(card: Card) -> bool:
