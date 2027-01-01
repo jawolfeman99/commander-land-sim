@@ -154,6 +154,29 @@ NOTE_CASES = [
         "bottom of your library in a random order.",
         "finds lands in a way the sims don't play",
     ),
+    # Found to cast for nothing: a free card, not one you hold.
+    (
+        "Keldon Flamesage",
+        "Creature \u2014 Human Shaman",
+        3,
+        "Whenever this creature attacks, look at the top X cards of your "
+        "library, where X is this creature's power. You may exile an instant "
+        "or sorcery card with mana value X or less from among them. Put the "
+        "rest on the bottom of your library in a random order. You may cast "
+        "the exiled card without paying its mana cost.",
+        "can get cards into play for free, which the sims don't play",
+    ),
+    (
+        "Knight-Errant of Eos",
+        "Creature \u2014 Human Knight",
+        5,
+        "When this creature enters, look at the top six cards of your library. "
+        "You may reveal up to two creature cards with mana value X or less "
+        "from among them, where X is the number of creatures that convoked "
+        "this creature. Put the revealed cards into your hand, then shuffle.",
+        "may find you creature cards with mana value X or less, which the sims "
+        "don't play",
+    ),
     # A card set aside to cast if it's the right kind.
     (
         "Vivien, Champion of the Wilds",

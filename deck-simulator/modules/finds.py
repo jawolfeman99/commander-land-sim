@@ -63,10 +63,11 @@ MAY_FIND_CARD = re.compile(
     # from among them. ... you may cast it".
     rf"|{_LOOKS_THROUGH}"
     rf"\bexile (an? [^.\n]*?\bcard\b[^.\n]*?) {_OF_THOSE}\b"
+    # For nothing is a free card (free_cards.FREE_SPELLS).
     r"[^\n]*?\byou may (?:play|cast) (?:it|(?:that|the exiled) cards?)\b"
+    r"(?! without paying\b)"
     # Or cast from where they are: Chiss-Goria's "exile the top five cards of
     # your library. You may cast an artifact spell from among them this turn".
-    # For nothing is a free card (free_cards.FREE_SPELLS).
     r"|\bexile the top [^.\n]*\bcards of your library\b[^\n]*?"
     r"\byou may cast (an? [^.\n]*?\bspell\b[^.\n]*?) "
     r"from among (?:them|those (?:exiled )?cards)\b"
@@ -86,8 +87,10 @@ MAY_FIND_CARD = re.compile(
 MAY_FIND_SOME = re.compile(
     rf"{_LOOKS_THROUGH}"
     r"\b(?:reveal|put) (?:all|any number of|up to \w+) "
-    # Rip, Spawn Hunter's have to have "different powers".
-    r"([^.\n]*?\bcards)(?: of the chosen type| with different \w+)?"
+    # Rip, Spawn Hunter's have to have "different powers", and Knight-Errant of
+    # Eos's "mana value X or less".
+    r"([^.\n]*?\bcards(?: with mana value \w+ or less)?)"
+    r"(?: of the chosen type| with different \w+)?"
     rf" {_OF_THOSE}\b"
     rf"{_TO_HAND}",
     re.I,
