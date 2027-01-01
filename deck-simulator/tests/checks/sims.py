@@ -1323,6 +1323,11 @@ def check_plan() -> int:
         {"name": "Archfiend", "kind": "spell", "mv": 8, "not_modeled": ""},
         {"name": "Omniscience", "kind": "spell", "mv": 10, "not_modeled": ""},
     ]  # fmt: skip
+    good_rocks: list[classify.Entry] = [
+        {"name": name, "kind": "rock", "mv": mv,
+         "not_modeled": "makes more mana"}
+        for name, mv in (("Dynamo", 4), ("Torque", 2))
+    ]  # fmt: skip
     benchmark = support.game_stats(0.3)
     checks += [
         ("same as the benchmark is healthy",
@@ -1351,6 +1356,20 @@ def check_plan() -> int:
              [*entries, {"name": "Coalition Relic", "kind": "rock", "mv": 3}])
          == "Chromatic Lantern and Coalition Relic (your priciest mana "
             "rocks)"),
+        # A made-up deck's plan cut Thran Dynamo and Mox Diamond as plain
+        # rocks, since it had too few others to cut.
+        ("a ramp cut with too few plain ones says where the rest come from",
+         card_changes.cut_words(
+             {"what": "ramp", "kind": "rock"}, 3, [*entries, *good_rocks])
+         == "three of your four mana rocks: Arcane Signet and Chromatic "
+            "Lantern first, then the one you'd miss least of the rest, which "
+            "are worth more here than the sims count (Dynamo and Torque)"),
+        ("a ramp cut passes over a pricier rock that's worth more",
+         card_changes.cut_words(
+             {"what": "ramp", "kind": "rock"}, 1, [*entries, *good_rocks])
+         == "one of your mana rocks, the priciest first: Chromatic Lantern, "
+            "Arcane Signet; keep Dynamo and Torque if you can, since they do "
+            "more or cost less than the sims count"),
         ("a spell cut keeps the ones that make mana",
          card_changes.cut_words({"what": "spell", "cost": 4}, 1, spells)
          == "one of your three spells that cost 4, the ones you like least "
@@ -1375,6 +1394,13 @@ def check_plan() -> int:
             "(Notion Thief and Wonder); keep Captain Kirk for Sisko, whose "
             "text names Officers; keep Hulking Raptor too, if you can, since "
             "it does more or costs less than the sims count"),
+        # A made-up deck was told to take out Hymn of the Wilds, which is
+        # banned, and to keep it if it could.
+        ("a cut doesn't spare a card that has to come out anyway",
+         card_changes.cut_words(
+             {"what": "spell", "cost": 4}, 1, spells, {"Hulking Raptor"})
+         == "one of your three spells that cost 4, the ones you like least "
+            "(Hulking Raptor, Notion Thief and Wonder)"),
         ("a spell cut with just enough plain ones keeps the others",
          card_changes.cut_words({"what": "spell", "cost": 4}, 2, spells)
          == "two of your three spells that cost 4, Notion Thief and Wonder "

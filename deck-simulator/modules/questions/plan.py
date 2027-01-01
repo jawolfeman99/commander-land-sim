@@ -479,7 +479,9 @@ def _step_words(
     """
     cut = steps[0]["cut"]
     count = sum(step["count"] for step in steps)
-    gone = card_changes.cut_words(cut, count, found.entries)
+    gone = card_changes.cut_words(
+        cut, count, found.entries, found.checked.must_go
+    )
     colors = found.profile.get("colors", "")
     if cut["what"] == "tapped":
         like = "basic lands"

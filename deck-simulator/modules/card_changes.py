@@ -14,6 +14,7 @@ Typical use:
 """
 
 import collections
+from collections.abc import Collection
 from typing import Any, Literal, TypedDict
 
 from modules import (
@@ -399,13 +400,25 @@ def _apart(
     Returns:
         (the plain ones, the ones to spare).
     """
-    helpers = [
-        entry
-        for entry in entries
-        if entry.get("wanted")
-        or (entry.get("not_modeled") and not entry.get("too_cheap"))
-    ]
+    helpers = [entry for entry in entries if worth_sparing(entry)]
     return [entry for entry in entries if entry not in helpers], helpers
+
+
+def worth_sparing(entry: classify.Entry) -> bool:
+    """Says whether a card does more for the deck than the sims count."""
+    return bool(
+        entry.get("wanted")
+        or (entry.get("not_modeled") and not entry.get("too_cheap"))
+    )
+
+
+def _spare_none(entry: classify.Entry) -> classify.Entry:
+    """Returns a card without what makes it one to spare (see _apart)."""
+    return {
+        key: value
+        for key, value in entry.items()
+        if key not in ("wanted", "not_modeled")
+    }
 
 
 def _keep(helpers: list[classify.Entry]) -> str:
@@ -447,18 +460,27 @@ def _all_go(cards: list[classify.Entry]) -> str:
     )
 
 
-def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
+def cut_words(
+    cut: Cut, count: int, entries: list[Any], must_go: Collection[str] = ()
+) -> str:
     """Says which of the deck's cards a plan cuts.
 
     Args:
         cut: The plan's cut (see questions/plan.py's moves).
         count: How many cards are cut.
         entries: Every card's sorting (classify.build), for the names.
+        must_go: What to call the cards that break a rule
+            (rule_check.RuleCheck.must_go): a banned Hymn of the Wilds isn't
+            one to spare, whatever it does.
 
     Returns:
         The words, such as "two of Chromatic Lantern, Fellwar Stone ..." or
         "a basic land (Forest)".
     """
+    entries = [
+        _spare_none(entry) if cardtext.called(entry) in must_go else entry
+        for entry in entries
+    ]
     what = cut["what"]
     lands = [entry for entry in entries if entry.get("kind") == "land"]
     if what == "land":
@@ -508,20 +530,16 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
             )
         top = max(int(e.get("mv") or 0) for e in ramp)
         priciest = [e for e in ramp if int(e.get("mv") or 0) == top]
-        if len(priciest) == count:
-            return (
-                f"{_names(priciest)} (your priciest {kind[count > 1]})"
-                + _all_go(priciest)
-            )
-        if all(int(e.get("mv") or 0) == top for e in ramp):
-            return (
-                f"{wording.count_word(count)} of your "
-                f"{wording.count_word(len(ramp))} {kind[1]}{besides}, the "
-                f"ones you like least ({_names(ramp)})"
-            )
+        if len(priciest) == count and not any(map(worth_sparing, priciest)):
+            return f"{_names(priciest)} (your priciest {kind[count > 1]})"
         plain, helpers = _apart(ramp)
-        if len(plain) < count:
-            plain, helpers = ramp, []
+        if len(priciest) == len(ramp) or len(plain) < count:
+            return _least_missed(
+                f"{wording.count_word(count)} of your "
+                f"{wording.count_word(len(ramp))} {kind[1]}{besides}",
+                count,
+                ramp,
+            )
         by_cost = sorted(
             plain, key=lambda e: (-int(e.get("mv") or 0), cardtext.called(e))
         )
@@ -544,11 +562,23 @@ def cut_words(cut: Cut, count: int, entries: list[Any]) -> str:
             f"{_names(spells)} (your spell{'s' if count > 1 else ''} that "
             f"cost{'' if count > 1 else 's'} {cost})"
         ) + _all_go(spells)
-    plain, helpers = _apart(spells)
-    some = (
+    return _least_missed(
         f"{wording.count_word(count)} of your "
-        f"{wording.count_word(len(spells))} spells that cost {cost}"
+        f"{wording.count_word(len(spells))} spells that cost {cost}",
+        count,
+        spells,
     )
+
+
+def _least_missed(some: str, count: int, cards: list[classify.Entry]) -> str:
+    """Says which of some cards to cut when they all cost about the same.
+
+    Args:
+        some: How many of what: "two of your five mana rocks".
+        count: How many, fewer than there are.
+        cards: All there are.
+    """
+    plain, helpers = _apart(cards)
     if not plain:
         return (
             f"{some}, the ones you'd miss least, since all of them are worth "

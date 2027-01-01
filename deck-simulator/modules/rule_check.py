@@ -42,11 +42,13 @@ class Problem(NamedTuple):
         fix: What to do about it, as a sentence.
         illegal: Whether it breaks a rule. If not, it's something that keeps
             these checks or the sims from seeing the whole deck.
+        out: What to call the cards that have to come out to fix it.
     """
 
     text: str
     fix: str
     illegal: bool = True
+    out: list[str] | None = None
 
 
 class RuleCheck(NamedTuple):
@@ -79,6 +81,11 @@ class RuleCheck(NamedTuple):
     def unsure(self) -> list[Problem]:
         """The other problems."""
         return [problem for problem in self.problems if not problem.illegal]
+
+    @property
+    def must_go(self) -> set[str]:
+        """What to call each card that can't stay in the deck."""
+        return {name for problem in self.illegal for name in problem.out or []}
 
 
 def time_words(when: datetime.datetime) -> str:
@@ -266,6 +273,7 @@ def _banned_problems(legal: legality.Result | None) -> list[Problem]:
             Problem(
                 f"Banned in Commander: {'; '.join(legal['banned'])}.",
                 f"Take {_them(legal['banned'])} out.",
+                out=legal["banned"],
             )
         )
     problems += [
@@ -308,6 +316,7 @@ def _color_problems(
         Problem(
             f"Outside your commander's colors: {'; '.join(outside)}.",
             f"Swap {_them(outside)} for cards in your colors.",
+            out=outside,
         )
     ]
 
@@ -347,6 +356,7 @@ def _card_problems(
                 "Not Commander cards at all (Un-set acorn, Alchemy or "
                 f"playtest cards): {'; '.join(never)}.",
                 f"Swap {_them(never)} out.",
+                out=never,
             )
         )
     unknown = sorted({name for name in names if name not in cards})

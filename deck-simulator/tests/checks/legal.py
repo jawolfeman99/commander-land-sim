@@ -237,6 +237,11 @@ def check_legal() -> int:
                 results.fail(f"{text!r}: {found[-1]}, expected {starts}")
         if found[:2] != [size, extra]:
             results.fail(f"{text!r}: {found[:2]}, expected {[size, extra]}")
+    # The last deck with everything wrong: a plan must not spare these.
+    [(text, *_)] = [case for case in DECK_CASES if "Joke Card" in case[0]]
+    gone = _check(text, cards).must_go
+    if gone != {"Red Card", "Banned Card", "Joke Card"}:
+        results.fail(f"cards that have to come out: {gone}")
     return results.finish(
-        len(DECK_CASES) + _check_dates(results), "judged right"
+        len(DECK_CASES) + 1 + _check_dates(results), "judged right"
     )
