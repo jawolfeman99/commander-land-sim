@@ -1102,6 +1102,31 @@ EVERY_NOTE_CASES = {
     # Phage the Untouchable.
     "When Leader enters, if you didn't cast it from your hand, you lose the "
     "game.": ["makes you lose the game when it enters"],
+    # Haakon, Stromgald Scourge.
+    "You may cast this card from your graveyard, but not from anywhere else.": [
+        "can be cast only from your graveyard, not from the command"
+    ],
+    # Ith, High Arcanist's, which has no reminder text, works from your hand.
+    # Noctis, Heir Apparent's only starts with the word.
+    "{T}: Untap target attacking creature.\nSuspend 4\u2014{W}": [
+        "isn't played"
+    ],
+    "Warp-Strike \u2014 {3}: Exile Leader. Return it to the battlefield under "
+    "its owner's control at the beginning of the next end step.": [
+        "has an ability that costs 3 mana"
+    ],
+    # Nakia, Wakandan Operative is the commander that enters, so that's no
+    # guess.
+    "Whenever your commander enters, you become the monarch.": [
+        "Leader draws an extra card each turn after it's cast"
+    ],
+    # Queen's Diamond has nothing left to cast.
+    "{T}: Add one mana of any color. Spend this mana only to cast your "
+    "commander.": ["isn't played"],
+    # Korlash, Heir to Blackblade: you have only one.
+    "Grandeur \u2014 Discard another card named Leader: Search your "
+    "library for up to two Swamp cards, put them onto the battlefield tapped, "
+    "then shuffle.": [],
     # Another card can come from your hand (Chainer, Nightmare Adept).
     "Whenever a nontoken creature you control enters, if you cast it from "
     "your hand, create a Treasure token.": ["makes Treasure"],

@@ -280,10 +280,17 @@ def library_only(text: str) -> str:
 # an emblem", which works at once.
 ULTIMATE = 6
 _MINUS = re.compile(r"^\u2212(\d+|X): (.*)\n?", re.M)
+# "Grandeur \u2014 Discard another card named Korlash, Heir to Blackblade:
+# Search your library": a Commander deck has only one of each card.
+_SECOND_COPY = re.compile(r"^Grandeur \u2014 .*\n?", re.M)
 
 
-def without_ultimates(text: str) -> str:
-    """Drops the abilities a planeswalker needs many turns for."""
+def without_unreachable(text: str) -> str:
+    """Drops the abilities you never get to use.
+
+    That's a planeswalker's that needs many turns, and one that asks for a
+    second copy of its card.
+    """
 
     def kept(ability: re.Match[str]) -> str:
         cost, does = ability.groups()
@@ -291,7 +298,7 @@ def without_ultimates(text: str) -> str:
         far = cost != "X" and int(cost) >= ULTIMATE
         return "" if emblem or far else ability[0]
 
-    return _MINUS.sub(kept, text).rstrip("\n")
+    return _SECOND_COPY.sub("", _MINUS.sub(kept, text)).rstrip("\n")
 
 
 def without_reminders(text: str) -> str:
@@ -358,7 +365,9 @@ def text_of(card: Card) -> str:
     spelled out (see spell_out).
     """
     text = library_only(
-        without_ultimates(without_reminders(playable_face(card)["oracle_text"]))
+        without_unreachable(
+            without_reminders(playable_face(card)["oracle_text"])
+        )
     )
     # Matched as written (capitalized, whole words) so a card named "Hundred"
     # keeps the "one hundred" in its text.

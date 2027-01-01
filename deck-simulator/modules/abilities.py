@@ -206,9 +206,21 @@ def _unplayed(card: Card) -> list[Note]:
     ]
 
 
-# A keyword for a card in your hand, printed without its reminder text, and what
-# happens as you use it (The Balrog of Moria's Treasure).
-_CYCLED = re.compile(r"^[\w ]*cycling\b|\bwhen you (?:cycle|discard) this\b")
+# A keyword for a card in your hand, printed without its reminder text (Ith,
+# High Arcanist's suspend), and what happens as you use it (The Balrog of
+# Moria's Treasure).
+_HELD = re.compile(
+    r"^[\w ]*cycling\b"
+    r"|^(?:miracle|ninjutsu|plot|suspend|warp)(?: \d+)?(?: \{|\u2014)"
+    r"|\bwhen you (?:cycle|discard) this\b"
+)
+# "Whenever your commander enters" (Nakia, Wakandan Operative) and "whenever a
+# commander you control attacks" are about the card itself, if it leads.
+_ITSELF = re.compile(
+    r"\bWhenever (?:your commander|a commander you control)(?= (\w+))"
+)
+# Once it's out there's nothing to cast with that (Queen's Diamond).
+_TO_CAST_IT = re.compile(r"\bspend this mana only to cast your commander\b")
 # What it does as it enters only if you held it first: Iname as One's Spirit,
 # and the one counter that the Myojins come with. Not what it does for another
 # card that you cast from your hand.
@@ -216,15 +228,27 @@ _CAST_FROM_HAND = re.compile(
     r"^(?!whenever\b)[^.\n]*\benters\b[^.\n]*\bif you cast it from your hand\b"
 )
 _COMES_WITH = re.compile(r"\benters with an? (\w+ counter) on it\b")
+# Haakon, Stromgald Scourge.
+_ONLY_FROM_GRAVEYARD = re.compile(
+    r"\bcast this card from your graveyard, but not from anywhere else\b"
+)
 # Phage the Untouchable.
 _LOSES_UNLESS_HELD = re.compile(
     r"\benters, if you didn't cast it from your hand, you lose the game\b"
 )
 
 
-def _needs_your_hand(card: Card) -> list[Note]:
+def _cast_from_there(card: Card) -> list[Note]:
     """Says what goes wrong as you cast a commander from the command zone."""
     text = cardtext.text_of(card)
+    if _ONLY_FROM_GRAVEYARD.search(text):
+        return [
+            Note(
+                f"{card['name']} can be cast only from your graveyard, not "
+                "from the command zone, so have a way to put it there: the "
+                "sims cast it all the same"
+            )
+        ]
     if _LOSES_UNLESS_HELD.search(text):
         return [
             Note(
@@ -245,13 +269,21 @@ def _needs_your_hand(card: Card) -> list[Note]:
     return []
 
 
+def _about_itself(found: re.Match[str]) -> str:
+    """Writes "whenever your commander" as the commander's own text would."""
+    # It enters once, as you cast it.
+    when = "When" if found[1] == "enters" else "Whenever"
+    return f"{when} this creature"
+
+
 def _once_cast(card: Card) -> Card:
     """Returns a commander without what only works from your hand or graveyard.
 
     It waits in the command zone and is cast from there, so Bebop, Warthog
     Warrior's swampcycling finds no Swamp, and you never discard Altanak, the
     Thrice-Called to get a land back. Myojin of Grim Betrayal has no counter to
-    remove, as you didn't cast it from your hand.
+    remove, as you didn't cast it from your hand. What it says of your
+    commander is read as about itself.
     """
 
     def kept(text: str) -> str:
@@ -266,11 +298,12 @@ def _once_cast(card: Card) -> Card:
             if (found := _COMES_WITH.search(line))
         ]
         return "\n".join(
-            line
+            _ITSELF.sub(_about_itself, line)
             for line in text.split("\n")
             if line.lower() not in never
             and not any(re.match(each, line.lower()) for each in counters)
-            and not _CYCLED.search(line.lower())
+            and not _HELD.search(line.lower())
+            and not _TO_CAST_IT.search(line.lower())
             and (
                 not mana_sinks.ELSEWHERE.search(line.lower())
                 # Commander ninjutsu works from there too.
@@ -335,7 +368,7 @@ def card_ability(
         (its ability, the notes saying what was counted and what wasn't).
     """
     ability: Ability = {}
-    found = _needs_your_hand(card)
+    found = _cast_from_there(card)
     card = _once_cast(card)
     kind = cardsort.classify_card(card)["kind"]
     name, text = card["name"], cardtext.text_of(card)

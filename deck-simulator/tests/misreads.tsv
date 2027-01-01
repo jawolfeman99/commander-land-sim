@@ -65,7 +65,7 @@ Armed with Proof	mentions card draw	Each of its Clues costs {2} more to draw one
 Arms Race	tagged: puts cards into play	Its ability takes 3 mana or more each time, so the card it plays isn't free (free_cards.plays_free_cards).
 Arni, Humble Scribe	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Arrester's Admonition	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
-Ashiok, Nightmare Muse	tagged: casts other players' cards	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Ashiok, Nightmare Muse	tagged: casts other players' cards	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Ashiok, Wicked Manipulator	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Assassin Gauntlet	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Assassin's Ink	mentions free or cheaper spells	Its discount is too small to say so (discounts.BIG_DISCOUNT), or needs something first.
@@ -306,7 +306,7 @@ Curzon Dax, Bound by Blood	tagged: puts cards into play	It draws only once it di
 Customs Depot	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Dack Fayden	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Daemogoth Woe-Eater	mentions card draw	It draws only once it dies or leaves play, and nothing of yours does in the sims.
-Dakkon, Shadow Slayer	tagged: puts cards into play	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Dakkon, Shadow Slayer	tagged: puts cards into play	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Daniels, Temporal Agent	gets cards back, which only its commander note says	It takes a card back once, as it enters: one card for the one you cast.
 Daredevil Dragster	mentions card draw	It draws once, by giving itself up, not each turn.
 Daring Saboteur	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
@@ -649,7 +649,7 @@ Hordewing Skaab	mentions card draw; tagged: draws again and again	It draws, then
 Horizon Chimera	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Horrid Shadowspinner	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Howling Wolf	mentions a card put into your hand	It finds other copies of a card, and a Commander deck has one of each.
-Huatli, Radiant Champion	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Huatli, Radiant Champion	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Huddle Up	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Hulk, Gamma Goliath	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
 Human Torch, Johnny Storm	mentions card draw	It watches for cards drawn; it doesn't draw any.
@@ -738,7 +738,7 @@ Jadzi, Steward of Fate // Oracle's Gift	mentions card draw	It draws, then discar
 Jalum Tome	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Jandor's Ring	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Jar of Eyeballs	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
-Jared Carthalion	tagged: draws again and again; tagged: ramp	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Jared Carthalion	tagged: draws again and again; tagged: ramp	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Jared Carthalion, True Heir	tagged: draws again and again	It makes an opponent the monarch, or only watches for one.
 Jaws, Relentless Predator	tagged: draws again and again	Its Blood tokens swap one card in your hand for another: no cards ahead.
 Jenson Carthalion, Druid Exile	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -967,7 +967,7 @@ Mornsong Aria	mentions card draw	It changes which cards you draw or stops others
 Mortality Spear	mentions free or cheaper spells	It costs {2} less only if you gained life: too little to say so (discounts.BIG_DISCOUNT).
 Mossfire Egg	mentions card draw; mentions mana	It only turns mana into another color (you pay as much as you get, or more), and its draw replaces itself.
 Mouth // Feed	mentions card draw	Its second half is cast only from your graveyard (draw_cards.AFTERMATH).
-Mu Yanling, Sky Dancer	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Mu Yanling, Sky Dancer	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Multiple Choice	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Murder of Crows	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Mutagen Man, Living Ooze	tagged: makes something cheaper	It lowers what abilities or equipping cost, which the sims never pay for.
@@ -1013,7 +1013,7 @@ Nin, the Pain Artist	mentions card draw; tagged: draws again and again	You draw 
 Ninja's Blades	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Nissa's Defeat	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Nissa, Resurgent Animist	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
-Nissa, Voice of Zendikar	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Nissa, Voice of Zendikar	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Nivix Guildmage	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 No Witnesses	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Nomadic Elf	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
@@ -1029,8 +1029,8 @@ Nylea, Keen-Eyed	counts as drawing every turn, not tagged	It does get you cards 
 Nymris, Oona's Trickster	counts as drawing every turn, not tagged	It does get you cards again and again; Scryfall's tag is missing.
 Oath of Jace	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Oath of Lieges	mentions a land put into play; tagged: ramp	It depends on what an opponent does, and the sims play without opponents.
-Ob Nixilis of the Black Oath	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
-Ob Nixilis, the Adversary	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Ob Nixilis of the Black Oath	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
+Ob Nixilis, the Adversary	tagged: draws again and again	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Ob Nixilis, the Hate-Twisted	mentions card draw; tagged: draws again and again	Someone else draws the card, not you.
 Obelisk of Alara	mentions card draw; tagged: draws again and again	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
 Observed Stasis	mentions card draw	It depends on what an opponent does, and the sims play without opponents.
@@ -1344,7 +1344,7 @@ Shrine of Piercing Vision	mentions a card put into your hand	It draws once, by g
 Shrouded Lore	mentions a card put into your hand	It takes a card back from your graveyard, one you had already.
 Sibilant Spirit	mentions card draw	Someone else draws the card, not you.
 Sidequest: Card Collection // Magicked Card	mentions card draw	It draws, then discards or puts back about as many: no cards ahead, like Faithless Looting.
-Sifa Grent	tagged: casts other players' cards	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Sifa Grent	tagged: casts other players' cards	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Signpost Scarecrow	mentions mana	It only turns mana into another color: you pay as much as you get, or more.
 Silent Gravestone	mentions card draw	It draws once, by giving itself up, not each turn.
 Silent Hallcreeper	mentions card draw	It draws for one turn's combat damage, or once, like Hunter's Insight.
@@ -1621,7 +1621,7 @@ Tweeze	mentions card draw	It draws, then discards or puts back about as many: no
 Twilight Prophet	counts as drawing every turn, not tagged	It does give you a card each turn, by putting it in your hand instead of "drawing" it.
 Twitch	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.
 Uba Mask	mentions card draw	It changes which cards you draw or stops others drawing, and draws no more of them.
-Ugin, the Spirit Dragon	tagged: draws again and again; tagged: ramp; tagged: puts cards into play	It does that only with its last ability, which takes most of a game to reach (cardtext.without_ultimates).
+Ugin, the Spirit Dragon	tagged: draws again and again; tagged: ramp; tagged: puts cards into play	It does that only with its last ability, which takes most of a game to reach (cardtext.without_unreachable).
 Ultron, Unlimited	tagged: draws again and again	Conniving draws a card and discards one: no cards ahead.
 Unbridled Growth	mentions card draw; mentions mana	It only changes the color a land makes, and its draw replaces itself.
 Uncomfortable Chill	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.

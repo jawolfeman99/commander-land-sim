@@ -121,7 +121,7 @@ def _read_alone(text: str) -> Iterator[tuple[str, bool]]:
         with False: The Belligerent makes Treasure in one, and plays cards
         from the top of your library in the next.
     """
-    for ability in cardtext.abilities(cardtext.without_ultimates(text)):
+    for ability in cardtext.abilities(cardtext.without_unreachable(text)):
         yield ability, True
         plain = cardtext.without_reminders(ability)
         # A sentence alone wouldn't say that it costs a lot of mana (Kinnan).
