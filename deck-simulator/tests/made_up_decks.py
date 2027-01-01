@@ -27,6 +27,7 @@ import concurrent.futures
 import contextlib
 import dataclasses
 import functools
+import html
 import io
 import itertools
 import os
@@ -47,6 +48,7 @@ from modules import (  # noqa: E402
     advice,
     card_changes,
     cardsort,
+    cardtext,
     commanders,
     console,
     deck_results,
@@ -101,12 +103,14 @@ class Checked:
         pages: Each page's HTML, by its file's name.
         text: report.txt.
         again: The pages drawn again from what was saved.
+        leaders: Its commanders' cards, by name as listed.
     """
 
     found: deck_results.DeckResults
     pages: dict[str, str]
     text: str
     again: dict[str, str]
+    leaders: Cards
 
     @property
     def report(self) -> str:
@@ -320,7 +324,8 @@ def check_deck(cards: Cards, number: int, folder: str) -> Checked:
         result_pages.DECKLIST: result_pages.decklist_page(found),
         result_pages.SIMS: result_pages.sims_page(found),
     }
-    return Checked(found, pages, printed, again)
+    leaders = {name: cards[name] for name in found.commander}
+    return Checked(found, pages, printed, again, leaders)
 
 
 def broken_pages(deck: Checked) -> list[str]:
@@ -754,6 +759,245 @@ def the_counts(deck: Checked) -> list[str]:
     return []
 
 
+# A cut of the plan's, up to what replaces it.
+CUT = re.compile(r"\bCut (.*?)\. In (?:its|their) place, add\b")
+WORTH_MORE = "worth more here than the sims count"
+WANTED = re.compile(
+    r"\bfor ([^;]*?), whose text names \u201c([^\u201d]*)\u201d"
+)
+
+
+def _names_card(text: str, entry: cardtext.Entry) -> bool:
+    """Says whether some words name a card."""
+    name = re.escape(cardtext.called(entry))
+    return bool(re.search(rf"(?<!\w){name}(?!\w)", text))
+
+
+def cards_to_cut(deck: Checked) -> list[str]:
+    """Finds a plan that spares a banned card, or cuts a good one unsaid."""
+    found = []
+    banned = deck.found.legal["banned"] if deck.found.legal else []
+    for cut in CUT.findall(report.Page(deck.report).text):
+        gone, _, kept = cut.partition("; keep ")
+        found += [
+            f"says to keep {name}, which is banned"
+            for name in banned
+            if name in kept
+        ]
+        if WORTH_MORE not in cut:
+            found += [
+                f"cuts {entry['name']}, and not that it's worth more"
+                for entry in deck.found.entries
+                if entry["kind"] != "land"
+                and card_changes.worth_sparing(entry)
+                and cardtext.called(entry) not in deck.found.checked.must_go
+                and _names_card(gone, entry)
+            ]
+        reasons = {
+            (name, words.lower().rstrip("s"))
+            for name, words in WANTED.findall(kept)
+        }
+        if len(reasons) < len(WANTED.findall(kept)):
+            found.append(f"gives one reason to keep cards twice: {kept!r}")
+    return found
+
+
+# What some advice says a change is worth, the line of its table that shows
+# it, and how far off a number there can be from its decimals alone.
+WORTH = (
+    (
+        r"\bspends? (\d+\.\d) (?:more|less) mana on spells by turn 8\b",
+        "Mana spent, turns 1-8",
+        0.01,
+    ),
+    (
+        r"\b(?:comes (?:out|down)|are out) (\d+\.\d) turns (?:sooner|later)\b",
+        "Commander cast on turn (average)",
+        0.06,
+    ),
+)
+
+
+# The best swap's gains, whose table has them as "+0.56".
+BEST_SWAP = re.compile(
+    r"Best single swap: (.*?)\. It spends (\d+\.\d) more mana on spells by "
+    r"turn 8 and (\d+\.\d) (?:more|less) by turn 12\."
+)
+ROUNDED = 0.051
+# A land count's gain, with the two numbers it's from.
+MORE_MANA = re.compile(
+    r"spend (\d+\.\d) more mana on spells by turn 8 "
+    r"\((\d+\.\d) instead of (\d+\.\d)\)"
+)
+
+
+def differences(deck: Checked) -> list[str]:
+    """Finds "0.1 less mana" above a table that doesn't show that."""
+    found = []
+    # Each sim's part of report.txt: its heading ends in "[land-sweep]".
+    parts = re.split(r"^.*\[([\w-]+)\]$", deck.text, flags=re.M)
+    for folder, part in zip(parts[1::2], parts[2::2], strict=True):
+        words = " ".join(part.split())
+        for pattern, label, loose in WORTH:
+            line = re.search(rf"^ *{re.escape(label)}(.*)$", part, re.M)
+            if not line:
+                continue
+            shown = [float(n) for n in re.findall(r"\d+\.\d+", line[1])]
+            found += [
+                f"{folder} says {said}, over a table of {shown}"
+                for said in re.findall(pattern, words)
+                if not any(
+                    abs(abs(one - other) - float(said)) <= loose
+                    for one, other in itertools.combinations(shown, 2)
+                )
+            ]
+    text = " ".join(deck.text.split())
+    found += [
+        f"says {said} more mana, from {less} to {more}"
+        for said, more, less in MORE_MANA.findall(text)
+        if f"{float(more) - float(less):.1f}" != said
+    ]
+    if best := BEST_SWAP.search(text):
+        swap, *gains = best.groups()
+        # Text wraps a long row; the page doesn't.
+        rows = [row for table in tables(deck.report) for row in table]
+        [shown_as] = {
+            tuple(row[1:3])
+            for row in rows
+            if row and row[0].lower() == swap.lower()
+        }
+        found += [
+            f"{swap} says {said}, over {number}"
+            for said, number in zip(gains, shown_as, strict=True)
+            if abs(abs(float(number)) - float(said)) > ROUNDED
+        ]
+    return found
+
+
+THATS_WHY = re.compile(r"That's why your hand runs out (more|less) often")
+# The two ways to say how much of its cards a deck's mana pays for.
+PAYS_FOR = re.compile(
+    r"covers (\d+)% of it\. The benchmark deck's mana covers (\d+)%\. $"
+    r"|pay for (\d+)% of what [^(]* cost \(the benchmark deck: (\d+)%\)[^.]*"
+    r"\. $"
+)
+
+
+def reasons_why(deck: Checked) -> list[str]:
+    """Finds a "that's why" after nothing that explains it."""
+    found = []
+    for source in deck.pages.values():
+        text = " ".join(report.Page(source).text.split())
+        for why in THATS_WHY.finditer(text):
+            before = text[: why.start()]
+            # Mana that pays for more of your cards empties your hand.
+            leaves = "less" if why[1] == "more" else "more"
+            paid = PAYS_FOR.search(before)
+            if paid:
+                yours, benchmark = (int(part) for part in paid.groups() if part)
+                right = (yours > benchmark) == (why[1] == "more")
+            else:
+                right = before.endswith(
+                    f"which leaves you {leaves} to spend your mana on. "
+                )
+            if not right:
+                found.append(f"{before[-120:]!r}, then {why[0]!r}")
+    return found
+
+
+def _listed(names: str, count: int) -> list[str]:
+    """Splits a list of cards: "Opt, Ponder" or "Opt; Tergrid, God ..."."""
+    if count == 1:
+        return [names]
+    return names.split("; " if "; " in names else ", ")
+
+
+def named_cards(deck: Checked) -> list[str]:
+    """Finds a count beside another number of names, or a card in two lists."""
+    found = []
+    copies: collections.Counter[str] = collections.Counter()
+    for entry in deck.found.entries:
+        copies[cardtext.called(entry)] += entry["qty"]
+    for count, names in re.findall(
+        r"\b(\d+) makes? none of them \((.*?)\)\. ",
+        report.Page(deck.report).text,
+    ):
+        # A name with a comma of its own can't be told from two.
+        lands = [name for name in copies if name in names]
+        if sum(copies[name] for name in lands) < int(count):
+            found.append(f"{count} lands, and names {names!r}")
+    seen: dict[str, str] = {}
+    for title, count, lines in re.findall(
+        r"^  ([A-Z][\w ]+) \((\d+)\): (.*(?:\n    .*)*)", deck.text, re.M
+    ):
+        names = [
+            re.sub(r" \((?:tapped|fetch|tapped, fetch)\)$|^\d+x? ", "", name)
+            for name in _listed(" ".join(lines.split()), int(count))
+        ]
+        if len(names) > int(count):
+            found.append(f"{title} ({count}) names {len(names)}")
+        for name in names:
+            # Twice in one list is a deck with two of a card.
+            if seen.get(name, title) != title:
+                found.append(f"{name} is in {seen[name]} and {title}")
+            seen[name] = title
+    return found
+
+
+def commander_costs(deck: Checked) -> list[str]:
+    """Finds two commanders' costs in another order than their names."""
+    costs = re.search(r"\(cost (\d+) and (\d+),", " ".join(deck.text.split()))
+    names = deck.found.profile.get("commander_names", [])
+    if not costs or len(names) != len(costs.groups()):
+        return []
+    real = {
+        str(card["name"]): int(card["cmc"]) for card in deck.leaders.values()
+    }
+    in_order = [real.get(name) for name in names]
+    said = [int(cost) for cost in costs.groups()]
+    if said != in_order and said == in_order[::-1]:
+        return [f"{' and '.join(names)} cost {in_order}, and it says {said}"]
+    return []
+
+
+def commander_names(deck: Checked) -> list[str]:
+    """Finds a commander the page's title doesn't call what the list does."""
+    title = "".join(re.findall(r"<h1[^>]*>(.*?)</h1>", deck.report, re.S))
+    title = html.unescape(title)
+    return [
+        f"{name} isn't in the title, {title!r}"
+        for name in deck.found.commander
+        # A list can have one slash where Scryfall has two.
+        if re.split(r" //? ", name)[0] not in title
+    ]
+
+
+def notes(deck: Checked) -> list[str]:
+    """Finds a card's note that says twice what the sims don't do."""
+    return [
+        f"{entry['name']}: {entry['not_modeled']!r}"
+        for entry in deck.found.entries
+        if str(entry.get("not_modeled")).count("the sims don't") > 1
+    ]
+
+
+METER = re.compile(
+    r'<line class="axis" x1="([\d.]+)"[^>]*><title>Benchmark deck: ([^<]*)'
+    r'</title>.*?<circle [^>]*cx="([\d.]+)"[^>]*><title>Your deck: ([^<]*)<',
+    re.S,
+)
+
+
+def meters(deck: Checked) -> list[str]:
+    """Finds a dot beside the benchmark's line though both read the same."""
+    return [
+        f"both read {yours}, but they're at {line} and {dot}"
+        for source in deck.pages.values()
+        for line, benchmark, dot, yours in METER.findall(source)
+        if yours == benchmark and line != dot
+    ]
+
+
 # Slips in the wording that any deck's numbers can bring out.
 SLIPS = {
     "one of many": r"\b(?<![\d.,-])1 "
@@ -764,6 +1008,7 @@ SLIPS = {
     r"|,,|(?<!\.)\.\.(?!\.)|;\.|,\.",
     "less than nothing more": r"-\d+(?:\.\d+)? (?:more|less|fewer)\b",
     "a gap left open": r"\{\}|\(\)",
+    "a change that isn't one": r"\((?:turn )?(\d[\d.]*%?) to \1[,)]",
 }
 
 
@@ -809,6 +1054,14 @@ PROBLEMS: list[Callable[[Checked], list[str]]] = [
     ramp_advice,
     tapped_advice,
     the_counts,
+    cards_to_cut,
+    differences,
+    reasons_why,
+    named_cards,
+    commander_costs,
+    commander_names,
+    notes,
+    meters,
     text_and_page,
     slips,
 ]
