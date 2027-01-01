@@ -93,8 +93,9 @@ def _but_only(does: str, when: str) -> str:
     return f"{does}, but only {when}"
 
 
-# A sentence, with what's said after it about when you can use it.
-_SENTENCE_END = re.compile(r"(?<=\.)\s+(?!Activate\b)|\n")
+# A sentence, with what's said after it about when you can use it, and with the
+# space or line break that follows.
+_SENTENCE = re.compile(r"[^\n]+?(?:(?<=\.)[^\S\n]+(?!Activate\b)|\n|$)")
 
 
 def _needs(card: Card, kind: str, note: Note) -> str:
@@ -123,15 +124,22 @@ def _needs(card: Card, kind: str, note: Note) -> str:
         """Returns what the condition would be for."""
         return gets_besides(card, kind) if rest else _on_time(card, kind).does
 
-    parts = _SENTENCE_END.split(text)
-    sure = [part for part in parts if not stages.condition(part)]
-    for part in ["", *parts]:
-        needs = stages.condition(part)
-        if part and not needs:
-            continue
-        with_it = alone | {"oracle_text": "\n".join([*sure, part])}
+    parts = _SENTENCE.findall(text)
+    conditions = [stages.condition(part.strip()) for part in parts]
+    for kept in [None, *(i for i, needs in enumerate(conditions) if needs)]:
+        # In their places: "look at the top four cards of your library" comes
+        # before "from among them" (Star Charter).
+        with_it = alone | {
+            "oracle_text": "".join(
+                # A line left out still ends where it did.
+                part
+                if i == kept or not conditions[i]
+                else "\n" * part.endswith("\n")
+                for i, part in enumerate(parts)
+            ).strip()
+        }
         if does(with_it) == (rest or note.does):
-            return needs
+            return "" if kept is None else conditions[kept]
     return ""
 
 

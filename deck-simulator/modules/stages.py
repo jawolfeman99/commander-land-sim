@@ -49,11 +49,11 @@ UNEXPLAINED = ("Max speed",)
 # or that only keeps an ability to once a turn ("if you haven't added mana with
 # this ability this turn").
 # Your own turn comes around every time ("during each of your turns", "each
-# player's turn"), and you do tap things for mana ("if you tap a permanent for
-# mana").
+# player's turn"), you do tap things for mana ("if you tap a permanent for
+# mana"), and what you reveal is up to you (Signal the Clans).
 _NEEDS = (
     r"((?:if|as long as|during)"
-    r"(?! (?:able|you do|you don't|you tap|a player does|no one does)\b"
+    r"(?! (?:able|you (?:do|don't|tap|reveal)|(?:a player|no one) does)\b"
     r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
     # Hotshot Investigators' "if you controlled it".
     r"| you control(?:led)? (?:it|them),"
@@ -76,7 +76,12 @@ _CONDITION_LAST = re.compile(
 )
 
 
-_ALWAYS_SO = re.compile(r"\bduring your main phase$", re.I)
+_ALWAYS_SO = re.compile(
+    r"\bduring your main phase$"
+    # Goblin Welder's targets, with no opponent to take one away.
+    r"|\bstill legal as\b",
+    re.I,
+)
 
 
 class Stage(NamedTuple):
@@ -145,7 +150,7 @@ def condition(words: str) -> str:
         Such as "if you control three or more artifacts".
     """
     found = _CONDITION.search(words) or _CONDITION_LAST.search(words)
-    # That's when the sims cast everything (Emergency Powers).
+    # The sims cast everything in your main phase (Emergency Powers).
     if found and _ALWAYS_SO.search(found[1]):
         return ""
     return found[1][0].lower() + found[1][1:] if found else ""

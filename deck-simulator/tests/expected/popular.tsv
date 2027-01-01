@@ -2214,7 +2214,7 @@ Twisted Landscape	land tapped fetch			BRG
 Twitching Doll	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		
 Two-Headed Hellkite	engine	costs 6, played as a 3-mana card that draws an extra card every turn			combat
 Tyrite Sanctum	land			C
-Ugin's Labyrinth	land	land that makes 2 or more mana, played as 1 mana		C
+Ugin's Labyrinth	land	land that makes 2 or more mana, but only if a card is exiled with this land, played as 1 mana		C
 Umara Wizard // Umara Skyfalls	land tapped			U
 Umbral Expanse	land tapped			WB
 Uncharted Haven	land tapped			WUBRG
@@ -2250,10 +2250,10 @@ Uro, Titan of Nature's Wrath	value	plays extra lands, which the sims don't, and 
 Urza's Cave	land	land that finds another land for mana, played as a land that doesn't fetch		WUBRG
 Urza's Factory	land			C
 Urza's Incubator	spell	makes spells cheaper, played as a plain spell		
-Urza's Mine	land	land that makes 2 or more mana, played as 1 mana		C
-Urza's Power Plant	land	land that makes 2 or more mana, played as 1 mana		C
+Urza's Mine	land	land that makes 2 or more mana, but only if you control an Urza's Power-Plant and an Urza's Tower, played as 1 mana		C
+Urza's Power Plant	land	land that makes 2 or more mana, but only if you control an Urza's Mine and an Urza's Tower, played as 1 mana		C
 Urza's Saga	land	can get cards into play for free, which the sims don't play, played as a plain land		C
-Urza's Tower	land	land that makes 2 or more mana, played as 1 mana		C
+Urza's Tower	land	land that makes 2 or more mana, but only if you control an Urza's Mine and an Urza's Power-Plant, played as 1 mana		C
 Urza's Workshop	land	land that makes more mana as the game goes on, but only if you control three or more artifacts, played as 1 mana		C
 Urza, Lord High Artificer	spell	makes mana in a way the sims don't play, played as a plain spell	commander	
 Uthros Research Craft	spell	draws cards, but only with 3 or more charge counters, which the sims don't play, played as a plain spell		

@@ -258,6 +258,28 @@ NOTE_CASES = [
         "can get cards into play for free, and throws away your hand to draw "
         "a new one, which the sims don't play",
     ),
+    # When you find one, said before what you look through.
+    (
+        "Star Charter",
+        "Creature \u2014 Bat Cleric",
+        4,
+        "Flying\nAt the beginning of your end step, if you gained or lost life "
+        "this turn, look at the top four cards of your library. You may reveal "
+        "a creature card with power 3 or less from among them and put it into "
+        "your hand. Put the rest on the bottom of your library in a random "
+        "order.",
+        "may find you a creature card with power 3 or less, but only if you "
+        "gained or lost life this turn, which the sims don't play",
+    ),
+    # The condition is only for its other line.
+    (
+        "Survival Cache",
+        "Sorcery",
+        3,
+        "You gain 2 life. Then if you have more life than an opponent, draw a "
+        "card.\nRebound",
+        "can be cast again for free, which the sims don't play",
+    ),
     # Lands that do more than make a mana.
     (
         "Field of Ruin",
@@ -3140,7 +3162,8 @@ NOTE_CASES = [
         "Land",
         0,
         "{T}: Add {C}. If you control an Urza's Tower, add {C}{C} instead.",
-        "land that makes 2 or more mana, played as 1 mana",
+        "land that makes 2 or more mana, but only if you control an Urza's "
+        "Tower, played as 1 mana",
     ),
     (
         "Omenreader",
