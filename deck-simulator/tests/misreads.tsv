@@ -794,6 +794,7 @@ Knowledge Seeker	mentions card draw	It draws only once it dies or leaves play, a
 Knowledge Vault	mentions exiling cards you may play	It saves cards up, and you get them only by giving up your hand.
 Kobayashi Maru Scenario	mentions card draw	The draw is one of its choices, and it's played for the others.
 Kogla and Yidaro	mentions card draw	Discarding it to draw is cycling: one card for one card.
+Korlash, Heir to Blackblade	tagged: ramp	Its lands take a second Korlash to discard, and a deck has only one (cardtext.without_unreachable).
 Krang, the All-Powerful	mentions card draw	It watches for cards drawn; it doesn't draw any.
 Krenko's Buzzcrusher	mentions a land put into play	The land goes to the owner of what you removed, not to you.
 Krovikan Fetish	mentions card draw	Its one card only replaces itself; it's played for the rest of what it does.

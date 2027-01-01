@@ -9,7 +9,7 @@ ones that look wrong:
     python tests/misreads.py --update     # save the list as it is now
     python tests/misreads.py --download   # fetch the cards and tags again
 
-A card looks wrong in one of four ways:
+A card looks wrong in one of five ways:
 
     Its own text. A plain spell with no note, whose text has words for
     something the sims count (explain.LOOKS_LIKE): "draw", "into your hand",
@@ -32,6 +32,12 @@ A card looks wrong in one of four ways:
     them counts its mana or its draw, or says it gets cards back, one is
     likely wrong: Jaheira, Friend of the Forest was a mana rock in a deck,
     while the commander's rules knew that only your tokens make the mana.
+
+    Where it is. A commander waits in the command zone, never in your hand or
+    graveyard, and it is "your commander". If a line that works only from
+    somewhere else changes what's said of it, or its note waits for your
+    commander, the line was read as if the card were one of the 99: Ith, High
+    Arcanist was said to be castable with suspend, which takes a card in hand.
 
 misreads.tsv lists every card found so far, and why the sorter is right about
 each one that has been read. The rest say nothing there yet. So a new set's
@@ -100,6 +106,22 @@ NEEDS_NOTE = {
 DRAWS_ON = ("engine", "value")
 TAGS = (ANY_DRAW, *DRAWS_AGAIN, *(t for t in NEEDS_NOTE if t != DRAWS_AGAIN[0]))
 
+# A line that works only from your hand or your graveyard: one that says so of
+# its own card, and a keyword that does (rules 702) even without its reminder
+# text. "Commander ninjutsu" is the one made for the command zone.
+WORKS_ELSEWHERE = re.compile(
+    r"\b(?:cast|exile|play|put|return|reveal) this card\b[^.]*\bfrom your "
+    r"(?:hand|graveyard)\b"
+    r"|\bdiscard (?:this card|another card named)\b"
+    r"|\bthis card is in your (?:hand|graveyard|opening hand)\b"
+    r"|\bif you cast (?:it|this card) from your hand\b"
+    r"|^(?:\w+ )*(?:cycling|landcycling)\b"
+    r"|^(?:bloodrush|channel|disturb|embalm|encore|escape|eternalize|foretell"
+    r"|forecast|madness|mayhem|miracle|ninjutsu|plot|reinforce|scavenge|suspend"
+    r"|transmute|unearth|warp)(?: \d+)?(?: \{| ?\u2014)",
+    re.I,
+)
+
 # {tag: the names of the cards that have it}.
 Tags = dict[str, set[str]]
 # {card: (what looks wrong, why it's right)}.
@@ -150,6 +172,7 @@ def looks_wrong(card: scryfall.Card, tags: Tags | None = None) -> str:
         found = unsaid(card, kind)
     if commanders.can_command(card):
         found += two_readings(card, kind, silent)
+        found += out_of_place(card)
     if tags:
         has = {tag for tag, names in tags.items() if card["name"] in names}
         found += against_tags(kind, silent, has)
@@ -214,6 +237,52 @@ def two_readings(card: scryfall.Card, kind: str, silent: bool) -> list[str]:
         for gets in (free_cards.CARDS_TO_HAND, free_cards.CARDS_BACK)
     ):
         found.append("gets cards back, which only its commander note says")
+    return found
+
+
+def _said(card: scryfall.Card, without: str = "") -> set[str]:
+    """Returns what's said of a commander, read without a line of its text."""
+
+    def kept(text: str) -> str:
+        return "\n".join(line for line in text.split("\n") if line != without)
+
+    read = card | {
+        "oracle_text": kept(card["oracle_text"]),
+        "faces": [
+            face | {"oracle_text": kept(face["oracle_text"])}
+            for face in card.get("faces") or []
+        ],
+    }
+    return {
+        note.text
+        for note in abilities.card_ability(read, None)[1]
+        # That a line doesn't work from there is right to say.
+        if "from the command zone" not in note.text
+    }
+
+
+def out_of_place(card: scryfall.Card) -> list[str]:
+    """Names a commander's lines that count, though it's never where they work.
+
+    Args:
+        card: A card that can be a commander.
+    """
+    now = _said(card)
+    own_name = re.compile(
+        "|".join(
+            re.escape(name)
+            for side in card["name"].split(" // ")
+            for name in (side, side.split(",")[0])
+        )
+    )
+    found = [
+        f"counts as a commander: {line.split(' (')[0][:60]}"
+        for line in card["oracle_text"].split("\n")
+        if WORKS_ELSEWHERE.search(own_name.sub("this card", line))
+        and now - _said(card, line)
+    ]
+    if re.search(r"depends on [^)]*\byour commander\b", "; ".join(now)):
+        found.append("waits for your commander, which it is")
     return found
 
 

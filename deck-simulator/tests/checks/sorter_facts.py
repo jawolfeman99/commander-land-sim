@@ -11,8 +11,10 @@ import json
 import os
 import re
 import tempfile
+from unittest import mock
 
 from modules import (
+    abilities,
     cardsort,
     cardtext,
     classify,
@@ -278,6 +280,20 @@ UNSAID_CASES = [
 ]
 
 
+# Lines that count for a card in your hand or graveyard, or for another card's
+# commander. Each looks out of place in a commander's text unless the rules for
+# one (abilities._once_cast) leave it out.
+PLACE_CASES = [
+    # White Tiger, Amulet Keeper's card comes from the graveyard.
+    "{3}{G}, Exile this card from your graveyard: You may put a land card from "
+    "your hand onto the battlefield.",
+    # Ith, High Arcanist's suspend has no reminder text.
+    "Suspend 4\u2014{W}",
+    # Nakia, Wakandan Operative.
+    "Whenever your commander enters, you become the monarch.",
+]
+
+
 # The rule a reason goes by: "(mana_sinks.sink)".
 RULE_NAMED = re.compile(r"\((\w+)\.(\w+)\)")
 
@@ -326,6 +342,15 @@ def check_misreads() -> int:
         found = misreads.unsaid(card, "spell")
         if bool(found) != expected:
             results.fail(f"{text!r}: {found}")
+    for text in PLACE_CASES:
+        card = support.made_up_card("Leader", LEGEND, 3, text)
+        # One with no cost at all can only be suspended.
+        card["mana_cost"] = "{3}"
+        found = misreads.out_of_place(card)
+        with mock.patch.object(abilities, "_once_cast", lambda card: card):
+            misread = misreads.out_of_place(card)
+        if found or not misread:
+            results.fail(f"{text!r}: {found}, and misread {misread}")
     rules = {
         rule for _, why in listed.values() for rule in RULE_NAMED.findall(why)
     }
@@ -339,6 +364,7 @@ def check_misreads() -> int:
         + len(MISREAD_CASES)
         + len(READING_CASES)
         + len(UNSAID_CASES)
+        + len(PLACE_CASES)
         + len(rules)
     )
 
