@@ -389,12 +389,8 @@ def _is_one(card: scryfall.Card, need: Need) -> bool:
         "toughness": str(card.get("toughness")),
     }
     keywords = " ".join(card.get("keywords") or []).lower()
-    # A card with a prepared spell on it, as an Adventure's type line says.
-    also = " prepared" if card.get("layout") == "prepare" else ""
     return _within(need.limit, sizes, keywords) and any(
-        card_types.is_type(
-            need.types, face["type_line"] + also, card.get("colors") or []
-        )
+        card_types.fits(need.types, card, face)
         for face in card.get("faces") or [card]
         # You play a land; you don't cast it.
         if need.how != "cast" or "Land" not in face["type_line"]

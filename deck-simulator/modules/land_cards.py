@@ -228,11 +228,7 @@ def _few_of_type(card: Card, deck: cardtext.DeckCards) -> str:
         quantity
         for other, quantity in deck.cards
         if other is not card
-        and card_types.is_type(
-            needs[3],
-            cardtext.front_face(other)["type_line"],
-            other.get("colors") or [],
-        )
+        and card_types.fits(needs[3], other, cardtext.front_face(other))
     )
     seen = SEEN["in hand" if needs[1] else "in play"]
     without = math.comb(deck.size - has, seen)
@@ -429,11 +425,7 @@ def _castable(casts: str, spells: list[tuple[Card, int]]) -> int:
         return sum(
             quantity
             for card, quantity in spells
-            if card_types.is_type(
-                types,
-                cardtext.front_face(card)["type_line"],
-                card.get("colors") or [],
-            )
+            if card_types.fits(types, card, cardtext.front_face(card))
         )
 
     if _CHOSEN not in casts:

@@ -227,10 +227,8 @@ def own_mana(card: scryfall.Card) -> scryfall.Card:
     """
 
     def kept(gives: re.Match[str]) -> str:
-        itself = not gives["other"] and card_types.is_type(
-            gives["types"],
-            cardtext.front_face(card)["type_line"],
-            card.get("colors") or [],
+        itself = not gives["other"] and card_types.fits(
+            gives["types"], card, cardtext.front_face(card)
         )
         return gives[0] if itself else ""
 
@@ -441,11 +439,7 @@ _BONUS = re.compile(
 def _plays(deck: cardtext.DeckCards, wanted: str, named: bool) -> bool:
     """Tells whether a deck has a card of this name, or of this type."""
     return any(
-        wanted == card["name"]
-        if named
-        else card_types.is_type(
-            wanted, card["type_line"], card.get("colors") or []
-        )
+        wanted == card["name"] if named else card_types.fits(wanted, card, card)
         for card, _ in deck.cards
     )
 
