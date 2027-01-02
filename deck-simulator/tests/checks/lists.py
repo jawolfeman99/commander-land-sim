@@ -359,6 +359,7 @@ def timed_paste(bursts: list[tuple[float, str]]) -> tuple[list[str], int]:
                 enter_pause=0.2,
                 min_lines=5,
                 quiet=0.5,
+                settle=0.2,
             )
         )
         writer.join()
@@ -369,9 +370,9 @@ def check_paste_enter() -> int:
     """Checks that a terminal paste ends at the Enter after it.
 
     A paste is one burst of lines (a blank line before the commander
-    included). A paste with no newline at its end holds its last line back
-    until Enter sends it, after a pause: that line is read, and nothing
-    after. Slow typing isn't a paste.
+    included), which a busy computer can hold up partway. A paste with no
+    newline at its end holds its last line back until Enter sends it, after a
+    pause: that line is read, and nothing after. Slow typing isn't a paste.
     """
     cards = "".join(f"1 Card {n}\n" for n in range(6)) + "\n"
     lines = cards.splitlines(keepends=True)
@@ -392,6 +393,11 @@ def check_paste_enter() -> int:
             "a slow Enter: a reminder, then the commander",
             timed_paste([(0, cards), (0.8, "1 Commander\n"), late])
             == ([*lines, "1 Commander\n"], 1),
+        ),
+        (
+            "a paste that stalls twice is read to its end",
+            timed_paste([(0, cards), (0.3, cards), (0.3, cards), (0.3, "\n")])
+            == ([*lines * 3, "\n"], 0),
         ),
         (
             "slow typing isn't a paste",

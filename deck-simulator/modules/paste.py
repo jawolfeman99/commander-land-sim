@@ -23,6 +23,10 @@ PASTE_END = 2
 # card, if the paste didn't end with a newline, or an empty one) after a
 # pause, and that ends the list. A pause this long, in seconds, is an Enter:
 ENTER_PAUSE = 0.3
+# A busy computer can also hold a paste up for that long in the middle. So a
+# line after a pause only ends the list if nothing more comes for this many
+# seconds.
+ENTER_SETTLE = 1.0
 # Lines with text that must come in a burst before it counts as a paste.
 # Someone typing a list by hand pauses at every line, so for them only two
 # empty lines (or Ctrl+Z, Ctrl+D) end it.
@@ -73,6 +77,7 @@ def until_enter(
     enter_pause: float = ENTER_PAUSE,
     min_lines: int = PASTE_MIN_LINES,
     quiet: float = PASTE_HINT,
+    settle: float = ENTER_SETTLE,
 ) -> Iterator[str]:
     """Yields a terminal's lines until the Enter pressed after a paste.
 
@@ -80,8 +85,8 @@ def until_enter(
     on Windows) and notes when each comes. Once min_lines lines with text
     have come each within enter_pause of the last (a paste), a line that
     comes after a longer pause is the Enter: it's yielded, and that's the
-    end. The thread is left waiting on the stream, which nothing reads
-    afterwards.
+    end, unless more lines follow it at once (the paste had only stalled). The
+    thread is left waiting on the stream, which nothing reads afterwards.
 
     Args:
         stream: A terminal's input, such as sys.stdin.
@@ -89,6 +94,7 @@ def until_enter(
         enter_pause: A pause at least this long before a line is an Enter.
         min_lines: Lines with text, in a burst, that make a paste.
         quiet: Seconds after a paste before hint is called.
+        settle: Seconds with nothing more that make that line the Enter.
     """
     lines: queue.Queue[tuple[str, float] | None] = queue.Queue()
 
@@ -104,12 +110,18 @@ def until_enter(
     threading.Thread(target=pass_on, daemon=True).start()
     last = time.monotonic()
     burst = 0
-    hinted = False
+    hinted = entered = False
     while True:
-        waiting = burst >= min_lines and not hinted
+        wait = None
+        if entered:
+            wait = settle
+        elif burst >= min_lines and not hinted:
+            wait = quiet
         try:
-            item = lines.get(timeout=quiet if waiting else None)
+            item = lines.get(timeout=wait)
         except queue.Empty:
+            if entered:
+                return
             hinted = True
             if hint:
                 hint()
@@ -118,12 +130,10 @@ def until_enter(
             return
         line, when = item
         pause, last = when - last, when
-        if burst >= min_lines and pause >= enter_pause:
-            yield line
-            return
+        entered = burst >= min_lines and pause >= enter_pause
         if pause < enter_pause:
             burst += bool(line.strip())
-        else:
+        elif not entered:
             burst = 0
         yield line
 
