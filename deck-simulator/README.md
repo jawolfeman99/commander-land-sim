@@ -1,9 +1,14 @@
 # Deck simulator
 
-Checks your own Commander deck with every sim in this project. It reads your decklist, looks up each card on
-Scryfall, sorts the cards into the kinds the sims know (lands, ramp, draw, other spells) and plays your deck through
-each video's sim, answering each video's question for your deck. The episode folders it uses are in the project
-folder above this one, unchanged except for a few options this simulator turns on (the videos' numbers don't move).
+Wondering if your Commander deck has enough lands, or why it keeps running out of cards? This plays your deck
+thousands of times and tells you: what works, what doesn't, and which cards to swap.
+
+You give it your decklist. It looks up each card on Scryfall, plays practice games with no opponent ("goldfishing"), and
+opens a report in your browser. It plays them with the sims (short for simulators: programs that play pretend games)
+from our videos, which are in the project folder above this one.
+
+New here? Start with the three steps below. To see how the program is built, read `TECHNICAL_DESIGN.docx`: you don't need
+to know how to code.
 
 ## Quick start: check your deck in five minutes
 
@@ -57,17 +62,21 @@ any.)
 
 ## What it does
 
-It looks up every card on Scryfall (then keeps them for 30 days, so a reworded card catches up), sorts them into lands,
-ramp, draw and other spells, and plays your whole deck: first next to a benchmark deck (36 lands, 8 ramp, 10 draw, your
-commander, same shuffles), then with 3 fewer to 3 more lands (and every count up to the benchmark deck's, if yours is
-further off), then with every one-card swap it knows (cut a land, your priciest spell or your most common cost for a
-land, a rock, a draw-two or a draw engine, or in a green deck a mana creature or land ramp) to find the one that spends
-the most mana by turn 8, like "cut a land for a draw engine: +0.3". It also plays about 50 to 70 small plans of up to 4
-card changes (2 lands for draw spells, 2 mana rocks for bigger spells, 2 tapped lands for untapped ones, and so on,
-alone or two together) and keeps the one that brings your deck's five vital signs closest to healthy. Next it swaps four
-cards three ways (bigger spells, cheaper spells, more lands) to show what each gains and gives up, and adds four spells
-of each mana cost in turn, in place of four others, to see which cost your deck would gain from most. Then it runs the list
-through every sim in the project folder above this one, each asking the question from its video.
+It looks up every card on Scryfall (then keeps them for 30 days, so a reworded card catches up) and sorts them into lands,
+ramp (cards that give you extra mana), card draw and other spells. Then it plays your whole deck in six ways:
+
+1. **Next to a benchmark deck:** a typical deck (36 lands, 8 ramp, 10 draw) with your commander and the same shuffles.
+2. **With more or fewer lands:** 3 fewer to 3 more, and every count up to the benchmark deck's if yours is further off.
+3. **With every one-card swap it knows:** cut a land, your priciest spell or your most common cost for a land, a rock, a
+   draw-two or a draw engine (or in a green deck a mana creature or land ramp). It finds the one that spends the most
+   mana by turn 8, like "cut a land for a draw engine: +0.3".
+4. **With 50 to 70 small plans** of up to 4 card changes: 2 lands for draw spells, 2 mana rocks for bigger spells, 2
+   tapped lands for untapped ones, and so on, alone or two together. It keeps the one that brings your deck's five vital
+   signs closest to healthy.
+5. **With four cards swapped** for bigger spells, cheaper spells or more lands, to show what each gains and gives up.
+6. **With four more spells of each mana cost** in turn, to see which cost your deck would gain from most.
+
+Last, it runs your deck through the videos' sims, each asking the question from its video.
 
 Each check's results go in a folder of their own, in `results/` for decks from the `decks` folder, links and pastes, or
 next to a file you name. It's named after the deck, then the date and time: `Captain_Benjamin_Sisko__2026_12_21_2204`.
