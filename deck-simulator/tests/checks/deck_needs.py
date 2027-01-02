@@ -683,6 +683,26 @@ GUESS_CASES = [
         "Whenever an opponent draws a card, draw a card.",
         "combat and your opponents",
     ),
+    # What they do comes first (Cmdr. Troi, Outgoing Empath).
+    (
+        "{T}: Target opponent whose turn it is may cast a spell from their "
+        "hand without paying its mana cost. If they do, you copy that spell. "
+        "If they don't, you draw a card.",
+        "an opponent's choice",
+    ),
+    # Shelob, Dread Weaver has to have taken one.
+    (
+        "{2}{B}, Put a creature card exiled with this creature into its "
+        "owner's graveyard: Put two +1/+1 counters on this creature. Draw a "
+        "card.",
+        "your opponents",
+    ),
+    # Struggle for Project Purity.
+    (
+        "At the beginning of your upkeep, each opponent draws a card. You "
+        "draw a card for each card drawn this way.",
+        "your opponents",
+    ),
     # There's no opponent's graveyard to take it from (Negative Zone Portal).
     (
         "{2}, {T}: Exile target card from an opponent's graveyard. If it's a "

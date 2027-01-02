@@ -222,6 +222,9 @@ _UNSEEN = {
         # "If you control the artifact with the greatest mana value" (Padeem):
         # of all artifacts, theirs too.
         r"|\bwith the greatest\b"
+        # Shelob, Dread Weaver uses up what she took: "Put a creature card
+        # exiled with this into its owner's graveyard: Draw a card."
+        r"|\binto its owner's graveyard$"
     ),
     # Keranos, God of Storms draws again only for a land.
     "which card you reveal": re.compile(
@@ -280,16 +283,22 @@ _DEPENDS_ON = re.compile(
     r"|\b(?:opponent|player) (may have you) draw\b"
     # "Target opponent may sacrifice two permanents. If they don't, you draw
     # two cards" (Rakdos, Patron of Chaos), "each opponent faces a villainous
-    # choice \u2014 That player discards a card, or you draw a card".
-    r"|\bopponent (may) [^.\n]*\. if (?:they|that player|a player) do"
+    # choice \u2014 That player discards a card, or you draw a card". Cmdr.
+    # Troi, Outgoing Empath says first what happens if they do.
+    r"|\bopponent (?:whose turn it is )?(may) [^\n]*?"
+    r"\. if (?:they|that player|a player) do"
     r"(?:es)?(?:n't)?,[^.\n]*\byou (?:may )?draw\b"
     r"|\bfaces (a villainous choice)\b[^.\n]*\byou draw\b"
     # What "it" is, an opponent has: "Exile target card from an opponent's
     # graveyard. If it's a creature card, draw a card" (Negative Zone Portal).
     r"|\b(opponent's [^.\n]*)\. if it's [^,.\n]*, (?:you )?(?:may )?draw\b"
+    # "Each opponent draws a card. You draw a card for each card drawn this
+    # way" (Struggle for Project Purity).
+    r"|\b(opponent draws) [^.\n]*\. you draw [^.\n]*\bthis way\b"
     # "{2}, Sacrifice another creature: Draw a card."
     # "Remove two counters from this creature: Draw a card."
-    r"|^([^:\n]*\b(?:sacrifice|remove)\b[^:\n]*):"
+    # "Put a card an opponent owns from exile into that player's graveyard:"
+    r"|^([^:\n]*\b(?:sacrifice|remove|put)\b[^:\n]*):"
 )
 
 
