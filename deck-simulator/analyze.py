@@ -91,8 +91,17 @@ from modules import (
 
 
 def main() -> None:
-    """Checks every deck asked for, one after another."""
+    """Does what the command line asks; Ctrl+C stops it without an error."""
     console.utf8_output()
+    try:
+        run()
+    except KeyboardInterrupt:
+        console.clear_progress()
+        sys.exit("Stopped. A deck that was being checked has no report.")
+
+
+def run() -> None:
+    """Checks every deck asked for, one after another."""
     args = options.read(__doc__)
     if args.explain:
         explain_cards(args.explain, args.offline)

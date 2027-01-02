@@ -123,6 +123,8 @@ By default each question plays {{games}} games in {{batches}} batches, spread ov
 
 Questions don’t know about batches. Each is handed a stand-in for the engine (`sim_run.Plays`) that plays one batch and records the results. The question is then asked again with the recorded results, which plays nothing and takes no time. **The one rule this brings:** a question must play the same games whatever it finds along the way. It can’t stop early at the first good answer.
 
+The batches run in worker processes that share nothing: each gets its own copy of the deck and its own seed, and none has a time limit. So a slow or busy computer gives the same answers, only later. The main program alone hands out batches and collects results, so there’s no lock to wait on. Ctrl+C ends the workers at once, they end by themselves if the program is closed, and a computer without the memory to start them plays everything in one process.
+
 ### Fair comparisons
 
 When your deck is compared with a changed one, both play the same shuffles. So a difference comes from the change, not from luck. A difference in mana only becomes advice if it beats both its margin of error and half a mana.
@@ -249,6 +251,7 @@ A results folder holds everything, so someone can send you theirs and you can lo
 | Test | What it catches |
 |------------------------|----------------------------------------------------------------------|
 | `check.py` | Checks everything from list reading to charts, on {{test decks}} test decks and {{popular cards}} popular cards that were each checked by hand |
+| `check.py stopping` | Worker processes that outlive the check, or don’t stop when asked |
 | `engines.py` | Any change to the videos’ published numbers |
 | `fuzz.py` | Junk decklists that crash or hang the readers |
 | `made_up_decks.py` | Reports that contradict themselves |

@@ -119,6 +119,9 @@ batch and records the results, then the question is asked again with the recorde
 and once per batch for the 95% margin of error (`batch_math.py`). `--batches 1` is the single seed-1 run the videos
 made.
 
+Ctrl+C ends those processes at once (`_worker_pool`), and they end by themselves if the program is closed or killed
+(`_follow_main`). A computer that can't start any plays every batch in the one process.
+
 That's why **a question must make the same calls whatever their results are.** The plan can't stop at the first good
 one: it plays them all and picks at the end.
 

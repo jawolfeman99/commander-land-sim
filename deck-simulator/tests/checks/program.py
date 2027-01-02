@@ -7,20 +7,24 @@ say what's wrong when something is.
 import contextlib
 import dataclasses
 import io
+import multiprocessing
 import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
+import time
 import types
 import urllib.request
 import webbrowser
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from typing import Any
 from unittest import mock
 
 import analyze
+import modules
 from modules import (
     abilities,
     browser,
@@ -447,3 +451,99 @@ def check_same_everywhere() -> int:
             sys.modules["landsim"] = saved
     checks.append(("a different module of the name refused", refused))
     return support.tally("same everywhere", checks)
+
+
+# Where _tick writes, in the workers too: they get the main program's settings.
+TICKS = "CHECK_STOPPING_TICKS"
+TICKS_A_BATCH = 20
+
+
+def _tick(job: run_sims.Job) -> run_sims.Outcome:
+    """Stands in for playing a batch: marks a file every 0.1 seconds."""
+    del job
+    for _ in range(TICKS_A_BATCH):
+        with open(os.environ[TICKS], "a", encoding="utf-8") as ticks:
+            ticks.write(".")
+        time.sleep(0.1)
+    return []
+
+
+def _ticks_on(path: str) -> bool:
+    """Says whether a batch is still being played, a moment from now."""
+    time.sleep(0.5)
+    before = os.path.getsize(path)
+    time.sleep(1)
+    return os.path.getsize(path) > before
+
+
+def play_until(stop: Callable[[int, int], object]) -> None:
+    """Plays 10 batches that only tick, in two workers."""
+    with mock.patch.object(run_sims, "_play_batch", _tick):
+        run_sims.run_all(
+            support.deck_profile(), 1000, ["landsim"], workers=2, progress=stop
+        )
+
+
+def close_while_playing() -> None:
+    """Ends this program as closing its window does, after one batch."""
+    play_until(lambda played, total: os._exit(0))
+
+
+def _interrupt(played: int, total: int) -> None:
+    """Stands in for Ctrl+C after the first batch."""
+    raise KeyboardInterrupt
+
+
+def check_stopping() -> int:
+    """Checks stopping a check stops its worker processes, and starting none.
+
+    Ctrl+C used to wait for every batch, and a closed window left the workers
+    there for good. A computer that can't start any plays in one process.
+    """
+    checks = []
+    with tempfile.TemporaryDirectory() as folder:
+        ticks = os.path.join(folder, "ticks")
+        with mock.patch.dict(os.environ, {TICKS: ticks}):
+            with contextlib.suppress(KeyboardInterrupt):
+                play_until(_interrupt)
+            checks += [
+                ("Ctrl+C: the workers stop", not _ticks_on(ticks)),
+                (
+                    "Ctrl+C: before they've played the rest",
+                    os.path.getsize(ticks) < 5 * TICKS_A_BATCH,
+                ),
+                ("Ctrl+C: none left", not multiprocessing.active_children()),
+            ]
+            subprocess.run(  # noqa: S603 (this Python, this file)
+                [
+                    sys.executable,
+                    "-c",
+                    f"import {__name__} as it; it.close_while_playing()",
+                ],
+                cwd=modules.SIM_ROOT,
+                check=True,
+            )
+            checks.append(
+                ("a closed window: the workers end", not _ticks_on(ticks))
+            )
+
+    def no_memory(*_: Any) -> None:
+        """Stands in for Windows refusing to start another process."""
+        raise OSError("The paging file is too small")
+
+    def play(workers: int) -> Any:
+        """Returns landsim's row, played in this many processes."""
+        deck = support.deck_profile()
+        return run_sims.run_all(deck, 60, ["landsim"], 2, workers)
+
+    alone = play(1)
+    with mock.patch.object(multiprocessing.Process, "start", no_memory):
+        checks.append(("no worker starts: played here", play(2) == alone))
+    with mock.patch.object(analyze, "run", side_effect=KeyboardInterrupt):
+        try:
+            analyze.main()
+            said = ""
+        except SystemExit as error:
+            said = str(error.code)
+    checks.append(("Ctrl+C: it says so, with no error", "Stopped" in said))
+    return support.tally("stopping", checks)

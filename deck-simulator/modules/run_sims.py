@@ -21,7 +21,12 @@ Typical use:
 
 import concurrent.futures
 import concurrent.futures.process
+import contextlib
 import dataclasses
+import multiprocessing
+import os
+import signal
+import threading
 import traceback
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any, NamedTuple
@@ -47,6 +52,9 @@ SURE = 0.1
 SURE_SHARE = 40
 SURE_MIN_BATCH = 100
 SURE_ROUND = (2, 8)
+# The most processes Windows lets a program wait on at once, which is the most
+# ProcessPoolExecutor takes there.
+MOST_WORKERS = 61
 # A batch to play: (folder, deck, games, the batch's games, its seed or None
 # for the single run).
 Job = tuple[str, classify.Profile, int, int, int | None]
@@ -381,6 +389,57 @@ def _outcome(played: Played) -> Outcome:
         return STOPPED
 
 
+def _follow_main() -> None:
+    """Has a worker process end when the main program does.
+
+    Ctrl+C reaches every process in the window. Only the main program should
+    act on it: it stops the workers itself (_worker_pool). If it's closed or
+    killed there's no time for that, and workers left alone would wait for
+    batches, and hold their memory, until the computer restarts.
+    """
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    main = multiprocessing.parent_process()
+    if main:
+
+        def end_with_it() -> None:
+            main.join()
+            os._exit(1)
+
+        threading.Thread(target=end_with_it, daemon=True).start()
+
+
+@contextlib.contextmanager
+def _worker_pool(
+    workers: int | None,
+) -> Iterator[concurrent.futures.Executor]:
+    """Starts processes to play in, and ends them at once if it's stopped.
+
+    The pool alone would play every batch it was given first, which can take
+    minutes after Ctrl+C.
+    """
+    others = multiprocessing.active_children()
+    with concurrent.futures.ProcessPoolExecutor(
+        workers and min(workers, MOST_WORKERS), initializer=_follow_main
+    ) as pool:
+        try:
+            yield pool
+        except BaseException:
+            for process in multiprocessing.active_children():
+                if process not in others:
+                    process.terminate()
+            raise
+
+
+def _play_here(
+    schedule: _Schedule, pending: list[Job]
+) -> Iterator[sim_rows.Row]:
+    """Plays the batches one after another in this process."""
+    while pending:
+        job = pending.pop(0)
+        pending += schedule.take(job, _play_batch(job))
+        yield from schedule.rows()
+
+
 def _play_all(
     schedule: _Schedule, workers: int | None
 ) -> Iterator[sim_rows.Row]:
@@ -388,6 +447,8 @@ def _play_all(
 
     If the computer stops one of the processes, none of them can go on: the
     sims already done keep their answers, and the others' rows say why not.
+    If it can't start them at all (it's out of memory), the batches are
+    played in this process.
 
     Args:
         schedule: Hands out the batches and takes their results.
@@ -399,22 +460,27 @@ def _play_all(
     """
     pending = schedule.first_jobs()
     if workers == 1 or len(pending) <= 1:
-        while pending:
-            job = pending.pop(0)
-            pending += schedule.take(job, _play_batch(job))
-            yield from schedule.rows()
+        yield from _play_here(schedule, pending)
     else:
-        with concurrent.futures.ProcessPoolExecutor(workers) as pool:
-            running = {_start(pool, job): job for job in pending}
-            while running:
-                done, _ = concurrent.futures.wait(
-                    running, return_when=concurrent.futures.FIRST_COMPLETED
-                )
-                for future in done:
-                    played = running.pop(future)
-                    for job in schedule.take(played, _outcome(future)):
-                        running[_start(pool, job)] = job
-                yield from schedule.rows()
+        started = False
+        try:
+            with _worker_pool(workers) as pool:
+                running = {_start(pool, job): job for job in pending}
+                started = True
+                while running:
+                    done, _ = concurrent.futures.wait(
+                        running, return_when=concurrent.futures.FIRST_COMPLETED
+                    )
+                    for future in done:
+                        played = running.pop(future)
+                        for job in schedule.take(played, _outcome(future)):
+                            running[_start(pool, job)] = job
+                    yield from schedule.rows()
+        # Linux without shared memory says NotImplementedError.
+        except (OSError, NotImplementedError):
+            if started:
+                raise
+            yield from _play_here(schedule, pending)
     # The rows of any sims skipped at the end, which no batch leads to.
     yield from schedule.rows()
 

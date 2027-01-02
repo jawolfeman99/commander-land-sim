@@ -79,6 +79,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "partners": sims.check_partners,
     "run": program.check_run,
     "failures": program.check_failure_paths,
+    "stopping": program.check_stopping,
     "rows": sims.check_rows,
     "whole-deck": sims.check_whole_deck,
     "ramp": sims.check_ramp,
