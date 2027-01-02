@@ -36,10 +36,6 @@ Log = Callable[[str], object]
 
 CACHE = os.path.join(modules.CACHE, "card_cache.json")
 API = "https://api.scryfall.com"
-HEADERS = {
-    "Accept": "application/json",
-    "User-Agent": "commander-land-sim/1.0",
-}
 # Tries after a "too many requests" answer; a dropped connection gets
 # CONNECTION_RETRIES, since no internet at all won't come back in seconds.
 RETRIES = 5
@@ -82,7 +78,7 @@ def get_json(url: str, body: object = None) -> Any:
     # so never let one point at a local file or another site.
     if not url.startswith(API + "/"):
         raise ValueError(f"not a Scryfall API address: {url!r}")
-    headers = dict(HEADERS)
+    headers = dict(modules.WEB_HEADERS)
     data = None
     if body is not None:
         data = json.dumps(body).encode()

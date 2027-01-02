@@ -566,6 +566,14 @@ def spare_chance(played: sim_rows.GameStats, turn: int = SPARE_TURN) -> float:
     return played["spare"]["by_turn"][turn - 1]
 
 
+def spare_measure(played: sim_rows.GameStats) -> str:
+    """Names what spare_chance counts: "7 mana to spare on some turn ..."."""
+    return (
+        f"{played['spare']['mana']} mana to spare on some turn by turn "
+        f"{SPARE_TURN}"
+    )
+
+
 def spare_change(
     before: sim_rows.GameStats, after: sim_rows.GameStats
 ) -> tuple[float, str]:
@@ -581,10 +589,7 @@ def spare_change(
     was, now = spare_chance(before), spare_chance(after)
     if abs(now - was) < SPARE_NOTICE:
         return 0.0, ""
-    return now - was, (
-        f"{before['spare']['mana']} mana to spare on some turn by turn "
-        f"{SPARE_TURN} ({was:.0%} to {now:.0%})"
-    )
+    return now - was, f"{spare_measure(before)} ({was:.0%} to {now:.0%})"
 
 
 def _luck(

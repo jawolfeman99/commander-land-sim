@@ -22,6 +22,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+import modules
 from modules import deckfile
 
 ARCHIDEKT = re.compile(
@@ -29,7 +30,6 @@ ARCHIDEKT = re.compile(
     re.IGNORECASE,
 )
 ARCHIDEKT_API = "https://archidekt.com/api/decks/{}/"
-HEADERS = {"User-Agent": "commander-land-sim/1.0", "Accept": "application/json"}
 # Seconds to wait for Archidekt's answer.
 TIMEOUT = 30
 # Sites people share decks from that other programs can't read: how to get
@@ -95,7 +95,7 @@ def fetch(link: str) -> tuple[str, str]:
         raise ValueError(cannot_read(link))
     # Built from the number alone, so the address is always Archidekt's.
     url = ARCHIDEKT_API.format(deck_id)
-    request = urllib.request.Request(url, headers=HEADERS)  # noqa: S310
+    request = urllib.request.Request(url, headers=modules.WEB_HEADERS)  # noqa: S310
     try:
         with urllib.request.urlopen(  # noqa: S310 (fixed https address)
             request, timeout=TIMEOUT

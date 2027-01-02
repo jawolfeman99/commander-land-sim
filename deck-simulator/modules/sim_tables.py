@@ -41,19 +41,20 @@ class Table(NamedTuple):
 
 
 # What a game summary's numbers are called, and how they're written. Decks a
-# land apart are stuck on 2 lands about as often: 2.4% of games, or 1.7%.
+# land apart are stuck on 2 lands about as often: 2.4% of games, or 1.7%. The
+# vital signs have the health check's names, but for the commander's turn, which
+# is an average here.
 STATS: dict[sim_rows.StatKey, tuple[str, str]] = {
     "cmdr_turn": ("Commander cast on turn (average)", ".2f"),
-    # The health check's Fast start, by the same name.
     "idle_t2_t4": (health.sign_for("idle_t2_t4").measure, ".1%"),
-    "stuck_t4": ("Stuck on 2 lands on turn 4", ".1%"),
+    "stuck_t4": (health.sign_for("stuck_t4").measure, ".1%"),
     "missed_t1_t6": ("Land drops missed, turns 1-6", ".2f"),
     "spent_t1_t6": ("Mana spent, turns 1-6", ".1f"),
     "spent_t1_t8": ("Mana spent, turns 1-8", ".1f"),
     "spent_t1_t10": ("Mana spent, turns 1-10", ".1f"),
     "spent_t1_t12": ("Mana spent, turns 1-12", ".1f"),
-    "wasted_t1_t8": ("Mana left unused, turns 1-8", ".1f"),
-    "empty_t8": ("Hand empty by turn 8", ".0%"),
+    "wasted_t1_t8": (health.sign_for("wasted_t1_t8").measure, ".1f"),
+    "empty_t8": (health.sign_for("empty_t8").measure, ".0%"),
     "mulls": ("Mulligans per game", ".2f"),
 }
 
@@ -147,11 +148,9 @@ def signs(
         for seen in compared
     ]
     if all("spare" in deck for deck in played):
-        mana = played[0]["spare"]["mana"]
         lines.append(
             [
-                f"{mana} mana to spare on some turn by turn "
-                f"{health.SPARE_TURN} (higher is better)",
+                f"{health.spare_measure(played[0])} (higher is better)",
                 *(f"{health.spare_chance(deck):.0%}" for deck in played),
             ]
         )

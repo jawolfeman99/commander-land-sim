@@ -36,3 +36,8 @@ DECKS = os.path.join(SIM_ROOT, "decks")
 RESULTS = os.path.join(SIM_ROOT, "results")
 # Card data and the banned list, saved between runs (git ignores it).
 CACHE = os.path.join(SIM_ROOT, "cache")
+# What the simulator tells the sites it reads (scryfall.py, decklinks.py).
+WEB_HEADERS = {
+    "Accept": "application/json",
+    "User-Agent": "commander-land-sim/1.0",
+}
