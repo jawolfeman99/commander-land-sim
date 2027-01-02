@@ -49,9 +49,6 @@ LANDCYCLING = re.compile(
 )
 
 
-ONE_SHOT_TYPES = ("Instant", "Sorcery")
-
-
 # "You don't lose unspent green mana as steps and phases end" (Omnath, Locus of
 # Mana), "If you would lose unspent mana, that mana becomes colorless instead"
 # (Kruphix, God of Horizons). For one turn, it's no more to spend later (The
@@ -97,7 +94,7 @@ _ADDS_AS_MUCH = re.compile(r"\badd (?:an amount of|that much) \{")
 
 def one_shot_mana(text: str, front_type: str) -> str:
     """Names mana the sims can't spend: rituals, Treasure, cost reducers."""
-    if any(word in front_type for word in ONE_SHOT_TYPES):
+    if cardtext.is_instant_or_sorcery(front_type):
         once = _LASTING_MANA.sub("", text)
         if cardtext.mana_made(once) or _ADDS_AS_MUCH.search(once):
             return "makes one-shot mana (a ritual)"

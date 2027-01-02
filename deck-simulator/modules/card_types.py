@@ -14,7 +14,7 @@ Typical use:
 import re
 from collections.abc import Iterable
 
-from modules import scryfall
+from modules import cardtext, scryfall
 
 # The keyword of a card that is every creature type. Its type line doesn't say.
 CHANGELING = "changeling"
@@ -85,7 +85,7 @@ def _is_word(printed: str, type_line: str, colors: list[str]) -> bool:
         return len(colors) > 1 if word == "multicolored" else not colors
     types = type_line.lower().split()
     if word == "permanent":
-        return "instant" not in types and "sorcery" not in types
+        return not cardtext.is_instant_or_sorcery(type_line)
     if word == "historic":
         return bool({"legendary", "artifact", "saga"} & set(types))
     if _is_kind(word, types):

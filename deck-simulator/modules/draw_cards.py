@@ -866,10 +866,8 @@ def sort_draw(
         result: The base result to fill in.
     """
     is_creature = "Creature" in front_type
-    is_permanent = any(
-        card_type in front_type for card_type in cardtext.PERMANENT
-    )
-    is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
+    is_permanent = cardtext.is_permanent(front_type)
+    is_instant_or_sorcery = cardtext.is_instant_or_sorcery(front_type)
     if is_instant_or_sorcery:
         # Only what it always draws: Visions of Beyond draws one, though it's
         # three once a graveyard has twenty cards.

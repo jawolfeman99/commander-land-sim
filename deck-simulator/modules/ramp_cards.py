@@ -259,11 +259,9 @@ def sort_ramp(
     """Sorts a mana rock, mana creature or land ramp; None if it isn't one."""
     is_creature = "Creature" in front_type
     is_artifact = "Artifact" in front_type
-    is_permanent = any(
-        card_type in front_type for card_type in cardtext.PERMANENT
-    )
+    is_permanent = cardtext.is_permanent(front_type)
     taps_for_mana = lasting_mana(text)
-    is_instant_or_sorcery = "Instant" in front_type or "Sorcery" in front_type
+    is_instant_or_sorcery = cardtext.is_instant_or_sorcery(front_type)
 
     # Ramp. Not when it returns your lands as it enters (Khalni Gem: two
     # lands back to your hand pay for its mana); a Borderpost's alternative

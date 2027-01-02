@@ -460,7 +460,7 @@ def _repeats(type_line: str, ability: str) -> bool:
         type_line: The type line of the card, or of its face with the ability.
         ability: The ability, in lowercase.
     """
-    if any(kind in type_line for kind in ("Instant", "Sorcery", "Saga")):
+    if cardtext.is_instant_or_sorcery(type_line) or "Saga" in type_line:
         return False
     if re.search(r"\bwhenever\b|\bat the beginning of\b", ability):
         return True

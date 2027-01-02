@@ -69,7 +69,17 @@ def known(names: Iterable[str], cards: Mapping[str, Card]) -> list[Card]:
     return [cards[name] for name in names if name in cards]
 
 
-PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
+_PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")
+
+
+def is_permanent(type_line: str) -> bool:
+    """Tells whether a card stays in play once you cast it; not a land."""
+    return any(kind in type_line for kind in _PERMANENT)
+
+
+def is_instant_or_sorcery(type_line: str) -> bool:
+    """Tells whether a card does what it does once, and is gone."""
+    return "Instant" in type_line or "Sorcery" in type_line
 
 
 # "{T}: Add ...", also after "Choose a color." (Selvala, Eager Trailblazer).
