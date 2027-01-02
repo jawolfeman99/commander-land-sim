@@ -1,15 +1,20 @@
 """Checks the card data: the cache, release dates, bans and brackets."""
 
 import datetime
+import http.client
+import io
 import json
 import os
 import tempfile
+import time
 import urllib.error
 import urllib.parse
+import urllib.request
 from typing import Any
 from unittest import mock
 
-from modules import deckbuilding, legality, scryfall
+import analyze
+from modules import deckbuilding, decklinks, legality, scryfall
 from tests.checks import support
 
 # Cards as the card cache holds them, for the release date rule: (name,
@@ -345,3 +350,68 @@ def check_broken_saves() -> int:
             save(legality.LISTS, json.dumps(lists))
             checks.append((f"lists from {fetched!r}", refreshed() == due))
     return support.tally("broken saves", checks)
+
+
+class _CutOff(io.BytesIO):
+    """A reply whose connection drops partway."""
+
+    def read(self, size: int | None = -1, /) -> bytes:
+        """Gives what came, as http.client does."""
+        raise http.client.IncompleteRead(b'{"data": [')
+
+
+def check_bad_replies() -> int:
+    """Checks a reply that isn't Scryfall's, or Archidekt's, is explained.
+
+    A Wi-Fi sign-in page answers every address, and a download can stop
+    partway. Saved cards and lists are used if there are any.
+    """
+    replies = {
+        "a sign-in page": io.BytesIO(b"<html>Sign in</html>"),
+        "nothing": io.BytesIO(b""),
+        "a list": io.BytesIO(b"[1, 2]"),
+        "no cards": io.BytesIO(b'{"data": null, "cards": 1}'),
+        "other things": io.BytesIO(b'{"data": [1], "cards": [1]}'),
+        "cut off": _CutOff(),
+    }
+    saved = {"name": "Sol Ring", "fetched_at": "2020-01-01"}
+    checks = []
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        mock.patch.object(scryfall, "CACHE", os.path.join(folder, "cards")),
+        mock.patch.object(legality, "LISTS", os.path.join(folder, "lists")),
+        mock.patch.object(time, "sleep"),
+    ):
+        scryfall.save_cache({"Sol Ring": saved})
+        for what, reply in replies.items():
+
+            def answer(
+                *_: object, reply: io.BytesIO = reply, **__: object
+            ) -> io.BytesIO:
+                """Answers every address with this, however often."""
+                return type(reply)(reply.getvalue())
+
+            lines: list[str] = []
+            with mock.patch.object(urllib.request, "urlopen", answer):
+                cards = scryfall.lookup(["Sol Ring"], log=lines.append)
+                lists = legality.load_lists(log=lines.append)
+                try:
+                    analyze.fetch_cards(["Forest"], False, lines.append)
+                    said = ""
+                except SystemExit as error:
+                    said = str(error.code)
+                try:
+                    decklinks.fetch("https://archidekt.com/decks/1/x")
+                    told = ""
+                except ValueError as error:
+                    told = str(error)
+            checks += [
+                (f"{what}: the saved card is used", cards["Sol Ring"] == saved),
+                (f"{what}: no lists, and it says so", lists is None
+                 and "Couldn't update" in lines[1]),
+                (f"{what}: a new card stops the check",
+                 "Couldn't reach Scryfall" in said),
+                (f"{what}: an Archidekt link too",
+                 "export the deck as text" in told),
+            ]  # fmt: skip
+    return support.tally("bad replies", checks)

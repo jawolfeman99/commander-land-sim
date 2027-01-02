@@ -92,6 +92,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "releases": card_data.check_release_dates,
     "cache": card_data.check_card_cache,
     "broken-saves": card_data.check_broken_saves,
+    "bad-replies": card_data.check_bad_replies,
     "console": program.check_console,
     "browser": program.check_browser,
     "replay": sims.check_replay_guard,

@@ -16,6 +16,7 @@ Typical use:
 
 import datetime
 import http
+import http.client
 import json
 import os
 import re
@@ -72,7 +73,8 @@ def get_json(url: str, body: object = None) -> Any:
 
     Raises:
         ValueError: url isn't on Scryfall's https API.
-        urllib.error.URLError: The connection still fails after the retries.
+        urllib.error.URLError: The connection still fails after the retries,
+            or what comes isn't Scryfall's (_read_reply).
     """
     # Only Scryfall's API: a next_page address from a response is followed,
     # so never let one point at a local file or another site.
@@ -89,7 +91,7 @@ def get_json(url: str, body: object = None) -> Any:
             with urllib.request.urlopen(  # noqa: S310 (checked above)
                 request, timeout=TIMEOUT
             ) as response:
-                return json.load(response)
+                return _read_reply(response.read())
         except urllib.error.HTTPError as error:
             if error.code == http.HTTPStatus.NOT_FOUND:
                 return None
@@ -105,16 +107,41 @@ def get_json(url: str, body: object = None) -> Any:
                 time.sleep(min(float(wait), MAX_RETRY_WAIT))
             else:
                 time.sleep(2**attempt)
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
+        except (OSError, http.client.HTTPException) as error:
             # A dropped or reset connection is usually gone a moment later;
             # no internet at all still fails after the retries (lookup
             # reports it).
             if attempt >= CONNECTION_RETRIES:
-                raise
+                if isinstance(error, OSError):
+                    raise
+                # A reply that stopped partway isn't an OSError.
+                raise urllib.error.URLError(
+                    f"the reply was cut off: {error!r}"
+                ) from error
             time.sleep(1 + 2 * attempt)
         finally:
             time.sleep(PAUSE)
     raise AssertionError("unreachable: the last attempt returns or raises")
+
+
+def _read_reply(text: bytes) -> dict[str, Any]:
+    """Reads one of Scryfall's replies: an object, with any cards in "data".
+
+    Raises:
+        urllib.error.URLError: It's something else. Hotel and school Wi-Fi
+            answer every address with their own sign-in page.
+    """
+    try:
+        reply = json.loads(text)
+        if all("name" in card for card in reply.get("data", [])):
+            return dict(reply)
+    # Not JSON, or not in that form.
+    except (AttributeError, TypeError, ValueError):
+        pass
+    raise urllib.error.URLError(
+        "something else answered in its place: if your Wi-Fi has a sign-in "
+        "page, sign in first"
+    )
 
 
 def search(query: str) -> Iterator[Card]:
@@ -331,7 +358,8 @@ def _lookup(
             {"identifiers": [{"name": name} for name in batch]},
         )
         by_name = {}
-        for found in response.get("data", []):
+        # A 404 here is None, not "no such card".
+        for found in (response or {}).get("data", []):
             card = slim(found)
             by_name[card["name"].lower()] = card
             front_face = card["name"].split(" // ")[0].lower()

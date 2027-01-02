@@ -256,6 +256,23 @@ def sort_deck(
     return found, cards
 
 
+def fetch_cards(
+    names: list[str], offline: bool, log: scryfall.Log
+) -> dict[str, scryfall.Card]:
+    """Looks up cards (scryfall.lookup), stopping with a message if it can't.
+
+    Raises:
+        SystemExit: Scryfall can't be reached.
+    """
+    try:
+        return scryfall.lookup(names, offline=offline, log=log)
+    except scryfall.UnreachableError as error:
+        raise SystemExit(
+            f"{error}\nCheck your internet connection and run it again. "
+            f"(--offline runs with the cached cards only, skipping the rest.)"
+        ) from None
+
+
 def look_up_cards(
     names: list[str], offline: bool, log: text_report.Tee
 ) -> dict[str, scryfall.Card]:
@@ -273,13 +290,7 @@ def look_up_cards(
         SystemExit: Scryfall can't be reached, too many cards are missing
             from the cache, or no card was found at all.
     """
-    try:
-        cards = scryfall.lookup(names, offline=offline, log=log)
-    except scryfall.UnreachableError as error:
-        raise SystemExit(
-            f"{error}\nCheck your internet connection and run it again. "
-            f"(--offline runs with the cached cards only, skipping the rest.)"
-        ) from None
+    cards = fetch_cards(names, offline, log)
     unknown = {name for name in names if name not in cards}
     if offline and unknown and len(unknown) * 2 > len(set(names)):
         raise SystemExit(
@@ -397,7 +408,7 @@ def explain_cards(names: list[str], offline: bool) -> None:
     Raises:
         SystemExit: No card was found.
     """
-    found = scryfall.lookup(names, offline=offline)
+    found = fetch_cards(names, offline, print)
     for number, name in enumerate(names):
         if name not in found:
             continue

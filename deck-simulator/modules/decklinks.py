@@ -16,6 +16,7 @@ Typical use:
 """
 
 import http
+import http.client
 import json
 import re
 import urllib.error
@@ -115,7 +116,9 @@ def fetch(link: str) -> tuple[str, str]:
             f"Archidekt answered {error.code} for deck {deck_id}; try again "
             f"later or export the deck as text."
         ) from error
-    except (urllib.error.URLError, TimeoutError, ValueError) as error:
+    # A reply that's cut off is an HTTPException, and one that isn't JSON a
+    # ValueError.
+    except (OSError, http.client.HTTPException, ValueError) as error:
         raise ValueError(
             f"Couldn't read Archidekt deck {deck_id} ({error}); check the "
             f"connection or export the deck as text."
