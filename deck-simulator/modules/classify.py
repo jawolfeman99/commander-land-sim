@@ -712,14 +712,14 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
 # of card stays in its file. explain.py and every_card.py read their patterns;
 # "check.py explain" fails if one is missing here, or out of order.
 SORTER = (
-    # The types of card a rule's words cover: "a noncreature spell".
-    card_types,
     # When a card does what it says: from the start, or only later.
     stages,
     # What each keyword and token means to the sims.
     keywords,
     # A card's text in one form; numbers, faces, mana values.
     cardtext,
+    # The types of card a rule's words cover: "a noncreature spell".
+    card_types,
     # Coin flips, dice and the other ways a card can turn out.
     luck,
     # Lands: tapped, fetch, colors.
