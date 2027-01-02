@@ -19,6 +19,7 @@ Typical use:
 
 import functools
 import re
+from collections.abc import Iterable, Mapping
 from typing import Any, NamedTuple
 
 from modules import keywords, scryfall, stages, wording
@@ -56,6 +57,16 @@ class DeckCards(NamedTuple):
     def size(self) -> int:
         """How many cards the deck has."""
         return sum(quantity for _, quantity in self.cards)
+
+
+def known(names: Iterable[str], cards: Mapping[str, Card]) -> list[Card]:
+    """Returns the cards with these names, without any that weren't found.
+
+    Args:
+        names: The names as listed: the commanders'.
+        cards: {name as listed: card}.
+    """
+    return [cards[name] for name in names if name in cards]
 
 
 PERMANENT = ("Artifact", "Creature", "Enchantment", "Planeswalker", "Battle")

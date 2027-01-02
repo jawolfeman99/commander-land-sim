@@ -325,7 +325,7 @@ def check_rules(
     Returns:
         (the rules it breaks, legality.check's result or None without lists).
     """
-    commander_cards = [cards[name] for name in commander if name in cards]
+    commander_cards = cardtext.known(commander, cards)
     rules = deckbuilding.deck_rules(commander_cards)
     lists = legality.load_lists(
         offline=args.offline, refresh=args.refresh_lists, log=log

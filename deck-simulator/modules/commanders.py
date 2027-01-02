@@ -424,6 +424,24 @@ def listed_first_or_last(
     return []
 
 
+def library(
+    parsed: deckfile.ParsedList,
+    cards: dict[str, Card],
+    commander: Iterable[str],
+) -> list[tuple[int, str]]:
+    """Returns the lines of a list that you shuffle up: how many, and a name.
+
+    Not the commanders or the companion, which wait outside.
+    """
+    outside = {*commander, *find_companion(parsed, cards, commander)}
+    return [
+        (quantity, name)
+        for block in parsed["blocks"]
+        for quantity, name in block
+        if name not in outside
+    ]
+
+
 def find_companion(
     parsed: deckfile.ParsedList,
     cards: dict[str, Card],

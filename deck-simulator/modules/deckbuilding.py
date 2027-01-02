@@ -461,7 +461,7 @@ def colors_let_in(
         cards: {name as listed: card}.
         commander: The commander name(s) as listed.
     """
-    leaders = [cards[name] for name in commander if name in cards]
+    leaders = cardtext.known(commander, cards)
     rules = deck_rules(leaders)
     if not (rules["any_color"] or rules["extra_color"]):
         return set()
@@ -483,9 +483,8 @@ def _outside(
     """Finds the cards outside_colors names, by rules that could be read."""
     allowed = {
         color
-        for name in commander
-        if name in cards
-        for color in cards[name].get("color_identity", [])
+        for leader in cardtext.known(commander, cards)
+        for color in leader.get("color_identity", [])
     }
 
     def one_of(types: str, entry: cardtext.Entry) -> bool:

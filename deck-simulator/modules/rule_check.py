@@ -16,6 +16,7 @@ import datetime
 from typing import Any, NamedTuple
 
 from modules import (
+    cardtext,
     classify,
     commanders,
     deckbuilding,
@@ -145,13 +146,7 @@ def check(
     """
     when = when or datetime.datetime.now().astimezone()
     names = [*deckfile.all_names(parsed), *commander]
-    companion = commanders.find_companion(parsed, cards, commander)
-    others = [
-        (quantity, name)
-        for block in parsed["blocks"]
-        for quantity, name in block
-        if name not in commander and name not in companion
-    ]
+    others = commanders.library(parsed, cards, commander)
     size = sum(quantity for quantity, _ in others) + sum(
         deckbuilding.commander_copies(name, parsed) for name in commander
     )
@@ -246,9 +241,7 @@ def _commander_problems(
                 illegal=False,
             )
         ]
-    problem = commanders.commander_problem(
-        [cards[name] for name in commander if name in cards]
-    )
+    problem = commanders.commander_problem(cardtext.known(commander, cards))
     if not problem:
         return []
     text = problem.text[0].upper() + problem.text[1:] + "."

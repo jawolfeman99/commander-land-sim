@@ -215,30 +215,28 @@ def build(
     overrides = overrides or {}
     entries = []
     overridden: set[str] = set()
-    companion = commanders.find_companion(parsed, cards, commander)
-    for block in parsed["blocks"]:
-        for quantity, name in block:
-            if name in commander or name in companion or name not in cards:
-                continue
-            card = cards[name]
-            entry: Entry = {
-                "name": card["name"],
-                "listed_as": name,
-                "qty": quantity,
-                "mv": cardtext.card_mana_value(card),
-                "card_colors": card.get("color_identity", []),
-                "pips": cardtext.pips(card),
-            }
-            entry.update(cardsort.classify_card(card))
-            spec = overrides.get(name.lower()) or overrides.get(
-                card["name"].lower()
-            )
-            if spec:
-                cardsort.apply_override(entry, spec)
-                overridden.add(name)
-            entries.append(entry)
+    for quantity, name in commanders.library(parsed, cards, commander):
+        if name not in cards:
+            continue
+        card = cards[name]
+        entry: Entry = {
+            "name": card["name"],
+            "listed_as": name,
+            "qty": quantity,
+            "mv": cardtext.card_mana_value(card),
+            "card_colors": card.get("color_identity", []),
+            "pips": cardtext.pips(card),
+        }
+        entry.update(cardsort.classify_card(card))
+        spec = overrides.get(name.lower()) or overrides.get(
+            card["name"].lower()
+        )
+        if spec:
+            cardsort.apply_override(entry, spec)
+            overridden.add(name)
+        entries.append(entry)
     # What depends on the rest of the deck.
-    leaders = [cards[name] for name in commander if name in cards]
+    leaders = cardtext.known(commander, cards)
     deck = cardtext.DeckCards(
         [(cards[entry["listed_as"]], entry["qty"]) for entry in entries]
         + [(leader, 1) for leader in leaders],
