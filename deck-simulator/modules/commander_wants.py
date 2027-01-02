@@ -29,7 +29,8 @@ _PLAYS = re.compile(
 )
 # What makes those spells and cards yours.
 _YOURS = re.compile(
-    r"\b(?:[Yy]ou (?:may )?|to )cast\b|\bfrom among\b"
+    # "If you've cast a noncreature spell this turn" (Invisible Woman).
+    r"\b(?:[Yy]ou(?:'ve)? (?:may )?|to )cast\b|\bfrom among\b"
     r"|\byour (?:hand|library|graveyard)\b"
 )
 # What makes them someone else's: "whenever an opponent casts a creature spell".
@@ -37,8 +38,12 @@ _THEIRS = re.compile(
     r"\b(?:opponents?|players?) (?:can't )?casts?\b|\bopponents?'"
     r"|\btheir (?:hand|library|graveyard)\b"
 )
-# A word that starts a sentence has a capital, as an Elf does.
-_STARTS = re.compile(r"^\W*(?:All|Another|Each|Other|Target)\b")
+# A word that starts a sentence has a capital, as an Elf does, and so has one
+# after an ability's name: "Animal May-Ham \u2014 Other Spiders, Boars, ... you
+# control" (Spider-Ham, Peter Porker).
+_STARTS = re.compile(
+    r"(?:^\W*|\u2014 )(?:All|Another|Each|Other|Target|This|You)\b"
+)
 # Types that say little about a card: most of a deck's spells are one.
 _BROAD = {
     "creature", "land", "nonland", "nonlegendary", "nontoken", "permanent",
@@ -66,8 +71,8 @@ def needs(card: scryfall.Card) -> list[draw_needs.Need]:
         named = [("enters", types) for types in _CONTROLS.findall(said)]
         if _YOURS.search(said) and not _THEIRS.search(said):
             named += [("cast", types) for types in _PLAYS.findall(said)]
-        for how, types in named:
-            if _narrow(types):
+        for how, listed in named:
+            for types in _narrow(listed):
                 small = _uncapped(types)
                 alike = [
                     need.words
@@ -92,12 +97,23 @@ def _uncapped(words: str) -> str:
     return small if re.fullmatch(card_types.TYPES, first) else words
 
 
-def _narrow(words: str) -> bool:
-    """Says whether some types leave out most cards: "Elf", not "creature"."""
-    return not any(
-        {word.removesuffix("s") for word in each.lower().split()} <= _BROAD
-        for each in card_types.each_of(words)
-    )
+def _narrow(words: str) -> list[str]:
+    """Returns the types that leave out most cards: "Elf", not "creature".
+
+    A list of them stays whole, to be quoted. "Creatures and enchantments you
+    control" (Callaphe, Beloved of the Sea) counts for the enchantments, and
+    "artifact or creature" for neither, as any creature will do.
+    """
+    each = card_types.each_of(words)
+    narrow = [
+        types
+        for types in each
+        if not {word.removesuffix("s") for word in types.lower().split()}
+        <= _BROAD
+    ]
+    if narrow == each:
+        return [words]
+    return narrow if " and " in words else []
 
 
 def mark(

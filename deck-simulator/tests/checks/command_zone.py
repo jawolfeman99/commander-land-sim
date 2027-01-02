@@ -796,6 +796,24 @@ WANTS_CASES = {
     "Artifacts you control have ward {1}.": ["Rock", "Sleuth"],
     # Codie, Ravenous Codex's plan cut its prepared creatures.
     "Whenever you cast a prepared spell, copy it.": ["Emeritus"],
+    # "And" lists types as "or" does: Melek, Izzet Paragon's plan could cut
+    # his instants, and Danitha Capashen, Paragon's her Auras.
+    "Instant and artifact spells you cast cost {1} less to cast.": [
+        "Rock",
+        "Emeritus",
+    ],
+    "Elves, Officers, and/or Dogs you control have haste.": [
+        "Officer",
+        "Recruiter",
+        "Elf",
+    ],
+    # Invisible Woman's plan could cut the spells she needs.
+    "At the beginning of combat on your turn, if you've cast a noncreature "
+    "spell this turn, scry 1.": ["Recruiter", "Rock", "Emeritus"],
+    # Callaphe, Beloved of the Sea's enchantments, next to what's too broad.
+    "Creatures and artifacts you control have ward {1}.": ["Rock", "Sleuth"],
+    "Sacrifice an artifact or creature you control: Scry 1.": [],
+    "Hunt \u2014 Other Elves you control get +1/+1.": ["Elf"],
     # Nearly every deck is full of these.
     "Creatures you control have haste.": [],
     "Each nontoken creature you control has haste.": [],

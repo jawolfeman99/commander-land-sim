@@ -22,7 +22,8 @@ _TYPE = (
     rf"|{'|'.join(COLORS)}|colorless|historic|multicolored|permanent"
     r"|prepared)"
 )
-_BETWEEN = r"(?:, (?:or )?| or | and/or )(?:an? )?"
+# "And" too: "instant and sorcery spells you cast" are each one or the other.
+_BETWEEN = r"(?:,? (?:or|and|and/or) |, )(?:an? )?"
 # "Vehicle", "artifact creature", "Aura, Equipment, or Vehicle".
 TYPES = rf"{_TYPE}(?: {_TYPE})*(?:{_BETWEEN}{_TYPE}(?: {_TYPE})*)*"
 
