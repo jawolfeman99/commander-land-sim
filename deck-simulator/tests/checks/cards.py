@@ -2587,8 +2587,13 @@ OVERRIDE_CASES = [
     ("land tapped", "land", 3, True),
     ("spell 6", "spell", 6, False),
     ("spell, 0", "spell", 0, False),
-    ("spell ²", "spell", 3, False),
-    ("spell 123", "spell", 3, False),
+    ("land 2", "land", 2, False),
+    # What can't be read isn't passed over: the sims would use the old cost.
+    ("spell ²", None, None, None),
+    ("spell 123", None, None, None),
+    ("spell -5", None, None, None),
+    ("spell banana", None, None, None),
+    ("rock tapped", None, None, None),
     ("wizard 6", None, None, None),
     ("", None, None, None),
 ]
@@ -2602,7 +2607,7 @@ def check_overrides() -> int:
         try:
             cardsort.apply_override(entry, spec)
             got = (entry["kind"], entry["mv"], entry["tapped"])
-        except SystemExit:
+        except ValueError:
             got = (None, None, None)
         if got != (kind, mana_value, tapped):
             results.fail(f"{spec!r}: got {got}")

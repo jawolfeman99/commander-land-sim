@@ -59,6 +59,18 @@ def read(about: str | None, words: Sequence[str] | None = None) -> Options:
     return _parser(about).parse_args(words, namespace=Options())
 
 
+def _at_least_one(text: str) -> int:
+    """Reads an option's number: a whole one, 1 or more."""
+    number = int(text)
+    if number < 1:
+        raise argparse.ArgumentTypeError("it must be 1 or more")
+    return number
+
+
+# What argparse calls it in "invalid whole number value: 'lots'".
+_at_least_one.__name__ = "whole number"
+
+
 def _parser(about: str | None) -> argparse.ArgumentParser:
     """Lists the options, with their help."""
     parser = argparse.ArgumentParser(
@@ -117,14 +129,14 @@ def _parser(about: str | None) -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--games",
-        type=int,
+        type=_at_least_one,
         default=20000,
         metavar="N",
         help="games per sim (the most, with --until-sure; default: 20000)",
     )
     parser.add_argument(
         "--batches",
-        type=int,
+        type=_at_least_one,
         default=10,
         metavar="N",
         help="split each sim's games into this many batches, played on "
@@ -139,7 +151,7 @@ def _parser(about: str | None) -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--workers",
-        type=int,
+        type=_at_least_one,
         default=None,
         metavar="N",
         help="processes to play in (default: one per core)",
@@ -210,8 +222,11 @@ def check(args: Options, deck_count: int) -> None:
 
     Raises:
         SystemExit: --commander or --as with several decks (they name one
-            deck's cards), or an overrides file that isn't there.
+            deck's cards), an overrides file that isn't there, or --out
+            with no folder.
     """
+    if args.out == "":
+        raise SystemExit("--out needs a folder's name.")
     if args.commander and deck_count > 1:
         raise SystemExit(
             f"--commander names one deck's commander, but {deck_count} decks "
@@ -249,16 +264,11 @@ def card_fixes(lines: list[str], names: list[str]) -> dict[str, str]:
     overrides = {}
     in_deck = {name.lower() for name in names}
     for line in lines:
-        name, equals, spec = (part.strip() for part in line.rpartition("="))
-        if not equals or not name:
-            raise SystemExit(f"--as needs Name=kind, got '{line}'")
-        if name.lower() not in in_deck:
-            raise SystemExit(f"--as names '{name}', which isn't in the deck")
-        kind = (spec.lower().split() or [""])[0]
-        if kind not in cardsort.KINDS:
-            raise SystemExit(
-                f"--as {line}: the kind must be one of "
-                f"{', '.join(cardsort.KINDS)}"
-            )
-        overrides[name.lower()] = spec
+        try:
+            name, spec = cardsort.read_fix(line)
+        except ValueError as error:
+            raise SystemExit(f"--as {error}") from None
+        if name not in in_deck:
+            raise SystemExit(f"--as {line!r}: no such card in the deck")
+        overrides[name] = spec
     return overrides

@@ -363,10 +363,10 @@ def _batch_sizes(games: int, count: int, until_sure: bool) -> tuple[int, int]:
     """Works out (batches per round, games per batch)."""
     if until_sure:
         fewest, most = SURE_ROUND
-        return (
-            max(fewest, min(most, games // SURE_MIN_BATCH)),
-            max(SURE_MIN_BATCH, games // SURE_SHARE),
-        )
+        count = max(min(fewest, games), min(most, games // SURE_MIN_BATCH))
+        # Never more games than asked for.
+        size = max(SURE_MIN_BATCH, games // SURE_SHARE)
+        return count, min(size, games // count)
     count = max(1, min(count, games))
     return count, games // count
 

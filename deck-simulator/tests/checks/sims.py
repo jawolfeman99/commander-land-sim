@@ -312,7 +312,7 @@ def check_whole_deck() -> int:
             == {"exsanguinate": "spell 6"},
         )
     )
-    for bad in ("Nope=rock", "Sol Ring=wizard", "Sol Ring"):
+    for bad in ("Nope=rock", "Sol Ring=wizard", "Sol Ring", "Sol Ring=rock x"):
         try:
             options.card_fixes([bad], names)
             refused = False

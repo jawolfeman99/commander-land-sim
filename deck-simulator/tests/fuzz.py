@@ -167,12 +167,14 @@ def read_all(text: str) -> None:
         list_file.write(text)
     try:
         deckfile.read(list_file.name)
-        cardsort.read_overrides(list_file.name)
+        # Junk isn't an override, and it says so.
+        with contextlib.suppress(SystemExit):
+            cardsort.read_overrides(list_file.name)
     finally:
         os.remove(list_file.name)
     entry: classify.Sorted = {}
-    # An unknown kind stops with a message, which is right.
-    with contextlib.suppress(SystemExit):
+    # What isn't an override is refused, which is right.
+    with contextlib.suppress(ValueError):
         cardsort.apply_override(entry, "spell " + text[:LONG])
     assert entry.get("mv") is None or 0 <= entry["mv"] < 100
 

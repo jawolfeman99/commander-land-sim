@@ -27,6 +27,8 @@ Typical use:
     result["kind"], result["why"]              # "rock", "mana rock"
 """
 
+from typing import TypedDict
+
 from modules import (
     cardtext,
     draw_cards,
@@ -49,6 +51,19 @@ DRAW = ("cantrip", "draw2", "draw3", "engine", "value")
 
 
 KINDS = ("land", *RAMP, *DRAW, "spell")
+LAND_FLAGS = ("tapped", "fetch")
+# No card costs 100.
+MOST_MANA = 99
+
+
+class Fix(TypedDict, total=False):
+    """What an override says a card is, as its entry holds it."""
+
+    kind: str
+    tapped: bool
+    fetch: bool
+    why: str
+    mv: int
 
 
 def two_halves(card: Card) -> cardtext.Sorted:
@@ -128,37 +143,63 @@ def classify_card(card: Card) -> cardtext.Sorted:
     return found
 
 
-def apply_override(entry: cardtext.Sorted, spec: str) -> None:
-    """Replaces a card's sorting with an override such as "land tapped".
+def read_spec(spec: str) -> Fix:
+    """Reads an override such as "land tapped".
 
     Args:
-        entry: The card's sorting, changed in place.
         spec: The kind, then any land flags ("tapped", "fetch") and, for a
             card whose cost the sims should read differently, a mana value
             ("spell 6" for Exsanguinate cast for 4).
 
     Raises:
-        SystemExit: The kind isn't one of KINDS.
+        ValueError: The kind isn't one of KINDS, or a word after it isn't a
+            flag or a mana value. It says which.
     """
     words = spec.lower().replace(",", " ").split()
     if not words or words[0] not in KINDS:
-        raise SystemExit(
-            f"Override {spec!r}: kind must be one of {', '.join(KINDS)}"
-        )
-    entry.update(
-        kind=words[0],
-        tapped="tapped" in words,
-        fetch="fetch" in words,
-        why="override",
-    )
-    # One or two plain digits: no card costs 100, and "²" isn't a number.
-    values = [
-        word
-        for word in words[1:]
-        if word.isascii() and word.isdigit() and len(word) <= 2
-    ]
-    if values:
-        entry["mv"] = int(values[0])
+        raise ValueError(f"the kind must be one of {', '.join(KINDS)}")
+    fix: Fix = {
+        "kind": words[0],
+        "tapped": "tapped" in words,
+        "fetch": "fetch" in words,
+        "why": "override",
+    }
+    for word in words[1:]:
+        # "²" is a digit, but not a number.
+        if (
+            word.isascii()
+            and word.isdigit()
+            and len(word) <= len(str(MOST_MANA))
+        ):
+            fix["mv"] = int(word)
+        elif word not in LAND_FLAGS or words[0] != "land":
+            raise ValueError(
+                f"{word[:20]!r} can't come after {words[0]!r}: only a mana "
+                f"value (0 to {MOST_MANA}) can, and {' or '.join(LAND_FLAGS)} "
+                "after land"
+            )
+    return fix
+
+
+def apply_override(entry: cardtext.Sorted, spec: str) -> None:
+    """Replaces a card's sorting, in place, with an override (read_spec)."""
+    entry.update(read_spec(spec))
+
+
+def read_fix(line: str) -> tuple[str, str]:
+    """Reads "Card name = kind flags" as (lowercase name, "kind flags").
+
+    Raises:
+        ValueError: It isn't that, or read_spec can't read what the card is.
+    """
+    name, _, spec = (part.strip() for part in line.rpartition("="))
+    if not name:
+        raise ValueError(f"{line[:80]!r} isn't a fix like 'Sol Ring = sol'")
+    try:
+        read_spec(spec)
+    except ValueError as error:
+        raise ValueError(f"{line[:80]!r}: {error}") from None
+    return name.lower(), spec
 
 
 def read_overrides(path: str | None) -> dict[str, str]:
@@ -169,13 +210,19 @@ def read_overrides(path: str | None) -> dict[str, str]:
 
     Returns:
         {lowercase card name: "kind flags"}.
+
+    Raises:
+        SystemExit: A line isn't an override; the message says which.
     """
     overrides: dict[str, str] = {}
     if not path:
         return overrides
     for raw_line in plain_text.read(path).splitlines():
         line = raw_line.split("#")[0].strip()
-        if "=" in line:
-            name, spec = line.rsplit("=", 1)
-            overrides[name.strip().lower()] = spec.strip()
+        if line:
+            try:
+                name, spec = read_fix(line)
+            except ValueError as error:
+                raise SystemExit(f"{path}: {error}") from None
+            overrides[name] = spec
     return overrides

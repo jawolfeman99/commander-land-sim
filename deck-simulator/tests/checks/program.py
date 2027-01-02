@@ -386,6 +386,26 @@ def check_failure_paths() -> int:
             refused = True
         options.check(args, 1)
         checks.append((f"{option[0]} with two decks", refused))
+    for words, why in (
+        ("--games 0", "1 or more"),
+        ("--games -5", "1 or more"),
+        ("--batches 0", "1 or more"),
+        ("--workers 0", "1 or more"),
+        ("--workers many", "invalid whole number value"),
+        ("--out ", "needs a folder"),
+    ):
+        said = io.StringIO()
+        with contextlib.redirect_stderr(said):
+            try:
+                options.check(options.read(None, words.split(" ")), 1)
+            except SystemExit as error:
+                print(error.code, file=said)
+        checks.append((f"{words}: refused, saying why", why in said.getvalue()))
+    for games in (1, 60, 150, 200, 20000):
+        count, size = run_sims._batch_sizes(games, 10, until_sure=True)
+        checks.append(
+            (f"--until-sure plays {games} at most", 0 < count * size <= games)
+        )
     checks.append(
         (
             "every option has its line in Options",
