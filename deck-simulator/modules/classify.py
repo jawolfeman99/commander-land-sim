@@ -5,26 +5,8 @@ counts the deck into a profile: lands, ramp and draw by kind, the spell
 curve, the commanders' costs and abilities, and the deck's colors.
 run_sims.run_all plays the profile.
 
-The sorter's rules are split by what they read. Each module uses only the
-ones listed before it:
-
-    keywords      what each keyword and token means to the sims
-    cardtext      a card's text in one form; numbers, faces, mana values
-    land_cards    lands: tapped, fetch, colors
-    ramp_cards    Sol Ring, rocks, mana creatures, land ramp
-    draw_cards    card draw
-    cardsort      classify_card: each card's kind, and overrides
-    deckbuilding  colors, copies, cards never legal
-    commanders    who can be your commander, and with whom
-    discounts     what costs less than its mana value
-    mana_sinks    abilities that use up spare mana
-    free_cards    cards put into play, or brought back, for free
-    extra_cards   cards you get that aren't in the sims' card draw
-    extra_mana    mana you get that the sims have no card for
-    draw_waits    what a card needs before it draws
-    finds         cards found in your library
-    notes         what the sims don't play, put together from those
-    abilities     what your commanders do once cast
+The sorter's rules are split by what they read, a module for each. SORTER, at
+the end of this file, lists them and says what each one reads.
 
 Typical use:
 
@@ -53,6 +35,7 @@ from modules import (
     free_cards,
     keywords,
     land_cards,
+    luck,
     mana_sinks,
     notes,
     partners,
@@ -727,27 +710,54 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     return small
 
 
-# The sorter's modules, bottom first. explain.py and every_card.py read
-# their patterns.
+# The sorter's modules. Each uses only the ones before it, so a fix to one kind
+# of card stays in its file. explain.py and every_card.py read their patterns;
+# "check.py explain" fails if one is missing here, or out of order.
 SORTER = (
+    # The types of card a rule's words cover: "a noncreature spell".
     card_types,
+    # When a card does what it says: from the start, or only later.
     stages,
+    # What each keyword and token means to the sims.
     keywords,
+    # A card's text in one form; numbers, faces, mana values.
     cardtext,
+    # Coin flips, dice and the other ways a card can turn out.
+    luck,
+    # Lands: tapped, fetch, colors.
     land_cards,
-    ramp_cards,
+    # Card draw.
     draw_cards,
+    # Sol Ring, rocks, mana creatures, land ramp.
+    ramp_cards,
+    # classify_card: each card's kind, and overrides.
     cardsort,
+    # Colors, copies, cards never legal.
     deckbuilding,
+    # Who can be your commander, and with whom.
     commanders,
+    # The pairs of "Partner with" cards.
+    partners,
+    # What costs less than its mana value.
     discounts,
+    # Abilities that use up spare mana.
     mana_sinks,
+    # Cards put into play, or brought back, for free.
     free_cards,
+    # Cards you get that aren't in the sims' card draw.
     extra_cards,
+    # Mana you get that the sims have no card for.
     extra_mana,
+    # What a card needs before it draws.
     draw_waits,
+    # What a draw engine waits for, and whether your deck gives it that.
     draw_needs,
+    # The types of card your commander's text works with.
+    commander_wants,
+    # Cards found in your library.
     finds,
+    # What the sims don't play, put together from those.
     notes,
+    # What your commanders do once cast.
     abilities,
 )

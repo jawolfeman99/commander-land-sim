@@ -262,6 +262,7 @@ Concealed Courtyard	land			WB
 Conduit of Storms // Conduit of Emrakul	spell	makes mana in a way the sims don't play, played as a plain spell		
 Connive // Concoct	spell	brings cards back from the graveyard, which the sims don't play, played as a plain spell		
 Constable Odo	value	costs 5 and draws only for 2 mana more, played as a 2-mana creature that draws a card	commander	
+Contact Other Plane	draw2	costs 4, played as a 2-mana spell that draws two		
 Contaminant Grafter	engine	plays extra lands, which the sims don't, but only if an opponent has three or more poison counters, and costs 5, played as a 3-mana card that draws an extra card every turn			your opponents
 Contaminated Landscape	land tapped fetch			WUB
 Conversion Apparatus	rock	costs 3 and adds 3, but only if you pay 3 energy, played as a 2-mana rock that adds 1		
@@ -275,6 +276,7 @@ Crucible of the Spirit Dragon	land	land that makes 2 or more mana, played as 1 m
 Crumbling Necropolis	land tapped			UBR
 Crypt of Agadeem	land tapped	land that makes more mana as the game goes on, played as 1 mana		B
 Cryptolith Fragment // Aurora of Emrakul	rock	costs 3 and adds 1, played as a 2-mana rock that adds 1		
+Cult of Skaro	engine	costs 4, played as a 3-mana card that draws an extra card every turn	commander		combat and luck
 Cultivator Colossus	value	plays extra lands, which the sims don't, and costs 7, played as a 2-mana creature that draws a card		
 Damia, Sage of Stone	engine	costs 7, played as a 3-mana card that draws an extra card every turn	commander		whether you have fewer than seven cards in hand
 Dargo, the Shipwrecker	spell	can cost less than its mana value, which the sims don't play, played as a plain spell	commander partner	
@@ -288,6 +290,7 @@ Dazzling Theater // Prop Room	spell	makes spells cheaper, played as a plain spel
 Death Begets Life	draw3	costs 8, played as a 4-mana spell that draws three			how many it counts ("a card for each permanent destroyed this way")
 Decadent Dragon // Expensive Taste	spell	makes Treasure, and can play other players' cards, which the sims don't play, played as a plain spell		
 Deceptive Landscape	land tapped fetch			WBG
+Dee Kay, Finder of the Lost	spell	sometimes (by luck) makes mana by untapping your mana rocks, and sometimes (by luck) gets cards back from your graveyard, which the sims don't play, played as a plain spell	commander	
 Demonic Lore	draw3			
 Desert of the Fervent	land tapped			R
 Desert of the Mindful	land tapped			U
@@ -767,6 +770,7 @@ Savage Lands	land tapped			BRG
 Savannah	land			WG
 Scalding Tarn	land fetch			UR
 Scarecrone	engine	brings cards back from the graveyard, which the sims don't play, and draws only for 1 mana each time, played as a 3-mana card that draws an extra card every turn			what you sacrifice
+Scattering Stroke	spell	sometimes (by luck) makes one-shot mana (a ritual), played as a plain spell		
 Sceptre of Eternal Glory	rock	costs 4 and adds 3, but only if you control three or more lands with the same name, played as a 2-mana rock that adds 1		
 Scorched Ruins	land	land that makes 2 or more mana, played as 1 mana		C
 Scorned Villager // Moonscarred Werewolf	dork	costs 2 and adds 1, played as a 1-mana creature that adds 1		

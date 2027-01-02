@@ -11,6 +11,7 @@ import json
 import os
 import re
 import tempfile
+import types
 from unittest import mock
 
 from modules import (
@@ -148,9 +149,41 @@ MISREAD_CASES: list[tuple[str, str, bool, set[str], bool]] = [
 ]
 
 
+def _uses(module: types.ModuleType) -> list[types.ModuleType]:
+    """Returns the simulator's modules that one imports."""
+    return [
+        value
+        for value in vars(module).values()
+        if isinstance(value, types.ModuleType)
+        and value.__name__.startswith("modules.")
+    ]
+
+
+def _check_sorter(results: support.Results) -> None:
+    """Checks classify.SORTER has every module that reads a card, in order.
+
+    Luck and the commander's card types were left out, so --explain never named
+    their patterns and no coverage card was picked for them.
+    """
+    used = [classify]
+    for module in used:
+        used += [each for each in _uses(module) if each not in used]
+    for module in used[1:]:
+        if cardtext in _uses(module) and module not in classify.SORTER:
+            results.fail(f"{module.__name__} isn't in classify.SORTER")
+    for place, module in enumerate(classify.SORTER):
+        for each in _uses(module):
+            if each in classify.SORTER[place:]:
+                results.fail(
+                    f"SORTER has {module.__name__} before {each.__name__}, "
+                    "which it uses"
+                )
+
+
 def check_explain() -> int:
     """Checks what --explain says about made-up cards."""
     results = support.Results("explain")
+    _check_sorter(results)
     for name, type_line, mana_value, text, colors, wanted in EXPLAIN_CASES:
         card = support.made_up_card(name, type_line, mana_value, text)
         card["produced_mana"] = colors

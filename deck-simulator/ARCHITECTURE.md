@@ -65,10 +65,10 @@ decklist ──► staging ──► deckfile ──► scryfall ──► legal
    for its day). The banned list and Game Changers come from Scryfall searches, refreshed daily. What Scryfall can't
    search (fast mana, bracket limits) is written in `legality.py` with its source date; once that's 180 days old, every
    report says the bracket rules may have changed.
-5. **Sorting** (`classify.py` and the modules it lists). Every card becomes one kind the sims know: `land` (tapped,
+5. **Sorting** (`classify.py` and the modules in its `SORTER` list). Every card becomes one kind the sims know: `land` (tapped,
    fetch), `sol`, `rock`, `dork`, `growth`, `cultivate`, `cantrip`, `draw2`, `draw3`, `engine`, `value` or `spell` at
    its mana value. The rules read the card's text, so they're heuristics; users correct them with `--overrides` or
-   `--as`. Each module uses only those before it in `classify.py`'s list, so a fix to one kind of card stays in its
+   `--as`. Each module uses only those before it in that list, so a fix to one kind of card stays in its
    file. `build` sorts the cards one by one, then settles the few that depend on the rest of the deck (a land that needs
    certain cards or whose colors pay only for Vehicles, a draw engine or a commander that needs Vehicles). What a card or
    commander does that the sims don't play is said in a note, and a note about mana or cards a commander makes, or that

@@ -6412,6 +6412,27 @@
   "produced_mana": [],
   "type_line": "Legendary Creature — Shapeshifter Detective"
  },
+ "Contact Other Plane": {
+  "cmc": 4.0,
+  "faces": [
+   {
+    "mana_cost": "{3}{U}",
+    "oracle_text": "Roll a d20.\n1—9 | Draw two cards.\n10—19 | Scry 2, then draw two cards.\n20 | Scry 3, then draw three cards.",
+    "power": null,
+    "type_line": "Instant"
+   }
+  ],
+  "keywords": [
+   "Scry"
+  ],
+  "layout": "normal",
+  "mana_cost": "{3}{U}",
+  "name": "Contact Other Plane",
+  "oracle_text": "Roll a d20.\n1—9 | Draw two cards.\n10—19 | Scry 2, then draw two cards.\n20 | Scry 3, then draw three cards.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Instant"
+ },
  "Contaminant Grafter": {
   "cmc": 5.0,
   "faces": [
@@ -6732,6 +6753,30 @@
   ],
   "type_line": "Artifact // Creature — Eldrazi Reflection"
  },
+ "Cult of Skaro": {
+  "cmc": 4.0,
+  "faces": [
+   {
+    "mana_cost": "{1}{U}{B}{R}",
+    "oracle_text": "Whenever Cult of Skaro attacks, choose one at random —\n• Thay — Put a +1/+1 counter on each artifact creature you control.\n• Caan — Draw two cards.\n• Sec — Create a 3/3 black Dalek artifact creature token with menace.\n• Jast — Each opponent loses 4 life.",
+    "power": "4",
+    "type_line": "Legendary Artifact Creature — Dalek"
+   }
+  ],
+  "keywords": [
+   "Sec",
+   "Caan",
+   "Jast",
+   "Thay"
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}{B}{R}",
+  "name": "Cult of Skaro",
+  "oracle_text": "Whenever Cult of Skaro attacks, choose one at random —\n• Thay — Put a +1/+1 counter on each artifact creature you control.\n• Caan — Draw two cards.\n• Sec — Create a 3/3 black Dalek artifact creature token with menace.\n• Jast — Each opponent loses 4 life.",
+  "power": "4",
+  "produced_mana": [],
+  "type_line": "Legendary Artifact Creature — Dalek"
+ },
  "Cultivator Colossus": {
   "cmc": 7.0,
   "faces": [
@@ -7040,6 +7085,27 @@
    "C"
   ],
   "type_line": "Land"
+ },
+ "Dee Kay, Finder of the Lost": {
+  "cmc": 3.0,
+  "faces": [
+   {
+    "mana_cost": "{1}{U}{B}",
+    "oracle_text": "When Dee Kay enters, open an Attraction.\nWhenever you roll a 2, each opponent loses 1 life and you gain 1 life.\nWhenever you roll a 4, you may tap or untap target artifact or creature.\nWhenever you roll a 6, return target creature card from your graveyard to your hand.",
+    "power": "1",
+    "type_line": "Legendary Creature — Zombie Employee"
+   }
+  ],
+  "keywords": [
+   "Open an Attraction"
+  ],
+  "layout": "normal",
+  "mana_cost": "{1}{U}{B}",
+  "name": "Dee Kay, Finder of the Lost",
+  "oracle_text": "When Dee Kay enters, open an Attraction.\nWhenever you roll a 2, each opponent loses 1 life and you gain 1 life.\nWhenever you roll a 4, you may tap or untap target artifact or creature.\nWhenever you roll a 6, return target creature card from your graveyard to your hand.",
+  "power": "1",
+  "produced_mana": [],
+  "type_line": "Legendary Creature — Zombie Employee"
  },
  "Demonic Lore": {
   "cmc": 3.0,
@@ -18621,6 +18687,29 @@
   "produced_mana": [],
   "type_line": "Artifact Creature — Scarecrow"
  },
+ "Scattering Stroke": {
+  "cmc": 4.0,
+  "faces": [
+   {
+    "mana_cost": "{2}{U}{U}",
+    "oracle_text": "Counter target spell. Clash with an opponent. If you win, at the beginning of your next main phase, you may add an amount of {C} equal to that spell's mana value. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+    "power": null,
+    "type_line": "Instant"
+   }
+  ],
+  "keywords": [
+   "Clash"
+  ],
+  "layout": "normal",
+  "mana_cost": "{2}{U}{U}",
+  "name": "Scattering Stroke",
+  "oracle_text": "Counter target spell. Clash with an opponent. If you win, at the beginning of your next main phase, you may add an amount of {C} equal to that spell's mana value. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)",
+  "power": null,
+  "produced_mana": [
+   "C"
+  ],
+  "type_line": "Instant"
+ },
  "Sceptre of Eternal Glory": {
   "cmc": 4.0,
   "faces": [
@@ -21401,6 +21490,25 @@
   "power": null,
   "produced_mana": [],
   "type_line": "Land"
+ },
+ "Winter Sky": {
+  "cmc": 1.0,
+  "faces": [
+   {
+    "mana_cost": "{R}",
+    "oracle_text": "Flip a coin. If you win the flip, Winter Sky deals 1 damage to each creature and each player. If you lose the flip, each player draws a card.",
+    "power": null,
+    "type_line": "Sorcery"
+   }
+  ],
+  "keywords": [],
+  "layout": "normal",
+  "mana_cost": "{R}",
+  "name": "Winter Sky",
+  "oracle_text": "Flip a coin. If you win the flip, Winter Sky deals 1 damage to each creature and each player. If you lose the flip, each player draws a card.",
+  "power": null,
+  "produced_mana": [],
+  "type_line": "Sorcery"
  },
  "Wizards' School": {
   "cmc": 0.0,
