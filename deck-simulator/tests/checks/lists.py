@@ -24,6 +24,14 @@ from tests.checks import support
 
 # Reader-only cases: list text -> (blocks, commander header) it must give.
 PARSE_CASES = [
+    # None of a card isn't a card in the deck.
+    ("0 Sol Ring\n1 Forest\n0\nIsland", [[[1, "Forest"]]], None),
+    (
+        '<Deck><Cards Quantity="0" Name="Sol Ring"/>'
+        '<Cards Quantity="1" Name="Forest"/></Deck>',
+        [[[1, "Forest"]]],
+        None,
+    ),
     (
         "2\nForest\n1 Sol Ring\n3x\n\nIsland\n4x Swamp",
         [[[2, "Forest"], [1, "Sol Ring"]], [[1, "Island"], [4, "Swamp"]]],

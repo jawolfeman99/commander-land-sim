@@ -147,10 +147,10 @@ def parse_dek(text: str) -> ParsedList:
     for match in DEK_CARD.finditer(text):
         fields = dict(DEK_FIELD.findall(match.group(1)))
         name = html.unescape(fields.get("Name", "")).strip()
-        if not name:
-            continue
         quantity_text = fields.get("Quantity", "")
         quantity = read_count(quantity_text) if quantity_text.isdecimal() else 1
+        if not name or not quantity:
+            continue
         in_sideboard = fields.get("Sideboard", "").lower() == "true"
         (sideboard if in_sideboard else deck).append((quantity, name))
     return {
@@ -273,10 +273,11 @@ def parse(text: str) -> ParsedList:
         if match.group(1) is not None:
             quantity = read_count(match.group(1))
         else:
-            quantity = count_waiting or 1
+            quantity = 1 if count_waiting is None else count_waiting
         count_waiting = None
         name = clean_name(match.group(2))
-        if not name:
+        # "0 Sol Ring" is a card the deck doesn't play.
+        if not name or not quantity:
             continue
         if section == "companion":
             companions.append(name)
