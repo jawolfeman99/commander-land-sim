@@ -60,9 +60,7 @@ def played_rows() -> dict[str, sim_rows.Row]:
         spell_colors={"G": 40, "U": 20},
         cards=99,
     )
-    rows = run_sims.run_all(
-        deck, games=200, log=lambda _: None, batches=2, workers=1
-    )
+    rows = run_sims.run_all(deck, games=200, batches=2, workers=1)
     return {row["folder"]: row for row in rows}
 
 
@@ -162,7 +160,6 @@ def check_whole_deck() -> int:
             support.deck_profile(**changes),
             games,
             [folder],
-            lambda _: None,
             batches=1,
         )[0]
 
@@ -668,7 +665,7 @@ def check_ramp() -> int:
     # take 0.00".
     none = support.deck_profile(ramp=0, sol=0, rocks=0, dorks=0, growth=0)
     for deck in (none, support.deck_profile()):
-        (row,) = run_sims.run_all(deck, 200, ["ramp"], lambda _: None)
+        (row,) = run_sims.run_all(deck, 200, ["ramp"])
         note = ramp.QUESTION.note_in({"ramp": row})
         checks.append(
             (f"{deck['ramp']} ramp: {note!r}", bool(note) == bool(deck["ramp"]))
@@ -722,7 +719,6 @@ def check_fixing() -> int:
             support.deck_profile(**changes),
             400,
             ["colors"],
-            lambda _: None,
             batches=1,
         )[0]
 
@@ -1007,7 +1003,7 @@ def check_timing() -> int:
         """Asks both questions about when a changed deck's commander is out."""
         deck = support.deck_profile(**colors | changes)
         asked = ["bonus-01", "colors"][: 1 + (len(deck["colors"]) > 1)]
-        rows = run_sims.run_all(deck, 400, asked, lambda _: None, batches=1)
+        rows = run_sims.run_all(deck, 400, asked, batches=1)
         return {row["folder"]: row for row in rows}
 
     basics = timed(land_colors={"W": 12, "U": 12, "R": 12})
@@ -1110,7 +1106,6 @@ def check_missing_color() -> int:
             support.deck_profile(**changes),
             400,
             ["missing-color"],
-            lambda _: None,
             batches=1,
         )[0]
 
@@ -1486,9 +1481,9 @@ def _spare_mana() -> list[tuple[str, bool]]:
     plain = support.deck_profile(cards=99)
     wants = support.deck_profile(cards=99, commander_sink=7)
     without, details = (
-        run_sims.run_all(
-            deck, 200, ["your-deck"], lambda _: None, batches=2, workers=1
-        )[0]["details"]
+        run_sims.run_all(deck, 200, ["your-deck"], batches=2, workers=1)[0][
+            "details"
+        ]
         for deck in (plain, wants)
     )
     yours = details["yours"]
@@ -2076,7 +2071,6 @@ def check_replay_guard() -> int:
                 support.deck_profile(),
                 games=200,
                 which=sims,
-                log=lambda _: None,
                 batches=2,
                 workers=workers,
             )

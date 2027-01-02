@@ -33,6 +33,7 @@ from modules import (  # noqa: E402
     run_sims,
     sim_loader,
     sim_rows,
+    text_report,
 )
 
 # How the earlier sims' card kinds map onto this list.
@@ -147,6 +148,26 @@ def profile(deck: list[str]) -> classify.Profile:
     return deck_profile
 
 
+def describe(deck: classify.Profile) -> str:
+    """Returns one paragraph: the deck as the earlier sims see it."""
+    commander = (
+        ", ".join(deck.get("commander_names") or []) or "no commander found"
+    )
+    return (
+        f"{deck['lands']} lands ({deck['tapped']} enter tapped, "
+        f"{deck['fetches']} fetch a land), {deck['ramp']} ramp (Sol Ring "
+        f"{deck['sol']}, rocks {deck['rocks']}, dorks {deck['dorks']}, land "
+        f"ramp {deck['growth']}, Cultivates {deck['cult']}), {deck['draw']} "
+        f"draw (cantrips {deck['cantrip']}, draw-twos {deck['draw2']}, "
+        f"draw-threes {deck['draw3']}, engines {deck['engine']}, value "
+        f"creatures {deck['value']}), "
+        f"{classify.other_spells(deck)} other spells, nonland "
+        f"average mana value {deck['avg']:.2f}. "
+        f"Commander{'s' if classify.is_pair(deck) else ''}: {commander} "
+        f"({classify.cost_words(deck)})."
+    )
+
+
 def sisko_question(deck_profile: classify.Profile, games: int) -> sim_rows.Row:
     """Asks this deck's own question: when can you pay Sisko's ability?
 
@@ -204,11 +225,12 @@ def main() -> None:
     deck_profile = profile(sisko.read_list(args.list))
     print(
         f"Your list as the earlier sims see it: "
-        f"{run_sims.describe(deck_profile)} {args.games:,} games per run.\n"
+        f"{describe(deck_profile)} {args.games:,} games per run.\n"
     )
     # One batch: the single seed-1 run, so data/other_sims.csv can be
     # reproduced exactly.
     rows = run_sims.run_all(deck_profile, args.games, batches=1)
+    text_report.log_answers(rows, print)
     row = sisko_question(deck_profile, args.games)
     rows.append(row)
     print(f"[bonus-01] {row['question']}\n    {row['answer']}")

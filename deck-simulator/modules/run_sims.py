@@ -31,11 +31,9 @@ from modules import (
     classify,
     question,
     questions,
-    scryfall,
     sim_loader,
     sim_rows,
     sim_run,
-    text_report,
 )
 
 # Every question's folder, in the order they run and print.
@@ -75,26 +73,6 @@ STOPPED = Failure(
     "the computer stopped a process playing it, maybe for lack of memory; "
     "try again with --workers 1"
 )
-
-
-def describe(deck: classify.Profile) -> str:
-    """Returns one paragraph: the deck as the earlier sims see it."""
-    commander = (
-        ", ".join(deck.get("commander_names") or []) or "no commander found"
-    )
-    return (
-        f"{deck['lands']} lands ({deck['tapped']} enter tapped, "
-        f"{deck['fetches']} fetch a land), {deck['ramp']} ramp (Sol Ring "
-        f"{deck['sol']}, rocks {deck['rocks']}, dorks {deck['dorks']}, land "
-        f"ramp {deck['growth']}, Cultivates {deck['cult']}), {deck['draw']} "
-        f"draw (cantrips {deck['cantrip']}, draw-twos {deck['draw2']}, "
-        f"draw-threes {deck['draw3']}, engines {deck['engine']}, value "
-        f"creatures {deck['value']}), "
-        f"{classify.other_spells(deck)} other spells, nonland "
-        f"average mana value {deck['avg']:.2f}. "
-        f"Commander{'s' if classify.is_pair(deck) else ''}: {commander} "
-        f"({classify.cost_words(deck)})."
-    )
 
 
 def _failure(error: Exception) -> Failure:
@@ -445,7 +423,6 @@ def run_all(
     deck: classify.Profile,
     games: int = 20000,
     which: Iterable[str] | None = None,
-    log: scryfall.Log = print,
     batches: int = 10,
     workers: int | None = None,
     until_sure: bool = False,
@@ -455,14 +432,12 @@ def run_all(
 
     A sim the deck can't feed (no lands, too few for its sample hand) is
     skipped with a reason, and one that errors is reported on its row instead
-    of stopping the run. The answers are logged together at the end, in SIMS
-    order: one can say how the plan goes against it, or a sim after it.
+    of stopping the run.
 
     Args:
         deck: A profile from classify.profile.
         games: Games per sim (the most, with until_sure).
         which: Folders to run (see SIMS); all if not given.
-        log: Where the answers are written.
         batches: Batches each sim's games are split into; 1 is the single
             seed-1 run the videos made, with no margin of error.
         workers: Processes to play batches in; None for one per core, 1 to
@@ -486,8 +461,6 @@ def run_all(
         )
     sizes = _batch_sizes(games, batches, until_sure)
     run = sim_run.new_run(deck, games)
-    if note := _mix_note(run):
-        log(note)
     schedule = _Schedule(
         run,
         [folder for folder in SIMS if folder in chosen],
@@ -499,14 +472,19 @@ def run_all(
     rows: sim_rows.Rows = {}
     for row in _play_all(schedule, workers):
         rows[row["folder"]] = row
-    for folder in rows:
-        log(text_report.sim_text(questions.QUESTIONS[folder], rows))
     return list(rows.values())
 
 
-def _mix_note(run: sim_run.SimRun) -> str:
-    """Says so when the mix sims play less ramp or draw than the deck has."""
-    deck = run.deck
+def mix_note(deck: classify.Profile) -> str:
+    """Says so when the mix sims play less ramp or draw than the deck has.
+
+    Args:
+        deck: The profile to be played. No game is, for this.
+
+    Returns:
+        A note for the report, or "" if they play all of it.
+    """
+    run = sim_run.new_run(deck, games=0)
     if (run.mix_ramp, run.mix_draw) == (deck["ramp"], deck["draw"]):
         return ""
     curve = sim_loader.load("curve", "curve")

@@ -328,7 +328,7 @@ def play_sims(
     args: options.Options,
     log: text_report.Tee,
 ) -> list[sim_rows.Row]:
-    """Runs the deck through the sims, reporting each answer as it comes.
+    """Runs the deck through the sims, then reports every answer.
 
     Returns:
         One row per sim (see run_sims.run_all).
@@ -341,17 +341,19 @@ def play_sims(
     elif args.batches > 1:
         how = f", in {args.batches} batches"
     log(f"{args.games:,} games per sim{how}.\n")
+    if note := run_sims.mix_note(deck_profile):
+        log(note)
     rows = run_sims.run_all(
         deck_profile,
         args.games,
         args.sims,
-        log=log,
         batches=args.batches,
         workers=args.workers,
         until_sure=args.until_sure,
         progress=console.show_progress if sys.stderr.isatty() else None,
     )
     console.clear_progress()
+    text_report.log_answers(rows, log)
     return rows
 
 

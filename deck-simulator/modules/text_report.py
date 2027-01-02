@@ -4,7 +4,7 @@ Typical use:
 
     log = text_report.Tee()
     log.section("Rules and bracket")
-    log(text_report.sim_text(question, rows))
+    text_report.log_answers(rows, log)
     log.lines                                   # report.txt's lines
 """
 
@@ -21,8 +21,10 @@ from modules import (
     legality,
     partners,
     question,
+    questions,
     result_pages,
     rule_check,
+    scryfall,
     sim_rows,
     sim_tables,
     wording,
@@ -328,6 +330,16 @@ def table_text(table: sim_tables.Table) -> list[str]:
             ),
         ]
     return lines
+
+
+def log_answers(rows: list[sim_rows.Row], log: scryfall.Log) -> None:
+    """Reports every question's answer, once all of them are in.
+
+    One can say how the plan goes against it, or a question after it.
+    """
+    by_folder = {row["folder"]: row for row in rows}
+    for folder in by_folder:
+        log(sim_text(questions.QUESTIONS[folder], by_folder))
 
 
 def sim_text(asked: question.Question[Any], rows: sim_rows.Rows) -> str:
