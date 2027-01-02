@@ -13,7 +13,7 @@ import modules
 from tests.checks import support
 
 # The guides, from the simulator's folder.
-GUIDES = ("ARCHITECTURE.md", "README.md", "../CLAUDE.md")
+GUIDES = ("ARCHITECTURE.md", "README.md", "../CLAUDE.md", "design/design.md")
 # `code` within a line (a block of commands has three marks, not one).
 CODE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
 LINK = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")

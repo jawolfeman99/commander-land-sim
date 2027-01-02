@@ -1,7 +1,8 @@
 # How the deck simulator fits together
 
 A guide for people who want to read or change the code. For running it, see the [README](README.md). This guide says
-how the parts work together; what one part does, and how to use it, is at the top of its own file. The simulator
+how the parts work together; why it's designed this way is in `TECHNICAL_DESIGN.docx`; what one part does, and how to
+use it, is at the top of its own file. The simulator
 lives in `deck-simulator/`, and the videos' sims it plays are in the project folder above it (`..`).
 
 - **Changing something?** Go to [where to make a change](#where-to-make-a-change).
@@ -17,6 +18,7 @@ lives in `deck-simulator/`, and the videos' sims it plays are in the project fol
 | `analyze.py` and `modules/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
 | `decks/`, `results/`, `cache/` | Your decklists, their reports, and the saved card data (`cache/card_cache.json`) and banned list. Git ignores all three. |
 | `tests/` | The tests, with their decks and expected results. |
+| `TECHNICAL_DESIGN.docx`, `design/` | The design document: how the program works and why. Its words are in `design/design.md`, and `design/build.py` builds it, reading its lists and counts from the code. |
 | `tests/sisko/` | One real deck played card by card, with a rule written for each card. It has [its own README](tests/sisko/README.md). |
 | `../web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
 | `check-decks.bat`, `check-decks.command` | Double-click launchers: find Python 3.10 or newer (or help install it), then a menu (every deck in `decks/`, one file by its full path, a pasted list, or quit) runs `analyze.py --menu` (messages name the menu's choices, and an empty `decks/` doesn't ask for a paste) and opens the reports. Given options, they skip the menu. |
@@ -187,6 +189,7 @@ run as you go (`python tests/check.py report`, say).
 | What the sims' own cards add, and how the report describes them (their costs are read from `curve.py`) | `sim_cards.py` | `sim-cards cards report` |
 | Who can lead a deck, the deck-building rules, how a broken one is worded | `commanders.py`, `deckbuilding.py`, `rule_check.py` | `pairings rules legal decks` |
 | Bans, Game Changers and brackets | `legality.py` | `brackets legal` |
+| The design document | `design/design.md`, then `python design/build.py` | `design` |
 
 ### Common changes, step by step
 

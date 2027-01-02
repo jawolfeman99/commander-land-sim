@@ -19,6 +19,7 @@ this file is only the rules for working on the project.
 
 | What | Where |
 |---|---|
+| **How the whole simulator is designed, and why** (the technical design document) | `deck-simulator/TECHNICAL_DESIGN.docx`, built from `deck-simulator/design/design.md`: read and edit that one |
 | How the simulator fits together, **which file to edit for each kind of change**, the tests, what to do when something looks wrong | `deck-simulator/ARCHITECTURE.md` |
 | What a module, class or function does, and why a rule is the way it is | its docstring, or a comment beside it |
 | How to use the simulator, and what its report means | `deck-simulator/README.md` (for players) |
@@ -50,6 +51,7 @@ python tests/fuzz.py                                      # junk decklists: the 
 python tests/made_up_decks.py                             # made-up decks: no report contradicts itself
 python tests/new_keywords.py                              # a new set's keywords the sorter hasn't been taught
 python tests/misreads.py                                  # cards that look misread, and nobody has read yet
+python design/build.py                                    # the design document, from design.md and the code
 python -m ruff format . && python -m ruff check . && python -m mypy   # style and types
 ```
 
@@ -57,6 +59,12 @@ Full experiment runs take minutes and use every core (`multiprocessing.Pool`), s
 
 ## Rules
 
+- **Read the design first, and keep it right.** Before you change the simulator, read the parts of
+  `deck-simulator/design/design.md` the change touches. It's the text of the technical design document,
+  `TECHNICAL_DESIGN.docx`. When a feature, a rule or a step changes, update `design.md` in the same commit, run
+  `python design/build.py` and commit the new `.docx` with it. Never edit the `.docx` itself. Its counts and lists come
+  from the code, and `check.py design` fails while it's out of date. But a test can't tell when a sentence has stopped
+  being true: read it and check. If a change goes against the design, say so before you build it.
 - **The videos' numbers never move by accident.** `curve/curve.py` is shared by every video after the mana curve one,
   by the web page and by the simulator. Don't edit what it does: add an option that's off unless it's asked for, or
   subclass `Tally` (see "The engine and its one rule" in `ARCHITECTURE.md`). `tests/engines.py` catches a slip. Run its
@@ -65,8 +73,9 @@ Full experiment runs take minutes and use every core (`multiprocessing.Pool`), s
   episode sims, the random-search research (`data_random_search/`, `random_search_check.md`), `.gitattributes`,
   `.github/` and this file. Keep it that way: a change out there only if the simulator can't work without it.
 - **The cleanest fix, not the quickest.** Before editing, find the one file the change belongs in ("Where to make a
-  change" in `ARCHITECTURE.md`). A feature should take one code file, plus its test, its expected results and its line
-  in the guides. If the same edit is needed in a second code file, the fact has two homes: give it one first, in a
+  change" in `ARCHITECTURE.md`). A feature should take one code file, plus its test, its expected results, its line
+  in the guides and its part of the design document. If the same edit is needed in a second code file, the fact has
+  two homes: give it one first, in a
   commit of its own that changes no output, then make the change there. Never get around that by copying a step into
   each caller or passing a new argument through them. A second file is fine when it has its own part in the change (a
   rule, and the page that shows it). If a change still isn't clean, say so before offering to commit it.
@@ -80,7 +89,8 @@ Full experiment runs take minutes and use every core (`multiprocessing.Pool`), s
   fact that can't be read (it's inside a sim's play rules) is typed once, as a named constant that says where it comes
   from, with a check that fails if it's wrong. `python tests/check.py sim-cards` also fails on a price typed into the
   report's words. If there's no way around typing something twice, say so before offering to commit it.
-- **One feature per commit**, with its tests, its new expected results and its line in the guides.
+- **One feature per commit**, with its tests, its new expected results, its line in the guides and the design document
+  brought up to date.
 - **Refactors keep the numbers.** A change to the code's shape must not change any output. Record the scripts' output
   with fixed seeds before (`check.py`, `analyze.py` on the test decks, `sisko.py deck --json`) and compare after. A
   sim's results only change in a commit that says so.

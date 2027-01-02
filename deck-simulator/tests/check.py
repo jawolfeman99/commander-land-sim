@@ -48,6 +48,7 @@ from tests.checks import (
     command_zone,
     deck_needs,
     decks,
+    design_doc,
     guides,
     legal,
     lists,
@@ -115,6 +116,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "report": report.check_report,
     "results": results_folder.check_results,
     "guides": check_guides,
+    "design": design_doc.check_design,
 }
 # These compare with a file in expected/, which --update saves again.
 SAVED: dict[str, Callable[[bool], int]] = {
