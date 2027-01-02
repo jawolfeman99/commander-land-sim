@@ -614,6 +614,10 @@ def is_pair(deck: Profile) -> bool:
 
 
 MIN_CARDS = 60  # fewer than this isn't a Commander deck to simulate
+# A deck one card off is played as it is if it has at least this many spells
+# that aren't ramp or draw. The engine leaves out one of those, or adds one, and
+# a question swaps up to four for other cards (plan.SIZES, trade_offs.SWAP).
+ENOUGH_SPELLS = 5
 # The counts fit_to scales; with the spell curve, they add up to the deck.
 SCALED_COUNTS: tuple[KindCount, ...] = ("lands", *RAMP_COUNTS, *DRAW_COUNTS)
 
@@ -654,8 +658,9 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
     Bibliophile's 200+), grown for short lists (a 90-card list plays like 99
     cards in the same mix). Counts are rounded so they still add up to size.
     One card over or under is left alone: the sims cope with it, and it's
-    usually a commander left in the list or a partner pair. Lists under
-    MIN_CARDS are left alone too; analyze.py doesn't simulate them.
+    usually a commander left in the list or a partner pair. They can't if the
+    deck has hardly a spell besides ramp and draw (ENOUGH_SPELLS). Lists
+    under MIN_CARDS are left alone too; analyze.py doesn't simulate them.
 
     Args:
         deck: The deck's profile.
@@ -665,7 +670,13 @@ def fit_to(deck: Profile, size: int = deckfile.SIM_LIBRARY) -> Profile:
         The scaled profile, with "fitted_from" set to the old count, or the
         same profile if it's left alone.
     """
-    if size - 1 <= deck["cards"] <= size + 1 or deck["cards"] < MIN_CARDS:
+    one_off = abs(deck["cards"] - size) == 1
+    enough = sum(deck["curve"].values()) >= ENOUGH_SPELLS
+    if (
+        deck["cards"] == size
+        or (one_off and enough)
+        or deck["cards"] < MIN_CARDS
+    ):
         return deck
     groups: dict[Any, int] = {kind: deck[kind] for kind in SCALED_COUNTS}
     groups.update(

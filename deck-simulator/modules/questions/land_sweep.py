@@ -69,7 +69,7 @@ def by_lands(
 
     Each land is swapped for a spell of the deck's most common cost. A change
     that takes more of those spells, or more plain lands, than the deck has
-    is skipped.
+    is skipped, and so is one that takes its last spell.
 
     Args:
         run: The run.
@@ -86,8 +86,9 @@ def by_lands(
         changed = dict(deck["curve"])
         changed[cost] -= change
         too_few_lands = card_changes.plain_lands(deck) + change < 0
+        too_few_spells = changed[cost] < 0 or not any(changed.values())
         # The deck as it is always plays, whatever its lands.
-        if changed[cost] < 0 or (change and too_few_lands):
+        if change and (too_few_lands or too_few_spells):
             continue
         played[deck["lands"] + change] = whole_deck.play(
             run, sim, {"lands": deck["lands"] + change, "curve": changed}

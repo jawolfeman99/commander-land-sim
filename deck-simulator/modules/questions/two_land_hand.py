@@ -4,7 +4,10 @@ The two-land hand video's question. Its sim is an early one: all your ramp
 counts as 2-mana rocks, and there's no commander.
 """
 
-from modules import classify, hands, question, sim_run
+from modules import classify, deckfile, hands, question, sim_run
+
+# The hand: its lands, its mana rock and its other spells.
+LANDS, ROCKS, SPELLS = 2, 1, 4
 
 
 def _ask(run: sim_run.SimRun) -> question.Answer[hands.StuckHandDetails]:
@@ -12,8 +15,8 @@ def _ask(run: sim_run.SimRun) -> question.Answer[hands.StuckHandDetails]:
     deck = run.deck
     sim = run.load("two-land-hand", "twoland")
     result = sim.hand_test(
-        lands=2,
-        rocks=1,
+        lands=LANDS,
+        rocks=ROCKS,
         deck_lands=deck["lands"],
         deck_rocks=deck["ramp"],
         deck_draw=deck["draw"],
@@ -35,20 +38,27 @@ def _ask(run: sim_run.SimRun) -> question.Answer[hands.StuckHandDetails]:
     )
 
 
-def _needs_ramp(deck: classify.Profile) -> str:
-    """Says why the hand can't be dealt: it has a mana rock."""
-    if deck["ramp"]:
-        return ""
-    return "the hand needs a mana rock and your deck has no ramp"
+def _needs_cards(deck: classify.Profile) -> str:
+    """Says why the hand can't be dealt: too little ramp, or too much."""
+    if deck["ramp"] < ROCKS:
+        return "the hand needs a mana rock and your deck has no ramp"
+    # The sim fills its library with these, however many the deck lists.
+    spells = deckfile.SIM_LIBRARY - deck["lands"] - deck["ramp"] - deck["draw"]
+    if spells < SPELLS:
+        return (
+            f"the hand needs {SPELLS} spells that aren't ramp or draw and "
+            f"your deck has {spells}"
+        )
+    return ""
 
 
 QUESTION = hands.hand_question(
     folder="two-land-hand",
     text="Two lands and a rock: keep or mulligan?",
-    hand=(2, 5),
+    hand=(LANDS, ROCKS + SPELLS),
     name=lambda details: "2 lands and a mana rock",
     shape=hands.StuckHandDetails,
     ask=_ask,
     tables=hands.stuck_tables,
-    needs=_needs_ramp,
+    needs=_needs_cards,
 )

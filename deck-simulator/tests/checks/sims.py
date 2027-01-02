@@ -3,6 +3,7 @@
 import collections
 import dataclasses
 import functools
+import itertools
 import os
 import re
 from collections.abc import Sequence
@@ -139,6 +140,32 @@ def check_rows() -> int:
         for lands, played in rows["curve"]["details"]["by_lands"].items()
     ]
     return support.tally("sim rows", checks)
+
+
+def _few_spells(saved: dict[str, scryfall.Card]) -> list[tuple[str, bool]]:
+    """Checks every sim plays a deck with hardly a spell, or says why not.
+
+    The engine plays 99 cards. A deck one card off loses a spell or gets one
+    more, which one with only ramp, draw and lands can't.
+    """
+    checks = []
+    for cards, spells in itertools.product((98, 99, 100), (0, 1, 3, 4, 5)):
+        listed = classify.build(
+            deckfile.parse(
+                f"37 Forest\n20 Harmonize\n{spells} Beast Within\n"
+                f"{cards - spells - 57} Sol Ring"
+            ),
+            saved,
+            [],
+        )[1]
+        rows = run_sims.run_all(
+            classify.fit_to(listed), games=4, batches=1, workers=1
+        )
+        failed = [row["folder"] for row in rows if row.get("error")]
+        checks.append(
+            (f"{cards} cards, {spells} other spells: {failed}", not failed)
+        )
+    return checks
 
 
 def check_whole_deck() -> int:
@@ -319,7 +346,7 @@ def check_whole_deck() -> int:
         except SystemExit:
             refused = True
         checks.append((f"--as {bad!r} refused", refused))
-    return support.tally("whole deck", checks)
+    return support.tally("whole deck", checks + _few_spells(saved))
 
 
 def _planned(
