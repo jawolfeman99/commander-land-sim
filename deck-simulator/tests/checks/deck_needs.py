@@ -683,6 +683,12 @@ GUESS_CASES = [
         "Whenever an opponent draws a card, draw a card.",
         "combat and your opponents",
     ),
+    # There's no opponent's graveyard to take it from (Negative Zone Portal).
+    (
+        "{2}, {T}: Exile target card from an opponent's graveyard. If it's a "
+        "creature card, draw a card.",
+        "your opponents",
+    ),
     # No creature of yours dies in the sims, and they don't count your spells
     # of a turn (Krav, Nikara and Alphinaud were each a sure card a turn).
     (

@@ -284,6 +284,9 @@ _DEPENDS_ON = re.compile(
     r"|\bopponent (may) [^.\n]*\. if (?:they|that player|a player) do"
     r"(?:es)?(?:n't)?,[^.\n]*\byou (?:may )?draw\b"
     r"|\bfaces (a villainous choice)\b[^.\n]*\byou draw\b"
+    # What "it" is, an opponent has: "Exile target card from an opponent's
+    # graveyard. If it's a creature card, draw a card" (Negative Zone Portal).
+    r"|\b(opponent's [^.\n]*)\. if it's [^,.\n]*, (?:you )?(?:may )?draw\b"
     # "{2}, Sacrifice another creature: Draw a card."
     # "Remove two counters from this creature: Draw a card."
     r"|^([^:\n]*\b(?:sacrifice|remove)\b[^:\n]*):"
