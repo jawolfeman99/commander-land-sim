@@ -530,6 +530,16 @@ NOTE_CASES = [
         "gives you an extra turn, but only if it had seven or more verse "
         "counters on it, which the sims don't play",
     ),
+    # Cards to cast this turn "from among them" are drawn, as "those cards"
+    # are (Apex of Power).
+    (
+        "Apex",
+        "Sorcery",
+        10,
+        "Exile the top seven cards of your library. Until end of turn, you may "
+        "cast spells from among them.",
+        "costs 10, played as a 4-mana spell that draws three",
+    ),
     # You pay for a choice as much as for anything else.
     (
         "Hylda of the Icy Crown",

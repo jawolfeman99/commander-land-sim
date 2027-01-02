@@ -713,7 +713,8 @@ IMPULSE = re.compile(
     + r") of (?:them|those cards)|that card|those cards|the exiled cards?|"
     r"them|it|"
     r"cards exiled this way|"
-    r"spells from among (?:those|the) (?:exiled )?cards)[^.]*"
+    # "Them" on Apex of Power.
+    r"spells from among (?:them|(?:those|the) (?:exiled )?cards))[^.]*"
 )
 
 
