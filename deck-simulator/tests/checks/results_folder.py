@@ -271,6 +271,9 @@ def _unreadable() -> list[tuple[str, bool]]:
             results.write_text(path, text[:-20])
             said = _refused(folder)
             checks.append((f"a cut-off {name}: {said}", "damaged" in said))
+            results.write_text(path, support.TOO_DEEP)
+            said = _refused(folder)
+            checks.append((f"a garbled {name}: {said}", "damaged" in said))
             results.write_text(path, text)
         checks.append(("and as it was, it reads", not _refused(folder)))
         path = os.path.join(data, results.DECK)
@@ -332,6 +335,13 @@ def _misfits() -> list[tuple[str, bool]]:
         except typed_json.MisfitError as error:
             said = str(error)
         checks.append((f"{data!r} refused: {said!r}", said.startswith(why)))
+    for text in ("NaN", '{"a": [-Infinity]}', "[1e999]", support.TOO_DEEP):
+        try:
+            typed_json.loads(text)
+            refuses = False
+        except ValueError:
+            refuses = True
+        checks.append((f"{text[:20]} isn't read", refuses))
     return checks
 
 

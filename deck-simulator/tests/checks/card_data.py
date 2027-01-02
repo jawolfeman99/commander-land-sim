@@ -365,12 +365,12 @@ def check_broken_saves() -> int:
             lists = legality.load_lists(log=lambda line: None)
             return bool(lists and lists["banned"] != ["Saved"])
 
-        for text in BROKEN:
+        for text in (*BROKEN, support.TOO_DEEP):
             save(scryfall.CACHE, text)
             cards = scryfall.load_cache()
-            checks.append((f"card cache {text!r}", cards == {}))
+            checks.append((f"card cache {text[:20]!r}", cards == {}))
             save(legality.LISTS, text)
-            checks.append((f"lists {text!r}", refreshed()))
+            checks.append((f"lists {text[:20]!r}", refreshed()))
         for fetched, due in (
             ("yesterday", True),
             ("", True),
@@ -403,6 +403,7 @@ def check_bad_replies() -> int:
     replies = {
         "a sign-in page": io.BytesIO(b"<html>Sign in</html>"),
         "nothing": io.BytesIO(b""),
+        "a garbled one": io.BytesIO(support.TOO_DEEP.encode()),
         "a list": io.BytesIO(b"[1, 2]"),
         "no cards": io.BytesIO(b'{"data": null, "cards": 1}'),
         "other things": io.BytesIO(b'{"data": [1], "cards": [1]}'),

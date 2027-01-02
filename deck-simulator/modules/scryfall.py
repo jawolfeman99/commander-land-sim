@@ -28,7 +28,7 @@ from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
 import modules
-from modules import safe_write, wording
+from modules import safe_write, typed_json, wording
 
 # One card's data as slim() keeps it: name, mana_cost, cmc, type_line,
 # oracle_text, faces, layout, power, colors, produced_mana and so on.
@@ -142,7 +142,7 @@ def _read_reply(text: bytes) -> dict[str, Any]:
             answer every address with their own sign-in page.
     """
     try:
-        reply = json.loads(text)
+        reply = typed_json.loads(text)
         if all("name" in card for card in reply.get("data", [])):
             return dict(reply)
     # Not JSON, or not in that form.

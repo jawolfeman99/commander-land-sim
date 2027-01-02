@@ -100,7 +100,7 @@ def read_json(path: str, default: Any, shape: Any) -> Any:
         return default
     try:
         with _patiently(lambda: open(path, encoding="utf-8")) as json_in:
-            return typed_json.restore(json.load(json_in), shape)
+            return typed_json.restore(typed_json.loads(json_in.read()), shape)
     # JSON that can't be read, or that isn't this type: both are ValueErrors.
     except ValueError:
         _patiently(lambda: os.replace(path, path + ".broken"))

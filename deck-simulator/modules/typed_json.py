@@ -5,18 +5,20 @@ JSON knows text, numbers, lists and objects with text for keys. A spell curve
 date as text. restore() goes by the value's type to put each back, so a page
 drawn from saved numbers is the very page drawn from fresh ones. Saved data
 that doesn't fit its type (it's from an older version of the simulator, say)
-raises MisfitError, which says where.
+raises MisfitError, which says where. So does loads() for a file that's
+damaged in a way Python's own reader lets by.
 
 Typical use:
 
     text = typed_json.dumps(profile)
-    profile = typed_json.restore(json.loads(text), classify.Profile)
+    profile = typed_json.restore(typed_json.loads(text), classify.Profile)
 """
 
 import contextlib
 import dataclasses
 import datetime
 import json
+import math
 import types
 import typing
 from typing import Any
@@ -36,6 +38,28 @@ def dumps(value: Any) -> str:
     a row. Named tuples and dataclasses become objects.
     """
     return _lines(_plain(value), 0)
+
+
+def loads(text: str | bytes) -> Any:
+    """Reads JSON from a file or the web, which may be damaged.
+
+    Raises:
+        ValueError: It isn't JSON. That's a MisfitError for what json.loads
+            doesn't refuse in that way: a number that isn't one (NaN, or too
+            big to hold), and lists inside lists without end.
+    """
+    try:
+        return json.loads(text, parse_constant=_number, parse_float=_number)
+    except RecursionError as error:
+        raise MisfitError("its lists are nested too deep") from error
+
+
+def _number(text: str) -> float:
+    """Reads a number with a decimal point, or one of JSON's odd ones."""
+    number = float(text)
+    if not math.isfinite(number):
+        raise MisfitError(f"{text} isn't a number")
+    return number
 
 
 def _lines(value: Any, indent: int) -> str:
@@ -80,7 +104,7 @@ def restore(data: Any, shape: Any, where: str = "data") -> Any:
     """Reads a value back from its JSON.
 
     Args:
-        data: The value as json.loads gives it.
+        data: The value as loads gives it.
         shape: Its type: a TypedDict, a named tuple, a dataclass,
             dict[int, float], tuple[float, float], int | str and so on.
         where: What the value is, for the error.

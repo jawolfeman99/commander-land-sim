@@ -17,14 +17,13 @@ Typical use:
 
 import http
 import http.client
-import json
 import re
 import urllib.error
 import urllib.request
 from typing import Any
 
 import modules
-from modules import deckfile
+from modules import deckfile, typed_json
 
 ARCHIDEKT = re.compile(
     r"^https?://(?:www\.)?archidekt\.com/(?:api/)?decks/(\d{1,12})(?:[/?#]|$)",
@@ -101,7 +100,7 @@ def fetch(link: str) -> tuple[str, str]:
         with urllib.request.urlopen(  # noqa: S310 (fixed https address)
             request, timeout=TIMEOUT
         ) as response:
-            deck = json.loads(response.read().decode("utf-8"))
+            deck = typed_json.loads(response.read())
     except urllib.error.HTTPError as error:
         if error.code in (
             http.HTTPStatus.UNAUTHORIZED,

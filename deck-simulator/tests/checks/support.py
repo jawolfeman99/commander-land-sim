@@ -67,6 +67,8 @@ JUDGED = os.path.join(TESTS, "judged_cards.json")
 # "Today" for the tests, so a previewed card stays unreleased in them after
 # its real release day.
 TEST_DAY = "2026-12-17"
+# A damaged file's text: lists inside lists, deeper than Python can read.
+TOO_DEEP = "[" * 100_000
 # When a made-up check was made.
 CHECKED = datetime.datetime(
     2026, 12, 17, 9, 5, tzinfo=datetime.timezone(datetime.timedelta(hours=-8))

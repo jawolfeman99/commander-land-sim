@@ -177,7 +177,7 @@ Magic gets new cards all year, and a fix for one card can break another. So the 
 
 **Showing its work.** You can ask why any card got its kind, and every number in a report is saved where you can look it up. So when something looks wrong, you can trace it back to the rule that caused it.
 
-It’s also careful with your computer. It only contacts Scryfall and, if you give it a link, Archidekt, a website for decks. It never writes over files of yours. And when something goes wrong, such as no internet, it says what happened and what to try.
+It’s also careful with your computer. It only contacts Scryfall and, if you give it a link, Archidekt, a website for decks. It never writes over files of yours. And when something goes wrong, such as no internet or a damaged file, it says what happened and what to try.
 
 ## Appendix A. Every file
 

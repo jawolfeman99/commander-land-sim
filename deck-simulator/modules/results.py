@@ -25,7 +25,6 @@ Typical use:
 
 import csv
 import dataclasses
-import json
 import os
 import platform
 from collections.abc import Mapping, Sequence
@@ -295,7 +294,7 @@ def _read(folder: str, name: str) -> Any:
     if not os.path.isfile(path):
         return None
     with open(path, encoding="utf-8") as data:
-        return json.load(data)
+        return typed_json.loads(data.read())
 
 
 def _restored(deck: dict[str, Any], rows: Any) -> deck_results.DeckResults:
