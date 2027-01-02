@@ -819,9 +819,13 @@ WANTS_CASES = {
     # Dralnu, Lich Lord's plan could cut his instants.
     "{T}: Target artifact or sorcery card in your graveyard gains flashback "
     "until end of turn.": ["Recruiter", "Rock"],
-    # Any creature but a few (Captain Jonathan Archer).
-    "Non-Dog creatures you control have haste.": [],
-    "Other non-Dog creatures you control have haste.": [],
+    # Winota, Joiner of Forces is built on them: a plan must not offer her
+    # Ornithopter as a cut.
+    "Whenever a non-Human creature you control attacks, you gain 1 life.": [
+        "Elf",
+        "Emeritus",
+        "Recruiter",
+    ],
     # Nearly every deck is full of these.
     "Creatures you control have haste.": [],
     "Each nontoken creature you control has haste.": [],

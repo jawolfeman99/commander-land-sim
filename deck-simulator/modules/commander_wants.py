@@ -114,12 +114,7 @@ def _narrow(words: str) -> list[str]:
     narrow = [
         types
         for types in each
-        # "Non-Borg creatures" are nearly all of them.
-        if not {
-            word.removesuffix("s")
-            for word in types.lower().split()
-            if not word.startswith("non-")
-        }
+        if not {word.removesuffix("s") for word in types.lower().split()}
         <= _BROAD
     ]
     if narrow == each:
