@@ -28,9 +28,11 @@ def load(folder: str, module_name: str) -> types.ModuleType:
         The module.
 
     Raises:
-        ImportError: There's no such file, or a different module of that
-            name is already loaded (such as the curve/ folder itself, which
-            a plain "import curve" from the project folder finds).
+        SystemExit: There's no such file: the simulator's folder was copied
+            without the project around it.
+        ImportError: A different module of that name is already loaded
+            (such as the curve/ folder itself, which a plain "import curve"
+            from the project folder finds).
     """
     path = os.path.join(modules.PROJECT_ROOT, folder, module_name + ".py")
     loaded = sys.modules.get(module_name)
@@ -42,6 +44,13 @@ def load(folder: str, module_name: str) -> types.ModuleType:
             f"a different '{module_name}' is already loaded "
             f"({where or 'a folder, not a file'}), not {folder}/"
             f"{module_name}.py"
+        )
+    if not os.path.isfile(path):
+        raise SystemExit(
+            f"There's no {folder}/{module_name}.py in {modules.PROJECT_ROOT}. "
+            "The simulator plays the sims in the folders around its own, so "
+            "it needs the whole project: download it again and keep them "
+            "together."
         )
     sys.path.insert(0, os.path.join(modules.PROJECT_ROOT, folder))
     spec = importlib.util.spec_from_file_location(module_name, path)

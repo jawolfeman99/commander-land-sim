@@ -8,6 +8,12 @@
 # It finds Python 3.10 or newer; if there's none, it says how to get it.
 cd "$(dirname "$0")" || exit 1
 
+if [ ! -f analyze.py ]; then
+    echo "The simulator's other files aren't here. Keep check-decks in its"
+    echo "folder: unzip the whole download, and double-click it there."
+    exit 1
+fi
+
 # Runs Python 3.10 or newer?
 new_enough() {
     "$1" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1

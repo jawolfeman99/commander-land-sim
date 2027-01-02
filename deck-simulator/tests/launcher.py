@@ -183,6 +183,20 @@ def start(
     return said, opened.read_text(encoding="utf-8").split()
 
 
+def alone(simulator: pathlib.Path, aside: pathlib.Path) -> str:
+    """Says what's wrong with the launcher by itself, or "".
+
+    Windows takes just the one file out when it's double-clicked inside the
+    .zip. It should say to extract the rest.
+    """
+    folder = aside / "alone"
+    folder.mkdir()
+    for name in ("check-decks.bat", "check-decks.command"):
+        shutil.copy(simulator / name, folder)
+    said, _ = start(folder, Run("alone", "", folder, "4"), aside)
+    return "" if "other files aren't here" in said else f"it printed:\n{said}"
+
+
 def problem(run: Run, said: str, addresses: list[str]) -> str:
     """Says what's wrong with what a run did, or "".
 
@@ -269,11 +283,14 @@ def main() -> None:
             if wrong := problem(run, said, addresses):
                 failed += 1
                 print(f"FAIL {run.name}: {wrong}. It printed:\n{said}")
+        lone = alone(simulator, pathlib.Path(aside))
+        if lone:
+            print(f"FAIL the launcher by itself: {lone}")
     print(
         f"launcher: {len(runs) - failed} of {len(runs)} ways to check a deck "
         f"work from a folder named {folder_name!r}"
     )
-    sys.exit(bool(failed))
+    sys.exit(bool(failed or lone))
 
 
 if __name__ == "__main__":

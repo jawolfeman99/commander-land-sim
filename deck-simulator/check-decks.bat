@@ -9,6 +9,15 @@ rem if there's none, it offers to install it with winget, after asking.
 setlocal
 cd /d "%~dp0"
 
+rem Double-clicked inside the .zip, Windows takes out this file alone.
+if not exist analyze.py (
+    echo The simulator's other files aren't here. If you opened the .zip, close
+    echo it, right-click it, pick "Extract All", and double-click check-decks in
+    echo the folder that makes.
+    if not defined CI pause
+    exit /b 1
+)
+
 set "PY="
 call :try py -3
 if not defined PY call :try python

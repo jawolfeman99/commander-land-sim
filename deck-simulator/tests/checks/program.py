@@ -334,6 +334,16 @@ def check_failure_paths() -> int:
         """Stands in for Archidekt answering with a list, not a deck."""
         return io.BytesIO(b"[1, 2]")
 
+    try:
+        sim_loader.load("no-such-folder", "no_such_sim")
+        message = ""
+    except SystemExit as error:
+        message = str(error.code)
+    checks.append(
+        ("only the simulator's folder copied", "whole project" in message)
+    )
+    checks += _unusable_files()
+
     saved_urlopen = urllib.request.urlopen
     urllib.request.urlopen = odd_reply
     try:
@@ -413,6 +423,44 @@ def check_failure_paths() -> int:
         )
     )
     return support.tally("failure paths", checks)
+
+
+def _unusable_files() -> list[tuple[str, bool]]:
+    """Checks a file or folder that can't be used is named, with no error."""
+    deck = os.path.join(support.DECKS, "companion_arena.txt")
+    saved = os.path.join(results.DATA, results.CLASSIFICATION)
+    checks = []
+    with tempfile.TemporaryDirectory() as folder, _saved_cards(folder):
+        a_file = os.path.join(folder, "taken")
+        results.write_text(a_file, "mine")
+
+        def said(out: str) -> str:
+            """Returns what stops a check whose results go here."""
+            try:
+                _run(deck, "--offline", "--sort-only", "--out", out)
+            except SystemExit as error:
+                return str(error.code)
+            return ""
+
+        checks.append(("--out is a file", a_file in said(a_file)))
+        # As Excel does: it lets nobody else write a file it has open.
+        real = open
+
+        def locked(path: Any, mode: str = "r", **how: Any) -> Any:
+            """Opens any file but the one Excel has open."""
+            if str(path).endswith(saved) and "w" in mode:
+                raise PermissionError(13, "Permission denied", path)
+            return real(path, mode, **how)
+
+        with mock.patch("builtins.open", locked):
+            stopped = said(os.path.join(folder, "out"))
+        checks.append(
+            (
+                "a table open in Excel",
+                saved in stopped and "close it" in stopped,
+            )
+        )
+    return checks
 
 
 def check_same_everywhere() -> int:

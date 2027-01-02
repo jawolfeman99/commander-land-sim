@@ -98,6 +98,10 @@ def main() -> None:
     except KeyboardInterrupt:
         console.clear_progress()
         sys.exit("Stopped. A deck that was being checked has no report.")
+    except OSError as error:
+        if not error.filename:
+            raise
+        sys.exit(file_problem(error))
 
 
 def run() -> None:
@@ -133,6 +137,15 @@ def run() -> None:
         sys.exit(1)
 
 
+def file_problem(error: OSError) -> str:
+    """Says which file or folder can't be used, and what to try."""
+    return (
+        f"Couldn't use {error.filename}: {error.strerror}. If it's open in "
+        "another program, such as Excel, close it and try again. If you can't "
+        "save there, give another folder with --out."
+    )
+
+
 def skip_reason(error: BaseException) -> str:
     """Says why a deck was skipped, in one line.
 
@@ -145,6 +158,8 @@ def skip_reason(error: BaseException) -> str:
     """
     if isinstance(error, SystemExit):
         return str(error)
+    if isinstance(error, OSError) and error.filename:
+        return file_problem(error)
     return (
         f"{type(error).__name__}: {error} (check this deck on its own to see "
         f"the full error)"
