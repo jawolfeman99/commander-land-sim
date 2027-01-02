@@ -359,7 +359,7 @@ def sim_text(asked: question.Question[Any], rows: sim_rows.Rows) -> str:
     if not tables:
         answer = sim_tables.plain(row["answer"])
         lines += textwrap.wrap(
-            answer[:1].upper() + answer[1:],
+            wording.capitalized(answer),
             WIDTH,
             initial_indent="  ",
             subsequent_indent="  ",

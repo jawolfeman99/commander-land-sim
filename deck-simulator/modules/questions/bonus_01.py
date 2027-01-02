@@ -122,8 +122,8 @@ def _verdict(
         else f"Your {costs[0]}-mana commander comes down"
     ) + f" on turn {details['turn']:.1f} on average"
     if details["colors"]:
-        text = (
-            f"Counting the colors your lands make, {text[0].lower()}{text[1:]}"
+        text = "Counting the colors your lands make, " + wording.uncapitalized(
+            text
         )
     # The sim tracks a few turns (3 to 6); a cheaper commander is judged by
     # the first of them, a pricier one by its average turn.

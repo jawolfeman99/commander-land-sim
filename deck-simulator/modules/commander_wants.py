@@ -18,7 +18,7 @@ Typical use:
 import re
 from collections.abc import Iterable, Mapping
 
-from modules import card_types, cardtext, draw_needs, scryfall
+from modules import card_types, cardtext, draw_needs, scryfall, wording
 
 # Where a card names a type it works with: "Officers you control", "Dragon
 # spells you cast", "put an Angel, Demon, or Dragon creature card from your
@@ -98,7 +98,7 @@ def _same_type(one: str, other: str) -> bool:
 
 def _uncapped(words: str) -> str:
     """Undoes a sentence's capital: "White", but not "Elf", a type's own."""
-    small = words[0].lower() + words[1:]
+    small = wording.uncapitalized(words)
     first = small.split()[0]
     return small if re.fullmatch(card_types.TYPES, first) else words
 

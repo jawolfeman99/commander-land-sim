@@ -209,8 +209,7 @@ def to_fix(rows: sim_rows.Rows) -> str:
     verdict = QUESTION.verdict_in(rows)
     if verdict is None or verdict["status"] != advice.TRY:
         return ""
-    title = verdict["title"]
-    return title[0].lower() + title[1:]
+    return wording.uncapitalized(verdict["title"])
 
 
 def _cost_table(details: Details) -> sim_tables.Table:

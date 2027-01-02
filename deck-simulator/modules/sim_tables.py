@@ -18,7 +18,7 @@ import re
 from collections.abc import Sequence
 from typing import NamedTuple
 
-from modules import health, sim_rows
+from modules import health, sim_rows, wording
 
 
 class Table(NamedTuple):
@@ -137,8 +137,7 @@ def signs(
     compared = health.compare(played, benchmark)
     lines = [
         [
-            f"{seen.sign.name}: "
-            f"{seen.sign.measure[0].lower()}{seen.sign.measure[1:]}",
+            f"{seen.sign.name}: {wording.uncapitalized(seen.sign.measure)}",
             *(
                 f"{reading.label.icon} {reading.number}"
                 + "*" * (reading.luck != "")
@@ -167,7 +166,7 @@ def signs(
         if status != health.ON_PURPOSE or status in used
     )
     stars = {
-        reading.luck: f" * {reading.luck[0].upper()}{reading.luck[1:]}."
+        reading.luck: f" * {wording.capitalized(reading.luck)}."
         for seen in compared
         for reading in seen.readings
         if reading.luck
@@ -201,7 +200,7 @@ class KeyNumber(NamedTuple):
     def note(self) -> str:
         """Says it in short, for under a sim's tables."""
         return (
-            f"{self.label[0].upper()}{self.label[1:]}: {self.value}"
+            f"{wording.capitalized(self.label)}: {self.value}"
             + (f", give or take {self.margin}" if self.margin else "")
             + (f" ({self.games})" if self.games else "")
         )

@@ -329,7 +329,7 @@ def _nothing_to_change(rows: sim_rows.Rows) -> str:
         return (
             "Nothing stands out to change, though "
             f'<a href="#{your_deck.QUESTION.anchor}">'
-            f"{html.escape(title[0].lower() + title[1:])}</a>."
+            f"{html.escape(wording.uncapitalized(title))}</a>."
         )
     return (
         "Nothing stands out to change: your deck sets up about as well as "

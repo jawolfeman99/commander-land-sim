@@ -27,6 +27,7 @@ from modules import (
     sim_cards,
     sim_rows,
     sim_tables,
+    wording,
 )
 
 REPORT, DECKLIST, SIMS = "report.html", "decklist.html", "sims.html"
@@ -274,7 +275,7 @@ def _sim(asked: question.Question[Any], rows: sim_rows.Rows) -> list[str]:
     tables = asked.tables_in(rows)
     if not tables:
         answer = sim_tables.plain(row["answer"])
-        parts.append(f"<p>{html.escape(answer[:1].upper() + answer[1:])}</p>")
+        parts.append(f"<p>{html.escape(wording.capitalized(answer))}</p>")
     parts += map(page_shell.sim_table, tables)
     for note in (asked.counts_in(rows), asked.note_in(rows)):
         if note:

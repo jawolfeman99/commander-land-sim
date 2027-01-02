@@ -21,6 +21,7 @@ from modules import (
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 
 # Each way swaps this many cards, or as many as the deck has for it if that's
@@ -231,7 +232,7 @@ def trade_words(
     for key, name, notice in SPENT:
         was, now = before[key], after[key]
         if abs(now - was) >= notice:
-            words = f"{name[0].lower()}{name[1:]} ({was:.1f} to {now:.1f})"
+            words = f"{wording.uncapitalized(name)} ({was:.1f} to {now:.1f})"
             if now > was:
                 better.append(f"more {words}")
             else:

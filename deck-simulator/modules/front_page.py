@@ -169,7 +169,7 @@ def _why(
             page_shell.box(
                 "good",
                 f"{health.LABELS[health.HEALTHY].icon} Working",
-                names[0].upper() + names[1:],
+                wording.capitalized(names),
                 "<p>About as good as the benchmark deck, or better.</p>"
                 '<details class="numbers"><summary>Show the numbers</summary>'
                 + "".join(_sign_box(found, seen) for seen in healthy)
@@ -346,7 +346,7 @@ def _after(found: deck_results.DeckResults, step: Step) -> str:
         or verdict["status"] not in (advice.TRY, advice.LOOK)
     ):
         return ""
-    title = html.escape(verdict["title"][0].lower() + verdict["title"][1:])
+    title = html.escape(wording.uncapitalized(verdict["title"]))
     return (
         f' After that, look at your colors: <a href="#{asked.anchor}">'
         f"{title}</a>."

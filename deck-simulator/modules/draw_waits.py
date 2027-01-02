@@ -93,7 +93,7 @@ def condition(card: Card, does: Callable[[str], bool]) -> str:
         if stated := stages.condition(sentence):
             needs.append(stated)
         elif found := THEN_ONLY.search(sentence):
-            needs.append(f"sometimes ({found[1][0].lower()}{found[1][1:]})")
+            needs.append(f"sometimes ({wording.uncapitalized(found[1])})")
         else:
             return ""
     return needs[0] if needs else ""

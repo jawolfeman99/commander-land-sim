@@ -21,6 +21,7 @@ from modules import (
     sim_run,
     sim_tables,
     whole_deck,
+    wording,
 )
 from modules.questions import land_sweep, plan
 
@@ -237,7 +238,7 @@ def _tables(details: Details) -> list[sim_tables.Table]:
             ["Swap", "Extra mana by turn 8", "By turn 12"],
             [
                 [
-                    swap["swap"][:1].upper() + swap["swap"][1:],
+                    wording.capitalized(swap["swap"]),
                     _gain(swap["t8"]),
                     _gain(swap["t12"]),
                 ]

@@ -244,7 +244,7 @@ def _commander_problems(
     problem = commanders.commander_problem(cardtext.known(commander, cards))
     if not problem:
         return []
-    text = problem.text[0].upper() + problem.text[1:] + "."
+    text = wording.capitalized(problem.text) + "."
     if not problem.sure:
         return [Problem(text, "Read both cards to be sure.", illegal=False)]
     return [

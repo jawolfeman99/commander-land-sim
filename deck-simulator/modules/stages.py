@@ -21,6 +21,8 @@ Typical use:
 import re
 from typing import NamedTuple
 
+from modules import wording
+
 # "Max speed \u2014 {T}: Add {R}{R}": a name, then what it does.
 _NAMED = re.compile(r"^([A-Z][^:{\n\u2014.\"]*) \u2014 (.*)")
 # A sign for a name: The Soul Stone's "\u221e \u2014 At the beginning of your
@@ -169,7 +171,7 @@ def condition(words: str) -> str:
     # The sims cast everything in your main phase (Emergency Powers).
     if found and _ALWAYS_SO.search(found[1]):
         return ""
-    return found[1][0].lower() + found[1][1:] if found else ""
+    return wording.uncapitalized(found[1]) if found else ""
 
 
 def split(text: str) -> tuple[str, list[Stage]]:

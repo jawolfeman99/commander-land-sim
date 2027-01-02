@@ -29,6 +29,16 @@ def plural(count: int, word: str) -> str:
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
+def capitalized(text: str) -> str:
+    """Writes a text's first letter as a capital, and leaves the rest."""
+    return text[:1].upper() + text[1:]
+
+
+def uncapitalized(text: str) -> str:
+    """Writes a text's first letter small, to go inside a sentence."""
+    return text[:1].lower() + text[1:]
+
+
 def verb(count: int, word: str) -> str:
     """Returns a verb to go with a count: 1 land "enters", 2 lands "enter"."""
     if count != 1:

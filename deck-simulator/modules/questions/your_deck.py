@@ -108,7 +108,7 @@ def _verdict(
         f"comes down on turn {turn}",
         f"are out by turn {turn}",
     )
-    commander = f" {comes[0].upper()}{comes[1:]}"
+    commander = f" {wording.capitalized(comes)}"
     if not advice.is_clear(difference, margin, advice.SMALL_MANA):
         return advice.finding(
             advice.GOOD,
