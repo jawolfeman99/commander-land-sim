@@ -1,4 +1,4 @@
-"""Finds the decks to check, reads them and names their results folders.
+"""Finds the decks to check, reads them and makes their results folders.
 
 A deck can come from the staging folder (decks/: every decklist file in it,
 checked one after another), from a file or link given on the command line,
@@ -8,10 +8,11 @@ Typical use:
 
     for deck in staging.decks_to_check(args):       # args from options.read
         parsed = staging.read_decklist(deck)
-        staging.name_folder(deck, parsed, commander, cards)
+        staging.make_folder(deck, parsed.get("name", ""), commander, cards)
         deck.out_dir                                # its results go here
 """
 
+import contextlib
 import dataclasses
 import datetime
 import os
@@ -44,7 +45,7 @@ class Deck:
         source: A file path, a link, or PASTE for a pasted list.
         parent: The folder its results folder goes in.
         out_dir: The folder its results are written to. "" until the list is
-            read, which can say the deck's name (see name_folder), unless
+            read, which can say the deck's name (see make_folder), unless
             --out gives it.
         listing: The list's text when it came from a paste or a link, saved
             with the results as it came; "" for a file.
@@ -216,32 +217,37 @@ def read_decklist(deck: Deck, menu: bool = False) -> deckfile.ParsedList:
     return deckfile.read(deck.source)
 
 
-def name_folder(
+def make_folder(
     deck: Deck,
-    parsed: deckfile.ParsedList,
+    name: str,
     commander: list[str],
     cards: dict[str, scryfall.Card],
 ) -> None:
-    """Names a deck's results folder: the deck's name, the date and the time.
+    """Makes a deck's results folder: its name, the date and the time.
 
     A file's name is the deck's. A link's or paste's is the one the site or
     list gives it, or else its commander's (a two-faced card's front, both of
     a pair). Checking a deck again keeps the results it had: a name that's
-    taken gets __2, __3, ... added. The folder --out names stays as it is.
+    taken gets __2, __3, ... added, even if another check running right now
+    took it. The folder --out names stays as it is.
+
+    Args:
+        deck: The deck, which gets its out_dir.
+        name: The name its list or the site gives it, or "".
+        commander: The commander name(s) as listed.
+        cards: {name as listed: card}.
     """
     if deck.out_dir:
+        os.makedirs(deck.out_dir, exist_ok=True)
         return
     leaders = " and ".join(
         (cards[name]["name"] if name in cards else name).split(" // ")[0]
         for name in commander
     )
-    titles = (
-        [deck.short_name]
-        if deck.is_file
-        else [parsed.get("name") or "", leaders]
-    )
-    name = folder_name(titles, datetime.datetime.now())
-    deck.out_dir = _unused(os.path.join(deck.parent, name))
+    titles = [deck.short_name] if deck.is_file else [name, leaders]
+    titled = folder_name(titles, datetime.datetime.now())
+    os.makedirs(deck.parent, exist_ok=True)
+    deck.out_dir = _make_new(os.path.join(deck.parent, titled))
 
 
 def folder_name(titles: list[str], when: datetime.datetime) -> str:
@@ -276,10 +282,15 @@ def _safe(name: str, length: int) -> str:
     return plain[:length].rstrip("_")
 
 
-def _unused(folder: str) -> str:
-    """Adds __2, __3, ... to a folder's path if there's one there already."""
+def _make_new(folder: str) -> str:
+    """Makes a folder, adding __2, __3, ... if there's one there already.
+
+    Looking first and making it after would let two checks take the same one.
+    """
     path, number = folder, 1
-    while os.path.exists(path):
+    while True:
+        with contextlib.suppress(FileExistsError):
+            os.mkdir(path)
+            return path
         number += 1
         path = f"{folder}{SEPARATOR}{number}"
-    return path

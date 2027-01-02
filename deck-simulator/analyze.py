@@ -155,6 +155,7 @@ def check_deck(deck: staging.Deck, args: options.Options) -> None:
     """Reads one deck, reports on it, runs the sims and writes the files."""
     log = text_report.Tee()
     found, cards = sort_deck(deck, args, log)
+    staging.make_folder(deck, found.listing.name, found.commander, cards)
     results.save_deck(
         deck.out_dir, found, cards, deck.listing, options=sys.argv[1:]
     )
@@ -210,7 +211,6 @@ def sort_deck(
             f"{parsed['commander_from']} line (it's out of A-Z order and every "
             f"card fits its colors). If that's wrong, use --commander."
         )
-    staging.name_folder(deck, parsed, commander, cards)
     fixes = cardsort.read_overrides(args.overrides)
     fixes.update(options.card_fixes(args.as_, names))
     entries, listed = classify.build(parsed, cards, commander, fixes)

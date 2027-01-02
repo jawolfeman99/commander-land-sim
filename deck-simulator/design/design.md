@@ -61,7 +61,7 @@ Instead, each card is played as the nearest of {{kinds}} simple kinds. Arcane Si
 
 | Step | What goes in, and what comes out |
 |--------------------|--------------------------------------------------------------------------|
-| 1. Find the deck | Every list in `decks/`, or the file, Archidekt link or paste you name. Each check gets its own results folder. |
+| 1. Find the deck | Every list in `decks/`, or the file, Archidekt link or paste you name. Each check gets its own results folder, even when two run at the same moment. |
 | 2. Read the list | Text becomes names and counts. It knows Moxfield, Archidekt, Arena, MTGO, TappedOut and plain lists. |
 | 3. Look up cards | Names become card data. Each card is saved for {{cards kept}}, so most runs barely use the internet. |
 | 4. Sort the cards | Each card gets a kind, such as `rock` or `draw2`. The deck becomes a **profile**: counts of each kind, its spell curve, its colors and what its commander does. |

@@ -246,7 +246,7 @@ def _check_titles(results: support.Results) -> int:
     named = deckfile.parse("//NAME: My Deck\n1 Sol Ring")
     unreadable = deckfile.parse("//NAME: \u30c7\u30c3\u30ad\n1 Sol Ring")
     leaders = "Esika_God_of_the_Tree_and_Haldan_Avid_Arcanist"
-    for source, parsed, expected in (
+    cases = (
         (staging.PASTE, listed, leaders),
         # Not the site's name, or the deck's number there.
         (LINK, listed, leaders),
@@ -254,42 +254,59 @@ def _check_titles(results: support.Results) -> int:
         # A name with no letter from A to Z: the commander's is used.
         (LINK, unreadable, leaders),
         ("Atraxa v2.txt", named, "Atraxa_v2"),
-    ):
-        deck = staging.Deck(source, "r")
-        staging.name_folder(deck, parsed, pair, cards)
-        name = re.escape(os.path.join("r", expected))
-        if not re.fullmatch(name + r"__\d{4}_\d\d_\d\d_\d{4}", deck.out_dir):
-            results.fail(f"{source}: folder {deck.out_dir}, not {expected}")
+    )
+    with tempfile.TemporaryDirectory() as parent:
+        for source, parsed, expected in cases:
+            deck = staging.Deck(source, parent)
+            staging.make_folder(deck, parsed.get("name", ""), pair, cards)
+            name = os.path.relpath(deck.out_dir, parent)
+            if not re.fullmatch(
+                expected + r"__\d{4}_\d\d_\d\d_\d{4}(__\d)?", name
+            ):
+                results.fail(f"{source}: folder {name}, not {expected}")
+        here = os.path.join(parent, "here")
+        deck = staging.Deck(LINK, parent, out_dir=here)
+        staging.make_folder(deck, "My Deck", pair, cards)
+        if deck.out_dir != here:
+            results.fail(f"--out here: results go in {deck.out_dir}")
     for arguments, places in PARENT_CASES:
         decks = staging.decks_to_check(options.read(None, arguments))
         got = [(deck.parent, deck.out_dir) for deck in decks]
         if got != places:
             results.fail(f"{arguments}: results go in {got}")
-    deck = staging.Deck(LINK, "r", out_dir="here")
-    staging.name_folder(deck, named, pair, cards)
-    if deck.out_dir != "here":
-        results.fail(f"--out here: results go in {deck.out_dir}")
     return len(NAME_CASES) + len(ADDRESS_CASES) + 5 + len(PARENT_CASES) + 1
 
 
 def _check_taken(results: support.Results) -> int:
     """Checks that a deck never writes over another one's results.
 
+    The checks are made at the same moment, as in two windows: looking for a
+    name that's free, they'd all find the same one.
+
     Returns:
         How many cases it checked.
     """
-    parsed = deckfile.parse("1 Sol Ring")
-    expected = ["Atraxa", "Atraxa__2", "Atraxa__3"]
+    expected = ["Atraxa", *(f"Atraxa__{number}" for number in range(2, 9))]
+    at_once = threading.Barrier(len(expected))
     with (
         tempfile.TemporaryDirectory() as parent,
         mock.patch.object(staging, "folder_name", return_value="Atraxa"),
     ):
-        for name in expected:
-            deck = staging.Deck(LINK, parent)
-            staging.name_folder(deck, parsed, [], {})
-            if deck.out_dir != os.path.join(parent, name):
-                results.fail(f"folder {deck.out_dir}, expected {name}")
-            os.makedirs(deck.out_dir, exist_ok=True)
+        decks = [staging.Deck(LINK, parent) for _ in expected]
+
+        def make(deck: staging.Deck) -> None:
+            """Makes one deck's folder once every other is about to."""
+            at_once.wait()
+            staging.make_folder(deck, "", [], {})
+
+        checks = [threading.Thread(target=make, args=[deck]) for deck in decks]
+        for check in checks:
+            check.start()
+        for check in checks:
+            check.join()
+        made = sorted(os.path.relpath(deck.out_dir, parent) for deck in decks)
+        if made != expected:
+            results.fail(f"folders made at once: {made}")
     return len(expected)
 
 
