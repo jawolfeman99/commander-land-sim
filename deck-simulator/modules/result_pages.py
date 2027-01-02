@@ -162,7 +162,7 @@ def _card(line: decklist.Line) -> str:
 def _by_type(deck: decklist.Decklist) -> list[str]:
     """Returns the deck in columns, a list for each card type."""
     sections = [
-        f"<section><h3>{group.title} ({group.count})</h3><ul>"
+        f"<section><h3>{html.escape(group.title)} ({group.count})</h3><ul>"
         + "".join(
             f'<li><span class="n">{line.count}</span> {_card(line)}</li>'
             for line in group.lines

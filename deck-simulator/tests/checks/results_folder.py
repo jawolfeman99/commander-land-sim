@@ -1,5 +1,7 @@
 """Checks a results folder: what's saved, and that its pages draw again."""
 
+import dataclasses
+import html.parser
 import json
 import os
 import tempfile
@@ -326,3 +328,101 @@ def _misfits() -> list[tuple[str, bool]]:
             said = str(error)
         checks.append((f"{data!r} refused: {said!r}", said.startswith(why)))
     return checks
+
+
+# A script put in someone's saved results, where a page might show it.
+SCRIPT = "\"><script>alert(1)</script><img src=x onerror=alert(1)>'"
+
+
+class _Scripts(html.parser.HTMLParser):
+    """Finds whatever in a page would run as a script."""
+
+    def __init__(self, page: str) -> None:
+        """Reads the page."""
+        super().__init__()
+        self.found: list[str] = []
+        self.feed(page)
+
+    def handle_starttag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
+        """Notes a script, a handler such as onerror, or a javascript link."""
+        if tag == "script" or any(
+            name.startswith("on") or (value or "").startswith("javascript:")
+            for name, value in attrs
+        ):
+            self.found.append(self.get_starttag_text() or tag)
+
+
+def _texts(value: Any, name: str = "") -> set[str]:
+    """Names the fields that hold text, all the way down."""
+    if isinstance(value, dict):
+        return {key for k, part in value.items() for key in _texts(part, k)}
+    if isinstance(value, list):
+        return {key for part in value for key in _texts(part, name)}
+    return {name} if isinstance(value, str) else set()
+
+
+def _poisoned(value: Any, field: str, text: str, name: str = "") -> Any:
+    """Returns saved data with this put in every text a field holds."""
+    if isinstance(value, dict):
+        return {k: _poisoned(part, field, text, k) for k, part in value.items()}
+    if isinstance(value, list):
+        return [_poisoned(part, field, text, name) for part in value]
+    if name == field and isinstance(value, str):
+        return text if text.startswith("javascript:") else value + text
+    return value
+
+
+def check_hostile() -> int:
+    """Checks a results folder someone sends can't run a script.
+
+    Each field that holds text has one put in it, in turn, and the pages are
+    drawn from that. A folder that's refused is safe too.
+    """
+    found, cards = found_in("edge_copies")
+    # So every field that holds a list of words has one.
+    for row in found.rows or []:
+        if row["folder"] == "your-deck" and row["details"]:
+            row["details"]["causes"] = ["cheaper spells"]
+    found.listing = dataclasses.replace(
+        found.listing, url="https://archidekt.com/decks/1"
+    )
+    ran: dict[str, list[str]] = {}
+    drawn = 0
+    with tempfile.TemporaryDirectory() as folder:
+        results.save_deck(folder, found, cards)
+        results.save_sims(folder, found.rows or [])
+        saved = {}
+        for name in (results.DECK, results.SIMS):
+            path = os.path.join(folder, results.DATA, name)
+            with open(path, encoding="utf-8") as data:
+                saved[path] = json.load(data)
+        fields = {key for data in saved.values() for key in _texts(data)}
+        tries = [(field, SCRIPT) for field in sorted(fields)]
+        tries.append(("url", "javascript:alert(1)"))
+        for field, text in tries:
+            for path, data in saved.items():
+                results.write_text(
+                    path, json.dumps(_poisoned(data, field, text))
+                )
+            try:
+                pages = results.write_pages(folder, results.load(folder))
+            except (results.LoadError, KeyError):
+                continue
+            drawn += 1
+            for page in pages:
+                with open(
+                    os.path.join(folder, page), encoding="utf-8"
+                ) as drawn_page:
+                    scripts = _Scripts(drawn_page.read()).found
+                if scripts:
+                    ran[f"{field} in {page}"] = scripts[:1]
+    return support.tally(
+        "hostile results",
+        [
+            (f"no script runs: {ran}", not ran),
+            (f"most fields were drawn: {drawn} of {len(tries)}",
+             drawn > len(tries) / 2),
+        ],
+    )  # fmt: skip

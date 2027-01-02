@@ -119,6 +119,7 @@ CHECKS: dict[str, Callable[[], int]] = {
     "charts": report.check_charts,
     "report": report.check_report,
     "results": results_folder.check_results,
+    "hostile": results_folder.check_hostile,
     "guides": check_guides,
     "design": design_doc.check_design,
 }

@@ -331,7 +331,8 @@ def budget_section(found: deck_results.DeckResults) -> list[str]:
         parts.append(
             f"<p>What makes it "
             f"{'fast' if side in mana_budget.FASTER else 'big'}, next to the "
-            f"benchmark deck: {wording.join_words(details['causes'])}.</p>"
+            f"benchmark deck: "
+            f"{html.escape(wording.join_words(details['causes']))}.</p>"
         )
     if found.undersold:
         parts.append(
