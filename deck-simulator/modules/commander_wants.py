@@ -44,10 +44,11 @@ _THEIRS = re.compile(
     r"|\btheir (?:hand|library|graveyard)\b"
 )
 # A word that starts a sentence has a capital, as an Elf does, and so has one
-# after an ability's name: "Animal May-Ham \u2014 Other Spiders, Boars, ... you
-# control" (Spider-Ham, Peter Porker).
+# after an ability's name or cost: "Animal May-Ham \u2014 Other Spiders, Boars,
+# ... you control" (Spider-Ham, Peter Porker), "{T}: Target instant or sorcery
+# card in your graveyard" (Dralnu, Lich Lord).
 _STARTS = re.compile(
-    r"(?:^\W*|\u2014 )(?:All|Another|Each|Other|Target|This|You)\b"
+    r"(?:^\W*|\u2014 |: )(?:All|Another|Each|Other|Target|This|You)\b"
 )
 # Types that say little about a card: most of a deck's spells are one.
 _BROAD = {
@@ -113,7 +114,12 @@ def _narrow(words: str) -> list[str]:
     narrow = [
         types
         for types in each
-        if not {word.removesuffix("s") for word in types.lower().split()}
+        # "Non-Borg creatures" are nearly all of them.
+        if not {
+            word.removesuffix("s")
+            for word in types.lower().split()
+            if not word.startswith("non-")
+        }
         <= _BROAD
     ]
     if narrow == each:

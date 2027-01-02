@@ -816,6 +816,12 @@ WANTS_CASES = {
     "Creatures and artifacts you control have ward {1}.": ["Rock", "Sleuth"],
     "Sacrifice an artifact or creature you control: Scry 1.": [],
     "Hunt \u2014 Other Elves you control get +1/+1.": ["Elf"],
+    # Dralnu, Lich Lord's plan could cut his instants.
+    "{T}: Target artifact or sorcery card in your graveyard gains flashback "
+    "until end of turn.": ["Recruiter", "Rock"],
+    # Any creature but a few (Captain Jonathan Archer).
+    "Non-Dog creatures you control have haste.": [],
+    "Other non-Dog creatures you control have haste.": [],
     # Nearly every deck is full of these.
     "Creatures you control have haste.": [],
     "Each nontoken creature you control has haste.": [],
