@@ -493,7 +493,7 @@ def _outside(
 
     def exempt(entry: cardtext.Entry) -> bool:
         card = cards[entry["listed_as"]]
-        front = card["type_line"].split(" // ")[0]
+        front = cardtext.front_face(card)["type_line"]
         if rules["any_lands"] and "Land" in front:
             return True
         if rules["any_basics"] and front.startswith("Basic Land"):

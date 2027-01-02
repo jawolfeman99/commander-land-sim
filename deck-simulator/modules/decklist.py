@@ -106,7 +106,7 @@ class Decklist:
 
 def heading(card: scryfall.Card) -> str:
     """Returns the heading a card goes under, by its front face's type."""
-    front = card["type_line"].split(" // ")[0]
+    front = cardtext.front_face(card)["type_line"]
     types = front.split("\u2014")[0].split()
     headings = dict(TYPE_ORDER)
     return next((headings[kind] for kind in TYPE_FIRST if kind in types), OTHER)
