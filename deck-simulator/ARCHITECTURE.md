@@ -1,8 +1,8 @@
 # How the deck simulator fits together
 
-A guide for people who want to read or change the code. For running it, see the [README](README.md). This guide says
-how the parts work together; why it's designed this way is in `TECHNICAL_DESIGN.docx`; what one part does, and how to
-use it, is at the top of its own file. The simulator
+A guide for people who want to change the code. For running it, see the [README](README.md). **New to the project?** Read
+`TECHNICAL_DESIGN.docx` first: an overview of how it's built and why, in plain words. This guide has the details; what one
+part does, and how to use it, is at the top of its own file. The simulator
 lives in `deck-simulator/`, and the videos' sims it plays are in the project folder above it (`..`).
 
 - **Changing something?** Go to [where to make a change](#where-to-make-a-change).
@@ -18,7 +18,7 @@ lives in `deck-simulator/`, and the videos' sims it plays are in the project fol
 | `analyze.py` and `modules/` | Read a real decklist, look its cards up, sort them into the kinds the sims know, and run the deck through every sim. |
 | `decks/`, `results/`, `cache/` | Your decklists, their reports, and the saved card data (`cache/card_cache.json`) and banned list. Git ignores all three. |
 | `tests/` | The tests, with their decks and expected results. |
-| `TECHNICAL_DESIGN.docx`, `design/` | The design document: how the program works and why. Its words are in `design/design.md`, and `design/build.py` builds it, reading its lists and counts from the code. |
+| `TECHNICAL_DESIGN.docx`, `design/` | The design document: an overview of how the program is built and why, for anyone. Its words are in `design/design.md`, and `design/build.py` builds it, reading its lists and counts from the code. |
 | `tests/sisko/` | One real deck played card by card, with a rule written for each card. It has [its own README](tests/sisko/README.md). |
 | `../web/` | A JavaScript copy of `curve.py`, so the sim runs in a browser. |
 | `check-decks.bat`, `check-decks.command` | Double-click launchers: find Python 3.10 or newer (or help install it), then a menu (every deck in `decks/`, one file by its full path, a pasted list, or quit) runs `analyze.py --menu` (messages name the menu's choices, and an empty `decks/` doesn't ask for a paste) and opens the reports. Given options, they skip the menu. |
@@ -265,6 +265,9 @@ batches each deck's numbers keep (`by_batch` in `sim_rows.GameStats`). A questio
 (the land count, card draw, the commander's turn) reads it from `your_deck.vital_signs`, as the top of the report does,
 so the two never disagree.
 
+**A card is banned, unbanned, reworded or made a Game Changer.** Nothing to do: the lists are fetched each day, and a
+saved card after 30.
+
 **The bracket rules change.** Update `RULES_DATE`, `FAST_MANA`, `BRACKET_LIMITS` and `BRACKET_NAMES` in `legality.py`
 (the comment there links the announcement).
 
@@ -327,4 +330,8 @@ too, if they send you the folder.
 - Files later runs depend on (the card cache, the banned list) are written to a temporary file and then swapped in,
   so a crash never leaves half a file. A broken one is set aside as `.broken` and fetched again.
 - Decklist readers skip lines over 1,000 characters and cap counts at 999, so pasted text can't hang them.
+- A file that isn't a decklist stops after a few requests, once 250 of its lines turn out not to be cards
+  (`MOST_SEARCHED` in `scryfall.py`). A reply that isn't Scryfall's (a Wi-Fi sign-in page) counts as not reaching it.
+- `--out` replaces an earlier check's results, never files of your own (`in_the_way` in `results.py`).
+- Every saved word is escaped on the pages, so a results folder someone sends can't run a script (`check.py hostile`).
 - ruff's security rules (Bandit) run on every push.

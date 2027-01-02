@@ -62,7 +62,9 @@ Full experiment runs take minutes and use every core (`multiprocessing.Pool`), s
 - **Read the design first, and keep it right.** Before you change the simulator, read the parts of
   `deck-simulator/design/design.md` the change touches. It's the text of the technical design document,
   `TECHNICAL_DESIGN.docx`. When a feature, a rule or a step changes, update `design.md` in the same commit, run
-  `python design/build.py` and commit the new `.docx` with it. Never edit the `.docx` itself. Its counts and lists come
+  `python design/build.py` and commit the new `.docx` with it. It's an overview of the architecture that a kid who has
+  never seen the project can follow: explain each new word, and leave out how-to steps (they go in `ARCHITECTURE.md`),
+  review notes and recent fixes. Never edit the `.docx` itself. Its counts and lists come
   from the code, and `check.py design` fails while it's out of date. But a test can't tell when a sentence has stopped
   being true: read it and check. If a change goes against the design, say so before you build it.
 - **The videos' numbers never move by accident.** `curve/curve.py` is shared by every video after the mana curve one,

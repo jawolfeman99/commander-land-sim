@@ -36,7 +36,6 @@ from design import docx
 from modules import (
     cardsort,
     health,
-    keywords,
     legality,
     options,
     questions,
@@ -62,23 +61,21 @@ def values() -> dict[str, str]:
     """Returns the facts design.md names within a line: {name: words}."""
     typical = whole_deck.TYPICAL
     usual = options.read("", [])
-    marked = collections.Counter(each.does for each in keywords.KEYWORDS)
     return {
         "kinds": str(len(cardsort.KINDS)),
+        "file count": str(len(code_files())),
         "questions": str(len(questions.QUESTIONS)),
         "signs": str(len(health.SIGNS)),
-        "keywords": str(len(keywords.KEYWORDS)),
         "games": f"{usual.games:,}",
         "batches": str(usual.batches),
         "typical deck": f"{typical['lands']} lands, {typical['ramp']} ramp "
         f"and {typical['draw']} card draw",
         "cards kept": f"{scryfall.REFRESH_DAYS} days",
-        "most searched": str(scryfall.MOST_SEARCHED),
         "bracket date": legality.long_date(legality.RULES_DATE),
         "bracket age": f"{legality.RULES_AGE.days} days",
         "test decks": str(len(os.listdir(support.DECKS))),
         "popular cards": f"{len(support.read_json(support.POPULAR)):,}",
-    } | {does.name: str(marked[does]) for does in keywords.Does}
+    }
 
 
 def _kinds() -> docx.Table:
@@ -198,16 +195,9 @@ class Files:
             names += matching
         self._layers.append(names)
         return docx.Table(
-            ["File", "What it's for", "Used by"],
-            [
-                [
-                    f"`{name}`",
-                    self._purpose(name),
-                    str(sum(name in used for used in self._uses.values())),
-                ]
-                for name in names
-            ],
-            [26, 58, 10],
+            ["File", "What it's for"],
+            [[f"`{name}`", self._purpose(name)] for name in names],
+            [26, 68],
         )
 
     def _purpose(self, name: str) -> str:
@@ -312,7 +302,7 @@ def read_source() -> tuple[list[docx.Block], list[str]]:
             blocks.append(_block(filled))
     files.check()
     asked = set(FILLED.findall(text))
-    # A new way to mark a keyword, say, which the document should explain.
+    # A fact nobody reads would be worked out for nothing.
     problems += [
         f"design.md never says {{{{{name}}}}}"
         for name in [*facts, *(f"table {name}" for name in TABLES)]
