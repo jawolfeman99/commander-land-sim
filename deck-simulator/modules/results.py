@@ -50,10 +50,24 @@ DATA = "data"
 DECK, SIMS, ERRORS = "deck.json", "sims.json", "errors.txt"
 CLASSIFICATION, SIMS_TABLE = "classification.csv", "sims.csv"
 AS_GIVEN = "decklist-as-given.txt"
-# What a check may leave out, so an earlier check's copy must go first, and
-# what used to lie beside the report, before there was a data folder.
-SOMETIMES = (SIMS, SIMS_TABLE, ERRORS)
-ONCE_BESIDE = (DECK, CLASSIFICATION, SIMS_TABLE)
+# What a check may leave out, so an earlier check's copy must go first.
+SOMETIMES = (
+    os.path.join(DATA, SIMS),
+    os.path.join(DATA, SIMS_TABLE),
+    os.path.join(DATA, ERRORS),
+    result_pages.SIMS,
+)
+# Everything a check writes, or removes, in its results folder.
+WRITTEN = (
+    *SOMETIMES,
+    os.path.join(DATA, DECK),
+    os.path.join(DATA, CLASSIFICATION),
+    os.path.join(DATA, AS_GIVEN),
+    result_pages.REPORT,
+    result_pages.DECKLIST,
+    result_pages.LIST_FILE,
+    result_pages.TEXT_FILE,
+)
 CLASSIFICATION_FIELDS = [
     "name",
     "listed_as",
@@ -70,6 +84,36 @@ CLASSIFICATION_FIELDS = [
 
 class LoadError(ValueError):
     """A folder whose results can't be read back; it says why."""
+
+
+def in_the_way(folder: str, source: str) -> list[str]:
+    """Lists the files a check would replace that no check wrote.
+
+    Args:
+        folder: Where its results would go (--out).
+        source: The decklist, which is left alone if it's in there.
+
+    Returns:
+        Their names, or [] if the folder is free or has an earlier check's
+        results, which are replaced.
+    """
+    if os.path.isfile(os.path.join(folder, DATA, DECK)):
+        return []
+    return [
+        name
+        for name in WRITTEN
+        if os.path.exists(os.path.join(folder, name))
+        and not _is_list(os.path.join(folder, name), source)
+    ]
+
+
+def _is_list(path: str, source: str) -> bool:
+    """Says whether a file is the decklist being checked."""
+    return (
+        os.path.isfile(path)
+        and os.path.isfile(source)
+        and os.path.samefile(path, source)
+    )
 
 
 def save_deck(
@@ -146,22 +190,14 @@ def _write_decklist(folder: str, found: deck_results.DeckResults) -> None:
     """Writes decklist.txt, the deck by card type."""
     path = os.path.join(folder, result_pages.LIST_FILE)
     # With --out, the results can go in the folder the list itself is in.
-    if (
-        os.path.isfile(path)
-        and os.path.isfile(found.source)
-        and os.path.samefile(path, found.source)
-    ):
-        return
-    write_text(path, decklist.as_text(found.listing))
+    if not _is_list(path, found.source):
+        write_text(path, decklist.as_text(found.listing))
 
 
 def _remove_old(folder: str) -> None:
     """Removes what an earlier check left that this one may not write."""
-    for path in (
-        *(os.path.join(folder, DATA, name) for name in SOMETIMES),
-        *(os.path.join(folder, name) for name in ONCE_BESIDE),
-        os.path.join(folder, result_pages.SIMS),
-    ):
+    for name in SOMETIMES:
+        path = os.path.join(folder, name)
         if os.path.isfile(path):
             os.remove(path)
 

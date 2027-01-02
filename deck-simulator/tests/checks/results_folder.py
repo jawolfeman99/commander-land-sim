@@ -13,11 +13,13 @@ from modules import (
     deckfile,
     decklist,
     legality,
+    options,
     result_pages,
     results,
     rule_check,
     scryfall,
     sim_rows,
+    staging,
     typed_json,
 )
 from tests.checks import decks, sims, support
@@ -139,8 +141,62 @@ def check_results() -> int:
                 ),
             ]
     return support.tally(
-        "results folder", checks + _failed_sim() + _unreadable() + _misfits()
+        "results folder",
+        checks + _failed_sim() + _unreadable() + _misfits() + _in_the_way(),
     )
+
+
+def _in_the_way() -> list[tuple[str, bool]]:
+    """Checks --out never replaces files that aren't an earlier check's."""
+    found, cards = found_in("edge_copies")
+    checks = []
+    with tempfile.TemporaryDirectory() as folder:
+        deck = os.path.join(folder, result_pages.LIST_FILE)
+        results.write_text(deck, "1 Sol Ring\n")
+        mine = os.path.join(folder, "deck.json")
+        results.write_text(mine, "mine")
+
+        def ask(source: str) -> str:
+            """Returns why --out can't be this folder, or ""."""
+            words = [source, "--out", folder]
+            try:
+                staging.decks_to_check(options.read(None, words))
+            except SystemExit as error:
+                return str(error.code)
+            return ""
+
+        checks += [
+            ("--out in the list's own folder", not ask(deck)),
+            ("but not over another list", "decklist.txt" in ask("other.txt")),
+        ]
+        os.remove(deck)
+        results.save_deck(folder, found, cards)
+        results.save_sims(folder, found.rows or [])
+        results.write_pages(folder, found)
+        results.save_text(folder, found, [])
+        checks += [
+            ("--out over an earlier check's results", not ask("other.txt")),
+            ("a file of yours beside them stays", os.path.isfile(mine)),
+        ]
+        os.remove(os.path.join(folder, results.DATA, results.DECK))
+        said = ask("other.txt")
+        missed = [
+            name
+            for name in _written(folder) - {"deck.json"}
+            if name not in said
+        ]
+        checks.append((f"every file it writes is looked for: {missed}",
+                       not missed))  # fmt: skip
+    return checks
+
+
+def _written(folder: str) -> set[str]:
+    """Lists every file in a folder, those in its own folders too."""
+    return {
+        os.path.relpath(os.path.join(where, name), folder)
+        for where, _, names in os.walk(folder)
+        for name in names
+    }
 
 
 def _failed_sim() -> list[tuple[str, bool]]:

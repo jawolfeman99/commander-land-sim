@@ -264,7 +264,7 @@ A results folder holds everything, so someone can send you theirs and you can lo
 
 ### Safety
 
-The program only contacts Scryfall and Archidekt, at addresses it builds itself. Files it relies on are written to a temporary copy and swapped in, so a crash can’t leave half a file. Pasted lists have limits on line length and counts, so they can’t hang it. A paste ends at the Enter after it: a line that comes after a pause, with nothing right behind it. So a busy computer that holds a paste up partway doesn’t cut it short.
+The program only contacts Scryfall and Archidekt, at addresses it builds itself. Files it relies on are written to a temporary copy and swapped in, so a crash can’t leave half a file. `--out` only replaces an earlier check’s results, never files of your own. Pasted lists have limits on line length and counts, so they can’t hang it. A paste ends at the Enter after it: a line that comes after a pause, with nothing right behind it. So a busy computer that holds a paste up partway doesn’t cut it short.
 
 ## 10. The review’s findings in detail
 

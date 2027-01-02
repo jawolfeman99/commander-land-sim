@@ -20,7 +20,15 @@ import re
 import sys
 
 import modules
-from modules import deckfile, decklinks, options, paste, scryfall, wording
+from modules import (
+    deckfile,
+    decklinks,
+    options,
+    paste,
+    results,
+    scryfall,
+    wording,
+)
 
 # Decklist files the staging folder holds: text exports, MTGO's .dek and
 # CSV exports.
@@ -84,8 +92,9 @@ def decks_to_check(args: options.Options) -> list[Deck]:
     read here, before any deck is checked.
 
     Raises:
-        SystemExit: There's no deck to check; the message says how to give
-            one.
+        SystemExit: There's no deck to check, or --out is a folder with
+            your own files where the results would go; the message says what
+            to do.
     """
     sources = list(args.decklists)
     # "-" is the older way to ask for a paste; it still works.
@@ -105,6 +114,14 @@ def decks_to_check(args: options.Options) -> list[Deck]:
                 f"{args.decks}\n"
             )
     options.check(args, len(sources))
+    if args.out and len(sources) == 1:
+        taken = results.in_the_way(args.out, sources[0])
+        if taken:
+            raise SystemExit(
+                f"--out {args.out} has files of yours that the results would "
+                f"replace: {wording.join_words(taken)}. Give --out a new "
+                "folder, or an earlier check's to replace its results."
+            )
     pasted = paste.ask() if PASTE in sources else ""
     decks = []
     for source in sources:
