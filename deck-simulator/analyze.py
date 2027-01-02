@@ -89,6 +89,9 @@ from modules import (
     wording,
 )
 
+# What to say when what was given has no cards in it.
+NOT_A_LIST = 'Is it a decklist (one card per line, like "1 Sol Ring")?'
+
 
 def main() -> None:
     """Does what the command line asks; Ctrl+C stops it without an error."""
@@ -262,7 +265,7 @@ def fetch_cards(
     """Looks up cards (scryfall.lookup), stopping with a message if it can't.
 
     Raises:
-        SystemExit: Scryfall can't be reached.
+        SystemExit: Scryfall can't be reached, or the names aren't cards.
     """
     try:
         return scryfall.lookup(names, offline=offline, log=log)
@@ -271,6 +274,8 @@ def fetch_cards(
             f"{error}\nCheck your internet connection and run it again. "
             f"(--offline runs with the cached cards only, skipping the rest.)"
         ) from None
+    except scryfall.NotCardsError as error:
+        raise SystemExit(f"{error} {NOT_A_LIST}") from None
 
 
 def look_up_cards(
@@ -300,8 +305,8 @@ def look_up_cards(
         )
     if not set(names) - unknown:
         raise SystemExit(
-            "None of the cards in this list were found on Scryfall. Is it a "
-            'decklist (one card per line, like "1 Sol Ring")?'
+            f"None of the cards in this list were found on Scryfall. "
+            f"{NOT_A_LIST}"
         )
     return cards
 

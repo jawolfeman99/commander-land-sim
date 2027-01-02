@@ -172,7 +172,41 @@ def check_card_cache() -> int:
             )
         finally:
             scryfall.CACHE, scryfall.get_json = saved
-    return support.tally("card cache", checks + _shared_names())
+    return support.tally("card cache", checks + _shared_names() + _not_cards())
+
+
+def _not_cards() -> list[tuple[str, bool]]:
+    """Checks a long file that isn't a decklist is given up on early.
+
+    Every line of one used to be searched for, four times over: 5,000 lines
+    took 20,000 requests.
+    """
+    asked: list[str] = []
+
+    def answer(url: str, body: Any = None) -> Any:
+        """Answers as Scryfall does for words that aren't cards."""
+        asked.append(url)
+        return {"data": []} if body else None
+
+    lines = [f"Line {number} of a novel" for number in range(5000)]
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        mock.patch.object(scryfall, "CACHE", os.path.join(folder, "cards")),
+        mock.patch.object(scryfall, "get_json", answer),
+    ):
+        try:
+            analyze.fetch_cards(lines, False, lambda line: None)
+            said = ""
+        except SystemExit as error:
+            said = str(error.code)
+        early = len(asked)
+        few = analyze.fetch_cards(lines[:100], False, lambda line: None)
+    return [
+        (f"a novel isn't a decklist: {said}", "Is it a decklist" in said),
+        (f"found out early: {early} requests", early < 10),
+        ("a hundred unknown names are still searched for",
+         not few and len(asked) > early + 100),
+    ]  # fmt: skip
 
 
 def _shared_names() -> list[tuple[str, bool]]:

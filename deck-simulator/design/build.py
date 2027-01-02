@@ -73,6 +73,7 @@ def values() -> dict[str, str]:
         "typical deck": f"{typical['lands']} lands, {typical['ramp']} ramp "
         f"and {typical['draw']} card draw",
         "cards kept": f"{scryfall.REFRESH_DAYS} days",
+        "most searched": str(scryfall.MOST_SEARCHED),
         "bracket date": legality.long_date(legality.RULES_DATE),
         "bracket age": f"{legality.RULES_AGE.days} days",
         "test decks": str(len(os.listdir(support.DECKS))),

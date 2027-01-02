@@ -54,6 +54,16 @@ BATCH = 70  # names per /cards/collection request (Scryfall allows 75)
 REFRESH_DAYS = 30
 
 
+# Names Scryfall's collection lookup doesn't know that are searched for one by
+# one, which takes up to four requests each. A whole deck in another language,
+# its sideboard and maybeboard too, has fewer.
+MOST_SEARCHED = 250
+
+
+class NotCardsError(Exception):
+    """Far too many names aren't cards: it isn't a decklist."""
+
+
 class UnreachableError(Exception):
     """Scryfall couldn't be reached (no internet, or Scryfall is down)."""
 
@@ -277,6 +287,7 @@ def lookup(
     Raises:
         UnreachableError: Scryfall can't be reached and a name isn't saved.
             Whatever was fetched before that is saved to the cache first.
+        NotCardsError: Over MOST_SEARCHED names aren't cards.
     """
     names = list(names)
     cache = load_cache()
@@ -372,6 +383,12 @@ def _lookup(
                 cache[name] = match | {"fetched_at": today}
             else:
                 missing.append(name)
+        if len(missing) > MOST_SEARCHED:
+            raise NotCardsError(
+                f"Scryfall doesn't know {len(missing)} of the first "
+                f"{start + len(batch)} names in it, such as "
+                f"{missing[0][:40]!r}."
+            )
     for name in missing:
         _search_one(name, cache, today, log)
     if to_fetch:
