@@ -17,6 +17,7 @@ Typical use:
     cardtext.number("three")                  # 3
 """
 
+import functools
 import re
 from typing import Any, NamedTuple
 
@@ -761,6 +762,8 @@ _EVERYONE_EXILES = re.compile(
 )
 
 
+# Every rule that reads a card asks for its text again, about 20 times a card.
+@functools.lru_cache(maxsize=4096)
 def spell_out(text: str) -> str:
     """Spells out keyword actions and impulse draw as plain card draw."""
     for pattern, meaning in SPELLED_OUT:
