@@ -517,6 +517,19 @@ NOTE_CASES = [
         'gains "Whenever Kellan deals combat damage to a player, draw a card."',
         "draws only after you pay 2 mana",
     ),
+    # How many counters an extra turn takes, by then gone with the card (Lost
+    # Isle Calling). What another card had isn't this one's condition.
+    (
+        "Lost Isle",
+        "Enchantment",
+        2,
+        "Whenever you scry, put a verse counter on this enchantment.\n"
+        "{4}{U}{U}, Exile this enchantment: Draw a card for each verse counter "
+        "on this enchantment. If it had seven or more verse counters on it, "
+        "take an extra turn after this one.",
+        "gives you an extra turn, but only if it had seven or more verse "
+        "counters on it, which the sims don't play",
+    ),
     # You pay for a choice as much as for anything else.
     (
         "Hylda of the Icy Crown",

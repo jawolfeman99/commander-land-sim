@@ -54,11 +54,14 @@ UNEXPLAINED = ("Max speed",)
 # this ability this turn").
 # Your own turn comes around every time ("during each of your turns", "each
 # player's turn"), you do tap things for mana ("if you tap a permanent for
-# mana"), and what you reveal is up to you (Signal the Clans).
+# mana"), and what you reveal is up to you (Signal the Clans). "If it had seven
+# or more verse counters on it" makes sense alone: it's the card that says so
+# (Lost Isle Calling).
 _NEEDS = (
     r"((?:if|as long as|during)"
     r"(?! (?:able|you (?:do|don't|tap|reveal)|(?:a player|no one) does)\b"
-    r"| (?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
+    r"| (?!it ha[sd] \w+ or more [^,.\n]*\bcounters on it\b)"
+    r"(?:it|that|they|those|he|she|its|his|her)\b|(?<=\bif) the\b"
     # Hotshot Investigators' "if you controlled it".
     r"| you control(?:led)? (?:it|them),"
     r"|(?<=\bduring) (?:(?:each of )?your turns?\b(?! and\b)"
