@@ -789,6 +789,8 @@ WANTS_CASES = {
     "You may cast spells with mana value less than or equal to the number of "
     "Officers you control.": ["Officer", "Recruiter"],
     "Other Elves you control get +1/+1.": ["Elf"],
+    "At the beginning of combat on your turn, if another Elf entered the "
+    "battlefield under your control this turn, scry 1.": ["Elf"],
     "Target Elf gains trample until end of turn.": [],
     "Whenever an opponent casts an Elf spell, draw a card.": [],
     "Whenever you cast an artifact spell, you gain 1 life.": ["Rock"],

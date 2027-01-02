@@ -22,8 +22,13 @@ from modules import card_types, cardtext, draw_needs, scryfall
 
 # Where a card names a type it works with: "Officers you control", "Dragon
 # spells you cast", "put an Angel, Demon, or Dragon creature card from your
-# hand". Not "target Wizard" alone, which may be an opponent's.
-_CONTROLS = re.compile(rf"\b({card_types.TYPES}) you control\b")
+# hand", "if another Elf entered the battlefield under your control this turn"
+# (Galadriel, Elven-Queen). Not "target Wizard" alone, which may be an
+# opponent's.
+_CONTROLS = re.compile(
+    rf"\b({card_types.TYPES}) (?:you control\b"
+    r"|(?:entered|died)(?: the battlefield)? under your control\b)"
+)
 _PLAYS = re.compile(
     rf"\b({card_types.TYPES})(?: permanent)? (?:spell|card)s?\b"
 )
