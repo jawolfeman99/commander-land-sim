@@ -357,8 +357,8 @@ def main() -> None:
     blocks, problems = read_source()
     if problems:
         sys.exit("\n".join(problems))
-    docx.write(DOCUMENT, blocks)
-    print(f"Saved {DOCUMENT}")
+    written = docx.write(DOCUMENT, blocks)
+    print(f"{'Saved' if written else 'Nothing has changed in'} {DOCUMENT}")
 
 
 if __name__ == "__main__":

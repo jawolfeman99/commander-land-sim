@@ -7,6 +7,8 @@ to either leaves it out of date until it's built again.
 import glob
 import os
 import re
+import tempfile
+import zipfile
 
 from design import build, docx
 from tests.checks import support
@@ -27,8 +29,29 @@ def check_design() -> int:
             (f"{os.path.basename(drawing)}: no file {name}", name in files)
             for name in sorted(named)
         ]
-    current = docx.read(build.DOCUMENT) == docx.parts(blocks)
+    current = docx.is_current(build.DOCUMENT, blocks)
     checks.append(
         ("it's out of date: run python design/build.py", current),
     )
-    return support.tally("design", checks)
+    return support.tally("design", checks + _written_once())
+
+
+def _written_once() -> list[tuple[str, bool]]:
+    """Checks a document is only written again when its words change."""
+    blocks: list[docx.Block] = [docx.Heading(1, "Title")]
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "packed.docx")
+        # The same words, packed as another version of Python might.
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as document:
+            for name, contents in docx.parts(blocks).items():
+                document.writestr(name, contents)
+        same = docx.write(path, blocks)
+        changed = docx.write(path, [*blocks, docx.Text("More")])
+        with open(path, "wb") as broken:
+            broken.write(b"not a document")
+        repaired = docx.write(path, blocks)
+    return [
+        ("the same words aren't written again", not same),
+        ("new words are", changed),
+        ("and so is a damaged document", repaired),
+    ]

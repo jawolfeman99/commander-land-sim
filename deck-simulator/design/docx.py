@@ -496,13 +496,31 @@ def parts(blocks: list[Block]) -> dict[str, bytes]:
     }
 
 
-def write(path: str, blocks: list[Block]) -> None:
-    """Writes a document."""
+def is_current(path: str, blocks: list[Block]) -> bool:
+    """Says whether a file is already the document of these blocks."""
+    try:
+        return read(path) == parts(blocks)
+    except (FileNotFoundError, zipfile.BadZipFile):
+        return False
+
+
+def write(path: str, blocks: list[Block]) -> bool:
+    """Writes a document, unless the file holds it already.
+
+    Another version of Python can pack the same words into other bytes, and
+    git would take that for a change.
+
+    Returns:
+        Whether it was written.
+    """
+    if is_current(path, blocks):
+        return False
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as document:
         for name, contents in parts(blocks).items():
             inside = zipfile.ZipInfo(name, ZIP_TIME)
             inside.compress_type = zipfile.ZIP_DEFLATED
             document.writestr(inside, contents)
+    return True
 
 
 def read(path: str) -> dict[str, bytes]:
