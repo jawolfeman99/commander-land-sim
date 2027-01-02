@@ -20,7 +20,7 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from modules import cardtext, deckfile, scryfall
+from modules import card_types, cardtext, deckfile, scryfall
 
 Card = scryfall.Card
 
@@ -132,36 +132,6 @@ FILLER = {
 }
 
 
-def card_kinds(words: str) -> list[list[str]]:
-    """Splits a list of card types into groups.
-
-    "artifact creature and equipment" becomes [["artifact", "creature"],
-    ["equipment"]]: a card fits if every word of one group is in its type
-    line (see fits).
-    """
-    return [
-        group.split()
-        for group in re.split(r"\s*(?:,|\band\b|\bor\b)\s*", words.strip())
-        if group
-    ]
-
-
-def fits(card: Card, kinds: list[list[str]]) -> bool:
-    """Tells whether a card's front type line matches one group of kinds."""
-    type_line = card["type_line"].split(" // ")[0].lower()
-    type_words = set(re.findall(r"[\w-]+", type_line))
-    singular = {word[:-1] for word in type_words if word.endswith("s")}
-    return any(
-        all(
-            word in type_words
-            or word in singular
-            or word.rstrip("s") in type_words
-            for word in group
-        )
-        for group in kinds
-    )
-
-
 def deck_rules(commander_cards: Iterable[Card]) -> dict[str, Any]:
     """Reads what the commander(s) change about deck building.
 
@@ -172,9 +142,9 @@ def deck_rules(commander_cards: Iterable[Card]) -> dict[str, Any]:
         A dict with these keys:
             any_lands: Lands of any color are legal.
             any_basics: Basic lands of any color are legal.
-            any_color: [(kinds, mana value or None, at least)] for cards of
-                any color identity.
-            extra_color: [(kinds, how many)] extra colors of your choice.
+            any_color: [(types, mana value or None, at least)] for cards of
+                any color identity. Types are as printed: "Angel".
+            extra_color: [(types, how many)] extra colors of your choice.
             no_max_size: The deck has no maximum size.
             said: The rules read, in plain language.
             unknown: Sentences this code can't read.
@@ -216,8 +186,8 @@ def _read_rule(card: Card, sentence: str, rules: dict[str, Any]) -> None:
     rest = _read_any_color(card, rest, rules)
     rest = _read_extra_color(card, rest, rules)
     if CHOSEN_COLOR.search(rest):
-        # Every card fits the empty group of kinds (see fits).
-        rules["extra_color"].append(([[]], 1))
+        # Every card fits no types at all (see card_types.is_type).
+        rules["extra_color"].append(("", 1))
         rules["said"].append(
             f"{name}: you choose a color before the game, and it joins your "
             f"commander's colors"
@@ -247,7 +217,7 @@ def _read_land_rules(name: str, rest: str, rules: dict[str, Any]) -> str:
     return rest
 
 
-def _printed_kinds(match: re.Match[str], card: Card) -> str:
+def _printed_types(match: re.Match[str], card: Card) -> str:
     """Returns the card types a rule names, with the card's own capitals.
 
     Args:
@@ -262,18 +232,17 @@ def _printed_kinds(match: re.Match[str], card: Card) -> str:
 def _read_any_color(card: Card, rest: str, rules: dict[str, Any]) -> str:
     """Reads cards of any color identity; returns the rest."""
     for match in ANY_COLOR_CARDS.finditer(rest):
-        kinds = card_kinds(match.group(1))
+        types = _printed_types(match, card)
         mana_value = int(match.group(2)) if match.group(2) else None
         at_least = match.group(3) != "less"
-        rules["any_color"].append((kinds, mana_value, at_least))
+        rules["any_color"].append((types, mana_value, at_least))
         limit = (
             f" with mana value {mana_value} or {match.group(3)}"
             if mana_value is not None
             else ""
         )
         rules["said"].append(
-            f"{card['name']}: {_printed_kinds(match, card)} cards{limit} "
-            f"of any color are legal"
+            f"{card['name']}: {types} cards{limit} of any color are legal"
         )
     return ANY_COLOR_CARDS.sub(" ", rest)
 
@@ -287,11 +256,11 @@ def _read_extra_color(card: Card, rest: str, rules: dict[str, Any]) -> str:
         how_many = cardtext.number(match.group(2))
         if how_many is None:
             continue  # not a count: left for "unknown" below
-        rules["extra_color"].append((card_kinds(match.group(1)), how_many))
+        types = _printed_types(match, card)
+        rules["extra_color"].append((types, how_many))
         more = f"{match.group(2)} more color" + ("s" if how_many > 1 else "")
         rules["said"].append(
-            f"{card['name']}: {_printed_kinds(match, card)} cards may have "
-            f"{more} of your choice"
+            f"{card['name']}: {types} cards may have {more} of your choice"
         )
     return EXTRA_COLOR.sub(
         lambda match: (
@@ -519,6 +488,10 @@ def _outside(
         for color in cards[name].get("color_identity", [])
     }
 
+    def one_of(types: str, entry: cardtext.Entry) -> bool:
+        card = cards[entry["listed_as"]]
+        return card_types.fits(types, card, cardtext.front_face(card))
+
     def exempt(entry: cardtext.Entry) -> bool:
         card = cards[entry["listed_as"]]
         front = card["type_line"].split(" // ")[0]
@@ -526,8 +499,8 @@ def _outside(
             return True
         if rules["any_basics"] and front.startswith("Basic Land"):
             return True
-        for kinds, mana_value, at_least in rules["any_color"]:
-            if fits(card, kinds) and (
+        for types, mana_value, at_least in rules["any_color"]:
+            if one_of(types, entry) and (
                 mana_value is None
                 or (
                     cardtext.full_value(card) >= mana_value
@@ -546,10 +519,8 @@ def _outside(
     # "One color of your choice" for some kinds of cards (Tolabow): choose
     # the extra color(s) most of those cards need, as the deck's builder
     # would have.
-    for kinds, how_many in rules["extra_color"]:
-        candidates = [
-            entry for entry in outside if fits(cards[entry["listed_as"]], kinds)
-        ]
+    for types, how_many in rules["extra_color"]:
+        candidates = [entry for entry in outside if one_of(types, entry)]
         need: dict[str, int] = {}
         for entry in candidates:
             for color in set(entry["card_colors"]) - allowed:

@@ -115,7 +115,8 @@ def _let_in() -> list[str]:
     """Says what's wrong with the colors a commander's rule lets in.
 
     Maular, the Next Evolution's deck, with 7-mana creatures of every color,
-    was checked as if it needed only green mana.
+    was checked as if it needed only green mana. Seluma, Light of Aysen's list
+    was told a changeling, which is an Angel, was outside her colors.
     """
     maular = support.made_up_card(
         "Maular",
@@ -128,10 +129,13 @@ def _let_in() -> list[str]:
     cards = {"Maular": maular}
     for name, line, color in (
         ("Blue Dragon", "Creature \u2014 Dragon", "U"),
+        ("Black Changeling", "Creature \u2014 Shapeshifter", "B"),
         ("Red Goblin", "Creature \u2014 Goblin", "R"),
         ("Command Tower", "Land", ""),
     ):
         cards[name] = support.made_up_card(name, line, 0, "")
+        if "Changeling" in name:
+            cards[name]["keywords"] = ["Changeling"]
         cards[name]["color_identity"] = list(color)
     cards["Command Tower"]["oracle_text"] = (
         "{T}: Add one mana of any color in your commander's color identity."
@@ -146,7 +150,7 @@ def _let_in() -> list[str]:
     return [
         f"colors a rule lets in: {what} {got!r}, expected {wanted!r}"
         for what, got, wanted in (
-            ("the deck's colors", deck["colors"], "UG"),
+            ("the deck's colors", deck["colors"], "UBG"),
             ("cards to add", classify.new_card_colors(deck), "G"),
             ("Command Tower makes", tower["makes"], "G"),
         )
