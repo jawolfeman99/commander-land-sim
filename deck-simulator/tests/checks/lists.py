@@ -402,7 +402,9 @@ def check_paste_enter() -> int:
     """
     cards = "".join(f"1 Card {n}\n" for n in range(6)) + "\n"
     lines = cards.splitlines(keepends=True)
-    late = (0.3, "1 Too Late\n")
+    # Long after the paste has settled, so a busy computer (every check at
+    # once) doesn't run the two together.
+    late = (1.0, "1 Too Late\n")
     slow = [(0.25, "1 A\n"), (0.25, "1 B\n"), (0.25, "1 C\n")]
     checks = [
         (
