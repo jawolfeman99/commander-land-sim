@@ -69,6 +69,7 @@ def check_guides() -> int:
 # Each check by the name to run it by, in the order they run.
 CHECKS: dict[str, Callable[[], int]] = {
     "reader": lists.check_reader,
+    "files": lists.check_files,
     "links": lists.check_links,
     "staging": lists.check_staging,
     "paste": lists.check_paste_enter,

@@ -27,7 +27,14 @@ Typical use:
     result["kind"], result["why"]              # "rock", "mana rock"
 """
 
-from modules import cardtext, draw_cards, land_cards, ramp_cards, scryfall
+from modules import (
+    cardtext,
+    draw_cards,
+    land_cards,
+    plain_text,
+    ramp_cards,
+    scryfall,
+)
 
 Card = scryfall.Card
 
@@ -166,10 +173,9 @@ def read_overrides(path: str | None) -> dict[str, str]:
     overrides: dict[str, str] = {}
     if not path:
         return overrides
-    with open(path, encoding="utf-8-sig") as overrides_file:
-        for raw_line in overrides_file:
-            line = raw_line.split("#")[0].strip()
-            if "=" in line:
-                name, spec = line.rsplit("=", 1)
-                overrides[name.strip().lower()] = spec.strip()
+    for raw_line in plain_text.read(path).splitlines():
+        line = raw_line.split("#")[0].strip()
+        if "=" in line:
+            name, spec = line.rsplit("=", 1)
+            overrides[name.strip().lower()] = spec.strip()
     return overrides

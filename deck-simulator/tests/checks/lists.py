@@ -1,5 +1,6 @@
 """Checks reading decklists: files, pastes, the decks folder and links."""
 
+import codecs
 import datetime
 import json
 import os
@@ -10,7 +11,15 @@ import time
 from unittest import mock
 
 import modules
-from modules import deckfile, decklinks, options, paste, staging
+from modules import (
+    cardsort,
+    deckfile,
+    decklinks,
+    options,
+    paste,
+    plain_text,
+    staging,
+)
 from tests.checks import support
 
 # Reader-only cases: list text -> (blocks, commander header) it must give.
@@ -422,3 +431,54 @@ def check_paste_enter() -> int:
         ),
     ]
     return support.tally("paste Enter", checks)
+
+
+# A list with an accent and a Windows line end, as it's saved and as it's
+# read.
+SAVED_LIST = "1 J\u00f6tun Grunt\r\n30 Forest\r\n"
+READ_LIST = [[(1, "J\u00f6tun Grunt"), (30, "Forest")]]
+# Notepad's "ANSI", "Unicode" and "Unicode big endian" among them.
+ENCODINGS = ("utf-8", "utf-8-sig", "cp1252", "utf-16", "utf-32")
+
+
+def check_files() -> int:
+    """Checks a list reads the same however it was saved.
+
+    One that isn't text, or is far too big, is refused with a message.
+    """
+    checks = []
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.path.join(folder, "deck.txt")
+
+        def save(data: bytes) -> None:
+            """Saves the file."""
+            with open(path, "wb") as saved:
+                saved.write(data)
+
+        def refused() -> str:
+            """Returns why the file isn't read, or ""."""
+            try:
+                deckfile.read(path)
+            except SystemExit as error:
+                return str(error.code)
+            return ""
+
+        for encoding in ENCODINGS:
+            save(SAVED_LIST.encode(encoding))
+            checks.append(
+                (encoding, deckfile.read(path)["blocks"] == READ_LIST)
+            )
+        save(codecs.BOM_UTF16_BE + SAVED_LIST.encode("utf-16-be"))
+        checks.append(("utf-16-be", deckfile.read(path)["blocks"] == READ_LIST))
+        save("J\u00f6tun Grunt = rock\r\n".encode("utf-16"))
+        checks.append(
+            (
+                "overrides too",
+                cardsort.read_overrides(path) == {"j\u00f6tun grunt": "rock"},
+            )
+        )
+        save(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        checks.append(("a picture", "isn't a text file" in refused()))
+        save(b"1 Forest\n" * (plain_text.MAX_BYTES // 9 + 1))
+        checks.append(("a huge file", "too big" in refused()))
+    return support.tally("files", checks)

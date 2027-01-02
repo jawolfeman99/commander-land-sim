@@ -27,6 +27,8 @@ import math
 import re
 from typing import TypedDict
 
+from modules import plain_text
+
 
 class ParsedList(TypedDict, total=False):
     """A decklist as read, before any card is looked up.
@@ -299,8 +301,7 @@ def parse(text: str) -> ParsedList:
 
 def read(path: str) -> ParsedList:
     """Reads a decklist file (see parse), one copy of each card."""
-    with open(path, encoding="utf-8-sig") as list_file:
-        return one_copy_each(parse(list_file.read()))
+    return one_copy_each(parse(plain_text.read(path)))
 
 
 def one_copy_each(parsed: ParsedList) -> ParsedList:
