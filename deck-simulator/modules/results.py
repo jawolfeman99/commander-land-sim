@@ -274,7 +274,8 @@ def load(folder: str) -> deck_results.DeckResults:
         )
     try:
         return _restored(_read(folder, DECK), _read(folder, SIMS))
-    except (KeyError, ValueError) as error:
+    # What a part that's missing, or isn't what it should be, gives.
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
         reason = f"no {error}" if isinstance(error, KeyError) else str(error)
         raise LoadError(
             f"The results in {folder} are damaged or from another version of "

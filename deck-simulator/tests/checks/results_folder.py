@@ -266,6 +266,15 @@ def _unreadable() -> list[tuple[str, bool]]:
             checks.append((f"a cut-off {name}: {said}", "damaged" in said))
             results.write_text(path, text)
         checks.append(("and as it was, it reads", not _refused(folder)))
+        path = os.path.join(data, results.DECK)
+        with open(path, encoding="utf-8") as saved_file:
+            text = saved_file.read()
+        for other in ("[]", "5", "null", '{"cards": null}', '{"cards": [1]}'):
+            results.write_text(path, other)
+            checks.append(
+                (f"deck.json with {other}", "damaged" in _refused(folder))
+            )
+        results.write_text(path, text)
         path = os.path.join(data, results.SIMS)
         with open(path, encoding="utf-8") as saved_file:
             rows = json.load(saved_file)

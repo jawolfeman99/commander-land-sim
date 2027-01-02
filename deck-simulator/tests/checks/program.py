@@ -482,7 +482,7 @@ def check_same_everywhere() -> int:
         checks.append(
             (
                 "save waits out an open file",
-                safe_write.read_json(path, {}) == {"new": 1},
+                safe_write.read_json(path, {}, dict[str, int]) == {"new": 1},
             )
         )
     run = sim_run.new_run(support.deck_profile(), 300)

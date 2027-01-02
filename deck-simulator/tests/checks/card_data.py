@@ -1,11 +1,13 @@
 """Checks the card data: the cache, release dates, bans and brackets."""
 
 import datetime
+import json
 import os
 import tempfile
 import urllib.error
 import urllib.parse
 from typing import Any
+from unittest import mock
 
 from modules import deckbuilding, legality, scryfall
 from tests.checks import support
@@ -291,3 +293,55 @@ def check_brackets() -> int:
     ) not in " ".join(legality.describe(result, today=day_after)[-1:]):
         results.fail("old bracket rules aren't pointed out, or too soon")
     return results.finish(len(BRACKET_CASES) + 2)
+
+
+# What a damaged card cache, or saved lists, could hold instead.
+BROKEN = ("", "null", "5", "[]", '"text"', "{", '{"Sol Ring": null}',
+          '{"fetched": "2026-12-14T00:00:00+00:00"}')  # fmt: skip
+
+
+def check_broken_saves() -> int:
+    """Checks a damaged card cache or saved list is fetched again.
+
+    So is a list whose date can't be read, or is still to come: the
+    computer's clock was wrong, and the list would never be refreshed.
+    """
+    now = datetime.datetime.now(datetime.timezone.utc)
+    day = datetime.timedelta(days=1)
+    checks = []
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        mock.patch.object(scryfall, "CACHE", os.path.join(folder, "cards")),
+        mock.patch.object(legality, "LISTS", os.path.join(folder, "lists")),
+        mock.patch.object(legality, "search_names", lambda query: [query]),
+    ):
+
+        def save(path: str, text: str) -> None:
+            """Saves a damaged file."""
+            with open(path, "w", encoding="utf-8") as saved:
+                saved.write(text)
+
+        def refreshed() -> bool:
+            """Says whether the lists are fetched, not the saved ones."""
+            lists = legality.load_lists(log=lambda line: None)
+            return bool(lists and lists["banned"] != ["Saved"])
+
+        for text in BROKEN:
+            save(scryfall.CACHE, text)
+            cards = scryfall.load_cache()
+            checks.append((f"card cache {text!r}", cards == {}))
+            save(legality.LISTS, text)
+            checks.append((f"lists {text!r}", refreshed()))
+        for fetched, due in (
+            ("yesterday", True),
+            ("", True),
+            (now.replace(tzinfo=None).isoformat(), True),
+            ((now + 2 * day).isoformat(), True),
+            ((now - 2 * day).isoformat(), True),
+            ((now - day / 2).isoformat(), False),
+        ):
+            lists = {"fetched": fetched, "banned": ["Saved"],
+                     "game_changers": []}  # fmt: skip
+            save(legality.LISTS, json.dumps(lists))
+            checks.append((f"lists from {fetched!r}", refreshed() == due))
+    return support.tally("broken saves", checks)

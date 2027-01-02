@@ -215,10 +215,14 @@ def load_cache() -> dict[str, Card]:
     """Returns the card cache, {name as looked up: card}.
 
     A cache broken by a crash is set aside (card_cache.json.broken) and the
-    cards are fetched again.
+    cards are fetched again. So is an entry in it that isn't a card.
     """
-    cache: dict[str, Card] = safe_write.read_json(CACHE, default={})
-    return cache
+    cache = safe_write.read_json(CACHE, default={}, shape=dict[str, Any])
+    return {
+        name: card
+        for name, card in cache.items()
+        if isinstance(card, dict) and "name" in card
+    }
 
 
 def save_cache(cache: dict[str, Card]) -> None:

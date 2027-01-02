@@ -146,6 +146,32 @@ def local_date(fetched: str) -> str:
     return fetched_day(fetched).isoformat()
 
 
+class _Saved(TypedDict):
+    """What the saved lists must hold to be used."""
+
+    fetched: str
+    banned: list[str]
+    game_changers: list[str]
+
+
+def _saved_lists() -> tuple[Lists | None, datetime.timedelta]:
+    """Returns the saved lists, or None, and how long ago they were fetched.
+
+    Without a date that can be read, in UTC, they're fetched again.
+    """
+    never = None, datetime.timedelta.max
+    saved: Lists | None = safe_write.read_json(LISTS, None, _Saved)
+    if not saved:
+        return never
+    try:
+        when = datetime.datetime.fromisoformat(saved["fetched"])
+    except ValueError:
+        return never
+    if when.tzinfo is None:
+        return never
+    return saved, datetime.datetime.now(datetime.timezone.utc) - when
+
+
 def search_names(query: str) -> list[str]:
     """Returns every card name a Scryfall search finds, sorted."""
     return sorted(card["name"] for card in scryfall.search(query))
@@ -166,13 +192,10 @@ def load_lists(
         {"fetched": ISO time, "banned": [...], "game_changers": [...]}, or
         None when there is no saved copy and no internet.
     """
-    saved: Lists | None = safe_write.read_json(LISTS, default=None)
-    now = datetime.datetime.now(datetime.timezone.utc)
-    if saved and not refresh:
-        age = now - datetime.datetime.fromisoformat(saved["fetched"])
-        if age < MAX_AGE or offline:
-            return saved
-    if offline:
+    saved, age = _saved_lists()
+    # Lists from the future were saved while the computer's clock was wrong.
+    recent = datetime.timedelta(0) <= age < MAX_AGE
+    if offline or (recent and not refresh):
         return saved
     try:
         fresh: Lists = {
@@ -189,6 +212,7 @@ def load_lists(
             + fallback
         )
         return saved
+    now = datetime.datetime.now(datetime.timezone.utc)
     fresh["fetched"] = now.isoformat(timespec="seconds")
     safe_write.json_file(LISTS, fresh, indent=1)
     if saved:
