@@ -1127,6 +1127,17 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         for finds in ("finds you an instant card", "may find you a Gate card")
     ]
     finders = page([treasure, *tutors] + [plain] * 7)
+    # Two that cost less, one of them on a condition (Gandalf of the Secret
+    # Fire's deck had "Most often: ... (2 of them)" of 18 kinds).
+    cheaper = [
+        treasure | {"does": f"costs less{when}, which the sims don't play"}
+        for when in ("", ", but only if you control a commander")
+    ]
+    sometimes = page([treasure, *cheaper] + [plain] * 7)
+    mixed = page(
+        [treasure | {"does": f"does thing {number}"} for number in range(5)]
+        + [plain] * 5
+    )
     said = (
         "3 of your 10 spells do more than the sims count. Most often: "
         "\u201cmakes Treasure\u201d (2 of them)."
@@ -1146,8 +1157,16 @@ def _undersold(played: list[sim_rows.Row]) -> list[tuple[str, bool]]:
         ("a deck with few of them has no warning", "spells do" not in few),
         (
             "tutors count together",
-            "\u201cfinds you a card, which the sims don't play\u201d (2 of "
-            "them)" in finders,
+            "\u201cfinds you a card\u201d (2 of them)" in finders,
+        ),
+        (
+            "so do cards that do it on a condition",
+            "\u201ccosts less\u201d (2 of them)" in sometimes,
+        ),
+        (
+            "nothing is most common when each does its own",
+            "5 of your 10 spells do more than the sims count." in mixed
+            and "Most often" not in mixed,
         ),
     ]
 

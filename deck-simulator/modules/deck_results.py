@@ -25,6 +25,8 @@ from modules import (
 
 # The report warns you when at least this share of your spells do something
 # the sims don't play: past it, the deck is clearly faster than its numbers.
+# It names what they do most often when at least this share of them do it: 2 of
+# 18 would say nothing about the deck.
 MANY = 0.25
 # What the page says beside advice that DeckResults.missed can put off.
 INEXACT = "the sims can't play your commander exactly as it works"
@@ -90,10 +92,12 @@ class DeckResults:
         total = sum(entry["qty"] for entry in spells)
         if not does or does.total() < MANY * total:
             return ""
-        [(most, count)] = does.most_common(1)
         verb = wording.verb(does.total(), "do")
-        return (
+        says = (
             f"{does.total()} of your {wording.plural(total, 'spell')} {verb} "
-            "more than the sims count. Most often: "
-            f"\u201c{most}\u201d ({count} of them)."
+            "more than the sims count."
         )
+        [(most, count)] = does.most_common(1)
+        if count < MANY * does.total():
+            return says
+        return f"{says} Most often: \u201c{most}\u201d ({count} of them)."

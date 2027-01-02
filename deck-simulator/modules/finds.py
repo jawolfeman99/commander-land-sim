@@ -194,14 +194,16 @@ def in_short(does: str) -> str:
 
     What it does comes first, then its price: "makes Treasure, and costs 4"
     (Big Score). "Finds you an instant card" and "may find you a land card" are
-    both finding a card.
+    both finding a card. When it does that is left out: Deflecting Swat costs
+    less "only if you control a commander", and Blasphemous Act costs less too.
 
     Args:
         does: A Note's "does".
     """
     first, _, _ = does.partition(", and ")
+    first, _, _ = wording.without_unplayed(first).partition(", but only ")
     if re.match(r"(?:may )?finds? you\b", first):
-        return f"{SURE}a card{wording.UNPLAYED}"
+        return f"{SURE}a card"
     return first
 
 

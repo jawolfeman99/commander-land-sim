@@ -290,6 +290,7 @@ luck is marked "sometimes (by luck)" (Setzer, Wandering Gambler).
 
 When a quarter of your spells or more do something the sims don't play, the report says so before its advice and
 in "Fast or big?": "41 of your 67 spells do more than the sims count. Most often: “makes Treasure” (38 of them)."
+It names what they do most often only when a quarter of them or more do the same thing.
 
 ### What green, yellow and red mean
 
