@@ -43,6 +43,7 @@ from modules import (
     scryfall,
     sim_rows,
     typed_json,
+    wording,
 )
 
 # The raw numbers go in this folder inside the results.
@@ -107,12 +108,12 @@ def in_the_way(folder: str, source: str) -> list[str]:
     ]
 
 
-def _is_list(path: str, source: str) -> bool:
+def _is_list(path: str, list_file: str) -> bool:
     """Says whether a file is the decklist being checked."""
     return (
         os.path.isfile(path)
-        and os.path.isfile(source)
-        and os.path.samefile(path, source)
+        and os.path.isfile(list_file)
+        and os.path.samefile(path, list_file)
     )
 
 
@@ -122,6 +123,7 @@ def save_deck(
     cards: Mapping[str, scryfall.Card],
     as_given: str = "",
     options: Sequence[str] = (),
+    list_file: str = "",
 ) -> None:
     """Saves the deck, how it's sorted and the rules it breaks.
 
@@ -136,12 +138,13 @@ def save_deck(
             tidy decklist.txt leaves out: which printing each card is, and
             the sideboard.
         options: How the check was asked for, as typed.
+        list_file: The list's own file, which is never written over.
     """
     os.makedirs(os.path.join(folder, DATA), exist_ok=True)
     _remove_old(folder)
     if as_given:
         write_text(os.path.join(folder, DATA, AS_GIVEN), as_given)
-    _write_decklist(folder, found)
+    _write_decklist(folder, found, list_file)
     _write_table(
         os.path.join(folder, DATA, CLASSIFICATION),
         CLASSIFICATION_FIELDS,
@@ -153,7 +156,7 @@ def save_deck(
         "short_name": found.short_name,
         "name": found.listing.name,
         "url": found.listing.url,
-        "options": list(options),
+        "options": [wording.without_home(word) for word in options],
         "checked": checked.when.isoformat(timespec="seconds"),
         "banned_list": checked.banned_list,
         "commander": found.commander,
@@ -186,11 +189,13 @@ def _group_data(group: decklist.Group) -> dict[str, Any]:
     }
 
 
-def _write_decklist(folder: str, found: deck_results.DeckResults) -> None:
+def _write_decklist(
+    folder: str, found: deck_results.DeckResults, list_file: str
+) -> None:
     """Writes decklist.txt, the deck by card type."""
     path = os.path.join(folder, result_pages.LIST_FILE)
     # With --out, the results can go in the folder the list itself is in.
-    if not _is_list(path, found.source):
+    if not _is_list(path, list_file):
         write_text(path, decklist.as_text(found.listing))
 
 

@@ -171,6 +171,11 @@ def _in_the_way() -> list[tuple[str, bool]]:
             ("--out in the list's own folder", not ask(deck)),
             ("but not over another list", "decklist.txt" in ask("other.txt")),
         ]
+        results.save_deck(folder, found, cards, list_file=deck)
+        with open(deck, encoding="utf-8") as kept:
+            checks.append(
+                ("the list itself is kept", kept.read() == "1 Sol Ring\n")
+            )
         os.remove(deck)
         results.save_deck(folder, found, cards)
         results.save_sims(folder, found.rows or [])

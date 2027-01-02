@@ -137,7 +137,7 @@ Each question’s file holds everything about that question: the games to play, 
 
 Think of a class poster where each student makes one piece. To add a topic, you add a student, and nobody else has to redo their part. In the same way, a new question is one new file, and its name added to a list.
 
-The pages can’t run programs of their own, so opening a report someone sends you is safe.
+The pages can’t run programs of their own, so opening a report someone sends you is safe. Sharing your own is safe too: it names your decklist, but not where it is on your computer.
 
 ## 7. How the files fit together
 

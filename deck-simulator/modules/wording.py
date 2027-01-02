@@ -9,6 +9,7 @@ Typical use:
     wording.without_accents("Éomer")            # Eomer
 """
 
+import os
 import re
 import unicodedata
 
@@ -105,3 +106,19 @@ def without_accents(text: str) -> str:
         for letter in unicodedata.normalize("NFKD", plain)
         if not unicodedata.combining(letter)
     )
+
+
+def without_home(text: str) -> str:
+    """Writes your home folder in any path as "~", as terminals do.
+
+    Its own path has the name you use on the computer, and the files this
+    goes in are made to be shared.
+    """
+    parts = [
+        part for part in re.split(r"[\\/]", os.path.expanduser("~")) if part
+    ]
+    if not parts:
+        return text
+    # Typed either way on Windows, in any case, and doubled inside JSON.
+    home = r"[\\/]+".join(map(re.escape, parts))
+    return re.sub(rf"[\\/]*{home}(?![\w.-])", "~", text, flags=re.IGNORECASE)

@@ -39,6 +39,7 @@ from modules import (
     sim_loader,
     sim_rows,
     sim_run,
+    wording,
 )
 
 # Every question's folder, in the order they run and print.
@@ -86,8 +87,8 @@ STOPPED = Failure(
 def _failure(error: Exception) -> Failure:
     """Keeps an error's name and the lines of code that led to it."""
     return Failure(
-        f"{type(error).__name__}: {error}",
-        "".join(traceback.format_exception(error)),
+        wording.without_home(f"{type(error).__name__}: {error}"),
+        wording.without_home("".join(traceback.format_exception(error))),
     )
 
 

@@ -7,6 +7,7 @@ say what's wrong when something is.
 import contextlib
 import dataclasses
 import io
+import json
 import multiprocessing
 import os
 import pathlib
@@ -71,6 +72,10 @@ PRINTED = (
     "[your-deck]",
     "[landsim]",
 )
+
+
+# The deck check_run checks.
+DECK_FILE = "bumbleflower.txt"
 
 
 def check_console() -> int:
@@ -160,10 +165,17 @@ def check_run() -> int:
     pages, a sim that fails is named and its error kept, and --sort-only
     leaves no old numbers behind.
     """
-    deck = os.path.join(support.DECKS, "bumbleflower.txt")
+    deck = os.path.join(support.DECKS, DECK_FILE)
     pair = os.path.join(support.DECKS, "haldan_pako_partners.txt")
     banned = os.path.join(support.DECKS, "banned_and_game_changers.txt")
-    with tempfile.TemporaryDirectory() as folder, _saved_cards(folder):
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        _saved_cards(folder),
+        # As if the whole project were in your home folder, as it often is.
+        mock.patch.object(
+            os.path, "expanduser", return_value=modules.PROJECT_ROOT
+        ),
+    ):
         fixes = os.path.join(folder, "fixes.txt")
         results.write_text(fixes, "Abzan Falconer = engine\n")
         out = os.path.join(folder, "results")
@@ -175,6 +187,7 @@ def check_run() -> int:
             "your-deck",
         )  # fmt: skip
         files, pages, found = _files(out), _pages(out), results.load(out)
+        named = _names_folders(out)
         redrawn = _run("--redraw", out)
         checks = [
             ("every file is there", files == EVERY_FILE),
@@ -185,6 +198,8 @@ def check_run() -> int:
             ("every part is printed, in order", _in_order(said, PRINTED)),
             ("report.txt has what was printed", _was_printed(out, said)),
             ("the page is this deck's", found.title in pages[0]),
+            (f"no file says which folder the deck is in: {named}", not named),
+            ("but the report names the file", found.source == DECK_FILE),
             ("--redraw says so", "Drew report.html" in redrawn),
             ("--redraw draws the same pages", _pages(out) == pages),
         ]
@@ -196,7 +211,9 @@ def check_run() -> int:
                 "--batches", "1",
             )  # fmt: skip
         again = results.load(out)
+        named = _names_folders(out)
         checks += [
+            (f"nor does an error: {named}", not named),
             ("a failed sim is named", "Couldn't run on this deck: l" in said),
             ("its error is kept", _files(out) == EVERY_FILE | {ERRORS}),
             # Haldan and Pako draw together: now they're only cast.
@@ -256,6 +273,17 @@ def _files(folder: str) -> set[str]:
         for where, _, names in os.walk(folder)
         for name in names
     }
+
+
+def _names_folders(folder: str) -> list[str]:
+    """Lists the files that say where the project is on this computer."""
+    # JSON doubles a path's backslashes.
+    where = modules.PROJECT_ROOT, json.dumps(modules.PROJECT_ROOT)[1:-1]
+    return [
+        name
+        for name in sorted(_files(folder))
+        if any(path in _read(os.path.join(folder, name)) for path in where)
+    ]
 
 
 def _pages(folder: str) -> list[str]:

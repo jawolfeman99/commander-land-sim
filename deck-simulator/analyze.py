@@ -175,7 +175,12 @@ def check_deck(deck: staging.Deck, args: options.Options) -> None:
     found, cards = sort_deck(deck, args, log)
     staging.make_folder(deck, found.listing.name, found.commander, cards)
     results.save_deck(
-        deck.out_dir, found, cards, deck.listing, options=sys.argv[1:]
+        deck.out_dir,
+        found,
+        cards,
+        deck.listing,
+        options=sys.argv[1:],
+        list_file=deck.source if deck.is_file else "",
     )
     if not args.classify_only and found.profile["cards"] >= classify.MIN_CARDS:
         found.rows = play_sims(found.profile, args, log)
@@ -234,7 +239,7 @@ def sort_deck(
     entries, listed = classify.build(parsed, cards, commander, fixes)
     companion = commanders.find_companion(parsed, cards, commander)
 
-    log(f"Deck: {deck.label}")
+    log(f"Deck: {deck.shared_label}")
     log.section("Rules and bracket")
     checked, legal = check_rules(
         parsed, cards, commander, companion, entries, args, log
@@ -247,7 +252,7 @@ def sort_deck(
         classify.turn_off_ability(played)
     text_report.log_sorting(played, entries, args.no_commander_ability, log)
     found = deck_results.DeckResults(
-        source=deck.label,
+        source=deck.shared_label,
         short_name=deck.short_name,
         commander=commander,
         listing=decklist.build(parsed, cards, commander, companion, entries),

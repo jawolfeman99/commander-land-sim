@@ -37,7 +37,7 @@ class DeckResults:
     """Everything one check of a deck found.
 
     Attributes:
-        source: The deck's file or link, or "pasted list".
+        source: The deck's file name or link, or "pasted list".
         short_name: What to call a deck with no name and no commander.
         commander: The commander name(s) as listed.
         listing: The deck by card type, with its own name and address.

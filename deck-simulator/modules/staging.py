@@ -71,16 +71,25 @@ class Deck:
 
     @property
     def label(self) -> str:
-        """Says what the deck is, for the report: its file, link or paste."""
+        """Says which deck it is, on the screen: its file, link or paste."""
         if self.source == PASTE:
             return "pasted list"
         return os.path.abspath(self.source) if self.is_file else self.source
 
     @property
+    def shared_label(self) -> str:
+        """Says which deck it is, in the files: no folders, for a file.
+
+        People share their reports, and a folder's path has the name they
+        use on their computer.
+        """
+        return os.path.basename(self.source) if self.is_file else self.label
+
+    @property
     def short_name(self) -> str:
         """Names a deck that has no name or commander, for the page titles."""
         if self.is_file:
-            return os.path.splitext(os.path.basename(self.source))[0]
+            return os.path.splitext(self.shared_label)[0]
         return self.label
 
 
