@@ -180,7 +180,7 @@ run as you go (`python tests/check.py report`, say).
 | What a keyword or a token means to the sims ("Warp", "a Junk token") | `keywords.py` | `keywords cards notes second-prices coverage` |
 | Which planeswalker abilities are too far off to count | `without_ultimates` in `cardtext.py` | `cards notes coverage` |
 | What a card costs to cast (X, Spree, Prototype, Suspend, split cards) | `card_mana_value` in `cardtext.py` | `cards decks` |
-| What a type of card in a rule covers ("a noncreature spell") | `card_types.py` | `unfed limited` |
+| What a type of card in a rule covers ("a noncreature spell", a changeling) | `card_types.py` | `unfed limited` |
 | What a draw engine or a drawing commander waits for, and how many of a deck's cards have to feed it, and how many monarch cards count | `draw_needs.py` | `unfed explain coverage decks report` |
 | Which cards your commander's text works with ("Officers you control") | `commander_wants.py` | `commanders plan` |
 | "Partner with": the card a pair brings you | `partners.py` | `partners commanders` |

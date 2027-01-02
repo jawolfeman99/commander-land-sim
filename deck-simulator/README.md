@@ -199,7 +199,7 @@ you cast it from your hand doesn't count either, and the report says so, with a 
 
 If that ability also gets you cards, as Sisko's does, the report says so beside "Cards to play": your hand runs out less
 often than the sims show. And if your commander's text names a type of card, like Sisko's Officers, a plan that cuts
-spells tells you which ones of that type to keep.
+spells tells you which ones of that type to keep. A changeling counts as every creature type.
 
 Two commanders (partners, a commander and its Background, a Doctor and companion) are cast one at a time, each when
 you can pay for it, and "commander on time" is the turn both are out. Each keeps its own ability, and what they do

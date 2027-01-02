@@ -413,6 +413,8 @@ def _makes_one(ability: str, need: Need) -> bool:
             type_line += " Artifact"
         elif "Role token" in words:
             type_line += " Enchantment Aura"
+        if f"with {card_types.CHANGELING}" in more:
+            type_line += f" {card_types.CHANGELING}"
         size = re.search(r"(\w+)/(\w+)", words)
         power, toughness = size.groups() if size else ("", "")
         sizes = {"mana value": "0", "power": power, "toughness": toughness}

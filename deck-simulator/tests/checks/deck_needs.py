@@ -4,7 +4,10 @@ A draw engine that needs Vehicles needs a deck of them, and a land that makes
 mana only for creature spells needs creatures.
 """
 
+import re
+
 from modules import (
+    card_types,
     classify,
     deckfile,
     draw_needs,
@@ -1124,7 +1127,60 @@ def check_unfed_engines() -> int:
             )
         )
     checks += _fed_commanders() + _fed_by_anyone() + _one_monarch()
+    checks += _changelings()
     return support.tally("unfed engines", checks)
+
+
+def _changelings() -> list[tuple[str, bool]]:
+    """Checks a changeling is every creature type, and nothing else.
+
+    Uugguu, the Omniplasm's plan could cut his Chomping Changeling, an Ooze.
+    """
+    shifter = support.made_up_card(
+        "Shifter", "Creature \u2014 Shapeshifter", 3, "Changeling"
+    ) | {"keywords": ["Changeling"]}
+    maker = support.made_up_card(
+        "Maker",
+        "Sorcery",
+        3,
+        "Create a 1/1 colorless Shapeshifter creature token with changeling.",
+    )
+    checks = []
+    for types, wanted in (
+        ("Ooze", True),
+        ("nontoken Ooze creature", True),
+        ("Elves", True),
+        ("Equipment or Dog", True),
+        ("non-Human creature", False),
+        ("Vehicle", False),
+        ("Auras", False),
+        ("artifact", False),
+        ("Elf planeswalker", False),
+    ):
+        got = card_types.fits(types, shifter, shifter)
+        checks.append((f"a changeling as {types}: {got}", got == wanted))
+        # Its token is one too, except that it's a token.
+        need = draw_needs.Need(types, "enters", types)
+        made = bool(draw_needs.feeds(maker, need))
+        checks.append(
+            (
+                f"its token as {types}: {made}",
+                made == (wanted and "nontoken" not in types),
+            )
+        )
+    # Every type the popular cards have is known to be a creature's or not.
+    wrong: list[str] = []
+    for card in support.read_json(support.POPULAR).values():
+        for face in card.get("faces") or [card]:
+            main, _, subtypes = face["type_line"].partition(" — ")
+            kinds = set(subtypes.lower().split())
+            other = kinds & card_types.NOT_CREATURE_TYPES
+            if main.removeprefix("Legendary ") == "Creature":
+                wrong += other
+            elif not re.search("Creature|Kindred|Planeswalker", main):
+                wrong += kinds - other
+    checks.append((f"wrong in NOT_CREATURE_TYPES: {wrong}", not wrong))
+    return checks
 
 
 def _one_monarch() -> list[tuple[str, bool]]:
